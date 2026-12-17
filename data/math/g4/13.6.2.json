@@ -1,0 +1,305 @@
+{
+  "id": "g4-13.6.2",
+  "number": "13.6.2",
+  "name": "Find the missing side length of a rectangle: word problems",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Missing sides in stories",
+      "text": "Draw the rectangle and write what you know. An area and one side: divide to find the other side. A perimeter (a fence, a border) and one side: take two of that side away, then halve. A square border: divide by 4. Then answer the question: a border all around is the perimeter; covering it is the area. Two rectangles with the same area: find the area of the first, then divide by the side you know of the second."
+    },
+    {
+      "heading": "Example",
+      "text": "A pool of 5,000 square meters, 50 meters wide, is 100 meters long."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Tao's garden has an area of 39 square meters. It is 3 meters wide. How long is it, in meters?",
+          "answer": "13",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "That is 1 too little. Area = length × width, so 39 ÷ 3 = 13."
+            },
+            {
+              "option": "11",
+              "text": "That is 2 too little. Area = length × width, so 39 ÷ 3 = 13."
+            },
+            {
+              "option": "10",
+              "text": "That is 3 too little. Area = length × width, so 39 ÷ 3 = 13."
+            }
+          ],
+          "right": "13. Area = length × width, so 39 ÷ 3 = 13.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Mei puts a border around a rectangular patio. The border is 90 meters long. The patio is 29 meters long. How wide is it, in meters?",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "That is 1 too little. 90 − 29 − 29 = 32, and 32 ÷ 2 = 16."
+            },
+            {
+              "option": "14",
+              "text": "That is 2 too little. 90 − 29 − 29 = 32, and 32 ÷ 2 = 16."
+            },
+            {
+              "option": "13",
+              "text": "That is 3 too little. 90 − 29 − 29 = 32, and 32 ÷ 2 = 16."
+            }
+          ],
+          "right": "16. 90 − 29 − 29 = 32, and 32 ÷ 2 = 16.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Lea puts a border around a square garden. The border is 272 meters long. How long is each side of the garden, in meters?",
+          "answer": "68",
+          "wrong": [
+            {
+              "option": "67",
+              "text": "That is 1 too little. A square has 4 equal sides: 272 ÷ 4 = 68."
+            },
+            {
+              "option": "66",
+              "text": "That is 2 too little. A square has 4 equal sides: 272 ÷ 4 = 68."
+            },
+            {
+              "option": "65",
+              "text": "That is 3 too little. A square has 4 equal sides: 272 ÷ 4 = 68."
+            }
+          ],
+          "right": "68. A square has 4 equal sides: 272 ÷ 4 = 68.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A rectangular garden has an area of 213 square meters. One side is 3 meters long. How long is a border all the way around it, in meters?",
+          "answer": "148",
+          "wrong": [
+            {
+              "option": "74",
+              "text": "That is only 2 sides; add all 4. The other side is 213 ÷ 3 = 71; around it: 3 + 71 + 3 + 71 = 148."
+            },
+            {
+              "option": "77",
+              "text": "Both 71-meter sides count. The other side is 213 ÷ 3 = 71; around it: 3 + 71 + 3 + 71 = 148."
+            },
+            {
+              "option": "213",
+              "text": "That is the area, not the border. The other side is 213 ÷ 3 = 71; around it: 3 + 71 + 3 + 71 = 148."
+            }
+          ],
+          "right": "148. The other side is 213 ÷ 3 = 71; around it: 3 + 71 + 3 + 71 = 148.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A rectangular playground has a perimeter of 60 meters. It is 19 meters long. What is its area, in square meters?",
+          "answer": "209",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "That is the width; multiply it by 19. The width is (60 − 38) ÷ 2 = 11; the area is 19 × 11 = 209."
+            },
+            {
+              "option": "30",
+              "text": "That is half the perimeter, not the area. The width is (60 − 38) ÷ 2 = 11; the area is 19 × 11 = 209."
+            },
+            {
+              "option": "190",
+              "text": "That is 19 too little. The width is (60 − 38) ÷ 2 = 11; the area is 19 × 11 = 209."
+            }
+          ],
+          "right": "209. The width is (60 − 38) ÷ 2 = 11; the area is 19 × 11 = 209.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei's playground is 5 meters by 12 meters. Tao's playground has the same area. It is 2 meters wide. How long is Tao's playground, in meters?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "That is Mei's length; the widths are not the same. Mei's playground has an area of 5 × 12 = 60; 60 ÷ 2 = 30."
+            },
+            {
+              "option": "15",
+              "text": "That keeps the perimeter, not the area. Mei's playground has an area of 5 × 12 = 60; 60 ÷ 2 = 30."
+            },
+            {
+              "option": "60",
+              "text": "That is the area; divide it by 2. Mei's playground has an area of 5 × 12 = 60; 60 ÷ 2 = 30."
+            }
+          ],
+          "right": "30. Mei's playground has an area of 5 × 12 = 60; 60 ÷ 2 = 30.",
+          "shuffle": true
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Missing sides in stories",
+        "text": "Draw the rectangle and write what you know. An area and one side: divide to find the other side. A perimeter (a fence, a border) and one side: take two of that side away, then halve. A square border: divide by 4. Then answer the question: a border all around is the perimeter; covering it is the area. Two rectangles with the same area: find the area of the first, then divide by the side you know of the second."
+      },
+      {
+        "heading": "Example",
+        "text": "A lawn of 5,000 square feet, 50 feet wide, is 100 feet long."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Lea's rug has an area of 171 square feet. It is 9 feet wide. How long is it, in feet?",
+            "answer": "19",
+            "wrong": [
+              {
+                "option": "18",
+                "text": "That is 1 too little. Area = length × width, so 171 ÷ 9 = 19."
+              },
+              {
+                "option": "17",
+                "text": "That is 2 too little. Area = length × width, so 171 ÷ 9 = 19."
+              },
+              {
+                "option": "162",
+                "text": "That takes the width away from the area; divide instead. Area = length × width, so 171 ÷ 9 = 19."
+              }
+            ],
+            "right": "19. Area = length × width, so 171 ÷ 9 = 19.",
+            "shuffle": true
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Kai puts a border around a rectangular patio. The border is 198 feet long. The patio is 52 feet long. How wide is it, in feet?",
+            "answer": "47",
+            "wrong": [
+              {
+                "option": "46",
+                "text": "That is 1 too little. 198 − 52 − 52 = 94, and 94 ÷ 2 = 47."
+              },
+              {
+                "option": "45",
+                "text": "That is 2 too little. 198 − 52 − 52 = 94, and 94 ÷ 2 = 47."
+              },
+              {
+                "option": "146",
+                "text": "The patio has two sides of 52. 198 − 52 − 52 = 94, and 94 ÷ 2 = 47."
+              }
+            ],
+            "right": "47. 198 − 52 − 52 = 94, and 94 ÷ 2 = 47.",
+            "shuffle": true
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Tao puts a border around a square rug. The border is 188 feet long. How long is each side of the rug, in feet?",
+            "answer": "47",
+            "wrong": [
+              {
+                "option": "94",
+                "text": "A square has 4 sides; divide by 4, not 2. A square has 4 equal sides: 188 ÷ 4 = 47."
+              },
+              {
+                "option": "184",
+                "text": "Divide by 4; do not subtract. A square has 4 equal sides: 188 ÷ 4 = 47."
+              },
+              {
+                "option": "48",
+                "text": "That is 1 too much. A square has 4 equal sides: 188 ÷ 4 = 47."
+              }
+            ],
+            "right": "47. A square has 4 equal sides: 188 ÷ 4 = 47.",
+            "shuffle": true
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A rectangular playground has an area of 384 square yards. One side is 6 yards long. How long is a border all the way around it, in yards?",
+            "answer": "140",
+            "wrong": [
+              {
+                "option": "70",
+                "text": "That is only 2 sides; add all 4. The other side is 384 ÷ 6 = 64; around it: 6 + 64 + 6 + 64 = 140."
+              },
+              {
+                "option": "76",
+                "text": "Both 64-yard sides count. The other side is 384 ÷ 6 = 64; around it: 6 + 64 + 6 + 64 = 140."
+              },
+              {
+                "option": "384",
+                "text": "That is the area, not the border. The other side is 384 ÷ 6 = 64; around it: 6 + 64 + 6 + 64 = 140."
+              }
+            ],
+            "right": "140. The other side is 384 ÷ 6 = 64; around it: 6 + 64 + 6 + 64 = 140.",
+            "shuffle": true
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A rectangular garden has a perimeter of 62 feet. It is 19 feet long. What is its area, in square feet?",
+            "answer": "228",
+            "wrong": [
+              {
+                "option": "12",
+                "text": "That is the width; multiply it by 19. The width is (62 − 38) ÷ 2 = 12; the area is 19 × 12 = 228."
+              },
+              {
+                "option": "31",
+                "text": "That is half the perimeter, not the area. The width is (62 − 38) ÷ 2 = 12; the area is 19 × 12 = 228."
+              },
+              {
+                "option": "456",
+                "text": "Halve what is left before you multiply. The width is (62 − 38) ÷ 2 = 12; the area is 19 × 12 = 228."
+              }
+            ],
+            "right": "228. The width is (62 − 38) ÷ 2 = 12; the area is 19 × 12 = 228.",
+            "shuffle": true
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Sam's patio is 5 feet by 36 feet. Tao's patio has the same area. It is 6 feet wide. How long is Tao's patio, in feet?",
+            "answer": "30",
+            "wrong": [
+              {
+                "option": "29",
+                "text": "That is 1 too little. Sam's patio has an area of 5 × 36 = 180; 180 ÷ 6 = 30."
+              },
+              {
+                "option": "28",
+                "text": "That is 2 too little. Sam's patio has an area of 5 × 36 = 180; 180 ÷ 6 = 30."
+              },
+              {
+                "option": "180",
+                "text": "That is the area; divide it by 6. Sam's patio has an area of 5 × 36 = 180; 180 ÷ 6 = 30."
+              }
+            ],
+            "right": "30. Sam's patio has an area of 5 × 36 = 180; 180 ÷ 6 = 30.",
+            "shuffle": true
+          }
+        ]
+      }
+    ]
+  }
+}

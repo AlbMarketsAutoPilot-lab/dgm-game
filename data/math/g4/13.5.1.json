@@ -1,0 +1,303 @@
+{
+  "id": "g4-13.5.1",
+  "number": "13.5.1",
+  "name": "Convert metric units of mass and volume",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Convert units of capacity and mass",
+      "text": "1 liter = 1,000 milliliters. 1 kilogram = 1,000 grams. To change a bigger unit into a smaller one, multiply: 50 liters = 50,000 milliliters. To go back, find how many groups: 50,000 grams = 50 kilograms. A mixed amount: change the bigger unit and add the rest; back again, take out groups and keep what is left. To find a difference, write both amounts in the smaller unit, then subtract."
+    },
+    {
+      "heading": "Example",
+      "text": "50 kilograms 300 grams = 50,300 grams."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many milliliters are in 13 liters?",
+          "answer": "13,000",
+          "wrong": [
+            {
+              "option": "1,300",
+              "text": "There are 1,000 milliliters in 1 liter, not 100. 1 liter is 1,000 milliliters, so multiply: 13 × 1,000 = 13,000."
+            },
+            {
+              "option": "1,013",
+              "text": "Multiply; do not add. 1 liter is 1,000 milliliters, so multiply: 13 × 1,000 = 13,000."
+            },
+            {
+              "option": "14,000",
+              "text": "That is 14 liters. 1 liter is 1,000 milliliters, so multiply: 13 × 1,000 = 13,000."
+            }
+          ],
+          "right": "13,000. 1 liter is 1,000 milliliters, so multiply: 13 × 1,000 = 13,000.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many grams are in 21 kilograms?",
+          "answer": "21,000",
+          "wrong": [
+            {
+              "option": "2,100",
+              "text": "There are 1,000 grams in 1 kilogram, not 100. 1 kilogram is 1,000 grams, so multiply: 21 × 1,000 = 21,000."
+            },
+            {
+              "option": "1,021",
+              "text": "Multiply; do not add. 1 kilogram is 1,000 grams, so multiply: 21 × 1,000 = 21,000."
+            },
+            {
+              "option": "22,000",
+              "text": "That is 22 kilograms. 1 kilogram is 1,000 grams, so multiply: 21 × 1,000 = 21,000."
+            }
+          ],
+          "right": "21,000. 1 kilogram is 1,000 grams, so multiply: 21 × 1,000 = 21,000.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many liters are in 19,000 milliliters?",
+          "answer": "19",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "That is 1 too little. Each 1,000 milliliters make 1 liter: 19 × 1,000 = 19,000."
+            },
+            {
+              "option": "17",
+              "text": "That is 2 too little. Each 1,000 milliliters make 1 liter: 19 × 1,000 = 19,000."
+            },
+            {
+              "option": "190",
+              "text": "There are 1,000 milliliters in 1 liter, not 100. Each 1,000 milliliters make 1 liter: 19 × 1,000 = 19,000."
+            }
+          ],
+          "right": "19. Each 1,000 milliliters make 1 liter: 19 × 1,000 = 19,000.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many milliliters are in 15 liters 380 milliliters?",
+          "answer": "15,380",
+          "wrong": [
+            {
+              "option": "14,620",
+              "text": "Add the milliliters; do not take them away. 15 liters is 15,000 milliliters; add 380 more: 15,380."
+            },
+            {
+              "option": "395",
+              "text": "Change the liters into milliliters first. 15 liters is 15,000 milliliters; add 380 more: 15,380."
+            },
+            {
+              "option": "15,381",
+              "text": "That is 1 too much. 15 liters is 15,000 milliliters; add 380 more: 15,380."
+            }
+          ],
+          "right": "15,380. 15 liters is 15,000 milliliters; add 380 more: 15,380.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Write 40,114 grams in kilograms and grams.",
+          "answer": "40 kilograms 114 grams",
+          "wrong": [
+            {
+              "option": "401 kilograms 14 grams",
+              "text": "There are 1,000 grams in 1 kilogram, not 100. 40 kilograms is 40,000 grams, and 40,114 − 40,000 = 114 grams left."
+            },
+            {
+              "option": "39 kilograms 114 grams",
+              "text": "That is only 39,114 grams. 40 kilograms is 40,000 grams, and 40,114 − 40,000 = 114 grams left."
+            },
+            {
+              "option": "114 kilograms 40 grams",
+              "text": "The kilograms come first: 40,114 grams make 40 kilograms. 40 kilograms is 40,000 grams, and 40,114 − 40,000 = 114 grams left."
+            }
+          ],
+          "right": "40 kilograms 114 grams. 40 kilograms is 40,000 grams, and 40,114 − 40,000 = 114 grams left."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is the difference between 27 kilograms 30 grams and 25,057 grams, in grams?",
+          "answer": "1,973",
+          "wrong": [
+            {
+              "option": "52,087",
+              "text": "That adds them; subtract. 27 kilograms 30 grams is 27,030 grams: 27,030 − 25,057 = 1,973."
+            },
+            {
+              "option": "2,973",
+              "text": "That is 1 kilogram too much. 27 kilograms 30 grams is 27,030 grams: 27,030 − 25,057 = 1,973."
+            },
+            {
+              "option": "1,974",
+              "text": "That is 1 too much. 27 kilograms 30 grams is 27,030 grams: 27,030 − 25,057 = 1,973."
+            }
+          ],
+          "right": "1,973. 27 kilograms 30 grams is 27,030 grams: 27,030 − 25,057 = 1,973.",
+          "shuffle": true
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Convert units of capacity and weight",
+        "text": "1 cup = 8 fluid ounces, 1 pint = 2 cups, 1 quart = 2 pints, 1 gallon = 4 quarts. 1 pound = 16 ounces, 1 ton = 2,000 pounds. To change a bigger unit into a smaller one, multiply: 60 gallons = 240 quarts. To go back, find how many groups: 640 ounces = 40 pounds. A mixed amount: change the bigger unit and add the rest; back again, take out groups and keep what is left. To find a difference, write both amounts in the smaller unit, then subtract."
+      },
+      {
+        "heading": "Example",
+        "text": "40 pounds 9 ounces = 649 ounces."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "How many cups are in 11 pints?",
+            "answer": "22",
+            "wrong": [
+              {
+                "option": "13",
+                "text": "Multiply; do not add. 1 pint is 2 cups, so multiply: 11 × 2 = 22."
+              },
+              {
+                "option": "20",
+                "text": "That is 10 pints. 1 pint is 2 cups, so multiply: 11 × 2 = 22."
+              },
+              {
+                "option": "44",
+                "text": "There are 2 cups in 1 pint, not 4. 1 pint is 2 cups, so multiply: 11 × 2 = 22."
+              }
+            ],
+            "right": "22. 1 pint is 2 cups, so multiply: 11 × 2 = 22.",
+            "shuffle": true
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "How many ounces are in 12 pounds?",
+            "answer": "192",
+            "wrong": [
+              {
+                "option": "208",
+                "text": "That is 13 pounds. 1 pound is 16 ounces, so multiply: 12 × 16 = 192."
+              },
+              {
+                "option": "224",
+                "text": "That is 32 too much. 1 pound is 16 ounces, so multiply: 12 × 16 = 192."
+              },
+              {
+                "option": "240",
+                "text": "That is 48 too much. 1 pound is 16 ounces, so multiply: 12 × 16 = 192."
+              }
+            ],
+            "right": "192. 1 pound is 16 ounces, so multiply: 12 × 16 = 192.",
+            "shuffle": true
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "How many gallons are in 48 cups?",
+            "answer": "3",
+            "wrong": [
+              {
+                "option": "2",
+                "text": "That is 1 too little. Each 16 cups make 1 gallon: 3 × 16 = 48."
+              },
+              {
+                "option": "1",
+                "text": "That is 2 too little. Each 16 cups make 1 gallon: 3 × 16 = 48."
+              },
+              {
+                "option": "6",
+                "text": "There are 16 cups in 1 gallon, not 8. Each 16 cups make 1 gallon: 3 × 16 = 48."
+              }
+            ],
+            "right": "3. Each 16 cups make 1 gallon: 3 × 16 = 48.",
+            "shuffle": true
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "How many quarts are in 11 gallons 2 quarts?",
+            "answer": "46",
+            "wrong": [
+              {
+                "option": "44",
+                "text": "Add the 2 quarts too. 11 gallons is 44 quarts; add 2 more: 46."
+              },
+              {
+                "option": "42",
+                "text": "Add the quarts; do not take them away. 11 gallons is 44 quarts; add 2 more: 46."
+              },
+              {
+                "option": "47",
+                "text": "That is 1 too much. 11 gallons is 44 quarts; add 2 more: 46."
+              }
+            ],
+            "right": "46. 11 gallons is 44 quarts; add 2 more: 46.",
+            "shuffle": true
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Write 223 cups in gallons and cups.",
+            "answer": "13 gallons 15 cups",
+            "wrong": [
+              {
+                "option": "27 gallons 7 cups",
+                "text": "There are 16 cups in 1 gallon, not 8. 13 gallons is 208 cups, and 223 − 208 = 15 cups left."
+              },
+              {
+                "option": "12 gallons 15 cups",
+                "text": "That is only 207 cups. 13 gallons is 208 cups, and 223 − 208 = 15 cups left."
+              },
+              {
+                "option": "15 gallons 13 cups",
+                "text": "The gallons come first: 223 cups make 13 gallons. 13 gallons is 208 cups, and 223 − 208 = 15 cups left."
+              }
+            ],
+            "right": "13 gallons 15 cups. 13 gallons is 208 cups, and 223 − 208 = 15 cups left."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "What is the difference between 12 gallons and 179 cups, in cups?",
+            "answer": "13",
+            "wrong": [
+              {
+                "option": "12",
+                "text": "That is 1 too little. 12 gallons is 192 cups: 192 − 179 = 13."
+              },
+              {
+                "option": "11",
+                "text": "That is 2 too little. 12 gallons is 192 cups: 192 − 179 = 13."
+              },
+              {
+                "option": "10",
+                "text": "That is 3 too little. 12 gallons is 192 cups: 192 − 179 = 13."
+              }
+            ],
+            "right": "13. 12 gallons is 192 cups: 192 − 179 = 13.",
+            "shuffle": true
+          }
+        ]
+      }
+    ]
+  }
+}

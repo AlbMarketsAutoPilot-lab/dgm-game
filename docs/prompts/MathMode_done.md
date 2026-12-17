@@ -1292,7 +1292,29 @@
   number line in hundredths: `a`, `b`, `by`, `labs`, `pts`, `dot`, `ask`; ticks of wholes and tenths taller, at most
   20 spaces, kept narrow so its numbers stay readable on a phone). Answers to "who has more" read "Lea, $0.23" so they
   stay on one line at 360x640. Seen at 390x844, 360x640 and 844x390.
-- **The next session** (Grade 4 Topic 13, when the owner sends it): its card is `docs/prompts/MathMode_M9_G4.md`, with
+- **Grade 4 Topic 13 "Measurement: Find Equivalence in Units of Measure" (M9, 17 Dec 2026), 19 chapters, 13.1.1 to
+  13.7.3, none created:** one file, `src/math/g4/t13.ts`; the "Also consider" items are 13.1.2, 13.2.2, 13.3.2, 13.3.3,
+  13.4.3 and 13.5.4. `checkT13` in `test/math-g4.test.ts` works every answer out again in both systems from its own
+  table of unit sizes (amounts such as "4 feet 7 inches" read back into inches), the conversion table, the rectangle's
+  label or its own list of things and their estimates. Grade 2 chooses inches, feet, yards, centimeters or meters;
+  Grade 3 Topic 14 converts 2 to 9 whole liters or kilograms and estimates with its own things; Topic 13 goes further
+  (Common Core 4.MD.A.1-3): every unit of each system (km, m, cm, mm; L, mL; kg, g; mi, yd, ft, in.; gal, qt, pt, c,
+  fl oz; T, lb, oz), bigger units into smaller ones (liters and kilograms from 10), mixed amounts both ways, back into
+  the bigger unit, how many more to make a bigger unit, two steps (km to cm, mi to in.), the greatest or least of four
+  amounts written in different units, which comparison is true, differences; conversion tables (a missing number on
+  either side, past the table, the rule as "× 12" against "+ 11", "× 10" and "÷ 12", a mixed amount, rows that skip, a
+  wrong number); the right unit (of the right kind, the one an estimate's number fits, the best estimate, which thing
+  an amount fits; units too close to judge, such as pints and quarts, are never offered together); missing sides of
+  rectangles from an area (÷ a 1-digit side, areas to 2,250) or a perimeter, a square's side, area to perimeter and
+  perimeter to area, stories with borders and a rectangle of the same area; multi-step stories in one unit; fractions
+  of a unit (3/4 of a meter in centimeters, equal pieces, mixed numbers added and subtracted with renaming, compared
+  with a smaller unit, recipes); conversions in stories (adding and subtracting mixed amounts with regrouping, glasses
+  filled, what is left, who ran farther, equal pieces). **Metric and US:** every chapter has both versions; a chapter
+  whose title names one system ("customary" or "metric") keeps its title, and its other version practices the same
+  skill in the other system, as Grade 2's twin chapters do (13.1.1 Metric converts km, m, cm and mm; 13.4.1 US
+  converts mi, yd, ft and in.). No new picture kind: `table` (comma form, upright) and `peri`; no screenshots needed.
+  Fractions in the questions are in simplest form; sums and differences of mixed numbers keep their bottom number.
+- **The next session** (Grade 4 Topic 14, when the owner sends it): its card is `docs/prompts/MathMode_M9_G4.md`, with
   every working rule, the owner's decisions of 16 Dec 2026 (Metric and US units, US English) and every technical note.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

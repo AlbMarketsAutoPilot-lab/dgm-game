@@ -1,0 +1,299 @@
+{
+  "id": "g4-13.7.2",
+  "number": "13.7.2",
+  "name": "Measurement word problems with fractions",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Measurement with fractions",
+      "text": "A fraction of a unit is a number of smaller units: find 1 part, then take as many parts as the top number says. 1/100 of a meter is 1 centimeter, so 37/100 of a meter is 37 centimeters. To add or subtract mixed numbers with the same bottom number, work on the wholes and the parts; 8/8 is 1 whole, and a whole can be renamed as parts to subtract. Equal pieces: multiply the top number, keep the bottom one. To compare, change the fraction into smaller units first."
+    },
+    {
+      "heading": "Example",
+      "text": "7 7/8 + 1 1/8 = 8 8/8 = 9."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many centimeters are in 7/10 of a meter?",
+          "answer": "70",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "That is only 1/10. 1/10 of 100 is 10, so 7/10 is 7 × 10 = 70."
+            },
+            {
+              "option": "30",
+              "text": "That is the part left over, 3/10. 1/10 of 100 is 10, so 7/10 is 7 × 10 = 70."
+            },
+            {
+              "option": "60",
+              "text": "That is 10 too little. 1/10 of 100 is 10, so 7/10 is 7 × 10 = 70."
+            }
+          ],
+          "right": "70. 1/10 of 100 is 10, so 7/10 is 7 × 10 = 70.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each piece of ribbon is 7/8 meter long. How long are 5 pieces, in meters?",
+          "answer": "4 3/8",
+          "wrong": [
+            {
+              "option": "7/8",
+              "text": "That is only one of them. 5 × 7/8 = 35/8 = 4 3/8."
+            },
+            {
+              "option": "3 3/8",
+              "text": "That is 1 meter too little. 5 × 7/8 = 35/8 = 4 3/8."
+            },
+            {
+              "option": "5 3/8",
+              "text": "That is 1 meter too much. 5 × 7/8 = 35/8 = 4 3/8."
+            }
+          ],
+          "right": "4 3/8. 5 × 7/8 = 35/8 = 4 3/8."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao walks 3 6/10 kilometers on Monday and 2 5/10 kilometers on Tuesday. How far does Tao walk in all, in kilometers?",
+          "answer": "6 1/10",
+          "wrong": [
+            {
+              "option": "5 1/10",
+              "text": "11/10 is more than 1 whole: add 1 to the wholes. Add the wholes and the parts: 3 6/10 + 2 5/10 = 5 11/10 = 6 1/10."
+            },
+            {
+              "option": "5 11/20",
+              "text": "The bottom numbers were added too; they stay the same. Add the wholes and the parts: 3 6/10 + 2 5/10 = 5 11/10 = 6 1/10."
+            },
+            {
+              "option": "7 1/10",
+              "text": "That is 1 kilometer too much. Add the wholes and the parts: 3 6/10 + 2 5/10 = 5 11/10 = 6 1/10."
+            }
+          ],
+          "right": "6 1/10. Add the wholes and the parts: 3 6/10 + 2 5/10 = 5 11/10 = 6 1/10."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A rope is 10 5/8 meters long. Sam cuts off 2 6/8 meters. How long is the rope now, in meters?",
+          "answer": "7 7/8",
+          "wrong": [
+            {
+              "option": "8 1/8",
+              "text": "The smaller part was taken from the bigger one; rename 1 whole instead. Rename 1 whole as 8/8: 10 5/8 is 9 13/8; take away 2 6/8: 7 7/8."
+            },
+            {
+              "option": "8 7/8",
+              "text": "Take 1 from the wholes when you rename it. Rename 1 whole as 8/8: 10 5/8 is 9 13/8; take away 2 6/8: 7 7/8."
+            },
+            {
+              "option": "13 3/8",
+              "text": "That adds; take away. Rename 1 whole as 8/8: 10 5/8 is 9 13/8; take away 2 6/8: 7 7/8."
+            }
+          ],
+          "right": "7 7/8. Rename 1 whole as 8/8: 10 5/8 is 9 13/8; take away 2 6/8: 7 7/8."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A recipe uses 1/2 liter of milk for each cake. How many milliliters of milk are needed for 8 cakes?",
+          "answer": "4,000",
+          "wrong": [
+            {
+              "option": "500",
+              "text": "That is for 1 cake; 8 cakes need 8 times as much. 1/2 of a liter is 500 milliliters, and 8 × 500 = 4,000."
+            },
+            {
+              "option": "3,500",
+              "text": "That is 500 too little. 1/2 of a liter is 500 milliliters, and 8 × 500 = 4,000."
+            },
+            {
+              "option": "3,000",
+              "text": "That is 1,000 too little. 1/2 of a liter is 500 milliliters, and 8 × 500 = 4,000."
+            }
+          ],
+          "right": "4,000. 1/2 of a liter is 500 milliliters, and 8 × 500 = 4,000.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana has 7/8 of a liter of juice. Tao has 838 milliliters. How many more milliliters does Ana have than Tao?",
+          "answer": "37",
+          "wrong": [
+            {
+              "option": "36",
+              "text": "That is 1 too little. 7/8 of a liter is 875 milliliters, and 875 − 838 = 37."
+            },
+            {
+              "option": "35",
+              "text": "That is 2 too little. 7/8 of a liter is 875 milliliters, and 875 − 838 = 37."
+            },
+            {
+              "option": "34",
+              "text": "That is 3 too little. 7/8 of a liter is 875 milliliters, and 875 − 838 = 37."
+            }
+          ],
+          "right": "37. 7/8 of a liter is 875 milliliters, and 875 − 838 = 37.",
+          "shuffle": true
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Measurement with fractions",
+        "text": "A fraction of a unit is a number of smaller units: find 1 part, then take as many parts as the top number says. 1/12 of a foot is 1 inch, so 7/12 of a foot is 7 inches. To add or subtract mixed numbers with the same bottom number, work on the wholes and the parts; 8/8 is 1 whole, and a whole can be renamed as parts to subtract. Equal pieces: multiply the top number, keep the bottom one. To compare, change the fraction into smaller units first."
+      },
+      {
+        "heading": "Example",
+        "text": "7 7/8 + 1 1/8 = 8 8/8 = 9."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "How many inches are in 1/3 of a yard?",
+            "answer": "12",
+            "wrong": [
+              {
+                "option": "24",
+                "text": "That is the part left over, 2/3. 1/3 of 36 is 12."
+              },
+              {
+                "option": "36",
+                "text": "That is 24 too much. 1/3 of 36 is 12."
+              },
+              {
+                "option": "48",
+                "text": "That is 36 too much. 1/3 of 36 is 12."
+              }
+            ],
+            "right": "12. 1/3 of 36 is 12.",
+            "shuffle": true
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Each piece of ribbon is 2/3 yard long. How long are 5 pieces, in yards?",
+            "answer": "3 1/3",
+            "wrong": [
+              {
+                "option": "2/3",
+                "text": "That is only one of them. 5 × 2/3 = 10/3 = 3 1/3."
+              },
+              {
+                "option": "2 1/3",
+                "text": "That is 1 yard too little. 5 × 2/3 = 10/3 = 3 1/3."
+              },
+              {
+                "option": "4 1/3",
+                "text": "That is 1 yard too much. 5 × 2/3 = 10/3 = 3 1/3."
+              }
+            ],
+            "right": "3 1/3. 5 × 2/3 = 10/3 = 3 1/3."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Kai walks 9 2/3 miles on Monday and 2 2/3 miles on Tuesday. How far does Kai walk in all, in miles?",
+            "answer": "12 1/3",
+            "wrong": [
+              {
+                "option": "11 1/3",
+                "text": "4/3 is more than 1 whole: add 1 to the wholes. Add the wholes and the parts: 9 2/3 + 2 2/3 = 11 4/3 = 12 1/3."
+              },
+              {
+                "option": "11 4/6",
+                "text": "The bottom numbers were added too; they stay the same. Add the wholes and the parts: 9 2/3 + 2 2/3 = 11 4/3 = 12 1/3."
+              },
+              {
+                "option": "13 1/3",
+                "text": "That is 1 mile too much. Add the wholes and the parts: 9 2/3 + 2 2/3 = 11 4/3 = 12 1/3."
+              }
+            ],
+            "right": "12 1/3. Add the wholes and the parts: 9 2/3 + 2 2/3 = 11 4/3 = 12 1/3."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A rope is 8 1/3 yards long. Sam cuts off 4 2/3 yards. How long is the rope now, in yards?",
+            "answer": "3 2/3",
+            "wrong": [
+              {
+                "option": "4 1/3",
+                "text": "The smaller part was taken from the bigger one; rename 1 whole instead. Rename 1 whole as 3/3: 8 1/3 is 7 4/3; take away 4 2/3: 3 2/3."
+              },
+              {
+                "option": "4 2/3",
+                "text": "Take 1 from the wholes when you rename it. Rename 1 whole as 3/3: 8 1/3 is 7 4/3; take away 4 2/3: 3 2/3."
+              },
+              {
+                "option": "13",
+                "text": "That adds; take away. Rename 1 whole as 3/3: 8 1/3 is 7 4/3; take away 4 2/3: 3 2/3."
+              }
+            ],
+            "right": "3 2/3. Rename 1 whole as 3/3: 8 1/3 is 7 4/3; take away 4 2/3: 3 2/3."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A recipe uses 1/8 pound of flour for each cake. How many ounces of flour are needed for 4 cakes?",
+            "answer": "8",
+            "wrong": [
+              {
+                "option": "64",
+                "text": "Each cake uses 1/8 of a pound, not a whole one. 1/8 of a pound is 2 ounces, and 4 × 2 = 8."
+              },
+              {
+                "option": "10",
+                "text": "That is 2 too much. 1/8 of a pound is 2 ounces, and 4 × 2 = 8."
+              },
+              {
+                "option": "12",
+                "text": "That is 4 too much. 1/8 of a pound is 2 ounces, and 4 × 2 = 8."
+              }
+            ],
+            "right": "8. 1/8 of a pound is 2 ounces, and 4 × 2 = 8.",
+            "shuffle": true
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Tao has 1/2 of a pound of flour. Lea has 3 ounces. How many more ounces does Tao have than Lea?",
+            "answer": "5",
+            "wrong": [
+              {
+                "option": "11",
+                "text": "That adds; subtract. 1/2 of a pound is 8 ounces, and 8 − 3 = 5."
+              },
+              {
+                "option": "13",
+                "text": "Tao has 1/2 of a pound, not a whole one. 1/2 of a pound is 8 ounces, and 8 − 3 = 5."
+              },
+              {
+                "option": "6",
+                "text": "That is 1 too much. 1/2 of a pound is 8 ounces, and 8 − 3 = 5."
+              }
+            ],
+            "right": "5. 1/2 of a pound is 8 ounces, and 8 − 3 = 5.",
+            "shuffle": true
+          }
+        ]
+      }
+    ]
+  }
+}

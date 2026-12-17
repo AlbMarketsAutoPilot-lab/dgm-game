@@ -1405,6 +1405,131 @@ function checkT12(q: Question): boolean | null {
   return null;
 }
 
+/** Topic 13: Measurement: Find Equivalence in Units of Measure. Each unit's size in its kind's smallest unit (an
+ * independent table), every answer worked out from the question's amounts, the table or the shape's labels. */
+const U13: Record<string, [number, string]> = {
+  millimeter: [1, "mL"], centimeter: [10, "mL"], meter: [1000, "mL"], kilometer: [1_000_000, "mL"], milliliter: [1, "mV"], liter: [1000, "mV"], gram: [1, "mW"], kilogram: [1000, "mW"],
+  inch: [1, "uL"], foot: [12, "uL"], yard: [36, "uL"], mile: [63360, "uL"], "fluid ounce": [1, "uV"], cup: [8, "uV"], pint: [16, "uV"], quart: [32, "uV"], gallon: [128, "uV"], ounce: [1, "uW"], pound: [16, "uW"], ton: [32000, "uW"],
+};
+const UW13 = "fluid ounces?|millimeters?|centimeters?|kilometers?|meters?|milliliters?|liters?|kilograms?|grams?|inch(?:es)?|foot|feet|yards?|miles?|cups?|pints?|quarts?|gallons?|ounces?|pounds?|tons?";
+const AB13: Record<string, string> = { mm: "millimeter", cm: "centimeter", m: "meter", "in.": "inch", ft: "foot", yd: "yard" };
+const unit13 = (w: string): [number, string] => { const k = w === "feet" ? "foot" : w === "inches" ? "inch" : w.replace(/s$/, ""); const u = U13[k]; expect(u, w).toBeDefined(); return u; };
+const size13 = (w: string) => unit13(w)[0];
+/** "4 feet 7 inches" → 55 (in its kind's smallest unit); the text must be amounts only, of one kind, biggest first, with
+ * "1" taking the singular */
+const amt13 = (s: string): number => {
+  const ms = [...s.matchAll(new RegExp(`(\\d[\\d,]*) (${UW13})\\b`, "g"))];
+  expect(ms.map((m) => m[0]).join(" "), s).toBe(s);
+  expect(new Set(ms.map((m) => unit13(m[2])[1])).size, s).toBe(1);
+  ms.forEach((m, i) => { expect(N(m[1]) === 1, `${s}: singular`).toBe(!/(s|feet)$/.test(m[2])); if (i) expect(size13(m[2]), s).toBeLessThan(size13(ms[i - 1][2])); });
+  return ms.reduce((t, m) => t + N(m[1]) * size13(m[2]), 0);
+};
+/** a mixed amount in simplest form: its smaller units make less than 1 of its bigger unit */
+const simplest13 = (s: string) => { const ms = [...s.matchAll(new RegExp(`(\\d[\\d,]*) (${UW13})\\b`, "g"))]; if (ms.length === 2) expect(N(ms[1][1]) * size13(ms[1][2]), s).toBeLessThan(size13(ms[0][2])); };
+/** "4 2/4", "3/4", "5" → its value */
+const fv13 = (s: string) => { const m = /^(?:(\d+) )?(\d+)\/(\d+)$/.exec(s); return m ? +(m[1] ?? 0) + +m[2] / +m[3] : N(s); };
+/** what each thing is about, in each system (Metric, US); null where only one system has it */
+const F13: [string, string | null, string | null][] = [
+  ["the length of a pencil", "18 centimeters", "7 inches"], ["the length of a crayon", "9 centimeters", "4 inches"], ["the height of a door", "2 meters", "7 feet"],
+  ["the length of a bike trail", "12 kilometers", "8 miles"], ["the length of a ladybug", "7 millimeters", null], ["the thickness of a coin", "2 millimeters", null],
+  ["the length of an ant", "4 millimeters", null], ["the length of a car", "4 meters", "15 feet"], ["the length of a soccer field", "100 meters", "100 yards"],
+  ["the length of a river", "400 kilometers", "250 miles"], ["the width of a book", "20 centimeters", "8 inches"], ["the height of a giraffe", "5 meters", "18 feet"],
+  ["how much water a bathtub holds", "150 liters", "40 gallons"], ["how much medicine a spoon holds", "5 milliliters", null], ["how much juice a glass holds", "250 milliliters", "8 fluid ounces"],
+  ["how much water a bottle holds", "500 milliliters", "16 fluid ounces"], ["how much water a fish tank holds", "40 liters", null], ["how much soup a pot holds", "4 liters", "4 quarts"],
+  ["the mass of an orange", "150 grams", null], ["the weight of an orange", null, "5 ounces"], ["the mass of a dog", "20 kilograms", null], ["the weight of a dog", null, "45 pounds"],
+  ["the mass of a watermelon", "5 kilograms", null], ["the weight of a watermelon", null, "10 pounds"], ["the mass of a strawberry", "15 grams", null], ["the weight of a strawberry", null, "1 ounce"],
+  ["the mass of a car", "1,500 kilograms", null], ["the weight of a car", null, "2 tons"], ["the mass of an elephant", "5,000 kilograms", null], ["the weight of an elephant", null, "6 tons"],
+  ["the mass of a bike", "12 kilograms", null], ["the weight of a bike", null, "25 pounds"], ["the mass of a pencil", "6 grams", null], ["the mass of a backpack", "4 kilograms", null], ["the weight of a backpack", null, "9 pounds"],
+];
+/** "1 ounce" or "7 ounces" → "ounces" */
+const plural13 = (e: string) => { const w = e.replace(/^[\d,]+ /, ""); return e.startsWith("1 ") ? (w === "inch" ? "inches" : w === "foot" ? "feet" : `${w}s`) : w; };
+const kind13 = (what: string) => (/^the (length|height|width|thickness)/.test(what) ? "L" : what.startsWith("how much") ? "V" : "W");
+function checkT13(q: Question): boolean | null {
+  const Q = q.question, p = q.pic as CountPic | undefined, opts = [q.answer, ...q.wrong.map((w) => w.option)];
+  const exactlyOne = (ok: (o: string) => boolean) => { expect(opts.filter(ok), Q).toEqual([q.answer]); return true; };
+  const isN = (n: number) => { expect(Number.isInteger(n) && n > 0, `${Q}: ${n}`).toBe(true); return exactlyOne((o) => isNum(o) && N(o) === n); };
+  const isF = (x: number) => exactlyOne((o) => Math.abs(fv13(o) - x) < 1e-9);
+  const isA = (x: number) => { simplest13(q.answer); return exactlyOne((o) => amt13(o) === x); };
+  const per = (x: number, u: string) => isN(x / size13(u));
+  const tab = () => { const t = tableOf(p), f = size13(t.head[0].toLowerCase()) / size13(t.head[1].toLowerCase()); expect(Number.isInteger(f), Q).toBe(true); return { t, f, ok: t.rows.filter(([l], i) => l !== "?" && i !== t.ask).every(([l, v]) => N(l) * f === v) }; };
+  // the system of a unit question: all its options are units (or amounts) of one system
+  const sysU = () => { const ss = new Set(opts.map((o) => unit13(o.replace(/^[\d,]+ /, ""))[1][0])); expect(ss.size, Q).toBe(1); return [...ss][0] === "m"; };
+  const fact = (what: string) => { const f = F13.find(([w]) => w === what); expect(f, `${Q}: ${what}`).toBeDefined(); const e = f![sysU() ? 1 : 2]; expect(e, Q).not.toBeNull(); return e!; };
+  // the estimate of a thing in the system of the question's units
+  const factIn = (what: string, metric: boolean) => { const f = F13.find(([w]) => w === what); expect(f, `${Q}: ${what}`).toBeDefined(); return f![metric ? 1 : 2]; };
+  const isMetric = (o: string) => unit13(o.replace(/^[\d,]+ /, ""))[1][0] === "m";
+  const shapeSide = () => { expect(p?.kind, Q).toBe("peri"); const ls = (p as Extract<CountPic, { kind: "peri" }>).labels.filter((l) => l && l !== "?"); expect(ls.length, Q).toBe(1); const [n, ab] = ls[0].split(" "); return { n: N(n), u: AB13[ab] }; };
+  const nums = (Q.replace(/\d+\/\d+/g, "").match(/\d[\d,]*/g) ?? []).map(N);
+  let m: RegExpExecArray | null;
+  const U = `(${UW13})`;
+  // ---- converting ----
+  if ((m = new RegExp(`^How many ${U} are in (\\d+)/(\\d+) of an? ${U}\\?$`).exec(Q))) return isN((+m[2] / +m[3]) * size13(m[4]) / size13(m[1]));
+  if ((m = new RegExp(`^(?:Use the table\\. )?How many ${U} are in (.+)\\?$`).exec(Q))) { if (Q.startsWith("Use")) expect(tab().ok, Q).toBe(true); return per(amt13(m[2]), m[1]); }
+  if ((m = /^Which is the same as (.+)\?$/.exec(Q))) { const x = amt13(m[1]); return exactlyOne((o) => amt13(o) === x); }
+  if ((m = /^Which (length|capacity|mass|weight) is the (greatest|least)\?$/.exec(Q))) {
+    const vs = opts.map(amt13), t = m[2] === "greatest" ? Math.max(...vs) : Math.min(...vs);
+    return exactlyOne((o) => amt13(o) === t);
+  }
+  if (Q === "Which comparison is true?") return exactlyOne((o) => { const k = /^(.+) ([<>=]) (.+)$/.exec(o)!; return cmp(amt13(k[1]), k[2], amt13(k[3])); });
+  if ((m = new RegExp(`^Write (.+) in ${U} and ${U}\\.$`).exec(Q))) { opts.forEach((o) => expect(o.match(/\d[\d,]*/g)?.length, Q).toBeLessThan(3)); return isA(amt13(m[1])); }
+  if ((m = new RegExp(`^How many more ${U} does (.+) need to make (.+)\\?$`).exec(Q))) return per(amt13(m[3]) - amt13(m[2]), m[1]);
+  if ((m = new RegExp(`^What is the difference between (.+) and (.+), in ${U}\\?$`).exec(Q))) return per(amt13(m[1]) - amt13(m[2]), m[3]);
+  // ---- tables ----
+  if ((m = new RegExp(`^The table shows ${U} and ${U}\\. What number goes in place of the question mark\\?$`).exec(Q))) { const { t, f, ok } = tab(); expect(ok, Q).toBe(true); expect([t.head[0].toLowerCase(), t.head[1].toLowerCase()], Q).toEqual([m[1], m[2]]); return isN(N(t.rows[t.ask!][0]) * f); }
+  if ((m = new RegExp(`^The table shows ${U} and ${U}\\. What number of ${U} goes in place of the question mark\\?$`).exec(Q))) { const { t, f, ok } = tab(); expect(ok, Q).toBe(true); const r = t.rows.filter(([l]) => l === "?"); expect(r.length, Q).toBe(1); return isN(r[0][1] / f); }
+  if ((m = new RegExp(`^The table shows ${U} and ${U}\\. One number of ${U} in the table is wrong\\. Which number is it\\?$`).exec(Q))) {
+    const { t, f } = tab(), bad = t.rows.filter(([l, v]) => N(l) * f !== v); expect(bad.length, Q).toBe(1); opts.forEach((o) => expect(t.rows.map(([, v]) => v), Q).toContain(N(o))); return isN(bad[0][1]);
+  }
+  if ((m = new RegExp(`^Which rule changes the ${U} into the ${U}\\?$`).exec(Q))) {
+    const { t, ok } = tab(); expect(ok, Q).toBe(true);
+    return exactlyOne((o) => { const [op, k] = [o[0], N(o.slice(2))]; return t.rows.every(([l, v]) => (op === "×" ? N(l) * k : op === "+" ? N(l) + k : N(l) / k) === v); });
+  }
+  // ---- the right unit ----
+  if ((m = /^Which unit (?:would you use|is best) to measure (.+)\?$/.exec(Q))) { const e = fact(m[1]); return exactlyOne((o) => o === plural13(e)); }
+  if ((m = /^(?:A|An|The) ([\w ]+?) (is about|holds about|has a mass of about|weighs about) ([\d,]+) ___(.*)\. Which unit makes sense\?$/.exec(Q))) {
+    const k = m[2] === "holds about" ? "V" : m[2].startsWith("is") ? "L" : "W", noun = m[1].split(" ").pop()!, metric = sysU();
+    const f = F13.filter(([w, a, b]) => kind13(w) === k && new RegExp(`\\b${noun}\\b`).test(w) && (metric ? a : b)); expect(f.length, Q).toBe(1);
+    const [n, ...u] = (metric ? f[0][1] : f[0][2])!.split(" "); expect(N(n), Q).toBe(N(m[3]));
+    return exactlyOne((o) => o === plural13(`${n} ${u.join(" ")}`));
+  }
+  if ((m = /^Which is the best estimate for (.+)\?$/.exec(Q))) { const e = fact(m[1]); return exactlyOne((o) => o === e); }
+  if ((m = /^Which is about (.+)\?$/.exec(Q))) { const x = m[1], metric = isMetric(x); return exactlyOne((o) => factIn(o, metric) === x); }
+  // ---- rectangles ----
+  if ((m = new RegExp(`^The area of the rectangle is ([\\d,]+) square ${U}\\. What is the length of the missing side, in ${U}\\?$`).exec(Q))) { const s = shapeSide(); expect(unit13(m[2])[0], Q).toBe(size13(s.u)); return isN(N(m[1]) / s.n); }
+  if ((m = new RegExp(`^The perimeter of the rectangle is ([\\d,]+) ${U}\\. What is the length of the missing side, in ${U}\\?$`).exec(Q))) { const s = shapeSide(); expect(size13(m[2]), Q).toBe(size13(s.u)); return isN((N(m[1]) - 2 * s.n) / 2); }
+  if ((m = new RegExp(`^A square has a perimeter of ([\\d,]+) ${U}\\. How long is each side, in ${U}\\?$`).exec(Q))) return isN(N(m[1]) / 4);
+  if ((m = new RegExp(`^The area of the rectangle is ([\\d,]+) square ${U}\\. What is its perimeter, in ${U}\\?$`).exec(Q))) { const s = shapeSide(); expect(size13(m[2]), Q).toBe(size13(s.u)); return isN(2 * (s.n + N(m[1]) / s.n)); }
+  if ((m = new RegExp(`^The perimeter of the rectangle is ([\\d,]+) ${U}\\. What is its area, in square ${U}\\?$`).exec(Q))) { const s = shapeSide(); expect(size13(m[2]), Q).toBe(size13(s.u)); return isN(s.n * (N(m[1]) / 2 - s.n)); }
+  if (/^\w+'s \w+ has an area of [\d,]+ square \w+\. It is \d+ \w+ wide\. How long is it, in \w+\?$/.test(Q)) return isN(nums[0] / nums[1]);
+  if (/^\w+ puts a border around a rectangular \w+\. The border is \d+ \w+ long\. The \w+ is \d+ \w+ long\. How wide is it, in \w+\?$/.test(Q)) return isN((nums[0] - 2 * nums[1]) / 2);
+  if (/^\w+ puts a border around a square \w+\. The border is \d+ \w+ long\. How long is each side of the \w+, in \w+\?$/.test(Q)) return isN(nums[0] / 4);
+  if (/^A rectangular \w+ has an area of [\d,]+ square \w+\. One side is \d+ \w+ long\. How long is a border all the way around it, in \w+\?$/.test(Q)) return isN(2 * (nums[1] + nums[0] / nums[1]));
+  if (/^A rectangular \w+ has a perimeter of \d+ \w+\. It is \d+ \w+ long\. What is its area, in square \w+\?$/.test(Q)) return isN(nums[1] * (nums[0] / 2 - nums[1]));
+  if ((m = /^(\w+)'s (\w+) is \d+ \w+ by \d+ \w+\. (\w+)'s \2 has the same area\. It is \d+ \w+ wide\. How long is \3's \2, in \w+\?$/.exec(Q))) { expect(m[1], Q).not.toBe(m[3]); return isN((nums[0] * nums[1]) / nums[2]); }
+  // ---- stories in one unit ----
+  if (/^\w+ has \d+ ribbons\. Each ribbon is \d+ \w+ long\. \w+ uses [\d,]+ \w+ of ribbon\. How many \w+ of ribbon are left\?$/.test(Q)) return isN(nums[0] * nums[1] - nums[2]);
+  if (/^A jug holds [\d,]+ [\w ]+ of water\. \w+ fills \d+ glasses with \d+ [\w ]+ each\. How many [\w ]+ are left in the jug\?$/.test(Q)) return isN(nums[0] - nums[1] * nums[2]);
+  if (/^A box holds \d+ jars of jam\. Each jar (has a mass of|weighs) \d+ \w+\. The empty box (has a mass of|weighs) \d+ \w+\. What is the (mass|weight) of the box with the jars, in \w+\?$/.test(Q)) return isN(nums[0] * nums[1] + nums[2]);
+  if ((m = /^(\w+) runs \d+ laps of \d+ \w+\. (\w+) runs \d+ laps of \d+ \w+\. How many more \w+ does \1 run than \2\?$/.exec(Q))) return isN(nums[0] * nums[1] - nums[2] * nums[3]);
+  if (/^\w+ buys \d+ bags of flour of \d+ \w+ each and \d+ bags of \d+ \w+ each\. \w+ uses [\d,]+ \w+\. How many \w+ of flour are left\?$/.test(Q)) return isN(nums[0] * nums[1] + nums[2] * nums[3] - nums[4]);
+  if (/^\w+ has [\d,]+ \w+ of rope\. \w+ cuts \d+ pieces of \d+ \w+ and shares the rest equally among \d+ friends\. How many \w+ does each friend get\?$/.test(Q)) return isN((nums[0] - nums[1] * nums[2]) / nums[3]);
+  // ---- fractions ----
+  const fr = [...Q.matchAll(/(?:(\d+) )?(\d+)\/(\d+)/g)].map((x) => fv13(x[0]));
+  if (/^Each (piece of ribbon is \d+\/\d+ (yard|meter) long\. How long are \d+ pieces, in \w+|jar holds \d+\/\d+ liter of juice\. How many liters do \d+ jars hold|muffin needs \d+\/\d+ cup of milk\. How many cups of milk do \d+ muffins need)\?$/.test(Q)) return isF(fr[0] * nums[0]);
+  if (/^\w+ walks [\d /]+ \w+ on Monday and [\d /]+ \w+ on Tuesday\. How far does \w+ walk in all, in \w+\?$/.test(Q)) return isF(fr[0] + fr[1]);
+  if (/^A rope is [\d /]+ \w+ long\. \w+ cuts off [\d /]+ \w+\. How long is the rope now, in \w+\?$/.test(Q)) return isF(fr[0] - fr[1]);
+  if ((m = new RegExp(`^(\\w+) has (\\d+)/(\\d+) of an? ${U} of \\w+\\. (\\w+) has ([\\d,]+) ${U}\\. How many more ${U} does \\1 have than \\5\\?$`).exec(Q))) return per((+m[2] / +m[3]) * size13(m[4]) - N(m[6]) * size13(m[7]), m[8]);
+  if ((m = new RegExp(`^A recipe uses (\\d+)/(\\d+) ${U} of (\\w+) for each cake\\. How many ${U} of \\4 are needed for (\\d+) cakes\\?$`).exec(Q))) return per((+m[1] / +m[2]) * size13(m[3]) * +m[6], m[5]);
+  // ---- with conversions ----
+  if ((m = /^\w+ pours (.+) of juice into glasses\. Each glass holds (.+)\. How many glasses does \w+ fill\?$/.exec(Q))) return isN(amt13(m[1]) / amt13(m[2]));
+  if ((m = new RegExp(`^(\\w+) ran (.+)\\. (\\w+) ran (.+)\\. How many more ${U} did \\1 run than \\3\\?$`).exec(Q))) return per(amt13(m[2]) - amt13(m[4]), m[5]);
+  if ((m = /^Two (boards|bags of sand|jugs of water): one is (.+) and the other is (.+)\. What is the total\?$/.exec(Q))) return isA(amt13(m[2]) + amt13(m[3]));
+  if ((m = /^(?:A ribbon is (.+) long\. \w+ cuts off|A bag holds (.+) of rice\. \w+ uses|A tank holds (.+) of water\. \w+ uses) (.+)\. How much is left\?$/.exec(Q))) return isA(amt13(m[1] ?? m[2] ?? m[3]) - amt13(m[4]));
+  if ((m = new RegExp(`^\\w+ has (.+) of rice\\. \\w+ fills (\\d+) bags with (.+) each\\. How many ${U} of rice are left\\?$`).exec(Q))) return per(amt13(m[1]) - +m[2] * amt13(m[3]), m[4]);
+  if ((m = new RegExp(`^A (rope|board) is (.+) long\\. \\w+ cuts it into (\\d+) equal pieces\\. How many ${U} long is each piece\\?$`).exec(Q))) return per(amt13(m[2]) / +m[3], m[4]);
+  return null;
+}
+
 /** Every Grade 4 question, worked out again by its Topic's checker. */
 function checkG4(q: Question, id: string): boolean {
   if (id.startsWith("g4-1.")) { const t1 = checkT1(q); expect(t1, `a Topic 1 question this test does not know: ${q.question}`).not.toBeNull(); return t1!; }
@@ -1419,6 +1544,7 @@ function checkG4(q: Question, id: string): boolean {
   if (id.startsWith("g4-10.")) { const t10 = checkT10(q); expect(t10, `a Topic 10 question this test does not know: ${q.question}`).not.toBeNull(); return t10!; }
   if (id.startsWith("g4-11.")) { const t11 = checkT11(q); expect(t11, `a Topic 11 question this test does not know: ${q.question}`).not.toBeNull(); return t11!; }
   if (id.startsWith("g4-12.")) { const t12 = checkT12(q); expect(t12, `a Topic 12 question this test does not know: ${q.question}`).not.toBeNull(); return t12!; }
+  if (id.startsWith("g4-13.")) { const t13 = checkT13(q); expect(t13, `a Topic 13 question this test does not know: ${q.question}`).not.toBeNull(); return t13!; }
   return false;
 }
 

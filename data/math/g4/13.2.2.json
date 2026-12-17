@@ -1,0 +1,617 @@
+{
+  "id": "g4-13.2.2",
+  "number": "13.2.2",
+  "name": "Conversion tables: customary units of volume",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Conversion tables of capacity",
+      "text": "1 liter = 1,000 milliliters. A conversion table lists liters beside the same amounts in milliliters: 100, 200 and 300 liters are 100,000, 200,000 and 300,000 milliliters. The rule is \"× 1,000\": each number of milliliters is its liters times 1,000, even when rows skip. A missing milliliter number: multiply. A missing liter number: find how many groups of 1,000 make it (÷ 1,000). Past the table, use the rule: 50 liters = 50,000 milliliters; add any leftover milliliters. A number that breaks the rule is wrong."
+    },
+    {
+      "heading": "Example",
+      "text": "50 liters 300 milliliters = 50,300 milliliters."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The table shows liters and milliliters. What number goes in place of the question mark?",
+          "answer": "7,000",
+          "wrong": [
+            {
+              "option": "1,007",
+              "text": "Multiply by the rule; do not add. Each row is the liters times 1,000: 7 × 1,000 = 7,000."
+            },
+            {
+              "option": "700",
+              "text": "There are 1,000 milliliters in 1 liter, not 100. Each row is the liters times 1,000: 7 × 1,000 = 7,000."
+            },
+            {
+              "option": "8,000",
+              "text": "That is 1,000 too much. Each row is the liters times 1,000: 7 × 1,000 = 7,000."
+            }
+          ],
+          "right": "7,000. Each row is the liters times 1,000: 7 × 1,000 = 7,000.",
+          "shuffle": true,
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Liters",
+              "Milliliters"
+            ],
+            "rows": [
+              [
+                "5",
+                5000
+              ],
+              [
+                "6",
+                6000
+              ],
+              [
+                "7",
+                7000
+              ],
+              [
+                "8",
+                8000
+              ]
+            ],
+            "ask": 2,
+            "comma": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use the table. How many milliliters are in 13 liters?",
+          "answer": "13,000",
+          "wrong": [
+            {
+              "option": "4,009",
+              "text": "Each liter past 4 adds 1,000, not 1. The rule is × 1,000: 13 × 1,000 = 13,000."
+            },
+            {
+              "option": "1,300",
+              "text": "There are 1,000 milliliters in 1 liter, not 100. The rule is × 1,000: 13 × 1,000 = 13,000."
+            },
+            {
+              "option": "1,013",
+              "text": "Multiply; do not add. The rule is × 1,000: 13 × 1,000 = 13,000."
+            }
+          ],
+          "right": "13,000. The rule is × 1,000: 13 × 1,000 = 13,000.",
+          "shuffle": true,
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Liters",
+              "Milliliters"
+            ],
+            "rows": [
+              [
+                "1",
+                1000
+              ],
+              [
+                "2",
+                2000
+              ],
+              [
+                "3",
+                3000
+              ],
+              [
+                "4",
+                4000
+              ]
+            ],
+            "comma": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The table shows liters and milliliters. What number of liters goes in place of the question mark?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "That is 1 too little. 3,000 ÷ 1,000 = 3, because 3 × 1,000 = 3,000."
+            },
+            {
+              "option": "30",
+              "text": "There are 1,000 milliliters in 1 liter, not 100. 3,000 ÷ 1,000 = 3, because 3 × 1,000 = 3,000."
+            },
+            {
+              "option": "4",
+              "text": "The rows do not always go up by 1; use the rule. 3,000 ÷ 1,000 = 3, because 3 × 1,000 = 3,000."
+            }
+          ],
+          "right": "3. 3,000 ÷ 1,000 = 3, because 3 × 1,000 = 3,000.",
+          "shuffle": true,
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Liters",
+              "Milliliters"
+            ],
+            "rows": [
+              [
+                "2",
+                2000
+              ],
+              [
+                "?",
+                3000
+              ],
+              [
+                "4",
+                4000
+              ],
+              [
+                "5",
+                5000
+              ]
+            ],
+            "comma": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which rule changes the liters into the milliliters?",
+          "answer": "× 1,000",
+          "wrong": [
+            {
+              "option": "× 100",
+              "text": "There are 1,000 milliliters in 1 liter, not 100. Each number of milliliters is the number of liters times 1,000."
+            },
+            {
+              "option": "+ 1,998",
+              "text": "That works for the first row only. Each number of milliliters is the number of liters times 1,000."
+            },
+            {
+              "option": "÷ 1,000",
+              "text": "That changes milliliters into liters. Each number of milliliters is the number of liters times 1,000."
+            }
+          ],
+          "right": "× 1,000. Each number of milliliters is the number of liters times 1,000.",
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Liters",
+              "Milliliters"
+            ],
+            "rows": [
+              [
+                "2",
+                2000
+              ],
+              [
+                "3",
+                3000
+              ],
+              [
+                "4",
+                4000
+              ],
+              [
+                "5",
+                5000
+              ]
+            ],
+            "comma": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Use the table. How many milliliters are in 10 liters 910 milliliters?",
+          "answer": "10,910",
+          "wrong": [
+            {
+              "option": "10,911",
+              "text": "That is 1 too much. 10 × 1,000 = 10,000, and 10,000 + 910 = 10,910."
+            },
+            {
+              "option": "10,912",
+              "text": "That is 2 too much. 10 × 1,000 = 10,000, and 10,000 + 910 = 10,910."
+            },
+            {
+              "option": "10,913",
+              "text": "That is 3 too much. 10 × 1,000 = 10,000, and 10,000 + 910 = 10,910."
+            }
+          ],
+          "right": "10,910. 10 × 1,000 = 10,000, and 10,000 + 910 = 10,910.",
+          "shuffle": true,
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Liters",
+              "Milliliters"
+            ],
+            "rows": [
+              [
+                "1",
+                1000
+              ],
+              [
+                "2",
+                2000
+              ],
+              [
+                "3",
+                3000
+              ],
+              [
+                "4",
+                4000
+              ]
+            ],
+            "comma": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The table shows liters and milliliters. One number of milliliters in the table is wrong. Which number is it?",
+          "answer": "1,100",
+          "wrong": [
+            {
+              "option": "3,000",
+              "text": "3,000 is right: 3 × 1,000 = 3,000. 1 × 1,000 = 1,000, not 1,100."
+            },
+            {
+              "option": "5,000",
+              "text": "5,000 is right: 5 × 1,000 = 5,000. 1 × 1,000 = 1,000, not 1,100."
+            },
+            {
+              "option": "7,000",
+              "text": "7,000 is right: 7 × 1,000 = 7,000. 1 × 1,000 = 1,000, not 1,100."
+            }
+          ],
+          "right": "1,100. 1 × 1,000 = 1,000, not 1,100.",
+          "shuffle": true,
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Liters",
+              "Milliliters"
+            ],
+            "rows": [
+              [
+                "1",
+                1100
+              ],
+              [
+                "3",
+                3000
+              ],
+              [
+                "5",
+                5000
+              ],
+              [
+                "7",
+                7000
+              ]
+            ],
+            "comma": true
+          }
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Conversion tables of capacity",
+        "text": "1 cup = 8 fluid ounces, 1 pint = 2 cups, 1 quart = 2 pints, 1 gallon = 4 quarts. A conversion table lists gallons beside the same amounts in quarts: 100, 200 and 300 gallons are 400, 800 and 1,200 quarts. The rule is \"× 4\": each number of quarts is its gallons times 4, even when rows skip. A missing quart number: multiply. A missing gallon number: find how many groups of 4 make it (÷ 4). Past the table, use the rule: 60 gallons = 240 quarts; add any leftover quarts. A number that breaks the rule is wrong."
+      },
+      {
+        "heading": "Example",
+        "text": "60 gallons 3 quarts = 243 quarts."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The table shows gallons and pints. What number goes in place of the question mark?",
+            "answer": "32",
+            "wrong": [
+              {
+                "option": "64",
+                "text": "There are 8 pints in 1 gallon, not 16. Each row is the gallons times 8: 4 × 8 = 32."
+              },
+              {
+                "option": "40",
+                "text": "That is 8 too much. Each row is the gallons times 8: 4 × 8 = 32."
+              },
+              {
+                "option": "48",
+                "text": "That is 16 too much. Each row is the gallons times 8: 4 × 8 = 32."
+              }
+            ],
+            "right": "32. Each row is the gallons times 8: 4 × 8 = 32.",
+            "shuffle": true,
+            "pic": {
+              "kind": "table",
+              "head": [
+                "Gallons",
+                "Pints"
+              ],
+              "rows": [
+                [
+                  "3",
+                  24
+                ],
+                [
+                  "4",
+                  32
+                ],
+                [
+                  "5",
+                  40
+                ],
+                [
+                  "6",
+                  48
+                ]
+              ],
+              "ask": 1,
+              "comma": true
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Use the table. How many pints are in 13 quarts?",
+            "answer": "26",
+            "wrong": [
+              {
+                "option": "17",
+                "text": "Each quart past 4 adds 2, not 1. The rule is × 2: 13 × 2 = 26."
+              },
+              {
+                "option": "15",
+                "text": "Multiply; do not add. The rule is × 2: 13 × 2 = 26."
+              },
+              {
+                "option": "52",
+                "text": "There are 2 pints in 1 quart, not 4. The rule is × 2: 13 × 2 = 26."
+              }
+            ],
+            "right": "26. The rule is × 2: 13 × 2 = 26.",
+            "shuffle": true,
+            "pic": {
+              "kind": "table",
+              "head": [
+                "Quarts",
+                "Pints"
+              ],
+              "rows": [
+                [
+                  "1",
+                  2
+                ],
+                [
+                  "2",
+                  4
+                ],
+                [
+                  "3",
+                  6
+                ],
+                [
+                  "4",
+                  8
+                ]
+              ],
+              "comma": true
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The table shows quarts and pints. What number of quarts goes in place of the question mark?",
+            "answer": "7",
+            "wrong": [
+              {
+                "option": "6",
+                "text": "That is 1 too little. 14 ÷ 2 = 7, because 7 × 2 = 14."
+              },
+              {
+                "option": "5",
+                "text": "That is 2 too little. 14 ÷ 2 = 7, because 7 × 2 = 14."
+              },
+              {
+                "option": "4",
+                "text": "That is 3 too little. 14 ÷ 2 = 7, because 7 × 2 = 14."
+              }
+            ],
+            "right": "7. 14 ÷ 2 = 7, because 7 × 2 = 14.",
+            "shuffle": true,
+            "pic": {
+              "kind": "table",
+              "head": [
+                "Quarts",
+                "Pints"
+              ],
+              "rows": [
+                [
+                  "4",
+                  8
+                ],
+                [
+                  "5",
+                  10
+                ],
+                [
+                  "6",
+                  12
+                ],
+                [
+                  "?",
+                  14
+                ]
+              ],
+              "comma": true
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Which rule changes the gallons into the quarts?",
+            "answer": "× 4",
+            "wrong": [
+              {
+                "option": "÷ 4",
+                "text": "That changes quarts into gallons. Each number of quarts is the number of gallons times 4."
+              },
+              {
+                "option": "+ 15",
+                "text": "That works for the first row only. Each number of quarts is the number of gallons times 4."
+              },
+              {
+                "option": "× 2",
+                "text": "There are 4 quarts in 1 gallon, not 2. Each number of quarts is the number of gallons times 4."
+              }
+            ],
+            "right": "× 4. Each number of quarts is the number of gallons times 4.",
+            "pic": {
+              "kind": "table",
+              "head": [
+                "Gallons",
+                "Quarts"
+              ],
+              "rows": [
+                [
+                  "5",
+                  20
+                ],
+                [
+                  "6",
+                  24
+                ],
+                [
+                  "7",
+                  28
+                ],
+                [
+                  "8",
+                  32
+                ]
+              ],
+              "comma": true
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Use the table. How many cups are in 5 pints 1 cup?",
+            "answer": "11",
+            "wrong": [
+              {
+                "option": "10",
+                "text": "Add the 1 cup too. 5 × 2 = 10, and 10 + 1 = 11."
+              },
+              {
+                "option": "9",
+                "text": "That is 4 pints 1 cup. 5 × 2 = 10, and 10 + 1 = 11."
+              },
+              {
+                "option": "21",
+                "text": "There are 2 cups in 1 pint, not 4. 5 × 2 = 10, and 10 + 1 = 11."
+              }
+            ],
+            "right": "11. 5 × 2 = 10, and 10 + 1 = 11.",
+            "shuffle": true,
+            "pic": {
+              "kind": "table",
+              "head": [
+                "Pints",
+                "Cups"
+              ],
+              "rows": [
+                [
+                  "1",
+                  2
+                ],
+                [
+                  "2",
+                  4
+                ],
+                [
+                  "3",
+                  6
+                ],
+                [
+                  "4",
+                  8
+                ]
+              ],
+              "comma": true
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The table shows quarts and pints. One number of pints in the table is wrong. Which number is it?",
+            "answer": "23",
+            "wrong": [
+              {
+                "option": "6",
+                "text": "6 is right: 3 × 2 = 6. 12 × 2 = 24, not 23."
+              },
+              {
+                "option": "12",
+                "text": "12 is right: 6 × 2 = 12. 12 × 2 = 24, not 23."
+              },
+              {
+                "option": "18",
+                "text": "18 is right: 9 × 2 = 18. 12 × 2 = 24, not 23."
+              }
+            ],
+            "right": "23. 12 × 2 = 24, not 23.",
+            "shuffle": true,
+            "pic": {
+              "kind": "table",
+              "head": [
+                "Quarts",
+                "Pints"
+              ],
+              "rows": [
+                [
+                  "3",
+                  6
+                ],
+                [
+                  "6",
+                  12
+                ],
+                [
+                  "9",
+                  18
+                ],
+                [
+                  "12",
+                  23
+                ]
+              ],
+              "comma": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

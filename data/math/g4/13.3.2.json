@@ -1,0 +1,617 @@
+{
+  "id": "g4-13.3.2",
+  "number": "13.3.2",
+  "name": "Conversion tables: customary units of weight",
+  "description": "Grade 4 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with fixed Grade 4 story sentences where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g4/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g4/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Conversion tables of mass",
+      "text": "1 kilogram = 1,000 grams. A conversion table lists kilograms beside the same amounts in grams: 100, 200 and 300 kilograms are 100,000, 200,000 and 300,000 grams. The rule is \"× 1,000\": each number of grams is its kilograms times 1,000, even when rows skip. A missing gram number: multiply. A missing kilogram number: find how many groups of 1,000 make it (÷ 1,000). Past the table, use the rule: 50 kilograms = 50,000 grams; add any leftover grams. A number that breaks the rule is wrong."
+    },
+    {
+      "heading": "Example",
+      "text": "50 kilograms 300 grams = 50,300 grams."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The table shows kilograms and grams. What number goes in place of the question mark?",
+          "answer": "4,000",
+          "wrong": [
+            {
+              "option": "1,004",
+              "text": "Multiply by the rule; do not add. Each row is the kilograms times 1,000: 4 × 1,000 = 4,000."
+            },
+            {
+              "option": "400",
+              "text": "There are 1,000 grams in 1 kilogram, not 100. Each row is the kilograms times 1,000: 4 × 1,000 = 4,000."
+            },
+            {
+              "option": "3,001",
+              "text": "The grams grow by 1,000 from row to row, not by 1. Each row is the kilograms times 1,000: 4 × 1,000 = 4,000."
+            }
+          ],
+          "right": "4,000. Each row is the kilograms times 1,000: 4 × 1,000 = 4,000.",
+          "shuffle": true,
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Kilograms",
+              "Grams"
+            ],
+            "rows": [
+              [
+                "3",
+                3000
+              ],
+              [
+                "4",
+                4000
+              ],
+              [
+                "5",
+                5000
+              ],
+              [
+                "6",
+                6000
+              ]
+            ],
+            "ask": 1,
+            "comma": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use the table. How many grams are in 11 kilograms?",
+          "answer": "11,000",
+          "wrong": [
+            {
+              "option": "4,007",
+              "text": "Each kilogram past 4 adds 1,000, not 1. The rule is × 1,000: 11 × 1,000 = 11,000."
+            },
+            {
+              "option": "1,100",
+              "text": "There are 1,000 grams in 1 kilogram, not 100. The rule is × 1,000: 11 × 1,000 = 11,000."
+            },
+            {
+              "option": "1,011",
+              "text": "Multiply; do not add. The rule is × 1,000: 11 × 1,000 = 11,000."
+            }
+          ],
+          "right": "11,000. The rule is × 1,000: 11 × 1,000 = 11,000.",
+          "shuffle": true,
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Kilograms",
+              "Grams"
+            ],
+            "rows": [
+              [
+                "1",
+                1000
+              ],
+              [
+                "2",
+                2000
+              ],
+              [
+                "3",
+                3000
+              ],
+              [
+                "4",
+                4000
+              ]
+            ],
+            "comma": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The table shows kilograms and grams. What number of kilograms goes in place of the question mark?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "That is 1 too little. 3,000 ÷ 1,000 = 3, because 3 × 1,000 = 3,000."
+            },
+            {
+              "option": "1",
+              "text": "That is 2 too little. 3,000 ÷ 1,000 = 3, because 3 × 1,000 = 3,000."
+            },
+            {
+              "option": "30",
+              "text": "There are 1,000 grams in 1 kilogram, not 100. 3,000 ÷ 1,000 = 3, because 3 × 1,000 = 3,000."
+            }
+          ],
+          "right": "3. 3,000 ÷ 1,000 = 3, because 3 × 1,000 = 3,000.",
+          "shuffle": true,
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Kilograms",
+              "Grams"
+            ],
+            "rows": [
+              [
+                "2",
+                2000
+              ],
+              [
+                "?",
+                3000
+              ],
+              [
+                "4",
+                4000
+              ],
+              [
+                "5",
+                5000
+              ]
+            ],
+            "comma": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which rule changes the kilograms into the grams?",
+          "answer": "× 1,000",
+          "wrong": [
+            {
+              "option": "÷ 1,000",
+              "text": "That changes grams into kilograms. Each number of grams is the number of kilograms times 1,000."
+            },
+            {
+              "option": "× 100",
+              "text": "There are 1,000 grams in 1 kilogram, not 100. Each number of grams is the number of kilograms times 1,000."
+            },
+            {
+              "option": "+ 5,994",
+              "text": "That works for the first row only. Each number of grams is the number of kilograms times 1,000."
+            }
+          ],
+          "right": "× 1,000. Each number of grams is the number of kilograms times 1,000.",
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Kilograms",
+              "Grams"
+            ],
+            "rows": [
+              [
+                "6",
+                6000
+              ],
+              [
+                "7",
+                7000
+              ],
+              [
+                "8",
+                8000
+              ],
+              [
+                "9",
+                9000
+              ]
+            ],
+            "comma": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Use the table. How many grams are in 5 kilograms 992 grams?",
+          "answer": "5,992",
+          "wrong": [
+            {
+              "option": "5,000",
+              "text": "Add the 992 grams too. 5 × 1,000 = 5,000, and 5,000 + 992 = 5,992."
+            },
+            {
+              "option": "1,492",
+              "text": "There are 1,000 grams in 1 kilogram, not 100. 5 × 1,000 = 5,000, and 5,000 + 992 = 5,992."
+            },
+            {
+              "option": "5,993",
+              "text": "That is 1 too much. 5 × 1,000 = 5,000, and 5,000 + 992 = 5,992."
+            }
+          ],
+          "right": "5,992. 5 × 1,000 = 5,000, and 5,000 + 992 = 5,992.",
+          "shuffle": true,
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Kilograms",
+              "Grams"
+            ],
+            "rows": [
+              [
+                "1",
+                1000
+              ],
+              [
+                "2",
+                2000
+              ],
+              [
+                "3",
+                3000
+              ],
+              [
+                "4",
+                4000
+              ]
+            ],
+            "comma": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The table shows kilograms and grams. One number of grams in the table is wrong. Which number is it?",
+          "answer": "1,100",
+          "wrong": [
+            {
+              "option": "6,000",
+              "text": "6,000 is right: 6 × 1,000 = 6,000. 1 × 1,000 = 1,000, not 1,100."
+            },
+            {
+              "option": "11,000",
+              "text": "11,000 is right: 11 × 1,000 = 11,000. 1 × 1,000 = 1,000, not 1,100."
+            },
+            {
+              "option": "16,000",
+              "text": "16,000 is right: 16 × 1,000 = 16,000. 1 × 1,000 = 1,000, not 1,100."
+            }
+          ],
+          "right": "1,100. 1 × 1,000 = 1,000, not 1,100.",
+          "shuffle": true,
+          "pic": {
+            "kind": "table",
+            "head": [
+              "Kilograms",
+              "Grams"
+            ],
+            "rows": [
+              [
+                "1",
+                1100
+              ],
+              [
+                "6",
+                6000
+              ],
+              [
+                "11",
+                11000
+              ],
+              [
+                "16",
+                16000
+              ]
+            ],
+            "comma": true
+          }
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Conversion tables of weight",
+        "text": "1 pound = 16 ounces, 1 ton = 2,000 pounds. A conversion table lists pounds beside the same amounts in ounces: 100, 200 and 300 pounds are 1,600, 3,200 and 4,800 ounces. The rule is \"× 16\": each number of ounces is its pounds times 16, even when rows skip. A missing ounce number: multiply. A missing pound number: find how many groups of 16 make it (÷ 16). Past the table, use the rule: 40 pounds = 640 ounces; add any leftover ounces. A number that breaks the rule is wrong."
+      },
+      {
+        "heading": "Example",
+        "text": "40 pounds 9 ounces = 649 ounces."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The table shows pounds and ounces. What number goes in place of the question mark?",
+            "answer": "32",
+            "wrong": [
+              {
+                "option": "18",
+                "text": "Multiply by the rule; do not add. Each row is the pounds times 16: 2 × 16 = 32."
+              },
+              {
+                "option": "16",
+                "text": "There are 16 ounces in 1 pound, not 8. Each row is the pounds times 16: 2 × 16 = 32."
+              },
+              {
+                "option": "48",
+                "text": "That is 16 too much. Each row is the pounds times 16: 2 × 16 = 32."
+              }
+            ],
+            "right": "32. Each row is the pounds times 16: 2 × 16 = 32.",
+            "shuffle": true,
+            "pic": {
+              "kind": "table",
+              "head": [
+                "Pounds",
+                "Ounces"
+              ],
+              "rows": [
+                [
+                  "1",
+                  16
+                ],
+                [
+                  "2",
+                  32
+                ],
+                [
+                  "3",
+                  48
+                ],
+                [
+                  "4",
+                  64
+                ]
+              ],
+              "ask": 1,
+              "comma": true
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Use the table. How many pounds are in 11 tons?",
+            "answer": "22,000",
+            "wrong": [
+              {
+                "option": "8,007",
+                "text": "Each ton past 4 adds 2,000, not 1. The rule is × 2,000: 11 × 2,000 = 22,000."
+              },
+              {
+                "option": "11,000",
+                "text": "There are 2,000 pounds in 1 ton, not 1,000. The rule is × 2,000: 11 × 2,000 = 22,000."
+              },
+              {
+                "option": "2,011",
+                "text": "Multiply; do not add. The rule is × 2,000: 11 × 2,000 = 22,000."
+              }
+            ],
+            "right": "22,000. The rule is × 2,000: 11 × 2,000 = 22,000.",
+            "shuffle": true,
+            "pic": {
+              "kind": "table",
+              "head": [
+                "Tons",
+                "Pounds"
+              ],
+              "rows": [
+                [
+                  "1",
+                  2000
+                ],
+                [
+                  "2",
+                  4000
+                ],
+                [
+                  "3",
+                  6000
+                ],
+                [
+                  "4",
+                  8000
+                ]
+              ],
+              "comma": true
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The table shows pounds and ounces. What number of pounds goes in place of the question mark?",
+            "answer": "4",
+            "wrong": [
+              {
+                "option": "8",
+                "text": "There are 16 ounces in 1 pound, not 8. 64 ÷ 16 = 4, because 4 × 16 = 64."
+              },
+              {
+                "option": "5",
+                "text": "The rows do not always go up by 1; use the rule. 64 ÷ 16 = 4, because 4 × 16 = 64."
+              },
+              {
+                "option": "6",
+                "text": "That is 2 too much. 64 ÷ 16 = 4, because 4 × 16 = 64."
+              }
+            ],
+            "right": "4. 64 ÷ 16 = 4, because 4 × 16 = 64.",
+            "shuffle": true,
+            "pic": {
+              "kind": "table",
+              "head": [
+                "Pounds",
+                "Ounces"
+              ],
+              "rows": [
+                [
+                  "1",
+                  16
+                ],
+                [
+                  "2",
+                  32
+                ],
+                [
+                  "3",
+                  48
+                ],
+                [
+                  "?",
+                  64
+                ]
+              ],
+              "comma": true
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Which rule changes the tons into the pounds?",
+            "answer": "× 2,000",
+            "wrong": [
+              {
+                "option": "÷ 2,000",
+                "text": "That changes pounds into tons. Each number of pounds is the number of tons times 2,000."
+              },
+              {
+                "option": "× 1,000",
+                "text": "There are 2,000 pounds in 1 ton, not 1,000. Each number of pounds is the number of tons times 2,000."
+              },
+              {
+                "option": "+ 11,994",
+                "text": "That works for the first row only. Each number of pounds is the number of tons times 2,000."
+              }
+            ],
+            "right": "× 2,000. Each number of pounds is the number of tons times 2,000.",
+            "pic": {
+              "kind": "table",
+              "head": [
+                "Tons",
+                "Pounds"
+              ],
+              "rows": [
+                [
+                  "6",
+                  12000
+                ],
+                [
+                  "7",
+                  14000
+                ],
+                [
+                  "8",
+                  16000
+                ],
+                [
+                  "9",
+                  18000
+                ]
+              ],
+              "comma": true
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Use the table. How many pounds are in 8 tons 57 pounds?",
+            "answer": "16,057",
+            "wrong": [
+              {
+                "option": "16,000",
+                "text": "Add the 57 pounds too. 8 × 2,000 = 16,000, and 16,000 + 57 = 16,057."
+              },
+              {
+                "option": "16,058",
+                "text": "That is 1 too much. 8 × 2,000 = 16,000, and 16,000 + 57 = 16,057."
+              },
+              {
+                "option": "16,059",
+                "text": "That is 2 too much. 8 × 2,000 = 16,000, and 16,000 + 57 = 16,057."
+              }
+            ],
+            "right": "16,057. 8 × 2,000 = 16,000, and 16,000 + 57 = 16,057.",
+            "shuffle": true,
+            "pic": {
+              "kind": "table",
+              "head": [
+                "Tons",
+                "Pounds"
+              ],
+              "rows": [
+                [
+                  "1",
+                  2000
+                ],
+                [
+                  "2",
+                  4000
+                ],
+                [
+                  "3",
+                  6000
+                ],
+                [
+                  "4",
+                  8000
+                ]
+              ],
+              "comma": true
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The table shows tons and pounds. One number of pounds in the table is wrong. Which number is it?",
+            "answer": "6,020",
+            "wrong": [
+              {
+                "option": "16,000",
+                "text": "16,000 is right: 8 × 2,000 = 16,000. 3 × 2,000 = 6,000, not 6,020."
+              },
+              {
+                "option": "26,000",
+                "text": "26,000 is right: 13 × 2,000 = 26,000. 3 × 2,000 = 6,000, not 6,020."
+              },
+              {
+                "option": "36,000",
+                "text": "36,000 is right: 18 × 2,000 = 36,000. 3 × 2,000 = 6,000, not 6,020."
+              }
+            ],
+            "right": "6,020. 3 × 2,000 = 6,000, not 6,020.",
+            "shuffle": true,
+            "pic": {
+              "kind": "table",
+              "head": [
+                "Tons",
+                "Pounds"
+              ],
+              "rows": [
+                [
+                  "3",
+                  6020
+                ],
+                [
+                  "8",
+                  16000
+                ],
+                [
+                  "13",
+                  26000
+                ],
+                [
+                  "18",
+                  36000
+                ]
+              ],
+              "comma": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
