@@ -47,14 +47,14 @@ describe("what a quiz keeps", () => {
   });
   it("a word or idea chapter moves on to its next block (after 5, block 1)", () => {
     const six = [true, true, true, true, true, true];
-    const a = afterQuiz(person(10), { chapter: "g5-2.1.1", done: true, right: six }, "words");
-    expect(a.block).toEqual({ "g5-2.1.1": 2 });
-    const b = afterQuiz({ ...person(10), block: { "g5-2.1.1": 5 } }, { chapter: "g5-2.1.1", done: true, right: six }, "words");
-    expect(b.block).toEqual({ "g5-2.1.1": 1 });
+    const a = afterQuiz(person(10), { chapter: "g5-99.1.1", done: true, right: six }, "words");
+    expect(a.block).toEqual({ "g5-99.1.1": 2 });
+    const b = afterQuiz({ ...person(10), block: { "g5-99.1.1": 5 } }, { chapter: "g5-99.1.1", done: true, right: six }, "words");
+    expect(b.block).toEqual({ "g5-99.1.1": 1 });
   });
   it("a word or idea chapter gives the questions of the nickname's block", () => {
     const q = (n: number) => [{ level: "easy" as const, points: 1, question: `block ${n}`, answer: "a", wrong: [], right: "" }];
-    const ch: Chapter = { id: "g5-2.1.1", number: "2.1.1", name: "", kind: "words", intro: [], sets: [1, 2, 3, 4, 5].map((n) => ({ questions: q(n) })) };
+    const ch: Chapter = { id: "g5-99.1.1", number: "99.1.1", name: "", kind: "words", intro: [], sets: [1, 2, 3, 4, 5].map((n) => ({ questions: q(n) })) };
     expect(questionsFor(ch, Math.random, 3)[0].question).toBe("block 3");
     expect(questionsFor(ch, Math.random, 5)[0].question).toBe("block 5");
   });

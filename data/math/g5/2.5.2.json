@@ -1,0 +1,149 @@
+{
+  "id": "g5-2.5.2",
+  "number": "2.5.2",
+  "name": "Choose decimals with a particular difference",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Find a difference",
+      "text": "The difference of two numbers is the greater minus the smaller. To find two numbers with a given difference, subtract pairs and compare. A number 1.25 less than 6.4 is 6.4 minus 1.25, which is 5.15; 1.25 greater is 6.4 plus 1.25, which is 7.65. When two numbers differ by an amount, either one can be the greater: a time 0.4 seconds different from 12.3 seconds is 11.9 or 12.7 seconds. The closest difference has the smallest distance from the target."
+    },
+    {
+      "heading": "Example",
+      "text": "4.625 and 2.5 have a difference of 2.125."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which two numbers have a difference of 0.22? 4.62, 4.52, 4.74, 5.74",
+          "answer": "4.52 and 4.74",
+          "wrong": [
+            {
+              "option": "4.62 and 4.52",
+              "text": "4.62 − 4.52 = 0.1, not 0.22. 4.74 − 4.52 = 0.22."
+            },
+            {
+              "option": "4.52 and 5.74",
+              "text": "5.74 − 4.52 = 1.22, not 0.22. 4.74 − 4.52 = 0.22."
+            },
+            {
+              "option": "4.62 and 5.74",
+              "text": "5.74 − 4.62 = 1.12, not 0.22. 4.74 − 4.52 = 0.22."
+            }
+          ],
+          "right": "4.52 and 4.74. 4.74 − 4.52 = 0.22."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "9.3 minus which number is 3.067?",
+          "answer": "6.233",
+          "wrong": [
+            {
+              "option": "12.367",
+              "text": "That adds; subtract to find it. 9.3 − 3.067 = 6.233."
+            },
+            {
+              "option": "6.367",
+              "text": "That takes the smaller digit from the larger one in each place instead of regrouping. 9.3 − 3.067 = 6.233."
+            },
+            {
+              "option": "6.333",
+              "text": "That is 0.1 too much: check the tenths. 9.3 − 3.067 = 6.233."
+            }
+          ],
+          "right": "6.233. 9.3 − 3.067 = 6.233."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which two numbers differ by exactly 2.65? 1.622, 4.272, 4.273, 1.722",
+          "answer": "1.622 and 4.272",
+          "wrong": [
+            {
+              "option": "4.272 and 1.722",
+              "text": "4.272 − 1.722 = 2.55, not 2.65. 4.272 − 1.622 = 2.65."
+            },
+            {
+              "option": "1.622 and 4.273",
+              "text": "4.273 − 1.622 = 2.651, not 2.65. 4.272 − 1.622 = 2.65."
+            },
+            {
+              "option": "1.622 and 1.722",
+              "text": "1.722 − 1.622 = 0.1, not 2.65. 4.272 − 1.622 = 2.65."
+            }
+          ],
+          "right": "1.622 and 4.272. 4.272 − 1.622 = 2.65."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number is 4.27 greater than 7.6?",
+          "answer": "11.87",
+          "wrong": [
+            {
+              "option": "3.33",
+              "text": "That subtracts; greater means add. 7.6 + 4.27 = 11.87."
+            },
+            {
+              "option": "5.03",
+              "text": "That lines up the last digits, not the decimal points. 7.6 + 4.27 = 11.87."
+            },
+            {
+              "option": "1.87",
+              "text": "That forgets to regroup: 10 in one place make 1 in the place to its left. 7.6 + 4.27 = 11.87."
+            }
+          ],
+          "right": "11.87. 7.6 + 4.27 = 11.87."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which two numbers have the difference closest to 1.7? 9.759, 4.078, 8.054, 4.011",
+          "answer": "9.759 and 8.054",
+          "wrong": [
+            {
+              "option": "9.759 and 4.078",
+              "text": "9.759 − 4.078 = 5.681, which is 3.981 away from 1.7. 9.759 − 8.054 = 1.705, only 0.005 away from 1.7."
+            },
+            {
+              "option": "8.054 and 4.011",
+              "text": "8.054 − 4.011 = 4.043, which is 2.343 away from 1.7. 9.759 − 8.054 = 1.705, only 0.005 away from 1.7."
+            },
+            {
+              "option": "9.759 and 4.011",
+              "text": "9.759 − 4.011 = 5.748, which is 4.048 away from 1.7. 9.759 − 8.054 = 1.705, only 0.005 away from 1.7."
+            }
+          ],
+          "right": "9.759 and 8.054. 9.759 − 8.054 = 1.705, only 0.005 away from 1.7."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao ran a race in 14.77 seconds. Sam's time was 0.41 seconds different. Which could be Sam's time?",
+          "answer": "15.18",
+          "wrong": [
+            {
+              "option": "18.87",
+              "text": "That is 4.1 different, not 0.41. 15.18 is 0.41 more than 14.77."
+            },
+            {
+              "option": "15.28",
+              "text": "That is 0.51 different. 15.18 is 0.41 more than 14.77."
+            },
+            {
+              "option": "14.35",
+              "text": "That is 0.42 different. 15.18 is 0.41 more than 14.77."
+            }
+          ],
+          "right": "15.18. 15.18 is 0.41 more than 14.77."
+        }
+      ]
+    }
+  ]
+}

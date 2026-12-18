@@ -1,0 +1,149 @@
+{
+  "id": "g5-2.5.4",
+  "number": "2.5.4",
+  "name": "Add and subtract decimal numbers",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Add and subtract",
+      "text": "With only adding and subtracting, work from left to right: 7.5 minus 2.25 plus 1.6 is 5.25 plus 1.6, which is 6.85. Do not add 2.25 and 1.6 first: that subtracts 1.6 too. Parentheses come first: 7.5 minus (2.25 plus 1.6) is 7.5 minus 3.85, which is 3.65. Line up the points at every step. In a story, money earned or raised is added and money spent is subtracted."
+    },
+    {
+      "heading": "Example",
+      "text": "10.4 plus 3.75 minus 6.08 is 14.15 minus 6.08, which is 8.07."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the value: 18.53 + 2.4 − 8.755.",
+          "answer": "12.175",
+          "wrong": [
+            {
+              "option": "29.685",
+              "text": "That adds 8.755 instead of taking it away. Left to right: 18.53 + 2.4 = 20.93, then 20.93 − 8.755 = 12.175."
+            },
+            {
+              "option": "20.93",
+              "text": "That leaves out 8.755. Left to right: 18.53 + 2.4 = 20.93, then 20.93 − 8.755 = 12.175."
+            },
+            {
+              "option": "7.375",
+              "text": "That takes 2.4 away instead of adding it. Left to right: 18.53 + 2.4 = 20.93, then 20.93 − 8.755 = 12.175."
+            }
+          ],
+          "right": "12.175. Left to right: 18.53 + 2.4 = 20.93, then 20.93 − 8.755 = 12.175."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 8.2 − 5.76 + 5.565?",
+          "answer": "8.005",
+          "wrong": [
+            {
+              "option": "2.44",
+              "text": "That leaves out 5.565. Left to right: 8.2 − 5.76 = 2.44, then 2.44 + 5.565 = 8.005."
+            },
+            {
+              "option": "19.525",
+              "text": "That adds 5.76 instead of taking it away. Left to right: 8.2 − 5.76 = 2.44, then 2.44 + 5.565 = 8.005."
+            },
+            {
+              "option": "8.105",
+              "text": "That is 0.1 too much: check the tenths. Left to right: 8.2 − 5.76 = 2.44, then 2.44 + 5.565 = 8.005."
+            }
+          ],
+          "right": "8.005. Left to right: 8.2 − 5.76 = 2.44, then 2.44 + 5.565 = 8.005."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the value: 24.3 − (4.55 + 2.141).",
+          "answer": "17.609",
+          "wrong": [
+            {
+              "option": "21.891",
+              "text": "That adds 2.141; the parentheses mean 4.55 and 2.141 are both taken away. Parentheses first: 4.55 + 2.141 = 6.691, then 24.3 − 6.691 = 17.609."
+            },
+            {
+              "option": "19.75",
+              "text": "That leaves out 2.141. Parentheses first: 4.55 + 2.141 = 6.691, then 24.3 − 6.691 = 17.609."
+            },
+            {
+              "option": "6.691",
+              "text": "That is only the part in parentheses. Parentheses first: 4.55 + 2.141 = 6.691, then 24.3 − 6.691 = 17.609."
+            }
+          ],
+          "right": "17.609. Parentheses first: 4.55 + 2.141 = 6.691, then 24.3 − 6.691 = 17.609."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the value: 16.85 + 5.317 − 4.2 − 1.24.",
+          "answer": "16.727",
+          "wrong": [
+            {
+              "option": "19.207",
+              "text": "That adds 1.24 instead of taking it away. 16.85 + 5.317 = 22.167; 22.167 − 4.2 = 17.967; 17.967 − 1.24 = 16.727."
+            },
+            {
+              "option": "17.967",
+              "text": "That leaves out 1.24. 16.85 + 5.317 = 22.167; 22.167 − 4.2 = 17.967; 17.967 − 1.24 = 16.727."
+            },
+            {
+              "option": "6.093",
+              "text": "That takes 5.317 away instead of adding it. 16.85 + 5.317 = 22.167; 22.167 − 4.2 = 17.967; 17.967 − 1.24 = 16.727."
+            }
+          ],
+          "right": "16.727. 16.85 + 5.317 = 22.167; 22.167 − 4.2 = 17.967; 17.967 − 1.24 = 16.727."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which expression is equal to 28.557?",
+          "answer": "30.83 − 6.2 + 3.927",
+          "wrong": [
+            {
+              "option": "30.83 − 6.2 − 3.927",
+              "text": "That is 20.703. 30.83 − 6.2 = 24.63, and 24.63 + 3.927 = 28.557."
+            },
+            {
+              "option": "30.83 − (6.2 + 3.927)",
+              "text": "That is 20.703: the parentheses take 3.927 away too. 30.83 − 6.2 = 24.63, and 24.63 + 3.927 = 28.557."
+            },
+            {
+              "option": "30.83 + 6.2 − 3.927",
+              "text": "That is 33.103. 30.83 − 6.2 = 24.63, and 24.63 + 3.927 = 28.557."
+            }
+          ],
+          "right": "30.83 − 6.2 + 3.927. 30.83 − 6.2 = 24.63, and 24.63 + 3.927 = 28.557."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A class fund had $38.67. The class spent $8.18 on paint and then raised $16.37 at a bake sale. How much is in the fund now?",
+          "answer": "$46.86",
+          "wrong": [
+            {
+              "option": "$63.22",
+              "text": "That adds the $8.18 spent. $38.67 + $16.37 − $8.18 = $46.86."
+            },
+            {
+              "option": "$14.12",
+              "text": "That takes away the $16.37 earned. $38.67 + $16.37 − $8.18 = $46.86."
+            },
+            {
+              "option": "$55.04",
+              "text": "That leaves out the $8.18 spent. $38.67 + $16.37 − $8.18 = $46.86."
+            }
+          ],
+          "right": "$46.86. $38.67 + $16.37 − $8.18 = $46.86."
+        }
+      ]
+    }
+  ]
+}

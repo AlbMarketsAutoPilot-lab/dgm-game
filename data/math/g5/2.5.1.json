@@ -1,0 +1,149 @@
+{
+  "id": "g5-2.5.1",
+  "number": "2.5.1",
+  "name": "Subtract decimal numbers",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Subtract decimals",
+      "text": "Line up the decimal points and write zeros at the end so both numbers have the same places: 9 is 9.000. Subtract from the right. When a digit on top is smaller, regroup 1 from the place to its left. 9 minus 2.375 is 6.625. Two mistakes to avoid: lining up the last digits, and taking the smaller digit from the larger in each place. To subtract two numbers, subtract one, then the other. Check by adding the difference to the number you took away."
+    },
+    {
+      "heading": "Example",
+      "text": "504.2 minus 168.75: line up the points, 504.20 minus 168.75 is 335.45."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Subtract: 15.6 − 4.091.",
+          "answer": "11.509",
+          "wrong": [
+            {
+              "option": "11.691",
+              "text": "That takes the smaller digit from the larger one in each place instead of regrouping. Write 15.6 as 15.600 and line up the points: 15.600 − 4.091 = 11.509."
+            },
+            {
+              "option": "19.691",
+              "text": "That adds instead of subtracting. Write 15.6 as 15.600 and line up the points: 15.600 − 4.091 = 11.509."
+            },
+            {
+              "option": "11.609",
+              "text": "That is 0.1 too much: check the tenths. Write 15.6 as 15.600 and line up the points: 15.600 − 4.091 = 11.509."
+            }
+          ],
+          "right": "11.509. Write 15.6 as 15.600 and line up the points: 15.600 − 4.091 = 11.509."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the difference: 31 − 1.292.",
+          "answer": "29.708",
+          "wrong": [
+            {
+              "option": "30.292",
+              "text": "That takes each digit of 1.292 from a 0 the wrong way; regroup a whole first. 31 is 31.000; regroup and line up the points: 31.000 − 1.292 = 29.708."
+            },
+            {
+              "option": "28.708",
+              "text": "That regroups one whole too many. 31 is 31.000; regroup and line up the points: 31.000 − 1.292 = 29.708."
+            },
+            {
+              "option": "29.808",
+              "text": "That is 0.1 too much: check the tenths. 31 is 31.000; regroup and line up the points: 31.000 − 1.292 = 29.708."
+            }
+          ],
+          "right": "29.708. 31 is 31.000; regroup and line up the points: 31.000 − 1.292 = 29.708."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Subtract: 591.2 − 230.674.",
+          "answer": "360.526",
+          "wrong": [
+            {
+              "option": "361.474",
+              "text": "That takes the smaller digit from the larger one in each place instead of regrouping. Line up the points: 591.200 − 230.674 = 360.526."
+            },
+            {
+              "option": "360.626",
+              "text": "That is 0.1 too much: check the tenths. Line up the points: 591.200 − 230.674 = 360.526."
+            },
+            {
+              "option": "360.426",
+              "text": "That is 0.1 too little: check the tenths. Line up the points: 591.200 − 230.674 = 360.526."
+            }
+          ],
+          "right": "360.526. Line up the points: 591.200 − 230.674 = 360.526."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Subtract: 38.6 − 2.31 − 5.906.",
+          "answer": "30.384",
+          "wrong": [
+            {
+              "option": "42.196",
+              "text": "That adds 5.906 instead of taking it away. 38.6 − 2.31 = 36.29, then 36.29 − 5.906 = 30.384."
+            },
+            {
+              "option": "36.29",
+              "text": "That leaves out 5.906. 38.6 − 2.31 = 36.29, then 36.29 − 5.906 = 30.384."
+            },
+            {
+              "option": "32.694",
+              "text": "That leaves out 2.31. 38.6 − 2.31 = 36.29, then 36.29 − 5.906 = 30.384."
+            }
+          ],
+          "right": "30.384. 38.6 − 2.31 = 36.29, then 36.29 − 5.906 = 30.384."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana subtracted 19.3 − 1.65 and got 0.28. What mistake did Ana make?",
+          "answer": "Ana did not line up the decimal points",
+          "wrong": [
+            {
+              "option": "Ana took the smaller digit from the larger one in each place",
+              "text": "Taking the smaller digit from the larger would give 18.35. Ana lined up the last digits and got 0.28; with the points lined up the difference is 17.65."
+            },
+            {
+              "option": "Ana added instead of subtracting",
+              "text": "19.3 + 1.65 = 20.95, not 0.28. Ana lined up the last digits and got 0.28; with the points lined up the difference is 17.65."
+            },
+            {
+              "option": "Ana made no mistake",
+              "text": "19.3 − 1.65 = 17.65, not 0.28. Ana lined up the last digits and got 0.28; with the points lined up the difference is 17.65."
+            }
+          ],
+          "right": "Ana did not line up the decimal points. Ana lined up the last digits and got 0.28; with the points lined up the difference is 17.65."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana pays for a $11.72 book and a $6.23 pen with a $50.00 bill. How much change does Ana get?",
+          "answer": "$32.05",
+          "wrong": [
+            {
+              "option": "$38.28",
+              "text": "That takes away only $11.72. $11.72 + $6.23 = $17.95; $50.00 − $17.95 = $32.05."
+            },
+            {
+              "option": "$17.95",
+              "text": "That is the cost, not what is left. $11.72 + $6.23 = $17.95; $50.00 − $17.95 = $32.05."
+            },
+            {
+              "option": "$44.51",
+              "text": "That adds $6.23 instead of taking it away. $11.72 + $6.23 = $17.95; $50.00 − $17.95 = $32.05."
+            }
+          ],
+          "right": "$32.05. $11.72 + $6.23 = $17.95; $50.00 − $17.95 = $32.05."
+        }
+      ]
+    }
+  ]
+}

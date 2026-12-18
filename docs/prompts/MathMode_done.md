@@ -1423,6 +1423,24 @@
   its row layout, so it uses the two-column layout; the question mark stays 2 or more steps away from a label.
   `test/math-play.test.ts`: a 10-year-old who finished the sample chapter is now offered 1.1.1, 1.1.2, 1.1.4 and 1.2.1
   (Grade 5 has its questions), no longer the sample's lesson again.
+- **Grade 5 Topic 2 "Use Models and Strategies to Add and Subtract Decimals" (M9, 18 Dec 2026), 15 chapters, 2.1.1
+  to 2.6.1** (owner's list, 6 lessons; "Also consider" items 2.1.3, 2.2.2 and 2.5.4 are chapters; none created). One
+  file, `src/math/g5/t02.ts`, 90 generators; `checkT2` in `test/g5/check02.ts` works every answer out again from the
+  question's numbers, expressions, blanks, boxes and the decimal squares. It goes past Grade 4 Topic 17 (Common Core
+  5.NBT.B.7, 5.NBT.A.4): the Commutative and Associative Properties with three and four decimals (pairs that make
+  wholes, naming the property, a missing addend, true equations, whole numbers mixed in, checking a wrong sum),
+  compensation (adding, subtracting, keeping a sum or a difference, which expression is the same), estimates by
+  rounding to wholes and tenths (three addends, sums in the hundreds, is an answer reasonable, prices to the nearest
+  dollar) and with benchmarks (quarters, halves; which sum is about a number), decimal squares of up to three wholes
+  (blue plus orange, which addition, how many more hundredths to shade, regrouped tenths and hundredths, a third
+  number; crossed-out parts, which subtraction, regrouping a tenth or a whole, how many to cross out, two steps; each
+  square as $1), adding and subtracting to thousandths and in the hundreds, three numbers, which mistake (points not
+  lined up, no regrouping, the smaller digit from the larger, the wrong operation), decimals with a given sum or
+  difference (pairs, three numbers, the closest pair, which could be a time), missing numbers and digits in addition
+  and subtraction sentences (both sides equal, a sum on the right), mixed addition and subtraction with parentheses,
+  and word problems (money, scores, race times). 2.6.1 has distance, weight and liquid volume: Metric (kilometers,
+  kilograms, liters) and US (miles, pounds, gallons), each with its own numbers. No new picture kind (the decimal
+  squares of Grade 4 Topic 17, more squares), so no screenshots.
 - **Metric and US conversion of the older Topics: done (owner, 17 Dec 2026).** A search of every chapter for unit words
   and marks found that every Grade 2 and Grade 3 chapter with a measurement unit has its US version (Grade 2: 36 chapters,
   Grade 3: 45); Grade 4 was built with both (32). Kindergarten and Grade 1 use no standard units (cups of water, steps),
@@ -1431,7 +1449,7 @@
   recommendation, asked by the owner). `docs/prompts/MathMode_M9_G5.md` is the Grade 5 session card: token saving
   (one Topic per session, medium effort after Topic 1, reading by parts, tests split per Topic), better quality (more
   sentence forms, real contexts, more steps), the set-up around the sample chapter g5-1.1.3, and the prompt to paste.
-- **The next session:** Grade 5 Topic 2, from `docs/prompts/MathMode_M9_G5.md` (medium effort).
+- **The next session:** Grade 5 Topic 3, from `docs/prompts/MathMode_M9_G5.md` (medium effort).
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

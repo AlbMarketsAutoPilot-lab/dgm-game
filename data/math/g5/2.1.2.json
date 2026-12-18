@@ -1,0 +1,149 @@
+{
+  "id": "g5-2.1.2",
+  "number": "2.1.2",
+  "name": "Use compensation to add and subtract decimals",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Compensation",
+      "text": "Compensation makes one number easy, then fixes the answer. To add 5.96 plus 3.47, add 0.04 to 5.96 to make 6, and take 0.04 from 3.47: 6 plus 3.43 is 9.43. The sum stays the same because what you add to one number you take from the other. To subtract, add the same amount to both numbers: the difference stays the same, so 8.25 minus 3.97 is 8.28 minus 4, which is 4.28. Or subtract 4, then add back the 0.03 you took away too many. Money works the same way: $9.98 is 2 cents less than $10."
+    },
+    {
+      "heading": "Example",
+      "text": "12.6 minus 4.995: subtract 5 to get 7.6, then add back 0.005: 7.605."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "To add 1.97 + 8.14, Tao adds 0.03 to 1.97 to make 2. What must Tao do to 8.14 to keep the sum the same?",
+          "answer": "Subtract 0.03",
+          "wrong": [
+            {
+              "option": "Add 0.03",
+              "text": "That adds 0.03 twice, so the sum grows by 0.06. 0.03 was added to 1.97, so take 0.03 from 8.14: 2 + 8.11 = 10.11."
+            },
+            {
+              "option": "Subtract 0.3",
+              "text": "That takes away 0.3, not the 0.03 that was added. 0.03 was added to 1.97, so take 0.03 from 8.14: 2 + 8.11 = 10.11."
+            },
+            {
+              "option": "Add 0.3",
+              "text": "That makes the sum bigger. 0.03 was added to 1.97, so take 0.03 from 8.14: 2 + 8.11 = 10.11."
+            }
+          ],
+          "right": "Subtract 0.03. 0.03 was added to 1.97, so take 0.03 from 8.14: 2 + 8.11 = 10.11."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use compensation to add: 1.93 + 3.8.",
+          "answer": "5.73",
+          "wrong": [
+            {
+              "option": "5.8",
+              "text": "That adds 0.07 to 1.93 but never takes it back. 1.93 + 0.07 = 2; 2 + 3.8 = 5.8; take back 0.07: 5.73."
+            },
+            {
+              "option": "5.87",
+              "text": "That adds 0.07 again instead of taking it away. 1.93 + 0.07 = 2; 2 + 3.8 = 5.8; take back 0.07: 5.73."
+            },
+            {
+              "option": "5.1",
+              "text": "That takes away 0.7, not 0.07. 1.93 + 0.07 = 2; 2 + 3.8 = 5.8; take back 0.07: 5.73."
+            }
+          ],
+          "right": "5.73. 1.93 + 0.07 = 2; 2 + 3.8 = 5.8; take back 0.07: 5.73."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use compensation to subtract: 6.9 − 2.99.",
+          "answer": "3.91",
+          "wrong": [
+            {
+              "option": "3.9",
+              "text": "That subtracts 3 but forgets to add back 0.01. 6.9 − 3 = 3.9; 3 is 0.01 more than 2.99, so add it back: 3.91."
+            },
+            {
+              "option": "3.89",
+              "text": "That takes away 0.01 again; 3 is 0.01 too much, so add 0.01 back. 6.9 − 3 = 3.9; 3 is 0.01 more than 2.99, so add it back: 3.91."
+            },
+            {
+              "option": "4",
+              "text": "That adds back 0.1, not 0.01. 6.9 − 3 = 3.9; 3 is 0.01 more than 2.99, so add it back: 3.91."
+            }
+          ],
+          "right": "3.91. 6.9 − 3 = 3.9; 3 is 0.01 more than 2.99, so add it back: 3.91."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "5.995 is close to 6. Which number makes this true? 14.91 − 5.995 = ___ − 6",
+          "answer": "14.915",
+          "wrong": [
+            {
+              "option": "14.905",
+              "text": "That subtracts 0.005 from 14.91; 0.005 was added to 5.995, so add it to 14.91 too. 5.995 + 0.005 = 6, so add 0.005 to 14.91 too: 14.915 − 6 = 8.915."
+            },
+            {
+              "option": "14.91",
+              "text": "That adds 0.005 only to 5.995: the difference changes. 5.995 + 0.005 = 6, so add 0.005 to 14.91 too: 14.915 − 6 = 8.915."
+            },
+            {
+              "option": "14.96",
+              "text": "That adds 0.05, not 0.005. 5.995 + 0.005 = 6, so add 0.005 to 14.91 too: 14.915 − 6 = 8.915."
+            }
+          ],
+          "right": "14.915. 5.995 + 0.005 = 6, so add 0.005 to 14.91 too: 14.915 − 6 = 8.915."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which has the same value as 5.93 + 9.01?",
+          "answer": "6 + 8.94",
+          "wrong": [
+            {
+              "option": "6 + 9.08",
+              "text": "That adds 0.07 to both numbers. 5.93 + 0.07 = 6, so take 0.07 from 9.01: 6 + 8.94 = 14.94."
+            },
+            {
+              "option": "6 + 9.01",
+              "text": "That adds 0.07 and never takes it back. 5.93 + 0.07 = 6, so take 0.07 from 9.01: 6 + 8.94 = 14.94."
+            },
+            {
+              "option": "6 + 8.31",
+              "text": "That takes away 0.7, not 0.07. 5.93 + 0.07 = 6, so take 0.07 from 9.01: 6 + 8.94 = 14.94."
+            }
+          ],
+          "right": "6 + 8.94. 5.93 + 0.07 = 6, so take 0.07 from 9.01: 6 + 8.94 = 14.94."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao pays for a $8.94 game with $26.85. How much change does Tao get?",
+          "answer": "$17.91",
+          "wrong": [
+            {
+              "option": "$17.85",
+              "text": "That subtracts $9.00 but forgets to add back $0.06. $26.85 − $9.00 = $17.85; $9.00 is $0.06 more than $8.94, so add it back: $17.91."
+            },
+            {
+              "option": "$17.79",
+              "text": "That takes $0.06 away again instead of adding it back. $26.85 − $9.00 = $17.85; $9.00 is $0.06 more than $8.94, so add it back: $17.91."
+            },
+            {
+              "option": "$35.79",
+              "text": "That adds; this asks for a difference, so subtract. $26.85 − $9.00 = $17.85; $9.00 is $0.06 more than $8.94, so add it back: $17.91."
+            }
+          ],
+          "right": "$17.91. $26.85 − $9.00 = $17.85; $9.00 is $0.06 more than $8.94, so add it back: $17.91."
+        }
+      ]
+    }
+  ]
+}

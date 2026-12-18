@@ -51,8 +51,8 @@ describe("course", () => {
       const g4 = COURSE.filter((e) => e.grade.id === "g4" && e.topic.number === t);
       expect([g4.length, g4[0].number, g4[g4.length - 1].number]).toEqual([n, first, last]);
     }
-    // Grade 5 (owner's lists, M9): Topic 1, 22 chapters from 1.1.1 to 1.7.1 (1.1.3 the owner-approved sample)
-    for (const [t, n, first, last] of [["1", 22, "1.1.1", "1.7.1"]] as const) {
+    // Grade 5 (owner's lists, M9): Topic 1, 22 chapters from 1.1.1 to 1.7.1 (1.1.3 the owner-approved sample); Topic 2, 15 chapters
+    for (const [t, n, first, last] of [["1", 22, "1.1.1", "1.7.1"], ["2", 15, "2.1.1", "2.6.1"]] as const) {
       const g5 = COURSE.filter((e) => e.grade.id === "g5" && e.topic.number === t);
       expect([g5.length, g5[0].number, g5[g5.length - 1].number]).toEqual([n, first, last]);
     }

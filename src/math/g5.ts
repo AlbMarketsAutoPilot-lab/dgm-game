@@ -8,5 +8,6 @@
 // in g5/shared.ts. Chapter 1.1.3 is the owner-approved sample (src/math/gen-power-of-ten.ts): it is not in G5.
 import type { GkChapter } from "./gk";
 import { CHAPTERS as T1 } from "./g5/t01";
+import { CHAPTERS as T2 } from "./g5/t02";
 
-export const G5: GkChapter[] = [...T1];
+export const G5: GkChapter[] = [...T1, ...T2];

@@ -1,0 +1,206 @@
+{
+  "id": "g5-2.3.2",
+  "number": "2.3.2",
+  "name": "Subtract decimal numbers using blocks",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Subtract with blocks",
+      "text": "The shaded squares show the first number. The crossed-out part is taken away, and what is shaded but not crossed out is the difference. When there are not enough hundredths, regroup: 1 tenth is 10 hundredths, and 1 whole is 10 tenths. So 4.3 is also 4 wholes, 2 tenths and 10 hundredths, and 6 is 5 wholes, 9 tenths and 10 hundredths. To find how much to cross out, subtract what should be left from what is shaded. Each square can also stand for $1."
+    },
+    {
+      "heading": "Example",
+      "text": "2.15 minus 0.68: regroup, and 1.47 is left."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each square is one whole. The crossed-out part is taken away. What difference does the model show?",
+          "answer": "1.27",
+          "wrong": [
+            {
+              "option": "1.95",
+              "text": "That adds the crossed-out part. 1.61 is shaded and 0.34 is crossed out: 1.61 − 0.34 = 1.27."
+            },
+            {
+              "option": "0.34",
+              "text": "That is the crossed-out part, not what is left. 1.61 is shaded and 0.34 is crossed out: 1.61 − 0.34 = 1.27."
+            },
+            {
+              "option": "1.61",
+              "text": "That is all of the shaded part. 1.61 is shaded and 0.34 is crossed out: 1.61 − 0.34 = 1.27."
+            }
+          ],
+          "right": "1.27. 1.61 is shaded and 0.34 is crossed out: 1.61 − 0.34 = 1.27.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              100,
+              61
+            ],
+            "x": [
+              0,
+              34
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which subtraction does the model show? Each square is one whole.",
+          "answer": "1.62 − 0.45",
+          "wrong": [
+            {
+              "option": "1.62 − 1.17",
+              "text": "That takes away the part that is left. 1.62 is shaded and 0.45 is crossed out."
+            },
+            {
+              "option": "0.62 − 0.45",
+              "text": "That leaves out one whole square. 1.62 is shaded and 0.45 is crossed out."
+            },
+            {
+              "option": "1.62 + 0.45",
+              "text": "That adds the crossed-out part. 1.62 is shaded and 0.45 is crossed out."
+            }
+          ],
+          "right": "1.62 − 0.45. 1.62 is shaded and 0.45 is crossed out.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              100,
+              62
+            ],
+            "x": [
+              0,
+              45
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which is the same as 3.6, regrouped to subtract hundredths?",
+          "answer": "3 wholes, 5 tenths and 10 hundredths",
+          "wrong": [
+            {
+              "option": "3 wholes, 6 tenths and 10 hundredths",
+              "text": "That adds 10 hundredths but keeps every tenth: it is 0.1 too much. Regroup 1 tenth as 10 hundredths: 3 wholes, 5 tenths and 10 hundredths is 3.6."
+            },
+            {
+              "option": "2 wholes, 5 tenths and 10 hundredths",
+              "text": "That also takes away a whole. Regroup 1 tenth as 10 hundredths: 3 wholes, 5 tenths and 10 hundredths is 3.6."
+            },
+            {
+              "option": "3 wholes, 5 tenths and 1 hundredth",
+              "text": "One tenth is 10 hundredths, not 1 hundredth. Regroup 1 tenth as 10 hundredths: 3 wholes, 5 tenths and 10 hundredths is 3.6."
+            }
+          ],
+          "right": "3 wholes, 5 tenths and 10 hundredths. Regroup 1 tenth as 10 hundredths: 3 wholes, 5 tenths and 10 hundredths is 3.6."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Each square is one whole. How many hundredths must be taken away so that 1.03 is left?",
+          "answer": "88",
+          "wrong": [
+            {
+              "option": "103",
+              "text": "That is what is left, not what is crossed out. 1.91 is 191 hundredths: 191 − 103 = 88 must be crossed out."
+            },
+            {
+              "option": "98",
+              "text": "That is one strip too many. 1.91 is 191 hundredths: 191 − 103 = 88 must be crossed out."
+            },
+            {
+              "option": "188",
+              "text": "That is one whole square too many. 1.91 is 191 hundredths: 191 − 103 = 88 must be crossed out."
+            }
+          ],
+          "right": "88. 1.91 is 191 hundredths: 191 − 103 = 88 must be crossed out.",
+          "shuffle": true,
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              100,
+              91
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Each square is one whole. After the crossed-out part, 0.66 more is taken away. What is left?",
+          "answer": "0.11",
+          "wrong": [
+            {
+              "option": "0.77",
+              "text": "That leaves out the 0.66 taken away. 1.34 − 0.57 = 0.77, then 0.77 − 0.66 = 0.11."
+            },
+            {
+              "option": "1.43",
+              "text": "That adds 0.66 instead of taking it away. 1.34 − 0.57 = 0.77, then 0.77 − 0.66 = 0.11."
+            },
+            {
+              "option": "0.68",
+              "text": "That leaves out the crossed-out part. 1.34 − 0.57 = 0.77, then 0.77 − 0.66 = 0.11."
+            }
+          ],
+          "right": "0.11. 1.34 − 0.57 = 0.77, then 0.77 − 0.66 = 0.11.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              100,
+              34
+            ],
+            "x": [
+              23,
+              34
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Each square is $1. Ana had the shaded amount and spent the crossed-out part. How much does Ana have left?",
+          "answer": "$1.17",
+          "wrong": [
+            {
+              "option": "$2.27",
+              "text": "That adds the crossed-out part. $1.72 − $0.55 = $1.17."
+            },
+            {
+              "option": "$0.55",
+              "text": "That is the crossed-out part. $1.72 − $0.55 = $1.17."
+            },
+            {
+              "option": "$1.27",
+              "text": "That is 0.1 too much: check the tenths. $1.72 − $0.55 = $1.17."
+            }
+          ],
+          "right": "$1.17. $1.72 − $0.55 = $1.17.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              100,
+              72
+            ],
+            "x": [
+              0,
+              55
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

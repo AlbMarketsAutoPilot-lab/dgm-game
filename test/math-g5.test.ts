@@ -11,6 +11,7 @@ import { G4 } from "../src/math/g4";
 import { G5 } from "../src/math/g5";
 import { climbs, kindOf, kindsOfGrade, LEVELS, questionKind, repeatsBelow } from "./math-check";
 import { checkT1 } from "./g5/check01";
+import { checkT2 } from "./g5/check02";
 
 /** numbers compared without commas */
 const dc = (t: string) => t.replace(/(\d),(?=\d{3})/g, "$1");
@@ -21,6 +22,7 @@ const plain = (q: Question): Question => ({ ...q, question: dc(q.question), answ
 
 function checkG5(q: Question, id: string): boolean {
   if (id.startsWith("g5-1.")) { const t1 = checkT1(q); expect(t1, `a Topic 1 question this test does not know: ${q.question}`).not.toBeNull(); return t1!; }
+  if (id.startsWith("g5-2.")) { const t2 = checkT2(q); expect(t2, `a Topic 2 question this test does not know: ${q.question}`).not.toBeNull(); return t2!; }
   return false;
 }
 
