@@ -1,0 +1,151 @@
+{
+  "id": "g5-3.2.1",
+  "number": "3.2.1",
+  "name": "Estimate products",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Estimate products",
+      "text": "To estimate, round each factor to its greatest place, then multiply. 362 times 58 is about 400 times 60, which is 24,000. 7,129 times 41 is about 7,000 times 40, 280,000. The exact product is between the products of the rounded-down and rounded-up factors: 362 times 58 is between 300 times 50 and 400 times 60. If both factors are rounded up, the estimate is more than the exact product; if both are rounded down, it is less. Compatible numbers are easy to multiply: 25, 50, 75 with 4 or 8, and tens. 247 times 39 is about 250 times 40, which is 10,000."
+    },
+    {
+      "heading": "Example",
+      "text": "923 times 18 is about 900 times 20, which is 18,000."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Estimate 462 × 99 by rounding each factor to its greatest place.",
+          "answer": "50,000",
+          "wrong": [
+            {
+              "option": "40,000",
+              "text": "462 rounds to 500, not 400. 462 rounds to 500 and 99 to 100: 500 × 100 = 50,000."
+            },
+            {
+              "option": "45,000",
+              "text": "99 rounds to 100, not 90. 462 rounds to 500 and 99 to 100: 500 × 100 = 50,000."
+            },
+            {
+              "option": "5,000",
+              "text": "That has one zero too few. 462 rounds to 500 and 99 to 100: 500 × 100 = 50,000."
+            }
+          ],
+          "right": "50,000. 462 rounds to 500 and 99 to 100: 500 × 100 = 50,000.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which expression rounds each factor of 313 × 94 to its greatest place?",
+          "answer": "300 × 90",
+          "wrong": [
+            {
+              "option": "300 × 100",
+              "text": "94 rounds to 90, not 100. 313 rounds to 300 and 94 to 90: 300 × 90 = 27,000."
+            },
+            {
+              "option": "310 × 90",
+              "text": "310 is 313 rounded to the tens, not to its greatest place. 313 rounds to 300 and 94 to 90: 300 × 90 = 27,000."
+            },
+            {
+              "option": "400 × 90",
+              "text": "313 rounds to 300, not 400. 313 rounds to 300 and 94 to 90: 300 × 90 = 27,000."
+            }
+          ],
+          "right": "300 × 90. 313 rounds to 300 and 94 to 90: 300 × 90 = 27,000."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "665 × 68 is between which two numbers?",
+          "answer": "36,000 and 49,000",
+          "wrong": [
+            {
+              "option": "3,600 and 4,900",
+              "text": "Those have one zero too few. 600 × 60 = 36,000 and 700 × 70 = 49,000; 665 is between 600 and 700, and 68 is between 60 and 70."
+            },
+            {
+              "option": "360,000 and 490,000",
+              "text": "Those have one zero too many. 600 × 60 = 36,000 and 700 × 70 = 49,000; 665 is between 600 and 700, and 68 is between 60 and 70."
+            },
+            {
+              "option": "49,000 and 64,000",
+              "text": "665 × 68 is less than 700 × 70 = 49,000. 600 × 60 = 36,000 and 700 × 70 = 49,000; 665 is between 600 and 700, and 68 is between 60 and 70."
+            }
+          ],
+          "right": "36,000 and 49,000. 600 × 60 = 36,000 and 700 × 70 = 49,000; 665 is between 600 and 700, and 68 is between 60 and 70."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai estimates 962 × 56 as 1,000 × 60. Is the estimate more or less than the exact product?",
+          "answer": "More, because both factors were rounded up",
+          "wrong": [
+            {
+              "option": "Less, because both factors were rounded down",
+              "text": "Look at which way each factor was rounded. 962 was rounded up to 1,000 and 56 up to 60, so the estimate is more."
+            },
+            {
+              "option": "The same, because rounding keeps the product",
+              "text": "Rounding changes the factors, so the product changes too. 962 was rounded up to 1,000 and 56 up to 60, so the estimate is more."
+            },
+            {
+              "option": "No one can tell without multiplying",
+              "text": "The way the factors were rounded tells it. 962 was rounded up to 1,000 and 56 up to 60, so the estimate is more."
+            }
+          ],
+          "right": "More, because both factors were rounded up. 962 was rounded up to 1,000 and 56 up to 60, so the estimate is more."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Round each factor to its greatest place to estimate 7,919 × 76.",
+          "answer": "640,000",
+          "wrong": [
+            {
+              "option": "560,000",
+              "text": "7,919 rounds to 8,000, not 7,000. 7,919 rounds to 8,000 and 76 to 80: 8,000 × 80 = 640,000."
+            },
+            {
+              "option": "6,400,000",
+              "text": "That has one zero too many. 7,919 rounds to 8,000 and 76 to 80: 8,000 × 80 = 640,000."
+            },
+            {
+              "option": "650,000",
+              "text": "That is 10,000 too much. 7,919 rounds to 8,000 and 76 to 80: 8,000 × 80 = 640,000."
+            }
+          ],
+          "right": "640,000. 7,919 rounds to 8,000 and 76 to 80: 8,000 × 80 = 640,000.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "To estimate 823 × 51 with compatible numbers, which numbers are closest to its factors?",
+          "answer": "825 × 50",
+          "wrong": [
+            {
+              "option": "800 × 50",
+              "text": "800 is 823 rounded to the hundreds, farther than 825. 823 is close to 825 and 51 to 50: 825 × 50 = 41,250 is easy to work out."
+            },
+            {
+              "option": "850 × 50",
+              "text": "823 is closer to 825 than to 850. 823 is close to 825 and 51 to 50: 825 × 50 = 41,250 is easy to work out."
+            },
+            {
+              "option": "825 × 60",
+              "text": "51 is closer to 50 than to 60. 823 is close to 825 and 51 to 50: 825 × 50 = 41,250 is easy to work out."
+            }
+          ],
+          "right": "825 × 50. 823 is close to 825 and 51 to 50: 825 × 50 = 41,250 is easy to work out."
+        }
+      ]
+    }
+  ]
+}

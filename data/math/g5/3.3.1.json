@@ -1,0 +1,153 @@
+{
+  "id": "g5-3.3.1",
+  "number": "3.3.1",
+  "name": "Multiply by 1-digit numbers",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multiply by a one-digit number",
+      "text": "The standard algorithm multiplies each place by the one-digit number, from the ones to the left. Write the ones digit of each product and regroup its tens to the next place: they are added after that place is multiplied, not before. For 47,286 times 3: 6 times 3 is 18, write 8, regroup 1; 8 times 3 is 24, plus 1 is 25, write 5, regroup 2; 2 times 3 is 6, plus 2 is 8; 7 times 3 is 21, write 1, regroup 2; 4 times 3 is 12, plus 2 is 14. So the product is 141,858. A zero in a place gives 0, plus any regrouped digit. Factors can be changed: 6 is 2 times 3, so a number times 6 is twice the number, times 3."
+    },
+    {
+      "heading": "Example",
+      "text": "30,615 times 4 is 122,460."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use the standard algorithm: what is 26,467 × 9?",
+          "answer": "238,203",
+          "wrong": [
+            {
+              "option": "184,643",
+              "text": "That forgets to add the regrouped digits. Multiply each place by 9, from the ones, and add the regrouped digits: 26,467 × 9 = 238,203."
+            },
+            {
+              "option": "238,193",
+              "text": "That is 10 too little. Multiply each place by 9, from the ones, and add the regrouped digits: 26,467 × 9 = 238,203."
+            },
+            {
+              "option": "238,183",
+              "text": "That is 20 too little. Multiply each place by 9, from the ones, and add the regrouped digits: 26,467 × 9 = 238,203."
+            }
+          ],
+          "right": "238,203. Multiply each place by 9, from the ones, and add the regrouped digits: 26,467 × 9 = 238,203.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Multiply. Watch the zero: what is 41,902 × 5?",
+          "answer": "209,510",
+          "wrong": [
+            {
+              "option": "20,960",
+              "text": "That leaves out the 0 of 41,902: it holds its place. Multiply each place by 5, from the ones, and add the regrouped digits: 41,902 × 5 = 209,510. A 0 times 5 is 0, plus any regrouped digit."
+            },
+            {
+              "option": "205,500",
+              "text": "That forgets to add the regrouped digits. Multiply each place by 5, from the ones, and add the regrouped digits: 41,902 × 5 = 209,510. A 0 times 5 is 0, plus any regrouped digit."
+            },
+            {
+              "option": "305,550",
+              "text": "That adds a regrouped digit before multiplying. Multiply each place by 5, from the ones, and add the regrouped digits: 41,902 × 5 = 209,510. A 0 times 5 is 0, plus any regrouped digit."
+            }
+          ],
+          "right": "209,510. Multiply each place by 5, from the ones, and add the regrouped digits: 41,902 × 5 = 209,510. A 0 times 5 is 0, plus any regrouped digit.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the missing digit: 4□,732 × 6 = 298,392",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "With 8, the product would be 292,392. 49,732 × 6 = 298,392."
+            },
+            {
+              "option": "7",
+              "text": "With 7, the product would be 286,392. 49,732 × 6 = 298,392."
+            },
+            {
+              "option": "6",
+              "text": "With 6, the product would be 280,392. 49,732 × 6 = 298,392."
+            }
+          ],
+          "right": "9. 49,732 × 6 = 298,392."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Check Lea's work: 52,465 × 8 = 406,280. Which is true?",
+          "answer": "The regrouped digits were not added",
+          "wrong": [
+            {
+              "option": "A regrouped digit was added before multiplying",
+              "text": "Multiplying first gives 419,720. Multiply each place by 8, from the ones, and add the regrouped digits: 52,465 × 8 = 419,720."
+            },
+            {
+              "option": "It has one zero too many",
+              "text": "It has the right number of digits for 419,720. Multiply each place by 8, from the ones, and add the regrouped digits: 52,465 × 8 = 419,720."
+            },
+            {
+              "option": "It is right",
+              "text": "406,280 is not 419,720. Multiply each place by 8, from the ones, and add the regrouped digits: 52,465 × 8 = 419,720."
+            }
+          ],
+          "right": "The regrouped digits were not added. Multiply each place by 8, from the ones, and add the regrouped digits: 52,465 × 8 = 419,720."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Use the standard algorithm: what is 375,385 × 7?",
+          "answer": "2,627,695",
+          "wrong": [
+            {
+              "option": "2,195,165",
+              "text": "That forgets to add the regrouped digits. Multiply each place by 7, from the ones, and add the regrouped digits: 375,385 × 7 = 2,627,695."
+            },
+            {
+              "option": "2,627,685",
+              "text": "That is 10 too little. Multiply each place by 7, from the ones, and add the regrouped digits: 375,385 × 7 = 2,627,695."
+            },
+            {
+              "option": "9,154,075",
+              "text": "That adds a regrouped digit before multiplying. Multiply each place by 7, from the ones, and add the regrouped digits: 375,385 × 7 = 2,627,695."
+            }
+          ],
+          "right": "2,627,695. Multiply each place by 7, from the ones, and add the regrouped digits: 375,385 × 7 = 2,627,695.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Find the missing number: 98,577 × 4 = ___ × 2",
+          "answer": "197,154",
+          "wrong": [
+            {
+              "option": "197,144",
+              "text": "That is 10 too little. 4 = 2 × 2, so 98,577 × 4 = 197,154 × 2."
+            },
+            {
+              "option": "197,134",
+              "text": "That is 20 too little. 4 = 2 × 2, so 98,577 × 4 = 197,154 × 2."
+            },
+            {
+              "option": "394,308",
+              "text": "That is the product: the blank is multiplied by 2 too. 4 = 2 × 2, so 98,577 × 4 = 197,154 × 2."
+            }
+          ],
+          "right": "197,154. 4 = 2 × 2, so 98,577 × 4 = 197,154 × 2.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

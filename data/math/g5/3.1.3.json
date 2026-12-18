@@ -1,0 +1,154 @@
+{
+  "id": "g5-3.1.3",
+  "number": "3.1.3",
+  "name": "Multiply numbers ending in zeros: word problems",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Word problems with zeros",
+      "text": "Equal groups are multiplied: the number of groups times the number in each group. 30 boxes with 800 cups each hold 30 times 800, which is 24,000 cups. With three numbers, multiply two of them first, then the third: 200 trays a day of 30 cookies for 40 days is 6,000 a day, then 240,000 in all. To compare, find each total, then subtract. When the total and the number of rows are known, find the missing factor: 32,000 seats in 40 rows is 800 seats in each row, because 40 times 800 is 32,000."
+    },
+    {
+      "heading": "Example",
+      "text": "A shop sells 50 games at $300 each: 50 times 300 is $15,000."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A printer prints 200 pages each hour. It prints for 20 hours. How many pages does it print in all?",
+          "answer": "4,000",
+          "wrong": [
+            {
+              "option": "220",
+              "text": "That adds the numbers: equal groups are multiplied. 20 × 200 = 4,000."
+            },
+            {
+              "option": "400",
+              "text": "That has one zero too few. 20 × 200 = 4,000."
+            },
+            {
+              "option": "3,000",
+              "text": "That is 1,000 too little. 20 × 200 = 4,000."
+            }
+          ],
+          "right": "4,000. 20 × 200 = 4,000.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A club orders 90 jackets for $420 each. How much does the order cost in all?",
+          "answer": "$37,800",
+          "wrong": [
+            {
+              "option": "$510",
+              "text": "That adds the numbers: equal groups are multiplied. 90 × 420 = 37,800."
+            },
+            {
+              "option": "$3,780",
+              "text": "That has one zero too few. 90 × 420 = 37,800."
+            },
+            {
+              "option": "$378,000",
+              "text": "That has one zero too many. 90 × 420 = 37,800."
+            }
+          ],
+          "right": "$37,800. 90 × 420 = 37,800.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A plant fills 500 boxes a day. Each box holds 20 bottles. How many bottles does it fill in 20 days in all?",
+          "answer": "200,000",
+          "wrong": [
+            {
+              "option": "2,000,000",
+              "text": "That has one zero too many. 500 × 20 = 10,000 a day; 10,000 × 20 = 200,000."
+            },
+            {
+              "option": "300,000",
+              "text": "That is 100,000 too much. 500 × 20 = 10,000 a day; 10,000 × 20 = 200,000."
+            },
+            {
+              "option": "400,000",
+              "text": "That is 200,000 too much. 500 × 20 = 10,000 a day; 10,000 × 20 = 200,000."
+            }
+          ],
+          "right": "200,000. 500 × 20 = 10,000 a day; 10,000 × 20 = 200,000.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Truck A carries 80 crates of 200 cans. Truck B carries 40 crates of 500 cans. How many more cans does Truck B carry?",
+          "answer": "4,000",
+          "wrong": [
+            {
+              "option": "400",
+              "text": "That has one zero too few. Truck A: 80 × 200 = 16,000; Truck B: 40 × 500 = 20,000; 20,000 − 16,000 = 4,000."
+            },
+            {
+              "option": "20,000",
+              "text": "That is one truck's cans: subtract the other truck's. Truck A: 80 × 200 = 16,000; Truck B: 40 × 500 = 20,000; 20,000 − 16,000 = 4,000."
+            },
+            {
+              "option": "36,000",
+              "text": "That adds the two trucks: compare by subtracting. Truck A: 80 × 200 = 16,000; Truck B: 40 × 500 = 20,000; 20,000 − 16,000 = 4,000."
+            }
+          ],
+          "right": "4,000. Truck A: 80 × 200 = 16,000; Truck B: 40 × 500 = 20,000; 20,000 − 16,000 = 4,000.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A theater has 63,000 seats in 70 rows, with the same number of seats in each row. How many seats are in each row?",
+          "answer": "900",
+          "wrong": [
+            {
+              "option": "90",
+              "text": "That has one zero too few. 70 × 900 = 63,000, so each row has 900."
+            },
+            {
+              "option": "9",
+              "text": "That has two zeros too few. 70 × 900 = 63,000, so each row has 900."
+            },
+            {
+              "option": "9,000",
+              "text": "That has one zero too many. 70 × 900 = 63,000, so each row has 900."
+            }
+          ],
+          "right": "900. 70 × 900 = 63,000, so each row has 900.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "An orchard has 60 rows of trees. Each row has 200 trees. Which expression gives how many trees there are in all?",
+          "answer": "60 × 200",
+          "wrong": [
+            {
+              "option": "6 × 200",
+              "text": "The story has 60, not 6. 60 groups of 200: 60 × 200 = 12,000."
+            },
+            {
+              "option": "60 × 2,000",
+              "text": "The story has 200, not 2,000. 60 groups of 200: 60 × 200 = 12,000."
+            },
+            {
+              "option": "60 + 200",
+              "text": "Equal groups are multiplied, not added. 60 groups of 200: 60 × 200 = 12,000."
+            }
+          ],
+          "right": "60 × 200. 60 groups of 200: 60 × 200 = 12,000."
+        }
+      ]
+    }
+  ]
+}

@@ -1441,6 +1441,27 @@
   and word problems (money, scores, race times). 2.6.1 has distance, weight and liquid volume: Metric (kilometers,
   kilograms, liters) and US (miles, pounds, gallons), each with its own numbers. No new picture kind (the decimal
   squares of Grade 4 Topic 17, more squares), so no screenshots.
+- **Grade 5 Topic 3 "Fluently Multiply Multi-Digit Whole Numbers" (M9, 18 Dec 2026), 17 chapters, 3.1.1 to 3.9.2**
+  (owner's list, 9 lessons; the "Also consider" items 3.1.2 and 3.1.3 are chapters; Lesson 3-6 "Multiply Whole Numbers
+  with Zeros" lists no chapter, so 3.6.1 "Multiply whole numbers with zeros" was created). One file,
+  `src/math/g5/t03.ts`, 102 generators; `checkT3` in `test/g5/check03.ts` works every answer out again from the
+  question's numbers, expressions, blanks, boxes, stories (with its own estimate rule) and the area model. It goes past
+  Grade 4 Topics 3 and 4 (Common Core 5.NBT.B.5, 5.NBT.A.2, 5.OA.A.1): patterns to ten and hundred thousands with both
+  factors growing and with exponents, the zeros of a basic fact, missing factors, numbers that end in zeros (25 × 4 =
+  100 too), which product is the same, checking a product; estimates of three- and four-digit by two-digit numbers
+  (greatest place, between which two products, more or less, compatible numbers with 25s, enough or not, how many more,
+  money left); five- and six-digit numbers times one digit (a zero inside, a box, which mistake, a factor split);
+  area models read backward (two hidden parts, hidden top and side, a top from the product, a wrong part, how much
+  greater); partial products (which four, the missing one, the multiplication they come from, a wrong one, the
+  Distributive Property); the standard algorithm with two-, three- and four-digit numbers (rows, two boxes, one more
+  group, which mistake), zeros inside a factor, the missing steps (a row, the product, the factor, the regrouped
+  digit); word problems with Grade 5's own sentences (stadium, factory, orchard, printer, school orders, trucks,
+  theater, stores, libraries, budgets) and which answer is reasonable by an estimate (which answer, yes or no, whose
+  answer; one and two steps). The wrong answers are the slips: a zero lost or added, the fact's zero lost, regrouped
+  digits not added or added before multiplying, the tens row without its zero, one row only, the inner 0 left out,
+  rounding the wrong way, a step left out. No measurement units (counts and money), so no Metric and US versions. No
+  new picture kind (Grade 4's split area model), so no screenshots. Introductions write the operations in words; no
+  whole number of 100 or more in an introduction is an answer (`banW`).
 - **Metric and US conversion of the older Topics: done (owner, 17 Dec 2026).** A search of every chapter for unit words
   and marks found that every Grade 2 and Grade 3 chapter with a measurement unit has its US version (Grade 2: 36 chapters,
   Grade 3: 45); Grade 4 was built with both (32). Kindergarten and Grade 1 use no standard units (cups of water, steps),

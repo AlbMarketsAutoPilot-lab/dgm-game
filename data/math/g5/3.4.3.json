@@ -1,0 +1,153 @@
+{
+  "id": "g5-3.4.3",
+  "number": "3.4.3",
+  "name": "Multiply 2-digit numbers by 2-digit numbers",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The standard algorithm",
+      "text": "The standard algorithm for 2-digit factors has two rows. For 86 times 47: the ones row is 86 times 7, which is 602. The tens row is 86 times 40, which is 3,440: write a 0 in the ones place first, because you multiply by tens. Add the rows: 602 plus 3,440 is 4,042. Regroup in each row and add the regrouped digits after multiplying. One more group changes the product by the other factor: 86 times 48 is 86 more than 86 times 47. To check work, find which step went wrong: a lost zero, regrouping, or a row left out."
+    },
+    {
+      "heading": "Example",
+      "text": "79 times 63: 237 plus 4,740 is 4,977."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use the standard algorithm: what is 88 × 45?",
+          "answer": "3,960",
+          "wrong": [
+            {
+              "option": "792",
+              "text": "The tens row needs its zero: 88 × 40 = 3,520, not 352. 88 × 5 = 440 and 88 × 40 = 3,520; 440 + 3,520 = 3,960."
+            },
+            {
+              "option": "3,620",
+              "text": "That forgets to add the regrouped digits. 88 × 5 = 440 and 88 × 40 = 3,520; 440 + 3,520 = 3,960."
+            },
+            {
+              "option": "3,520",
+              "text": "That is only the tens row: add the ones row, 440, too. 88 × 5 = 440 and 88 × 40 = 3,520; 440 + 3,520 = 3,960."
+            }
+          ],
+          "right": "3,960. 88 × 5 = 440 and 88 × 40 = 3,520; 440 + 3,520 = 3,960.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "In the standard algorithm for 45 × 58, what is the tens row?",
+          "answer": "2,250",
+          "wrong": [
+            {
+              "option": "2,610",
+              "text": "That is the whole product. 45 × 50 = 2,250."
+            },
+            {
+              "option": "2,260",
+              "text": "That is 10 too much. 45 × 50 = 2,250."
+            },
+            {
+              "option": "2,270",
+              "text": "That is 20 too much. 45 × 50 = 2,250."
+            }
+          ],
+          "right": "2,250. 45 × 50 = 2,250.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What digits go in the boxes, in order? □7 × 8□ = 8,245",
+          "answer": "9 and 5",
+          "wrong": [
+            {
+              "option": "8 and 5",
+              "text": "87 × 85 = 7,395. 97 × 85 = 8,245; the ones digits 7 × 5 give the ones digit of the product."
+            },
+            {
+              "option": "9 and 6",
+              "text": "97 × 86 = 8,342. 97 × 85 = 8,245; the ones digits 7 × 5 give the ones digit of the product."
+            },
+            {
+              "option": "9 and 4",
+              "text": "97 × 84 = 8,148. 97 × 85 = 8,245; the ones digits 7 × 5 give the ones digit of the product."
+            }
+          ],
+          "right": "9 and 5. 97 × 85 = 8,245; the ones digits 7 × 5 give the ones digit of the product."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "79 × 64 = 5,056. How much greater is 79 × 65?",
+          "answer": "79",
+          "wrong": [
+            {
+              "option": "158",
+              "text": "That counts two groups; only one group changes. 79 × 65 has one group of 79 more than 79 × 64: the product is 79 greater."
+            },
+            {
+              "option": "80",
+              "text": "That is 1 too much. 79 × 65 has one group of 79 more than 79 × 64: the product is 79 greater."
+            },
+            {
+              "option": "81",
+              "text": "That is 2 too much. 79 × 65 has one group of 79 more than 79 × 64: the product is 79 greater."
+            }
+          ],
+          "right": "79. 79 × 65 has one group of 79 more than 79 × 64: the product is 79 greater.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea worked out 85 × 87 and got 1,275. Which is true?",
+          "answer": "The tens row is missing its zero",
+          "wrong": [
+            {
+              "option": "The regrouped digits were not added",
+              "text": "Adding them gives 7,395. 85 × 7 = 595 and 85 × 80 = 6,800; 595 + 6,800 = 7,395."
+            },
+            {
+              "option": "Only one row was found",
+              "text": "Both rows give 7,395. 85 × 7 = 595 and 85 × 80 = 6,800; 595 + 6,800 = 7,395."
+            },
+            {
+              "option": "It is right",
+              "text": "1,275 is not 7,395. 85 × 7 = 595 and 85 × 80 = 6,800; 595 + 6,800 = 7,395."
+            }
+          ],
+          "right": "The tens row is missing its zero. 85 × 7 = 595 and 85 × 80 = 6,800; 595 + 6,800 = 7,395."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is 68 × 66? Use the standard algorithm.",
+          "answer": "4,488",
+          "wrong": [
+            {
+              "option": "816",
+              "text": "The tens row needs its zero: 68 × 60 = 4,080, not 408. 68 × 6 = 408 and 68 × 60 = 4,080; 408 + 4,080 = 4,488."
+            },
+            {
+              "option": "44,880",
+              "text": "That has one zero too many. 68 × 6 = 408 and 68 × 60 = 4,080; 408 + 4,080 = 4,488."
+            },
+            {
+              "option": "4,498",
+              "text": "That is 10 too much. 68 × 6 = 408 and 68 × 60 = 4,080; 408 + 4,080 = 4,488."
+            }
+          ],
+          "right": "4,488. 68 × 6 = 408 and 68 × 60 = 4,080; 408 + 4,080 = 4,488.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

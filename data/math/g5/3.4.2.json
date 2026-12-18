@@ -1,0 +1,152 @@
+{
+  "id": "g5-3.4.2",
+  "number": "3.4.2",
+  "name": "Multiply 2-digit numbers using partial products",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Partial products",
+      "text": "Partial products multiply each place of one factor by each place of the other. For 63 times 28: 60 times 20 is 1,200; 60 times 8 is 480; 3 times 20 is 60; 3 times 8 is 24. Add them: 1,764. You can also split only one factor: 63 times 28 is 63 times 20, 1,260, plus 63 times 8, 504. A tens times a tens part is hundreds, so never drop its zeros. The Distributive Property joins products with the same factor: 63 times 28 plus 63 times 2 is 63 times 30, which is 1,890."
+    },
+    {
+      "heading": "Example",
+      "text": "45 times 31: 1,200, 40, 150 and 5 add to 1,395."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "72 × 67: which four partial products are right?",
+          "answer": "4,200 + 490 + 120 + 14",
+          "wrong": [
+            {
+              "option": "4,200 + 490 + 120 + 140",
+              "text": "2 × 7 is 14, not 140. 70 × 60 = 4,200, 70 × 7 = 490, 2 × 60 = 120, 2 × 7 = 14."
+            },
+            {
+              "option": "4,200 + 49 + 120 + 14",
+              "text": "70 × 7 is 490, not 49. 70 × 60 = 4,200, 70 × 7 = 490, 2 × 60 = 120, 2 × 7 = 14."
+            },
+            {
+              "option": "420 + 490 + 120 + 14",
+              "text": "70 × 60 is 4,200, not 420. 70 × 60 = 4,200, 70 × 7 = 490, 2 × 60 = 120, 2 × 7 = 14."
+            }
+          ],
+          "right": "4,200 + 490 + 120 + 14. 70 × 60 = 4,200, 70 × 7 = 490, 2 × 60 = 120, 2 × 7 = 14."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Split 92 into 90 and 2: 77 × 92 = ___ + 154. What is the missing partial product?",
+          "answer": "6,930",
+          "wrong": [
+            {
+              "option": "693",
+              "text": "77 × 90 is 6,930, not 693: 90 is tens. 77 × 90 = 6,930, and 6,930 + 154 = 7,084."
+            },
+            {
+              "option": "7,084",
+              "text": "That is the whole product. 77 × 90 = 6,930, and 6,930 + 154 = 7,084."
+            },
+            {
+              "option": "6,940",
+              "text": "That is 10 too much. 77 × 90 = 6,930, and 6,930 + 154 = 7,084."
+            }
+          ],
+          "right": "6,930. 77 × 90 = 6,930, and 6,930 + 154 = 7,084.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Add the partial products 2,000, 100, 120 and 6: what is 53 × 42?",
+          "answer": "2,226",
+          "wrong": [
+            {
+              "option": "2,126",
+              "text": "That leaves out 100. 2,000 + 100 + 120 + 6 = 2,226."
+            },
+            {
+              "option": "2,220",
+              "text": "That leaves out 6. 2,000 + 100 + 120 + 6 = 2,226."
+            },
+            {
+              "option": "2,216",
+              "text": "That is 10 too little. 2,000 + 100 + 120 + 6 = 2,226."
+            }
+          ],
+          "right": "2,226. 2,000 + 100 + 120 + 6 = 2,226.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "1,800, 480, 240 and 64 are the partial products of which multiplication?",
+          "answer": "68 × 38",
+          "wrong": [
+            {
+              "option": "68 × 83",
+              "text": "Its partial products are 4,800 + 180 + 640 + 24. 60 × 30 = 1,800, 60 × 8 = 480, 8 × 30 = 240, 8 × 8 = 64."
+            },
+            {
+              "option": "86 × 38",
+              "text": "Its partial products are 2,400 + 640 + 180 + 48. 60 × 30 = 1,800, 60 × 8 = 480, 8 × 30 = 240, 8 × 8 = 64."
+            },
+            {
+              "option": "69 × 38",
+              "text": "Its partial products are 1,800 + 480 + 270 + 72. 60 × 30 = 1,800, 60 × 8 = 480, 8 × 30 = 240, 8 × 8 = 64."
+            }
+          ],
+          "right": "68 × 38. 60 × 30 = 1,800, 60 × 8 = 480, 8 × 30 = 240, 8 × 8 = 64."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai wrote 6,400, 480, 32, 24 for the partial products of 84 × 86. Which partial product is wrong?",
+          "answer": "32",
+          "wrong": [
+            {
+              "option": "6,400",
+              "text": "80 × 80 = 6,400 is right. 4 × 80 = 320, not 32."
+            },
+            {
+              "option": "480",
+              "text": "80 × 6 = 480 is right. 4 × 80 = 320, not 32."
+            },
+            {
+              "option": "24",
+              "text": "4 × 6 = 24 is right. 4 × 80 = 320, not 32."
+            }
+          ],
+          "right": "32. 4 × 80 = 320, not 32."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Use the Distributive Property: what is 46 × 26 + 46 × 4?",
+          "answer": "1,380",
+          "wrong": [
+            {
+              "option": "1,426",
+              "text": "26 + 4 = 30, not 31. 46 groups of 26 and 46 groups of 4 are 46 groups of 30: 46 × 30 = 1,380."
+            },
+            {
+              "option": "1,390",
+              "text": "That is 10 too much. 46 groups of 26 and 46 groups of 4 are 46 groups of 30: 46 × 30 = 1,380."
+            },
+            {
+              "option": "1,400",
+              "text": "That is 20 too much. 46 groups of 26 and 46 groups of 4 are 46 groups of 30: 46 × 30 = 1,380."
+            }
+          ],
+          "right": "1,380. 46 groups of 26 and 46 groups of 4 are 46 groups of 30: 46 × 30 = 1,380.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "id": "g5-3.4.1",
+  "number": "3.4.1",
+  "name": "Multiply 2-digit numbers by 2-digit numbers using area models",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Area models",
+      "text": "An area model splits each factor into tens and ones. For 36 times 74, split 74 into 70 and 4 on top and 36 into 30 and 6 at the side. The four parts are 30 times 70, 2,100; 30 times 4, 120; 6 times 70, 420; and 6 times 4, 24. Their sum is the product: 2,664. A hidden part is the side number times the top number. A hidden top or side is a part divided by the other number: 2,100 divided by 30 is 70. If the product is known, subtract the parts you have to find the rest. The ones column of the model, 120 plus 24, is 36 times 4."
+    },
+    {
+      "heading": "Example",
+      "text": "52 times 41: 2,000, 50, 80 and 2 make 2,132."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Add the parts of the area model: what is 93 × 74?",
+          "answer": "6,882",
+          "wrong": [
+            {
+              "option": "6,522",
+              "text": "That leaves out the part 90 × 4 = 360. 6,300 + 360 + 210 + 12 = 6,882."
+            },
+            {
+              "option": "6,990",
+              "text": "3 × 4 is 12, not 120. 6,300 + 360 + 210 + 12 = 6,882."
+            },
+            {
+              "option": "6,883",
+              "text": "That is 1 too much. 6,300 + 360 + 210 + 12 = 6,882."
+            }
+          ],
+          "right": "6,882. 6,300 + 360 + 210 + 12 = 6,882.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              70,
+              4
+            ],
+            "side": 93,
+            "left": [
+              90,
+              3
+            ],
+            "show": [
+              6300,
+              360,
+              210,
+              12
+            ],
+            "wide": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What numbers go in the two parts with a question mark, top row first?",
+          "answer": "540 and 40",
+          "wrong": [
+            {
+              "option": "40 and 540",
+              "text": "Those are in the wrong rows: the top row is the tens of the side. 90 × 6 = 540 and 2 × 20 = 40."
+            },
+            {
+              "option": "5,400 and 400",
+              "text": "Those have one zero too many. 90 × 6 = 540 and 2 × 20 = 40."
+            },
+            {
+              "option": "54 and 4",
+              "text": "Those lose the zeros of the tens. 90 × 6 = 540 and 2 × 20 = 40."
+            }
+          ],
+          "right": "540 and 40. 90 × 6 = 540 and 2 × 20 = 40.",
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              20,
+              6
+            ],
+            "side": 92,
+            "left": [
+              90,
+              2
+            ],
+            "show": [
+              1800,
+              null,
+              null,
+              12
+            ],
+            "wide": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which multiplication does the area model show?",
+          "answer": "75 × 77",
+          "wrong": [
+            {
+              "option": "75 × 14",
+              "text": "The hidden top is 70, a number of tens, not 7. 4,900 ÷ 70 = 70 at the top and 35 ÷ 7 = 5 at the side: 75 × 77."
+            },
+            {
+              "option": "76 × 77",
+              "text": "The parts 350 and 35 need a side of 5. 4,900 ÷ 70 = 70 at the top and 35 ÷ 7 = 5 at the side: 75 × 77."
+            },
+            {
+              "option": "75 × 87",
+              "text": "The parts 4,900 and 350 need a top of 70. 4,900 ÷ 70 = 70 at the top and 35 ÷ 7 = 5 at the side: 75 × 77."
+            }
+          ],
+          "right": "75 × 77. 4,900 ÷ 70 = 70 at the top and 35 ÷ 7 = 5 at the side: 75 × 77.",
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              70,
+              7
+            ],
+            "side": 75,
+            "left": [
+              70,
+              5
+            ],
+            "show": [
+              4900,
+              490,
+              350,
+              35
+            ],
+            "wide": true,
+            "askTop": 0,
+            "askLeft": 1
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The product is 4,482. What number is hidden at the top?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "With 3, the product would be 4,399. 4,482 − 4,000 − 150 = 332, and 332 ÷ 83 = 4."
+            },
+            {
+              "option": "40",
+              "text": "The parts left over are only ones times the side: the top is a one-digit number. 4,482 − 4,000 − 150 = 332, and 332 ÷ 83 = 4."
+            },
+            {
+              "option": "5",
+              "text": "With 5, the product would be 4,565. 4,482 − 4,000 − 150 = 332, and 332 ÷ 83 = 4."
+            }
+          ],
+          "right": "4. 4,482 − 4,000 − 150 = 332, and 332 ÷ 83 = 4.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              50,
+              4
+            ],
+            "side": 83,
+            "left": [
+              80,
+              3
+            ],
+            "show": [
+              4000,
+              null,
+              150,
+              null
+            ],
+            "wide": true,
+            "askTop": 1
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which part of the area model has a mistake?",
+          "answer": "450",
+          "wrong": [
+            {
+              "option": "630",
+              "text": "90 × 7 = 630 is right. 90 × 50 = 4,500, not 450: a zero was lost."
+            },
+            {
+              "option": "400",
+              "text": "8 × 50 = 400 is right. 90 × 50 = 4,500, not 450: a zero was lost."
+            },
+            {
+              "option": "56",
+              "text": "8 × 7 = 56 is right. 90 × 50 = 4,500, not 450: a zero was lost."
+            }
+          ],
+          "right": "450. 90 × 50 = 4,500, not 450: a zero was lost.",
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              50,
+              7
+            ],
+            "side": 98,
+            "left": [
+              90,
+              8
+            ],
+            "show": [
+              450,
+              630,
+              400,
+              56
+            ],
+            "wide": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Use the area model: how much greater is 73 × 83 than 73 × 80?",
+          "answer": "219",
+          "wrong": [
+            {
+              "option": "210",
+              "text": "That is only 70 × 3: add 3 × 3 = 9 too. The difference is the ones column: 210 + 9 = 219, which is 73 × 3."
+            },
+            {
+              "option": "9",
+              "text": "That is only 3 × 3: add 70 × 3 = 210 too. The difference is the ones column: 210 + 9 = 219, which is 73 × 3."
+            },
+            {
+              "option": "3",
+              "text": "That is how much greater the factor is: the product grows by 73 groups of 3. The difference is the ones column: 210 + 9 = 219, which is 73 × 3."
+            }
+          ],
+          "right": "219. The difference is the ones column: 210 + 9 = 219, which is 73 × 3.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              80,
+              3
+            ],
+            "side": 73,
+            "left": [
+              70,
+              3
+            ],
+            "show": [
+              5600,
+              210,
+              240,
+              9
+            ],
+            "wide": true
+          }
+        }
+      ]
+    }
+  ]
+}

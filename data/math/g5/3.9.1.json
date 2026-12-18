@@ -1,0 +1,152 @@
+{
+  "id": "g5-3.9.1",
+  "number": "3.9.1",
+  "name": "Estimate products word problems: identify reasonable answers",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Is the answer reasonable?",
+      "text": "An estimate tells whether an answer makes sense. Round each factor to its greatest place and multiply: 417 boxes of 62 cups are about 400 times 60, 24,000 cups. An answer close to the estimate is reasonable; an answer far from it has a mistake. A tens row without its zero, a row left out or an extra zero gives an answer far away. 417 times 62 is 25,854: close to 24,000, so it is reasonable. 3,276 would be far too small."
+    },
+    {
+      "heading": "Example",
+      "text": "6,184 times 39 is about 6,000 times 40, which is 240,000."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A school orders 87 boxes of pencils. Each box has 365 pencils. How many pencils are there in all? Which answer is reasonable?",
+          "answer": "31,755",
+          "wrong": [
+            {
+              "option": "5,475",
+              "text": "That loses the zero of the tens row. It is far from the estimate, 36,000. About 400 × 90 = 36,000; exactly 365 × 87 = 31,755."
+            },
+            {
+              "option": "317,550",
+              "text": "That has one zero too many. It is far from the estimate, 36,000. About 400 × 90 = 36,000; exactly 365 × 87 = 31,755."
+            },
+            {
+              "option": "2,555",
+              "text": "That is only the ones row. It is far from the estimate, 36,000. About 400 × 90 = 36,000; exactly 365 × 87 = 31,755."
+            }
+          ],
+          "right": "31,755. About 400 × 90 = 36,000; exactly 365 × 87 = 31,755.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A club orders 66 jackets for $229 each. How much does the order cost in all? Which answer is reasonable?",
+          "answer": "$15,114",
+          "wrong": [
+            {
+              "option": "$2,748",
+              "text": "That loses the zero of the tens row. It is far from the estimate, 14,000. About 70 × 200 = 14,000; exactly 66 × 229 = 15,114."
+            },
+            {
+              "option": "$151,140",
+              "text": "That has one zero too many. It is far from the estimate, 14,000. About 70 × 200 = 14,000; exactly 66 × 229 = 15,114."
+            },
+            {
+              "option": "$1,374",
+              "text": "That is only the ones row. It is far from the estimate, 14,000. About 70 × 200 = 14,000; exactly 66 × 229 = 15,114."
+            }
+          ],
+          "right": "$15,114. About 70 × 200 = 14,000; exactly 66 × 229 = 15,114.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A school orders 66 boxes of pencils. Each box has 977 pencils. How many pencils are there in all? Tao's answer is 11,724. Is it reasonable?",
+          "answer": "No: the estimate is 70,000",
+          "wrong": [
+            {
+              "option": "Yes: the estimate is 70,000",
+              "text": "11,724 is far from 70,000. Round to the greatest place: about 70,000, far from 11,724."
+            },
+            {
+              "option": "No: the estimate is 700,000",
+              "text": "That estimate has one zero too many. Round to the greatest place: about 70,000, far from 11,724."
+            },
+            {
+              "option": "Yes: the estimate is 63,000",
+              "text": "That estimate rounds a factor the wrong way. Round to the greatest place: about 70,000, far from 11,724."
+            }
+          ],
+          "right": "No: the estimate is 70,000. Round to the greatest place: about 70,000, far from 11,724."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A printer prints 7,503 pages each hour. It prints for 68 hours. How many pages does it print in all? Lea says 105,042. Sam says 5,102,040. Whose answer is reasonable?",
+          "answer": "Neither",
+          "wrong": [
+            {
+              "option": "Lea",
+              "text": "Check that answer with the estimate. About 8,000 × 70 = 560,000: 105,042 is far from it and 5,102,040 is far from it."
+            },
+            {
+              "option": "Sam",
+              "text": "Check that answer with the estimate. About 8,000 × 70 = 560,000: 105,042 is far from it and 5,102,040 is far from it."
+            },
+            {
+              "option": "Both",
+              "text": "The two answers are far apart: they cannot both be close. About 8,000 × 70 = 560,000: 105,042 is far from it and 5,102,040 is far from it."
+            }
+          ],
+          "right": "Neither. About 8,000 × 70 = 560,000: 105,042 is far from it and 5,102,040 is far from it."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A printer prints 5,541 pages each hour. It prints for 39 hours. How many pages does it print in all? Which answer is reasonable?",
+          "answer": "216,099",
+          "wrong": [
+            {
+              "option": "66,492",
+              "text": "That loses the zero of the tens row. It is far from the estimate, 240,000. About 6,000 × 40 = 240,000; exactly 5,541 × 39 = 216,099."
+            },
+            {
+              "option": "2,160,990",
+              "text": "That has one zero too many. It is far from the estimate, 240,000. About 6,000 × 40 = 240,000; exactly 5,541 × 39 = 216,099."
+            },
+            {
+              "option": "49,869",
+              "text": "That is only the ones row. It is far from the estimate, 240,000. About 6,000 × 40 = 240,000; exactly 5,541 × 39 = 216,099."
+            }
+          ],
+          "right": "216,099. About 6,000 × 40 = 240,000; exactly 5,541 × 39 = 216,099.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A stadium has 81 sections. Each section has 7,805 seats. How many seats are there in all? Lea's answer is 632,205. Is it reasonable?",
+          "answer": "Yes: the estimate is 640,000",
+          "wrong": [
+            {
+              "option": "No: the estimate is 640,000",
+              "text": "632,205 is close to 640,000. Round to the greatest place: about 640,000, close to 632,205."
+            },
+            {
+              "option": "Yes: the estimate is 6,400,000",
+              "text": "That estimate has one zero too many. Round to the greatest place: about 640,000, close to 632,205."
+            },
+            {
+              "option": "No: the estimate is 560,000",
+              "text": "That estimate rounds a factor the wrong way. Round to the greatest place: about 640,000, close to 632,205."
+            }
+          ],
+          "right": "Yes: the estimate is 640,000. Round to the greatest place: about 640,000, close to 632,205."
+        }
+      ]
+    }
+  ]
+}

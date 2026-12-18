@@ -1,0 +1,153 @@
+{
+  "id": "g5-3.5.1",
+  "number": "3.5.1",
+  "name": "Multiply 2-digit numbers by 3-digit numbers",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Three digits by two digits",
+      "text": "Multiply a three-digit number by a two-digit number in two rows. For 638 times 47: the ones row is 638 times 7, 4,466. The tens row is 638 times 40, 25,520, with its 0 in the ones place. Add: 4,466 plus 25,520 is 29,986. Each row may regroup in every place. The product of 638 times 48 is 638 more than 638 times 47, so a missing number in such an equation is the three-digit factor. A digit in a box is found by trying the digits that fit the product."
+    },
+    {
+      "heading": "Example",
+      "text": "527 times 36: 3,162 plus 15,810 is 18,972."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Multiply: 59 × 348 = ___",
+          "answer": "20,532",
+          "wrong": [
+            {
+              "option": "4,872",
+              "text": "The tens row needs its zero: 348 × 50 = 17,400, not 1,740. 348 × 9 = 3,132 and 348 × 50 = 17,400; 3,132 + 17,400 = 20,532."
+            },
+            {
+              "option": "205,320",
+              "text": "That has one zero too many. 348 × 9 = 3,132 and 348 × 50 = 17,400; 3,132 + 17,400 = 20,532."
+            },
+            {
+              "option": "20,542",
+              "text": "That is 10 too much. 348 × 9 = 3,132 and 348 × 50 = 17,400; 3,132 + 17,400 = 20,532."
+            }
+          ],
+          "right": "20,532. 348 × 9 = 3,132 and 348 × 50 = 17,400; 3,132 + 17,400 = 20,532.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "In the standard algorithm for 563 × 66, what is the tens row?",
+          "answer": "33,780",
+          "wrong": [
+            {
+              "option": "3,378",
+              "text": "That forgets the zero: the tens row is 563 × 60. 563 × 60 = 33,780."
+            },
+            {
+              "option": "37,158",
+              "text": "That is the whole product. 563 × 60 = 33,780."
+            },
+            {
+              "option": "33,790",
+              "text": "That is 10 too much. 563 × 60 = 33,780."
+            }
+          ],
+          "right": "33,780. 563 × 60 = 33,780.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the missing digit: 7□4 × 93 = 69,192",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "With 3, the product would be 68,262. 744 × 93 = 69,192."
+            },
+            {
+              "option": "2",
+              "text": "With 2, the product would be 67,332. 744 × 93 = 69,192."
+            },
+            {
+              "option": "5",
+              "text": "With 5, the product would be 70,122. 744 × 93 = 69,192."
+            }
+          ],
+          "right": "4. 744 × 93 = 69,192."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What number makes this true? 659 × 72 = 659 × 73 − ___",
+          "answer": "659",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "The factors differ by 1, but the products differ by a group of 659. 659 × 73 has one group of 659 more than 659 × 72, so the blank is 659."
+            },
+            {
+              "option": "1,318",
+              "text": "Only one group of the number changes, not two. 659 × 73 has one group of 659 more than 659 × 72, so the blank is 659."
+            },
+            {
+              "option": "660",
+              "text": "That is 1 too much. 659 × 73 has one group of 659 more than 659 × 72, so the blank is 659."
+            }
+          ],
+          "right": "659. 659 × 73 has one group of 659 more than 659 × 72, so the blank is 659.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei worked out 765 × 87 and got 61,200. Which is true?",
+          "answer": "Only one row was found",
+          "wrong": [
+            {
+              "option": "The tens row is missing its zero",
+              "text": "With its zero the product would be right only if 61,200 were 66,555. 765 × 7 = 5,355 and 765 × 80 = 61,200; 5,355 + 61,200 = 66,555."
+            },
+            {
+              "option": "The regrouped digits were not added",
+              "text": "Adding them gives 66,555. 765 × 7 = 5,355 and 765 × 80 = 61,200; 5,355 + 61,200 = 66,555."
+            },
+            {
+              "option": "It is right",
+              "text": "61,200 is not 66,555. 765 × 7 = 5,355 and 765 × 80 = 61,200; 5,355 + 61,200 = 66,555."
+            }
+          ],
+          "right": "Only one row was found. 765 × 7 = 5,355 and 765 × 80 = 61,200; 5,355 + 61,200 = 66,555."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Use the standard algorithm: what is 979 × 78?",
+          "answer": "76,362",
+          "wrong": [
+            {
+              "option": "14,685",
+              "text": "The tens row needs its zero: 979 × 70 = 68,530, not 6,853. 979 × 8 = 7,832 and 979 × 70 = 68,530; 7,832 + 68,530 = 76,362."
+            },
+            {
+              "option": "763,620",
+              "text": "That has one zero too many. 979 × 8 = 7,832 and 979 × 70 = 68,530; 7,832 + 68,530 = 76,362."
+            },
+            {
+              "option": "76,372",
+              "text": "That is 10 too much. 979 × 8 = 7,832 and 979 × 70 = 68,530; 7,832 + 68,530 = 76,362."
+            }
+          ],
+          "right": "76,362. 979 × 8 = 7,832 and 979 × 70 = 68,530; 7,832 + 68,530 = 76,362.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

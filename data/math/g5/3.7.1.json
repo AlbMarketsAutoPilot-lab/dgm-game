@@ -1,0 +1,155 @@
+{
+  "id": "g5-3.7.1",
+  "number": "3.7.1",
+  "name": "Multiply by 2-digit numbers: complete the missing steps",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The steps of the algorithm",
+      "text": "The standard algorithm for a two-digit factor has three steps. Step 1, the ones row: multiply by the ones digit. Step 2, the tens row: multiply by the tens, a number like 30, so the row ends in 0. Step 3: add the two rows. For 2,946 times 37: 2,946 times 7 is 20,622; 2,946 times 30 is 88,380; and 20,622 plus 88,380 is 109,002. In each place, write the ones digit and regroup the tens digit to the next place: 6 times 7 is 42, so write 2 and regroup 4. A missing factor can be found from a row: the row divided by the digit."
+    },
+    {
+      "heading": "Example",
+      "text": "4,123 times 32: 8,246 plus 123,690 is 131,936."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Complete the steps of 467 × 28. Ones row: 467 × 8 = ___. Tens row: 467 × 20 = 9,340. Product: add the two rows.",
+          "answer": "3,736",
+          "wrong": [
+            {
+              "option": "9,686",
+              "text": "That adds a regrouped digit before multiplying. 467 × 8 = 3,736."
+            },
+            {
+              "option": "9,340",
+              "text": "That is the tens row. 467 × 8 = 3,736."
+            },
+            {
+              "option": "3,746",
+              "text": "That is 10 too much. 467 × 8 = 3,736."
+            }
+          ],
+          "right": "3,736. 467 × 8 = 3,736.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Complete the steps of 347 × 86. Ones row: 347 × 6 = 2,082. Tens row: 347 × 80 = ___. Product: add the two rows.",
+          "answer": "27,760",
+          "wrong": [
+            {
+              "option": "2,776",
+              "text": "That forgets the zero: 80 is 8 tens. 347 × 80 = 27,760."
+            },
+            {
+              "option": "24,260",
+              "text": "That forgets to add the regrouped digits. 347 × 80 = 27,760."
+            },
+            {
+              "option": "277,600",
+              "text": "That has one zero too many. 347 × 80 = 27,760."
+            }
+          ],
+          "right": "27,760. 347 × 80 = 27,760.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Complete the steps of 4,336 × 96. Ones row: 4,336 × 6 = 26,016. Tens row: 4,336 × 90 = 390,240. Product: 26,016 + 390,240 = ___.",
+          "answer": "416,256",
+          "wrong": [
+            {
+              "option": "417,256",
+              "text": "That regroups one thousand too many. 26,016 + 390,240 = 416,256."
+            },
+            {
+              "option": "416,266",
+              "text": "That is 10 too much. 26,016 + 390,240 = 416,256."
+            },
+            {
+              "option": "416,276",
+              "text": "That is 20 too much. 26,016 + 390,240 = 416,256."
+            }
+          ],
+          "right": "416,256. 26,016 + 390,240 = 416,256.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "3,826 × 5 is worked the standard way. 6 × 5 = 30: what digit is regrouped to the tens?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "That is 1 too little. 30 = 3 tens and 0 ones: write 0, regroup 3."
+            },
+            {
+              "option": "4",
+              "text": "30 has 3 tens, not 4. 30 = 3 tens and 0 ones: write 0, regroup 3."
+            },
+            {
+              "option": "5",
+              "text": "5 is the factor, not the regrouped digit. 30 = 3 tens and 0 ones: write 0, regroup 3."
+            }
+          ],
+          "right": "3. 30 = 3 tens and 0 ones: write 0, regroup 3.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Complete the steps of 3,936 × 76. Ones row: ___ × 6 = 23,616. Tens row: ___ × 70 = 275,520. Product: 23,616 + 275,520 = 299,136.",
+          "answer": "3,936",
+          "wrong": [
+            {
+              "option": "3,935",
+              "text": "3,935 × 6 = 23,610. 3,936 × 6 = 23,616 and 3,936 × 70 = 275,520: the factor is 3,936."
+            },
+            {
+              "option": "39,360",
+              "text": "With 39,360, the ones row would be 236,160. 3,936 × 6 = 23,616 and 3,936 × 70 = 275,520: the factor is 3,936."
+            },
+            {
+              "option": "3,937",
+              "text": "3,937 × 6 = 23,622. 3,936 × 6 = 23,616 and 3,936 × 70 = 275,520: the factor is 3,936."
+            }
+          ],
+          "right": "3,936. 3,936 × 6 = 23,616 and 3,936 × 70 = 275,520: the factor is 3,936.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Complete the steps of 5,463 × 37. Ones row: 5,463 × 7 = 38,241. Tens row: 5,463 × 30 = ___. Product: add the two rows.",
+          "answer": "163,890",
+          "wrong": [
+            {
+              "option": "16,389",
+              "text": "That forgets the zero: 30 is 3 tens. 5,463 × 30 = 163,890."
+            },
+            {
+              "option": "152,890",
+              "text": "That forgets to add the regrouped digits. 5,463 × 30 = 163,890."
+            },
+            {
+              "option": "38,241",
+              "text": "That is the ones row. 5,463 × 30 = 163,890."
+            }
+          ],
+          "right": "163,890. 5,463 × 30 = 163,890.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

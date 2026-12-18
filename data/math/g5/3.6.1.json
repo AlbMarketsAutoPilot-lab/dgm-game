@@ -1,0 +1,154 @@
+{
+  "id": "g5-3.6.1",
+  "number": "3.6.1",
+  "name": "Multiply whole numbers with zeros",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Factors with zeros",
+      "text": "A zero inside a factor holds its place: multiply it like any digit. 0 times a number is 0, but add any regrouped digit to it. For 704 times 38: 704 times 8 is 5,632, and 704 times 30 is 21,120; add them: 26,752. Leaving out the zero would multiply 74 instead, a much smaller number. For a factor that ends in zero, multiply without it, then write the zero: 605 times 70 is 605 times 7, 4,235, then a zero: 42,350. A missing factor is checked by multiplying it back."
+    },
+    {
+      "heading": "Example",
+      "text": "3,090 times 21: 3,090 plus 61,800 is 64,890."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 702 × 87?",
+          "answer": "61,074",
+          "wrong": [
+            {
+              "option": "610,740",
+              "text": "That has one zero too many. 702 × 7 = 4,914 and 702 × 80 = 56,160; 4,914 + 56,160 = 61,074."
+            },
+            {
+              "option": "61,084",
+              "text": "That is 10 too much. 702 × 7 = 4,914 and 702 × 80 = 56,160; 4,914 + 56,160 = 61,074."
+            },
+            {
+              "option": "61,094",
+              "text": "That is 20 too much. 702 × 7 = 4,914 and 702 × 80 = 56,160; 4,914 + 56,160 = 61,074."
+            }
+          ],
+          "right": "61,074. 702 × 7 = 4,914 and 702 × 80 = 56,160; 4,914 + 56,160 = 61,074.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 206 × 80?",
+          "answer": "16,480",
+          "wrong": [
+            {
+              "option": "1,648",
+              "text": "That loses the zero of 80. 206 × 8 = 1,648, then one zero: 16,480."
+            },
+            {
+              "option": "2,080",
+              "text": "That leaves out the 0 inside 206. 206 × 8 = 1,648, then one zero: 16,480."
+            },
+            {
+              "option": "16,470",
+              "text": "That is 10 too little. 206 × 8 = 1,648, then one zero: 16,480."
+            }
+          ],
+          "right": "16,480. 206 × 8 = 1,648, then one zero: 16,480.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 6,403 × 89?",
+          "answer": "569,867",
+          "wrong": [
+            {
+              "option": "57,227",
+              "text": "That leaves out the 0 of 6,403: it holds its place. 6,403 × 9 = 57,627 and 6,403 × 80 = 512,240; 57,627 + 512,240 = 569,867."
+            },
+            {
+              "option": "108,851",
+              "text": "The tens row needs its zero: 6,403 × 80 = 512,240, not 51,224. 6,403 × 9 = 57,627 and 6,403 × 80 = 512,240; 57,627 + 512,240 = 569,867."
+            },
+            {
+              "option": "5,698,670",
+              "text": "That has one zero too many. 6,403 × 9 = 57,627 and 6,403 × 80 = 512,240; 57,627 + 512,240 = 569,867."
+            }
+          ],
+          "right": "569,867. 6,403 × 9 = 57,627 and 6,403 × 80 = 512,240; 57,627 + 512,240 = 569,867.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the missing factor: 50 × ___ = 40,100",
+          "answer": "802",
+          "wrong": [
+            {
+              "option": "8,020",
+              "text": "That has one zero too many: 8,020 × 50 = 401,000. 802 × 50 = 40,100."
+            },
+            {
+              "option": "812",
+              "text": "812 × 50 = 40,600. 802 × 50 = 40,100."
+            },
+            {
+              "option": "822",
+              "text": "That is 20 too much. 802 × 50 = 40,100."
+            }
+          ],
+          "right": "802. 802 × 50 = 40,100.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao worked out 4,408 × 24 and got 105,792. Which is true?",
+          "answer": "It is right",
+          "wrong": [
+            {
+              "option": "The 0 inside the factor was left out",
+              "text": "Even with 4,408 the product is 105,792. 4,408 × 4 = 17,632 and 4,408 × 20 = 88,160; 17,632 + 88,160 = 105,792."
+            },
+            {
+              "option": "The tens row is missing its zero",
+              "text": "With its zero the product is 105,792. 4,408 × 4 = 17,632 and 4,408 × 20 = 88,160; 17,632 + 88,160 = 105,792."
+            },
+            {
+              "option": "Only one row was found",
+              "text": "Both rows give 105,792. 4,408 × 4 = 17,632 and 4,408 × 20 = 88,160; 17,632 + 88,160 = 105,792."
+            }
+          ],
+          "right": "It is right. 4,408 × 4 = 17,632 and 4,408 × 20 = 88,160; 17,632 + 88,160 = 105,792."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Find the product: 80 × 8,075 = ___",
+          "answer": "646,000",
+          "wrong": [
+            {
+              "option": "6,460,000",
+              "text": "That has one zero too many. 8,075 × 8 = 64,600, then one zero: 646,000."
+            },
+            {
+              "option": "646,010",
+              "text": "That is 10 too much. 8,075 × 8 = 64,600, then one zero: 646,000."
+            },
+            {
+              "option": "646,020",
+              "text": "That is 20 too much. 8,075 × 8 = 64,600, then one zero: 646,000."
+            }
+          ],
+          "right": "646,000. 8,075 × 8 = 64,600, then one zero: 646,000.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}
