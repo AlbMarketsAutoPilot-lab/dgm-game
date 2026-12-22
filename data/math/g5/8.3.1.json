@@ -1,0 +1,151 @@
+{
+  "id": "g5-8.3.1",
+  "number": "8.3.1",
+  "name": "Multiply fractions by whole numbers I",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multiply and simplify",
+      "text": "A fraction times a whole number: multiply the numerator, keep the denominator. 7/11 times 9 is 63/11, or 5 8/11. You can change the order: 9 times 7/11 is 7 times 9/11. If the whole number and the denominator have a common factor, divide both by it first; the product stays the same, and the numbers are smaller. 5/22 times 8 is 5/11 times 4. With three factors do one step after the other. If the whole number is missing, write the product as one fraction and divide its numerator."
+    },
+    {
+      "heading": "Example",
+      "text": "5/22 times 8 is 40/22, or 1 9/11."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Multiply: 14 × 5/6. Give the answer in simplest form.",
+          "answer": "11 2/3",
+          "wrong": [
+            {
+              "option": "2 1/3",
+              "text": "That is 1/6 of 14, the other part. 14 × 5/6 = 70/6 = 11 2/3."
+            },
+            {
+              "option": "5/84",
+              "text": "That multiplies the denominator by 14. 14 × 5/6 = 70/6 = 11 2/3."
+            },
+            {
+              "option": "14 5/6",
+              "text": "That adds instead of multiplying. 14 × 5/6 = 70/6 = 11 2/3."
+            }
+          ],
+          "right": "11 2/3. 14 × 5/6 = 70/6 = 11 2/3."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which one has the same product as 4 × 3/10?",
+          "answer": "3 × 4/10",
+          "wrong": [
+            {
+              "option": "3 × 4/11",
+              "text": "The denominator must stay 10. Both are 12/10: 4 × 3 is the same as 3 × 4, and the denominator stays 10."
+            },
+            {
+              "option": "3 × 10/4",
+              "text": "The denominator must stay 10. Both are 12/10: 4 × 3 is the same as 3 × 4, and the denominator stays 10."
+            },
+            {
+              "option": "4 × 10/3",
+              "text": "That turns the fraction around. Both are 12/10: 4 × 3 is the same as 3 × 4, and the denominator stays 10."
+            }
+          ],
+          "right": "3 × 4/10. Both are 12/10: 4 × 3 is the same as 3 × 4, and the denominator stays 10."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Divide 8 and 6 by their common factor first: 7/8 × 6 = 7/4 × ___. What number goes in the blank?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "8 was divided by 2, so 6 must be divided too. 8 ÷ 2 = 4, so 6 ÷ 2 = 3. Both products are 5 1/4."
+            },
+            {
+              "option": "12",
+              "text": "That multiplies by 2 instead of dividing. 8 ÷ 2 = 4, so 6 ÷ 2 = 3. Both products are 5 1/4."
+            },
+            {
+              "option": "4",
+              "text": "That takes 2 away instead of dividing by it. 8 ÷ 2 = 4, so 6 ÷ 2 = 3. Both products are 5 1/4."
+            }
+          ],
+          "right": "3. 8 ÷ 2 = 4, so 6 ÷ 2 = 3. Both products are 5 1/4.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which whole number times 5/6 is 11 2/3? ___ × 5/6 = 11 2/3",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "70",
+              "text": "That is the numerator of 70/6. Divide it by 5. 11 2/3 = 70/6, and 70 ÷ 5 = 14."
+            },
+            {
+              "option": "6",
+              "text": "That is the denominator. 11 2/3 = 70/6, and 70 ÷ 5 = 14."
+            },
+            {
+              "option": "20",
+              "text": "That adds 6. 11 2/3 = 70/6, and 70 ÷ 5 = 14."
+            }
+          ],
+          "right": "14. 11 2/3 = 70/6, and 70 ÷ 5 = 14.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Multiply all three numbers: 5 × 7/10 × 3. Give the answer in simplest form.",
+          "answer": "10 1/2",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "7/10 was left out. 5 × 7/10 × 3 = 105/10 = 10 1/2."
+            },
+            {
+              "option": "2 1/10",
+              "text": "5 was left out. 5 × 7/10 × 3 = 105/10 = 10 1/2."
+            },
+            {
+              "option": "3 1/2",
+              "text": "3 was left out. 5 × 7/10 × 3 = 105/10 = 10 1/2."
+            }
+          ],
+          "right": "10 1/2. 5 × 7/10 × 3 = 105/10 = 10 1/2."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana works out 4 × 9/10 and gets 36/40. What did Ana do?",
+          "answer": "Multiplied the denominator too",
+          "wrong": [
+            {
+              "option": "Added the numerator",
+              "text": "Then the answer would be 13/10. That way gives 36/40. 4 × 9/10 = 36/10 = 3 3/5."
+            },
+            {
+              "option": "Multiplied only the denominator",
+              "text": "Then the answer would be 9/40. That way gives 36/40. 4 × 9/10 = 36/10 = 3 3/5."
+            },
+            {
+              "option": "Worked it out right",
+              "text": "Then the answer would be 36/10. That way gives 36/40. 4 × 9/10 = 36/10 = 3 3/5."
+            }
+          ],
+          "right": "Multiplied the denominator too. That way gives 36/40. 4 × 9/10 = 36/10 = 3 3/5."
+        }
+      ]
+    }
+  ]
+}

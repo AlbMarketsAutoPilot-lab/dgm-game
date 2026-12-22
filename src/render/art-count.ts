@@ -11,7 +11,7 @@ import { place, place2, placeSub } from "./art-place";
 import { bar, barCmp, col, io, nline, open } from "./art-g2";
 import { bars, lplot, table } from "./art-data";
 import { area, type Fig, figs, mtable, type Rlab, rlab, sbars, strip, tally3 } from "./art-g3";
-import { dgrid, type DLine, dline, mgrid, type FBar, fbar, type FLine, fline, flines, flplot } from "./art-frac";
+import { dgrid, type DLine, dline, mgrid, farr, type FBar, fbar, type FGrid, fgrid, type FLine, fline, flines, flplot } from "./art-frac";
 import { type Beaker, beaker, dial } from "./art-meas3";
 import { afan, amodel, type CRow, cstrip, darray, type Fan, type LFig, lines, prot, type Prot, turn } from "./art-lines";
 import { type PCell, prow } from "./art-pat";
@@ -149,6 +149,8 @@ export type CountPic =
   | { kind: "flplot"; q: number; from: number; to: number; xs: number[]; miss?: number; unit?: "in" | "cm"; w?: string; of?: string }
   | { kind: "dgrid"; n: 10 | 100; ks: number[]; labs?: string[]; c?: number; k2?: number[]; x?: number[] }
   | { kind: "mgrid"; a: number; b: number }
+  | ({ kind: "fgrid" } & FGrid)
+  | { kind: "farr"; rows: number; cols: number; on: number }
   | ({ kind: "dline" } & DLine);
 
 const BUTTON = ["#5b8fd9", "#e8862f", "#6fb352", "#e8607f", "#9b59b6"];
@@ -883,6 +885,8 @@ export function countPic(p: CountPic): string {
     case "flplot": return flplot(p.q, p.from, p.to, p.xs, p.miss, p.unit, p.w, p.of);
     case "dgrid": return dgrid(p.n, p.ks, p.labs, p.c ?? 0, p.k2, p.x);
     case "mgrid": return mgrid(p.a, p.b);
+    case "fgrid": return fgrid(p);
+    case "farr": return farr(p.rows, p.cols, p.on);
     case "dline": return dline(p);
   }
 }

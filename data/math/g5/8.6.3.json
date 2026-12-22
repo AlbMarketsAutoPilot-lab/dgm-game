@@ -1,0 +1,169 @@
+{
+  "id": "g5-8.6.3",
+  "number": "8.6.3",
+  "name": "Area of rectangles with fractions",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Areas and missing sides",
+      "text": "The area of a rectangle is one side times the other. If the area and one side are known, find the fraction that gives the area: 3/11 times a side is 6/143, so the side is 2/13. For the perimeter you need both sides: add them and take the sum two times. The perimeter of a square is four times its side, so one side is a fourth of it. Two rectangles with the same height that stand side by side are one longer rectangle: add their widths, then multiply."
+    },
+    {
+      "heading": "Example",
+      "text": "A square with a side of 3/11 has an area of 9/121."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the area of this rectangle. Its sides are in units, so the area is in square units. Give the answer in simplest form.",
+          "answer": "8/27",
+          "wrong": [
+            {
+              "option": "2 2/9",
+              "text": "That is the perimeter, the way around. 2/3 × 4/9 = 8/27."
+            },
+            {
+              "option": "1 1/2",
+              "text": "That turns the second fraction around. 2/3 × 4/9 = 8/27."
+            },
+            {
+              "option": "8/9",
+              "text": "The denominators were not multiplied. 2/3 × 4/9 = 8/27."
+            }
+          ],
+          "right": "8/27. 2/3 × 4/9 = 8/27.",
+          "pic": {
+            "kind": "fgrid",
+            "a": 2,
+            "n": 3,
+            "b": 4,
+            "m": 9,
+            "mode": "bare",
+            "top": 1,
+            "left": 1
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The sides are in units. Which rectangle has an area of 3/14 square units?",
+          "answer": "3/4 by 2/7",
+          "wrong": [
+            {
+              "option": "4/9 by 1/6",
+              "text": "That area is 2/27. 3/4 × 2/7 = 6/28 = 3/14."
+            },
+            {
+              "option": "5/9 by 2/5",
+              "text": "That area is 2/9. 3/4 × 2/7 = 6/28 = 3/14."
+            },
+            {
+              "option": "7/9 by 1/5",
+              "text": "That area is 7/45. 3/4 × 2/7 = 6/28 = 3/14."
+            }
+          ],
+          "right": "3/4 by 2/7. 3/4 × 2/7 = 6/28 = 3/14."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "This rectangle has an area of 14/27 square units. Which length is missing?",
+          "answer": "2/3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "7/9 × 1 is 7/9. Width times height is the area: 7/9 × 2/3 = 14/27."
+            },
+            {
+              "option": "1/2",
+              "text": "7/9 × 1/2 is 7/18. Width times height is the area: 7/9 × 2/3 = 14/27."
+            },
+            {
+              "option": "98/243",
+              "text": "That multiplies the product by 7/9 again. Width times height is the area: 7/9 × 2/3 = 14/27."
+            }
+          ],
+          "right": "2/3. Width times height is the area: 7/9 × 2/3 = 14/27.",
+          "pic": {
+            "kind": "fgrid",
+            "a": 7,
+            "n": 9,
+            "b": 2,
+            "m": 3,
+            "mode": "bare",
+            "top": 1,
+            "left": 2
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Two rectangles stand side by side. Both are 2/3 unit tall. One is 3/8 unit wide and the other 2/3 unit. How many square units are they together? Write the answer in simplest form.",
+          "answer": "25/36",
+          "wrong": [
+            {
+              "option": "1/4",
+              "text": "That is only the first rectangle. Together they are 3/8 + 2/3 = 1 1/24 units wide. 2/3 × 1 1/24 = 2/3 × 25/24 = 50/72 = 25/36."
+            },
+            {
+              "option": "1 1/24",
+              "text": "That is only the width of both together. Together they are 3/8 + 2/3 = 1 1/24 units wide. 2/3 × 1 1/24 = 2/3 × 25/24 = 50/72 = 25/36."
+            },
+            {
+              "option": "4/9",
+              "text": "That is only the second rectangle. Together they are 3/8 + 2/3 = 1 1/24 units wide. 2/3 × 1 1/24 = 2/3 × 25/24 = 50/72 = 25/36."
+            }
+          ],
+          "right": "25/36. Together they are 3/8 + 2/3 = 1 1/24 units wide. 2/3 × 1 1/24 = 2/3 × 25/24 = 50/72 = 25/36."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The perimeter of a square is 1 1/2 units. What is its area, in square units? Give the answer in simplest form.",
+          "answer": "9/64",
+          "wrong": [
+            {
+              "option": "3/32",
+              "text": "The numerators must be multiplied, not added. One side is 1 1/2 divided by 4: 3/8. 3/8 × 3/8 = 9/64."
+            },
+            {
+              "option": "3/4",
+              "text": "That is two sides. One side is 1 1/2 divided by 4: 3/8. 3/8 × 3/8 = 9/64."
+            },
+            {
+              "option": "9/16",
+              "text": "That multiplies the perimeter by a side. One side is 1 1/2 divided by 4: 3/8. 3/8 × 3/8 = 9/64."
+            }
+          ],
+          "right": "9/64. One side is 1 1/2 divided by 4: 3/8. 3/8 × 3/8 = 9/64."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A rectangle is 3/10 unit long, and its area is 1/20 square units. How many units is it around the rectangle? Give the answer in simplest form.",
+          "answer": "14/15",
+          "wrong": [
+            {
+              "option": "7/20",
+              "text": "The area is not the width. The width is 1/6, because 3/10 × 1/6 = 1/20. Around it: 3/10 + 1/6 + 3/10 + 1/6 = 14/15."
+            },
+            {
+              "option": "7/10",
+              "text": "The area is not the width. The width is 1/6, because 3/10 × 1/6 = 1/20. Around it: 3/10 + 1/6 + 3/10 + 1/6 = 14/15."
+            },
+            {
+              "option": "1/6",
+              "text": "That is the width. Now go around the rectangle. The width is 1/6, because 3/10 × 1/6 = 1/20. Around it: 3/10 + 1/6 + 3/10 + 1/6 = 14/15."
+            }
+          ],
+          "right": "14/15. The width is 1/6, because 3/10 × 1/6 = 1/20. Around it: 3/10 + 1/6 + 3/10 + 1/6 = 14/15."
+        }
+      ]
+    }
+  ]
+}

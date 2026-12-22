@@ -172,6 +172,46 @@ export function mgrid(a: number, b: number): string {
   const label = `${n === 1 ? "A square" : `${n} squares of the same size`}, each cut into 100 equal small squares: ${a} columns shaded blue${n > 1 ? " across the squares" : ""}, ${b} rows shaded yellow${n > 1 ? " on each square" : ""}, and where they overlap, ${a * b} small squares, green.`;
   return svg(W, H, label, s);
 }
+/** Fraction times fraction as an area (Grade 5 Topic 8): big squares of 1 unit, each cut into n columns and m rows; a/n is
+ * the way across, b/m the way down. `mode`: "mix" (a/n of the square blue, b/m yellow, both green), "plain" (only the
+ * rectangle a/n by b/m, blue), "parts" (both past 1: wholes by wholes blue, the rest across orange, the rest down
+ * yellow, the corner green), "bare" (the rectangle alone, no squares). `top` and `left`: the side's number beside it (1)
+ * or a red question mark (2). */
+export type FGrid = { a: number; n: number; b: number; m: number; mode?: "mix" | "plain" | "parts" | "bare"; top?: 1 | 2; left?: 1 | 2 };
+export function fgrid(p: FGrid): string {
+  const { a, n, b, m, mode = "plain" } = p, cx = Math.ceil(a / n), cy = Math.ceil(b / m), bare = mode === "bare", w = a / n, h = b / m;
+  const U = bare ? Math.min(230 / w, 120 / h) : cx * cy === 1 ? 170 : Math.min(150, 420 / cx, 260 / cy), V = bare ? Math.max(U, 46 / h) : m === 1 && b > 1 ? U * 0.4 : U, big = cx * cy > 1 && !bare ? 30 : 18;
+  const X0 = p.left ? 22 + big * 2 : 14, Y0 = p.top ? 8 + big * 2.4 : 14, W = X0 + (bare ? w : cx) * U + 14, H = Y0 + (bare ? h : cy) * V + 14, u = U / n, z = V / m;
+  const BLUE = "#9fc0ee", YEL = "#f5e08c", GRN = "#5fae4c", ORG = "#f2b06a";
+  let s = card(W, H);
+  if (bare) s += `<rect x="${X0}" y="${Y0}" width="${f2(w * U)}" height="${f2(h * V)}" fill="${BLUE}" ${S}/>`;
+  else {
+    for (let c = 0; c < cx * n; c++) for (let r = 0; r < cy * m; r++) {
+      const A = c < a, B = r < b, wc = c < Math.floor(a / n) * n, wr = r < Math.floor(b / m) * m;
+      const fill = mode === "mix" ? (A && B ? GRN : A ? BLUE : B ? YEL : "#ffffff") : !(A && B) ? "#ffffff" : mode === "plain" || (wc && wr) ? BLUE : wr ? ORG : wc ? YEL : GRN;
+      s += `<rect x="${f2(X0 + c * u)}" y="${f2(Y0 + r * z)}" width="${f2(u)}" height="${f2(z)}" fill="${fill}" stroke="#8a7a90" stroke-width="1.2"/>`;
+    }
+    for (let i = 0; i < cx; i++) for (let j = 0; j < cy; j++) s += `<rect x="${f2(X0 + i * U)}" y="${f2(Y0 + j * V)}" width="${f2(U)}" height="${f2(V)}" fill="none" ${S2}/>`;
+    s += `<rect x="${X0}" y="${Y0}" width="${f2(a * u)}" height="${f2(b * z)}" fill="none" ${S}/>`;
+  }
+  const lx = X0 + (w * U) / 2, ly = Y0 + (h * V) / 2;
+  if (p.top) s += p.top === 2 ? ask(lx, 26) : mixed(lx, 4 + big * 1.3, a, n, big);
+  if (p.left) s += p.left === 2 ? ask(30, ly) : mixed(14 + big, ly, b, m, big);
+  const side = (k: 1 | 2 | undefined, t: number, q: number) => (k === 1 ? ` marked ${mixedText(t, q)}` : k === 2 ? " marked with a question mark" : "");
+  const label = bare ? `A rectangle, its side across${side(p.top, a, n)}, its side down${side(p.left, b, m)}.`
+    : `${cx * cy === 1 ? "A square" : `${cy} by ${cx} ${V === U ? "squares" : "boxes"} of the same size`}, each cut into ${n} columns and ${m} rows: ${mode === "mix" ? `${a} columns shaded blue, ${b} rows shaded yellow, and where they overlap green` : `a shaded rectangle ${a} columns wide${side(p.top, a, n)} and ${b} rows tall${side(p.left, b, m)}`}.`;
+  return svg(W, H, label, s);
+}
+/** An array of counters in equal rows, the first `on` rows blue and the rest white (Grade 5 Topic 8). */
+export function farr(rows: number, cols: number, on: number): string {
+  const c = 26, g = 30, x0 = 16, y0 = 12, W = x0 * 2 + cols * c, H = y0 * 2 + rows * g;
+  let s = card(W, H);
+  for (let r = 0; r < rows; r++) {
+    s += `<rect x="${x0 - 6}" y="${y0 + r * g + 2}" width="${cols * c + 12}" height="${g - 4}" rx="9" fill="${r < on ? "#dce8fa" : "#f3ecdc"}"/>`;
+    for (let k = 0; k < cols; k++) s += `<circle cx="${x0 + k * c + c / 2}" cy="${y0 + r * g + g / 2}" r="9" fill="${r < on ? SHADE[0][0] : "#ffffff"}" stroke="${INK}" stroke-width="1.6"/>`;
+  }
+  return svg(W, H, `An array of counters: ${rows} equal rows of ${cols}, ${on === rows ? "all" : on || "none"} of the rows blue.`, s);
+}
 /** A decimal number line from a to b (in hundredths: 230 is 2.3), a tick every `by` hundredths (at most 20 spaces);
  * the numbers in `labs` written under their ticks (the two ends when left out), letters over ticks (`pts`), a red dot
  * (`dot`), a red question mark under a tick (`ask`). Wholes have the tallest ticks, tenths the middle ones. With `th`

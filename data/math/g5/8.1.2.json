@@ -1,0 +1,241 @@
+{
+  "id": "g5-8.1.2",
+  "number": "8.1.2",
+  "name": "Multiply fractions by whole numbers: choose the model",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "What a model must show",
+      "text": "A model of a multiplication shows two things: how many groups, and how much is in each group. For 4 times 3/13 you need 4 groups, and each group has 3 parts of 1/13. On a strip every group has its own color. On a number line every group is one hop from 0. A model with the same total but other groups shows another multiplication. To find a mistake, check the number of groups first and then the parts in one group. All parts together are the product: 12 parts of 1/13."
+    },
+    {
+      "heading": "Example",
+      "text": "5 groups of 2/11 are 5 colors with 2 parts each."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each color is one group. Which strip shows 3 × 2/7?",
+          "answer": "3 groups of 2/7",
+          "wrong": [
+            {
+              "option": "3 groups of 1/7",
+              "text": "Each group has 1 part, not 2. 3 groups with 2 parts of 1/7 in each."
+            },
+            {
+              "option": "2 groups of 2/7",
+              "text": "That strip has 2 groups, not 3. 3 groups with 2 parts of 1/7 in each."
+            },
+            {
+              "option": "2 groups of 3/7",
+              "text": "That is 2 groups of 3 parts: the same product, but other groups. 3 groups with 2 parts of 1/7 in each."
+            }
+          ],
+          "right": "3 groups of 2/7. 3 groups with 2 parts of 1/7 in each.",
+          "optionPics": {
+            "3 groups of 2/7": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 7,
+                  "k": 2,
+                  "k2": 2,
+                  "k3": 2
+                }
+              ]
+            },
+            "3 groups of 1/7": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 7,
+                  "k": 1,
+                  "k2": 1,
+                  "k3": 1
+                }
+              ]
+            },
+            "2 groups of 2/7": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 7,
+                  "k": 2,
+                  "k2": 2
+                }
+              ]
+            },
+            "2 groups of 3/7": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 7,
+                  "k": 3,
+                  "k2": 3
+                }
+              ]
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The strip is 1 whole, and each color is one group. Which multiplication is it?",
+          "answer": "2 × 3/14",
+          "wrong": [
+            {
+              "option": "3 × 3/14",
+              "text": "There are 2 colors, not 3. There are 2 colors with 3 of the 14 parts each."
+            },
+            {
+              "option": "2 × 4/14",
+              "text": "Each group has 3 parts, not 4. There are 2 colors with 3 of the 14 parts each."
+            },
+            {
+              "option": "3 × 2/14",
+              "text": "That is 3 groups of 2 parts: the same product, but other groups. There are 2 colors with 3 of the 14 parts each."
+            }
+          ],
+          "right": "2 × 3/14. There are 2 colors with 3 of the 14 parts each.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 14,
+                "k": 3,
+                "k2": 3
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The hops start at 0. Which multiplication does this model show?",
+          "answer": "2 × 5/6",
+          "wrong": [
+            {
+              "option": "2 × 1/6",
+              "text": "Each hop goes over 5 parts, not 1. 2 hops, and each one goes over 5 parts of 1/6."
+            },
+            {
+              "option": "2 × 5/7",
+              "text": "Each whole is cut into 6 parts, not 7. 2 hops, and each one goes over 5 parts of 1/6."
+            },
+            {
+              "option": "2 × 6/6",
+              "text": "Each hop goes over 5 parts, not 6. 2 hops, and each one goes over 5 parts of 1/6."
+            }
+          ],
+          "right": "2 × 5/6. 2 hops, and each one goes over 5 parts of 1/6.",
+          "pic": {
+            "kind": "fline",
+            "n": 6,
+            "to": 2,
+            "from": 0,
+            "hops": 2,
+            "step": 5
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai draws 9 × 7/9 on a number line, starting at 0. Which hops are right?",
+          "answer": "9 hops of 7/9",
+          "wrong": [
+            {
+              "option": "7 hops of 1/9",
+              "text": "That leaves out the 9 groups. 9 times 7/9 is 9 hops, and each one is 7/9 long."
+            },
+            {
+              "option": "9 hops of 1/9",
+              "text": "Each hop must be 7 parts long, not 1. 9 times 7/9 is 9 hops, and each one is 7/9 long."
+            },
+            {
+              "option": "9 hops of 9/7",
+              "text": "That turns the fraction around. 9 times 7/9 is 9 hops, and each one is 7/9 long."
+            }
+          ],
+          "right": "9 hops of 7/9. 9 times 7/9 is 9 hops, and each one is 7/9 long."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao draws a model of 2 × 2/9, one strip for each group. What is wrong with the model?",
+          "answer": "Each group has 1 part too many",
+          "wrong": [
+            {
+              "option": "One group is missing",
+              "text": "Compare the model with the multiplication. 2 × 2/9 needs 2 strips with 2 blue parts in each. The model has 2 strips with 3 blue parts in each."
+            },
+            {
+              "option": "There is one group too many",
+              "text": "Compare the model with the multiplication. 2 × 2/9 needs 2 strips with 2 blue parts in each. The model has 2 strips with 3 blue parts in each."
+            },
+            {
+              "option": "Each group has 1 part too few",
+              "text": "Compare the model with the multiplication. 2 × 2/9 needs 2 strips with 2 blue parts in each. The model has 2 strips with 3 blue parts in each."
+            }
+          ],
+          "right": "Each group has 1 part too many. 2 × 2/9 needs 2 strips with 2 blue parts in each. The model has 2 strips with 3 blue parts in each.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 9,
+                "k": 3
+              },
+              {
+                "n": 9,
+                "k": 3
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Each strip is 1 whole. All the blue parts together are a product. Which multiplication has this product?",
+          "answer": "7 × 2/5",
+          "wrong": [
+            {
+              "option": "7 × 3/5",
+              "text": "That makes 21 parts. There are 14 blue parts of 1/5, and 7 × 2 = 14."
+            },
+            {
+              "option": "8 × 2/5",
+              "text": "That makes 16 parts. There are 14 blue parts of 1/5, and 7 × 2 = 14."
+            },
+            {
+              "option": "6 × 2/5",
+              "text": "That makes 12 parts. There are 14 blue parts of 1/5, and 7 × 2 = 14."
+            }
+          ],
+          "right": "7 × 2/5. There are 14 blue parts of 1/5, and 7 × 2 = 14.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 5,
+                "k": 5
+              },
+              {
+                "n": 5,
+                "k": 5
+              },
+              {
+                "n": 5,
+                "k": 4
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1543,6 +1543,23 @@
   chapters' strides through the seed start again at 1 (large strides made these question makers slow). `probe.ts`
   allows 0 as a term in 7.1.1, where it is a benchmark. The long check in four parallel parts by Lesson takes about 3
   minutes.
+- **Grade 5 Topic 8 "Apply Understanding of Multiplication to Multiply Fractions" (M9, 22 Dec 2026), 30 chapters, 8.1.1
+  to 8.9.2** (owner's list, 9 lessons, none created; the owner's picture of Lesson 8-6 is cut after 8.6.3, so ask whether
+  another chapter follows). One file, `src/math/g5/t08.ts`, 180 question types; `test/g5/check08.ts` measures every
+  number line, strip, array and area model and works every answer out again from the words, blanks and expressions (its
+  own table for tasks and stories), checks that "simplest form" is so, and that a mistake is never right too. Grade 4
+  Topic 10 multiplies a whole number by a fraction and Topic 17 starts a/b × q, so Topic 8 goes on (Common Core
+  5.NF.B.4a-b, 5a-b, 6): multiples in simplest form past 1; the same product with other hops; fractions of an array, of a
+  number and of a line; common factors before multiplying; what a child did; two and three fractions; missing numbers in
+  every place; tiles, areas, missing sides and perimeters; mixed numbers estimated, in four parts of an area model, as
+  fractions greater than 1, in rows and hops; a product compared with a factor without multiplying, with the reason;
+  one-, two- and three-step stories. Answers are in simplest form unless a fraction greater than 1 is asked for. **Metric
+  and US:** 8.3.3, 8.5.2, 8.6.2, 8.9.1 and 8.9.2 (kilometers, meters, kilograms, liters / miles, yards, pounds, quarts,
+  gallons, cups), each with its own numbers. **New picture kinds** in `src/render/art-frac.ts`: `fgrid` (a fraction or
+  mixed number by another on unit squares: overlap in green, plain, four colored parts, or a bare rectangle with a
+  side "?") and `farr` (counters in equal rows, some rows blue), seen at 390x844, 360x640 and 844x390. In 8.7.5 the
+  wholes are flat boxes, not squares, so that the small parts stay wide enough to count on a phone. No answer is over 31
+  letters.
 - **Metric and US conversion of the older Topics: done (owner, 17 Dec 2026).** A search of every chapter for unit words
   and marks found that every Grade 2 and Grade 3 chapter with a measurement unit has its US version (Grade 2: 36 chapters,
   Grade 3: 45); Grade 4 was built with both (32). Kindergarten and Grade 1 use no standard units (cups of water, steps),
@@ -1551,7 +1568,7 @@
   recommendation, asked by the owner). `docs/prompts/MathMode_M9_G5.md` is the Grade 5 session card: token saving
   (one Topic per session, medium effort after Topic 1, reading by parts, tests split per Topic), better quality (more
   sentence forms, real contexts, more steps), the set-up around the sample chapter g5-1.1.3, and the prompt to paste.
-- **The next session:** Grade 5 Topic 8, from `docs/prompts/MathMode_M9_G5.md` (medium effort).
+- **The next session:** Grade 5 Topic 9, from `docs/prompts/MathMode_M9_G5.md` (medium effort).
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

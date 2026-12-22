@@ -1,0 +1,189 @@
+{
+  "id": "g5-8.7.6",
+  "number": "8.7.6",
+  "name": "Multiply a mixed number by a whole number using a model II",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Hops longer than 1",
+      "text": "A hop of 1 3/11 goes over one whole and 3 more parts: 14 parts of 1/11. Four hops are 4 times 14 parts, 56/11, or 5 1/11. To find how many hops lead to a point, count the small parts to the point and divide by the parts in one hop. To find the length of a hop, divide the parts by the number of hops. If you know one hop, you know where any number of hops ends, also outside of the picture. Whole number times denominator plus numerator gives the parts in one hop."
+    },
+    {
+      "heading": "Example",
+      "text": "5 hops of 2 1/13 are 135/13, or 10 5/13."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each hop on the number line is 2 1/4 long. Where does the last hop end? Give the answer in simplest form.",
+          "answer": "4 1/2",
+          "wrong": [
+            {
+              "option": "4 1/4",
+              "text": "That adds instead of multiplying. There are 2 hops. 2 × 2 1/4 = 2 × 9/4 = 18/4 = 4 1/2."
+            },
+            {
+              "option": "4",
+              "text": "That leaves out the fraction. There are 2 hops. 2 × 2 1/4 = 2 × 9/4 = 18/4 = 4 1/2."
+            },
+            {
+              "option": "2 1/2",
+              "text": "The whole number 2 was not multiplied by 2. There are 2 hops. 2 × 2 1/4 = 2 × 9/4 = 18/4 = 4 1/2."
+            }
+          ],
+          "right": "4 1/2. There are 2 hops. 2 × 2 1/4 = 2 × 9/4 = 18/4 = 4 1/2.",
+          "pic": {
+            "kind": "fline",
+            "n": 4,
+            "to": 5,
+            "from": 0,
+            "hops": 2,
+            "step": 9
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each hop goes past a whole. Count the parts in one hop. Which multiplication do the hops show?",
+          "answer": "4 × 1 2/3",
+          "wrong": [
+            {
+              "option": "4 × 2/3",
+              "text": "Each hop is longer than 1. 4 hops, each over 5 parts of 1/3: 5/3 = 1 2/3."
+            },
+            {
+              "option": "5 × 1 2/3",
+              "text": "There are 4 hops, not 5. 4 hops, each over 5 parts of 1/3: 5/3 = 1 2/3."
+            },
+            {
+              "option": "4 × 2 2/3",
+              "text": "The hops are not that long. 4 hops, each over 5 parts of 1/3: 5/3 = 1 2/3."
+            }
+          ],
+          "right": "4 × 1 2/3. 4 hops, each over 5 parts of 1/3: 5/3 = 1 2/3.",
+          "pic": {
+            "kind": "fline",
+            "n": 3,
+            "to": 7,
+            "from": 0,
+            "hops": 4,
+            "step": 5
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The red dot is at ___ × 1 1/2. What number goes in the blank?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "That is the number of small parts. One hop of 1 1/2 is 3 parts. The dot is 9 parts of 1/2 from 0, and one hop is 3 parts: 9 ÷ 3 = 3."
+            },
+            {
+              "option": "4",
+              "text": "That is the number of hops of 1. The dot is 9 parts of 1/2 from 0, and one hop is 3 parts: 9 ÷ 3 = 3."
+            },
+            {
+              "option": "5",
+              "text": "That is 2 too much. The dot is 9 parts of 1/2 from 0, and one hop is 3 parts: 9 ÷ 3 = 3."
+            }
+          ],
+          "right": "3. The dot is 9 parts of 1/2 from 0, and one hop is 3 parts: 9 ÷ 3 = 3.",
+          "shuffle": true,
+          "pic": {
+            "kind": "fline",
+            "n": 2,
+            "to": 5,
+            "dot": 9
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "8 × 5 9/10 = 8 × ___/10. What number goes in the blank?",
+          "answer": "59",
+          "wrong": [
+            {
+              "option": "472",
+              "text": "That counts the parts of all the hops. 5 wholes have 5 × 10 = 50 parts, and 9 more are 59."
+            },
+            {
+              "option": "60",
+              "text": "That is 1 too much. 5 wholes have 5 × 10 = 50 parts, and 9 more are 59."
+            },
+            {
+              "option": "61",
+              "text": "That is 2 too much. 5 wholes have 5 × 10 = 50 parts, and 9 more are 59."
+            }
+          ],
+          "right": "59. 5 wholes have 5 × 10 = 50 parts, and 9 more are 59.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "3 hops of the same length go from 0 to 5 1/4. How long is each hop?",
+          "answer": "1 3/4",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "That is one small part too long. Each hop goes over 7 parts of 1/4: 7/4 = 1 3/4."
+            },
+            {
+              "option": "1",
+              "text": "The fraction is missing. Each hop goes over 7 parts of 1/4: 7/4 = 1 3/4."
+            },
+            {
+              "option": "3/4",
+              "text": "That is one whole too little. Each hop goes over 7 parts of 1/4: 7/4 = 1 3/4."
+            }
+          ],
+          "right": "1 3/4. Each hop goes over 7 parts of 1/4: 7/4 = 1 3/4.",
+          "pic": {
+            "kind": "fline",
+            "n": 4,
+            "to": 6,
+            "from": 0,
+            "hops": 3,
+            "step": 7
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "You see 2 hops of 2 2/3. The hops go on past the end of the line. What number do 10 hops reach? Write the answer in simplest form.",
+          "answer": "26 2/3",
+          "wrong": [
+            {
+              "option": "5 1/3",
+              "text": "That is the end of the hops in the picture. 10 × 2 2/3 = 10 × 8/3 = 80/3 = 26 2/3."
+            },
+            {
+              "option": "21 1/3",
+              "text": "That counts only the hops you do not see. 10 × 2 2/3 = 10 × 8/3 = 80/3 = 26 2/3."
+            },
+            {
+              "option": "8 2/3",
+              "text": "The whole number 2 was not multiplied by 10. 10 × 2 2/3 = 10 × 8/3 = 80/3 = 26 2/3."
+            }
+          ],
+          "right": "26 2/3. 10 × 2 2/3 = 10 × 8/3 = 80/3 = 26 2/3.",
+          "pic": {
+            "kind": "fline",
+            "n": 3,
+            "to": 6,
+            "from": 0,
+            "hops": 2,
+            "step": 8
+          }
+        }
+      ]
+    }
+  ]
+}

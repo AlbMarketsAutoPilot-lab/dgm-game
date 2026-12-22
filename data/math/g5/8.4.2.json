@@ -1,0 +1,182 @@
+{
+  "id": "g5-8.4.2",
+  "number": "8.4.2",
+  "name": "Multiply two fractions using models",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The overlap is the product",
+      "text": "For 3/11 times 4/13, cut a square into 11 columns and 13 rows, 143 parts. Shade 3 columns in one color and 4 rows in another. Where both colors meet there are 3 times 4 parts, so 12 parts, and the product is 12/143. You multiply the numerators for the parts in the overlap and the denominators for all the parts. The part with only one color is what is left of it without the overlap. If one fraction is missing, look at the rows or the columns again."
+    },
+    {
+      "heading": "Example",
+      "text": "5/11 times 2/13 is 10/143."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use the green part of the square to find 5/6 × 1/3. Write the answer in simplest form.",
+          "answer": "5/18",
+          "wrong": [
+            {
+              "option": "5/13",
+              "text": "That compares the green parts with the others, not with the whole square. 5 of 18 small parts are green. 5/6 × 1/3 = 5/18."
+            },
+            {
+              "option": "2 1/2",
+              "text": "That turns the second fraction around. 5 of 18 small parts are green. 5/6 × 1/3 = 5/18."
+            },
+            {
+              "option": "2/3",
+              "text": "That adds the numerators and the denominators. 5 of 18 small parts are green. 5/6 × 1/3 = 5/18."
+            }
+          ],
+          "right": "5/18. 5 of 18 small parts are green. 5/6 × 1/3 = 5/18.",
+          "pic": {
+            "kind": "fgrid",
+            "a": 5,
+            "n": 6,
+            "b": 1,
+            "m": 3,
+            "mode": "mix"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The green part is a product of two fractions. Which multiplication is it?",
+          "answer": "3/4 × 6/7",
+          "wrong": [
+            {
+              "option": "3/4 × 6/8",
+              "text": "There are 7 rows in one square, not 8. It is 3 of 4 columns wide and 6 of 7 rows tall: 3/4 × 6/7."
+            },
+            {
+              "option": "3/4 × 7/7",
+              "text": "The rectangle is 6 rows tall, not 7. It is 3 of 4 columns wide and 6 of 7 rows tall: 3/4 × 6/7."
+            },
+            {
+              "option": "3/5 × 6/7",
+              "text": "There are 4 columns in one square, not 5. It is 3 of 4 columns wide and 6 of 7 rows tall: 3/4 × 6/7."
+            }
+          ],
+          "right": "3/4 × 6/7. It is 3 of 4 columns wide and 6 of 7 rows tall: 3/4 × 6/7.",
+          "pic": {
+            "kind": "fgrid",
+            "a": 3,
+            "n": 4,
+            "b": 6,
+            "m": 7,
+            "mode": "mix"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "3/4 × 2/3 = ___/12. What number goes in the blank?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "That adds the numerators. The product is 3 columns wide and 2 rows tall: 3 × 2 = 6."
+            },
+            {
+              "option": "9",
+              "text": "Those are all the parts in 3/4 of the square. The product is 3 columns wide and 2 rows tall: 3 × 2 = 6."
+            },
+            {
+              "option": "8",
+              "text": "Those are all the parts in 2/3 of the square. The product is 3 columns wide and 2 rows tall: 3 × 2 = 6."
+            }
+          ],
+          "right": "6. The product is 3 columns wide and 2 rows tall: 3 × 2 = 6.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai draws a square to show 2/9 × 5/6. How many equal parts does it have, and how many are green?",
+          "answer": "54 parts, 10 of them green",
+          "wrong": [
+            {
+              "option": "54 parts, 7 of them green",
+              "text": "The green parts must be multiplied too. 9 × 6 = 54 parts, and 2 × 5 = 10 of them are green."
+            },
+            {
+              "option": "54 parts, 12 of them green",
+              "text": "Those are all the parts in 2/9 of the square. 9 × 6 = 54 parts, and 2 × 5 = 10 of them are green."
+            },
+            {
+              "option": "15 parts, 10 of them green",
+              "text": "9 columns and 6 rows make 54 parts, not 15. 9 × 6 = 54 parts, and 2 × 5 = 10 of them are green."
+            }
+          ],
+          "right": "54 parts, 10 of them green. 9 × 6 = 54 parts, and 2 × 5 = 10 of them are green."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The blue and green columns are 4/5 of the square. Complete the sentence for the green part: 4/5 × ___ = 4/30. Which fraction is missing?",
+          "answer": "1/6",
+          "wrong": [
+            {
+              "option": "4/5",
+              "text": "That is the fraction you know already. 1 of the 6 rows is yellow or green. 4/5 × 1/6 = 4/30."
+            },
+            {
+              "option": "2/15",
+              "text": "That is the product. 1 of the 6 rows is yellow or green. 4/5 × 1/6 = 4/30."
+            },
+            {
+              "option": "1/5",
+              "text": "The square has 6 rows, not 5. 1 of the 6 rows is yellow or green. 4/5 × 1/6 = 4/30."
+            }
+          ],
+          "right": "1/6. 1 of the 6 rows is yellow or green. 4/5 × 1/6 = 4/30.",
+          "pic": {
+            "kind": "fgrid",
+            "a": 4,
+            "n": 5,
+            "b": 1,
+            "m": 6,
+            "mode": "mix"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What part of this model of 1/6 × 2/3 is only blue, without the green part? Give the answer in simplest form.",
+          "answer": "1/18",
+          "wrong": [
+            {
+              "option": "1/6",
+              "text": "That is blue and green together. 1/6 of the square is blue or green: 3 of 18 parts. 3 − 2 = 1, so 1 part is only blue: 1/18."
+            },
+            {
+              "option": "1/9",
+              "text": "That is the green part. 1/6 of the square is blue or green: 3 of 18 parts. 3 − 2 = 1, so 1 part is only blue: 1/18."
+            },
+            {
+              "option": "8/9",
+              "text": "That is everything that is not green. 1/6 of the square is blue or green: 3 of 18 parts. 3 − 2 = 1, so 1 part is only blue: 1/18."
+            }
+          ],
+          "right": "1/18. 1/6 of the square is blue or green: 3 of 18 parts. 3 − 2 = 1, so 1 part is only blue: 1/18.",
+          "pic": {
+            "kind": "fgrid",
+            "a": 1,
+            "n": 6,
+            "b": 2,
+            "m": 3,
+            "mode": "mix"
+          }
+        }
+      ]
+    }
+  ]
+}
