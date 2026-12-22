@@ -10,7 +10,7 @@ import { share, shares, type Share } from "./art-share";
 import { place, place2, placeSub } from "./art-place";
 import { bar, barCmp, col, io, nline, open } from "./art-g2";
 import { bars, freq, lplot, table } from "./art-data";
-import { type Plane, plane, type Prism, prism } from "./art-vol";
+import { type Plane, plane, type Prism, prism, type Tree, tree } from "./art-vol";
 import { area, type Fig, figs, mtable, type Rlab, rlab, sbars, strip, tally3 } from "./art-g3";
 import { dgrid, type DLine, dline, mgrid, farr, type FBar, fbar, type FGrid, fgrid, type FLine, fline, flines, flplot } from "./art-frac";
 import { type Beaker, beaker, dial } from "./art-meas3";
@@ -128,6 +128,7 @@ export type CountPic =
   | { kind: "table"; head: [string, string]; rows: [string, number][]; marks?: boolean; ask?: number; comma?: boolean; money?: boolean }
   | Prism
   | Plane
+  | Tree
   | { kind: "freq"; head: [string, string]; rows: [string, number][]; ask?: number }
   | { kind: "mtable"; rows: number[]; cols: number[]; ask?: [number, number]; blank?: number[] }
   | { kind: "area"; rows: number; parts: number[]; top: (number | "?")[]; side: number | "?"; inner: (number | "?" | null)[] }
@@ -868,6 +869,7 @@ export function countPic(p: CountPic): string {
     case "freq": return freq(p.head, p.rows, p.ask);
     case "prism": return prism(p);
     case "plane": return plane(p);
+    case "tree": return tree(p);
     case "mtable": return mtable(p.rows, p.cols, p.ask, p.blank);
     case "area": return area(p.rows, p.parts, p.top, p.side, p.inner);
     case "strip": return strip(p.k, p.size, p.total);

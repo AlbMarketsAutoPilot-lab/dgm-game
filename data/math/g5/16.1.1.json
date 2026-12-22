@@ -1,0 +1,182 @@
+{
+  "id": "g5-16.1.1",
+  "number": "16.1.1",
+  "name": "Acute, obtuse, and right triangles",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The 3 angles make 180°",
+      "text": "Name a triangle by its largest angle. Acute: every angle is smaller than 90°. Right: one angle is exactly 90°. Obtuse: one angle is larger than 90°. The 3 angles of every triangle add up to 180°, so two angles tell you the third. When angles are given as \"times as large\", count equal parts and share 180° among them. On a grid, compare a corner with a square corner: two sides make one when their moves trade places and one turns around, such as right 8, up 7 and left 7, up 8."
+    },
+    {
+      "heading": "Example",
+      "text": "Two angles are 12° and 11°. Together they make 23°, so 157° is left for the third angle. That is more than 90°: the triangle is obtuse."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A ramp, the floor, and a wall make a right triangle. One angle is 17°. How many degrees is the other acute angle?",
+          "answer": "73",
+          "wrong": [
+            {
+              "option": "63",
+              "text": "Check the tens of the subtraction. The right angle leaves 180 − 90 = 90 for the other two, and 90 − 17 = 73."
+            },
+            {
+              "option": "83",
+              "text": "The two acute angles add up to 90°, not 100°. The right angle leaves 180 − 90 = 90 for the other two, and 90 − 17 = 73."
+            },
+            {
+              "option": "163",
+              "text": "Take away the right angle, 90°, too. The right angle leaves 180 − 90 = 90 for the other two, and 90 − 17 = 73."
+            }
+          ],
+          "right": "73. The right angle leaves 180 − 90 = 90 for the other two, and 90 − 17 = 73.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A triangular road sign has angles of 69° and 21°. What kind of triangle is it?",
+          "answer": "right",
+          "wrong": [
+            {
+              "option": "obtuse",
+              "text": "An obtuse triangle has one angle larger than 90°. The third angle is 180 − 90 = 90 degrees. The largest angle is 90°, so the triangle is right."
+            },
+            {
+              "option": "acute",
+              "text": "An acute triangle has 3 angles smaller than 90°. The third angle is 180 − 90 = 90 degrees. The largest angle is 90°, so the triangle is right."
+            },
+            {
+              "option": "no such triangle",
+              "text": "The 3 angles add up to 180°, so it can be drawn. The third angle is 180 − 90 = 90 degrees. The largest angle is 90°, so the triangle is right."
+            }
+          ],
+          "right": "right. The third angle is 180 − 90 = 90 degrees. The largest angle is 90°, so the triangle is right."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Each answer gives two angles of a triangle. Which triangle is right?",
+          "answer": "27° and 63°",
+          "wrong": [
+            {
+              "option": "48° and 59°",
+              "text": "Its third angle is 180 − 107 = 73 degrees: acute. With 27° and 63°, the third angle is 180 − 90 = 90 degrees: right."
+            },
+            {
+              "option": "72° and 38°",
+              "text": "Its third angle is 180 − 110 = 70 degrees: acute. With 27° and 63°, the third angle is 180 − 90 = 90 degrees: right."
+            },
+            {
+              "option": "27° and 36°",
+              "text": "Its third angle is 180 − 63 = 117 degrees: obtuse. With 27° and 63°, the third angle is 180 − 90 = 90 degrees: right."
+            }
+          ],
+          "right": "27° and 63°. With 27° and 63°, the third angle is 180 − 90 = 90 degrees: right."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Triangle ABC has a right angle at A. Which point can be C?",
+          "answer": "(4, 4)",
+          "wrong": [
+            {
+              "option": "(6, 3)",
+              "text": "There, AB goes right 2, down 1, and AC goes right 1, down 3: no square corner. AB goes right 2, down 1, and AC goes left 1, down 2: the two moves trade places and one turns around, so they make a square corner."
+            },
+            {
+              "option": "(6, 4)",
+              "text": "There, AB goes right 2, down 1, and AC goes right 1, down 2: no square corner. AB goes right 2, down 1, and AC goes left 1, down 2: the two moves trade places and one turns around, so they make a square corner."
+            },
+            {
+              "option": "(6, 5)",
+              "text": "There, AB goes right 2, down 1, and AC goes right 1, down 1: no square corner. AB goes right 2, down 1, and AC goes left 1, down 2: the two moves trade places and one turns around, so they make a square corner."
+            }
+          ],
+          "right": "(4, 4). AB goes right 2, down 1, and AC goes left 1, down 2: the two moves trade places and one turns around, so they make a square corner.",
+          "pic": {
+            "kind": "plane",
+            "x": 10,
+            "y": 6,
+            "pts": [
+              [
+                5,
+                6,
+                "A"
+              ],
+              [
+                7,
+                5,
+                "B"
+              ]
+            ],
+            "lns": [
+              {
+                "p": [
+                  [
+                    5,
+                    6
+                  ],
+                  [
+                    7,
+                    5
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "One angle of a triangle is 30°. The second angle is 3 times as large. What kind of triangle is it?",
+          "answer": "right",
+          "wrong": [
+            {
+              "option": "acute",
+              "text": "An acute triangle has 3 angles smaller than 90°. The angles are 30°, 90°, and 180 − 120 = 60 degrees. The largest angle is 90°, so the triangle is right."
+            },
+            {
+              "option": "obtuse",
+              "text": "An obtuse triangle has one angle larger than 90°. The angles are 30°, 90°, and 180 − 120 = 60 degrees. The largest angle is 90°, so the triangle is right."
+            },
+            {
+              "option": "no such triangle",
+              "text": "The 3 angles add up to 180°, so it can be drawn. The angles are 30°, 90°, and 180 − 120 = 60 degrees. The largest angle is 90°, so the triangle is right."
+            }
+          ],
+          "right": "right. The angles are 30°, 90°, and 180 − 120 = 60 degrees. The largest angle is 90°, so the triangle is right."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "In a triangle, the second angle is 4 times the first, and the third is 4 times the first. How many degrees is the first angle?",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "Divide 180 by the number of parts again. 1 + 4 + 4 = 9 equal parts make 180°, and 180 ÷ 9 = 20."
+            },
+            {
+              "option": "19",
+              "text": "That is 1 too little. 1 + 4 + 4 = 9 equal parts make 180°, and 180 ÷ 9 = 20."
+            },
+            {
+              "option": "80",
+              "text": "That is the third angle. 1 + 4 + 4 = 9 equal parts make 180°, and 180 ÷ 9 = 20."
+            }
+          ],
+          "right": "20. 1 + 4 + 4 = 9 equal parts make 180°, and 180 ÷ 9 = 20.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

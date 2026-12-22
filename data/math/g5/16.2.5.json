@@ -1,0 +1,380 @@
+{
+  "id": "g5-16.2.5",
+  "number": "16.2.5",
+  "name": "Draw quadrilaterals",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Copy the move",
+      "text": "To finish a parallelogram ABCD, use its parallel sides: the way from A to D is the same as the way from B to C. Rectangles, rhombuses, and squares are parallelograms, so this works for them too. Then check the rest: 4 right angles for a rectangle, 4 equal sides for a rhombus, both for a square. A shape cannot be drawn when the facts do not fit its name: a rectangle has only 90° angles, and opposite sides of a parallelogram are always equal. A trapezoid has exactly 1 pair of parallel sides, and it can have right angles."
+    },
+    {
+      "heading": "Example",
+      "text": "From B to C is right 11, up 12. So go right 11, up 12 from A as well, and draw D there."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which point D finishes parallelogram ABCD?",
+          "answer": "(8, 4)",
+          "wrong": [
+            {
+              "option": "(4, 2)",
+              "text": "Then the opposite sides are not parallel. From B to C is right 4, up 1. The same way from A ends at (8, 4)."
+            },
+            {
+              "option": "(8, 5)",
+              "text": "From A to that point is right 4, up 2, but from B to C is right 4, up 1. From B to C is right 4, up 1. The same way from A ends at (8, 4)."
+            },
+            {
+              "option": "(7, 3)",
+              "text": "From A to that point is right 3, but from B to C is right 4, up 1. From B to C is right 4, up 1. The same way from A ends at (8, 4)."
+            }
+          ],
+          "right": "(8, 4). From B to C is right 4, up 1. The same way from A ends at (8, 4).",
+          "pic": {
+            "kind": "plane",
+            "x": 10,
+            "y": 6,
+            "pts": [
+              [
+                4,
+                3,
+                "A"
+              ],
+              [
+                3,
+                1,
+                "B"
+              ],
+              [
+                7,
+                2,
+                "C"
+              ]
+            ],
+            "lns": [
+              {
+                "p": [
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    7,
+                    2
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A drawing has its corners, in order, at (8, 2), (8, 4), (5, 4), and (5, 2). Which name fits it best?",
+          "answer": "rectangle",
+          "wrong": [
+            {
+              "option": "rhombus",
+              "text": "A rhombus needs 4 equal sides. It has 2 pairs of parallel sides, 4 right angles, and sides that are not all equal."
+            },
+            {
+              "option": "trapezoid",
+              "text": "A trapezoid has exactly 1 pair of parallel sides. It has 2 pairs of parallel sides, 4 right angles, and sides that are not all equal."
+            },
+            {
+              "option": "square",
+              "text": "A square needs 4 right angles and 4 equal sides. It has 2 pairs of parallel sides, 4 right angles, and sides that are not all equal."
+            }
+          ],
+          "right": "rectangle. It has 2 pairs of parallel sides, 4 right angles, and sides that are not all equal."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Three corners of square ABCD are drawn. Where is corner D?",
+          "answer": "(8, 4)",
+          "wrong": [
+            {
+              "option": "(9, 4)",
+              "text": "From A to that point is right 4, down 2, but from B to C is right 3, down 2. From B to C is right 3, down 2. The same way from A ends at (8, 4), and that makes a square."
+            },
+            {
+              "option": "(6, 6)",
+              "text": "From A to that point is right 1, but from B to C is right 3, down 2. From B to C is right 3, down 2. The same way from A ends at (8, 4), and that makes a square."
+            },
+            {
+              "option": "(5, 1)",
+              "text": "Then the opposite sides are not parallel. From B to C is right 3, down 2. The same way from A ends at (8, 4), and that makes a square."
+            }
+          ],
+          "right": "(8, 4). From B to C is right 3, down 2. The same way from A ends at (8, 4), and that makes a square.",
+          "pic": {
+            "kind": "plane",
+            "x": 10,
+            "y": 6,
+            "pts": [
+              [
+                5,
+                6,
+                "A"
+              ],
+              [
+                3,
+                3,
+                "B"
+              ],
+              [
+                6,
+                1,
+                "C"
+              ]
+            ],
+            "lns": [
+              {
+                "p": [
+                  [
+                    5,
+                    6
+                  ],
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    6,
+                    1
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which drawing has 2 pairs of equal sides, but no parallel sides?",
+          "answer": "the purple drawing",
+          "wrong": [
+            {
+              "option": "the blue drawing",
+              "text": "It has exactly 1 pair of parallel sides."
+            },
+            {
+              "option": "the green drawing",
+              "text": "It has 2 pairs of parallel sides, no right angles, and 4 equal sides."
+            },
+            {
+              "option": "the pink drawing",
+              "text": "It has 2 pairs of parallel sides, no right angles, and sides that are not all equal."
+            }
+          ],
+          "right": "the purple drawing. It has 2 pairs of equal sides, but no parallel sides.",
+          "optionPics": {
+            "the purple drawing": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    1,
+                    4
+                  ]
+                ],
+                "c": 5,
+                "ticks": true,
+                "rt": true
+              }
+            },
+            "the blue drawing": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "c": 0,
+                "ticks": true,
+                "rt": true
+              }
+            },
+            "the green drawing": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    2
+                  ]
+                ],
+                "c": 1,
+                "ticks": true,
+                "rt": true
+              }
+            },
+            "the pink drawing": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "c": 4,
+                "ticks": true,
+                "rt": true
+              }
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea wanted to draw a parallelogram, but D is wrong. Where should D be?",
+          "answer": "(8, 3)",
+          "wrong": [
+            {
+              "option": "(10, 1)",
+              "text": "From A to that point is right 2, down 4, but from B to C is down 2. From B to C is down 2. The same way from A ends at (8, 3)."
+            },
+            {
+              "option": "(6, 5)",
+              "text": "Then the opposite sides are not parallel. From B to C is down 2. The same way from A ends at (8, 3)."
+            },
+            {
+              "option": "(10, 4)",
+              "text": "From A to that point is right 2, down 1, but from B to C is down 2. From B to C is down 2. The same way from A ends at (8, 3)."
+            }
+          ],
+          "right": "(8, 3). From B to C is down 2. The same way from A ends at (8, 3).",
+          "pic": {
+            "kind": "plane",
+            "x": 10,
+            "y": 6,
+            "pts": [
+              [
+                8,
+                5,
+                "A"
+              ],
+              [
+                4,
+                6,
+                "B"
+              ],
+              [
+                4,
+                4,
+                "C"
+              ],
+              [
+                10,
+                1,
+                "D"
+              ]
+            ],
+            "loop": [
+              [
+                8,
+                5
+              ],
+              [
+                4,
+                6
+              ],
+              [
+                4,
+                4
+              ],
+              [
+                10,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which of these can nobody draw? The sides are in order, in units.",
+          "answer": "rectangle, sides 4, 4, 6, 6",
+          "wrong": [
+            {
+              "option": "trapezoid, sides 6, 6, 6, 4",
+              "text": "It can have exactly 1 pair of parallel sides, so it can be drawn. Opposite sides of a rectangle must be equal."
+            },
+            {
+              "option": "trapezoid with two 90° angles",
+              "text": "It can have exactly 1 pair of parallel sides, so it can be drawn. Opposite sides of a rectangle must be equal."
+            },
+            {
+              "option": "rhombus with a 99° angle",
+              "text": "That one can be drawn. Opposite sides of a rectangle must be equal."
+            }
+          ],
+          "right": "rectangle, sides 4, 4, 6, 6. Opposite sides of a rectangle must be equal."
+        }
+      ]
+    }
+  ]
+}

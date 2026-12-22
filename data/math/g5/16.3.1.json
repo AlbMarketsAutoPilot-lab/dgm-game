@@ -1,0 +1,317 @@
+{
+  "id": "g5-16.3.1",
+  "number": "16.3.1",
+  "name": "Describe relationships among quadrilaterals",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "A tree of shapes",
+      "text": "Quadrilaterals split into kinds, and the kinds split again. Rectangles and rhombuses are kinds of parallelograms, and squares are rectangles and rhombuses at once. Trapezoids are on their own branch. What is true of a kind is true of every kind below it: whatever all parallelograms have, all squares have too. It does not work upward: a rule for squares may fail for a rectangle. One shape that breaks a sentence proves that it is wrong. If groups share shapes, the shared ones are counted twice, so subtract them once."
+    },
+    {
+      "heading": "Example",
+      "text": "All parallelograms have opposite sides that are parallel. A square is a parallelogram, so its opposite sides are parallel; no need to check."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Lines lead down to special kinds of a shape. Which name goes in the red box?",
+          "answer": "Parallelogram",
+          "wrong": [
+            {
+              "option": "Rectangle",
+              "text": "That name is in the tree already. They have 2 pairs of parallel sides, and rectangles and rhombuses are special kinds of them."
+            },
+            {
+              "option": "Quadrilateral",
+              "text": "That name is in the tree already. They have 2 pairs of parallel sides, and rectangles and rhombuses are special kinds of them."
+            },
+            {
+              "option": "Triangle",
+              "text": "A triangle has only 3 sides. They have 2 pairs of parallel sides, and rectangles and rhombuses are special kinds of them."
+            }
+          ],
+          "right": "Parallelogram. They have 2 pairs of parallel sides, and rectangles and rhombuses are special kinds of them.",
+          "pic": {
+            "kind": "tree",
+            "nodes": [
+              [
+                "Quadrilateral",
+                165,
+                0
+              ],
+              [
+                "Trapezoid",
+                72,
+                1
+              ],
+              [
+                "?",
+                250,
+                1
+              ],
+              [
+                "Rectangle",
+                180,
+                2
+              ],
+              [
+                "Rhombus",
+                320,
+                2
+              ],
+              [
+                "Square",
+                250,
+                3
+              ]
+            ],
+            "links": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Finish the sentence so that it is true: A rectangle is always a ___.",
+          "answer": "parallelogram",
+          "wrong": [
+            {
+              "option": "square",
+              "text": "It is not always a square. It always has 2 pairs of parallel sides."
+            },
+            {
+              "option": "trapezoid",
+              "text": "It has 2 pairs of parallel sides, so it is never a trapezoid. It always has 2 pairs of parallel sides."
+            },
+            {
+              "option": "rhombus",
+              "text": "It is not always a rhombus. It always has 2 pairs of parallel sides."
+            }
+          ],
+          "right": "parallelogram. It always has 2 pairs of parallel sides."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "All parallelograms have 2 pairs of parallel sides. Which other shapes always have this, because they are parallelograms too?",
+          "answer": "rectangles, rhombuses, squares",
+          "wrong": [
+            {
+              "option": "trapezoids and squares",
+              "text": "A trapezoid is not a parallelogram. Rectangles, rhombuses, and squares are all parallelograms, so they have all that a parallelogram has."
+            },
+            {
+              "option": "only squares",
+              "text": "At least one kind is missing. Rectangles, rhombuses, and squares are all parallelograms, so they have all that a parallelogram has."
+            },
+            {
+              "option": "rectangles and squares",
+              "text": "At least one kind is missing. Rectangles, rhombuses, and squares are all parallelograms, so they have all that a parallelogram has."
+            }
+          ],
+          "right": "rectangles, rhombuses, squares. Rectangles, rhombuses, and squares are all parallelograms, so they have all that a parallelogram has."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "\"Every rhombus is a square.\" Which shape proves that this sentence is false?",
+          "answer": "the purple shape",
+          "wrong": [
+            {
+              "option": "the orange shape",
+              "text": "That is a square: it does not show a mistake in the sentence."
+            },
+            {
+              "option": "the pink shape",
+              "text": "That is a rectangle: it does not show a mistake in the sentence."
+            },
+            {
+              "option": "the blue shape",
+              "text": "That is a trapezoid: it does not show a mistake in the sentence."
+            }
+          ],
+          "right": "the purple shape. It is a rhombus, but not a square, so the sentence is wrong.",
+          "optionPics": {
+            "the purple shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    4,
+                    0
+                  ]
+                ],
+                "c": 5,
+                "ticks": true,
+                "rt": true
+              }
+            },
+            "the orange shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    4,
+                    4
+                  ]
+                ],
+                "c": 2,
+                "ticks": true,
+                "rt": true
+              }
+            },
+            "the pink shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    4,
+                    3
+                  ]
+                ],
+                "c": 4,
+                "ticks": true,
+                "rt": true
+              }
+            },
+            "the blue shape": {
+              "kind": "geo",
+              "shape": {
+                "pts": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "c": 0,
+                "ticks": true,
+                "rt": true
+              }
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana cuts out 48 rectangles and 24 rhombuses. Of these shapes, 11 are squares, so they were counted in both groups. How many shapes are there?",
+          "answer": "61",
+          "wrong": [
+            {
+              "option": "50",
+              "text": "Take the squares away only once: they are shapes too. 48 + 24 = 72 counts the squares twice, and 72 − 11 = 61."
+            },
+            {
+              "option": "72",
+              "text": "That counts the squares twice. 48 + 24 = 72 counts the squares twice, and 72 − 11 = 61."
+            },
+            {
+              "option": "83",
+              "text": "Take the squares away once; do not add them. 48 + 24 = 72 counts the squares twice, and 72 − 11 = 61."
+            }
+          ],
+          "right": "61. 48 + 24 = 72 counts the squares twice, and 72 − 11 = 61.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao draws a parallelogram that is not a rhombus. Which name is possible for it?",
+          "answer": "rectangle",
+          "wrong": [
+            {
+              "option": "trapezoid",
+              "text": "A trapezoid is not a parallelogram. A rectangle does not have to be a rhombus."
+            },
+            {
+              "option": "square",
+              "text": "Every square is a rhombus, so that name cannot fit. A rectangle does not have to be a rhombus."
+            },
+            {
+              "option": "rhombus",
+              "text": "The shape is not a rhombus. A rectangle does not have to be a rhombus."
+            }
+          ],
+          "right": "rectangle. A rectangle does not have to be a rhombus."
+        }
+      ]
+    }
+  ]
+}

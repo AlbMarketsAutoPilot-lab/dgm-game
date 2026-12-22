@@ -1655,6 +1655,20 @@
   one, many, backward, a fee paid once, a rule that fits one row only); tables filled from a graph (y, x, between two
   marks, a wrong row, past the graph, when a tank is empty). **Metric and US:** 15.4.2 (liters, kilometers, centimeters,
   kilograms / gallons, miles, inches, pounds). No new picture kind (`plane`); seen at 390x844, 360x640 and 844x390.
+- **Grade 5 Topic 16 "Geometric Measurement: Classify Two-Dimensional Figures" (M9, 22 Dec 2026), 10 chapters, 16.1.1 to
+  16.4.1** (owner's list, 4 lessons; the "Also consider" items 16.2.4 and 16.2.5 are chapters; none created). One file,
+  `src/math/g5/t16.ts`; `test/g5/check16.ts` works every answer out again from the numbers, the words, and the corners of the
+  pictures. Grade 4 Topic 16 names triangles and quadrilaterals from pictures and lists every name; here (Common Core
+  5.G.B.3, 5.G.B.4, with 5.G.A.2): the third angle from two, the kind from two angles, a sum, or "3 times as large"; sides as
+  decimals, fractions, and in two units, perimeters and a fence's cost; equal angles with equal sides; angles of
+  parallelograms and quadrilaterals (360°); figures on the coordinate plane (best name, a corner that moves, parallel sides
+  by their moves, the missing or wrong corner, a drawing from four ordered pairs); sorting by a rule and by two rings, the
+  extra fact that makes a rhombus a square; how many shapes in a box have a name; what cannot be drawn; a tree of names, what
+  every kind below must have too, a shape that shows a mistake, groups that share the squares; which fact is enough, when one
+  shape is another, the area of a rhombus that is a rectangle. A trapezoid has exactly 1 pair of parallel sides, as in Grades
+  3 and 4. **Metric and US:** 16.1.2 (centimeters, meters / inches, feet, yards). New picture kind `tree`
+  (`src/render/art-vol.ts`: names in boxes joined by lines, one a red question mark); seen at 390x844, 360x640 and 844x390.
+  Two-column answers are 13 letters at most, or they touch the button's edge on a phone.
 - **Metric and US conversion of the older Topics: done (owner, 17 Dec 2026).** A search of every chapter for unit words
   and marks found that every Grade 2 and Grade 3 chapter with a measurement unit has its US version (Grade 2: 36 chapters,
   Grade 3: 45); Grade 4 was built with both (32). Kindergarten and Grade 1 use no standard units (cups of water, steps),
@@ -1663,7 +1677,8 @@
   recommendation, asked by the owner). `docs/prompts/MathMode_M9_G5.md` is the Grade 5 session card: token saving
   (one Topic per session, medium effort after Topic 1, reading by parts, tests split per Topic), better quality (more
   sentence forms, real contexts, more steps), the set-up around the sample chapter g5-1.1.3, and the prompt to paste.
-- **The next session:** Grade 5 Topic 15, from `docs/prompts/MathMode_M9_G5.md` (medium effort).
+- **The next session:** Grade 5 Topic 17, if the owner's list has one, else the end of the grade, from
+  `docs/prompts/MathMode_M9_G5.md` (medium effort).
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

@@ -1,0 +1,196 @@
+{
+  "id": "g5-16.2.1",
+  "number": "16.2.1",
+  "name": "Names of quadrilaterals",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "From quadrilateral to square",
+      "text": "A quadrilateral has 4 sides, and its 4 angles add up to 360°. A trapezoid has exactly 1 pair of parallel sides. A parallelogram has 2 pairs. Its opposite sides are equal, its opposite angles are equal, and two angles next to each other add up to 180°. So one right angle makes all 4 angles right. A rectangle is a parallelogram with 4 right angles, a rhombus one with 4 equal sides, and a square has both. The best name is the one that says the most."
+    },
+    {
+      "heading": "Example",
+      "text": "One angle of a parallelogram is 30°. The angle across from it is 30° too, and the two others are 150° each. Two sides that meet are equal, so all 4 are: it is a rhombus."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "In order, the sides of a quadrilateral are 3, 15, 11, and 14 units long. It has exactly 1 pair of parallel sides. What is its best name?",
+          "answer": "trapezoid",
+          "wrong": [
+            {
+              "option": "rectangle",
+              "text": "A rectangle needs 4 right angles. A trapezoid has exactly 1 pair of parallel sides."
+            },
+            {
+              "option": "parallelogram",
+              "text": "A parallelogram needs 2 pairs of parallel sides. A trapezoid has exactly 1 pair of parallel sides."
+            },
+            {
+              "option": "square",
+              "text": "A square needs 4 right angles and 4 equal sides. A trapezoid has exactly 1 pair of parallel sides."
+            }
+          ],
+          "right": "trapezoid. A trapezoid has exactly 1 pair of parallel sides."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which name fits quadrilateral ABCD best?",
+          "answer": "quadrilateral",
+          "wrong": [
+            {
+              "option": "square",
+              "text": "A square needs 4 right angles and 4 equal sides. It has no parallel sides."
+            },
+            {
+              "option": "parallelogram",
+              "text": "A parallelogram needs 2 pairs of parallel sides. It has no parallel sides."
+            },
+            {
+              "option": "rectangle",
+              "text": "A rectangle needs 4 right angles. It has no parallel sides."
+            }
+          ],
+          "right": "quadrilateral. It has no parallel sides.",
+          "pic": {
+            "kind": "plane",
+            "x": 10,
+            "y": 6,
+            "pts": [
+              [
+                4,
+                4,
+                "A"
+              ],
+              [
+                10,
+                2,
+                "B"
+              ],
+              [
+                1,
+                1,
+                "C"
+              ],
+              [
+                2,
+                3,
+                "D"
+              ]
+            ],
+            "loop": [
+              [
+                4,
+                4
+              ],
+              [
+                10,
+                2
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "In rhombus ABCD, angle C measures 97°. How many degrees does angle B measure?",
+          "answer": "83",
+          "wrong": [
+            {
+              "option": "263",
+              "text": "That is the other three angles together. Angles C and B are next to each other: together 180°, and 180 − 97 = 83."
+            },
+            {
+              "option": "97",
+              "text": "That is the angle across from it. Angles C and B are next to each other: together 180°, and 180 − 97 = 83."
+            },
+            {
+              "option": "90",
+              "text": "It has no right angles. Angles C and B are next to each other: together 180°, and 180 − 97 = 83."
+            }
+          ],
+          "right": "83. Angles C and B are next to each other: together 180°, and 180 − 97 = 83.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Three angles of a quadrilateral are 71°, 66°, and 88°. How many degrees is the fourth angle?",
+          "answer": "135",
+          "wrong": [
+            {
+              "option": "145",
+              "text": "Check the tens of the subtraction. The 4 angles add up to 360°. 71 + 66 + 88 = 225, and 360 − 225 = 135."
+            },
+            {
+              "option": "223",
+              "text": "Take away 88 too. The 4 angles add up to 360°. 71 + 66 + 88 = 225, and 360 − 225 = 135."
+            },
+            {
+              "option": "225",
+              "text": "That is the sum of the three angles; subtract it from 360. The 4 angles add up to 360°. 71 + 66 + 88 = 225, and 360 − 225 = 135."
+            }
+          ],
+          "right": "135. The 4 angles add up to 360°. 71 + 66 + 88 = 225, and 360 − 225 = 135.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The perimeter of a rectangle is 54.4 units. One side is 14.3 units long. How many units long is the side next to it?",
+          "answer": "12.9",
+          "wrong": [
+            {
+              "option": "14.3",
+              "text": "That is the side across from it. Opposite sides are equal. Half of the perimeter is 27.2, and 27.2 − 14.3 = 12.9."
+            },
+            {
+              "option": "27.2",
+              "text": "That is the two different sides together. Opposite sides are equal. Half of the perimeter is 27.2, and 27.2 − 14.3 = 12.9."
+            },
+            {
+              "option": "40.1",
+              "text": "There are two sides of 14.3, and two of the other length. Opposite sides are equal. Half of the perimeter is 27.2, and 27.2 − 14.3 = 12.9."
+            }
+          ],
+          "right": "12.9. Opposite sides are equal. Half of the perimeter is 27.2, and 27.2 − 14.3 = 12.9."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Two sides that meet in a parallelogram are 14 and 7 units long. The angle between them is 90°. What is its best name?",
+          "answer": "rectangle",
+          "wrong": [
+            {
+              "option": "quadrilateral",
+              "text": "That name fits, but another one says more. One right angle makes all 4 angles right. Its sides are 14 and 7 units, so they are not all equal."
+            },
+            {
+              "option": "parallelogram",
+              "text": "That name fits, but another one says more. One right angle makes all 4 angles right. Its sides are 14 and 7 units, so they are not all equal."
+            },
+            {
+              "option": "square",
+              "text": "A square needs 4 right angles and 4 equal sides. One right angle makes all 4 angles right. Its sides are 14 and 7 units, so they are not all equal."
+            }
+          ],
+          "right": "rectangle. One right angle makes all 4 angles right. Its sides are 14 and 7 units, so they are not all equal."
+        }
+      ]
+    }
+  ]
+}

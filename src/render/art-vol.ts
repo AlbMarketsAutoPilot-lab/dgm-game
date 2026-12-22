@@ -113,3 +113,19 @@ export function plane(p: Plane): string {
   const card = `<rect class="bgc" x="2" y="5" width="${f1(W)}" height="${f1(H)}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${f1(W)}" height="${f1(H)}" rx="10" fill="#fffaf0" ${S}/>`;
   return `<svg class="art qz-count" viewBox="-2 -2 ${f1(W + 6)} ${f1(H + 9)}" role="img" aria-label="${say}">${card}${s}</svg>`;
 }
+
+// ---- Math mode M9 (Grade 5 Topic 16): a tree of shape names ----
+// `nodes`: a name, its middle across and its row from the top ("?" is a red box with a question mark). `links`: two nodes, the
+// upper one first, joined by a line.
+export type Tree = { kind: "tree"; nodes: [string, number, number][]; links: XY[] };
+export function tree(p: Tree): string {
+  const FS = 23, rh = 48, bh = 34, wide = (t: string) => (t === "?" ? 116 : t.length * FS * 0.46 + 16), Y = (r: number) => 12 + r * rh;
+  const W = Math.max(...p.nodes.map(([t, x]) => x + wide(t) / 2)) + 10, H = Y(Math.max(...p.nodes.map((n) => n[2]))) + bh + 12;
+  let s = `<rect class="bgc" x="2" y="5" width="${f1(W)}" height="${f1(H)}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${f1(W)}" height="${f1(H)}" rx="10" fill="#fffaf0" ${S}/>`;
+  for (const [a, b] of p.links) s += `<path d="M${p.nodes[a][1]} ${Y(p.nodes[a][2]) + bh}L${p.nodes[b][1]} ${Y(p.nodes[b][2])}" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>`;
+  for (const [t, x, r] of p.nodes) {
+    const w = wide(t), q = t === "?";
+    s += `<rect x="${f1(x - w / 2)}" y="${Y(r)}" width="${f1(w)}" height="${bh}" rx="8" fill="${q ? "#ffffff" : "#d5e8f8"}" stroke="${q ? C.red : INK}" stroke-width="${q ? 2.8 : 2}"/><text x="${x}" y="${Y(r) + 25}" text-anchor="middle" font-size="${FS}" font-weight="700" fill="${q ? C.red : INK}">${t}</text>`;
+  }
+  return `<svg class="art qz-count" viewBox="-2 -2 ${f1(W + 6)} ${f1(H + 9)}" role="img" aria-label="A tree of shapes: ${p.links.map(([a, b]) => `${p.nodes[a][0]} above ${p.nodes[b][0]}`).join("; ")}.">${s}</svg>`;
+}
