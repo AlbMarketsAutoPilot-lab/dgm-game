@@ -196,3 +196,46 @@ export function para(p: Para): string {
   if (sl) s += t17(x0 + bw + k / 2 + 9, my + 12, sl, "start", 21);
   return card17(W, H, `A parallelogram: base ${p.ask === "b" ? "unknown" : lab(p.b)}, height ${p.ask === "h" ? "unknown" : lab(p.h)}${sl ? `, slanted side ${sl}` : ""}.`, s);
 }
+// ---- Math mode M9 (Grade 5 Lessons 17-6 to 17-8): tape diagrams, percent strips, ratio tables ----
+const q17 = (x: number, y: number, a: "start" | "middle" = "middle") => { const c = a === "start" ? x + 14 : x; return `<rect x="${f1(c - 14)}" y="${f1(y - 21)}" width="28" height="28" rx="5" fill="#ffffff" stroke="${C.red}" stroke-width="2.4"/><text x="${f1(c)}" y="${f1(y)}" text-anchor="middle" font-size="21" font-weight="700" fill="${C.red}">?</text>`; };
+// Rows of equal boxes, each with its name on the left and, if given, its amount on the right ("?" is a red question mark);
+// `all`: the amount of all rows together, below.
+export type TDia = { kind: "tdia"; rows: [string, number][]; vals?: (number | "?" | null)[]; all?: number };
+const TAPE = ["#a4cbec", "#f7d774", "#b9dfae"];
+export function tdia(p: TDia): string {
+  const FS = 22, nw = Math.max(...p.rows.map(([t]) => t.length)) * FS * 0.52 + 22, u = 40, bh = 34, gap = 10, mx = Math.max(...p.rows.map((r) => r[1])), vw = p.vals ? 58 : 12;
+  const W = nw + mx * u + vw, H = 12 + p.rows.length * (bh + gap) + (p.all ? 26 : 2);
+  let s = "";
+  p.rows.forEach(([t, n], i) => {
+    const y = 12 + i * (bh + gap), v = p.vals?.[i];
+    s += t17(nw - 10, y + 24, t, "end", FS);
+    for (let k = 0; k < n; k++) s += `<rect x="${f1(nw + k * u)}" y="${y}" width="${u}" height="${bh}" fill="${TAPE[i % 3]}" ${S2}/>`;
+    if (v === "?") s += q17(nw + n * u + 10, y + 24, "start"); else if (v) s += t17(nw + n * u + 10, y + 24, String(v), "start", FS);
+  });
+  if (p.all) s += t17(W / 2, H - 12, `All: ${p.all}`, "middle", FS);
+  return card17(W, H, `A tape diagram of equal boxes: ${p.rows.map(([t, n], i) => `${t} ${n}${p.vals?.[i] ? `, amount ${p.vals[i]}` : ""}`).join("; ")}${p.all ? `; all together ${p.all}` : ""}.`, s);
+}
+// A strip that is 100%, cut into `n` equal parts, the first `k` blue. Percents stand above it (`pct` at the end of the blue
+// part), amounts below it (`part`, `whole`); "?" is a red question mark.
+export type PStrip = { kind: "pstrip"; n: number; k: number; pct: string; part?: number | "?"; whole?: number | "?" };
+export function pstrip(p: PStrip): string {
+  const L = 345, x0 = 32, y = 40, bh = 42, u = L / p.n, W = L + 74, low = p.whole !== undefined, H = y + bh + (low ? 40 : 14), X = x0 + p.k * u;
+  let s = "";
+  for (let i = 0; i < p.n; i++) s += `<rect x="${f1(x0 + i * u)}" y="${y}" width="${f1(u)}" height="${bh}" fill="${i < p.k ? "#7fb2e0" : "#ffffff"}" ${S2}/>`;
+  const put = (x: number, yy: number, t: string | number) => (t === "?" ? q17(x, yy) : t17(x, yy, String(t), "middle", 22));
+  s += `<path d="M${f1(X)} ${y - 6}V${y + bh + (low ? 6 : 0)}" stroke="${INK}" stroke-width="3.4"/>` + put(x0, y - 12, "0%") + put(x0 + L, y - 12, "100%") + put(X, y - 12, p.pct);
+  if (low) s += put(x0, y + bh + 28, "0") + put(x0 + L, y + bh + 28, p.whole!) + (p.part === undefined ? "" : put(X, y + bh + 28, p.part));
+  return card17(W, H, `A strip of ${p.n} equal parts, ${p.k} of them blue, from 0% to 100%, ${p.pct} at the end of the blue part${low ? `; the whole strip is ${p.whole}${p.part === undefined ? "" : `, the blue part ${p.part}`}` : ""}.`, s);
+}
+// A ratio table: a row for each quantity, its name first; "?" is a red question mark.
+export type RTab = { kind: "rtab"; heads: string[]; rows: (number | "?")[][] };
+export function rtab(p: RTab): string {
+  const FS = 23, hw = Math.max(...p.heads.map((t) => t.length)) * FS * 0.54 + 22, cw = 62, rh = 40, n = p.rows[0].length, W = hw + n * cw + 20, H = p.rows.length * rh + 20;
+  let s = "";
+  p.rows.forEach((r, i) => {
+    const y = 10 + i * rh;
+    s += `<rect x="10" y="${y}" width="${f1(hw)}" height="${rh}" fill="#d5e8f8" ${S2}/>` + t17(10 + hw / 2, y + 28, p.heads[i], "middle", FS);
+    r.forEach((v, c) => { const x = 10 + hw + c * cw; s += `<rect x="${f1(x)}" y="${y}" width="${cw}" height="${rh}" fill="#ffffff" ${S2}/>` + (v === "?" ? q17(x + cw / 2, y + 27) : t17(x + cw / 2, y + 28, String(v), "middle", FS)); });
+  });
+  return card17(W, H, `A ratio table. ${p.heads.map((h, i) => `${h}: ${p.rows[i].join(", ")}`).join(". ")}.`, s);
+}

@@ -9,7 +9,7 @@ const clean = (t: string) => t.replace(/\u00a0/g, " ").replace(/(\d),(?=\d{3})/g
 const SUPS = "⁰¹²³⁴⁵⁶⁷⁸⁹", near = (a: number, b: number) => Number.isFinite(a - b) && Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a), Math.abs(b));
 /** the value of an expression: integers, decimals, fractions, mixed numbers, percents, powers, × ÷ + −, parentheses */
 function ev(e: string): number {
-  const s = e.trim().replace(/(\d+) (\d+)\/(\d+)/g, "($1+$2/$3)").replace(/(^|[^/\d.+(])(\d+)\/(\d+)/g, "$1($2/$3)").replace(/(\d+(?:\.\d+)?)%/g, "($1/100)")
+  const s = e.trim().replace(/(\d+) (\d+)\/(\d+)/g, "($1+$2/$3)").replace(/(^|[^/\d.+(])(\d+)\/(\d+)/g, "$1($2/$3)").replace(/(\d+(?:\.\d+)?)%/g, "($1/100)").replace(/(\([^()]+\))%/g, "($1/100)")
     .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (m) => `**${[...m].map((c) => SUPS.indexOf(c)).join("")}`).replace(/ − /g, " - ").replace(/−/g, "-1*").replace(/×/g, "*").replace(/÷/g, "/");
   expect(/^[\d\s.+\-*/()]+$/.test(s), `an expression: ${e} (${s})`).toBe(true);
   return Function(`return (${s});`)() as number;
@@ -36,6 +36,105 @@ export function checkT17(q0: Question): boolean | null {
   const simplest = () => { for (const o of all) { const m = /(\d+)\/(\d+)$/.exec(o); if (m) expect(hcf(Number(m[1]), Number(m[2])), `${s}: ${o}`).toBe(1); } return true; };
   const best = (f: (o: string) => number, hi: boolean) => { const v = all.map(f), t = hi ? Math.max(...v) : Math.min(...v); expect(v.filter((x) => near(x, t)).length, s).toBe(1); return pred((o) => near(f(o), t)); };
   let m: RegExpExecArray | null;
+
+  // ---- 17.6 to 17.8: ratios, rates, percents ----
+  const rat = (t: string): Pt => { const m = /^(\d+)(?: to |:)(\d+)$/.exec(t); expect(m, `${s}: a ratio ${t}`).not.toBeNull(); return [Number(m![1]), Number(m![2])]; };
+  const equal = (a: Pt, b: Pt) => a[0] * b[1] === a[1] * b[0], ratio = (a: number, b: number) => pred((o) => equal(rat(o), [a, b]));
+  const perc = (v: number) => pred((o) => { expect(o.endsWith("%"), o).toBe(true); return near(ev(o), v / 100); });
+  const G = (re: RegExp) => { const m = re.exec(s); return m ? m.slice(1).filter((x) => x !== undefined) : null; }, nums = () => pos(s);
+  const money = (t: string) => Number(t.replace("$", "")), pay = (v: number) => pred((o) => { expect(/^\$\d+(\.\d\d)?$/.test(o), o).toBe(true); return near(money(o), v); });
+  let g: string[] | null;
+  if (pic?.kind === "group") {
+    const l = pic.rows.flat(), c = (t: string) => { const n = l.filter((x) => `${x}s` === t).length; expect(n, s).toBeGreaterThan(1); return n; };
+    if ((g = G(/ratio of (\w+) to (\w+)[?.]$/))) { expect(c(g[0]) + c(g[1])).toBe(l.length); return ratio(c(g[0]), c(g[1])); }
+    if ((g = G(/^(?:All these shapes are 100%\. )?What percent of (?:the shapes|them) are (\w+)\?$/))) return perc((100 * c(g[0])) / l.length);
+    return null;
+  }
+  if (pic?.kind === "tdia") {
+    const nm = pic.rows.map((r) => r[0].toLowerCase()), box = pic.rows.map((r) => r[1]), sum = box.reduce((a, b) => a + b, 0), at = (t: string) => { expect(nm.includes(t), s).toBe(true); return nm.indexOf(t); }, n = nums();
+    const known = (one: number, i: number) => { expect(Number.isInteger(one) && one > 0, s).toBe(true); pic.vals?.forEach((v, j) => { if (v === "?") expect(j).toBe(i); else if (v) expect(v).toBe(one * box[j]); }); if (pic.all) expect(pic.all).toBe(one * sum); return val(one * box[i]); };
+    if ((g = G(/^Each box stands for \d+ \w+\. How many (\w+) \w+ are there\?$|^One box is \d+ \w+\. How many \w+ are (\w+)\?$/))) return known(n[0], at(g[0]));
+    if ((g = G(/^There are \d+ (\w+) \w+\. How many (\w+) \w+ are there\?$|^\d+ \w+ are (\w+)\. How many are (\w+)\?$/))) return known(n[0] / box[at(g[0])], at(g[1]));
+    if ((g = G(/^There are \d+ \w+ in all\. How many (?:of them )?are (\w+)\?$|^The diagram shows \d+ \w+\. How many (\w+) \w+ are there\?$|^The diagram shows \d+ \w+\. How many \w+ are (green)\?$/))) return known(n[0] / sum, at(g[0]));
+    if ((g = G(/^There are \d+ more (\w+) \w+ than (\w+) \w+\. How many (?:(\w+) )?\w+ are there( in all)?\?$/))) { const d = box[at(g[0])] - box[at(g[1])]; expect(d).toBeGreaterThan(1); return s.endsWith("in all?") ? val((n[0] / d) * sum) : known(n[0] / d, at(g[2])); }
+    return null;
+  }
+  if (pic?.kind === "pstrip") {
+    const v = pic.k / pic.n; if (pic.pct !== "?") expect(near(ev(pic.pct), v), pic.pct).toBe(true);
+    if (/^Which percent is missing on the strip\?$|^The strip is 100%\. Which percent belongs in the red box\?$/.test(s)) { expect(pic.pct).toBe("?"); return perc(100 * v); }
+    if ((g = G(/^(?:What is|Find) (.+%) of (\d+)[?.]$/))) { expect([g[0], Number(g[1]), pic.part]).toEqual([pic.pct, pic.whole, "?"]); return val(v * Number(g[1])); }
+    if ((g = G(/^(.+%) of a number is (\d+)\. What is the number\?$/)) || ((g = G(/^(\d+) is (.+%) of which number\?$/)) && (g = [g[1], g[0]]))) { expect([g[0], Number(g[1]), pic.whole]).toEqual([pic.pct, pic.part, "?"]); return val(Number(g[1]) / v); }
+    return null;
+  }
+  if (pic?.kind === "rtab") {
+    const [t, b] = pic.rows, q0 = [...t, ...b].filter((x) => x === "?").length, i = t.findIndex((x, j) => x !== "?" && b[j] !== "?"), [p, q] = [Number(t[i]), Number(b[i])];
+    const fits = (x: number, y: number) => x * q === y * p;
+    if (/^Which number is missing in the ratio table\?$|^Find the missing number in the ratio table\.$|^What number belongs in the red box\?$/.test(s)) {
+      expect(q0).toBe(1); t.forEach((x, j) => { if (x !== "?" && b[j] !== "?") expect(fits(Number(x), Number(b[j])), s).toBe(true); });
+      const j = t.findIndex((x, k) => x === "?" || b[k] === "?"); return t[j] === "?" ? val((Number(b[j]) * p) / q) : val((Number(t[j]) * q) / p);
+    }
+    expect(q0).toBe(0); const cols = t.map((x, j): Pt => [Number(x), Number(b[j])]), two = (o: string): Pt => { const [x, y] = o.split(" and ").map(Number); return [x, y]; };
+    if (/^One column does not fit the ratio\. |^There is a mistake in one column\. /.test(s)) { expect(all.length).toBe(cols.length); return pred((o) => { const c = two(o); expect(cols.some((x) => same(x, c)), o).toBe(true); return cols.filter((x) => equal(x, c)).length === 1; }); }
+    for (const c of cols) expect(fits(c[0], c[1]), s).toBe(true);
+    if (/^Which column also fits this ratio table\?$|^Which numbers can be the next column of this ratio table\?$/.test(s)) return pred((o) => fits(...two(o)));
+    if ((g = G(/blue.* if there are (\d+) in all\?$/))) { expect(pic.heads).toEqual(["Red", "All"]); return val((Number(g[0]) * (q - p)) / q); }
+    return null;
+  }
+  if (pic?.kind === "farr") { const n = pic.rows * pic.cols; return (g = G(/so that (\d+)% are blue\?$|^(\d+)% of the counters should be blue\. How many more must turn blue\?$/)) ? val((Number(g[0]) * n) / 100 - pic.on * pic.cols) : null; }
+  if (pic?.kind === "fbar" && /percent/.test(s)) { expect(pic.bars.length).toBe(1); return perc((100 * pic.bars[0].k) / pic.bars[0].n); }
+  if (pic?.kind === "dgrid") {
+    const [a, b] = pic.ks; expect(pic.n).toBe(100);
+    if (pic.ks.length === 2) { if (/^(?:Each|One) big square is 100%\. What percent is blue /.test(s)) return perc(a + b); return /^Both grids together are 1 whole\. |^The whole is made of both grids\. /.test(s) ? perc((a + b) / 2) : null; }
+    if (/^What percent of the 100 squares are white\?$|What percent are not blue\?$/.test(s)) return perc(100 - a);
+    if ((g = G(/so that (\d+)% are blue\?$|^(\d+)% of the squares should be blue\. How many more must be painted\?$/))) return val(Number(g[0]) - a);
+    if ((g = G(/so that the grid shows (\d+\/\d+)\?$|^The grid should show (\d+\/\d+)\. How many more squares must be painted\?$/))) return val(100 * ev(g[0]) - a);
+    if ((g = G(/^(\d+\/\d+) of the grid is blue\. What percent is that\?$|^The grid shows (\d+\/\d+)\. Which percent does it show\?$/))) { expect(near(ev(g[0]), a / 100), s).toBe(true); return perc(a); }
+    if (/^Which fraction of the grid is blue\?|^What fraction does the grid show in blue\?/.test(s)) { simplest(); return val(a / 100); }
+    if (/greater than the blue part of the grid\?$|more than the blue part\. Which one\?$/.test(s)) return pred((o) => ev(o) > a / 100 + 1e-9);
+  }
+  if (!pic) {
+    const n = nums();
+    if (/^(?:A bag has|There are \d+ cats|A choir has|A drawer holds)/.test(s) && (g = G(/ratio of (\w+)(?: marbles)? to (\w+)(?: marbles)?[?.]$/))) { const c = (w: string) => Number(new RegExp(`(\\d+) ${w}`).exec(s)![1]); return ratio(c(g[0]), c(g[1])); }
+    if (/^A team wins \d+ games and loses \d+\. What is the ratio of wins to all games\?$|^In a park, \d+ trees are oaks and the other \d+ are pines\. What is the ratio of oaks to all the trees\?$|^A shelf holds \d+ comics and \d+ novels, nothing else\. Write the ratio of comics to all the books\.$/.test(s)) return ratio(n[0], n[0] + n[1]);
+    if (/ratio of (?:cars to vans|sheep to goats|adults to children) in simplest form[?.]$/.test(s)) { expect(/cars and \d+ vans|sheep and \d+ goats|adults and \d+ children/.test(s)).toBe(true); expect(hcf(...rat(q.answer))).toBe(1); return ratio(n[0], n[1]); }
+    if ((g = G(/^Which ratio (?:is equal to|has the same value as) (.+)\?$/))) { const r = rat(g[0]); return ratio(...r); }
+    if ((g = G(/^Which ratio is NOT equal to (.+)\?$|^Three of these are equal to (.+)\. Which one is not\?$/)) && /\d(?: to |:)\d/.test(g[0])) { const r = rat(g[0]); return pred((o) => !equal(rat(o), r)); }
+    if (/^The ratio of boys to girls in a club is .+\. What is the ratio of girls to all the children\?$|^For every \d+ apples in a basket there are \d+ pears, and no other fruit\. What is the ratio of pears to all the fruit\?$/.test(s)) return ratio(n[1], n[0] + n[1]);
+    if (/ratio of green pens to the other pens\?$|ratio of dancers to the others\?$/.test(s)) return ratio(n[2], n[0] + n[1]);
+    if (/share \d+ \w+ in the ratio |^\d+ \w+ are shared between /.test(s)) { expect(n.length).toBe(3); return val((n[0] / (n[1] + n[2])) * (n[2] - n[1])); }
+    if (/^The ratio of (?:adults to children on a ship|roses to tulips in a garden) is /.test(s)) { expect(/\d+ (?:children|tulips)\. /.test(s)).toBe(true); return val((n[2] / n[1]) * (n[0] + n[1])); }
+    // rates
+    const U = "(?:kilometers|miles|liters|gallons|kilograms|pounds)";
+    if (/^A train goes .* in 1 hour\?$|^A car drives .* per hour is that\?$|^A pump moves .* per minute is that\?$|^\d+ \w+ of water run through a pipe .* in 1 minute\?$/.test(s)) return val(n[0] / n[1]);
+    if (/^\d+ \w+ (?:of apples )?cost \$|^A pack of \d+ /.test(s) && /price (?:per|of 1) |for 1 \w+\?$/.test(s)) return pay(n[1] / n[0]);
+    if (/^Which of these is a unit rate\?$|^Three of these are rates for more than 1\. Which one is a unit rate\?$/.test(s)) return pred((o) => { const m = / (?:in|for) (\d+) \w+$/.exec(o); return / per day$/.test(o) || Number(m![1]) === 1; });
+    if (/^Which unit rate is equal to \d+ \w+ in \d+ hours\?$|^A bus drives \d+ \w+ in \d+ hours\. What is its unit rate\?$/.test(s)) return pred((o) => { const v = Number(/^\d+/.exec(o)![0]); return new RegExp(`^\\d+ ${U} per hour$`).test(o) ? near(v, n[0] / n[1]) : near(1 / v, n[0] / n[1]); });
+    if (/^Four shops sell the same \w+\. |^Which is the best offer: the lowest price for 1 /.test(s)) return best((o) => { const m = /^(\d+) for (\$[\d.]+)$/.exec(o)!; return money(m[2]) / Number(m[1]); }, false);
+    if ((g = G(/^A \w+ goes (\d+) \w+ in (\d+) minutes\. At this speed, how many \w+ per hour is that\?$/)) || ((g = G(/^In (\d+) minutes a \w+ goes (\d+) \w+\. How many \w+ does it go in 1 hour at this speed\?$/)) && (g = [g[1], g[0]]))) return val((Number(g[0]) * 60) / Number(g[1]));
+    if ((g = G(/^\w+ runs (\d+) \w+ in ([\d.]+) minutes\. How many minutes is that per \w+\?$/)) || ((g = G(/^\w+ needs ([\d.]+) minutes to run (\d+) \w+\. How many minutes does 1 \w+ take at that speed\?$/)) && (g = [g[1], g[0]]))) return val(Number(g[1]) / Number(g[0]));
+    if (/^Four friends ride bikes, /.test(s)) { const l = [...s.matchAll(/(\w+): (\d+) in (\d+) hours/g)]; expect(l.length).toBe(4); return best((o) => { const x = l.find((y) => y[1] === o)!; return Number(x[2]) / Number(x[3]); }, true); }
+    if (/^A car drives \d+ \w+ in \d+ hours\. At the same speed, |^A pump moves \d+ .* does it move in \d+ minutes\?$|^\d+ \w+ of water run into a pool /.test(s)) return val((n[0] / n[1]) * n[2]);
+    if (/^In \d+ hours a train goes /.test(s)) return val((n[1] / n[0]) * n[2]);
+    if (/^A truck drives \d+ \w+ in \d+ hours\. How many hours |^A machine fills \d+ .* How many minutes does it need for |^A tap fills a \d+-\w+ tank in /.test(s)) return val((n[2] * n[1]) / n[0]);
+    if (/^A train needs \d+ hours for /.test(s)) return val((n[2] * n[0]) / n[1]);
+    if (/^\d+ \w+ of \w+ cost \$[\d.]+\. What do \d+ \w+ cost\?$/.test(s)) return pay((n[1] / n[0]) * n[2]);
+    if (/^You pay \$[\d.]+ for \d+ /.test(s)) return pay((n[0] / n[1]) * n[2]);
+    if (/^Car A drives |^Train A goes /.test(s)) { expect(n.length).toBe(5); return val((n[0] / n[1] - n[2] / n[3]) * n[4]); }
+    if (/^A bus drives for \d+ hours at /.test(s)) return val(n[0] * n[1] + n[2] * n[3]);
+    if (/^A truck goes \d+ \w+ per hour for /.test(s)) return val(n[0] * n[1] + n[2] * n[3]);
+    if (/^A trip is \d+ \w+ long\. |^A bus must drive \d+ /.test(s)) { expect(n.length).toBe(4); return val((n[0] - n[1] * n[2]) / n[3]); }
+    if (/^A tank for \d+ /.test(s)) return val((n[0] - n[1]) / (n[2] - n[3]));
+    if (/are in a pool that holds /.test(s)) return val((n[1] - n[0]) / (n[2] - n[3]));
+    if (/^Two bikers are |^Two boats start /.test(s)) { expect(n.length).toBe(3); return val(n[0] / (n[1] + n[2])); }
+    if (/^In a ratio table, \d+ red beads go with |^A baker uses \d+ eggs for \d+ cakes\. |^\d+ boxes hold \d+ balls\. /.test(s)) return val((n[1] / n[0]) * n[2]);
+    // percents of amounts, and fractions on a grid
+    if ((g = G(/^(\d+) students ride a bike to school\. That is (.+%) of |^A runner has done (\d+) laps\. That is (.+%) of /))) return val(Number(g[0]) / ev(g[1]));
+    if ((g = G(/^A bike costs \$(\d+)\. In a sale it is (.+%) off\. |^A hall has (\d+) chairs\. (.+%) of them are taken away\. /))) return val(Number(g[0]) * (1 - ev(g[1])));
+    if ((g = G(/^Last year a club had (\d+) members\. Now it has (\d+%) of that number\. /)) || ((g = G(/^What is (\d+%) of (\d+)\?$/)) && (g = [g[1], g[0]]))) return val(Number(g[0]) * ev(g[1]));
+    if ((g = G(/^(?:How much more is|What is the difference between) (.+%) of (\d+) (?:than|and) (.+%) of (\d+)\?$/))) return val(ev(g[0]) * Number(g[1]) - ev(g[2]) * Number(g[3]));
+    if ((g = G(/^You want to show (\d+\/\d+) on a grid of 100 squares\. |^How many squares of a 100-square grid show the fraction (\d+\/\d+)\?$/))) return val(100 * ev(g[0]));
+    if ((g = G(/^You paint (\d+\/\d+) of a grid of 100 squares\. The last square is only half blue\. |^(\d+\/\d+) of a 100-square grid ends in the middle of a square\. /))) { expect(near((200 * ev(g[0])) % 2, 1), s).toBe(true); return perc(100 * ev(g[0])); }
+  }
 
   // ---- 17.1.1: hops, strips, squares ----
   if (pic?.kind === "fline") {

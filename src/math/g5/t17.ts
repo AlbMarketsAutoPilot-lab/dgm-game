@@ -1,10 +1,10 @@
 // Math mode M9, Grade 5 Topic 17
-// ==== Topic 17: Step-Up to Grade 6 (Common Core 6.NS.A.1, 6.NS.C.5-8, 6.EE.A.1, 6.EE.B.5, 6.RP.A.3c, 6.G.A.1). Topic 9
+// ==== Topic 17: Step-Up to Grade 6 (Common Core 6.NS.A.1, 6.NS.C.5-8, 6.EE.A.1, 6.EE.B.5, 6.RP.A.1-3, 6.G.A.1). Topic 9
 // divides with unit fractions only; here every fraction is a divisor or is divided (hops, strips, squares, what is left
 // over), and reciprocals. New in the course: integers (number lines across and up, opposites, order, what they stand for),
 // four quadrants with halves, powers of any base (written, worked out, a missing base or exponent), equations and the values
-// of x that satisfy them, percents beside fractions and decimals, and the area of parallelograms and rhombuses. 17.10.2
-// has units: Metric (centimeters, meters) and US (inches, feet). Introductions use numbers past the questions' ranges. ====
+// of x that satisfy them, ratios (tape diagrams, tables), rates and unit rates, percents (strips, grids, beside fractions and
+// decimals), and the area of parallelograms and rhombuses. 17.7.1, 17.7.2 and 17.10.2 have units: Metric and US. Introductions use numbers past the questions' ranges. ====
 import { type GkChapter, int, pick, type Rnd, shuffled } from "../gk";
 import type { IntroPart, Level, Question } from "../course";
 import { by, C, type Cand, cm, D, d3q, D3, form, type Gen, I, nq, Q6, re, sup, type TCand, tq, vq, who, X } from "./shared";
@@ -570,6 +570,320 @@ const hMix: Gen = (rnd, level) => {
   return tq(level, form(rnd, `${k}/${n} of a garden is grass and ${dc(d)} of it is flowers. The rest is a path. What percent of the garden is the path?`, `In a survey, ${k}/${n} of the people choose tea and ${dc(d)} choose milk. The others choose water. What percent choose water?`), pc(r), pOpts(r, [[p + d, "That is the first two parts together."], [100 - p, `Subtract the ${pc(d)} too.`], [100 - d, `Subtract the ${pc(p)} too.`]]), `${k}/${n} = ${p}% and ${dc(d)} = ${d}%. 100 − ${p} − ${d} = ${r}.`);
 };
 
+// ======================= 17.6.1: write a ratio =======================
+/** a ratio written "3 to 5" or "3:5" */
+const rs = ([a, b]: R, dots: boolean) => (dots ? `${a}:${b}` : `${a} to ${b}`);
+const eqv = (p: R, q: R) => p[0] * q[1] === p[1] * q[0];
+/** a ratio as the answer: no slip has the same value as the answer or as another slip */
+const rq = (level: Level, q: string, r: R, cands: RC[], why: string, dots: boolean, ex: Partial<Question> = {}) => {
+  const out: RC[] = [];
+  for (const c of [...cands, [[r[0] + 1, r[1]], "The first number is 1 too great."], [[r[0], r[1] + 1], "The second number is 1 too great."], [[r[0] + 2, r[1]], "The first number is 2 too great."]] as RC[]) if (c[0][0] > 0 && c[0][1] > 0 && !eqv(c[0], r) && !out.some((o) => eqv(o[0], c[0]))) out.push(c);
+  return tq(level, q, rs(r, dots), out.map(([x, t]): TCand => [rs(x, dots), t]), why, ex);
+};
+/** a whole-number answer: its own slips, then the numbers `u` beside it, all above 0 */
+const nn = (level: Level, q: string, n: number, cands: ZC[], why: string, ex: Partial<Question> = {}, u = 1) =>
+  tq(level, q, cm(n), [...cands, [n + u, `That is ${u} too much.`] as ZC, [n - u, `That is ${u} too little.`] as ZC, [n + 2 * u, `That is ${2 * u} too much.`] as ZC, [n + 3 * u, `That is ${3 * u} too much.`] as ZC].filter(([x]) => Number.isInteger(x) && x > 0).map(([x, t]): TCand => [cm(x), t]), why, ex);
+/** two whole numbers without a common factor, from lo to hi */
+const co2 = (rnd: Rnd, lo: number, hi: number): R => re(() => { const a = int(rnd, lo, hi), b = int(rnd, lo, hi); return a !== b && gcd(a, b) === 1 ? [a, b] : undefined; });
+const half = (rnd: Rnd) => rnd() < 0.5;
+const rPic: Gen = (rnd, level) => {
+  const [s, t] = shuffled(rnd, ["star", "heart", "square", "triangle"] as const), [a, b] = re(() => { const [a, b] = co2(rnd, 2, 8); return a + b >= 7 && a + b <= 12 ? [a, b] : undefined; });
+  const l = shuffled(rnd, [...Array<typeof s>(a).fill(s), ...Array<typeof s>(b).fill(t)]), w = Math.ceil((a + b) / 2);
+  return rq(level, form(rnd, `What is the ratio of ${s}s to ${t}s?`, `Write the ratio of ${s}s to ${t}s.`), [a, b], [[[b, a], `That is the ratio of ${t}s to ${s}s.`], [[a, a + b], `That compares the ${s}s with all the shapes.`]], `There are ${a} ${s}s and ${b} ${t}s.`, half(rnd), { pic: { kind: "group", rows: [l.slice(0, w), l.slice(w)], bg: "card" } });
+};
+const rWords: Gen = (rnd, level) => {
+  const [a, b] = co2(rnd, 5, 25), [q, x, y] = pick(rnd, [
+    [`A bag has ${b} red marbles and ${a} blue marbles. What is the ratio of blue marbles to red marbles?`, "blue marbles", "red marbles"],
+    [`There are ${b} cats and ${a} dogs in a shelter. Write the ratio of dogs to cats.`, "dogs", "cats"],
+    [`A choir has ${b} boys and ${a} girls. What is the ratio of girls to boys?`, "girls", "boys"],
+    [`A drawer holds ${b} spoons and ${a} forks. Write the ratio of forks to spoons.`, "forks", "spoons"]]);
+  return rq(level, q, [a, b], [[[b, a], `That is the ratio of ${y} to ${x}.`], [[a, a + b], `That compares the ${x} with all of them.`], [[a + b, b], `That compares all of them with the ${y}.`]], `The ${x} come first: ${a}. The ${y} come second: ${b}.`, half(rnd));
+};
+const rTotal: Gen = (rnd, level) => {
+  const [a, b] = co2(rnd, 4, 20), [q, x, y] = pick(rnd, [
+    [`A team wins ${a} games and loses ${b}. What is the ratio of wins to all games?`, "wins", "losses"],
+    [`In a park, ${a} trees are oaks and the other ${b} are pines. What is the ratio of oaks to all the trees?`, "oaks", "pines"],
+    [`A shelf holds ${a} comics and ${b} novels, nothing else. Write the ratio of comics to all the books.`, "comics", "novels"]]);
+  return rq(level, q, [a, a + b], [[[a, b], `That compares the ${x} with the ${y}.`], [[b, a + b], `That compares the ${y} with all.`], [[a + b, a], "The two numbers are in the wrong order."]], `All together there are ${a} + ${b} = ${a + b}.`, half(rnd));
+};
+const rSimp: Gen = (rnd, level) => {
+  const [a, b] = co2(rnd, 2, 9), g = int(rnd, 3, 9), [q, x, y] = pick(rnd, [
+    [`A parking lot has ${a * g} cars and ${b * g} vans. What is the ratio of cars to vans in simplest form?`, "cars", "vans"],
+    [`A farm has ${a * g} sheep and ${b * g} goats. Write the ratio of sheep to goats in simplest form.`, "sheep", "goats"],
+    [`${a * g} adults and ${b * g} children visit a museum. What is the ratio of adults to children in simplest form?`, "adults", "children"]]);
+  return rq(level, q, [a, b], [[[b, a], `That is the ratio of ${y} to ${x}.`], [[a, a + b], `That compares the ${x} with all of them.`], [[a, b * g], "Only the first number is divided."], [[a * g, b], "Only the second number is divided."]], `Divide ${a * g} and ${b * g} by ${g}.`, half(rnd));
+};
+const rEquiv: Gen = (rnd, level) => {
+  const [a, b] = co2(rnd, 2, 9), k = int(rnd, 3, 7), st = half(rnd), o = (r: R) => rs(r, st);
+  if (half(rnd)) return rq(level, form(rnd, `Which ratio is equal to ${o([a, b])}?`, `Which ratio has the same value as ${o([a, b])}?`), [a * k, b * k], [[[a + k, b + k], `That adds ${k} to both numbers. Multiply both instead.`], [[b * k, a * k], "The two numbers are in the wrong order."], [[a * k, b * (k + 1)], "The two numbers are not multiplied by the same number."]], `Multiply ${a} and ${b} by ${k}.`, st);
+  const w = (n: number): TCand => [o([a * n, b * n]), `Both numbers are multiplied by ${n}, so it is equal.`];
+  return tq(level, form(rnd, `Which ratio is NOT equal to ${o([a, b])}?`, `Three of these are equal to ${o([a, b])}. Which one is not?`), o([a + k, b + k]), shuffled(rnd, [w(2), w(k), w(k + 2)]), `It adds ${k} to both numbers. Only multiplying keeps the ratio.`);
+};
+const rBack: Gen = (rnd, level) => {
+  const [a, b] = co2(rnd, 2, 12), st = half(rnd), [q, x, y] = pick(rnd, [
+    [`The ratio of boys to girls in a club is ${rs([a, b], st)}. What is the ratio of girls to all the children?`, "girls", "boys"],
+    [`For every ${a} apples in a basket there are ${b} pears, and no other fruit. What is the ratio of pears to all the fruit?`, "pears", "apples"]]);
+  return rq(level, q, [b, a + b], [[[b, a], `That compares the ${x} with the ${y}.`], [[a, a + b], `That compares the ${y} with all.`], [[a + b, b], "The two numbers are in the wrong order."]], `For ${b} ${x} there are ${a} + ${b} = ${a + b} in all.`, st);
+};
+const rThree: Gen = (rnd, level) => {
+  const [a, b, c] = re(() => { const l = [0, 1, 2].map(() => int(rnd, 3, 14)); return new Set(l).size === 3 && gcd(l[2], l[0] + l[1]) === 1 ? l : undefined; }), [q, x] = pick(rnd, [
+    [`A box has ${a} red, ${b} blue, and ${c} green pens. What is the ratio of green pens to the other pens?`, "green pens"],
+    [`A band has ${a} singers, ${b} drummers, and ${c} dancers. What is the ratio of dancers to the others?`, "dancers"]]);
+  return rq(level, q, [c, a + b], [[[c, a + b + c], `That compares the ${x} with all of them.`], [[a + b, c], "The two numbers are in the wrong order."], [[c, b], "That leaves out the first group."]], `The others are ${a} + ${b} = ${a + b}.`, half(rnd));
+};
+
+// ======================= 17.6.2: tape diagrams =======================
+/** the two rows of a diagram and what they count */
+const TAPES: [string, string, string][] = [["red", "blue", "beads"], ["mint", "fruit", "candies"], ["oak", "pine", "trees"], ["long", "short", "pencils"], ["green", "black", "tiles"]];
+const tape = (rnd: Rnd, hi = 7) => { const [a, b] = co2(rnd, 2, hi), [x, y, w] = pick(rnd, TAPES), e = int(rnd, 4, 15); return { a, b, x, y, w, e, both: `${x} and ${y} ${w}` }; };
+const td = (x: string, a: number, y: string, b: number, more: { vals?: (number | "?" | null)[]; all?: number } = {}): Partial<Question> => ({ pic: { kind: "tdia", rows: [[cap(x), a], [cap(y), b]], ...more } });
+const box1 = (v: number, n: number) => `One box is ${v} ${D} ${n} = ${v / n}`;
+const tBox: Gen = (rnd, level) => {
+  const { a, b, x, y, w, e } = tape(rnd);
+  return nn(level, form(rnd, `Each box stands for ${e} ${w}. How many ${y} ${w} are there?`, `One box is ${e} ${w}. How many ${w} are ${y}?`), b * e, [[a * e, `Those are the ${x} ${w}.`], [(a + b) * e, `Those are all the ${w}.`], [b + e, `Multiply ${b} boxes by ${e}; do not add.`]], `The ${y} row has ${b} boxes: ${b} ${X} ${e} = ${b * e}.`, td(x, a, y, b));
+};
+const tOne: Gen = (rnd, level) => {
+  const { a, b, x, y, w, e } = tape(rnd);
+  return nn(level, form(rnd, `There are ${a * e} ${x} ${w}. How many ${y} ${w} are there?`, `${a * e} ${w} are ${x}. How many are ${y}?`), b * e, [[(a + b) * e, `Those are all the ${w}.`], [a * e + b - a, "That adds or takes away boxes as if each one were 1."], [e, "That is only one box."]], `${box1(a * e, a)}, and ${b} ${X} ${e} = ${b * e}.`, td(x, a, y, b, { vals: [a * e, "?"] }));
+};
+const tTot: Gen = (rnd, level) => {
+  const { a, b, x, y, w, e } = tape(rnd), T = (a + b) * e;
+  return nn(level, form(rnd, `There are ${T} ${w} in all. How many of them are ${y}?`, `The diagram shows ${T} ${w}. How many ${y} ${w} are there?`), b * e, [[a * e, `Those are the ${x} ${w}.`], [T / 2, "The two rows are not equally long."], [T - b, `${b} is the number of boxes, not of ${w}.`], [e, "That is only one box."]], `${box1(T, a + b)}, and ${b} ${X} ${e} = ${b * e}.`, td(x, a, y, b, { vals: [null, "?"], all: T }));
+};
+const tDiff: Gen = (rnd, level) => {
+  const { a, b, x, y, w, e } = re(() => { const t = tape(rnd, 8); return Math.abs(t.a - t.b) >= 2 ? t : undefined; }), k = Math.abs(a - b), d = k * e, [hi, lo, n] = a > b ? [x, y, b] : [y, x, a], all = half(rnd);
+  if (all) return nn(level, `There are ${d} more ${hi} ${w} than ${lo} ${w}. How many ${w} are there in all?`, (a + b) * e, [[d * (a + b), `${d} is ${k} boxes, not one.`], [n * e, `Those are the ${lo} ${w}.`], [(n + k) * e, `Those are the ${hi} ${w}.`]], `The ${hi} row has ${k} more boxes. ${box1(d, k)}, and ${a + b} ${X} ${e} = ${(a + b) * e}.`, td(x, a, y, b));
+  return nn(level, `There are ${d} more ${hi} ${w} than ${lo} ${w}. How many ${lo} ${w} are there?`, n * e, [[d * n, `${d} is ${k} boxes, not one.`], [(n + k) * e, `Those are the ${hi} ${w}.`], [e, "That is only one box."]], `The ${hi} row has ${k} more boxes. ${box1(d, k)}, and ${n} ${X} ${e} = ${n * e}.`, td(x, a, y, b));
+};
+const tShare: Gen = (rnd, level) => {
+  const [a, b] = re(() => { const [a, b] = co2(rnd, 2, 9); return b - a >= 2 ? [a, b] : undefined; }), e = int(rnd, 4, 15), T = (a + b) * e, k = b - a, [p, q] = re(() => { const p = who(rnd), q = who(rnd); return p !== q ? [p, q] : undefined; }), w = pick(rnd, ["stickers", "marbles", "cards"]);
+  return nn(level, form(rnd, `${p} and ${q} share ${T} ${w} in the ratio ${a}:${b}. How many more ${w} does ${q} get than ${p}?`, `${T} ${w} are shared between ${p} and ${q} in the ratio ${a} to ${b}. How many more does ${q} get than ${p}?`), k * e, [[b * e, `Those are all the ${w} of ${q}.`], [a * e, `Those are the ${w} of ${p}.`], [k, "That is the number of boxes in a tape diagram."], [e, "That is only one box."]], `Think of ${a} + ${b} = ${a + b} boxes. ${box1(T, a + b)}, and ${k} ${X} ${e} = ${k * e}.`);
+};
+const tThree: Gen = (rnd, level) => {
+  const [a, b, c] = re(() => { const l = [0, 1, 2].map(() => int(rnd, 1, 6)); return new Set(l).size === 3 && gcd(gcd(l[0], l[1]), l[2]) === 1 ? l : undefined; }), e = int(rnd, 4, 12), n = a + b + c, T = n * e, w = pick(rnd, ["beads", "tiles", "buttons"]);
+  return nn(level, form(rnd, `There are ${T} ${w} in all. How many are green?`, `The diagram shows ${T} ${w}. How many ${w} are green?`), c * e, [[a * e, `Those are the red ${w}.`], [b * e, `Those are the blue ${w}.`], [T / 3, "The three rows are not equally long."]], `${box1(T, n)}, and ${c} ${X} ${e} = ${c * e}.`, { pic: { kind: "tdia", rows: [["Red", a], ["Blue", b], ["Green", c]], vals: [null, null, "?"], all: T } });
+};
+const tAll: Gen = (rnd, level) => {
+  const [a, b] = co2(rnd, 2, 9), e = int(rnd, 4, 12), x = b * e, [q, p, r] = pick(rnd, [
+    [`The ratio of adults to children on a ship is ${a}:${b}. There are ${x} children. How many people are on the ship?`, "adults", "children"],
+    [`The ratio of roses to tulips in a garden is ${a} to ${b}. There are ${x} tulips. How many roses and tulips are there together?`, "roses", "tulips"]]);
+  return nn(level, q, (a + b) * e, [[a * e, `Those are only the ${p}.`], [x + a, `${a} is a number of boxes, not of ${p}.`], [x * (a + b), `${x} is ${b} boxes, not one.`]], `${box1(x, b)} ${r}. All ${a + b} boxes are ${a + b} ${X} ${e} = ${(a + b) * e}.`);
+};
+
+// ======================= 17.7.1: unit rates, with units =======================
+const km = () => (US ? "miles" : "kilometers"), km1 = () => (US ? "mile" : "kilometer"), li = () => (US ? "gallons" : "liters"), kg = () => (US ? "pounds" : "kilograms"), kg1 = () => (US ? "pound" : "kilogram");
+const usd = (c: number) => `$${c % 100 ? `${cm(Math.floor(c / 100))}.${String(c % 100).padStart(2, "0")}` : cm(c / 100)}`;
+/** a money answer from cents: slips above 0 */
+const cq = (level: Level, q: string, c: number, cands: ZC[], why: string) => tq(level, q, usd(c), [...cands, [c + 10, "That is 10 cents too much."] as ZC, [c - 10, "That is 10 cents too little."] as ZC, [c + 100, "That is 1 dollar too much."] as ZC, [c + 20, "That is 20 cents too much."] as ZC].filter(([x]) => Number.isInteger(x) && x > 0).map(([x, t]): TCand => [usd(x), t]), why);
+const vCar = (rnd: Rnd) => (US ? int(rnd, 32, 68) : int(rnd, 52, 108));
+const uSpeed: Gen = (rnd, level) => {
+  const h = int(rnd, 3, 8);
+  if (rnd() < 0.6) { const r = vCar(rnd), d = r * h; return nn(level, form(rnd, `A train goes ${cm(d)} ${km()} in ${h} hours at a steady speed. How many ${km()} does it go in 1 hour?`, `A car drives ${cm(d)} ${km()} in ${h} hours at a steady speed. How many ${km()} per hour is that?`), r, [[r + 10, "That is 10 too much."], [d - h, `That subtracts the ${h} hours. Divide by them.`], [d, `That is the way in ${h} hours, not in 1 hour.`]], `Divide by the hours: ${cm(d)} ${D} ${h} = ${r}.`); }
+  const r = int(rnd, 12, 48), d = r * h; return nn(level, form(rnd, `A pump moves ${d} ${li()} of water in ${h} minutes. How many ${li()} per minute is that?`, `${d} ${li()} of water run through a pipe in ${h} minutes. How many ${li()} run through it in 1 minute?`), r, [[r + 10, "That is 10 too much."], [d - h, `That subtracts the ${h} minutes. Divide by them.`], [d, `That is the amount for ${h} minutes, not for 1 minute.`]], `Divide by the minutes: ${d} ${D} ${h} = ${r}.`);
+};
+const uPrice: Gen = (rnd, level) => {
+  const n = int(rnd, 3, 9), c = re(() => { const c = int(rnd, 9, 95) * 5; return c % 100 ? c : undefined; }), t = c * n, w = pick(rnd, ["pens", "notebooks", "muffins", "tickets"]), one = w.slice(0, -1);
+  return cq(level, form(rnd, `${n} ${kg()} of apples cost ${usd(t)}. What is the price per ${kg1()}?`, `${n} ${w} cost ${usd(t)}. What is the price of 1 ${one}?`, `A pack of ${n} ${w} costs ${usd(t)}. How much is that for 1 ${one}?`), c, [[t, `That is the price of all ${n}.`], [t - n * 10, `That subtracts. Divide by ${n} instead.`], [c + 10, "That is 10 cents too much."]], `Divide the price by ${n}: ${n} times ${usd(c)} is ${usd(t)}.`);
+};
+const uWhich: Gen = (rnd, level) => {
+  const h = int(rnd, 3, 6), r = vCar(rnd), d = r * h, p = int(rnd, 12, 60), z = int(rnd, 2, 9);
+  if (half(rnd)) {
+    const no = (o: string, x: string): TCand => [o, `That is a rate for ${x}, not for 1.`], [yes, l]: [string, TCand[]] = pick(rnd, [
+      [`${r} ${km()} in 1 hour`, [no(`$${z * 3} for ${z} pens`, `${z} pens`), no(`${p} pages in ${h} days`, `${h} days`), no(`${d} words in ${h} minutes`, `${h} minutes`)]],
+      [`$${z} for 1 ticket`, [no(`${d} ${km()} in ${h} hours`, `${h} hours`), no(`${p} pages in ${z} days`, `${z} days`), no(`$${z * h} for ${h} pens`, `${h} pens`)]],
+      [`${p} pages per day`, [no(`${d} ${km()} in ${h} hours`, `${h} hours`), no(`$${z * h} for ${h} tickets`, `${h} tickets`), no(`${p * z} words in ${z} minutes`, `${z} minutes`)]]]);
+    return tq(level, form(rnd, "Which of these is a unit rate?", "Three of these are rates for more than 1. Which one is a unit rate?"), yes, shuffled(rnd, l), "A unit rate tells the amount for 1.");
+  }
+  return tq(level, form(rnd, `Which unit rate is equal to ${d} ${km()} in ${h} hours?`, `A bus drives ${d} ${km()} in ${h} hours. What is its unit rate?`), `${r} ${km()} per hour`, [[`${r} hours per ${km1()}`, `The bus does not need ${r} hours for 1 ${km1()}.`], [`${d - h} ${km()} per hour`, "Divide by the hours; do not subtract them."], [`${r + 10} ${km()} per hour`, "That is 10 too much."]], `${d} ${D} ${h} = ${r}.`);
+};
+const uBest: Gen = (rnd, level) => {
+  const w = pick(rnd, ["pens", "eggs", "stamps", "cookies"]), one = w.slice(0, -1), l = re(() => { const ns = shuffled(rnd, [2, 3, 4, 5, 6, 8, 10]).slice(0, 4), b = int(rnd, 6, 30), cs = shuffled(rnd, [0, int(rnd, 1, 2), int(rnd, 3, 4), int(rnd, 5, 7)]).map((x) => (b + x) * 5), l = ns.map((n, i) => ({ n, c: cs[i], t: n * cs[i] })), m = l.reduce((x, y) => (x.c < y.c ? x : y)); return l.some((o) => o.t < m.t) && l.some((o) => o.n > m.n) ? l : undefined; });
+  const m = l.reduce((x, y) => (x.c < y.c ? x : y)), o = (x: { n: number; t: number }) => `${x.n} for ${usd(x.t)}`;
+  return tq(level, form(rnd, `Four shops sell the same ${w}. Where is the price of 1 ${one} the lowest?`, `Which is the best offer: the lowest price for 1 ${one}?`), o(m), shuffled(rnd, l.filter((x) => x !== m)).map((x): TCand => [o(x), `Here 1 ${one} costs ${usd(x.c)}.`]), `At ${o(m)}, 1 ${one} costs only ${usd(m.c)}.`);
+};
+const uMin: Gen = (rnd, level) => {
+  const [m, d] = re(() => { const m = pick(rnd, [10, 12, 15, 20, 30]), d = int(rnd, 2, 40), r = (d * 60) / m; return r >= 24 && r <= (US ? 65 : 100) ? [m, d] : undefined; }), k = 60 / m, r = d * k, v = pick(rnd, ["bus", "train", "car"]);
+  return nn(level, form(rnd, `A ${v} goes ${d} ${km()} in ${m} minutes. At this speed, how many ${km()} per hour is that?`, `In ${m} minutes a ${v} goes ${d} ${km()}. How many ${km()} does it go in 1 hour at this speed?`), r, [[d, `That is the way in ${m} minutes, not in 1 hour.`], [d * 10, "That multiplies by 10."], [r + d, `That is the way in 1 hour and ${m} minutes.`], [r - d, `That is the way in ${60 - m} minutes.`]], `1 hour is ${k} times ${m} minutes: ${d} ${X} ${k} = ${r}.`);
+};
+const uFlip: Gen = (rnd, level) => {
+  const d = pick(rnd, [4, 6, 8, 10, 12]), q = (US ? int(rnd, 14, 23) : int(rnd, 8, 15)) / 2, t = q * d, a = who(rnd), o = (v: number) => D3(v * 1000);
+  return vq(level, form(rnd, `${a} runs ${d} ${km()} in ${t} minutes. How many minutes is that per ${km1()}?`, `${a} needs ${t} minutes to run ${d} ${km()}. How many minutes does 1 ${km1()} take at that speed?`), o(q), [...shuffled(rnd, [[o(q + 1), "That is 1 minute too much."], [o(q + 0.5), "That is half a minute too much."], [o(q - 1), "That is 1 minute too little."]] as TCand[]).slice(0, 2), [o(t - d), `That subtracts the ${d} ${km()}. Divide by them.`], [o(q + 2), "That is 2 minutes too much."]], `Divide the minutes by the ${km()}: ${t} ${D} ${d} = ${o(q)}.`);
+};
+const uFast: Gen = (rnd, level) => {
+  const nm = shuffled(rnd, ["Mei", "Tao", "Ana", "Sam", "Lea", "Kai"]).slice(0, 4), l = re(() => { const hs = shuffled(rnd, [2, 3, 4, 5, 6]).slice(0, 4), b = US ? int(rnd, 8, 12) : int(rnd, 12, 18), rs = shuffled(rnd, [0, 1, 2, 3]).map((x) => b + x), l = hs.map((h, i) => ({ h, r: rs[i], d: h * rs[i], n: nm[i] })), m = l.reduce((x, y) => (x.r > y.r ? x : y)); return l.some((o) => o.d > m.d) ? l : undefined; }), m = l.reduce((x, y) => (x.r > y.r ? x : y));
+  return tq(level, `Four friends ride bikes, in ${km()}. ${l.map((x) => `${x.n}: ${x.d} in ${x.h} hours`).join(". ")}. ${form(rnd, "Who is the fastest?", "Whose speed is the greatest?")}`, m.n, l.filter((x) => x !== m).map((x): TCand => [x.n, `${x.n} rides ${x.r} ${km()} per hour.`]), `${m.n} rides ${m.r} ${km()} per hour: ${m.d} ${D} ${m.h} = ${m.r}.`);
+};
+
+// ======================= 17.7.2: word problems with rates, with units =======================
+const wOn: Gen = (rnd, level) => {
+  const [h, g] = co2(rnd, 2, 9);
+  if (half(rnd)) { const r = vCar(rnd), d = r * h; return nn(level, form(rnd, `A car drives ${d} ${km()} in ${h} hours. At the same speed, how many ${km()} does it drive in ${g} hours?`, `In ${h} hours a train goes ${d} ${km()}. How many ${km()} does it go in ${g} hours at the same speed?`), r * g, [[r, "That is the way in 1 hour."], [d * g, `${d} is the way in ${h} hours, not in 1 hour.`], [r * (g + 1), "That is one hour too many."]], `In 1 hour it is ${d} ${D} ${h} = ${r}, and ${r} ${X} ${g} = ${r * g}.`, {}, 10); }
+  const r = int(rnd, 12, 48), d = r * h; return nn(level, form(rnd, `A pump moves ${d} ${li()} of water in ${h} minutes. How many ${li()} does it move in ${g} minutes?`, `${d} ${li()} of water run into a pool in ${h} minutes. How many ${li()} run into it in ${g} minutes?`), r * g, [[r, "That is the amount for 1 minute."], [d * g, `${d} is the amount for ${h} minutes, not for 1 minute.`], [r * (g + 1), "That is one minute too many."]], `In 1 minute it is ${d} ${D} ${h} = ${r}, and ${r} ${X} ${g} = ${r * g}.`, {}, 10);
+};
+const wTime: Gen = (rnd, level) => {
+  const [h, g] = re(() => { const h = int(rnd, 2, 6), g = int(rnd, 4, 14); return g > h + 1 ? [h, g] : undefined; }), car = half(rnd), r = car ? vCar(rnd) : int(rnd, 12, 48), d = r * h, e = r * g;
+  return nn(level, car ? form(rnd, `A truck drives ${d} ${km()} in ${h} hours. How many hours does it need for ${cm(e)} ${km()} at the same speed?`, `A train needs ${h} hours for ${d} ${km()}. At the same speed, how many hours does it need for ${cm(e)} ${km()}?`) : form(rnd, `A machine fills ${d} ${li()} of juice into bottles in ${h} minutes. How many minutes does it need for ${cm(e)} ${li()}?`, `A tap fills a ${d}-${US ? "gallon" : "liter"} tank in ${h} minutes. How many minutes does it need to fill a ${cm(e)}-${US ? "gallon" : "liter"} tank?`), g, [[g - h, `That is the time after the first ${h}.`], [g + h, `The first ${h} are counted twice.`], [r, "That is the rate for 1, not the time."]], `The unit rate is ${d} ${D} ${h} = ${r}, and ${cm(e)} ${D} ${r} = ${g}.`);
+};
+const wCost: Gen = (rnd, level) => {
+  const [n, m] = co2(rnd, 2, 9), c = re(() => { const c = int(rnd, 5, 26) * 25; return c % 100 ? c : undefined; }), w = pick(rnd, ["rice", "cheese", "nuts", "grapes"]);
+  return cq(level, form(rnd, `${n} ${kg()} of ${w} cost ${usd(c * n)}. What do ${m} ${kg()} cost?`, `You pay ${usd(c * n)} for ${n} ${kg()} of ${w}. How much do you pay for ${m} ${kg()} at the same price?`), c * m, shuffled(rnd, [[c, `That is the price of 1 ${kg1()}.`], [c * (m + 1), `That is the price of ${m + 1} ${kg()}.`], [c * n + (m - n) * 100, `One ${kg1()} costs ${usd(c)}, not $1.`]] as ZC[]), `1 ${kg1()} costs ${usd(c)}, so take that ${m} times.`);
+};
+const wGap: Gen = (rnd, level) => {
+  const [h, g] = co2(rnd, 2, 5), [r, q] = re(() => { const r = vCar(rnd), q = vCar(rnd); return r - q >= 4 && r - q <= 25 ? [r, q] : undefined; }), k = pick(rnd, [3, 4, 5, 6]), a = r * h, b = q * g;
+  return nn(level, form(rnd, `Car A drives ${a} ${km()} in ${h} hours. Car B drives ${b} ${km()} in ${g} hours. How many ${km()} farther than B does A drive in ${k} hours?`, `Train A goes ${a} ${km()} in ${h} hours, and train B goes ${b} ${km()} in ${g} hours. After ${k} hours, how many ${km()} more has A gone than B?`), (r - q) * k, [[r - q, "That is the difference after 1 hour."], [Math.abs(a - b), "These two ways take different times. Find both unit rates first."], [r * k, "That is the whole way of A."]], `A goes ${r} and B goes ${q} ${km()} per hour. ${r - q} ${X} ${k} = ${(r - q) * k}.`, {}, 5);
+};
+const wLegs: Gen = (rnd, level) => {
+  const [h, g] = co2(rnd, 2, 5), [r, q] = re(() => { const r = vCar(rnd), q = vCar(rnd); return Math.abs(r - q) >= 5 ? [r, q] : undefined; }), a = r * h, b = q * g, T = a + b;
+  if (half(rnd)) return nn(level, form(rnd, `A bus drives for ${h} hours at ${r} ${km()} per hour and then for ${g} hours at ${q} ${km()} per hour. How many ${km()} is that in all?`, `A truck goes ${r} ${km()} per hour for ${h} hours, then ${q} ${km()} per hour for ${g} hours. How many ${km()} does it go in all?`), T, [[r * g + q * h, "The two times are mixed up."], [(r + q) * (h + g), "Each speed belongs only to its own time."], [a, "That is only the first part."]], `${r} ${X} ${h} = ${a} and ${q} ${X} ${g} = ${b}. Together that is ${T}.`, {}, 10);
+  return nn(level, form(rnd, `A trip is ${T} ${km()} long. A bus drives ${h} hours at ${r} ${km()} per hour. How many ${km()} per hour must it drive to finish in ${g} more hours?`, `A bus must drive ${T} ${km()}. It goes ${r} ${km()} per hour for ${h} hours. At how many ${km()} per hour does it finish in ${g} more hours?`), q, [[T / (h + g), "That is for the whole trip. The first part is already done."], [r, "That is the speed of the first part."], [b, "That is the way that is left, not the speed."], [T / g, "The first part is already done. Subtract it."]], `${r} ${X} ${h} = ${a}, so ${T} − ${a} = ${b} are left, and ${b} ${D} ${g} = ${q}.`, {}, 5);
+};
+const wTank: Gen = (rnd, level) => {
+  const a = int(rnd, 9, 30), b = int(rnd, 2, a - 5), t = int(rnd, 5, 20), s = int(rnd, 3, 12) * 10, k = (a - b) * t, V = s + k;
+  return nn(level, form(rnd, `A tank for ${V} ${li()} has ${s} ${li()} in it. Each minute ${a} ${li()} run in and ${b} ${li()} run out. After how many minutes is it full?`, `${s} ${li()} are in a pool that holds ${V} ${li()}. A pipe adds ${a} ${li()} per minute, but ${b} ${li()} per minute leak out. In how many minutes is the pool full?`), t, [[V / (a - b), `The first ${s} ${li()} are already in.`], [k / a, "Some water runs out again each minute."], [k / (a + b), "The water that runs out must be subtracted."], [a - b, "That is what is added each minute."]], `${V} − ${s} = ${k} are missing, and each minute adds ${a} − ${b} = ${a - b}. ${k} ${D} ${a - b} = ${t}.`);
+};
+const wMeet: Gen = (rnd, level) => {
+  const [r, q] = re(() => { const r = int(rnd, 9, 24), q = int(rnd, 9, 24); return r !== q ? [r, q] : undefined; }), t = int(rnd, 3, 7), T = (r + q) * t;
+  return nn(level, form(rnd, `Two bikers are ${T} ${km()} apart and ride toward each other. One rides ${r}, the other ${q} ${km()} per hour. After how many hours do they meet?`, `Two boats start ${T} ${km()} apart and come toward each other at ${r} and ${q} ${km()} per hour. How many hours pass until they meet?`), t, [[T / r, "Both of them move, not only the first."], [T / q, "Both of them move, not only the second."], [2 * t, "Each hour both ways count together."]], `Each hour they come ${r} + ${q} = ${r + q} ${km()} closer, and ${T} ${D} ${r + q} = ${t}.`);
+};
+
+// ======================= 17.7.3: ratio tables =======================
+const HEADS: [string, string][] = [["Red", "Blue"], ["Eggs", "Cakes"], ["Cats", "Dogs"], ["Cars", "Vans"], ["Milk", "Juice"], ["Girls", "Boys"]];
+/** base ratio, headings and the columns' multipliers, in order */
+const rTab = (rnd: Rnd, n: number, lo = 2, hi = 9, from = 1) => { const [a, b] = co2(rnd, lo, hi), m = shuffled(rnd, [2, 3, 4, 5, 6, 7, 8, 9]).slice(0, from === 1 ? n - 1 : n).sort((x, y) => x - y); return { a, b, hd: pick(rnd, HEADS), ms: from === 1 ? [1, ...m] : m }; };
+const tb = (hd: string[], ...rows: (number | "?")[][]): Partial<Question> => ({ pic: { kind: "rtab", heads: hd, rows } });
+const ASK = ["Which number is missing in the ratio table?", "Find the missing number in the ratio table."];
+const kFill: Gen = (rnd, level) => {
+  const { a, b, hd, ms } = rTab(rnd, 4), i = int(rnd, 2, 3), m = ms[i];
+  return nn(level, form(rnd, ...ASK), b * m, [[a * m + b - a, `That keeps the difference ${Math.abs(b - a)}. A ratio multiplies.`], [b * ms[i - 1] + b, "The columns do not go on by the same step."], [b * (m + 1), "That is one time too many."]], `${a} ${X} ${m} = ${a * m}, so also ${b} ${X} ${m} = ${b * m}.`, tb(hd, ms.map((x) => a * x), ms.map((x, j) => (j === i ? "?" : b * x))));
+};
+const kTop: Gen = (rnd, level) => {
+  const { a, b, hd, ms } = rTab(rnd, 4), i = int(rnd, 1, 3), m = ms[i];
+  return nn(level, form(rnd, ...ASK, "What number belongs in the red box?"), a * m, [[b * m + a - b, `That keeps the difference ${Math.abs(b - a)}. A ratio multiplies.`], [a * (m + 1), "That is one time too many."], [a * (m - 1), "That is one time too few."]], `${b} ${X} ${m} = ${b * m}, so also ${a} ${X} ${m} = ${a * m}.`, tb(hd, ms.map((x, j) => (j === i ? "?" : a * x)), ms.map((x) => b * x)));
+};
+const kJump: Gen = (rnd, level) => {
+  const { a, b, hd, ms } = re(() => { const t = rTab(rnd, 3, 2, 9, 2); return gcd(gcd(t.ms[0], t.ms[1]), t.ms[2]) === 1 && t.ms[2] % t.ms[0] && t.ms[2] % t.ms[1] ? t : undefined; }), m = ms[2], [p] = ms;
+  return nn(level, form(rnd, ...ASK), b * m, [[b * p + (a * m - a * p), "That adds the same number to both rows. A ratio multiplies."], [b * (m - 1), "That is one time too few."], [b * (m + 1), "That is one time too many."]], `In simplest form the ratio is ${a}:${b}. ${a} ${X} ${m} = ${a * m}, so also ${b} ${X} ${m} = ${b * m}.`, tb(hd, ms.map((x) => a * x), [b * ms[0], b * ms[1], "?"]));
+};
+const pair2 = (x: number, y: number) => `${x} and ${y}`;
+const kWrong: Gen = (rnd, level) => {
+  const { a, b, hd, ms } = rTab(rnd, 4), i = int(rnd, 1, 3), y = b * ms[i] + pick(rnd, [-1, 1]) * int(rnd, 1, b - 1);
+  return tq(level, form(rnd, "One column does not fit the ratio. Which one?", "There is a mistake in one column. In which one?"), pair2(a * ms[i], y), shuffled(rnd, ms.map((m, j) => [m, j]).filter(([, j]) => j !== i).map(([m]): TCand => [pair2(a * m, b * m), `This column fits the ratio ${a}:${b}.`])), `${a * ms[i]} must go with ${b * ms[i]}: both are ${ms[i]} times the first column.`, tb(hd, ms.map((x) => a * x), ms.map((x, j) => (j === i ? y : b * x))));
+};
+const kAdd: Gen = (rnd, level) => {
+  const { a, b, hd, ms } = rTab(rnd, 3), m = re(() => { const m = int(rnd, 4, 12); return ms.includes(m) ? undefined : m; }), k = int(rnd, 1, 4), [A, B] = [a * ms[2], b * ms[2]];
+  return tq(level, form(rnd, "Which column also fits this ratio table?", "Which numbers can be the next column of this ratio table?"), pair2(a * m, b * m), [[pair2(A + k, B + k), `That adds ${k} to both numbers of the last column.`], [pair2(b * m, a * m), "The two numbers are in the wrong rows."], [pair2(a * m, b * (m + 1)), "The two numbers are not multiplied by the same number."]], `Both are ${m} times the first column.`, tb(hd, ms.map((x) => a * x), ms.map((x) => b * x)));
+};
+const kAll: Gen = (rnd, level) => {
+  const { a, b, ms } = rTab(rnd, 3), m = re(() => { const m = int(rnd, 5, 14); return ms.includes(m) ? undefined : m; }), T = (a + b) * m, w = pick(rnd, ["beads", "tiles", "flags"]);
+  return nn(level, form(rnd, `The table shows red ${w} and all ${w}. The others are blue. How many are blue if there are ${T} in all?`, `All the ${w} are red or blue. How many blue ones are there if there are ${T} in all?`), b * m, [[a * m, `Those are the red ${w}.`], [T - a, `With ${T} in all, more than ${a} are red.`], [T - b, `That takes away only ${b}.`]], `${T} is ${m} times ${a + b}. In the first column ${a + b} − ${a} = ${b} are blue, and ${b} ${X} ${m} = ${b * m}.`, tb(["Red", "All"], ms.map((x) => a * x), ms.map((x) => (a + b) * x)));
+};
+const kMix: Gen = (rnd, level) => {
+  const [a, b] = co2(rnd, 2, 9), [p, m] = re(() => { const p = int(rnd, 2, 5), m = int(rnd, 3, 9); return m > p && m % p ? [p, m] : undefined; }), q = pick(rnd, [`In a ratio table, ${a * p} red beads go with ${b * p} blue beads. How many blue beads go with ${a * m} red beads?`, `A baker uses ${a * p} eggs for ${b * p} cakes. How many cakes can the baker make with ${a * m} eggs?`, `${a * p} boxes hold ${b * p} balls. How many balls fit into ${a * m} boxes of the same kind?`]);
+  return nn(level, q, b * m, [[b * p + a * (m - p), "That adds the same number to both. A ratio multiplies."], [b * (m + 1), "That is one time too many."], [b * (m - 1), "That is one time too few."]], `Divide both numbers by ${p}: ${a} go with ${b}. Then multiply both by ${m}.`);
+};
+
+// ======================= 17.8.1: what percent is shown =======================
+const g100 = (...ks: number[]): Partial<Question> => ({ pic: { kind: "dgrid", n: 100, ks } });
+/** slips of a percent up to 100 */
+const pq = (level: Level, q: string, p: number, cands: ZC[], why: string, ex: Partial<Question> = {}) => tq(level, q, pc(p), pOpts(p, cands), why, ex);
+const iStrip: Gen = (rnd, level) => {
+  const n = pick(rnd, [4, 5, 10]), k = re(() => { const k = int(rnd, 1, n - 1); return 2 * k === n ? undefined : k; }), p = (100 / n) * k;
+  return pq(level, form(rnd, "What percent of the strip is blue?", "The whole strip is 100%. What percent of it is blue?"), p, [[k, `${k} is the number of blue parts.`], [100 - p, "That is the white part."], [k * 10, `Each part is ${100 / n}%, not 10%.`]], `Each of the ${n} parts is ${100 / n}%, so ${k} of them are ${p}%.`, { pic: { kind: "fbar", bars: [{ n, k }] } });
+};
+const iWhite: Gen = (rnd, level) => {
+  const b = re(() => { const b = int(rnd, 12, 88); return b % 10 && b !== 50 ? b : undefined; }), p = 100 - b;
+  return pq(level, form(rnd, "What percent of the 100 squares are white?", "There are 100 squares. What percent are not blue?"), p, [[b, "That is the blue part."], [p + 10, "Count the full columns again: each is 10%."], [p - 10, "Count the full columns again: each is 10%."]], `${b} squares are blue, and 100 − ${b} = ${p}.`, g100(b));
+};
+const iPart: Gen = (rnd, level) => {
+  const [s, t] = shuffled(rnd, ["star", "heart", "square", "triangle"] as const), n = pick(rnd, [10, 20]), k = re(() => { const k = int(rnd, 2, n - 2); return 2 * k === n ? undefined : k; }), p = (100 / n) * k, l = shuffled(rnd, [...Array<typeof s>(k).fill(s), ...Array<typeof s>(n - k).fill(t)]), w = n / (n / 10) / (n === 10 ? 2 : 1);
+  return pq(level, form(rnd, `What percent of the shapes are ${s}s?`, `All these shapes are 100%. What percent of them are ${s}s?`), p, [[k, `${k} is the number of ${s}s, not the percent.`], [100 - p, `That is the percent of the ${t}s.`], [k * 10, `Each shape is ${100 / n}%, not 10%.`]], `${k} of ${n} shapes are ${s}s. Each shape is ${100 / n}%.`, { pic: { kind: "group", rows: Array.from({ length: n / w }, (_, i) => l.slice(i * w, i * w + w)), bg: "card" } });
+};
+const iMore: Gen = (rnd, level) => {
+  const b = re(() => { const b = int(rnd, 8, 78); return b % 10 ? b : undefined; }), q = b + int(rnd, 6, Math.min(45, 98 - b));
+  return nn(level, form(rnd, `How many more squares must be blue so that ${q}% are blue?`, `${q}% of the squares should be blue. How many more must be painted?`), q - b, [[q, "That counts the blue squares again."], [100 - b, "That would make all the squares blue."], [100 - q, "Those are the squares that stay white."], [b, "Those are already blue."]], `${q}% is ${q} squares, and ${q} − ${b} = ${q - b}.`, g100(b));
+};
+const iTwo: Gen = (rnd, level) => {
+  const p = re(() => { const p = int(rnd, 6, 92); return p % 10 && p !== 50 ? p : undefined; });
+  return tq(level, form(rnd, "Each big square is 100%. What percent is blue in all?", "One big square is 100%. What percent is blue altogether?"), pc(100 + p), [[pc(p), "The first big square counts too: it is 100%."], ...shuffled(rnd, [[pc(200 - p), "The second square is not that full."], [pc(110 + p), "Count the full columns again: each is 10%."], [pc(p > 12 ? 90 + p : 105 + p), "Count the squares in the second one again."]] as TCand[])], `The first is 100% and the second is ${p}%.`, g100(100, p));
+};
+const iEight: Gen = (rnd, level) => {
+  const k = pick(rnd, [1, 3, 5, 7]), o = (v: number) => `${D3(v * 12500)}%`;
+  return tq(level, form(rnd, "What percent of the strip is blue? All the parts are equal.", "The whole strip is 100%, cut into equal parts. What percent is blue?"), o(k), shuffled(rnd, [[pc(k * 10), "There are 8 parts, not 10."], [o(8 - k), "That is the white part."], [o(k === 7 ? 6 : k + 1), "Count the blue parts again."], [pc(k === 1 ? 8 : k), "That is a number of parts, not a percent."]] as TCand[]), `Each of the 8 parts is 100 ${D} 8 = 12.5 percent.`, { pic: { kind: "fbar", bars: [{ n: 8, k }] } });
+};
+const iGoal: Gen = (rnd, level) => {
+  const [r, c, on, to] = re(() => { const r = pick(rnd, [4, 5]), c = pick(rnd, [5, 10]), n = r * c, on = int(rnd, 1, r - 2), to = int(rnd, on * c + 2, n - 1); return (to * 100) % n === 0 && n !== 40 && n !== 100 ? [r, c, on, to] : undefined; }), n = r * c, q = (100 * to) / n, k = to - on * c;
+  return nn(level, form(rnd, `How many more counters must be blue so that ${q}% are blue?`, `${q}% of the counters should be blue. How many more must turn blue?`), k, [[to, "That counts the blue counters again."], [q - on * c, `${q}% is not ${q} counters.`], [n - to, "Those are the counters that stay white."]], `${q}% of ${n} is ${to}, and ${to} − ${on * c} = ${k}.`, { pic: { kind: "farr", rows: r, cols: c, on } });
+};
+
+// ======================= 17.8.2: benchmark percents with strips =======================
+/** k of n equal parts as a percent; thirds as mixed numbers */
+const pl = (k: number, n: number) => (n === 3 ? (k === 3 ? "100%" : `${k * 33} ${k}/3%`) : `${(100 * k) / n}%`);
+const strip = (n: number, k: number, more: { part?: number | "?"; whole?: number | "?" } = {}, pct?: "?"): Partial<Question> => ({ pic: { kind: "pstrip", n, k, pct: pct ?? pl(k, n), ...more } });
+/** parts of the strip: k not at the end of a strip of 10, or the labels touch */
+const nk = (rnd: Rnd, ns: number[], lo = 1): [number, number] => re(() => { const n = pick(rnd, ns), k = int(rnd, lo, n - 1); return n === 10 && (k === 1 || k === 9 || k % 2 === 0) || (n > 2 && 2 * k === n) ? undefined : [n, k]; });
+const sRead: Gen = (rnd, level) => {
+  const [n, k] = nk(rnd, [2, 3, 3, 4, 5, 10]);
+  return tq(level, form(rnd, "Which percent is missing on the strip?", "The strip is 100%. Which percent belongs in the red box?"), pl(k, n), shuffled(rnd, [[`${k * 10}%`, `The strip has ${n} parts, so a part is ${pl(1, n)}.`], [pl(n - k, n), "That is the white part."], [`${k * 20}%`, `The strip has ${n} parts, so a part is ${pl(1, n)}.`], [`${k * 25}%`, `The strip has ${n} parts, so a part is ${pl(1, n)}.`], [`${k}%`, "That is the number of blue parts."], [pl(k + 1, n), "That is one part too many."], ...(k > 1 ? [[pl(k - 1, n), "That is one part too few."]] : [])] as TCand[]).filter(([o]) => o !== pl(k, n) && parseInt(o) <= 100), `100% is cut into ${n} equal parts, and ${k} of them ${k === 1 ? "is" : "are"} blue.`, strip(n, k, {}, "?"));
+};
+const sPart: Gen = (rnd, level) => {
+  const n = pick(rnd, [3, 4, 5]), e = int(rnd, 7, 45), W = n * e;
+  return nn(level, form(rnd, `What is ${pl(1, n)} of ${W}?`, `Find ${pl(1, n)} of ${W}.`), e, [[W - e, "That is the white part."], [2 * e, "That is two parts."], [100 / n, "That is the percent, not the amount."], [W / 10, "That is 10%."], [W / 2, "That is 50%."]], `${pl(1, n)} is 1 of ${n} equal parts: ${W} ${D} ${n} = ${e}.`, strip(n, 1, { part: "?", whole: W }));
+};
+const sMany: Gen = (rnd, level) => {
+  const [n, k] = nk(rnd, [3, 4, 5, 5, 10, 10], 2), e = int(rnd, 6, 45), W = n * e;
+  return nn(level, form(rnd, `What is ${pl(k, n)} of ${W}?`, `Find ${pl(k, n)} of ${W}.`), k * e, [[e, `That is only one part, ${pl(1, n)}.`], [W - k * e, "That is the white part."], [(k + 1) * e, "That is one part too many."]], `One part is ${W} ${D} ${n} = ${e}, and ${k} ${X} ${e} = ${k * e}.`, strip(n, k, { part: "?", whole: W }));
+};
+const sWhole: Gen = (rnd, level) => {
+  const [n, k] = nk(rnd, [3, 4, 5, 5, 10, 10], 1), e = int(rnd, 6, 40), W = n * e, v = k * e;
+  return nn(level, form(rnd, `${pl(k, n)} of a number is ${v}. What is the number?`, `${v} is ${pl(k, n)} of which number?`), W, [[v * n, `${v} is the whole blue part.`], [W - v, "That is only the white part."], [W + e, "That is one part too many."], [v + 100, "Percents are not added to the number."]].filter(([x]) => k > 1 || x !== v * n) as ZC[], k === 1 ? `The strip has ${n} parts like that: ${n} ${X} ${e} = ${W}.` : `One part is ${v} ${D} ${k} = ${e}, and ${n} ${X} ${e} = ${W}.`, strip(n, k, { part: v, whole: "?" }));
+};
+const sStory: Gen = (rnd, level) => {
+  const [n, k] = pick(rnd, [[10, 1], [10, 3], [10, 7], [10, 9], [5, 1], [5, 2], [5, 3], [5, 4], [4, 1], [4, 3], [3, 1], [3, 2]] as [number, number][]), e = int(rnd, 6, 30), W = n * e, v = k * e, p = pl(k, n);
+  if (half(rnd)) return nn(level, form(rnd, `${v} students ride a bike to school. That is ${p} of all the students. How many students does the school have?`, `A runner has done ${v} laps. That is ${p} of the training. How many laps is the whole training?`), W, [[v * n, `${v} is ${k} parts, not one.`], [W - v, "That is only the rest."], [v + (100 * k) / n, "The percent is not a number of things."], [v + e, "That is one part more, not the whole."]].filter(([x]) => k > 1 || x !== v * n) as ZC[], k === 1 ? `100% is ${n} times as much: ${n} ${X} ${e} = ${W}.` : `Think of ${n} parts. One is ${v} ${D} ${k} = ${e}, and ${n} ${X} ${e} = ${W}.`);
+  return nn(level, form(rnd, `A bike costs $${W}. In a sale it is ${p} off. How many dollars does it cost now?`, `A hall has ${W} chairs. ${p} of them are taken away. How many chairs are left?`), W - v, [[v, "That is what is taken off."], [W - e, `That takes off only ${pl(1, n)}.`], [e, `That is only ${pl(1, n)}.`], [W - (100 * k) / n, "The percent is not a number of things."]], `${p} of ${W} is ${v}, and ${W} − ${v} = ${W - v}.`);
+};
+const sOver: Gen = (rnd, level) => {
+  const [n, k] = pick(rnd, [[2, 3], [4, 5], [4, 7], [5, 6], [5, 7], [5, 8], [2, 5], [4, 9]] as [number, number][]), e = int(rnd, 6, 30), W = n * e, p = pc((100 * k) / n);
+  return nn(level, form(rnd, `What is ${p} of ${W}?`, `Last year a club had ${W} members. Now it has ${p} of that number. How many members does it have now?`), k * e, [[(k - n) * e, "That is only the part past 100%."], [W + (100 * k) / n - 100, "The percent is not a number of things."], [(k + 1) * e, `That is ${pc(100 / n)} too much.`]], `100% is ${W}, and ${pc(100 / n)} is ${e}. ${W} + ${(k - n) * e} = ${k * e}.`);
+};
+const sCmp: Gen = (rnd, level) => {
+  const B: [string, number, number][] = [["10%", 1, 10], ["20%", 1, 5], ["25%", 1, 4], ["33 1/3%", 1, 3], ["40%", 2, 5], ["50%", 1, 2], ["60%", 3, 5], ["66 2/3%", 2, 3], ["75%", 3, 4], ["80%", 4, 5]];
+  const [x, y, W] = re(() => { const x = pick(rnd, B), y = pick(rnd, B), W = int(rnd, 3, 20) * 60, d = (x[1] * W) / x[2] - (y[1] * W) / y[2]; return d > 0 && d <= W / 4 ? [x, y, W] : undefined; }), a = (x[1] * W) / x[2], b = (y[1] * W) / y[2];
+  return nn(level, form(rnd, `How much more is ${x[0]} of ${cm(W)} than ${y[0]} of ${cm(W)}?`, `What is the difference between ${x[0]} of ${cm(W)} and ${y[0]} of ${cm(W)}?`), a - b, [[a, `That is ${x[0]} of ${cm(W)}.`], [b, `That is ${y[0]} of ${cm(W)}.`], [a + b, "That adds the two parts."]], `The parts are ${a} and ${b}: ${a} − ${b} = ${a - b}.`);
+};
+
+// ======================= 17.8.3: fractions to percents on a grid =======================
+const kn = (rnd: Rnd, ns = FD): [number, number, number] => re(() => { const [k, n] = F(rnd, ns, 1), p = (100 * k) / n; return p >= 5 && p <= 95 && p !== 50 ? [k, n, p] : undefined; });
+const each = (n: number) => `100 ${D} ${n} = ${100 / n}`;
+const gPct: Gen = (rnd, level) => {
+  const [k, n, p] = kn(rnd);
+  return pq(level, form(rnd, `${k}/${n} of the grid is blue. What percent is that?`, `The grid shows ${k}/${n}. Which percent does it show?`), p, [[k, `${k} is the numerator, not the percent.`], [100 - p, "That is the white part."], [100 / n, `That is only 1/${n}.`]], `${p} of the 100 squares are blue, so ${k}/${n} = ${p}%.`, g100(p));
+};
+const gNum: Gen = (rnd, level) => {
+  const [k, n, p] = kn(rnd);
+  return nn(level, form(rnd, `You want to show ${k}/${n} on a grid of 100 squares. How many squares do you paint?`, `How many squares of a 100-square grid show the fraction ${k}/${n}?`), p, [[k, `${k} squares are only ${k}/100.`], [100 - p, "Those squares stay white."], [100 / n, `That is only 1/${n}.`]], `1/${n} of the grid is ${each(n)}, so ${k}/${n} is ${p} squares, or ${p}%.`);
+};
+const gFr: Gen = (rnd, level) => {
+  const [, , p] = kn(rnd), g = gcd(p, 100);
+  return ans(level, form(rnd, "Which fraction of the grid is blue?", "What fraction does the grid show in blue?") + SF(rnd), [p, 100], shuffled(rnd, [[[100 - p, 100], "That is the white part."], [[p, 200], "The grid has 100 squares, not 200."], [[p + 5, 100], "Count the squares in the last column again."], [[p / g, 100 / g + 1], "Divide 100 by the same number too."]] as RC[]).filter(([[a, b]]) => b % 10 === 0 || gcd(a, b) === 1), `${p}% = ${p}/100. Divide both numbers by ${g}.`, g100(p));
+};
+const gTwo: Gen = (rnd, level) => {
+  const [a, b] = re(() => { const a = int(rnd, 10, 95), b = int(rnd, 5, 90); return a > b && (a + b) % 2 === 0 && a + b !== 100 ? [a, b] : undefined; }), p = (a + b) / 2;
+  return pq(level, form(rnd, "Both grids together are 1 whole. What percent of the whole is blue?", "The whole is made of both grids. What percent of it is blue?"), p, [[a, "That looks at the first grid only."], [b, "That looks at the second grid only."], [100 - p, "That is the white part."], [a + b, `That is ${a + b} out of 200, not out of 100.`]], `${a} + ${b} = ${a + b} of 200 squares are blue. ${a + b}/200 = ${p}/100.`, g100(a, b));
+};
+const gHsq: Gen = (rnd, level) => {
+  const [k, n] = pick(rnd, [[1, 8], [3, 8], [5, 8], [7, 8], [1, 40], [3, 40], [7, 40], [9, 40], [11, 40], [21, 40], [15, 200], [35, 200], [45, 200], [81, 200], [63, 200]] as [number, number][]), v = (1000 * 100 * k) / n, o = (x: number) => `${D3(x)}%`;
+  return tq(level, form(rnd, `You paint ${k}/${n} of a grid of 100 squares. The last square is only half blue. What percent of the grid is blue?`, `${k}/${n} of a 100-square grid ends in the middle of a square. Which percent is ${k}/${n}?`), o(v), shuffled(rnd, [[o(v + 500), "The last square is only half blue."], [o(v - 500), "The half square counts too."], [o(k * 1000), `That is ${k}/100, not ${k}/${n}.`], [o(100000 - v), "That is the white part."]] as TCand[]), n === 200 ? `Divide both numbers by 2: ${k}/200 is ${D3(v)} out of 100.` : `1/${n} is 100 ${D} ${n} = ${D3(100000 / n)} squares, and ${k}/${n} is ${D3(v)} squares.`);
+};
+const gFill: Gen = (rnd, level) => {
+  const [k, n, p, b] = re(() => { const [k, n, p] = kn(rnd), b = int(rnd, 4, 85); return p - b >= 5 && b % 10 ? [k, n, p, b] : undefined; });
+  return nn(level, form(rnd, `How many more squares must be blue so that the grid shows ${k}/${n}?`, `The grid should show ${k}/${n}. How many more squares must be painted?`), p - b, [[p, "That counts the blue squares again."], [100 - p, "Those squares stay white."], [100 - b, "That would make the whole grid blue."]], `${k}/${n} is ${p} squares, and ${p} − ${b} = ${p - b}.`, g100(b));
+};
+const gMore: Gen = (rnd, level) => {
+  const b = re(() => { const b = int(rnd, 22, 78); return b % 10 && b !== 50 ? b : undefined; }), l = re(() => { const l = [0, 1, 2, 3].map(() => kn(rnd)); return new Set(l.map((x) => x[2])).size === 4 && l.filter((x) => x[2] > b).length === 1 && l.every((x) => Math.abs(x[2] - b) < 30 && x[2] !== b) ? l : undefined; }), m = l.find((x) => x[2] > b)!, f = (x: [number, number, number]) => `${x[0]}/${x[1]}`;
+  return tq(level, form(rnd, "Which fraction is greater than the blue part of the grid?", "Only one of these fractions is more than the blue part. Which one?"), f(m), l.filter((x) => x !== m).map((x): TCand => [f(x), `${f(x)} is ${x[2]}%, less than ${b}%.`]), `${f(m)} is ${m[2]}%, and ${b}% of the grid is blue.`, g100(b));
+};
+
 // ======================= 17.10.1: understanding the area of a parallelogram =======================
 /** base, height and slanted side, the side a little longer than the height */
 const bhs = (rnd: Rnd, lo = 6, hi = 20): [number, number, number] => re(() => { const h = int(rnd, 4, hi - 4), s = h + int(rnd, 1, 3), b = int(rnd, lo, hi); return b !== h && b !== s && Math.abs(b - s) < 14 ? [b, h, s] : undefined; });
@@ -654,6 +968,14 @@ const T17 = {
   mp: Q6(xExp, xBase, xFr, xTimes, xTwin, xStory),
   dx: Q6(sOne, sWhich, sTwo, sNot, sBoth, alt(sErr, sDec)),
   wx: Q6(wAdd, wMul, wDec, wFr, wTwo, alt(wBoth, wStory)),
+  wr: Q6(rPic, rWords, rTotal, rSimp, rEquiv, alt(rBack, rThree)),
+  td: Q6(tBox, tOne, tTot, tDiff, tShare, alt(tThree, tAll)),
+  ur: Q6(uSpeed, uPrice, uWhich, uBest, uMin, alt(uFlip, uFast)),
+  rw: Q6(wOn, wTime, wCost, wGap, wLegs, alt(wTank, wMeet)),
+  rt: Q6(kFill, kTop, kJump, alt(kWrong, kAdd), kAll, kMix),
+  pi: Q6(iStrip, iWhite, iPart, iMore, iTwo, alt(iEight, iGoal)),
+  bs: Q6(sRead, sPart, sMany, sWhole, sStory, alt(sOver, sCmp)),
+  fg: Q6(gPct, gNum, gFr, gTwo, gHsq, alt(gFill, gMore)),
   cv: Q6(cGrid, cPctDec, cFrPct, cPctFr, cBig, alt(cNot, cMost)),
   cw: Q6(hPart, hLeft, hFr, hWho, hRest, alt(hOf, hMix)),
   ua: Q6(aGrid, aCut, aHeight, aExpr, alt(aSame, aTimes), alt(aPush, aHalf)),
@@ -673,6 +995,14 @@ const intros = (): Record<keyof typeof T17, IntroPart[]> => ({
   mp: I("Go backward from a power", "Sometimes you know the value of a power, but not its exponent or its base. Here a letter n stands for the missing number. If the exponent is missing, divide by the base again and again until you come to 1, and count the steps. If the base is missing, try numbers: is the value too small or too large? If there is another factor in front, divide by it first. If the two bases are different, write the greater one as a power of the smaller one, and count all the factors.", `n is missing in 20ⁿ = 8,000. Dividing by 20 gives 400, then 20, then 1. That is 3 steps, so n is 3.`),
   dx: I("Put the number in for x", "An equation says that two sides are equal. The letter x stands for a number. A number beside x is multiplied by it: 40x means 40 times x. To see if a number satisfies the equation, put it in the place of x and work out the left side. Then work out the right side. If both sides are equal, the number is a solution. If they are not, it is no solution. Multiply before you add or subtract. If x is on both sides, put the same number in both places.", "Does x = 30 satisfy 40x + 500 = 1,700? 40 times 30 is 1,200, and 500 more is 1,700. Both sides are equal, so yes."),
   wx: I("Find the solution", "The solution of an equation is the number that makes it true. You can find it in two ways. You can try the numbers: put each one in for x, and see if both sides are equal. Or you can go backward with the opposite operation: subtract what was added, add what was subtracted, divide by a number that multiplies x, and multiply by a number that divides it. If there are two steps, undo the last one first. In the end, always put your number in for x to check it. A solution can also be a fraction or a decimal.", "In 50x + 700 = 2,700, take away 700 first. Then 50x is 2,000, so x is 40."),
+  wr: I("Comparing two amounts", "A ratio compares two amounts. It tells how many of one thing there are for a number of another thing. You can write it with the word to or with two dots. The order matters: the thing that is named first gives the first number. A ratio can compare one part with another part, or one part with everything. For everything, add all the parts first. If you multiply or divide both numbers by the same number, the ratio stays equal. If you add the same number to both, it does not. For the simplest form, divide both numbers by their greatest common factor.", "With 100 lamps and 300 candles, the ratio of lamps to candles is 100:300, in simplest form 1:3."),
+  td: I("Equal boxes", "A tape diagram shows a ratio with equal boxes. Each row stands for one thing, and every box in the diagram stands for the same amount. So first find out how much one box is. If you know the amount of a row, divide it by the boxes of that row. If you know the total, divide it by all the boxes together. If you know how much more one row has, divide by the extra boxes only. Then multiply by the boxes of the row you need. If a problem has no picture, draw the boxes yourself from the ratio.", "Lamps and candles are in the ratio 1:3, and there are 400 in all. That is 4 boxes, so one box is 100, and there are 300 candles."),
+  ur: (([l, o]) => I("How much for 1", `A rate compares two amounts with different units, such as ${l} and hours, or dollars and pens. A unit rate tells the amount for 1: for 1 hour, for 1 pen, for 1 minute. The word per means for each one. To find a unit rate, divide the first amount by the second. Every rate has two unit rates: the ${l} for 1 hour, or the time for 1 ${o}. Read which one is asked. Unit rates help you compare: the lowest price for 1 thing is the best offer, even if another pack costs less in all. An hour has 60 minutes, so see how many times the minutes fit into it.`, `A plane flies 1,600 ${l} in 2 hours. Its unit rate is 800 ${l} per hour.`))(US ? ["miles", "mile"] : ["kilometers", "kilometer"]),
+  rw: (([l, w]) => I("First the rate for 1", `In most problems with rates, the unit rate is the key. Find the amount for 1 first. Then multiply it to get the amount for more hours, minutes, or things. If the total is known and the time is asked, divide the total by the unit rate. If a trip has two parts, work out each part with its own speed and its own time, and then add. If water runs in and out, or two people move toward each other, find out what changes in 1 minute or in 1 hour altogether. At the end, ask yourself if the answer makes sense.`, `A plane flies 1,600 ${l} in 2 hours, so 800 ${l} per hour. In 10 hours it flies 8,000 ${l}. A ship pump that moves 200 ${w} per minute needs 5 minutes for 1,000 ${w}.`))(US ? ["miles", "gallons"] : ["kilometers", "liters"]),
+  rt: I("Every column has the same ratio", "A ratio table has a row for each amount. All its columns show the same ratio. You get a new column if you multiply or divide both numbers of a column by the same number. You must not add the same number to both. To find a missing number, look at a column that is complete. By which number is the known amount multiplied? Multiply the other one by it too. If it does not work directly, go to the simplest form first and multiply from there. To check a column, see if it can be made from the simplest form.", "100 lamps go with 300 candles. For 700 lamps multiply both by 7: that is 2,100 candles."),
+  pi: I("The whole is 100%", "Percent means out of 100. The whole picture is always 100%. If it is a big square of 100 small ones, each small square is 1%, and a full column is 10%. If a strip or a group has fewer parts, find out how much one part is: divide 100% by the number of equal parts. Then multiply by the parts you see. The part that is not colored is the rest up to 100%. If there are two whole pictures, there can be more than 100%. A percent does not have to be a whole number.", "A strip has 50 equal parts, and 1 part is blue. Each part is 2%, so 2% is blue and 98% is white."),
+  bs: I("Percents you should know", "Some percents are easy, because they cut a strip into a few equal parts. 50% is one half, 25% is one fourth, 20% is one fifth, and 10% is one tenth. One third is a little more than 33%: it is exactly 33 and one third percent. The strip has two rows of numbers: percents above, amounts below. To find a percent of an amount, find one part first and take it as many times as you need. If you know the amount of some parts, divide to find one part, and then find all of them. More than 100% is more than the whole.", "One tenth of 5,000 is 500. So 10% of 5,000 is 500."),
+  fg: I("Paint the fraction", "A grid of 100 squares shows fractions and percents at the same time. Each square is 1/100, and that is 1%. To show a fraction, cut the grid into as many equal groups as the denominator says, and paint as many of them as the numerator says. Count the painted squares: that is the percent. You can also multiply the numerator and the denominator by the same number until the denominator is 100. If the denominator is 200, divide both by 2. Sometimes the last square is only half painted. Then the percent ends in a half.", "1/100 is 1 square, or 1%, and 99/100 is 99 squares, or 99%."),
   cv: I("Percent means out of 100", "Fractions, decimals, and percents are three ways to write the same number. Percent means out of 100. To change a percent into a decimal, divide by 100: the point moves two places to the left. To change a decimal into a percent, multiply by 100. To change a fraction into a percent, make the denominator 100, or divide the numerator by the denominator first. To change a percent into a fraction, write it over 100 and simplify. 1 whole is 100%, so a number greater than 1 is more than 100%.", "1% = 1/100 = 0.01, and 500% is 5 wholes."),
   cw: I("Choose one way to write them", "In a story, a part of something can be a fraction, a decimal, or a percent. To compare or add such parts, write them all in the same way, for example as percents. A part of a group is a fraction: the part is above, and the whole group is below. Make the denominator 100 to get the percent. All the parts together are 100%, so you find the rest by subtracting from 100%. To find a percent of a number, write the percent as a simple fraction, and take that fraction of the number. Read again at the end: is it the part, or the rest?", "1 of 100 lamps is broken. That is 1%, so 99% of them work."),
   ua: I("From a slanted shape to a rectangle", "A parallelogram has two pairs of parallel sides. Cut off a triangle at one side with a cut straight up, and move it to the other side. You get a rectangle with the same base, the same height, and the same area. So the area of a parallelogram is base times height. The height goes straight up from the base and makes a right angle with it. It is not the slanted side: that one is longer. Two parallelograms with equal bases and equal heights have equal areas, even if one leans more than the other.", "A parallelogram with base 100 units and height 30 units covers 3,000 square units, just like a rectangle of 100 by 30 units."),
@@ -689,6 +1019,9 @@ export const CHAPTERS: GkChapter[] = [
   CH("17.3.1", "cp"),
   CH("17.4.1", "ue"), CH("17.4.2", "ep"), CH("17.4.3", "mp"),
   CH("17.5.1", "dx"), CH("17.5.2", "wx"),
+  CH("17.6.1", "wr"), CH("17.6.2", "td"),
+  CU("17.7.1", "ur"), CU("17.7.2", "rw"), CH("17.7.3", "rt"),
+  CH("17.8.1", "pi"), CH("17.8.2", "bs"), CH("17.8.3", "fg"),
   CH("17.9.1", "cv"), CH("17.9.2", "cw"),
   CH("17.10.1", "ua"), CU("17.10.2", "ap"),
 ];

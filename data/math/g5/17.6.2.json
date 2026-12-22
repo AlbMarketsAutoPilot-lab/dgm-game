@@ -1,0 +1,233 @@
+{
+  "id": "g5-17.6.2",
+  "number": "17.6.2",
+  "name": "Use tape diagrams to solve ratio word problems",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Equal boxes",
+      "text": "A tape diagram shows a ratio with equal boxes. Each row stands for one thing, and every box in the diagram stands for the same amount. So first find out how much one box is. If you know the amount of a row, divide it by the boxes of that row. If you know the total, divide it by all the boxes together. If you know how much more one row has, divide by the extra boxes only. Then multiply by the boxes of the row you need. If a problem has no picture, draw the boxes yourself from the ratio."
+    },
+    {
+      "heading": "Example",
+      "text": "Lamps and candles are in the ratio 1:3, and there are 400 in all. That is 4 boxes, so one box is 100, and there are 300 candles."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "One box is 15 candies. How many candies are fruit?",
+          "answer": "105",
+          "wrong": [
+            {
+              "option": "75",
+              "text": "Those are the mint candies. The fruit row has 7 boxes: 7 × 15 = 105."
+            },
+            {
+              "option": "180",
+              "text": "Those are all the candies. The fruit row has 7 boxes: 7 × 15 = 105."
+            },
+            {
+              "option": "22",
+              "text": "Multiply 7 boxes by 15; do not add. The fruit row has 7 boxes: 7 × 15 = 105."
+            }
+          ],
+          "right": "105. The fruit row has 7 boxes: 7 × 15 = 105.",
+          "pic": {
+            "kind": "tdia",
+            "rows": [
+              [
+                "Mint",
+                5
+              ],
+              [
+                "Fruit",
+                7
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "78 candies are mint. How many are fruit?",
+          "answer": "91",
+          "wrong": [
+            {
+              "option": "169",
+              "text": "Those are all the candies. One box is 78 ÷ 6 = 13, and 7 × 13 = 91."
+            },
+            {
+              "option": "79",
+              "text": "That adds or takes away boxes as if each one were 1. One box is 78 ÷ 6 = 13, and 7 × 13 = 91."
+            },
+            {
+              "option": "13",
+              "text": "That is only one box. One box is 78 ÷ 6 = 13, and 7 × 13 = 91."
+            }
+          ],
+          "right": "91. One box is 78 ÷ 6 = 13, and 7 × 13 = 91.",
+          "pic": {
+            "kind": "tdia",
+            "rows": [
+              [
+                "Mint",
+                6
+              ],
+              [
+                "Fruit",
+                7
+              ]
+            ],
+            "vals": [
+              78,
+              "?"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "There are 140 candies in all. How many of them are fruit?",
+          "answer": "98",
+          "wrong": [
+            {
+              "option": "42",
+              "text": "Those are the mint candies. One box is 140 ÷ 10 = 14, and 7 × 14 = 98."
+            },
+            {
+              "option": "70",
+              "text": "The two rows are not equally long. One box is 140 ÷ 10 = 14, and 7 × 14 = 98."
+            },
+            {
+              "option": "133",
+              "text": "7 is the number of boxes, not of candies. One box is 140 ÷ 10 = 14, and 7 × 14 = 98."
+            }
+          ],
+          "right": "98. One box is 140 ÷ 10 = 14, and 7 × 14 = 98.",
+          "pic": {
+            "kind": "tdia",
+            "rows": [
+              [
+                "Mint",
+                3
+              ],
+              [
+                "Fruit",
+                7
+              ]
+            ],
+            "vals": [
+              null,
+              "?"
+            ],
+            "all": 140
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "There are 40 more blue beads than red beads. How many red beads are there?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "120",
+              "text": "40 is 4 boxes, not one. The blue row has 4 more boxes. One box is 40 ÷ 4 = 10, and 3 × 10 = 30."
+            },
+            {
+              "option": "70",
+              "text": "Those are the blue beads. The blue row has 4 more boxes. One box is 40 ÷ 4 = 10, and 3 × 10 = 30."
+            },
+            {
+              "option": "10",
+              "text": "That is only one box. The blue row has 4 more boxes. One box is 40 ÷ 4 = 10, and 3 × 10 = 30."
+            }
+          ],
+          "right": "30. The blue row has 4 more boxes. One box is 40 ÷ 4 = 10, and 3 × 10 = 30.",
+          "pic": {
+            "kind": "tdia",
+            "rows": [
+              [
+                "Red",
+                3
+              ],
+              [
+                "Blue",
+                7
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai and Mei share 99 marbles in the ratio 2:9. How many more marbles does Mei get than Kai?",
+          "answer": "63",
+          "wrong": [
+            {
+              "option": "81",
+              "text": "Those are all the marbles of Mei. Think of 2 + 9 = 11 boxes. One box is 99 ÷ 11 = 9, and 7 × 9 = 63."
+            },
+            {
+              "option": "18",
+              "text": "Those are the marbles of Kai. Think of 2 + 9 = 11 boxes. One box is 99 ÷ 11 = 9, and 7 × 9 = 63."
+            },
+            {
+              "option": "7",
+              "text": "That is the number of boxes in a tape diagram. Think of 2 + 9 = 11 boxes. One box is 99 ÷ 11 = 9, and 7 × 9 = 63."
+            }
+          ],
+          "right": "63. Think of 2 + 9 = 11 boxes. One box is 99 ÷ 11 = 9, and 7 × 9 = 63."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "There are 36 beads in all. How many are green?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "Those are the red beads. One box is 36 ÷ 6 = 6, and 2 × 6 = 12."
+            },
+            {
+              "option": "6",
+              "text": "Those are the blue beads. One box is 36 ÷ 6 = 6, and 2 × 6 = 12."
+            },
+            {
+              "option": "13",
+              "text": "That is 1 too much. One box is 36 ÷ 6 = 6, and 2 × 6 = 12."
+            }
+          ],
+          "right": "12. One box is 36 ÷ 6 = 6, and 2 × 6 = 12.",
+          "pic": {
+            "kind": "tdia",
+            "rows": [
+              [
+                "Red",
+                3
+              ],
+              [
+                "Blue",
+                1
+              ],
+              [
+                "Green",
+                2
+              ]
+            ],
+            "vals": [
+              null,
+              null,
+              "?"
+            ],
+            "all": 36
+          }
+        }
+      ]
+    }
+  ]
+}
