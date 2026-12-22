@@ -1,0 +1,150 @@
+{
+  "id": "g5-13.2.2",
+  "number": "13.2.2",
+  "name": "Write numerical expressions: two operations",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two steps in one line",
+      "text": "Find the two operations in the words and ask which one comes first. If adding or subtracting comes first, put it in parentheses, because without them you multiply or divide first. \"The sum of\" and \"the difference of\" two numbers name one group: keep them together. If multiplying or dividing comes first, no parentheses are needed. × a group means that every number in the group is multiplied. Check your expression: read it back in words."
+    },
+    {
+      "heading": "Example",
+      "text": "\"4 times the sum of 300 and 500\" is 4 × (300 + 500). \"300 more than the product of 4 and 500\" is 4 × 500 + 300."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Write the words as an expression: 4 times the difference of 77 and 8. Which is right?",
+          "answer": "4 × (77 − 8)",
+          "wrong": [
+            {
+              "option": "4 × 77 − 8",
+              "text": "Without the parentheses, 4 × 77 is done first. 77 − 8 is one group and comes first, so it needs parentheses."
+            },
+            {
+              "option": "4 × (77 + 8)",
+              "text": "One sign is wrong: it must be −, not +. 77 − 8 is one group and comes first, so it needs parentheses."
+            },
+            {
+              "option": "4 ÷ (77 − 8)",
+              "text": "One sign is wrong: it must be ×, not ÷. 77 − 8 is one group and comes first, so it needs parentheses."
+            }
+          ],
+          "right": "4 × (77 − 8). 77 − 8 is one group and comes first, so it needs parentheses."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Write the words as an expression: 90 minus the quotient of 54 and 9. Which is right?",
+          "answer": "90 − 54 ÷ 9",
+          "wrong": [
+            {
+              "option": "90 + 54 ÷ 9",
+              "text": "One sign is wrong: it must be −, not +. 54 ÷ 9 is done first anyway, so no parentheses are needed."
+            },
+            {
+              "option": "(90 − 54) ÷ 9",
+              "text": "That works out 90 − 54 first. 54 ÷ 9 is done first anyway, so no parentheses are needed."
+            },
+            {
+              "option": "90 + 54 × 9",
+              "text": "The signs are wrong. 54 ÷ 9 is done first anyway, so no parentheses are needed."
+            }
+          ],
+          "right": "90 − 54 ÷ 9. 54 ÷ 9 is done first anyway, so no parentheses are needed."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which steps match (70 − 4) ÷ 11?",
+          "answer": "70 minus 4, then divide by 11",
+          "wrong": [
+            {
+              "option": "4 divided by 11, taken from 70",
+              "text": "That works out 4 ÷ 11 first. Start inside the parentheses."
+            },
+            {
+              "option": "70 minus 4, then multiply by 11",
+              "text": "The sign must be ÷, not ×. Start inside the parentheses."
+            },
+            {
+              "option": "70 plus 4, then divide by 11",
+              "text": "The sign must be −, not +. Start inside the parentheses."
+            }
+          ],
+          "right": "70 minus 4, then divide by 11. Start inside the parentheses."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Write an expression for \"the sum of 16 and 38, divided by 9\". What is its value?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "That is 1 too little. The expression is (16 + 38) ÷ 9. First 16 + 38 = 54, then 54 ÷ 9 = 6."
+            },
+            {
+              "option": "4",
+              "text": "That is 2 too little. The expression is (16 + 38) ÷ 9. First 16 + 38 = 54, then 54 ÷ 9 = 6."
+            },
+            {
+              "option": "3",
+              "text": "That is 3 too little. The expression is (16 + 38) ÷ 9. First 16 + 38 = 54, then 54 ÷ 9 = 6."
+            }
+          ],
+          "right": "6. The expression is (16 + 38) ÷ 9. First 16 + 38 = 54, then 54 ÷ 9 = 6.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The words are \"add 53 and 12, then multiply by 3\". Ana writes 53 + 12 × 3. What should Ana change?",
+          "answer": "Put 53 + 12 in parentheses",
+          "wrong": [
+            {
+              "option": "Nothing: it is right",
+              "text": "Without parentheses, 12 × 3 is done first. 53 + 12 is one group and comes first, so it needs parentheses."
+            },
+            {
+              "option": "Put 12 × 3 in parentheses",
+              "text": "That changes nothing: 12 × 3 is done first anyway. 53 + 12 is one group and comes first, so it needs parentheses."
+            },
+            {
+              "option": "Change × to ÷",
+              "text": "The sign × is right. 53 + 12 is one group and comes first, so it needs parentheses."
+            }
+          ],
+          "right": "Put 53 + 12 in parentheses. 53 + 12 is one group and comes first, so it needs parentheses."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which does NOT match \"5 times the sum of 55 and 8\"?",
+          "answer": "5 × 55 + 8",
+          "wrong": [
+            {
+              "option": "5 × (55 + 8)",
+              "text": "This one matches the words. Only 55 is multiplied here, not 8."
+            },
+            {
+              "option": "(55 + 8) × 5",
+              "text": "This one matches: the order of the factors does not matter. Only 55 is multiplied here, not 8."
+            },
+            {
+              "option": "5 × 55 + 5 × 8",
+              "text": "This one matches: both numbers are multiplied. Only 55 is multiplied here, not 8."
+            }
+          ],
+          "right": "5 × 55 + 8. Only 55 is multiplied here, not 8."
+        }
+      ]
+    }
+  ]
+}

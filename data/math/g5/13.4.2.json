@@ -1,0 +1,152 @@
+{
+  "id": "g5-13.4.2",
+  "number": "13.4.2",
+  "name": "Use numerical expressions to solve multi-step word problems",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "One expression for the whole story",
+      "text": "You can write all the steps of a story in one expression. Start with what you must find first and put it in parentheses if it adds or subtracts. Then work it out in the right order. Every part of the expression has a meaning: a sum in parentheses can be all the people, or what one box holds. When the story changes, find the number that changes and leave the rest. Two different expressions are both right when they tell the same story and have the same value."
+    },
+    {
+      "heading": "Example",
+      "text": "5 shelves with 200 books and 100 games each: 5 × (200 + 100). The part in parentheses is what one shelf holds. The value is 1,500."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A team has 19 players, and 7 of them stay home. The others share 120 orange slices equally. 120 ÷ (19 − 7) gives the number of slices each player gets. What is its value?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "That is 1 too little. First 19 − 7 = 12, then 120 ÷ 12 = 10."
+            },
+            {
+              "option": "8",
+              "text": "That is 2 too little. First 19 − 7 = 12, then 120 ÷ 12 = 10."
+            },
+            {
+              "option": "7",
+              "text": "That is 3 too little. First 19 − 7 = 12, then 120 ÷ 12 = 10."
+            }
+          ],
+          "right": "10. First 19 − 7 = 12, then 120 ÷ 12 = 10.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A bus ride costs $5. In 4 weeks, Sam's uncle takes 11 rides a week. A pass for all those rides costs $81. 11 × 4 × 5 − 81 gives the dollars he saves with the pass. What does 11 × 4 stand for?",
+          "answer": "rides in all the weeks",
+          "wrong": [
+            {
+              "option": "dollars for one week",
+              "text": "Look at what the two numbers count. Find the cost of all the rides, then subtract the cost of the pass."
+            },
+            {
+              "option": "rides in one week",
+              "text": "Look at what the two numbers count. Find the cost of all the rides, then subtract the cost of the pass."
+            },
+            {
+              "option": "dollars for all the rides",
+              "text": "Look at what the two numbers count. Find the cost of all the rides, then subtract the cost of the pass."
+            }
+          ],
+          "right": "rides in all the weeks. Find the cost of all the rides, then subtract the cost of the pass."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A club has 9 shelves. Each shelf holds 18 books and 13 games. 29 of these things are lent out. Write one expression for the story. What is the number of things still on the shelves?",
+          "answer": "250",
+          "wrong": [
+            {
+              "option": "31",
+              "text": "That is only 18 + 13. The question asks for more. The expression is 9 × (18 + 13) − 29. First 18 + 13 = 31, then 9 × 31 = 279, then 279 − 29 = 250."
+            },
+            {
+              "option": "146",
+              "text": "That does the steps in the wrong order: (9 × 18) + 13 − 29. The expression is 9 × (18 + 13) − 29. First 18 + 13 = 31, then 9 × 31 = 279, then 279 − 29 = 250."
+            },
+            {
+              "option": "279",
+              "text": "That is only 9 × 31. The question asks for more. The expression is 9 × (18 + 13) − 29. First 18 + 13 = 31, then 9 × 31 = 279, then 279 − 29 = 250."
+            }
+          ],
+          "right": "250. The expression is 9 × (18 + 13) − 29. First 18 + 13 = 31, then 9 × 31 = 279, then 279 − 29 = 250.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao buys 11 notebooks for $5 each and 11 pens for $3 each. To find the dollars Tao pays, Ana writes 11 × (5 + 3) and Lea writes 11 × 5 + 11 × 3. Whose expression is right?",
+          "answer": "Both of them",
+          "wrong": [
+            {
+              "option": "Only Ana's",
+              "text": "Ana's expression fits the story. Lea's expression fits the story. One notebook and one pen together, then times how many of each. A right expression has the value 88."
+            },
+            {
+              "option": "Neither of them",
+              "text": "Ana's expression fits the story. Lea's expression fits the story. One notebook and one pen together, then times how many of each. A right expression has the value 88."
+            },
+            {
+              "option": "Only Lea's",
+              "text": "Ana's expression fits the story. Lea's expression fits the story. One notebook and one pen together, then times how many of each. A right expression has the value 88."
+            }
+          ],
+          "right": "Both of them. One notebook and one pen together, then times how many of each. A right expression has the value 88."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A club has 7 shelves. Each shelf holds 23 books and 8 games. 36 of these things are lent out. 7 × (23 + 8) − 36 gives the number of things still on the shelves. Now each shelf gets 4 more games. Which expression fits now?",
+          "answer": "7 × (23 + 8 + 4) − 36",
+          "wrong": [
+            {
+              "option": "7 × (23 + 8) + 4 − 36",
+              "text": "That adds only once, at the wrong place. What one shelf holds changes from 23 + 8 to 23 + 8 + 4."
+            },
+            {
+              "option": "(7 + 4) × (23 + 8) − 36",
+              "text": "That changes the wrong number in the story. What one shelf holds changes from 23 + 8 to 23 + 8 + 4."
+            },
+            {
+              "option": "7 × (23 + 8) × 4 − 36",
+              "text": "That makes it 4 times as much. What one shelf holds changes from 23 + 8 to 23 + 8 + 4."
+            }
+          ],
+          "right": "7 × (23 + 8 + 4) − 36. What one shelf holds changes from 23 + 8 to 23 + 8 + 4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A bakery makes 43 muffins and 41 rolls an hour for 4 hours and packs them all in boxes of 12. Use one expression to find the number of boxes. What is it?",
+          "answer": "28",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "That is 10 too little. Check the tens. The expression is (43 + 41) × 4 ÷ 12. First 43 + 41 = 84, then 84 × 4 = 336, then 336 ÷ 12 = 28."
+            },
+            {
+              "option": "27",
+              "text": "That is 1 too little. The expression is (43 + 41) × 4 ÷ 12. First 43 + 41 = 84, then 84 × 4 = 336, then 336 ÷ 12 = 28."
+            },
+            {
+              "option": "26",
+              "text": "That is 2 too little. The expression is (43 + 41) × 4 ÷ 12. First 43 + 41 = 84, then 84 × 4 = 336, then 336 ÷ 12 = 28."
+            }
+          ],
+          "right": "28. The expression is (43 + 41) × 4 ÷ 12. First 43 + 41 = 84, then 84 × 4 = 336, then 336 ÷ 12 = 28.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

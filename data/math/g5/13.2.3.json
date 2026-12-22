@@ -1,0 +1,149 @@
+{
+  "id": "g5-13.2.3",
+  "number": "13.2.3",
+  "name": "Write numerical expressions for word problems",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "From a story to an expression",
+      "text": "Read the story and ask: what do I find first? Equal groups mean ×, sharing or packing means ÷, putting together means +, taking away means −. When you must add or subtract before you multiply or divide, use parentheses. Write the numbers in one line and do not work them out yet. Then check: does each part of the expression tell something about the story? Two expressions can look different and both be right."
+    },
+    {
+      "heading": "Example",
+      "text": "700 adults and 800 children each pay $20. Add the people first: (700 + 800) × 20. You can also write 700 × 20 + 800 × 20."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A shop has 291 mugs. It sells 8 boxes of 24 mugs. Which expression gives the number of mugs left in the shop?",
+          "answer": "291 − 8 × 24",
+          "wrong": [
+            {
+              "option": "291 − 8 ÷ 24",
+              "text": "One sign is wrong: it must be ×, not ÷. Multiply for the boxes, then subtract from all the mugs."
+            },
+            {
+              "option": "(291 − 8) × 24",
+              "text": "That works out 291 − 8 first. Multiply for the boxes, then subtract from all the mugs."
+            },
+            {
+              "option": "291 + 8 × 24",
+              "text": "One sign is wrong: it must be −, not +. Multiply for the boxes, then subtract from all the mugs."
+            }
+          ],
+          "right": "291 − 8 × 24. Multiply for the boxes, then subtract from all the mugs."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Lea has 183 beads and gives 39 away. The other beads go into 8 bags, the same number in each. Which expression gives the number of beads in each bag?",
+          "answer": "(183 − 39) ÷ 8",
+          "wrong": [
+            {
+              "option": "183 − 39 ÷ 8",
+              "text": "Without the parentheses, 39 ÷ 8 is done first. Subtract the beads given away first, then divide the rest."
+            },
+            {
+              "option": "(183 + 39) ÷ 8",
+              "text": "One sign is wrong: it must be −, not +. Subtract the beads given away first, then divide the rest."
+            },
+            {
+              "option": "(183 − 39) × 8",
+              "text": "One sign is wrong: it must be ÷, not ×. Subtract the beads given away first, then divide the rest."
+            }
+          ],
+          "right": "(183 − 39) ÷ 8. Subtract the beads given away first, then divide the rest."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai has $183. Kai buys 4 books for $15 each and a pen for $9. Which expression can you use to find the dollars Kai has left?",
+          "answer": "183 − 4 × 15 − 9",
+          "wrong": [
+            {
+              "option": "183 − (4 × 15 − 9)",
+              "text": "That works out 4 × 15 − 9 first. Take away the cost of all the books and the cost of the pen."
+            },
+            {
+              "option": "183 − 4 ÷ 15 − 9",
+              "text": "One sign is wrong: it must be ×, not ÷. Take away the cost of all the books and the cost of the pen."
+            },
+            {
+              "option": "(183 − 4) × 15 − 9",
+              "text": "That works out 183 − 4 first. Take away the cost of all the books and the cost of the pen."
+            }
+          ],
+          "right": "183 − 4 × 15 − 9. Take away the cost of all the books and the cost of the pen."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A toy costs $43. Today each toy costs $11 less. Ana buys 5 toys today. Which expression does NOT give the dollars Ana pays?",
+          "answer": "5 × 43 − 11",
+          "wrong": [
+            {
+              "option": "5 × (43 − 11)",
+              "text": "This one is right: it works inside the parentheses first. Here $11 is taken off only once, not for each toy."
+            },
+            {
+              "option": "(43 − 11) × 5",
+              "text": "This one is right: the order of the factors does not matter. Here $11 is taken off only once, not for each toy."
+            },
+            {
+              "option": "43 × 5 − 11 × 5",
+              "text": "This one is right: it multiplies both numbers by 5. Here $11 is taken off only once, not for each toy."
+            }
+          ],
+          "right": "5 × 43 − 11. Here $11 is taken off only once, not for each toy."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "6 teams each have 9 girls and 8 boys. Each child gets 5 ride tickets, and the coaches get 19 tickets in all. Which expression gives the number of ride tickets?",
+          "answer": "6 × (9 + 8) × 5 + 19",
+          "wrong": [
+            {
+              "option": "6 × 9 + 8 × 5 + 19",
+              "text": "Without the parentheses, 6 × 9 is done first. Find all the children first, multiply by the tickets for each, then add the coaches' tickets."
+            },
+            {
+              "option": "6 × (9 + 8 × 5) + 19",
+              "text": "That works out 9 + 8 × 5 first. Find all the children first, multiply by the tickets for each, then add the coaches' tickets."
+            },
+            {
+              "option": "6 × (9 + 8) ÷ 5 + 19",
+              "text": "One sign is wrong: it must be ×, not ÷. Find all the children first, multiply by the tickets for each, then add the coaches' tickets."
+            }
+          ],
+          "right": "6 × (9 + 8) × 5 + 19. Find all the children first, multiply by the tickets for each, then add the coaches' tickets."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A hall has 15 rows of 27 seats and 8 rows of 12 seats. To find the number of seats in the hall, Tao writes 15 × 27 + 8 × 12. What should Tao change?",
+          "answer": "Nothing: it is right",
+          "wrong": [
+            {
+              "option": "Change × to ÷",
+              "text": "The sign × is right. Multiply for each kind of row, then add."
+            },
+            {
+              "option": "Change + to −",
+              "text": "The sign + is right. Multiply for each kind of row, then add."
+            },
+            {
+              "option": "Put 15 × 27 + 8 in parentheses",
+              "text": "Then 15 × 27 + 8 would come first, and that is wrong. Multiply for each kind of row, then add."
+            }
+          ],
+          "right": "Nothing: it is right. Multiply for each kind of row, then add."
+        }
+      ]
+    }
+  ]
+}

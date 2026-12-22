@@ -1,0 +1,151 @@
+{
+  "id": "g5-13.1.3",
+  "number": "13.1.3",
+  "name": "Evaluate numerical expressions with parentheses in different places",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Same numbers, other groups",
+      "text": "Parentheses tell which numbers belong together and what comes first. Move them, and the value can change. Sometimes it stays the same: when the parentheses are around a step that comes first anyway. To make an equation true, try one place after the other and work out each value. For the greatest value, ask what each place does: does a big number get multiplied, or is more taken away? With two pairs, do both groups first; with brackets, go from the inside out."
+    },
+    {
+      "heading": "Example",
+      "text": "300 + 200 × 4 is 1,100. With parentheses around the sum, the value is 2,000. With parentheses around the product, it is still 1,100."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the value of 5 × (6 + 35) − 4?",
+          "answer": "201",
+          "wrong": [
+            {
+              "option": "61",
+              "text": "That skips the parentheses. First 6 + 35 = 41, then 5 × 41 = 205, then 205 − 4 = 201."
+            },
+            {
+              "option": "209",
+              "text": "That adds 205 and 4 instead of subtracting. First 6 + 35 = 41, then 5 × 41 = 205, then 205 − 4 = 201."
+            },
+            {
+              "option": "205",
+              "text": "That leaves out the last step. First 6 + 35 = 41, then 5 × 41 = 205, then 205 − 4 = 201."
+            }
+          ],
+          "right": "201. First 6 + 35 = 41, then 5 × 41 = 205, then 205 − 4 = 201.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which expression has the same value as 60 − 2 × 12 − 11?",
+          "answer": "60 − (2 × 12) − 11",
+          "wrong": [
+            {
+              "option": "(60 − 2) × 12 − 11",
+              "text": "The value changes to 685: 60 − 2 is worked out first. Both are 25. These parentheses do not change the result."
+            },
+            {
+              "option": "60 − 2 × (12 − 11)",
+              "text": "The value changes to 58: 12 − 11 is worked out first. Both are 25. These parentheses do not change the result."
+            },
+            {
+              "option": "60 − (2 × 12 − 11)",
+              "text": "The value changes to 47: 2 × 12 − 11 is worked out first. Both are 25. These parentheses do not change the result."
+            }
+          ],
+          "right": "60 − (2 × 12) − 11. Both are 25. These parentheses do not change the result."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Where do parentheses go to make 6 × 52 − 7 × 5 = 102 true?",
+          "answer": "6 × (52 − 7 × 5)",
+          "wrong": [
+            {
+              "option": "(6 × 52 − 7) × 5",
+              "text": "This one is 1,525. First 7 × 5 = 35, then 52 − 35 = 17, then 6 × 17 = 102."
+            },
+            {
+              "option": "6 × 52 − (7 × 5)",
+              "text": "This one is 277. First 7 × 5 = 35, then 52 − 35 = 17, then 6 × 17 = 102."
+            },
+            {
+              "option": "6 × (52 − 7) × 5",
+              "text": "This one is 1,350. First 7 × 5 = 35, then 52 − 35 = 17, then 6 × 17 = 102."
+            }
+          ],
+          "right": "6 × (52 − 7 × 5). First 7 × 5 = 35, then 52 − 35 = 17, then 6 × 17 = 102."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How much greater is 15 + 21 ÷ 3 + 2 than (15 + 21) ÷ 3 + 2?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "That is 1 too little. 15 + 21 ÷ 3 + 2 is 24. (15 + 21) ÷ 3 + 2 is 14. 24 − 14 = 10."
+            },
+            {
+              "option": "8",
+              "text": "That is 2 too little. 15 + 21 ÷ 3 + 2 is 24. (15 + 21) ÷ 3 + 2 is 14. 24 − 14 = 10."
+            },
+            {
+              "option": "24",
+              "text": "That is the value of 15 + 21 ÷ 3 + 2. Now subtract the other value. 15 + 21 ÷ 3 + 2 is 24. (15 + 21) ÷ 3 + 2 is 14. 24 − 14 = 10."
+            }
+          ],
+          "right": "10. 15 + 21 ÷ 3 + 2 is 24. (15 + 21) ÷ 3 + 2 is 14. 24 − 14 = 10.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The numbers are the same, the parentheses are not. Which has the least value?",
+          "answer": "57 − 8 × (3 + 2)",
+          "wrong": [
+            {
+              "option": "57 − (8 × 3 + 2)",
+              "text": "This one is 31. First 3 + 2 = 5, then 8 × 5 = 40, then 57 − 40 = 17."
+            },
+            {
+              "option": "(57 − 8 × 3) + 2",
+              "text": "This one is 35. First 3 + 2 = 5, then 8 × 5 = 40, then 57 − 40 = 17."
+            },
+            {
+              "option": "(57 − 8) × 3 + 2",
+              "text": "This one is 149. First 3 + 2 = 5, then 8 × 5 = 40, then 57 − 40 = 17."
+            }
+          ],
+          "right": "57 − 8 × (3 + 2). First 3 + 2 = 5, then 8 × 5 = 40, then 57 − 40 = 17."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which expression makes this true? ___ = 190",
+          "answer": "(8 × 31) − (4 + 6 × 9)",
+          "wrong": [
+            {
+              "option": "(8 × 31) − 4 + (6 × 9)",
+              "text": "This one is 298. First 8 × 31 = 248, then 6 × 9 = 54, then 4 + 54 = 58, then 248 − 58 = 190."
+            },
+            {
+              "option": "8 × (31 − 4) + (6 × 9)",
+              "text": "This one is 270. First 8 × 31 = 248, then 6 × 9 = 54, then 4 + 54 = 58, then 248 − 58 = 190."
+            },
+            {
+              "option": "(8 × 31) − (4 + 6) × 9",
+              "text": "This one is 158. First 8 × 31 = 248, then 6 × 9 = 54, then 4 + 54 = 58, then 248 − 58 = 190."
+            }
+          ],
+          "right": "(8 × 31) − (4 + 6 × 9). First 8 × 31 = 248, then 6 × 9 = 54, then 4 + 54 = 58, then 248 − 58 = 190."
+        }
+      ]
+    }
+  ]
+}

@@ -22,9 +22,10 @@ import { checkT9 } from "./g5/check09";
 import { checkT10 } from "./g5/check10";
 import { checkT11 } from "./g5/check11";
 import { checkT12 } from "./g5/check12";
+import { checkT13 } from "./g5/check13";
 
-/** numbers compared without commas */
-const dc = (t: string) => t.replace(/(\d),(?=\d{3})/g, "$1");
+/** numbers compared without commas, no-break spaces as spaces */
+const dc = (t: string) => t.replace(/\u00a0/g, " ").replace(/(\d),(?=\d{3})/g, "$1");
 const esc = (e: string) => e.replace(/[+]/g, "\\+");
 const inText = (e: string, t: string) => new RegExp(`(?:^|[^\\d.])${esc(e)}(?![\\d.]\\d)`).test(t);
 const atStart = (e: string, t: string) => new RegExp(`^${esc(e)}(?![\\d.]\\d)`).test(t);
@@ -43,6 +44,7 @@ function checkG5(q: Question, id: string): boolean {
   if (id.startsWith("g5-10.")) { const t10 = checkT10(q); expect(t10, `a Topic 10 question this test does not know: ${q.question}`).not.toBeNull(); return t10!; }
   if (id.startsWith("g5-11.")) { const t11 = checkT11(q); expect(t11, `a Topic 11 question this test does not know: ${q.question}`).not.toBeNull(); return t11!; }
   if (id.startsWith("g5-12.")) { const t12 = checkT12(q); expect(t12, `a Topic 12 question this test does not know: ${q.question}`).not.toBeNull(); return t12!; }
+  if (id.startsWith("g5-13.")) { const t13 = checkT13(q); expect(t13, `a Topic 13 question this test does not know: ${q.question}`).not.toBeNull(); return t13!; }
   return false;
 }
 

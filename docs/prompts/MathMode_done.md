@@ -1615,6 +1615,20 @@
   system keeps its title and its other version practices the same skill in the other system: the fraction chapters use
   fractions of metric units, the decimal chapters decimals of US units (halves, fourths, eighths, tenths). No picture
   kind is used; the longest texts (12.9.1) seen at 390x844, 360x640 and 844x390. Options are 31 letters at most.
+- **Grade 5 Topic 13 "Write and Interpret Numerical Expressions" (M9, 22 Dec 2026), 10 chapters, 13.1.1 to 13.4.3**
+  (owner's list, 4 lessons, none created; the owner's image ends inside Lesson 13-3 after "Comparison statements with
+  numerical expressions": ask whether Lesson 13-3 has more). One file, `src/math/g5/t13.ts`: every expression is a text
+  that `run` works out step by step, the right way or with a real mistake (left to right, parentheses skipped, adding
+  first, × before ÷, + before −), so wrong options and corrections follow from it. `test/g5/check13.ts` works every
+  answer out again with its own arithmetic and its own tables of words and stories. The first Topic with the order of
+  operations itself (Common Core 5.OA.A.1, 5.OA.A.2): values with 4 or 5 numbers, parentheses and brackets, the first
+  step, what is left after two steps, a missing number; what someone did wrong, who is right, the first wrong line, how
+  far off an answer is; parentheses in other places (which change nothing, make it true, give the greatest or least
+  value); words into expressions and back, expressions for stories, what to change in a wrong one, equal forms
+  (5 × (8 + 3) and 5 × 8 + 5 × 3); comparing without calculating; multi-step stories, one expression for a story, what a
+  part stands for, how it changes with the story; larger numbers, remainders and a number that is not needed.
+  No measurement units, no pictures. Short expressions in a question stay on one line (no-break spaces); the longest
+  texts seen at 390x844, 360x640 and 844x390.
 - **Metric and US conversion of the older Topics: done (owner, 17 Dec 2026).** A search of every chapter for unit words
   and marks found that every Grade 2 and Grade 3 chapter with a measurement unit has its US version (Grade 2: 36 chapters,
   Grade 3: 45); Grade 4 was built with both (32). Kindergarten and Grade 1 use no standard units (cups of water, steps),
@@ -1623,7 +1637,7 @@
   recommendation, asked by the owner). `docs/prompts/MathMode_M9_G5.md` is the Grade 5 session card: token saving
   (one Topic per session, medium effort after Topic 1, reading by parts, tests split per Topic), better quality (more
   sentence forms, real contexts, more steps), the set-up around the sample chapter g5-1.1.3, and the prompt to paste.
-- **The next session:** Grade 5 Topic 13, from `docs/prompts/MathMode_M9_G5.md` (medium effort).
+- **The next session:** Grade 5 Topic 14, from `docs/prompts/MathMode_M9_G5.md` (medium effort).
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

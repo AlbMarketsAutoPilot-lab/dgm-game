@@ -1,0 +1,153 @@
+{
+  "id": "g5-13.1.1",
+  "number": "13.1.1",
+  "name": "Order of operations: 4 or 5 terms",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Which step comes first?",
+      "text": "Everyone must get the same value for an expression, so there is an order. 1. Work inside the parentheses. If there are brackets [ ] around parentheses, do the inside ones first, then the brackets. 2. Multiply and divide, from left to right. 3. Add and subtract, from left to right. × is not stronger than ÷, and + is not stronger than −: the one on the left goes first. Do one step at a time and write what is left after each step. For a missing number, work backward or try numbers."
+    },
+    {
+      "heading": "Example",
+      "text": "In 900 − 200 × 3 + 70, multiply first: that gives 600. Then go from left to right: 300, then 370."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the value of 24 ÷ 3 + 9 × 8?",
+          "answer": "80",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "That adds or subtracts before it multiplies or divides. First 24 ÷ 3 = 8, then 9 × 8 = 72, then 8 + 72 = 80."
+            },
+            {
+              "option": "136",
+              "text": "That only goes from left to right. Multiply and divide before you add and subtract. First 24 ÷ 3 = 8, then 9 × 8 = 72, then 8 + 72 = 80."
+            },
+            {
+              "option": "93",
+              "text": "That subtracts 3 from 24 instead of dividing. First 24 ÷ 3 = 8, then 9 × 8 = 72, then 8 + 72 = 80."
+            }
+          ],
+          "right": "80. First 24 ÷ 3 = 8, then 9 × 8 = 72, then 8 + 72 = 80.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "You work out 14 − 8 + 11 × 4 − 12. What do you do first?",
+          "answer": "11 × 4",
+          "wrong": [
+            {
+              "option": "4 − 12",
+              "text": "Adding and subtracting come after multiplying and dividing. There are no parentheses, so multiply or divide first."
+            },
+            {
+              "option": "14 − 8",
+              "text": "Adding and subtracting come after multiplying and dividing. There are no parentheses, so multiply or divide first."
+            },
+            {
+              "option": "8 + 11",
+              "text": "Adding and subtracting come after multiplying and dividing. There are no parentheses, so multiply or divide first."
+            }
+          ],
+          "right": "11 × 4. There are no parentheses, so multiply or divide first."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Work out (12 + 3) × 13 − 11 × 5. What do you get?",
+          "answer": "140",
+          "wrong": [
+            {
+              "option": "62",
+              "text": "That subtracts 3 from 12 instead of adding. First 12 + 3 = 15, then 15 × 13 = 195, then 11 × 5 = 55, then 195 − 55 = 140."
+            },
+            {
+              "option": "55",
+              "text": "That leaves out the last step. First 12 + 3 = 15, then 15 × 13 = 195, then 11 × 5 = 55, then 195 − 55 = 140."
+            },
+            {
+              "option": "130",
+              "text": "That is 10 too little. Check the tens. First 12 + 3 = 15, then 15 × 13 = 195, then 11 × 5 = 55, then 195 − 55 = 140."
+            }
+          ],
+          "right": "140. First 12 + 3 = 15, then 15 × 13 = 195, then 11 × 5 = 55, then 195 − 55 = 140.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "___ ÷ 7 + 8 × 6 = 54. What number goes in the blank?",
+          "answer": "42",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "That fits only if you go from left to right. Check: first 42 ÷ 7 = 6, then 8 × 6 = 48, then 6 + 48 = 54."
+            },
+            {
+              "option": "135",
+              "text": "That fits only if you add or subtract first. Check: first 42 ÷ 7 = 6, then 8 × 6 = 48, then 6 + 48 = 54."
+            },
+            {
+              "option": "44",
+              "text": "44 does not fit: the value is not 54. Check: first 42 ÷ 7 = 6, then 8 × 6 = 48, then 6 + 48 = 54."
+            }
+          ],
+          "right": "42. Check: first 42 ÷ 7 = 6, then 8 × 6 = 48, then 6 + 48 = 54.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Evaluate this expression: 4 × [(3 + 11) × 6 − 58]",
+          "answer": "104",
+          "wrong": [
+            {
+              "option": "20",
+              "text": "That skips the parentheses. Do what is inside them first. Parentheses first, then brackets. First 3 + 11 = 14, then 14 × 6 = 84, then 84 − 58 = 26, then 4 × 26 = 104."
+            },
+            {
+              "option": "568",
+              "text": "That adds 84 and 58 instead of subtracting. Parentheses first, then brackets. First 3 + 11 = 14, then 14 × 6 = 84, then 84 − 58 = 26, then 4 × 26 = 104."
+            },
+            {
+              "option": "114",
+              "text": "That is 10 too much. Check the tens. Parentheses first, then brackets. First 3 + 11 = 14, then 14 × 6 = 84, then 84 − 58 = 26, then 4 × 26 = 104."
+            }
+          ],
+          "right": "104. Parentheses first, then brackets. First 3 + 11 = 14, then 14 × 6 = 84, then 84 − 58 = 26, then 4 × 26 = 104.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea does the first two steps of 12 + (50 − 10) ÷ 4 − 5 the right way. What is left?",
+          "answer": "12 + 10 − 5",
+          "wrong": [
+            {
+              "option": "12 + 40 ÷ 4 − 5",
+              "text": "That is after the first step only. First 50 − 10 = 40, then 40 ÷ 4 = 10."
+            },
+            {
+              "option": "52 ÷ 4 − 5",
+              "text": "That only goes from left to right. Multiply and divide before you add and subtract. First 50 − 10 = 40, then 40 ÷ 4 = 10."
+            },
+            {
+              "option": "22 − 5",
+              "text": "That is one step too far. First 50 − 10 = 40, then 40 ÷ 4 = 10."
+            }
+          ],
+          "right": "12 + 10 − 5. First 50 − 10 = 40, then 40 ÷ 4 = 10."
+        }
+      ]
+    }
+  ]
+}
