@@ -1,0 +1,156 @@
+{
+  "id": "g5-17.9.1",
+  "number": "17.9.1",
+  "name": "Convert between percents, fractions, and decimals",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Percent means out of 100",
+      "text": "Fractions, decimals, and percents are three ways to write the same number. Percent means out of 100. To change a percent into a decimal, divide by 100: the point moves two places to the left. To change a decimal into a percent, multiply by 100. To change a fraction into a percent, make the denominator 100, or divide the numerator by the denominator first. To change a percent into a fraction, write it over 100 and simplify. 1 whole is 100%, so a number greater than 1 is more than 100%."
+    },
+    {
+      "heading": "Example",
+      "text": "1% = 1/100 = 0.01, and 500% is 5 wholes."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "There are 100 squares. What percent are blue?",
+          "answer": "93%",
+          "wrong": [
+            {
+              "option": "7%",
+              "text": "That is the white part. 93 of 100 squares are blue, and percent means out of 100."
+            },
+            {
+              "option": "83%",
+              "text": "Count the full columns again: each is 10%. 93 of 100 squares are blue, and percent means out of 100."
+            },
+            {
+              "option": "0.93%",
+              "text": "0.93 is the decimal; without the point it is the percent. 93 of 100 squares are blue, and percent means out of 100."
+            }
+          ],
+          "right": "93%. 93 of 100 squares are blue, and percent means out of 100.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              93
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Write 48% as a decimal.",
+          "answer": "0.48",
+          "wrong": [
+            {
+              "option": "0.048",
+              "text": "Divide by 100, not by 1,000. 48% = 48/100 = 0.48."
+            },
+            {
+              "option": "4.8",
+              "text": "Divide by 100, not by 10. 48% = 48/100 = 0.48."
+            },
+            {
+              "option": "48",
+              "text": "Percent means out of 100. 48% = 48/100 = 0.48."
+            }
+          ],
+          "right": "0.48. 48% = 48/100 = 0.48."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which percent is equal to 2/25?",
+          "answer": "8%",
+          "wrong": [
+            {
+              "option": "92%",
+              "text": "That is the rest up to 1 whole. Multiply both numbers by 4: 2/25 = 8/100."
+            },
+            {
+              "option": "2%",
+              "text": "That is 2/100, not 2/25. Multiply both numbers by 4: 2/25 = 8/100."
+            },
+            {
+              "option": "50%",
+              "text": "That multiplies the numerator and the denominator. Multiply both numbers by 4: 2/25 = 8/100."
+            }
+          ],
+          "right": "8%. Multiply both numbers by 4: 2/25 = 8/100."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Write 65% as a fraction. Write the answer in simplest form.",
+          "answer": "13/20",
+          "wrong": [
+            {
+              "option": "1/65",
+              "text": "65 is the number of hundredths. 65% = 65/100. Divide both numbers by 5."
+            },
+            {
+              "option": "7/20",
+              "text": "That is the rest up to 100%. 65% = 65/100. Divide both numbers by 5."
+            },
+            {
+              "option": "13/30",
+              "text": "Divide both numbers by the same number. 65% = 65/100. Divide both numbers by 5."
+            }
+          ],
+          "right": "13/20. 65% = 65/100. Divide both numbers by 5."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which decimal is equal to 359%?",
+          "answer": "3.59",
+          "wrong": [
+            {
+              "option": "0.359",
+              "text": "Divide by 100, not by 1,000. 359 ÷ 100 = 3.59."
+            },
+            {
+              "option": "35.9",
+              "text": "Divide by 100, not by 10. 359 ÷ 100 = 3.59."
+            },
+            {
+              "option": "0.59",
+              "text": "300% is 3 whole. 359 ÷ 100 = 3.59."
+            }
+          ],
+          "right": "3.59. 359 ÷ 100 = 3.59."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number is the least?",
+          "answer": "6/25",
+          "wrong": [
+            {
+              "option": "40%",
+              "text": "It is 40%, and the least is 24%. As percents they are 24%, 26%, 38%, 40%."
+            },
+            {
+              "option": "0.26",
+              "text": "It is 26%, and the least is 24%. As percents they are 24%, 26%, 38%, 40%."
+            },
+            {
+              "option": "38%",
+              "text": "It is 38%, and the least is 24%. As percents they are 24%, 26%, 38%, 40%."
+            }
+          ],
+          "right": "6/25. As percents they are 24%, 26%, 38%, 40%."
+        }
+      ]
+    }
+  ]
+}

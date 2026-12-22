@@ -1669,6 +1669,17 @@
   3 and 4. **Metric and US:** 16.1.2 (centimeters, meters / inches, feet, yards). New picture kind `tree`
   (`src/render/art-vol.ts`: names in boxes joined by lines, one a red question mark); seen at 390x844, 360x640 and 844x390.
   Two-column answers are 13 letters at most, or they touch the button's edge on a phone.
+- **Grade 5 Topic 17 "Step-Up to Grade 6" (M9, 22 Dec 2026), 17 chapters, 17.1.1 to 17.10.2** (owner's list, 7 lessons; the
+  "Also consider" items are chapters; none created). **Lessons 17-6, 17-7 and 17-8 were not in the owner's pictures: they
+  are to be added when the owner sends them** (`CH` lines between 17.5.2 and 17.9.1, answers in `check17.ts`). One file,
+  `src/math/g5/t17.ts`; `test/g5/check17.ts` works every answer out again from the numbers, the words, and the pictures.
+  It goes on from Topics 9, 14 and 16 (Common Core 6.NS.A.1, 6.NS.C.5-8, 6.EE.A.1, 6.EE.B.5, 6.RP.A.3c, 6.G.A.1): whole numbers
+  and fractions divided both ways, reciprocals; integers on number lines across and upright, opposites, order, stories with
+  changes up and down; points, moves and distances on four quadrants; powers, a missing base or exponent; which x makes an
+  equation true; percents, fractions and decimals, also in stories; parallelograms and rhombuses (the height is not the
+  slanted side). **Metric and US:** 17.10.2. New picture kinds in `src/render/art-vol.ts`: `iline` (integer number line,
+  across or upright), `quad4` (four quadrants; 5 across and 3 up, or its numbers are too small on a phone held sideways),
+  `para` (parallelogram, on a grid or with lengths); seen at 390x844, 360x640 and 844x390.
 - **Metric and US conversion of the older Topics: done (owner, 17 Dec 2026).** A search of every chapter for unit words
   and marks found that every Grade 2 and Grade 3 chapter with a measurement unit has its US version (Grade 2: 36 chapters,
   Grade 3: 45); Grade 4 was built with both (32). Kindergarten and Grade 1 use no standard units (cups of water, steps),
@@ -1677,8 +1688,8 @@
   recommendation, asked by the owner). `docs/prompts/MathMode_M9_G5.md` is the Grade 5 session card: token saving
   (one Topic per session, medium effort after Topic 1, reading by parts, tests split per Topic), better quality (more
   sentence forms, real contexts, more steps), the set-up around the sample chapter g5-1.1.3, and the prompt to paste.
-- **The next session:** Grade 5 Topic 17, if the owner's list has one, else the end of the grade, from
-  `docs/prompts/MathMode_M9_G5.md` (medium effort).
+- **The next session:** Grade 5 Lessons 17-6, 17-7 and 17-8 (the owner sends their titles), then the end of the grade,
+  from `docs/prompts/MathMode_M9_G5.md` (medium effort).
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

@@ -26,6 +26,7 @@ import { checkT13 } from "./g5/check13";
 import { checkT14 } from "./g5/check14";
 import { checkT15 } from "./g5/check15";
 import { checkT16 } from "./g5/check16";
+import { checkT17 } from "./g5/check17";
 
 /** numbers compared without commas, no-break spaces as spaces */
 const dc = (t: string) => t.replace(/\u00a0/g, " ").replace(/(\d),(?=\d{3})/g, "$1");
@@ -51,6 +52,7 @@ function checkG5(q: Question, id: string): boolean {
   if (id.startsWith("g5-14.")) { const t14 = checkT14(q); expect(t14, `a Topic 14 question this test does not know: ${q.question}`).not.toBeNull(); return t14!; }
   if (id.startsWith("g5-15.")) { const t15 = checkT15(q); expect(t15, `a Topic 15 question this test does not know: ${q.question}`).not.toBeNull(); return t15!; }
   if (id.startsWith("g5-16.")) { const t16 = checkT16(q); expect(t16, `a Topic 16 question this test does not know: ${q.question}`).not.toBeNull(); return t16!; }
+  if (id.startsWith("g5-17.")) { const t17 = checkT17(q); expect(t17, `a Topic 17 question this test does not know: ${q.question}`).not.toBeNull(); return t17!; }
   return false;
 }
 

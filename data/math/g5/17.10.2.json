@@ -1,0 +1,333 @@
+{
+  "id": "g5-17.10.2",
+  "number": "17.10.2",
+  "name": "Area of parallelograms",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Base times height",
+      "text": "The area of a parallelogram is its base times its height. Any side can be the base. The height is the straight distance from the base to the side across from it, at a right angle. The length of the slanted side is not needed. A rhombus is a parallelogram with 4 equal sides, so its area is side times height. If you know the area and one of the two lengths, divide to find the other. A parallelogram has two different heights, one for each pair of sides, but only one area. Areas are measured in square units."
+    },
+    {
+      "heading": "Example",
+      "text": "Base 200 meters, height 40 meters: the area is 8,000 square meters."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many square centimeters is the area of this parallelogram?",
+          "answer": "195",
+          "wrong": [
+            {
+              "option": "221",
+              "text": "The slanted side is not the height. 13 × 15 = 195."
+            },
+            {
+              "option": "255",
+              "text": "Multiply the base and the height. 13 × 15 = 195."
+            },
+            {
+              "option": "208",
+              "text": "The height is one too great. 13 × 15 = 195."
+            }
+          ],
+          "right": "195. 13 × 15 = 195.",
+          "shuffle": true,
+          "pic": {
+            "kind": "para",
+            "b": 13,
+            "h": 15,
+            "sd": 17,
+            "u": "cm"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each side of a rhombus is 13 meters long, and its height is 10 meters. How many square meters is its area?",
+          "answer": "130",
+          "wrong": [
+            {
+              "option": "169",
+              "text": "The area of a rhombus is side times height, not side times side. A rhombus is a parallelogram: 13 × 10 = 130."
+            },
+            {
+              "option": "260",
+              "text": "That is the area of two of them. A rhombus is a parallelogram: 13 × 10 = 130."
+            },
+            {
+              "option": "143",
+              "text": "That is 13 too much. A rhombus is a parallelogram: 13 × 10 = 130."
+            }
+          ],
+          "right": "130. A rhombus is a parallelogram: 13 × 10 = 130.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The area is 144 square centimeters. How many centimeters is the base?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "128",
+              "text": "Divide the area, do not subtract. 144 ÷ 16 = 9."
+            },
+            {
+              "option": "18",
+              "text": "That is the slanted side. 144 ÷ 16 = 9."
+            },
+            {
+              "option": "11",
+              "text": "That is 2 too many. 144 ÷ 16 = 9."
+            }
+          ],
+          "right": "9. 144 ÷ 16 = 9.",
+          "shuffle": true,
+          "pic": {
+            "kind": "para",
+            "b": 9,
+            "h": 16,
+            "sd": 18,
+            "u": "cm",
+            "ask": "b"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The base of a parallelogram is 4.3 centimeters, and its height is 5 centimeters. How many square centimeters does it cover?",
+          "answer": "21.5",
+          "wrong": [
+            {
+              "option": "20",
+              "text": "The decimal part of the base counts too. 4.3 × 5 = 21.5."
+            },
+            {
+              "option": "2.15",
+              "text": "The decimal point is one place too far left. 4.3 × 5 = 21.5."
+            },
+            {
+              "option": "9.3",
+              "text": "Multiply, do not add. 4.3 × 5 = 21.5."
+            }
+          ],
+          "right": "21.5. 4.3 × 5 = 21.5."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai paints a wall in the shape of a parallelogram: base 13 meters, height 16 meters, slanted side 18 meters. The paint costs $3 for each square meter. How many dollars is that?",
+          "answer": "624",
+          "wrong": [
+            {
+              "option": "208",
+              "text": "That is the area; each square meter costs $3. 13 × 16 = 208, and 208 × 3 = 624."
+            },
+            {
+              "option": "702",
+              "text": "The slanted side is not the height. 13 × 16 = 208, and 208 × 3 = 624."
+            },
+            {
+              "option": "627",
+              "text": "That is one square meter too many. 13 × 16 = 208, and 208 × 3 = 624."
+            }
+          ],
+          "right": "624. 13 × 16 = 208, and 208 × 3 = 624.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The four sides of a rhombus are 36 centimeters long together. Its height is 7 centimeters. How many square centimeters is its area?",
+          "answer": "63",
+          "wrong": [
+            {
+              "option": "252",
+              "text": "One side is 36 ÷ 4 = 9. One side is 36 ÷ 4 = 9, and 9 × 7 = 63."
+            },
+            {
+              "option": "81",
+              "text": "Multiply the side by the height, not by itself. One side is 36 ÷ 4 = 9, and 9 × 7 = 63."
+            },
+            {
+              "option": "126",
+              "text": "That uses two sides. One side is 36 ÷ 4 = 9, and 9 × 7 = 63."
+            }
+          ],
+          "right": "63. One side is 36 ÷ 4 = 9, and 9 × 7 = 63.",
+          "shuffle": true
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Base times height",
+        "text": "The area of a parallelogram is its base times its height. Any side can be the base. The height is the straight distance from the base to the side across from it, at a right angle. The length of the slanted side is not needed. A rhombus is a parallelogram with 4 equal sides, so its area is side times height. If you know the area and one of the two lengths, divide to find the other. A parallelogram has two different heights, one for each pair of sides, but only one area. Areas are measured in square units."
+      },
+      {
+        "heading": "Example",
+        "text": "Base 200 feet, height 40 feet: the area is 8,000 square feet."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "How many square inches is the area of this parallelogram?",
+            "answer": "357",
+            "wrong": [
+              {
+                "option": "82",
+                "text": "That is the perimeter. 17 × 21 = 357."
+              },
+              {
+                "option": "408",
+                "text": "The slanted side is not the height. 17 × 21 = 357."
+              },
+              {
+                "option": "504",
+                "text": "Multiply the base and the height. 17 × 21 = 357."
+              }
+            ],
+            "right": "357. 17 × 21 = 357.",
+            "shuffle": true,
+            "pic": {
+              "kind": "para",
+              "b": 17,
+              "h": 21,
+              "sd": 24,
+              "u": "in."
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A rhombus has sides of 29 inches and a height of 26 inches. What is its area, in square inches?",
+            "answer": "754",
+            "wrong": [
+              {
+                "option": "116",
+                "text": "That is the perimeter. A rhombus is a parallelogram: 29 × 26 = 754."
+              },
+              {
+                "option": "55",
+                "text": "Multiply, do not add. A rhombus is a parallelogram: 29 × 26 = 754."
+              },
+              {
+                "option": "841",
+                "text": "The area of a rhombus is side times height, not side times side. A rhombus is a parallelogram: 29 × 26 = 754."
+              }
+            ],
+            "right": "754. A rhombus is a parallelogram: 29 × 26 = 754.",
+            "shuffle": true
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "This parallelogram covers 368 square inches. What is its height, in inches?",
+            "answer": "16",
+            "wrong": [
+              {
+                "option": "345",
+                "text": "Divide the area, do not subtract. 368 ÷ 23 = 16."
+              },
+              {
+                "option": "19",
+                "text": "That is the slanted side. 368 ÷ 23 = 16."
+              },
+              {
+                "option": "18",
+                "text": "That is 2 too many. 368 ÷ 23 = 16."
+              }
+            ],
+            "right": "16. 368 ÷ 23 = 16.",
+            "shuffle": true,
+            "pic": {
+              "kind": "para",
+              "b": 23,
+              "h": 16,
+              "sd": 19,
+              "u": "in.",
+              "ask": "h"
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A parallelogram has a base of 10.5 feet and a height of 6 feet. What is its area, in square feet?",
+            "answer": "63",
+            "wrong": [
+              {
+                "option": "60",
+                "text": "The decimal part of the base counts too. 10.5 × 6 = 63."
+              },
+              {
+                "option": "6.3",
+                "text": "The decimal point is one place too far left. 10.5 × 6 = 63."
+              },
+              {
+                "option": "16.5",
+                "text": "Multiply, do not add. 10.5 × 6 = 63."
+              }
+            ],
+            "right": "63. 10.5 × 6 = 63."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A garden is a parallelogram: base 8 feet, height 4 feet, slanted side 7 feet. Grass costs $3 for each square foot. How many dollars does the grass cost?",
+            "answer": "96",
+            "wrong": [
+              {
+                "option": "32",
+                "text": "That is the area; each square foot costs $3. 8 × 4 = 32, and 32 × 3 = 96."
+              },
+              {
+                "option": "90",
+                "text": "That is the cost of a fence around it. 8 × 4 = 32, and 32 × 3 = 96."
+              },
+              {
+                "option": "93",
+                "text": "That is one square foot too few. 8 × 4 = 32, and 32 × 3 = 96."
+              }
+            ],
+            "right": "96. 8 × 4 = 32, and 32 × 3 = 96.",
+            "shuffle": true
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The perimeter of a rhombus is 96 inches, and its height is 22 inches. What is its area, in square inches?",
+            "answer": "528",
+            "wrong": [
+              {
+                "option": "118",
+                "text": "Find one side, then multiply. One side is 96 ÷ 4 = 24, and 24 × 22 = 528."
+              },
+              {
+                "option": "2,112",
+                "text": "One side is 96 ÷ 4 = 24. One side is 96 ÷ 4 = 24, and 24 × 22 = 528."
+              },
+              {
+                "option": "576",
+                "text": "Multiply the side by the height, not by itself. One side is 96 ÷ 4 = 24, and 24 × 22 = 528."
+              }
+            ],
+            "right": "528. One side is 96 ÷ 4 = 24, and 24 × 22 = 528.",
+            "shuffle": true
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "id": "g5-17.2.3",
+  "number": "17.2.3",
+  "name": "Compare and order integers",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Farther left means less",
+      "text": "On a number line, a number is less than every number to its right. So every negative integer is less than 0, and less than every positive integer. Be careful with two negative integers: the one farther from 0 is farther left, so it is less. To put integers in order from least to greatest, begin with the negative ones, the farthest from 0 first. Then write 0, and then the positive ones as you know them. A lower temperature, a lower score, or a greater debt is a number farther to the left."
+    },
+    {
+      "heading": "Example",
+      "text": "−80 is less than −50, although 80 is greater than 50."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which comparison is true?",
+          "answer": "−15 < −9",
+          "wrong": [
+            {
+              "option": "−15 > −9",
+              "text": "−15 is farther left on the number line. On the number line, −15 is to the left of −9."
+            },
+            {
+              "option": "15 < −9",
+              "text": "A positive number is always greater than a negative one. On the number line, −15 is to the left of −9."
+            },
+            {
+              "option": "−15 > 9",
+              "text": "A negative number is always less than a positive one. On the number line, −15 is to the left of −9."
+            }
+          ],
+          "right": "−15 < −9. On the number line, −15 is to the left of −9."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The temperatures in four towns are 0, −2, 23, and −11 degrees. Which is the lowest?",
+          "answer": "−11",
+          "wrong": [
+            {
+              "option": "23",
+              "text": "23 is greater than −11. −11 is the farthest below 0."
+            },
+            {
+              "option": "−2",
+              "text": "−2 is greater than −11. −11 is the farthest below 0."
+            },
+            {
+              "option": "0",
+              "text": "0 is greater than −11. −11 is the farthest below 0."
+            }
+          ],
+          "right": "−11. −11 is the farthest below 0."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Put these integers in order from least to greatest: 0, −5, 2, −18.",
+          "answer": "−18, −5, 0, 2",
+          "wrong": [
+            {
+              "option": "−5, −18, 0, 2",
+              "text": "−18 is less than −5: it is farther from 0. Negative numbers come before 0 and positive numbers on the number line."
+            },
+            {
+              "option": "0, 2, −5, −18",
+              "text": "That looks only at the numbers without their signs. Negative numbers come before 0 and positive numbers on the number line."
+            },
+            {
+              "option": "2, 0, −5, −18",
+              "text": "That is from greatest to least. Negative numbers come before 0 and positive numbers on the number line."
+            }
+          ],
+          "right": "−18, −5, 0, 2. Negative numbers come before 0 and positive numbers on the number line."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "These are the game scores: Lea −27, Ana −33, Tao −2, Kai 28. Who has the lowest score?",
+          "answer": "Ana",
+          "wrong": [
+            {
+              "option": "Lea",
+              "text": "Lea has −27. −33 is the least of the four numbers."
+            },
+            {
+              "option": "Kai",
+              "text": "Kai has 28. −33 is the least of the four numbers."
+            },
+            {
+              "option": "Tao",
+              "text": "Tao has −2. −33 is the least of the four numbers."
+            }
+          ],
+          "right": "Ana. −33 is the least of the four numbers."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many integers lie between −4 and 14, without these two?",
+          "answer": "17",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "Count 0 too: it is an integer. 3 negative integers, 0, and 13 positive ones: 3 + 1 + 13 = 17."
+            },
+            {
+              "option": "18",
+              "text": "Do not count both −4 and 14. 3 negative integers, 0, and 13 positive ones: 3 + 1 + 13 = 17."
+            },
+            {
+              "option": "19",
+              "text": "−4 and 14 do not count. 3 negative integers, 0, and 13 positive ones: 3 + 1 + 13 = 17."
+            }
+          ],
+          "right": "17. 3 negative integers, 0, and 13 positive ones: 3 + 1 + 13 = 17.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana says: \"31 is more than 16, so −31 is more than −16.\" What is right?",
+          "answer": "−31 is less than −16",
+          "wrong": [
+            {
+              "option": "Ana is right",
+              "text": "With negative numbers the order turns around. −31 is farther to the left on the number line."
+            },
+            {
+              "option": "They are equal",
+              "text": "They are different places on the number line. −31 is farther to the left on the number line."
+            },
+            {
+              "option": "−31 is nearer to 0",
+              "text": "−31 is 31 units from 0, and −16 is 16. −31 is farther to the left on the number line."
+            }
+          ],
+          "right": "−31 is less than −16. −31 is farther to the left on the number line."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "g5-17.9.2",
+  "number": "17.9.2",
+  "name": "Convert between percents, fractions, and decimals: word problems",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Choose one way to write them",
+      "text": "In a story, a part of something can be a fraction, a decimal, or a percent. To compare or add such parts, write them all in the same way, for example as percents. A part of a group is a fraction: the part is above, and the whole group is below. Make the denominator 100 to get the percent. All the parts together are 100%, so you find the rest by subtracting from 100%. To find a percent of a number, write the percent as a simple fraction, and take that fraction of the number. Read again at the end: is it the part, or the rest?"
+    },
+    {
+      "heading": "Example",
+      "text": "1 of 100 lamps is broken. That is 1%, so 99% of them work."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A box has 50 pencils, and 48 of them are red. What percent of the pencils are red?",
+          "answer": "96%",
+          "wrong": [
+            {
+              "option": "48%",
+              "text": "That is 48 out of 100, not out of 50. 48/50 = 96/100."
+            },
+            {
+              "option": "4%",
+              "text": "That is the other part. 48/50 = 96/100."
+            },
+            {
+              "option": "2%",
+              "text": "That is the number of the others. 48/50 = 96/100."
+            }
+          ],
+          "right": "96%. 48/50 = 96/100."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Tao has walked 0.7 of a trail. What percent of the trail is still ahead?",
+          "answer": "30%",
+          "wrong": [
+            {
+              "option": "70%",
+              "text": "That is the part that is done or full. 0.7 = 70%, and 100% − 70% = 30%."
+            },
+            {
+              "option": "93%",
+              "text": "0.7 is 70%, not 7%. 0.7 = 70%, and 100% − 70% = 30%."
+            },
+            {
+              "option": "40%",
+              "text": "That is 10% too much. 0.7 = 70%, and 100% − 70% = 30%."
+            }
+          ],
+          "right": "30%. 0.7 = 70%, and 100% − 70% = 30%."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A farmer plants corn on 40% of a field. What fraction of the field is left? Give the answer in simplest form.",
+          "answer": "3/5",
+          "wrong": [
+            {
+              "option": "2/5",
+              "text": "That is the 40%, not the rest. 100% − 40% = 60%, and 60% = 60/100 = 3/5."
+            },
+            {
+              "option": "1/40",
+              "text": "40 is a number of hundredths. 100% − 40% = 60%, and 60% = 60/100 = 3/5."
+            },
+            {
+              "option": "1/60",
+              "text": "60 is the number of hundredths. 100% − 40% = 60%, and 60% = 60/100 = 3/5."
+            }
+          ],
+          "right": "3/5. 100% − 40% = 60%, and 60% = 60/100 = 3/5."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "These are the parts of a race that four runners have finished: Mei 39%, Lea 0.49, Sam 7/20, Ana 8/25. Who has run the most?",
+          "answer": "Lea",
+          "wrong": [
+            {
+              "option": "Mei",
+              "text": "Mei is at 39%. 0.49 = 49% is the greatest part."
+            },
+            {
+              "option": "Sam",
+              "text": "Sam is at 35%. 0.49 = 49% is the greatest part."
+            },
+            {
+              "option": "Ana",
+              "text": "Ana is at 32%. 0.49 = 49% is the greatest part."
+            }
+          ],
+          "right": "Lea. 0.49 = 49% is the greatest part."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "In a class of 25 students, 3 walk to school and 9 ride a bike. The others take the bus. What percent take the bus?",
+          "answer": "52%",
+          "wrong": [
+            {
+              "option": "13%",
+              "text": "That is the number: 13 out of 25, not out of 100. 25 − 3 − 9 = 13, and 13/25 = 52/100."
+            },
+            {
+              "option": "48%",
+              "text": "That is the part of the first two groups together. 25 − 3 − 9 = 13, and 13/25 = 52/100."
+            },
+            {
+              "option": "12%",
+              "text": "That is the first group. 25 − 3 − 9 = 13, and 13/25 = 52/100."
+            }
+          ],
+          "right": "52%. 25 − 3 − 9 = 13, and 13/25 = 52/100."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "3/20 of a garden is grass and 0.35 of it is flowers. The rest is a path. What percent of the garden is the path?",
+          "answer": "50%",
+          "wrong": [
+            {
+              "option": "85%",
+              "text": "Subtract the 35% too. 3/20 = 15% and 0.35 = 35%. 100 − 15 − 35 = 50."
+            },
+            {
+              "option": "65%",
+              "text": "Subtract the 15% too. 3/20 = 15% and 0.35 = 35%. 100 − 15 − 35 = 50."
+            },
+            {
+              "option": "60%",
+              "text": "That is 10% too much. 3/20 = 15% and 0.35 = 35%. 100 − 15 − 35 = 50."
+            }
+          ],
+          "right": "50%. 3/20 = 15% and 0.35 = 35%. 100 − 15 − 35 = 50."
+        }
+      ]
+    }
+  ]
+}
