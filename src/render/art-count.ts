@@ -10,6 +10,7 @@ import { share, shares, type Share } from "./art-share";
 import { place, place2, placeSub } from "./art-place";
 import { bar, barCmp, col, io, nline, open } from "./art-g2";
 import { bars, freq, lplot, table } from "./art-data";
+import { type Prism, prism } from "./art-vol";
 import { area, type Fig, figs, mtable, type Rlab, rlab, sbars, strip, tally3 } from "./art-g3";
 import { dgrid, type DLine, dline, mgrid, farr, type FBar, fbar, type FGrid, fgrid, type FLine, fline, flines, flplot } from "./art-frac";
 import { type Beaker, beaker, dial } from "./art-meas3";
@@ -86,7 +87,7 @@ export type CountPic =
   | { kind: "depth"; pairs: [SceneItem, SceneItem][] }
   | { kind: "compose"; id: CompId; apart: boolean }
   | { kind: "sticks"; s: FlatKind }
-  | { kind: "build"; cells: [number, number, number][] }
+  | { kind: "build"; cells: [number, number, number][]; mid?: true }
   | { kind: "lengths"; items: { t: LenThing; len: number; off: number }[]; labels?: boolean }
   | { kind: "heights"; items: { t: HThing; h: number; lift: number }[]; labels?: boolean }
   | { kind: "fill"; items: { c: Container; cups: number }[] }
@@ -125,6 +126,7 @@ export type CountPic =
   | { kind: "lplot"; from: number; to: number; xs: number[]; unit: "in" | "cm"; miss?: number }
   | { kind: "bars"; labels: string[]; vals: number[]; max: number; by: number; across?: boolean; ask?: number }
   | { kind: "table"; head: [string, string]; rows: [string, number][]; marks?: boolean; ask?: number; comma?: boolean; money?: boolean }
+  | Prism
   | { kind: "freq"; head: [string, string]; rows: [string, number][]; ask?: number }
   | { kind: "mtable"; rows: number[]; cols: number[]; ask?: [number, number]; blank?: number[] }
   | { kind: "area"; rows: number; parts: number[]; top: (number | "?")[]; side: number | "?"; inner: (number | "?" | null)[] }
@@ -823,7 +825,7 @@ export function countPic(p: CountPic): string {
     case "depth": return depth(p.pairs);
     case "compose": return compose(p.id, p.apart);
     case "sticks": return sticks(p.s);
-    case "build": return buildCubes(p.cells);
+    case "build": return buildCubes(p.cells, p.mid);
     case "lengths": return lengths(p.items, p.labels);
     case "heights": return heights(p.items, p.labels);
     case "fill": return fill(p.items);
@@ -863,6 +865,7 @@ export function countPic(p: CountPic): string {
     case "bars": return bars(p.labels, p.vals, p.max, p.by, !!p.across, p.ask);
     case "table": return table(p.head, p.rows, !!p.marks, p.ask, !!p.comma, !!p.money);
     case "freq": return freq(p.head, p.rows, p.ask);
+    case "prism": return prism(p);
     case "mtable": return mtable(p.rows, p.cols, p.ask, p.blank);
     case "area": return area(p.rows, p.parts, p.top, p.side, p.inner);
     case "strip": return strip(p.k, p.size, p.total);

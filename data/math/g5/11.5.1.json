@@ -1,0 +1,301 @@
+{
+  "id": "g5-11.5.1",
+  "number": "11.5.1",
+  "name": "Compare volumes and dimensions of rectangular prisms: word problems",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Which holds more?",
+      "text": "A tall box does not always hold more, and a long box does not either. To compare, work out both volumes. Two boxes with other edges can have the same volume. To find a missing edge of the second box, divide the volume by the edges you know. If one edge is twice as long, the volume is twice as great; if two edges are, it is 4 times as great. Before you choose a box, check everything it must do: hold enough and fit in its place. Tools such as a drawing or a list of volumes help you see it."
+    },
+    {
+      "heading": "Example",
+      "text": "A box 50 cm by 20 cm by 10 cm and a box 25 cm by 20 cm by 20 cm both have a volume of 10,000 cubic centimeters."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A red box is 22 cm long, 9 cm wide, and 9 cm tall. A blue box is 13 cm long, 6 cm wide, and 12 cm tall. How many more cubic centimeters does the red box hold?",
+          "answer": "846",
+          "wrong": [
+            {
+              "option": "1,782",
+              "text": "That is the volume of the red box only. 22 × 9 × 9 = 1,782 and 13 × 6 × 12 = 936: 1,782 − 936 = 846."
+            },
+            {
+              "option": "936",
+              "text": "That is the volume of the blue box only. 22 × 9 × 9 = 1,782 and 13 × 6 × 12 = 936: 1,782 − 936 = 846."
+            },
+            {
+              "option": "2,718",
+              "text": "That adds the volumes; subtract. 22 × 9 × 9 = 1,782 and 13 × 6 × 12 = 936: 1,782 − 936 = 846."
+            }
+          ],
+          "right": "846. 22 × 9 × 9 = 1,782 and 13 × 6 × 12 = 936: 1,782 − 936 = 846.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Tao needs the box with the least volume. Which one is it?",
+          "answer": "24 cm by 6 cm by 6 cm",
+          "wrong": [
+            {
+              "option": "14 cm by 11 cm by 12 cm",
+              "text": "Its volume is greater: 14 × 11 × 12 = 1,848. 24 × 6 × 6 = 864 is the least volume."
+            },
+            {
+              "option": "24 cm by 10 cm by 8 cm",
+              "text": "Its volume is greater: 24 × 10 × 8 = 1,920. 24 × 6 × 6 = 864 is the least volume."
+            },
+            {
+              "option": "22 cm by 9 cm by 15 cm",
+              "text": "Its volume is greater: 22 × 9 × 15 = 2,970. 24 × 6 × 6 = 864 is the least volume."
+            }
+          ],
+          "right": "24 cm by 6 cm by 6 cm. 24 × 6 × 6 = 864 is the least volume."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Box A is 15 cm long, 8 cm wide, and 15 cm tall. Box B has the same volume, but it is 20 cm long and 9 cm wide. How tall is box B, in centimeters?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "That makes the sums of the edges equal, not the volumes. Box A: 15 × 8 × 15 = 1,800. Base of box B: 20 × 9 = 180. 1,800 ÷ 180 = 10."
+            },
+            {
+              "option": "8",
+              "text": "That is 2 too little. Box A: 15 × 8 × 15 = 1,800. Base of box B: 20 × 9 = 180. 1,800 ÷ 180 = 10."
+            },
+            {
+              "option": "7",
+              "text": "That is 3 too little. Box A: 15 × 8 × 15 = 1,800. Base of box B: 20 × 9 = 180. 1,800 ÷ 180 = 10."
+            }
+          ],
+          "right": "10. Box A: 15 × 8 × 15 = 1,800. Base of box B: 20 × 9 = 180. 1,800 ÷ 180 = 10.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Box A is 11 cm long, 3 cm wide, and 2 cm tall. Box B is 22 cm long, 3 cm wide, and 6 cm tall. How many times as great as the volume of box A is the volume of box B?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "That looks at one edge only; more than one is longer. Box A: 11 × 3 × 2 = 66. Box B: 22 × 3 × 6 = 396. 396 ÷ 66 = 6."
+            },
+            {
+              "option": "330",
+              "text": "That is how much greater it is; divide to find how many times. Box A: 11 × 3 × 2 = 66. Box B: 22 × 3 × 6 = 396. 396 ÷ 66 = 6."
+            },
+            {
+              "option": "12",
+              "text": "12 times 66 is 792, too much. Box A: 11 × 3 × 2 = 66. Box B: 22 × 3 × 6 = 396. 396 ÷ 66 = 6."
+            }
+          ],
+          "right": "6. Box A: 11 × 3 × 2 = 66. Box B: 22 × 3 × 6 = 396. 396 ÷ 66 = 6.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A box is 18 cm long, 11 cm wide, and 13 cm tall. Tao makes a new box 5 cm longer and 2 cm less tall, but just as wide. How many cubic centimeters greater is the volume of the new box?",
+          "answer": "209",
+          "wrong": [
+            {
+              "option": "33",
+              "text": "That uses only the changes of the edges; work out both volumes. First box: 18 × 11 × 13 = 2,574. New box: 23 × 11 × 11 = 2,783. 2,783 − 2,574 = 209."
+            },
+            {
+              "option": "199",
+              "text": "That is 10 too little. First box: 18 × 11 × 13 = 2,574. New box: 23 × 11 × 11 = 2,783. 2,783 − 2,574 = 209."
+            },
+            {
+              "option": "189",
+              "text": "That is 20 too little. First box: 18 × 11 × 13 = 2,574. New box: 23 × 11 × 11 = 2,783. 2,783 − 2,574 = 209."
+            }
+          ],
+          "right": "209. First box: 18 × 11 × 13 = 2,574. New box: 23 × 11 × 11 = 2,783. 2,783 − 2,574 = 209.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam needs a box that holds at least 1,200 cubic centimeters and is not more than 7 cm tall. The boxes are named length by width by height. Which box fits?",
+          "answer": "24 cm by 9 cm by 7 cm",
+          "wrong": [
+            {
+              "option": "15 cm by 12 cm by 6 cm",
+              "text": "It holds too little: 15 × 12 × 6 = 1,080. 24 × 9 × 7 = 1,512 is at least 1,200, and 7 cm is not too tall."
+            },
+            {
+              "option": "21 cm by 9 cm by 6 cm",
+              "text": "It holds too little: 21 × 9 × 6 = 1,134. 24 × 9 × 7 = 1,512 is at least 1,200, and 7 cm is not too tall."
+            },
+            {
+              "option": "14 cm by 11 cm by 12 cm",
+              "text": "It is 12 cm tall: more than 7 cm. 24 × 9 × 7 = 1,512 is at least 1,200, and 7 cm is not too tall."
+            }
+          ],
+          "right": "24 cm by 9 cm by 7 cm. 24 × 9 × 7 = 1,512 is at least 1,200, and 7 cm is not too tall."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Which holds more?",
+        "text": "A tall box does not always hold more, and a long box does not either. To compare, work out both volumes. Two boxes with other edges can have the same volume. To find a missing edge of the second box, divide the volume by the edges you know. If one edge is twice as long, the volume is twice as great; if two edges are, it is 4 times as great. Before you choose a box, check everything it must do: hold enough and fit in its place. Tools such as a drawing or a list of volumes help you see it."
+      },
+      {
+        "heading": "Example",
+        "text": "A box 50 in. by 20 in. by 10 in. and a box 25 in. by 20 in. by 20 in. both have a volume of 10,000 cubic inches."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A red box is 15 in. long, 6 in. wide, and 5 in. tall. A blue box is 10 in. long, 7 in. wide, and 6 in. tall. How many more cubic inches does the red box hold?",
+            "answer": "30",
+            "wrong": [
+              {
+                "option": "3",
+                "text": "That compares the edges added; compare the volumes. 15 × 6 × 5 = 450 and 10 × 7 × 6 = 420: 450 − 420 = 30."
+              },
+              {
+                "option": "20",
+                "text": "That compares the bases only. 15 × 6 × 5 = 450 and 10 × 7 × 6 = 420: 450 − 420 = 30."
+              },
+              {
+                "option": "29",
+                "text": "That is 1 too little. 15 × 6 × 5 = 450 and 10 × 7 × 6 = 420: 450 − 420 = 30."
+              }
+            ],
+            "right": "30. 15 × 6 × 5 = 450 and 10 × 7 × 6 = 420: 450 − 420 = 30.",
+            "shuffle": true
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Four boxes stand in a shop. Which one holds the most?",
+            "answer": "13 in. by 6 in. by 6 in.",
+            "wrong": [
+              {
+                "option": "11 in. by 8 in. by 5 in.",
+                "text": "Its volume is smaller: 11 × 8 × 5 = 440. 13 × 6 × 6 = 468 is the greatest volume."
+              },
+              {
+                "option": "10 in. by 4 in. by 6 in.",
+                "text": "Its volume is smaller: 10 × 4 × 6 = 240. 13 × 6 × 6 = 468 is the greatest volume."
+              },
+              {
+                "option": "14 in. by 4 in. by 4 in.",
+                "text": "Its volume is smaller: 14 × 4 × 4 = 224. 13 × 6 × 6 = 468 is the greatest volume."
+              }
+            ],
+            "right": "13 in. by 6 in. by 6 in. 13 × 6 × 6 = 468 is the greatest volume."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Box A is 15 in. long, 4 in. wide, and 7 in. tall. Box B has the same volume, but it is 14 in. long and 6 in. wide. How tall is box B, in inches?",
+            "answer": "5",
+            "wrong": [
+              {
+                "option": "4",
+                "text": "Then box B would have a volume of 336. Box A: 15 × 4 × 7 = 420. Base of box B: 14 × 6 = 84. 420 ÷ 84 = 5."
+              },
+              {
+                "option": "3",
+                "text": "That is 2 too little. Box A: 15 × 4 × 7 = 420. Base of box B: 14 × 6 = 84. 420 ÷ 84 = 5."
+              },
+              {
+                "option": "7",
+                "text": "That is the height of box A; box B has another base. Box A: 15 × 4 × 7 = 420. Base of box B: 14 × 6 = 84. 420 ÷ 84 = 5."
+              }
+            ],
+            "right": "5. Box A: 15 × 4 × 7 = 420. Base of box B: 14 × 6 = 84. 420 ÷ 84 = 5.",
+            "shuffle": true
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Box A is 8 in. long, 7 in. wide, and 4 in. tall. Box B is 16 in. long, 14 in. wide, and 12 in. tall. How many times as great as the volume of box A is the volume of box B?",
+            "answer": "12",
+            "wrong": [
+              {
+                "option": "7",
+                "text": "That adds how many times each edge is as long; multiply. Box A: 8 × 7 × 4 = 224. Box B: 16 × 14 × 12 = 2,688. 2,688 ÷ 224 = 12."
+              },
+              {
+                "option": "2,464",
+                "text": "That is how much greater it is; divide to find how many times. Box A: 8 × 7 × 4 = 224. Box B: 16 × 14 × 12 = 2,688. 2,688 ÷ 224 = 12."
+              },
+              {
+                "option": "24",
+                "text": "24 times 224 is 5,376, too much. Box A: 8 × 7 × 4 = 224. Box B: 16 × 14 × 12 = 2,688. 2,688 ÷ 224 = 12."
+              }
+            ],
+            "right": "12. Box A: 8 × 7 × 4 = 224. Box B: 16 × 14 × 12 = 2,688. 2,688 ÷ 224 = 12.",
+            "shuffle": true
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A box is 11 in. long, 7 in. wide, and 7 in. tall. Sam makes a new box 4 in. longer and 3 in. less tall, but just as wide. How many cubic inches smaller is the volume of the new box?",
+            "answer": "119",
+            "wrong": [
+              {
+                "option": "7",
+                "text": "That uses only the changes of the edges; work out both volumes. First box: 11 × 7 × 7 = 539. New box: 15 × 7 × 4 = 420. 539 − 420 = 119."
+              },
+              {
+                "option": "109",
+                "text": "That is 10 too little. First box: 11 × 7 × 7 = 539. New box: 15 × 7 × 4 = 420. 539 − 420 = 119."
+              },
+              {
+                "option": "420",
+                "text": "That is the volume of the new box. First box: 11 × 7 × 7 = 539. New box: 15 × 7 × 4 = 420. 539 − 420 = 119."
+              }
+            ],
+            "right": "119. First box: 11 × 7 × 7 = 539. New box: 15 × 7 × 4 = 420. 539 − 420 = 119.",
+            "shuffle": true
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Ana needs a box that holds at least 300 cubic inches and is not more than 5 in. tall. The boxes are named length by width by height. Which box fits?",
+            "answer": "14 in. by 8 in. by 3 in.",
+            "wrong": [
+              {
+                "option": "10 in. by 6 in. by 8 in.",
+                "text": "It is 8 in. tall: more than 5 in. 14 × 8 × 3 = 336 is at least 300, and 3 in. is not too tall."
+              },
+              {
+                "option": "13 in. by 4 in. by 5 in.",
+                "text": "It holds too little: 13 × 4 × 5 = 260. 14 × 8 × 3 = 336 is at least 300, and 3 in. is not too tall."
+              },
+              {
+                "option": "15 in. by 8 in. by 9 in.",
+                "text": "It is 9 in. tall: more than 5 in. 14 × 8 × 3 = 336 is at least 300, and 3 in. is not too tall."
+              }
+            ],
+            "right": "14 in. by 8 in. by 3 in. 14 × 8 × 3 = 336 is at least 300, and 3 in. is not too tall."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,483 @@
+{
+  "id": "g5-11.3.1",
+  "number": "11.3.1",
+  "name": "Volume of compound figures",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Cut it into prisms",
+      "text": "A compound figure is made of rectangular prisms. Cut it into parts, find the volume of each part, and add. The parts must not overlap. Look at the labels: each part has its own length and height, and here all the parts have the same width. Sometimes a label gives the whole length; subtract the part you know to find the other one. If you know the whole volume and one part, subtract to find the other part. A hole works the other way: take its volume away from the whole block."
+    },
+    {
+      "heading": "Example",
+      "text": "Parts of 2,000 and 3,000 cubic centimeters make a figure of 5,000 cubic centimeters."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The dashed line cuts this figure into two prisms. What is the volume of the prism on the left, in cubic centimeters?",
+          "answer": "63",
+          "wrong": [
+            {
+              "option": "245",
+              "text": "That is the prism on the right. It is 3 cm long, 7 cm wide, and 3 cm tall: 3 × 7 × 3 = 63."
+            },
+            {
+              "option": "308",
+              "text": "That is the whole figure. It is 3 cm long, 7 cm wide, and 3 cm tall: 3 × 7 × 3 = 63."
+            },
+            {
+              "option": "147",
+              "text": "That uses the height of the other prism. It is 3 cm long, 7 cm wide, and 3 cm tall: 3 × 7 × 3 = 63."
+            }
+          ],
+          "right": "63. It is 3 cm long, 7 cm wide, and 3 cm tall: 3 × 7 × 3 = 63.",
+          "shuffle": true,
+          "pic": {
+            "kind": "prism",
+            "cols": [
+              [
+                3,
+                3
+              ],
+              [
+                5,
+                7
+              ]
+            ],
+            "w": 7,
+            "u": "cm",
+            "parts": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The dashed line cuts this figure into two prisms. What is the volume of the whole figure, in cubic meters?",
+          "answer": "168",
+          "wrong": [
+            {
+              "option": "128",
+              "text": "That is one of the parts only. 8 × 2 × 8 = 128; 5 × 2 × 4 = 40. 128 + 40 = 168."
+            },
+            {
+              "option": "40",
+              "text": "That is one of the parts only. 8 × 2 × 8 = 128; 5 × 2 × 4 = 40. 128 + 40 = 168."
+            },
+            {
+              "option": "208",
+              "text": "That is one full prism; the figure is not that tall everywhere. 8 × 2 × 8 = 128; 5 × 2 × 4 = 40. 128 + 40 = 168."
+            }
+          ],
+          "right": "168. 8 × 2 × 8 = 128; 5 × 2 × 4 = 40. 128 + 40 = 168.",
+          "shuffle": true,
+          "pic": {
+            "kind": "prism",
+            "cols": [
+              [
+                8,
+                8
+              ],
+              [
+                5,
+                4
+              ]
+            ],
+            "w": 2,
+            "u": "m",
+            "parts": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Cut this figure into two prisms. What is its volume, in cubic centimeters?",
+          "answer": "525",
+          "wrong": [
+            {
+              "option": "336",
+              "text": "That is one of the parts only. The lower part is 17 − 8 = 9 long. 8 × 7 × 6 = 336; 9 × 7 × 3 = 189. 336 + 189 = 525."
+            },
+            {
+              "option": "693",
+              "text": "That uses the whole length 17 for the lower part; it is only 17 − 8 = 9. The lower part is 17 − 8 = 9 long. 8 × 7 × 6 = 336; 9 × 7 × 3 = 189. 336 + 189 = 525."
+            },
+            {
+              "option": "714",
+              "text": "That is one full prism; the figure is not that tall everywhere. The lower part is 17 − 8 = 9 long. 8 × 7 × 6 = 336; 9 × 7 × 3 = 189. 336 + 189 = 525."
+            }
+          ],
+          "right": "525. The lower part is 17 − 8 = 9 long. 8 × 7 × 6 = 336; 9 × 7 × 3 = 189. 336 + 189 = 525.",
+          "shuffle": true,
+          "pic": {
+            "kind": "prism",
+            "cols": [
+              [
+                8,
+                6
+              ],
+              [
+                9,
+                3
+              ]
+            ],
+            "w": 7,
+            "u": "cm"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which expression gives the volume of this figure, in cubic centimeters?",
+          "answer": "4 × 6 × 8 + 5 × 6 × 11",
+          "wrong": [
+            {
+              "option": "4 × 6 × 11 + 5 × 6 × 8",
+              "text": "That swaps the heights of the two parts. Left part 4 × 6 × 8, right part 5 × 6 × 11: add them."
+            },
+            {
+              "option": "4 × 6 × 8 + 5 × 11",
+              "text": "The second part has a width too. Left part 4 × 6 × 8, right part 5 × 6 × 11: add them."
+            },
+            {
+              "option": "(4 + 5) × 6 × 11",
+              "text": "That gives both parts the greater height. Left part 4 × 6 × 8, right part 5 × 6 × 11: add them."
+            }
+          ],
+          "right": "4 × 6 × 8 + 5 × 6 × 11. Left part 4 × 6 × 8, right part 5 × 6 × 11: add them.",
+          "pic": {
+            "kind": "prism",
+            "cols": [
+              [
+                4,
+                8
+              ],
+              [
+                5,
+                11
+              ]
+            ],
+            "w": 6,
+            "u": "cm",
+            "parts": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The volume of this figure is 528 cubic meters. How tall is the part on the right, in meters?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "That is the height of the left part. Left part: 4 × 6 × 2 = 48. 528 − 48 = 480, and 480 ÷ (8 × 6) = 10."
+            },
+            {
+              "option": "11",
+              "text": "That divides the whole volume; take away the left part first. Left part: 4 × 6 × 2 = 48. 528 − 48 = 480, and 480 ÷ (8 × 6) = 10."
+            },
+            {
+              "option": "60",
+              "text": "That divides by 8 only; divide by 6 too. Left part: 4 × 6 × 2 = 48. 528 − 48 = 480, and 480 ÷ (8 × 6) = 10."
+            }
+          ],
+          "right": "10. Left part: 4 × 6 × 2 = 48. 528 − 48 = 480, and 480 ÷ (8 × 6) = 10.",
+          "shuffle": true,
+          "pic": {
+            "kind": "prism",
+            "cols": [
+              [
+                4,
+                2
+              ],
+              [
+                8,
+                10
+              ]
+            ],
+            "w": 6,
+            "u": "m",
+            "parts": true,
+            "ask": "hr"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A block of foam is 9 cm long, 6 cm wide, and 8 cm tall. A hole 6 cm long and 2 cm wide goes straight from the top to the bottom. What is the volume of the block with the hole, in cubic centimeters?",
+          "answer": "336",
+          "wrong": [
+            {
+              "option": "432",
+              "text": "That is the block without the hole. Block: 9 × 6 × 8 = 432. Hole: 6 × 2 × 8 = 96. 432 − 96 = 336."
+            },
+            {
+              "option": "420",
+              "text": "That takes away an area; the hole is 8 cm deep. Block: 9 × 6 × 8 = 432. Hole: 6 × 2 × 8 = 96. 432 − 96 = 336."
+            },
+            {
+              "option": "528",
+              "text": "That adds the hole; take it away. Block: 9 × 6 × 8 = 432. Hole: 6 × 2 × 8 = 96. 432 − 96 = 336."
+            }
+          ],
+          "right": "336. Block: 9 × 6 × 8 = 432. Hole: 6 × 2 × 8 = 96. 432 − 96 = 336.",
+          "shuffle": true
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Cut it into prisms",
+        "text": "A compound figure is made of rectangular prisms. Cut it into parts, find the volume of each part, and add. The parts must not overlap. Look at the labels: each part has its own length and height, and here all the parts have the same width. Sometimes a label gives the whole length; subtract the part you know to find the other one. If you know the whole volume and one part, subtract to find the other part. A hole works the other way: take its volume away from the whole block."
+      },
+      {
+        "heading": "Example",
+        "text": "Parts of 2,000 and 3,000 cubic inches make a figure of 5,000 cubic inches."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The dashed line cuts this figure into two prisms. What is the volume of the prism on the right, in cubic inches?",
+            "answer": "96",
+            "wrong": [
+              {
+                "option": "60",
+                "text": "That uses the height of the other prism. It is 3 in. long, 4 in. wide, and 8 in. tall: 3 × 4 × 8 = 96."
+              },
+              {
+                "option": "100",
+                "text": "That is the prism on the left. It is 3 in. long, 4 in. wide, and 8 in. tall: 3 × 4 × 8 = 96."
+              },
+              {
+                "option": "196",
+                "text": "That is the whole figure. It is 3 in. long, 4 in. wide, and 8 in. tall: 3 × 4 × 8 = 96."
+              }
+            ],
+            "right": "96. It is 3 in. long, 4 in. wide, and 8 in. tall: 3 × 4 × 8 = 96.",
+            "shuffle": true,
+            "pic": {
+              "kind": "prism",
+              "cols": [
+                [
+                  5,
+                  5
+                ],
+                [
+                  3,
+                  8
+                ]
+              ],
+              "w": 4,
+              "u": "in.",
+              "parts": true
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The dashed line cuts this figure into two prisms. What is the volume of the whole figure, in cubic inches?",
+            "answer": "460",
+            "wrong": [
+              {
+                "option": "520",
+                "text": "That is one full prism; the figure is not that tall everywhere. 5 × 4 × 7 = 140; 8 × 4 × 10 = 320. 140 + 320 = 460."
+              },
+              {
+                "option": "884",
+                "text": "That gives every part all the heights; work out each part alone. 5 × 4 × 7 = 140; 8 × 4 × 10 = 320. 140 + 320 = 460."
+              },
+              {
+                "option": "470",
+                "text": "That is 10 too much. 5 × 4 × 7 = 140; 8 × 4 × 10 = 320. 140 + 320 = 460."
+              }
+            ],
+            "right": "460. 5 × 4 × 7 = 140; 8 × 4 × 10 = 320. 140 + 320 = 460.",
+            "shuffle": true,
+            "pic": {
+              "kind": "prism",
+              "cols": [
+                [
+                  5,
+                  7
+                ],
+                [
+                  8,
+                  10
+                ]
+              ],
+              "w": 4,
+              "u": "in.",
+              "parts": true
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Cut this figure into two prisms. What is its volume, in cubic feet?",
+            "answer": "462",
+            "wrong": [
+              {
+                "option": "252",
+                "text": "That is one of the parts only. The lower part is 9 − 4 = 5 long. 4 × 7 × 9 = 252; 5 × 7 × 6 = 210. 252 + 210 = 462."
+              },
+              {
+                "option": "210",
+                "text": "That is one of the parts only. The lower part is 9 − 4 = 5 long. 4 × 7 × 9 = 252; 5 × 7 × 6 = 210. 252 + 210 = 462."
+              },
+              {
+                "option": "630",
+                "text": "That uses the whole length 9 for the lower part; it is only 9 − 4 = 5. The lower part is 9 − 4 = 5 long. 4 × 7 × 9 = 252; 5 × 7 × 6 = 210. 252 + 210 = 462."
+              }
+            ],
+            "right": "462. The lower part is 9 − 4 = 5 long. 4 × 7 × 9 = 252; 5 × 7 × 6 = 210. 252 + 210 = 462.",
+            "shuffle": true,
+            "pic": {
+              "kind": "prism",
+              "cols": [
+                [
+                  4,
+                  9
+                ],
+                [
+                  5,
+                  6
+                ]
+              ],
+              "w": 7,
+              "u": "ft"
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Which expression gives the volume of this figure, in cubic inches?",
+            "answer": "7 × 7 × 10 + 6 × 7 × 3",
+            "wrong": [
+              {
+                "option": "7 × 7 × 3 + 6 × 7 × 10",
+                "text": "That swaps the heights of the two parts. Left part 7 × 7 × 10, right part 6 × 7 × 3: add them."
+              },
+              {
+                "option": "7 × 10 + 6 × 3",
+                "text": "That leaves out the width. Left part 7 × 7 × 10, right part 6 × 7 × 3: add them."
+              },
+              {
+                "option": "(7 + 6) × 7 × 10",
+                "text": "That gives both parts the greater height. Left part 7 × 7 × 10, right part 6 × 7 × 3: add them."
+              }
+            ],
+            "right": "7 × 7 × 10 + 6 × 7 × 3. Left part 7 × 7 × 10, right part 6 × 7 × 3: add them.",
+            "pic": {
+              "kind": "prism",
+              "cols": [
+                [
+                  7,
+                  10
+                ],
+                [
+                  6,
+                  3
+                ]
+              ],
+              "w": 7,
+              "u": "in.",
+              "parts": true
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The volume of this figure is 141 cubic inches. How tall is the part on the right, in inches?",
+            "answer": "7",
+            "wrong": [
+              {
+                "option": "3",
+                "text": "That is the height of the left part. Left part: 4 × 3 × 3 = 36. 141 − 36 = 105, and 105 ÷ (5 × 3) = 7."
+              },
+              {
+                "option": "6",
+                "text": "Then the right part would be 5 × 3 × 6 = 90. Left part: 4 × 3 × 3 = 36. 141 − 36 = 105, and 105 ÷ (5 × 3) = 7."
+              },
+              {
+                "option": "5",
+                "text": "That is 2 too little. Left part: 4 × 3 × 3 = 36. 141 − 36 = 105, and 105 ÷ (5 × 3) = 7."
+              }
+            ],
+            "right": "7. Left part: 4 × 3 × 3 = 36. 141 − 36 = 105, and 105 ÷ (5 × 3) = 7.",
+            "shuffle": true,
+            "pic": {
+              "kind": "prism",
+              "cols": [
+                [
+                  4,
+                  3
+                ],
+                [
+                  5,
+                  7
+                ]
+              ],
+              "w": 3,
+              "u": "in.",
+              "parts": true,
+              "ask": "hr"
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "This figure is made of three rectangular prisms. How many cubic feet is its volume?",
+            "answer": "468",
+            "wrong": [
+              {
+                "option": "324",
+                "text": "That leaves out the low part in the middle. 2 × 6 × 9 = 108; 8 × 6 × 3 = 144; 4 × 6 × 9 = 216. 108 + 144 + 216 = 468."
+              },
+              {
+                "option": "756",
+                "text": "That is one full prism; the figure is not that tall everywhere. 2 × 6 × 9 = 108; 8 × 6 × 3 = 144; 4 × 6 × 9 = 216. 108 + 144 + 216 = 468."
+              },
+              {
+                "option": "1,764",
+                "text": "That gives every part all the heights; work out each part alone. 2 × 6 × 9 = 108; 8 × 6 × 3 = 144; 4 × 6 × 9 = 216. 108 + 144 + 216 = 468."
+              }
+            ],
+            "right": "468. 2 × 6 × 9 = 108; 8 × 6 × 3 = 144; 4 × 6 × 9 = 216. 108 + 144 + 216 = 468.",
+            "shuffle": true,
+            "pic": {
+              "kind": "prism",
+              "cols": [
+                [
+                  2,
+                  9
+                ],
+                [
+                  8,
+                  3
+                ],
+                [
+                  4,
+                  9
+                ]
+              ],
+              "w": 6,
+              "u": "ft",
+              "parts": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

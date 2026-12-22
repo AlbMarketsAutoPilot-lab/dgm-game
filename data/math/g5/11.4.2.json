@@ -1,0 +1,305 @@
+{
+  "id": "g5-11.4.2",
+  "number": "11.4.2",
+  "name": "Volume of cubes and rectangular prisms: multi-step word problems",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "One step at a time",
+      "text": "Long stories need more than one step. The first step is often a volume: length times width times height. Then look at what the story does with it. Equal boxes: multiply. Water already in the tank: subtract. A pump that fills the same amount each hour: divide. A price for each cubic meter: multiply. To pack small boxes into a big one, find how many fit along each edge and multiply the three numbers. A stone under water pushes the water up: its volume is the bottom of the tank times the rise."
+    },
+    {
+      "heading": "Example",
+      "text": "A pool of 3,000 cubic meters that gets 100 each hour is full after 30 hours."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "4 equal drawers are each 32 cm long, 24 cm wide, and 8 cm tall. How many cubic centimeters of space do they have together?",
+          "answer": "24,576",
+          "wrong": [
+            {
+              "option": "6,144",
+              "text": "That is one drawer only. One drawer: 32 × 24 × 8 = 6,144. 4 of them: 6,144 × 4 = 24,576."
+            },
+            {
+              "option": "6,148",
+              "text": "That adds 4; multiply by 4. One drawer: 32 × 24 × 8 = 6,144. 4 of them: 6,144 × 4 = 24,576."
+            },
+            {
+              "option": "3,072",
+              "text": "That leaves out the height. One drawer: 32 × 24 × 8 = 6,144. 4 of them: 6,144 × 4 = 24,576."
+            }
+          ],
+          "right": "24,576. One drawer: 32 × 24 × 8 = 6,144. 4 of them: 6,144 × 4 = 24,576.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A fish tank is 40 cm long, 35 cm wide, and 35 cm tall, on the inside. Mei pours 14,000 cubic centimeters of water into the empty tank. How many more cubic centimeters of water fit in it?",
+          "answer": "35,000",
+          "wrong": [
+            {
+              "option": "14,000",
+              "text": "That is the water in it already. The tank holds 40 × 35 × 35 = 49,000. 49,000 − 14,000 = 35,000."
+            },
+            {
+              "option": "33,600",
+              "text": "That is one layer too few. The tank holds 40 × 35 × 35 = 49,000. 49,000 − 14,000 = 35,000."
+            },
+            {
+              "option": "34,990",
+              "text": "That is 10 too little. The tank holds 40 × 35 × 35 = 49,000. 49,000 − 14,000 = 35,000."
+            }
+          ],
+          "right": "35,000. The tank holds 40 × 35 × 35 = 49,000. 49,000 − 14,000 = 35,000.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A carton is 32 cm long, 12 cm wide, and 18 cm tall, on the inside. It is packed full with boxes of crayons, all lying the same way, each 8 cm long, 4 cm wide, and 6 cm tall. How many boxes of crayons are in it?",
+          "answer": "36",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "4, 3, 3 fit along the edges; multiply these numbers. 32 ÷ 8 = 4, 12 ÷ 4 = 3, and 18 ÷ 6 = 3: 4 × 3 × 3 = 36."
+            },
+            {
+              "option": "12",
+              "text": "That is one layer only. 32 ÷ 8 = 4, 12 ÷ 4 = 3, and 18 ÷ 6 = 3: 4 × 3 × 3 = 36."
+            },
+            {
+              "option": "24",
+              "text": "That is one layer too few. 32 ÷ 8 = 4, 12 ÷ 4 = 3, and 18 ÷ 6 = 3: 4 × 3 × 3 = 36."
+            }
+          ],
+          "right": "36. 32 ÷ 8 = 4, 12 ÷ 4 = 3, and 18 ÷ 6 = 3: 4 × 3 × 3 = 36.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A swimming pool is 12 m long, 6 m wide, and 2 m deep. A pump fills it with 12 cubic meters of water each hour. How many hours does it take to fill the empty pool?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "132",
+              "text": "That subtracts one hour of water; divide. The pool holds 12 × 6 × 2 = 144. 144 ÷ 12 = 12."
+            },
+            {
+              "option": "13",
+              "text": "In 13 hours, 12 × 13 = 156 would run in, too much. The pool holds 12 × 6 × 2 = 144. 144 ÷ 12 = 12."
+            },
+            {
+              "option": "144",
+              "text": "That is the volume of the pool, not the time. The pool holds 12 × 6 × 2 = 144. 144 ÷ 12 = 12."
+            }
+          ],
+          "right": "12. The pool holds 12 × 6 × 2 = 144. 144 ÷ 12 = 12.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A cellar will be 5 m long, 5 m wide, and 2 m deep. Digging costs $17 for each cubic meter. How many dollars does the digging cost?",
+          "answer": "850",
+          "wrong": [
+            {
+              "option": "50",
+              "text": "That is the volume; multiply it by the price. Volume: 5 × 5 × 2 = 50. Cost: 50 × 17 = 850 dollars."
+            },
+            {
+              "option": "900",
+              "text": "That is a price of $18. Volume: 5 × 5 × 2 = 50. Cost: 50 × 17 = 850 dollars."
+            },
+            {
+              "option": "860",
+              "text": "That is 10 too much. Volume: 5 × 5 × 2 = 50. Cost: 50 × 17 = 850 dollars."
+            }
+          ],
+          "right": "850. Volume: 5 × 5 × 2 = 50. Cost: 50 × 17 = 850 dollars.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A jar with straight sides, 12 cm long, 5 cm wide, and 14 cm tall, is full of water. All the water is poured into an empty tank with a bottom 14 cm long and 12 cm wide. How deep is the water in the tank, in centimeters?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "That is only 168 × 4 = 672 cubic centimeters of water. The jar holds 12 × 5 × 14 = 840. The bottom of the tank is 14 × 12 = 168: 840 ÷ 168 = 5."
+            },
+            {
+              "option": "3",
+              "text": "That is 2 too little. The jar holds 12 × 5 × 14 = 840. The bottom of the tank is 14 × 12 = 168: 840 ÷ 168 = 5."
+            },
+            {
+              "option": "14",
+              "text": "That is how deep it was in the jar; the tank is wider. The jar holds 12 × 5 × 14 = 840. The bottom of the tank is 14 × 12 = 168: 840 ÷ 168 = 5."
+            }
+          ],
+          "right": "5. The jar holds 12 × 5 × 14 = 840. The bottom of the tank is 14 × 12 = 168: 840 ÷ 168 = 5.",
+          "shuffle": true
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "One step at a time",
+        "text": "Long stories need more than one step. The first step is often a volume: length times width times height. Then look at what the story does with it. Equal boxes: multiply. Water already in the tank: subtract. A pump that fills the same amount each hour: divide. A price for each cubic foot: multiply. To pack small boxes into a big one, find how many fit along each edge and multiply the three numbers. A stone under water pushes the water up: its volume is the bottom of the tank times the rise."
+      },
+      {
+        "heading": "Example",
+        "text": "A pool of 3,000 cubic feet that gets 100 each hour is full after 30 hours."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Tao has 4 gift boxes of the same size, each 8 in. long, 7 in. wide, and 6 in. tall. What is their total volume, in cubic inches?",
+            "answer": "1,344",
+            "wrong": [
+              {
+                "option": "1,680",
+                "text": "That is one gift box too many. One gift box: 8 × 7 × 6 = 336. 4 of them: 336 × 4 = 1,344."
+              },
+              {
+                "option": "1,354",
+                "text": "That is 10 too much. One gift box: 8 × 7 × 6 = 336. 4 of them: 336 × 4 = 1,344."
+              },
+              {
+                "option": "1,364",
+                "text": "That is 20 too much. One gift box: 8 × 7 × 6 = 336. 4 of them: 336 × 4 = 1,344."
+              }
+            ],
+            "right": "1,344. One gift box: 8 × 7 × 6 = 336. 4 of them: 336 × 4 = 1,344.",
+            "shuffle": true
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A fish tank is 21 in. long, 11 in. wide, and 18 in. tall, on the inside. Kai pours 1,750 cubic inches of water into the empty tank. How many more cubic inches of water fit in it?",
+            "answer": "2,408",
+            "wrong": [
+              {
+                "option": "1,750",
+                "text": "That is the water in it already. The tank holds 21 × 11 × 18 = 4,158. 4,158 − 1,750 = 2,408."
+              },
+              {
+                "option": "2,177",
+                "text": "That is one layer too few. The tank holds 21 × 11 × 18 = 4,158. 4,158 − 1,750 = 2,408."
+              },
+              {
+                "option": "2,398",
+                "text": "That is 10 too little. The tank holds 21 × 11 × 18 = 4,158. 4,158 − 1,750 = 2,408."
+              }
+            ],
+            "right": "2,408. The tank holds 21 × 11 × 18 = 4,158. 4,158 − 1,750 = 2,408.",
+            "shuffle": true
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A carton is 20 in. long, 16 in. wide, and 10 in. tall, on the inside. It is packed full with tea boxes, all lying the same way, each 4 in. long, 4 in. wide, and 2 in. tall. How many tea boxes are in it?",
+            "answer": "100",
+            "wrong": [
+              {
+                "option": "120",
+                "text": "That is one layer too many. 20 ÷ 4 = 5, 16 ÷ 4 = 4, and 10 ÷ 2 = 5: 5 × 4 × 5 = 100."
+              },
+              {
+                "option": "110",
+                "text": "That is 10 too much. 20 ÷ 4 = 5, 16 ÷ 4 = 4, and 10 ÷ 2 = 5: 5 × 4 × 5 = 100."
+              },
+              {
+                "option": "130",
+                "text": "That is 30 too much. 20 ÷ 4 = 5, 16 ÷ 4 = 4, and 10 ÷ 2 = 5: 5 × 4 × 5 = 100."
+              }
+            ],
+            "right": "100. 20 ÷ 4 = 5, 16 ÷ 4 = 4, and 10 ÷ 2 = 5: 5 × 4 × 5 = 100.",
+            "shuffle": true
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A swimming pool is 27 ft long, 12 ft wide, and 6 ft deep. A pump fills it with 81 cubic feet of water each hour. How many hours does it take to fill the empty pool?",
+            "answer": "24",
+            "wrong": [
+              {
+                "option": "23",
+                "text": "In 23 hours, only 81 × 23 = 1,863 run in. The pool holds 27 × 12 × 6 = 1,944. 1,944 ÷ 81 = 24."
+              },
+              {
+                "option": "22",
+                "text": "That is 2 too little. The pool holds 27 × 12 × 6 = 1,944. 1,944 ÷ 81 = 24."
+              },
+              {
+                "option": "1,863",
+                "text": "That subtracts one hour of water; divide. The pool holds 27 × 12 × 6 = 1,944. 1,944 ÷ 81 = 24."
+              }
+            ],
+            "right": "24. The pool holds 27 × 12 × 6 = 1,944. 1,944 ÷ 81 = 24.",
+            "shuffle": true
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A cellar will be 9 ft long, 7 ft wide, and 4 ft deep. Digging costs $5 for each cubic foot. How many dollars does the digging cost?",
+            "answer": "1,260",
+            "wrong": [
+              {
+                "option": "252",
+                "text": "That is the volume; multiply it by the price. Volume: 9 × 7 × 4 = 252. Cost: 252 × 5 = 1,260 dollars."
+              },
+              {
+                "option": "257",
+                "text": "That adds the price; multiply by it. Volume: 9 × 7 × 4 = 252. Cost: 252 × 5 = 1,260 dollars."
+              },
+              {
+                "option": "1,512",
+                "text": "That is a price of $6. Volume: 9 × 7 × 4 = 252. Cost: 252 × 5 = 1,260 dollars."
+              }
+            ],
+            "right": "1,260. Volume: 9 × 7 × 4 = 252. Cost: 252 × 5 = 1,260 dollars.",
+            "shuffle": true
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A jar with straight sides, 12 in. long, 8 in. wide, and 19 in. tall, is full of water. All the water is poured into an empty tank with a bottom 19 in. long and 12 in. wide. How deep is the water in the tank, in inches?",
+            "answer": "8",
+            "wrong": [
+              {
+                "option": "7",
+                "text": "That is only 228 × 7 = 1,596 cubic inches of water. The jar holds 12 × 8 × 19 = 1,824. The bottom of the tank is 19 × 12 = 228: 1,824 ÷ 228 = 8."
+              },
+              {
+                "option": "19",
+                "text": "That is how deep it was in the jar; the tank is wider. The jar holds 12 × 8 × 19 = 1,824. The bottom of the tank is 19 × 12 = 228: 1,824 ÷ 228 = 8."
+              },
+              {
+                "option": "96",
+                "text": "That divides by 19 only. The jar holds 12 × 8 × 19 = 1,824. The bottom of the tank is 19 × 12 = 228: 1,824 ÷ 228 = 8."
+              }
+            ],
+            "right": "8. The jar holds 12 × 8 × 19 = 1,824. The bottom of the tank is 19 × 12 = 228: 1,824 ÷ 228 = 8.",
+            "shuffle": true
+          }
+        ]
+      }
+    ]
+  }
+}

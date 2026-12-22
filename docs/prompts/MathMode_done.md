@@ -1585,6 +1585,21 @@
   frequency table with narrow columns, `src/render/art-data.ts`) is new, and `flplot` has `flat` (low, greater numbers,
   the unit beside the arrow) because long questions made the plot too small; seen at 390x844, 360x640 and 844x390. Fixed
   with it: an unused line in `test/g5/check02.ts` (Topic 2) made `tsc`, and so `npm run build`, fail.
+- **Grade 5 Topic 11 "Understand Volume Concepts" (M9, 22 Dec 2026), 9 chapters, 11.1.1 to 11.5.1** (owner's list, 5
+  lessons, none created). One file, `src/math/g5/t11.ts`; `test/g5/check11.ts` works every answer out again from the
+  cubes of the picture, the labels of the prisms or the story's numbers, checks that no column of cubes is hidden, and
+  checks every worked sum in the corrections. Grade 4 Topic 17 has one chapter on boxes, so Topic 11 goes on (Common Core
+  5.MD.C.3-5): a prism only started (its bottom layer and one column), hidden cubes, the same cubes in other layers;
+  irregular figures (layers, copies, cubes to fill a prism, corners or a tunnel taken out); expressions (layers and
+  slices, which is NOT the volume, what a part of one counts, a prism made taller or longer); base area × height, a
+  missing edge, the edge of a cube, times as long and as tall; compound figures of two or three prisms (whole length
+  given, a missing height, a hole); one-step stories (depth of water, area of the bottom, which edges fit a volume);
+  multi-step stories (packing, filling, cost, water that rises or is poured over); comparing boxes by volume and edges.
+  **Metric and US:** 11.2.2, 11.3.1, 11.4.1, 11.4.2 and 11.5.1 (centimeters, meters / inches, feet); the unit-cube
+  chapters have no standard units. Pictures: `prism` (labeled prisms and compound figures, `src/render/art-vol.ts`) is
+  new, and `build` has `mid` (bigger cubes in the middle of the card, only used here); seen at 390x844, 360x640 and
+  844x390, with question texts shortened so that the pictures stay readable. Answers are 4 or more wherever a question
+  has a number answer, so that three smaller wrong numbers above 0 always exist.
 - **Metric and US conversion of the older Topics: done (owner, 17 Dec 2026).** A search of every chapter for unit words
   and marks found that every Grade 2 and Grade 3 chapter with a measurement unit has its US version (Grade 2: 36 chapters,
   Grade 3: 45); Grade 4 was built with both (32). Kindergarten and Grade 1 use no standard units (cups of water, steps),
@@ -1593,7 +1608,7 @@
   recommendation, asked by the owner). `docs/prompts/MathMode_M9_G5.md` is the Grade 5 session card: token saving
   (one Topic per session, medium effort after Topic 1, reading by parts, tests split per Topic), better quality (more
   sentence forms, real contexts, more steps), the set-up around the sample chapter g5-1.1.3, and the prompt to paste.
-- **The next session:** Grade 5 Topic 11, from `docs/prompts/MathMode_M9_G5.md` (medium effort).
+- **The next session:** Grade 5 Topic 12, from `docs/prompts/MathMode_M9_G5.md` (medium effort).
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

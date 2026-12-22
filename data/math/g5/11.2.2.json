@@ -1,0 +1,373 @@
+{
+  "id": "g5-11.2.2",
+  "number": "11.2.2",
+  "name": "Volume of cubes and rectangular prisms",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two ways to the volume",
+      "text": "The volume of a rectangular prism is length times width times height. Length times width is the area of the base, so the volume is also the area of the base times the height. In a cube all edges are equal: use the same number as a factor 3 times. Volume is measured in cubic units, such as cubic centimeters or cubic meters. To find a missing edge, divide the volume by the other two edges. If a prism gets twice as long and nothing else changes, its volume is twice as great."
+    },
+    {
+      "heading": "Example",
+      "text": "A prism 20 cm long, 20 cm wide, and 30 cm tall has a volume of 12,000 cubic centimeters."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The edges of a rectangular prism are labeled. How many cubic centimeters is its volume?",
+          "answer": "1,200",
+          "wrong": [
+            {
+              "option": "33",
+              "text": "That adds the three edges; multiply them. Length × width × height: 15 × 10 × 8 = 1,200."
+            },
+            {
+              "option": "150",
+              "text": "That is only the area of the base. Length × width × height: 15 × 10 × 8 = 1,200."
+            },
+            {
+              "option": "200",
+              "text": "That adds the length and the width; multiply them. Length × width × height: 15 × 10 × 8 = 1,200."
+            }
+          ],
+          "right": "1,200. Length × width × height: 15 × 10 × 8 = 1,200.",
+          "shuffle": true,
+          "pic": {
+            "kind": "prism",
+            "cols": [
+              [
+                15,
+                8
+              ]
+            ],
+            "w": 10,
+            "u": "cm"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "This is a cube. What is its volume, in cubic centimeters?",
+          "answer": "343",
+          "wrong": [
+            {
+              "option": "21",
+              "text": "That adds the edges; multiply 7 × 7 × 7. 7 × 7 × 7 = 343."
+            },
+            {
+              "option": "49",
+              "text": "That is the area of one face. 7 × 7 × 7 = 343."
+            },
+            {
+              "option": "294",
+              "text": "That is the area of all 6 faces. 7 × 7 × 7 = 343."
+            }
+          ],
+          "right": "343. 7 × 7 × 7 = 343.",
+          "shuffle": true,
+          "pic": {
+            "kind": "prism",
+            "cols": [
+              [
+                7,
+                7
+              ]
+            ],
+            "w": 7,
+            "u": "cm"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The base of a rectangular prism has an area of 60 square meters. The prism is 6 meters tall. What is its volume, in cubic meters?",
+          "answer": "360",
+          "wrong": [
+            {
+              "option": "66",
+              "text": "That adds; multiply the area of the base by the height. Area of the base × height: 60 × 6 = 360."
+            },
+            {
+              "option": "300",
+              "text": "That is one layer too few. Area of the base × height: 60 × 6 = 360."
+            },
+            {
+              "option": "350",
+              "text": "That is 10 too little. Area of the base × height: 60 × 6 = 360."
+            }
+          ],
+          "right": "360. Area of the base × height: 60 × 6 = 360.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The volume of this prism is 1,800 cubic centimeters. What is its width, in centimeters?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "120",
+              "text": "That divides by 15 only; divide by 12 too. 15 × 12 = 180, and 1,800 ÷ 180 = 10."
+            },
+            {
+              "option": "150",
+              "text": "That divides by 12 only; divide by 15 too. 15 × 12 = 180, and 1,800 ÷ 180 = 10."
+            },
+            {
+              "option": "1,620",
+              "text": "That subtracts; divide. 15 × 12 = 180, and 1,800 ÷ 180 = 10."
+            }
+          ],
+          "right": "10. 15 × 12 = 180, and 1,800 ÷ 180 = 10.",
+          "shuffle": true,
+          "pic": {
+            "kind": "prism",
+            "cols": [
+              [
+                15,
+                12
+              ]
+            ],
+            "w": 10,
+            "u": "cm",
+            "ask": "w"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A cube has a volume of 216 cubic meters. How long is each edge, in meters?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 × 5 × 5 = 125, too little. 6 × 6 × 6 = 216."
+            },
+            {
+              "option": "4",
+              "text": "That is 2 too little. 6 × 6 × 6 = 216."
+            },
+            {
+              "option": "72",
+              "text": "That divides by 3; look for a number used as a factor 3 times. 6 × 6 × 6 = 216."
+            }
+          ],
+          "right": "6. 6 × 6 × 6 = 216.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A prism has a volume of 30 cubic centimeters. A second prism is twice as wide and 4 times as tall, but just as long. What is its volume, in cubic centimeters?",
+          "answer": "240",
+          "wrong": [
+            {
+              "option": "180",
+              "text": "That adds 2 and 4; multiply by 2, then by 4. Twice as wide and 4 times as tall: 30 × 2 × 4 = 240."
+            },
+            {
+              "option": "480",
+              "text": "That is twice the volume of the second prism. Twice as wide and 4 times as tall: 30 × 2 × 4 = 240."
+            },
+            {
+              "option": "250",
+              "text": "That is 10 too much. Twice as wide and 4 times as tall: 30 × 2 × 4 = 240."
+            }
+          ],
+          "right": "240. Twice as wide and 4 times as tall: 30 × 2 × 4 = 240.",
+          "shuffle": true
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Two ways to the volume",
+        "text": "The volume of a rectangular prism is length times width times height. Length times width is the area of the base, so the volume is also the area of the base times the height. In a cube all edges are equal: use the same number as a factor 3 times. Volume is measured in cubic units, such as cubic inches or cubic feet. To find a missing edge, divide the volume by the other two edges. If a prism gets twice as long and nothing else changes, its volume is twice as great."
+      },
+      {
+        "heading": "Example",
+        "text": "A prism 20 in. long, 20 in. wide, and 30 in. tall has a volume of 12,000 cubic inches."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The edges of a rectangular prism are labeled. How many cubic inches is its volume?",
+            "answer": "504",
+            "wrong": [
+              {
+                "option": "588",
+                "text": "That is one layer too many. Length × width × height: 12 × 7 × 6 = 504."
+              },
+              {
+                "option": "514",
+                "text": "That is 10 too much. Length × width × height: 12 × 7 × 6 = 504."
+              },
+              {
+                "option": "524",
+                "text": "That is 20 too much. Length × width × height: 12 × 7 × 6 = 504."
+              }
+            ],
+            "right": "504. Length × width × height: 12 × 7 × 6 = 504.",
+            "shuffle": true,
+            "pic": {
+              "kind": "prism",
+              "cols": [
+                [
+                  12,
+                  6
+                ]
+              ],
+              "w": 7,
+              "u": "in."
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "All the edges of this cube are 6 feet long. What is its volume, in cubic feet?",
+            "answer": "216",
+            "wrong": [
+              {
+                "option": "226",
+                "text": "That is 10 too much. 6 × 6 × 6 = 216."
+              },
+              {
+                "option": "236",
+                "text": "That is 20 too much. 6 × 6 × 6 = 216."
+              },
+              {
+                "option": "246",
+                "text": "That is 30 too much. 6 × 6 × 6 = 216."
+              }
+            ],
+            "right": "216. 6 × 6 × 6 = 216.",
+            "shuffle": true,
+            "pic": {
+              "kind": "prism",
+              "cols": [
+                [
+                  6,
+                  6
+                ]
+              ],
+              "w": 6,
+              "u": "ft"
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The base of a rectangular prism has an area of 19 square inches. The prism is 10 inches tall. What is its volume, in cubic inches?",
+            "answer": "190",
+            "wrong": [
+              {
+                "option": "29",
+                "text": "That adds; multiply the area of the base by the height. Area of the base × height: 19 × 10 = 190."
+              },
+              {
+                "option": "171",
+                "text": "That is one layer too few. Area of the base × height: 19 × 10 = 190."
+              },
+              {
+                "option": "180",
+                "text": "That is 10 too little. Area of the base × height: 19 × 10 = 190."
+              }
+            ],
+            "right": "190. Area of the base × height: 19 × 10 = 190.",
+            "shuffle": true
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The volume of this prism is 160 cubic inches. What is its length, in inches?",
+            "answer": "8",
+            "wrong": [
+              {
+                "option": "7",
+                "text": "4 × 5 × 7 = 140, too little. 4 × 5 = 20, and 160 ÷ 20 = 8."
+              },
+              {
+                "option": "40",
+                "text": "That divides by 4 only; divide by 5 too. 4 × 5 = 20, and 160 ÷ 20 = 8."
+              },
+              {
+                "option": "32",
+                "text": "That divides by 5 only; divide by 4 too. 4 × 5 = 20, and 160 ÷ 20 = 8."
+              }
+            ],
+            "right": "8. 4 × 5 = 20, and 160 ÷ 20 = 8.",
+            "shuffle": true,
+            "pic": {
+              "kind": "prism",
+              "cols": [
+                [
+                  8,
+                  5
+                ]
+              ],
+              "w": 4,
+              "u": "in.",
+              "ask": "l"
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The base of a prism is a square with sides of 12 inches. The volume of the prism is 1,584 cubic inches. How tall is it, in inches?",
+            "answer": "11",
+            "wrong": [
+              {
+                "option": "10",
+                "text": "12 × 12 × 10 = 1,440, too little. The base is 12 × 12 = 144, and 1,584 ÷ 144 = 11."
+              },
+              {
+                "option": "9",
+                "text": "That is 2 too little. The base is 12 × 12 = 144, and 1,584 ÷ 144 = 11."
+              },
+              {
+                "option": "8",
+                "text": "That is 3 too little. The base is 12 × 12 = 144, and 1,584 ÷ 144 = 11."
+              }
+            ],
+            "right": "11. The base is 12 × 12 = 144, and 1,584 ÷ 144 = 11.",
+            "shuffle": true
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A prism has a volume of 80 cubic inches. A second prism is twice as wide and 4 times as tall, but just as long. What is its volume, in cubic inches?",
+            "answer": "640",
+            "wrong": [
+              {
+                "option": "1,280",
+                "text": "That is twice the volume of the second prism. Twice as wide and 4 times as tall: 80 × 2 × 4 = 640."
+              },
+              {
+                "option": "650",
+                "text": "That is 10 too much. Twice as wide and 4 times as tall: 80 × 2 × 4 = 640."
+              },
+              {
+                "option": "660",
+                "text": "That is 20 too much. Twice as wide and 4 times as tall: 80 × 2 × 4 = 640."
+              }
+            ],
+            "right": "640. Twice as wide and 4 times as tall: 80 × 2 × 4 = 640.",
+            "shuffle": true
+          }
+        ]
+      }
+    ]
+  }
+}
