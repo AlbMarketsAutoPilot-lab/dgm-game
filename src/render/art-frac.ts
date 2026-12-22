@@ -152,6 +152,26 @@ export function dgrid(n: 10 | 100, ks: number[], labs?: string[], c = 0, k2?: nu
   const label = `${one ? "A square" : `${ks.length} squares of the same size`}, each cut into ${part}: ${ks.map((k, g) => `${labs ? `${labs[g]}, ` : ""}${k} shaded${k2?.[g] ? ` and ${k2[g]} more in orange` : ""}${x?.[g] ? ` (${x[g]} of them crossed out)` : ""}`).join("; ")}.`;
   return svg(W, H, label, s);
 }
+/** Decimal times decimal on grids (Grade 5 Topic 4): squares of the same size, each one whole cut into 100 small squares
+ * (10 by 10). `a` tenths across: whole squares of 10 columns, then the rest of the columns on the next square, in blue;
+ * `b` tenths down: rows from the top of every square, in yellow; where both are shaded, in green, is a × b in
+ * hundredths. */
+export function mgrid(a: number, b: number): string {
+  const n = Math.max(1, Math.ceil(a / 10)), S0 = n === 1 ? 160 : n === 2 ? 140 : 116, gap = 18, x0 = 12, y0 = 12, W = x0 * 2 + n * S0 + (n - 1) * gap, H = y0 * 2 + S0, u = S0 / 10;
+  const BLUE = "#9fc0ee", YEL = "#f5e08c", GRN = "#5fae4c";
+  let s = card(W, H);
+  for (let g = 0; g < n; g++) {
+    const gx = x0 + g * (S0 + gap), cols = Math.min(10, a - 10 * g);
+    for (let c = 0; c < 10; c++) for (let r = 0; r < 10; r++) {
+      const A = c < cols, B = r < b, fill = A && B ? GRN : A ? BLUE : B ? YEL : "#ffffff";
+      s += `<rect x="${f2(gx + c * u)}" y="${f2(y0 + r * u)}" width="${f2(u)}" height="${f2(u)}" fill="${fill}" stroke="#8a7a90" stroke-width=".8"/>`;
+    }
+    if (cols > 0 && b > 0) s += `<rect x="${gx}" y="${y0}" width="${f2(cols * u)}" height="${f2(b * u)}" fill="none" stroke="${INK}" stroke-width="2.6"/>`;
+    s += `<rect x="${gx}" y="${y0}" width="${S0}" height="${S0}" fill="none" ${S2}/>`;
+  }
+  const label = `${n === 1 ? "A square" : `${n} squares of the same size`}, each cut into 100 equal small squares: ${a} columns shaded blue${n > 1 ? " across the squares" : ""}, ${b} rows shaded yellow${n > 1 ? " on each square" : ""}, and where they overlap, ${a * b} small squares, green.`;
+  return svg(W, H, label, s);
+}
 /** A decimal number line from a to b (in hundredths: 230 is 2.3), a tick every `by` hundredths (at most 20 spaces);
  * the numbers in `labs` written under their ticks (the two ends when left out), letters over ticks (`pts`), a red dot
  * (`dot`), a red question mark under a tick (`ask`). Wholes have the tallest ticks, tenths the middle ones. With `th`

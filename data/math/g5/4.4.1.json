@@ -1,0 +1,149 @@
+{
+  "id": "g5-4.4.1",
+  "number": "4.4.1",
+  "name": "Multiply a decimal by a one-digit whole number",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "A decimal times a one-digit number",
+      "text": "Multiply as if there were no point, then count decimal places. For 7 times 6.374, 7 times 6,374 is 44,618, and 6.374 has 3 decimal places, so the product is 44.618. Regroup as with whole numbers: add the regrouped digit after multiplying the next place. An estimate checks the point: 7 times 6.374 is about 7 times 6, 42. A missing digit is found by trying the digits that make the product true."
+    },
+    {
+      "heading": "Example",
+      "text": "8 times 72.65: 8 times 7,265 is 58,120; 2 places give 581.2."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 9 × 8.7?",
+          "answer": "78.3",
+          "wrong": [
+            {
+              "option": "72.3",
+              "text": "That forgets to add the regrouped digits. 9 × 87 = 783, and the factors have 1 decimal place in all: 9 × 8.7 = 78.3."
+            },
+            {
+              "option": "7.83",
+              "text": "The decimal point is one place too far to the left. 9 × 87 = 783, and the factors have 1 decimal place in all: 9 × 8.7 = 78.3."
+            },
+            {
+              "option": "126.3",
+              "text": "That adds a regrouped digit before multiplying. 9 × 87 = 783, and the factors have 1 decimal place in all: 9 × 8.7 = 78.3."
+            }
+          ],
+          "right": "78.3. 9 × 87 = 783, and the factors have 1 decimal place in all: 9 × 8.7 = 78.3."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 3 × 6.85?",
+          "answer": "20.55",
+          "wrong": [
+            {
+              "option": "18.45",
+              "text": "That forgets to add the regrouped digits. 3 × 685 = 2,055, and the factors have 2 decimal places in all: 3 × 6.85 = 20.55."
+            },
+            {
+              "option": "2.055",
+              "text": "The decimal point is one place too far to the left. 3 × 685 = 2,055, and the factors have 2 decimal places in all: 3 × 6.85 = 20.55."
+            },
+            {
+              "option": "24.75",
+              "text": "That adds a regrouped digit before multiplying. 3 × 685 = 2,055, and the factors have 2 decimal places in all: 3 × 6.85 = 20.55."
+            }
+          ],
+          "right": "20.55. 3 × 685 = 2,055, and the factors have 2 decimal places in all: 3 × 6.85 = 20.55."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Multiply: 0.731 × 5. What is the product?",
+          "answer": "3.655",
+          "wrong": [
+            {
+              "option": "3.555",
+              "text": "That forgets to add the regrouped digits. 5 × 731 = 3,655, and the factors have 3 decimal places in all: 5 × 0.731 = 3.655."
+            },
+            {
+              "option": "4.055",
+              "text": "That adds a regrouped digit before multiplying. 5 × 731 = 3,655, and the factors have 3 decimal places in all: 5 × 0.731 = 3.655."
+            },
+            {
+              "option": "36.55",
+              "text": "The decimal point is one place too far to the right. 5 × 731 = 3,655, and the factors have 3 decimal places in all: 5 × 0.731 = 3.655."
+            }
+          ],
+          "right": "3.655. 5 × 731 = 3,655, and the factors have 3 decimal places in all: 5 × 0.731 = 3.655."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the missing digit: 7 × 4.□4 = 29.68",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "With 1, the product is 28.98, not 29.68. 7 × 4.24 = 29.68."
+            },
+            {
+              "option": "5",
+              "text": "With 5, the product is 31.78, not 29.68. 7 × 4.24 = 29.68."
+            },
+            {
+              "option": "0",
+              "text": "With 0, the product is 28.28, not 29.68. 7 × 4.24 = 29.68."
+            }
+          ],
+          "right": "2. 7 × 4.24 = 29.68."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana worked out 6 × 5.43 and got 48.08. Which is true?",
+          "answer": "A regrouped digit was added before multiplying",
+          "wrong": [
+            {
+              "option": "It is right",
+              "text": "It is not right. 6 × 543 = 3,258, and the factors have 2 decimal places in all: 6 × 5.43 = 32.58."
+            },
+            {
+              "option": "The regrouped digits were not added",
+              "text": "That mistake would give 30.48. 6 × 543 = 3,258, and the factors have 2 decimal places in all: 6 × 5.43 = 32.58."
+            },
+            {
+              "option": "The decimal point is in the wrong place",
+              "text": "That mistake would give 325.8. 6 × 543 = 3,258, and the factors have 2 decimal places in all: 6 × 5.43 = 32.58."
+            }
+          ],
+          "right": "A regrouped digit was added before multiplying. 6 × 543 = 3,258, and the factors have 2 decimal places in all: 6 × 5.43 = 32.58."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Multiply: 34.41 × 8. What is the product?",
+          "answer": "275.28",
+          "wrong": [
+            {
+              "option": "242.28",
+              "text": "That forgets to add the regrouped digits. 8 × 3,441 = 27,528, and the factors have 2 decimal places in all: 8 × 34.41 = 275.28."
+            },
+            {
+              "option": "27.528",
+              "text": "The decimal point is one place too far to the left. 8 × 3,441 = 27,528, and the factors have 2 decimal places in all: 8 × 34.41 = 275.28."
+            },
+            {
+              "option": "646.28",
+              "text": "That adds a regrouped digit before multiplying. 8 × 3,441 = 27,528, and the factors have 2 decimal places in all: 8 × 34.41 = 275.28."
+            }
+          ],
+          "right": "275.28. 8 × 3,441 = 27,528, and the factors have 2 decimal places in all: 8 × 34.41 = 275.28."
+        }
+      ]
+    }
+  ]
+}

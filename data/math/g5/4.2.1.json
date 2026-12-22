@@ -1,0 +1,152 @@
+{
+  "id": "g5-4.2.1",
+  "number": "4.2.1",
+  "name": "Estimate products of whole numbers and decimals",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Estimate products",
+      "text": "To estimate a product of a whole number and a decimal, round the decimal to the nearest whole number, and round a two-digit number to the nearest ten. 9 times 6.7 is about 9 times 7, which is 63. 63 times 8.2 is about 60 times 8, 480. A product is between the products of the whole numbers around the decimal: 9 times 6.7 is between 54 and 63. If both factors are rounded up, the estimate is more than the exact product; if both are rounded down, it is less. An estimate also shows where the point goes."
+    },
+    {
+      "heading": "Example",
+      "text": "A $6.85 shirt, 4 of them: about 4 times $7, which is $28."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Estimate 3 × 4.3 by rounding 4.3 to the nearest whole number. What is the estimate?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "That adds instead of multiplying. 4.3 rounds to 4, and 3 × 4 = 12."
+            },
+            {
+              "option": "9",
+              "text": "That is 3 too little. 4.3 rounds to 4, and 3 × 4 = 12."
+            },
+            {
+              "option": "15",
+              "text": "That rounds 4.3 the wrong way: it rounds to 4. 4.3 rounds to 4, and 3 × 4 = 12."
+            }
+          ],
+          "right": "12. 4.3 rounds to 4, and 3 × 4 = 12.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Estimate 26 × 4.6: round 26 to the nearest ten and 4.6 to the nearest whole number. What is the estimate?",
+          "answer": "150",
+          "wrong": [
+            {
+              "option": "120",
+              "text": "That rounds 4.6 the wrong way. 26 rounds to 30 and 4.6 to 5: 30 × 5 = 150."
+            },
+            {
+              "option": "160",
+              "text": "That is 10 too much. 26 rounds to 30 and 4.6 to 5: 30 × 5 = 150."
+            },
+            {
+              "option": "170",
+              "text": "That is 20 too much. 26 rounds to 30 and 4.6 to 5: 30 × 5 = 150."
+            }
+          ],
+          "right": "150. 26 rounds to 30 and 4.6 to 5: 30 × 5 = 150.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei buys 8 movie tickets at $5.75 each. Round the price to the nearest dollar: about how much does Mei spend?",
+          "answer": "$48",
+          "wrong": [
+            {
+              "option": "$40",
+              "text": "That rounds $5.75 the wrong way: it rounds to $6. $5.75 rounds to $6, and 8 × $6 = $48."
+            },
+            {
+              "option": "$14",
+              "text": "That adds instead of multiplying. $5.75 rounds to $6, and 8 × $6 = $48."
+            },
+            {
+              "option": "$32",
+              "text": "That is 16 too little. $5.75 rounds to $6, and 8 × $6 = $48."
+            }
+          ],
+          "right": "$48. $5.75 rounds to $6, and 8 × $6 = $48.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Between which two numbers is 9 × 5.8?",
+          "answer": "45 and 54",
+          "wrong": [
+            {
+              "option": "36 and 45",
+              "text": "9 × 4 and 9 × 5 are both too small. 5.8 is between 5 and 6, so 9 × 5.8 is between 9 × 5 = 45 and 9 × 6 = 54."
+            },
+            {
+              "option": "5 and 6",
+              "text": "Those are the whole numbers around 5.8, not around the product. 5.8 is between 5 and 6, so 9 × 5.8 is between 9 × 5 = 45 and 9 × 6 = 54."
+            },
+            {
+              "option": "54 and 63",
+              "text": "9 × 6 and 9 × 7 are both too big. 5.8 is between 5 and 6, so 9 × 5.8 is between 9 × 5 = 45 and 9 × 6 = 54."
+            }
+          ],
+          "right": "45 and 54. 5.8 is between 5 and 6, so 9 × 5.8 is between 9 × 5 = 45 and 9 × 6 = 54."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea estimates 17 × 9.8 as 20 × 10. Is the estimate more or less than the exact product?",
+          "answer": "More: both factors were rounded up",
+          "wrong": [
+            {
+              "option": "Less: both factors were rounded down",
+              "text": "Look at which way each factor was rounded. 17 was rounded up to 20 and 9.8 up to 10, so the estimate 200 is more than the product."
+            },
+            {
+              "option": "More: both factors were rounded down",
+              "text": "The reason is wrong. 17 was rounded up to 20 and 9.8 up to 10, so the estimate 200 is more than the product."
+            },
+            {
+              "option": "Less: both factors were rounded up",
+              "text": "Look at which way each factor was rounded. 17 was rounded up to 20 and 9.8 up to 10, so the estimate 200 is more than the product."
+            }
+          ],
+          "right": "More: both factors were rounded up. 17 was rounded up to 20 and 9.8 up to 10, so the estimate 200 is more than the product."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Estimate first: which product is reasonable for 1.23 × 67?",
+          "answer": "82.41",
+          "wrong": [
+            {
+              "option": "8.241",
+              "text": "That is about 10 times too small: the estimate is 70. 67 × 1.23 is about 70 × 1 = 70, and 82.41 is close to it."
+            },
+            {
+              "option": "824.1",
+              "text": "That is about 10 times too great: the estimate is 70. 67 × 1.23 is about 70 × 1 = 70, and 82.41 is close to it."
+            },
+            {
+              "option": "8,241",
+              "text": "That is about 100 times too great: the estimate is 70. 67 × 1.23 is about 70 × 1 = 70, and 82.41 is close to it."
+            }
+          ],
+          "right": "82.41. 67 × 1.23 is about 70 × 1 = 70, and 82.41 is close to it."
+        }
+      ]
+    }
+  ]
+}

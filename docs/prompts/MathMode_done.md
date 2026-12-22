@@ -1462,6 +1462,28 @@
   rounding the wrong way, a step left out. No measurement units (counts and money), so no Metric and US versions. No
   new picture kind (Grade 4's split area model), so no screenshots. Introductions write the operations in words; no
   whole number of 100 or more in an introduction is an answer (`banW`).
+- **Grade 5 Topic 4 "Use Models and Strategies to Multiply Decimals" (M9, 22 Dec 2026), 19 chapters, 4.1.1 to 4.9.2**
+  (owner's list, 9 lessons; the "Also consider" items 4.3.2, 4.4.4 and 4.8.2 are chapters; none created). One file,
+  `src/math/g5/t04.ts`, 114 generators; decimals are kept as [digits, places], so every product is exact. `checkT4` in
+  `test/g5/check04.ts` works every answer out again from the question's expressions, blanks, boxes, mistakes, estimates,
+  stories and pictures. Grade 4 multiplies no decimal, so it goes past Grade 4 and Grade 5 Topic 1 (Common Core
+  5.NBT.A.2, 5.NBT.B.7, on to thousandths): decimals times 10, 100, 1,000 and 10ⁿ (10³ is not 10 × 3, zeros written
+  after the digits, which mistake, a missing factor or power, two products added), estimates (rounding to wholes and
+  tens, between which two products, more or less than the exact product, which product is reasonable), decimal squares
+  and blocks (groups of hundredths, tenths read as wholes, how many groups), area models read backward (a hidden part,
+  a hidden top, a wrong part; a two-digit number times a decimal, then two decimals), the standard algorithm with one-,
+  two- and three-digit factors (a missing digit, which mistake: regrouping, the tens row's zero, one row, the point),
+  the Distributive Property (split, compensate, three parts), grids (tenths times tenths, the green overlap, a factor
+  greater than 1 on two squares), two decimals to hundredths and thousandths (cross parts left out, places counted, the
+  Associative Property with friendly pairs), where the point goes (from a whole-number product, by an estimate, greater
+  or less than a factor), money (cents regrouped into dollars) and word problems (one and more steps, times as many,
+  how much more, change, savings, packs, hours and pay, a budget). 4.4.3 has distance, weight and liquid volume: Metric
+  (kilometers, kilograms, liters) and US (miles, pounds, gallons), each with its own numbers; the rest is money, hours
+  and counts. Mistakes in decimal answers are placed on both sides of the answer as `numQ` does (rule 11); estimate
+  questions keep only their far-off mistakes. New picture kind `mgrid` (`src/render/art-frac.ts`): squares of 100,
+  `a` tenths across in blue, `b` tenths down in yellow, the overlap green and outlined; seen at 390x844, 360x640 and
+  844x390. One estimate sentence was reworded because Grade 4 had the same one (`repeatsBelow`). Introductions write
+  the operations in words; no decimal and no whole number of 100 or more in an introduction is an answer.
 - **Metric and US conversion of the older Topics: done (owner, 17 Dec 2026).** A search of every chapter for unit words
   and marks found that every Grade 2 and Grade 3 chapter with a measurement unit has its US version (Grade 2: 36 chapters,
   Grade 3: 45); Grade 4 was built with both (32). Kindergarten and Grade 1 use no standard units (cups of water, steps),
@@ -1470,7 +1492,7 @@
   recommendation, asked by the owner). `docs/prompts/MathMode_M9_G5.md` is the Grade 5 session card: token saving
   (one Topic per session, medium effort after Topic 1, reading by parts, tests split per Topic), better quality (more
   sentence forms, real contexts, more steps), the set-up around the sample chapter g5-1.1.3, and the prompt to paste.
-- **The next session:** Grade 5 Topic 3, from `docs/prompts/MathMode_M9_G5.md` (medium effort).
+- **The next session:** Grade 5 Topic 5, from `docs/prompts/MathMode_M9_G5.md` (medium effort).
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

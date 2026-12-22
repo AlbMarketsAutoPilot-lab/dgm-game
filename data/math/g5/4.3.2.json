@@ -1,0 +1,245 @@
+{
+  "id": "g5-4.3.2",
+  "number": "4.3.2",
+  "name": "Multiply a decimal by a two-digit whole number using area models",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Area models with decimals",
+      "text": "An area model splits the factors. For 56 times 3.4, put 50 and 6 at the side and 3 and 0.4 on top. The four parts are 50 times 3, 150; 50 times 0.4, 20; 6 times 3, 18; and 6 times 0.4, 2.4. Their sum is the product: 190.4. A tenths part times a whole number is tenths: 6 times 0.4 is 24 tenths, 2.4. A number missing on top is a part divided by the number at the side. To check a model, multiply each side number by each top number."
+    },
+    {
+      "heading": "Example",
+      "text": "58 times 0.67: 30, 3.5, 4.8 and 0.56 make 38.86."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Add the parts of the area model for 23 × 8.7. What is the product?",
+          "answer": "200.1",
+          "wrong": [
+            {
+              "option": "2,001",
+              "text": "The decimal point is one place too far to the right. 160 + 14 + 24 + 2.1 = 200.1."
+            },
+            {
+              "option": "200.2",
+              "text": "That is 0.1 too much. 160 + 14 + 24 + 2.1 = 200.1."
+            },
+            {
+              "option": "200.3",
+              "text": "That is 0.2 too much. 160 + 14 + 24 + 2.1 = 200.1."
+            }
+          ],
+          "right": "200.1. 160 + 14 + 24 + 2.1 = 200.1.",
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              8,
+              0.7
+            ],
+            "side": 23,
+            "show": [
+              160,
+              14,
+              24,
+              2.1
+            ],
+            "wide": true,
+            "left": [
+              20,
+              3
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What number belongs in the part with the question mark of this area model for 35 × 0.23?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "The decimal point is one place too far to the right. 5 × 0.2 = 1."
+            },
+            {
+              "option": "5.2",
+              "text": "That adds the side and the top; multiply them. 5 × 0.2 = 1."
+            },
+            {
+              "option": "2",
+              "text": "That is 1 too much. 5 × 0.2 = 1."
+            }
+          ],
+          "right": "1. 5 × 0.2 = 1.",
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              0.2,
+              0.03
+            ],
+            "side": 35,
+            "show": [
+              6,
+              0.9,
+              null,
+              0.15
+            ],
+            "wide": true,
+            "left": [
+              30,
+              5
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "This area model is for which multiplication?",
+          "answer": "35 × 0.96",
+          "wrong": [
+            {
+              "option": "35 × 0.096",
+              "text": "The top numbers add to 0.96. The side is 30 + 5 = 35 and the top is 0.9 + 0.06 = 0.96."
+            },
+            {
+              "option": "35 × 0.9",
+              "text": "That leaves out 0.06 on top. The side is 30 + 5 = 35 and the top is 0.9 + 0.06 = 0.96."
+            },
+            {
+              "option": "30 × 0.96",
+              "text": "That uses only 30 at the side. The side is 30 + 5 = 35 and the top is 0.9 + 0.06 = 0.96."
+            }
+          ],
+          "right": "35 × 0.96. The side is 30 + 5 = 35 and the top is 0.9 + 0.06 = 0.96.",
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              0.9,
+              0.06
+            ],
+            "side": 35,
+            "show": [
+              27,
+              1.8,
+              4.5,
+              0.3
+            ],
+            "wide": true,
+            "left": [
+              30,
+              5
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "One number on top of the area model is hidden. What is it?",
+          "answer": "0.08",
+          "wrong": [
+            {
+              "option": "0.008",
+              "text": "The decimal point is one place too far to the left. 30 × ___ = 2.4, and 30 × 0.08 = 2.4."
+            },
+            {
+              "option": "0.07",
+              "text": "That is 0.01 too little. 30 × ___ = 2.4, and 30 × 0.08 = 2.4."
+            },
+            {
+              "option": "0.06",
+              "text": "That is 0.02 too little. 30 × ___ = 2.4, and 30 × 0.08 = 2.4."
+            }
+          ],
+          "right": "0.08. 30 × ___ = 2.4, and 30 × 0.08 = 2.4.",
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              0.6,
+              0.08
+            ],
+            "side": 39,
+            "show": [
+              18,
+              2.4,
+              5.4,
+              0.72
+            ],
+            "wide": true,
+            "left": [
+              30,
+              9
+            ],
+            "askTop": 1
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "One part of the area model for 38 × 0.69 is wrong. Which one?",
+          "answer": "0.48",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "18 is right. 8 × 0.6 = 4.8, not 0.48."
+            },
+            {
+              "option": "2.7",
+              "text": "2.7 is right. 8 × 0.6 = 4.8, not 0.48."
+            },
+            {
+              "option": "0.72",
+              "text": "0.72 is right. 8 × 0.6 = 4.8, not 0.48."
+            }
+          ],
+          "right": "0.48. 8 × 0.6 = 4.8, not 0.48.",
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              0.6,
+              0.09
+            ],
+            "side": 38,
+            "show": [
+              18,
+              2.7,
+              0.48,
+              0.72
+            ],
+            "wide": true,
+            "left": [
+              30,
+              8
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Use partial products: what is 43 × 6.5?",
+          "answer": "279.5",
+          "wrong": [
+            {
+              "option": "45.5",
+              "text": "The tens row needs its zero. 40 × 6.5 = 260 and 3 × 6.5 = 19.5; they add to 279.5."
+            },
+            {
+              "option": "2,795",
+              "text": "The decimal point is one place too far to the right. 40 × 6.5 = 260 and 3 × 6.5 = 19.5; they add to 279.5."
+            },
+            {
+              "option": "279.6",
+              "text": "That is 0.1 too much. 40 × 6.5 = 260 and 3 × 6.5 = 19.5; they add to 279.5."
+            }
+          ],
+          "right": "279.5. 40 × 6.5 = 260 and 3 × 6.5 = 19.5; they add to 279.5."
+        }
+      ]
+    }
+  ]
+}

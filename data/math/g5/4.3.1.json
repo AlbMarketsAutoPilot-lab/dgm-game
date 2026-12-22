@@ -1,0 +1,179 @@
+{
+  "id": "g5-4.3.1",
+  "number": "4.3.1",
+  "name": "Multiply a decimal by a one-digit whole number using blocks",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multiply with blocks",
+      "text": "Blocks show decimals: a flat is one whole, a rod is one tenth and a small cube is one hundredth. 5 times 0.38 is 5 groups of 3 rods and 8 small cubes: 15 rods and 40 small cubes. Regroup: 40 hundredths are 4 tenths, so there are 19 tenths, which is 1 whole and 9 tenths, 1.9. On decimal squares, each square is one whole: shade the decimal on each of 5 squares and count. 15 tenths are 1.5, not 15. To find how many groups, count how many times the decimal fits."
+    },
+    {
+      "heading": "Example",
+      "text": "7 groups of 0.15 are 7 tenths and 35 hundredths, so 1.05."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each square is one whole, and each shows 0.24. What is 3 × 0.24?",
+          "answer": "0.72",
+          "wrong": [
+            {
+              "option": "0.62",
+              "text": "That forgets to add the regrouped digits. 3 groups of 0.24: 3 × 24 = 72, and the factors have 2 decimal places in all: 3 × 0.24 = 0.72."
+            },
+            {
+              "option": "0.072",
+              "text": "The decimal point is one place too far to the left. 3 groups of 0.24: 3 × 24 = 72, and the factors have 2 decimal places in all: 3 × 0.24 = 0.72."
+            },
+            {
+              "option": "0.71",
+              "text": "That is 0.01 too little. 3 groups of 0.24: 3 × 24 = 72, and the factors have 2 decimal places in all: 3 × 0.24 = 0.72."
+            }
+          ],
+          "right": "0.72. 3 groups of 0.24: 3 × 24 = 72, and the factors have 2 decimal places in all: 3 × 0.24 = 0.72.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              24,
+              24,
+              24
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each square is one whole. Which multiplication does the picture show?",
+          "answer": "4 × 0.35",
+          "wrong": [
+            {
+              "option": "5 × 0.35",
+              "text": "Count the squares again: there are 4. 4 squares, each with 0.35 shaded: 4 × 0.35."
+            },
+            {
+              "option": "4 × 3.5",
+              "text": "Each shaded part is less than one whole: 0.35. 4 squares, each with 0.35 shaded: 4 × 0.35."
+            },
+            {
+              "option": "4 + 0.35",
+              "text": "Equal groups are multiplied, not added. 4 squares, each with 0.35 shaded: 4 × 0.35."
+            }
+          ],
+          "right": "4 × 0.35. 4 squares, each with 0.35 shaded: 4 × 0.35.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              35,
+              35,
+              35,
+              35
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Each square is one whole. Use the picture: what is 4 × 0.45?",
+          "answer": "1.8",
+          "wrong": [
+            {
+              "option": "1.6",
+              "text": "That forgets to add the regrouped digits. 4 groups of 0.45 make more than one whole: 4 × 45 = 180, and the factors have 2 decimal places in all: 4 × 0.45 = 1.8."
+            },
+            {
+              "option": "0.18",
+              "text": "The decimal point is one place too far to the left. 4 groups of 0.45 make more than one whole: 4 × 45 = 180, and the factors have 2 decimal places in all: 4 × 0.45 = 1.8."
+            },
+            {
+              "option": "1.7",
+              "text": "That is 0.1 too little. 4 groups of 0.45 make more than one whole: 4 × 45 = 180, and the factors have 2 decimal places in all: 4 × 0.45 = 1.8."
+            }
+          ],
+          "right": "1.8. 4 groups of 0.45 make more than one whole: 4 × 45 = 180, and the factors have 2 decimal places in all: 4 × 0.45 = 1.8.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              45,
+              45,
+              45,
+              45
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Rods show tenths and small cubes show hundredths. 5 groups each have 2 rods and 9 small cubes. What number do the blocks show in all?",
+          "answer": "1.45",
+          "wrong": [
+            {
+              "option": "10.45",
+              "text": "That reads 10 tenths as 10 wholes: 10 tenths is 1. 10 tenths and 45 hundredths, regrouped: 1 + 0.45 = 1.45."
+            },
+            {
+              "option": "14.5",
+              "text": "The decimal point is one place too far to the right. 10 tenths and 45 hundredths, regrouped: 1 + 0.45 = 1.45."
+            },
+            {
+              "option": "1.46",
+              "text": "That is 0.01 too much. 10 tenths and 45 hundredths, regrouped: 1 + 0.45 = 1.45."
+            }
+          ],
+          "right": "1.45. 10 tenths and 45 hundredths, regrouped: 1 + 0.45 = 1.45."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many groups of 0.83 are needed to show 5.81 with blocks?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "8 groups of 0.83 make 6.64. 7 × 0.83 = 5.81."
+            },
+            {
+              "option": "9",
+              "text": "9 groups of 0.83 make 7.47. 7 × 0.83 = 5.81."
+            },
+            {
+              "option": "10",
+              "text": "That is 3 too much. 7 × 0.83 = 5.81."
+            }
+          ],
+          "right": "7. 7 × 0.83 = 5.81.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Think of flats, rods and small cubes: what is 7 × 1.59?",
+          "answer": "11.13",
+          "wrong": [
+            {
+              "option": "7.53",
+              "text": "That forgets to add the regrouped digits. 7 × 159 = 1,113, and the factors have 2 decimal places in all: 7 × 1.59 = 11.13."
+            },
+            {
+              "option": "56.73",
+              "text": "That adds a regrouped digit before multiplying. 7 × 159 = 1,113, and the factors have 2 decimal places in all: 7 × 1.59 = 11.13."
+            },
+            {
+              "option": "111.3",
+              "text": "The decimal point is one place too far to the right. 7 × 159 = 1,113, and the factors have 2 decimal places in all: 7 × 1.59 = 11.13."
+            }
+          ],
+          "right": "11.13. 7 × 159 = 1,113, and the factors have 2 decimal places in all: 7 × 1.59 = 11.13."
+        }
+      ]
+    }
+  ]
+}
