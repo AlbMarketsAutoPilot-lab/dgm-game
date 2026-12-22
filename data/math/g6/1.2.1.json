@@ -1,0 +1,150 @@
+{
+  "id": "g6-1.2.1",
+  "number": "1.2.1",
+  "name": "Divide whole numbers - decimal quotients",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Go on after the point",
+      "text": "If a division leaves a remainder, you can go on. Write a decimal point and zeros after the dividend, and divide the remainder, too: first in tenths, then in hundredths. The remainder is never just written after the point. A fraction is also a division: the numerator divided by the denominator. If the first number is less than the second, the quotient is less than 1. Some divisions never end. Then find one more digit than you need and round."
+    },
+    {
+      "heading": "Example",
+      "text": "3 divided by 200 is 0.015, and 1 divided by 3 is 0.333..., about 0.33."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 355 ÷ 20? Write the quotient as a decimal.",
+          "answer": "17.75",
+          "wrong": [
+            {
+              "option": "17.15",
+              "text": "The remainder 15 must be divided too, not written after the point. 20 goes into 355 17 times, remainder 15. Go on with zeros: 15 ÷ 20 = 0.75."
+            },
+            {
+              "option": "17",
+              "text": "The remainder 15 was left out. 20 goes into 355 17 times, remainder 15. Go on with zeros: 15 ÷ 20 = 0.75."
+            },
+            {
+              "option": "1.775",
+              "text": "The decimal point is one place too far to the left. 20 goes into 355 17 times, remainder 15. Go on with zeros: 15 ÷ 20 = 0.75."
+            }
+          ],
+          "right": "17.75. 20 goes into 355 17 times, remainder 15. Go on with zeros: 15 ÷ 20 = 0.75."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "25 cakes are shared equally by 40 people. How much is that for each, as a decimal?",
+          "answer": "0.625",
+          "wrong": [
+            {
+              "option": "6.25",
+              "text": "The decimal point is one place too far to the right. 25 is less than 40, so the quotient is less than 1. Check: 0.625 × 40 = 25."
+            },
+            {
+              "option": "62.5",
+              "text": "The decimal point is two places too far to the right. 25 is less than 40, so the quotient is less than 1. Check: 0.625 × 40 = 25."
+            },
+            {
+              "option": "4.025",
+              "text": "The two numbers must be divided, not written side by side. 25 is less than 40, so the quotient is less than 1. Check: 0.625 × 40 = 25."
+            }
+          ],
+          "right": "0.625. 25 is less than 40, so the quotient is less than 1. Check: 0.625 × 40 = 25."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei divides by 25 and gets 32, remainder 13. Write the exact quotient as a decimal.",
+          "answer": "32.52",
+          "wrong": [
+            {
+              "option": "32.13",
+              "text": "The remainder 13 must be divided too, not written after the point. 13 ÷ 25 = 0.52, so the quotient is 32.52."
+            },
+            {
+              "option": "32.62",
+              "text": "That is 0.1 too much: check the tenths. 13 ÷ 25 = 0.52, so the quotient is 32.52."
+            },
+            {
+              "option": "33.52",
+              "text": "That is 1 too much: check the ones. 13 ÷ 25 = 0.52, so the quotient is 32.52."
+            }
+          ],
+          "right": "32.52. 13 ÷ 25 = 0.52, so the quotient is 32.52."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which decimal is equal to 4 57/80?",
+          "answer": "4.7125",
+          "wrong": [
+            {
+              "option": "4.07125",
+              "text": "The decimal part is one place too far to the right. 57 ÷ 80 = 0.7125, and 4 more."
+            },
+            {
+              "option": "4.57",
+              "text": "57/80 means 57 ÷ 80; the numerator is not the decimal. 57 ÷ 80 = 0.7125, and 4 more."
+            },
+            {
+              "option": "4.5708",
+              "text": "Divide 57 by 80; do not write them side by side. 57 ÷ 80 = 0.7125, and 4 more."
+            }
+          ],
+          "right": "4.7125. 57 ÷ 80 = 0.7125, and 4 more."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Find the missing whole number: 548 ÷ ___ = 34.25",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "160",
+              "text": "The decimal point is one place off. Divide: 548 ÷ 34.25 = 16."
+            },
+            {
+              "option": "514",
+              "text": "That subtracts instead of dividing. Divide: 548 ÷ 34.25 = 16."
+            },
+            {
+              "option": "26",
+              "text": "548 ÷ 26 is less than 34.25. Divide: 548 ÷ 34.25 = 16."
+            }
+          ],
+          "right": "16. Divide: 548 ÷ 34.25 = 16.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Divide 51 by 9. Round the quotient to the nearest hundredth.",
+          "answer": "5.67",
+          "wrong": [
+            {
+              "option": "5.66",
+              "text": "The thousandths digit is 5 or more, so round up. 51 ÷ 9 = 5.666..., so round to 5.67."
+            },
+            {
+              "option": "5.7",
+              "text": "That is rounded to tenths. 51 ÷ 9 = 5.666..., so round to 5.67."
+            },
+            {
+              "option": "56.7",
+              "text": "The decimal point is one place too far to the right. 51 ÷ 9 = 5.666..., so round to 5.67."
+            }
+          ],
+          "right": "5.67. 51 ÷ 9 = 5.666..., so round to 5.67."
+        }
+      ]
+    }
+  ]
+}

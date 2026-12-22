@@ -1,0 +1,149 @@
+{
+  "id": "g6-1.1.1",
+  "number": "1.1.1",
+  "name": "Add and subtract decimals",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Line up the points",
+      "text": "Write the numbers under each other with the decimal points in one line. Then tenths stand under tenths and hundredths under hundredths. If one number has fewer places, write zeros at its end: they do not change its value. Now add or subtract as with whole numbers and regroup where you must. Never only bring down the last digits of the number you take away. In a longer expression do the parentheses first, and then work from left to right. A missing number is found with the opposite operation."
+    },
+    {
+      "heading": "Example",
+      "text": "For 15 minus 0.0008, write 15.0000. The answer is 14.9992."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the sum of 4,135.4 and 62.298.",
+          "answer": "4,197.698",
+          "wrong": [
+            {
+              "option": "10,365.2",
+              "text": "Line up the decimal points, not the last digits. Write 4,135.4 as 4,135.400 and line up the points."
+            },
+            {
+              "option": "4,197.798",
+              "text": "That is 0.1 too much: check the tenths. Write 4,135.4 as 4,135.400 and line up the points."
+            },
+            {
+              "option": "4,198.698",
+              "text": "That is 1 too much: check the ones. Write 4,135.4 as 4,135.400 and line up the points."
+            }
+          ],
+          "right": "4,197.698. Write 4,135.4 as 4,135.400 and line up the points."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Take 52.1244 away from 317.7. What is left?",
+          "answer": "265.5756",
+          "wrong": [
+            {
+              "option": "264.5756",
+              "text": "That is 1 too little: one regrouping was forgotten. Write 317.7 as 317.7000, then regroup."
+            },
+            {
+              "option": "265.5755",
+              "text": "That is 0.0001 too little. Write 317.7 as 317.7000, then regroup."
+            },
+            {
+              "option": "265.5754",
+              "text": "That is 0.0002 too little. Write 317.7 as 317.7000, then regroup."
+            }
+          ],
+          "right": "265.5756. Write 317.7 as 317.7000, then regroup."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number is missing? ___ − 49.806 = 398.5",
+          "answer": "448.306",
+          "wrong": [
+            {
+              "option": "348.694",
+              "text": "Go back the other way: add, do not subtract. Add: 398.5 + 49.806 = 448.306."
+            },
+            {
+              "option": "448.406",
+              "text": "That is 0.1 too much: check the tenths. Add: 398.5 + 49.806 = 448.306."
+            },
+            {
+              "option": "449.306",
+              "text": "That is 1 too much: check the ones. Add: 398.5 + 49.806 = 448.306."
+            }
+          ],
+          "right": "448.306. Add: 398.5 + 49.806 = 448.306."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 297.25 + 50.281 − 122.3?",
+          "answer": "225.231",
+          "wrong": [
+            {
+              "option": "124.669",
+              "text": "50.281 is added, not subtracted. 297.25 + 50.281 = 347.531. Then subtract 122.3."
+            },
+            {
+              "option": "174.95",
+              "text": "50.281 was left out. 297.25 + 50.281 = 347.531. Then subtract 122.3."
+            },
+            {
+              "option": "225.23",
+              "text": "That is 0.001 too little. 297.25 + 50.281 = 347.531. Then subtract 122.3."
+            }
+          ],
+          "right": "225.231. 297.25 + 50.281 = 347.531. Then subtract 122.3."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is 444.6 − (62.56 − 22.758)?",
+          "answer": "404.798",
+          "wrong": [
+            {
+              "option": "359.282",
+              "text": "The parentheses come first. In the parentheses: 39.802. Then 444.6 − 39.802 = 404.798."
+            },
+            {
+              "option": "382.04",
+              "text": "22.758 was left out. In the parentheses: 39.802. Then 444.6 − 39.802 = 404.798."
+            },
+            {
+              "option": "404.898",
+              "text": "That is 0.1 too much: check the tenths. In the parentheses: 39.802. Then 444.6 − 39.802 = 404.798."
+            }
+          ],
+          "right": "404.798. In the parentheses: 39.802. Then 444.6 − 39.802 = 404.798."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "This is wrong: 333.6 − 24.16 = 309.56. What went wrong?",
+          "answer": "A digit is only brought down",
+          "wrong": [
+            {
+              "option": "It adds instead",
+              "text": "That mistake would give 357.76. The right difference is 309.44."
+            },
+            {
+              "option": "Smaller digits from larger",
+              "text": "That mistake would give 311.56. The right difference is 309.44."
+            },
+            {
+              "option": "The points are not lined up",
+              "text": "That mistake would give 92. The right difference is 309.44."
+            }
+          ],
+          "right": "A digit is only brought down. The right difference is 309.44."
+        }
+      ]
+    }
+  ]
+}

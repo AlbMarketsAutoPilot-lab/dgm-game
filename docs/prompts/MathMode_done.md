@@ -1701,7 +1701,23 @@
   every chapter at 11 screen sizes (every question of a quiz at 7). What was left, on the narrowest phones: a picture
   over the first long answer (320x568), long answers and pictures cut on a folded phone held sideways (653x280), and one
   long word or number wider than its button (320 and 280 wide). All repaired. The texts of the chapters did not change, and answers over 31 letters are fine now.
-- **Next:** Grade 6 Topic 1, in a new session, from its card `docs/prompts/MathMode_M9_G6.md`. Both cut-off repairs are on main
+- **Grade 6 set up, and Grade 6 Topic 1 "Use Positive Rational Numbers" (M9, 22 Dec 2026), 27 chapters, 1.1.1 to 1.7.2**
+  (owner's list, 7 lessons; the "Also consider" items are chapters; none created). Set-up: `src/math/g6.ts` (`G6`),
+  `src/math/g6/shared.ts` (passes on the helpers of Grade 5's shared, Topic 4, 8 and 14 files; its own `C`, unit makers and division
+  helpers), `g6` in `CODE` of `src/math/course.ts`, Grade 6 in `data/math/course.json`, make-gk, `tools/math/dev/all.ts`, the
+  probe's big-number limit, `test/math-place.test.ts`, the Grade 6 count line in `test/math-quiz.test.ts`, and
+  `test/math-g6.test.ts` (`G6_TOPIC`, `G6_RUNS`, `RULES_LOG`; no repeats of Grades 5 and 4) with `checkT1` in `test/g6/check01.ts`:
+  it reads decimals, fractions, mixed numbers, expressions and pictures as exact fractions and works every answer out again. One
+  file, `src/math/g6/t01.ts`, 162 question kinds. It goes past Grade 5 Topics 4, 6, 8, 9 and 17 (Common Core 6.NS.A.1, 6.NS.B.2,
+  6.NS.B.3): decimals of different lengths added, subtracted and multiplied (three numbers, a missing number, which mistake was
+  made), whole numbers divided to a decimal, decimals divided by decimals (quotients rounded to hundredths, greater or less than
+  1), products of fractions and mixed numbers (powers, area models with four parts, estimates, between which two products),
+  reciprocals of fractions and mixed numbers, fractions divided by fractions on number lines, strips and by rule, mixed numbers divided, and
+  word problems with several steps and with fractions and decimals together. **Metric and US:** 1.1.3, 1.2.3, 1.3.3, 1.5.2, 1.5.4,
+  1.6.2 and 1.7.1. No new picture kind, so no screenshots. The new check found one question with two right answers (a product that is
+  exactly a whole number lies in two ranges); its numbers are now chosen without that case.
+  `test/math-play.test.ts`: a person of 11 or older is now offered Grade 6 (1.1.1 to 1.1.4), no longer Grade 5.
+- **Next:** Grade 6 Topic 2, in a new session, from its card `docs/prompts/MathMode_M9_G6.md`. Both cut-off repairs are on main
   (pull request #82).
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

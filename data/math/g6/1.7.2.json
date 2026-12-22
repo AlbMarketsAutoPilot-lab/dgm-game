@@ -1,0 +1,149 @@
+{
+  "id": "g6-1.7.2",
+  "number": "1.7.2",
+  "name": "Multiply money amounts: multi-step word problems",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Keep the money in order",
+      "text": "Write down every step with its dollars. The price of many is the price of one times the number. Profit is the money that comes in minus all costs, also for the things that are not sold. If something costs money every day, it counts once for each day. With free minutes, only the minutes after them cost extra. A tax such as 0.11 times the price is added to the price. Round to whole dollars to check, and write cents with two places."
+    },
+    {
+      "heading": "Example",
+      "text": "2 books for $11 each with a tax of $2.42 cost $24.42."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A single bus ticket is $1.60, and a card for 18 rides is $18.75. How much cheaper is the card than 18 single tickets?",
+          "answer": "$10.05",
+          "wrong": [
+            {
+              "option": "$9.05",
+              "text": "That is $1 too little. 18 × $1.60 = $28.80, and $28.80 − $18.75 = $10.05."
+            },
+            {
+              "option": "$28.80",
+              "text": "That is the price of the single ones. 18 × $1.60 = $28.80, and $28.80 − $18.75 = $10.05."
+            },
+            {
+              "option": "$17.15",
+              "text": "Find the price of all the single ones first. 18 × $1.60 = $28.80, and $28.80 − $18.75 = $10.05."
+            }
+          ],
+          "right": "$10.05. 18 × $1.60 = $28.80, and $28.80 − $18.75 = $10.05."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Lea works 5.5 hours a day for 5 days and earns $14.70 an hour. The bus costs $2.45 each day. How much is left after 5 days?",
+          "answer": "$392",
+          "wrong": [
+            {
+              "option": "$78.40",
+              "text": "That is only one day. One day: $80.85 − $2.45 = $78.40. Times 5: $392."
+            },
+            {
+              "option": "$391",
+              "text": "That is $1 too little. One day: $80.85 − $2.45 = $78.40. Times 5: $392."
+            },
+            {
+              "option": "$401.80",
+              "text": "The cost of $2.45 comes every day. One day: $80.85 − $2.45 = $78.40. Times 5: $392."
+            }
+          ],
+          "right": "$392. One day: $80.85 − $2.45 = $78.40. Times 5: $392."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A shop buys 26 mugs for $2.45 each. It sells 23 of them for $3 each, and 3 break. What is the profit?",
+          "answer": "$5.30",
+          "wrong": [
+            {
+              "option": "$4.30",
+              "text": "That is $1 too little. Money in: $69. Cost: $63.70. The difference is $5.30."
+            },
+            {
+              "option": "$5.20",
+              "text": "That is $0.10 too little. Money in: $69. Cost: $63.70. The difference is $5.30."
+            },
+            {
+              "option": "$14.30",
+              "text": "Not all of them are sold. Money in: $69. Cost: $63.70. The difference is $5.30."
+            }
+          ],
+          "right": "$5.30. Money in: $69. Cost: $63.70. The difference is $5.30."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "3 tickets cost $46.25 each. A fee of 0.04 times the price is added. What is the total?",
+          "answer": "$144.30",
+          "wrong": [
+            {
+              "option": "$5.55",
+              "text": "That is only the extra amount. 3 × $46.25 = $138.75, $138.75 × 0.04 = $5.55, and together $144.30."
+            },
+            {
+              "option": "$138.75",
+              "text": "The extra amount was not added. 3 × $46.25 = $138.75, $138.75 × 0.04 = $5.55, and together $144.30."
+            },
+            {
+              "option": "$51.80",
+              "text": "The price of one is not the price of all. 3 × $46.25 = $138.75, $138.75 × 0.04 = $5.55, and together $144.30."
+            }
+          ],
+          "right": "$144.30. 3 × $46.25 = $138.75, $138.75 × 0.04 = $5.55, and together $144.30."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Renting a scooter costs $10.70 for the first 150 minutes and $0.11 for each minute after them. How much is a ride of 225 minutes?",
+          "answer": "$18.95",
+          "wrong": [
+            {
+              "option": "$8.25",
+              "text": "The $10.70 is missing. 225 − 150 = 75 minutes cost $8.25. With $10.70 that is $18.95."
+            },
+            {
+              "option": "$35.45",
+              "text": "The first 150 minutes are in the price already. 225 − 150 = 75 minutes cost $8.25. With $10.70 that is $18.95."
+            },
+            {
+              "option": "$24.75",
+              "text": "Only the minutes after the first 150 cost $0.11 each. 225 − 150 = 75 minutes cost $8.25. With $10.70 that is $18.95."
+            }
+          ],
+          "right": "$18.95. 225 − 150 = 75 minutes cost $8.25. With $10.70 that is $18.95."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A boat ride is $12.50 for adults; children pay 0.6 times that price. How much of $100 is left after 3 adults and 2 children have paid?",
+          "answer": "$47.50",
+          "wrong": [
+            {
+              "option": "$52.50",
+              "text": "That is the cost, not what is left. Adults $37.50, children 2 × $7.50 = $15, in all $52.50."
+            },
+            {
+              "option": "$62.50",
+              "text": "The children were left out. Adults $37.50, children 2 × $7.50 = $15, in all $52.50."
+            },
+            {
+              "option": "$80",
+              "text": "That pays for one adult and one child only. Adults $37.50, children 2 × $7.50 = $15, in all $52.50."
+            }
+          ],
+          "right": "$47.50. Adults $37.50, children 2 × $7.50 = $15, in all $52.50."
+        }
+      ]
+    }
+  ]
+}

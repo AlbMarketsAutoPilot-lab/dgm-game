@@ -101,6 +101,7 @@ const xq = (level: Level, q: string, A: R[], cands: [R[], string][], ok: (r: R) 
 /** a missing fraction: near mistakes keep the denominator */
 const miss = (level: Level, q: string, a: R, cands: RC[], why: string, extra: Partial<Question> = {}) => ans(level, q, a, cands, why, extra);
 
+export { calc, chain, how, raw, slips };
 // ---- numbers ----
 export const top = (rnd: Rnd, n: number, lo = 1) => re(() => { const t = int(rnd, lo, n - 1); return gcd(t, n) === 1 ? t : undefined; });
 const N = [3, 4, 5, 6, 7, 8, 9, 10, 12];

@@ -1,0 +1,149 @@
+{
+  "id": "g6-1.2.2",
+  "number": "1.2.2",
+  "name": "Divide decimals",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "A whole divisor",
+      "text": "Dividing is easiest when the divisor is a whole number. Multiply both numbers by 10 or by 100: the quotient stays the same. So move both decimal points the same number of places to the right, and write zeros if you need them. Then divide as usual, and put the point of the quotient above the point of the dividend. If you divide by a number less than 1, the quotient is greater than the dividend. The smaller the divisor, the greater the quotient. Multiply back to check."
+    },
+    {
+      "heading": "Example",
+      "text": "0.011 divided by 0.11 is the same as 1.1 divided by 11, and that is 0.1."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 19.564 ÷ 0.73?",
+          "answer": "26.8",
+          "wrong": [
+            {
+              "option": "2.68",
+              "text": "The decimal point is one place too far to the left. Move both points 2 places: 1,956.4 ÷ 73 = 26.8."
+            },
+            {
+              "option": "268",
+              "text": "The decimal point is one place too far to the right. Move both points 2 places: 1,956.4 ÷ 73 = 26.8."
+            },
+            {
+              "option": "2,680",
+              "text": "The decimal point is two places too far to the right. Move both points 2 places: 1,956.4 ÷ 73 = 26.8."
+            }
+          ],
+          "right": "26.8. Move both points 2 places: 1,956.4 ÷ 73 = 26.8."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which division has the same quotient as 61.595 ÷ 1.7?",
+          "answer": "615.95 ÷ 17",
+          "wrong": [
+            {
+              "option": "6.1595 ÷ 17",
+              "text": "The dividend must change in the same way as the divisor. Multiply both numbers by 10."
+            },
+            {
+              "option": "61.595 ÷ 17",
+              "text": "The dividend must be multiplied by 10 too, not by less. Multiply both numbers by 10."
+            },
+            {
+              "option": "6,159.5 ÷ 17",
+              "text": "The dividend must be multiplied by 10 too, not by more. Multiply both numbers by 10."
+            }
+          ],
+          "right": "615.95 ÷ 17. Multiply both numbers by 10."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 4.2 ÷ 0.056? You need more zeros.",
+          "answer": "75",
+          "wrong": [
+            {
+              "option": "7.5",
+              "text": "The decimal point is one place too far to the left. Move both points 3 places: 4,200 ÷ 56 = 75."
+            },
+            {
+              "option": "750",
+              "text": "The decimal point is one place too far to the right. Move both points 3 places: 4,200 ÷ 56 = 75."
+            },
+            {
+              "option": "7,500",
+              "text": "The decimal point is two places too far to the right. Move both points 3 places: 4,200 ÷ 56 = 75."
+            }
+          ],
+          "right": "75. Move both points 3 places: 4,200 ÷ 56 = 75."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number is missing? ___ ÷ 0.73 = 13.5",
+          "answer": "9.855",
+          "wrong": [
+            {
+              "option": "0.9855",
+              "text": "The decimal point is one place too far to the left. Multiply back: 13.5 × 0.73 = 9.855."
+            },
+            {
+              "option": "9.854",
+              "text": "That is 0.001 too little. Multiply back: 13.5 × 0.73 = 9.855."
+            },
+            {
+              "option": "98.55",
+              "text": "The decimal point is one place too far to the right. Multiply back: 13.5 × 0.73 = 9.855."
+            }
+          ],
+          "right": "9.855. Multiply back: 13.5 × 0.73 = 9.855."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Work out 25.68 ÷ 0.6 + 3.15 ÷ 0.5.",
+          "answer": "49.1",
+          "wrong": [
+            {
+              "option": "42.8",
+              "text": "That is only the first quotient. 42.8 + 6.3 = 49.1."
+            },
+            {
+              "option": "43.43",
+              "text": "The point in the second quotient is wrong. 42.8 + 6.3 = 49.1."
+            },
+            {
+              "option": "49.2",
+              "text": "That is 0.1 too much. 42.8 + 6.3 = 49.1."
+            }
+          ],
+          "right": "49.1. 42.8 + 6.3 = 49.1."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is 27.28 ÷ 0.6, rounded to the nearest hundredth?",
+          "answer": "45.47",
+          "wrong": [
+            {
+              "option": "45.46",
+              "text": "The thousandths digit is 5 or more, so round up. 272.8 ÷ 6 = 45.466..., so round to 45.47."
+            },
+            {
+              "option": "454.7",
+              "text": "The decimal point is one place too far to the right. 272.8 ÷ 6 = 45.466..., so round to 45.47."
+            },
+            {
+              "option": "45.5",
+              "text": "That is rounded to tenths. 272.8 ÷ 6 = 45.466..., so round to 45.47."
+            }
+          ],
+          "right": "45.47. 272.8 ÷ 6 = 45.466..., so round to 45.47."
+        }
+      ]
+    }
+  ]
+}

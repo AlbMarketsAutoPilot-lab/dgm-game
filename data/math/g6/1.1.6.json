@@ -1,0 +1,152 @@
+{
+  "id": "g6-1.1.6",
+  "number": "1.1.6",
+  "name": "Estimate sums and differences of decimals",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Round first",
+      "text": "An estimate is a quick answer that is close enough. Round every number to the same place: to tens, to whole numbers, or to tenths. Look at the digit after that place: 5 or more rounds up, and less than 5 rounds down. Then add or subtract the rounded numbers. In a sum, rounding both numbers up makes the estimate too great. In a difference, taking away more makes it too small. An estimate also shows which exact answer can be right, and whether your money is enough."
+    },
+    {
+      "heading": "Example",
+      "text": "11,004.9 plus 10,995.2 is about 22,000."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Round each number to the nearest ten. About how much is 3,083.39 + 550.36?",
+          "answer": "3,630",
+          "wrong": [
+            {
+              "option": "3,620",
+              "text": "That is 10 too little. 3,080 + 550 = 3,630."
+            },
+            {
+              "option": "3,610",
+              "text": "That is 20 too little. 3,080 + 550 = 3,630."
+            },
+            {
+              "option": "3,700",
+              "text": "That rounds to the nearest hundred. 3,080 + 550 = 3,630."
+            }
+          ],
+          "right": "3,630. 3,080 + 550 = 3,630.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Round both numbers to the nearest tenth, then subtract: 65.949 − 28.8634 is about what?",
+          "answer": "37",
+          "wrong": [
+            {
+              "option": "36",
+              "text": "That is 1 too little. 65.9 − 28.9 = 37."
+            },
+            {
+              "option": "35",
+              "text": "That is 2 too little. 65.9 − 28.9 = 37."
+            },
+            {
+              "option": "37.1",
+              "text": "The numbers were cut off, not rounded. 65.9 − 28.9 = 37."
+            }
+          ],
+          "right": "37. 65.9 − 28.9 = 37."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Round each number to the nearest whole number. About how much is 237.77 + 63.529 − 182.8?",
+          "answer": "119",
+          "wrong": [
+            {
+              "option": "118",
+              "text": "Look at the tenths: some numbers are rounded up. 238 + 64 − 183 = 119."
+            },
+            {
+              "option": "117",
+              "text": "That is 2 too little. 238 + 64 − 183 = 119."
+            },
+            {
+              "option": "485",
+              "text": "The last number is subtracted. 238 + 64 − 183 = 119."
+            }
+          ],
+          "right": "119. 238 + 64 − 183 = 119.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "26.63 + 29.89 is estimated as 27 + 30. How far is the estimate from the exact sum?",
+          "answer": "0.48",
+          "wrong": [
+            {
+              "option": "0.37",
+              "text": "That is the change of the first number only. 0.37 + 0.11 = 0.48: both numbers were rounded up."
+            },
+            {
+              "option": "0.49",
+              "text": "That is 0.01 too much. 0.37 + 0.11 = 0.48: both numbers were rounded up."
+            },
+            {
+              "option": "0.5",
+              "text": "That is 0.02 too much. 0.37 + 0.11 = 0.48: both numbers were rounded up."
+            }
+          ],
+          "right": "0.48. 0.37 + 0.11 = 0.48: both numbers were rounded up."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao has $120 and buys four things for $28.85, $18.80, $8.10 and $9.10. Round each price to the nearest dollar. About how many dollars are left?",
+          "answer": "55",
+          "wrong": [
+            {
+              "option": "54",
+              "text": "That is 1 too little. 29 + 19 + 8 + 9 = 65, and 120 − 65 = 55."
+            },
+            {
+              "option": "53",
+              "text": "That is 2 too little. 29 + 19 + 8 + 9 = 65, and 120 − 65 = 55."
+            },
+            {
+              "option": "57",
+              "text": "Some prices round up to the next dollar. 29 + 19 + 8 + 9 = 65, and 120 − 65 = 55."
+            }
+          ],
+          "right": "55. 29 + 19 + 8 + 9 = 65, and 120 − 65 = 55.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Use an estimate, not a calculation: which number is 7,505.2 − 47.55?",
+          "answer": "7,457.65",
+          "wrong": [
+            {
+              "option": "7,029.7",
+              "text": "That takes away 475.5, 10 times too much. 7,510 − 50 is about 7,460."
+            },
+            {
+              "option": "7,500.445",
+              "text": "That takes away only 4.755. 7,510 − 50 is about 7,460."
+            },
+            {
+              "option": "7,552.75",
+              "text": "The answer must be less than the first number. 7,510 − 50 is about 7,460."
+            }
+          ],
+          "right": "7,457.65. 7,510 − 50 is about 7,460."
+        }
+      ]
+    }
+  ]
+}

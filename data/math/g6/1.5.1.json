@@ -1,0 +1,216 @@
+{
+  "id": "g6-1.5.1",
+  "number": "1.5.1",
+  "name": "Divide fractions using models",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Compare the parts",
+      "text": "To divide one fraction by another, ask how many times the second fits into the first. On a number line, count hops. With two strips, cut both into parts of the same size; then divide the numbers of parts. If the parts do not go in evenly, the rest is a fraction of the second number. If the first fraction is smaller than the second, the quotient is less than 1: it tells what part of the second fraction is covered. Never swap the two numbers."
+    },
+    {
+      "heading": "Example",
+      "text": "10/13 divided by 3/13 is 10 parts divided by 3 parts: 3 1/3."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Point A is at 1 3/5, and each hop is 4/5 long. What is 1 3/5 ÷ 4/5?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "That is 1 too little. 8 parts ÷ 4 parts = 2."
+            },
+            {
+              "option": "0",
+              "text": "That is 2 too few. 8 parts ÷ 4 parts = 2."
+            },
+            {
+              "option": "8",
+              "text": "That counts the small parts, not the hops. 8 parts ÷ 4 parts = 2."
+            }
+          ],
+          "right": "2. 8 parts ÷ 4 parts = 2.",
+          "shuffle": true,
+          "pic": {
+            "kind": "fline",
+            "n": 5,
+            "to": 2,
+            "hops": 2,
+            "step": 4,
+            "pts": [
+              [
+                8,
+                "A"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The blue parts are 1/2 and 1/8. How many times does the lower one fit into the upper one?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "That is 1 too little. 1/2 is 4/8, and 4 ÷ 1 = 4."
+            },
+            {
+              "option": "2",
+              "text": "That is 2 too little. 1/2 is 4/8, and 4 ÷ 1 = 4."
+            },
+            {
+              "option": "8",
+              "text": "Those are the parts of the lower strip. 1/2 is 4/8, and 4 ÷ 1 = 4."
+            }
+          ],
+          "right": "4. 1/2 is 4/8, and 4 ÷ 1 = 4.",
+          "shuffle": true,
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 2,
+                "k": 1
+              },
+              {
+                "n": 8,
+                "k": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Each hop is 3/8 long, and A is at 1 5/8. How many hops, counting the part of a hop, lead to A?",
+          "answer": "4 1/3",
+          "wrong": [
+            {
+              "option": "4 1/8",
+              "text": "The rest is 1/8 of a whole, but 1/3 of a hop. 13 parts ÷ 3 parts = 4 1/3."
+            },
+            {
+              "option": "4",
+              "text": "That leaves out the part of a hop. 13 parts ÷ 3 parts = 4 1/3."
+            },
+            {
+              "option": "5",
+              "text": "The last hop goes past A. 13 parts ÷ 3 parts = 4 1/3."
+            }
+          ],
+          "right": "4 1/3. 13 parts ÷ 3 parts = 4 1/3.",
+          "pic": {
+            "kind": "fline",
+            "n": 8,
+            "to": 2,
+            "hops": 4,
+            "step": 3,
+            "pts": [
+              [
+                13,
+                "A"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many times does the lower blue part fit into the upper one? Which expression tells you?",
+          "answer": "3/4 ÷ 3/5",
+          "wrong": [
+            {
+              "option": "3/4 × 3/5",
+              "text": "That is a part of a part. The upper part is 3/4, and it is divided by the lower part, 3/5."
+            },
+            {
+              "option": "3/4 − 3/5",
+              "text": "That tells how much longer the upper part is. The upper part is 3/4, and it is divided by the lower part, 3/5."
+            },
+            {
+              "option": "3/5 ÷ 3/4",
+              "text": "That asks how many times the upper part fits into the lower one. The upper part is 3/4, and it is divided by the lower part, 3/5."
+            }
+          ],
+          "right": "3/4 ÷ 3/5. The upper part is 3/4, and it is divided by the lower part, 3/5.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 4,
+                "k": 3
+              },
+              {
+                "n": 5,
+                "k": 3
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A square has 42 small parts. 5/6 of it are 35 parts, and 4/7 of it are 24 parts. What is 5/6 ÷ 4/7?",
+          "answer": "1 11/24",
+          "wrong": [
+            {
+              "option": "24/35",
+              "text": "The numbers are swapped. 35 parts ÷ 24 parts = 35/24, or 1 11/24."
+            },
+            {
+              "option": "5/6",
+              "text": "That is 5/6 itself. 35 parts ÷ 24 parts = 35/24, or 1 11/24."
+            },
+            {
+              "option": "11/42",
+              "text": "That is the difference of the two fractions. 35 parts ÷ 24 parts = 35/24, or 1 11/24."
+            }
+          ],
+          "right": "1 11/24. 35 parts ÷ 24 parts = 35/24, or 1 11/24."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The blue parts are 2/3 and 5/6. What fraction of the lower one is as long as the upper one?",
+          "answer": "4/5",
+          "wrong": [
+            {
+              "option": "1 1/4",
+              "text": "The numbers are swapped. In parts of 1/6: 4 ÷ 5 = 4/5."
+            },
+            {
+              "option": "5/9",
+              "text": "That multiplies the fractions. In parts of 1/6: 4 ÷ 5 = 4/5."
+            },
+            {
+              "option": "1/6",
+              "text": "That is how much longer the lower one is. In parts of 1/6: 4 ÷ 5 = 4/5."
+            }
+          ],
+          "right": "4/5. In parts of 1/6: 4 ÷ 5 = 4/5.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 3,
+                "k": 2
+              },
+              {
+                "n": 6,
+                "k": 5
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,445 @@
+{
+  "id": "g6-1.5.2",
+  "number": "1.5.2",
+  "name": "Divide fractions and mixed numbers using models: word problems",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Draw the story",
+      "text": "A picture shows which division a story needs. If a length is cut into equal pieces, hop along the line and count the pieces. The last part may be too short for a full piece: as a length it is a part of one unit, but as a number of pieces it is a part of one piece. If you know how much a part of the whole is, find one part of the strip first, and then all of them. That is the same as dividing the amount by the fraction. Write the division before you calculate."
+    },
+    {
+      "heading": "Example",
+      "text": "If 2/11 of a way is 4 units, 1/11 is 2 units, and the whole is 22 units."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A ribbon from 0 to A is 1 7/8 meters long. Each bow takes 5/8 meter. How many bows can be made?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "That counts the small parts, not the hops. 1 7/8 ÷ 5/8 = 3 hops."
+            },
+            {
+              "option": "8",
+              "text": "Those are the parts of one meter. 1 7/8 ÷ 5/8 = 3 hops."
+            },
+            {
+              "option": "4",
+              "text": "The first piece ends at the first arrow; count the hops. 1 7/8 ÷ 5/8 = 3 hops."
+            }
+          ],
+          "right": "3. 1 7/8 ÷ 5/8 = 3 hops.",
+          "shuffle": true,
+          "pic": {
+            "kind": "fline",
+            "n": 8,
+            "to": 2,
+            "hops": 3,
+            "step": 5,
+            "pts": [
+              [
+                15,
+                "A"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each strip is one pan of lasagna, and the 3 1/3 blue pans are left. A portion is 1/3 of a pan. How many portions are left?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "40",
+              "text": "That counts parts of 1/12, not of 1/3. 3 1/3 is 40/12, and 1/3 is 4/12: 40 ÷ 4 = 10."
+            },
+            {
+              "option": "11",
+              "text": "That is 1 too much. 3 1/3 is 40/12, and 1/3 is 4/12: 40 ÷ 4 = 10."
+            },
+            {
+              "option": "12",
+              "text": "That is 2 too much. 3 1/3 is 40/12, and 1/3 is 4/12: 40 ÷ 4 = 10."
+            }
+          ],
+          "right": "10. 3 1/3 is 40/12, and 1/3 is 4/12: 40 ÷ 4 = 10.",
+          "shuffle": true,
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 12,
+                "k": 12
+              },
+              {
+                "n": 12,
+                "k": 12
+              },
+              {
+                "n": 12,
+                "k": 12
+              },
+              {
+                "n": 12,
+                "k": 4
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai rows 2 1/5 kilometers, from 0 to A, and 4/5 kilometer every hour. How many hours does it take?",
+          "answer": "2 3/4",
+          "wrong": [
+            {
+              "option": "2 3/5",
+              "text": "The rest is 3/5 kilometer, but it is compared with 4/5. 11 parts ÷ 4 parts = 2 3/4."
+            },
+            {
+              "option": "2",
+              "text": "That leaves out the last part. 11 parts ÷ 4 parts = 2 3/4."
+            },
+            {
+              "option": "3",
+              "text": "The last one is not full. 11 parts ÷ 4 parts = 2 3/4."
+            }
+          ],
+          "right": "2 3/4. 11 parts ÷ 4 parts = 2 3/4.",
+          "pic": {
+            "kind": "fline",
+            "n": 5,
+            "to": 3,
+            "pts": [
+              [
+                11,
+                "A"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The strip is a whole road. Its blue part, 2/5 of the road, is 7 1/2 kilometers long. Which expression gives the length of the whole road?",
+          "answer": "7 1/2 ÷ 2/5",
+          "wrong": [
+            {
+              "option": "7 1/2 × 2/5",
+              "text": "That is a part of the blue part. The whole times 2/5 is 7 1/2, so divide 7 1/2 by 2/5."
+            },
+            {
+              "option": "7 1/2 × 3/5",
+              "text": "That does not use the blue part of the strip. The whole times 2/5 is 7 1/2, so divide 7 1/2 by 2/5."
+            },
+            {
+              "option": "2/5 ÷ 7 1/2",
+              "text": "The numbers are in the wrong order. The whole times 2/5 is 7 1/2, so divide 7 1/2 by 2/5."
+            }
+          ],
+          "right": "7 1/2 ÷ 2/5. The whole times 2/5 is 7 1/2, so divide 7 1/2 by 2/5.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 5,
+                "k": 2
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The blue part of the strip, 2/5 of a trail, is 7 1/2 kilometers long. How many kilometers long is the whole trail?",
+          "answer": "18 3/4",
+          "wrong": [
+            {
+              "option": "3 3/4",
+              "text": "That is only one part of the strip. 7 1/2 ÷ 2/5 = 15/2 × 5/2 = 75/4 = 18 3/4. One part is 3 3/4, and there are 5."
+            },
+            {
+              "option": "12 1/2",
+              "text": "That uses the white parts. 7 1/2 ÷ 2/5 = 15/2 × 5/2 = 75/4 = 18 3/4. One part is 3 3/4, and there are 5."
+            },
+            {
+              "option": "1 1/4",
+              "text": "The whole number 7 was left out. 7 1/2 ÷ 2/5 = 15/2 × 5/2 = 75/4 = 18 3/4. One part is 3 3/4, and there are 5."
+            }
+          ],
+          "right": "18 3/4. 7 1/2 ÷ 2/5 = 15/2 × 5/2 = 75/4 = 18 3/4. One part is 3 3/4, and there are 5.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 5,
+                "k": 2
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A board reaches from 0 to A: 2 1/5 meters. It is cut into shelves of 3/5 meter. What part of a meter is left over?",
+          "answer": "2/5",
+          "wrong": [
+            {
+              "option": "2/3",
+              "text": "That is a fraction of one piece, not of a meter. 3 pieces are 1 4/5, and 2 1/5 − 1 4/5 = 2/5."
+            },
+            {
+              "option": "1/5",
+              "text": "That is what is missing for one more piece. 3 pieces are 1 4/5, and 2 1/5 − 1 4/5 = 2/5."
+            },
+            {
+              "option": "3/5",
+              "text": "That is a full piece. 3 pieces are 1 4/5, and 2 1/5 − 1 4/5 = 2/5."
+            }
+          ],
+          "right": "2/5. 3 pieces are 1 4/5, and 2 1/5 − 1 4/5 = 2/5.",
+          "pic": {
+            "kind": "fline",
+            "n": 5,
+            "to": 3,
+            "pts": [
+              [
+                11,
+                "A"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Draw the story",
+        "text": "A picture shows which division a story needs. If a length is cut into equal pieces, hop along the line and count the pieces. The last part may be too short for a full piece: as a length it is a part of one unit, but as a number of pieces it is a part of one piece. If you know how much a part of the whole is, find one part of the strip first, and then all of them. That is the same as dividing the amount by the fraction. Write the division before you calculate."
+      },
+      {
+        "heading": "Example",
+        "text": "If 2/11 of a way is 4 units, 1/11 is 2 units, and the whole is 22 units."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A ribbon from 0 to A is 1 5/7 yards long. Each bow takes 4/7 yard. How many bows can be made?",
+            "answer": "3",
+            "wrong": [
+              {
+                "option": "12",
+                "text": "That counts the small parts, not the hops. 1 5/7 ÷ 4/7 = 3 hops."
+              },
+              {
+                "option": "7",
+                "text": "Those are the parts of one yard. 1 5/7 ÷ 4/7 = 3 hops."
+              },
+              {
+                "option": "4",
+                "text": "The first piece ends at the first arrow; count the hops. 1 5/7 ÷ 4/7 = 3 hops."
+              }
+            ],
+            "right": "3. 1 5/7 ÷ 4/7 = 3 hops.",
+            "shuffle": true,
+            "pic": {
+              "kind": "fline",
+              "n": 7,
+              "to": 2,
+              "hops": 3,
+              "step": 4,
+              "pts": [
+                [
+                  12,
+                  "A"
+                ]
+              ]
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Each strip is one pan of lasagna, and the 3 1/3 blue pans are left. A portion is 2/3 of a pan. How many portions are left?",
+            "answer": "5",
+            "wrong": [
+              {
+                "option": "2",
+                "text": "Divide by 2/3; do not multiply. 3 1/3 is 20/6, and 2/3 is 4/6: 20 ÷ 4 = 5."
+              },
+              {
+                "option": "20",
+                "text": "That counts parts of 1/6, not of 2/3. 3 1/3 is 20/6, and 2/3 is 4/6: 20 ÷ 4 = 5."
+              },
+              {
+                "option": "9",
+                "text": "The blue part of the last strip counts too. 3 1/3 is 20/6, and 2/3 is 4/6: 20 ÷ 4 = 5."
+              }
+            ],
+            "right": "5. 3 1/3 is 20/6, and 2/3 is 4/6: 20 ÷ 4 = 5.",
+            "shuffle": true,
+            "pic": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 6,
+                  "k": 6
+                },
+                {
+                  "n": 6,
+                  "k": 6
+                },
+                {
+                  "n": 6,
+                  "k": 6
+                },
+                {
+                  "n": 6,
+                  "k": 2
+                }
+              ]
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Ana rows 1 8/9 miles, from 0 to A, and 5/9 mile every hour. How many hours does it take?",
+            "answer": "3 2/5",
+            "wrong": [
+              {
+                "option": "3 2/9",
+                "text": "The rest is 2/9 mile, but it is compared with 5/9. 17 parts ÷ 5 parts = 3 2/5."
+              },
+              {
+                "option": "3",
+                "text": "That leaves out the last part. 17 parts ÷ 5 parts = 3 2/5."
+              },
+              {
+                "option": "4",
+                "text": "The last one is not full. 17 parts ÷ 5 parts = 3 2/5."
+              }
+            ],
+            "right": "3 2/5. 17 parts ÷ 5 parts = 3 2/5.",
+            "pic": {
+              "kind": "fline",
+              "n": 9,
+              "to": 2,
+              "pts": [
+                [
+                  17,
+                  "A"
+                ]
+              ]
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The strip shows a full tank, and the blue part is 9 1/4 gallons of water. The tank is 2/7 full. Which expression tells how much a full tank holds?",
+            "answer": "9 1/4 ÷ 2/7",
+            "wrong": [
+              {
+                "option": "2/7 ÷ 9 1/4",
+                "text": "The numbers are in the wrong order. The whole times 2/7 is 9 1/4, so divide 9 1/4 by 2/7."
+              },
+              {
+                "option": "9 1/4 + 5/7",
+                "text": "The white part is a fraction of the whole, not an amount to add. The whole times 2/7 is 9 1/4, so divide 9 1/4 by 2/7."
+              },
+              {
+                "option": "9 1/4 × 5/7",
+                "text": "That does not use the blue part of the strip. The whole times 2/7 is 9 1/4, so divide 9 1/4 by 2/7."
+              }
+            ],
+            "right": "9 1/4 ÷ 2/7. The whole times 2/7 is 9 1/4, so divide 9 1/4 by 2/7.",
+            "pic": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 7,
+                  "k": 2
+                }
+              ]
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The strip is a full bag of flour. The blue part is 5 1/6 pounds. How many pounds does the full bag hold?",
+            "answer": "7 3/4",
+            "wrong": [
+              {
+                "option": "2 7/12",
+                "text": "That is only one part of the strip. 5 1/6 ÷ 2/3 = 31/6 × 3/2 = 93/12 = 7 3/4. One part is 2 7/12, and there are 3."
+              },
+              {
+                "option": "15 1/2",
+                "text": "That uses the white parts. 5 1/6 ÷ 2/3 = 31/6 × 3/2 = 93/12 = 7 3/4. One part is 2 7/12, and there are 3."
+              },
+              {
+                "option": "1/4",
+                "text": "The whole number 5 was left out. 5 1/6 ÷ 2/3 = 31/6 × 3/2 = 93/12 = 7 3/4. One part is 2 7/12, and there are 3."
+              }
+            ],
+            "right": "7 3/4. 5 1/6 ÷ 2/3 = 31/6 × 3/2 = 93/12 = 7 3/4. One part is 2 7/12, and there are 3.",
+            "pic": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 3,
+                  "k": 2
+                }
+              ]
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A board reaches from 0 to A: 3 1/5 yards. It is cut into shelves of 3/5 yard. What part of a yard is left over?",
+            "answer": "1/5",
+            "wrong": [
+              {
+                "option": "1/3",
+                "text": "That is a fraction of one piece, not of a yard. 5 pieces are 3, and 3 1/5 − 3 = 1/5."
+              },
+              {
+                "option": "2/5",
+                "text": "That is what is missing for one more piece. 5 pieces are 3, and 3 1/5 − 3 = 1/5."
+              },
+              {
+                "option": "3/5",
+                "text": "That is a full piece. 5 pieces are 3, and 3 1/5 − 3 = 1/5."
+              }
+            ],
+            "right": "1/5. 5 pieces are 3, and 3 1/5 − 3 = 1/5.",
+            "pic": {
+              "kind": "fline",
+              "n": 5,
+              "to": 4,
+              "pts": [
+                [
+                  16,
+                  "A"
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

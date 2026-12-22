@@ -1,0 +1,149 @@
+{
+  "id": "g6-1.1.5",
+  "number": "1.1.5",
+  "name": "Multiply two decimals: where does the decimal point go?",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Use a product you know",
+      "text": "If you know the product of two whole numbers, you know many other products. The digits stay the same, and only the point moves. Count the decimal places of both factors together, and give the product as many. Take care when the whole-number product ends in 0: the zeros count as places, too, even if they are not written at the end. An estimate shows if the point is right. If a point is one place off, the number is 10 times too great or too small; two places are 100 times."
+    },
+    {
+      "heading": "Example",
+      "text": "111 times 11 is 1,221, so 1.11 times 0.11 is 0.1221."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "You know that 337 × 79 = 26,623. Use it to find 3.37 × 0.79.",
+          "answer": "2.6623",
+          "wrong": [
+            {
+              "option": "0.26623",
+              "text": "The decimal point is one place too far to the left. The factors have 2 and 2 decimal places, 4 in all."
+            },
+            {
+              "option": "26.623",
+              "text": "The decimal point is one place too far to the right. The factors have 2 and 2 decimal places, 4 in all."
+            },
+            {
+              "option": "266.23",
+              "text": "The decimal point is two places too far to the right. The factors have 2 and 2 decimal places, 4 in all."
+            }
+          ],
+          "right": "2.6623. The factors have 2 and 2 decimal places, 4 in all."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "You know that 789 × 41 = 32,349. Which of these gives 3.2349?",
+          "answer": "7.89 × 0.41",
+          "wrong": [
+            {
+              "option": "0.789 × 0.41",
+              "text": "Those factors have 5 decimal places in all, not 4. 3.2349 has 4 decimal places, and so do the two factors in all."
+            },
+            {
+              "option": "7.89 × 4.1",
+              "text": "Those factors have 3 decimal places in all, not 4. 3.2349 has 4 decimal places, and so do the two factors in all."
+            },
+            {
+              "option": "78.9 × 0.41",
+              "text": "Those factors have 3 decimal places in all, not 4. 3.2349 has 4 decimal places, and so do the two factors in all."
+            }
+          ],
+          "right": "7.89 × 0.41. 3.2349 has 4 decimal places, and so do the two factors in all."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use 403 × 82 = 33,046 to find the missing factor: 4.03 × ___ = 33.046",
+          "answer": "8.2",
+          "wrong": [
+            {
+              "option": "0.82",
+              "text": "The decimal point is one place too far to the left. The product has 3 decimal places and 4.03 has 2, so 1 is left for the other factor."
+            },
+            {
+              "option": "82",
+              "text": "The decimal point is one place too far to the right. The product has 3 decimal places and 4.03 has 2, so 1 is left for the other factor."
+            },
+            {
+              "option": "820",
+              "text": "The decimal point is two places too far to the right. The product has 3 decimal places and 4.03 has 2, so 1 is left for the other factor."
+            }
+          ],
+          "right": "8.2. The product has 3 decimal places and 4.03 has 2, so 1 is left for the other factor."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many decimal places does 7.9 × 7.83 have, when zeros at the end are dropped?",
+          "answer": "3 decimal places",
+          "wrong": [
+            {
+              "option": "2 decimal places",
+              "text": "This product does not end in 0, so nothing is dropped. 79 × 783 = 61,857, and the factors have 3 decimal places in all: 61.857."
+            },
+            {
+              "option": "4 decimal places",
+              "text": "Add the places of the factors: 1 + 2 = 3. 79 × 783 = 61,857, and the factors have 3 decimal places in all: 61.857."
+            },
+            {
+              "option": "5 decimal places",
+              "text": "Add the places of the factors: 1 + 2 = 3. 79 × 783 = 61,857, and the factors have 3 decimal places in all: 61.857."
+            }
+          ],
+          "right": "3 decimal places. 79 × 783 = 61,857, and the factors have 3 decimal places in all: 61.857."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Someone multiplied 28.5 × 1.6, dropped the zeros at the end and had these digits left: 4, 5, 6. What is the product?",
+          "answer": "45.6",
+          "wrong": [
+            {
+              "option": "4.56",
+              "text": "The dropped zeros count as decimal places too. Estimate: about 29 × 2 = 58. So the point must give 45.6."
+            },
+            {
+              "option": "456",
+              "text": "The decimal point is one place too far to the right. Estimate: about 29 × 2 = 58. So the point must give 45.6."
+            },
+            {
+              "option": "4,560",
+              "text": "The decimal point is two places too far to the right. Estimate: about 29 × 2 = 58. So the point must give 45.6."
+            }
+          ],
+          "right": "45.6. Estimate: about 29 × 2 = 58. So the point must give 45.6."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The answer 861.6 for 3.59 × 2.4 is too great. How many times too great?",
+          "answer": "100",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "Count how many places the point is off. The right product is 8.616, and the point is 2 places off."
+            },
+            {
+              "option": "1,000",
+              "text": "Count how many places the point is off. The right product is 8.616, and the point is 2 places off."
+            },
+            {
+              "option": "10,000",
+              "text": "Count how many places the point is off. The right product is 8.616, and the point is 2 places off."
+            }
+          ],
+          "right": "100. The right product is 8.616, and the point is 2 places off."
+        }
+      ]
+    }
+  ]
+}
