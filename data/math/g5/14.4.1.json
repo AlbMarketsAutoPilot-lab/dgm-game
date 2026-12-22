@@ -1,0 +1,759 @@
+{
+  "id": "g5-14.4.1",
+  "number": "14.4.1",
+  "name": "Analyze graphed relationships",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "What a graph tells",
+      "text": "Read the names of the axes first: they tell what each number of a point means. Go right to a number, then up to the line, and read across to the other axis. You can also go backward, from the y-axis to the line and down. A line that goes up by the same amount at each step has one amount for each hour or each pack. Multiply it to go further than the graph. If the line does not start at 0, there was something at the start: count it once. A steeper line grows faster. A flat line means that nothing changes, and a line going down means less."
+    },
+    {
+      "heading": "Example",
+      "text": "If the point (1, 30) is on a line from 0, then 30 more are added each time, and at 40 the line is at 1,200."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The graph shows the cards in equal packs. What does the point (4, 16) tell?",
+          "answer": "16 cards in 4 packs",
+          "wrong": [
+            {
+              "option": "4 cards in 16 packs",
+              "text": "The numbers are switched: the first number is read on the axis going across. Across it shows 4 packs, up it shows 16 cards."
+            },
+            {
+              "option": "16 cards in 1 pack",
+              "text": "That is the amount in 4, not in 1. Across it shows 4 packs, up it shows 16 cards."
+            },
+            {
+              "option": "16 cards in 5 packs",
+              "text": "The first number is 4, not 5. Across it shows 4 packs, up it shows 16 cards."
+            }
+          ],
+          "right": "16 cards in 4 packs. Across it shows 4 packs, up it shows 16 cards.",
+          "pic": {
+            "kind": "plane",
+            "x": 8,
+            "y": 6,
+            "sy": 4,
+            "xl": "Packs",
+            "yl": "Cards",
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    2,
+                    8
+                  ],
+                  [
+                    3,
+                    12
+                  ],
+                  [
+                    4,
+                    16
+                  ],
+                  [
+                    5,
+                    20
+                  ],
+                  [
+                    6,
+                    24
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The graph shows the water that flows into a pool. How many liters flow into the pool in 2 minutes?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "That is for 1 minute. Go right to 2, then up to the line: 10."
+            },
+            {
+              "option": "15",
+              "text": "That is for 3 minutes. Go right to 2, then up to the line: 10."
+            },
+            {
+              "option": "20",
+              "text": "That is 10 too much. Go right to 2, then up to the line: 10."
+            }
+          ],
+          "right": "10. Go right to 2, then up to the line: 10.",
+          "shuffle": true,
+          "pic": {
+            "kind": "plane",
+            "x": 8,
+            "y": 6,
+            "sy": 5,
+            "xl": "Minutes",
+            "yl": "Liters",
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    5
+                  ],
+                  [
+                    2,
+                    10
+                  ],
+                  [
+                    3,
+                    15
+                  ],
+                  [
+                    4,
+                    20
+                  ],
+                  [
+                    5,
+                    25
+                  ],
+                  [
+                    6,
+                    30
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The graph shows the pages Kai reads. How many pages does Kai read each day?",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "40",
+              "text": "That is for 2 days. At 1 day the line is at 20, and it goes up 20 at each step."
+            },
+            {
+              "option": "60",
+              "text": "That is for all 3 days. At 1 day the line is at 20, and it goes up 20 at each step."
+            },
+            {
+              "option": "57",
+              "text": "Do not subtract; look how much the line goes up at each step. At 1 day the line is at 20, and it goes up 20 at each step."
+            }
+          ],
+          "right": "20. At 1 day the line is at 20, and it goes up 20 at each step.",
+          "shuffle": true,
+          "pic": {
+            "kind": "plane",
+            "x": 8,
+            "y": 6,
+            "sy": 10,
+            "xl": "Days",
+            "yl": "Pages",
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    20
+                  ],
+                  [
+                    2,
+                    40
+                  ],
+                  [
+                    3,
+                    60
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The graph shows how far Mei rides a bike. How many days does Mei need for 24 kilometers?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "In 4 days it is 32. Go up to 24, then right to the line, and down: 3."
+            },
+            {
+              "option": "24",
+              "text": "That is the number of kilometers. Go up to 24, then right to the line, and down: 3."
+            },
+            {
+              "option": "6",
+              "text": "That counts the spaces going up. Go up to 24, then right to the line, and down: 3."
+            }
+          ],
+          "right": "3. Go up to 24, then right to the line, and down: 3.",
+          "shuffle": true,
+          "pic": {
+            "kind": "plane",
+            "x": 8,
+            "y": 6,
+            "sy": 4,
+            "xl": "Days",
+            "yl": "Kilometers",
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    8
+                  ],
+                  [
+                    2,
+                    16
+                  ],
+                  [
+                    3,
+                    24
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The graph shows the money Kai earns. It goes on in the same way. How many dollars does Kai earn in 19 hours?",
+          "answer": "285",
+          "wrong": [
+            {
+              "option": "90",
+              "text": "That is where the graph ends, at 6 hours. It goes up 15 at each step, so multiply: 19 × 15 = 285."
+            },
+            {
+              "option": "300",
+              "text": "That is for 20 hours. It goes up 15 at each step, so multiply: 19 × 15 = 285."
+            },
+            {
+              "option": "315",
+              "text": "That is 30 too much. It goes up 15 at each step, so multiply: 19 × 15 = 285."
+            }
+          ],
+          "right": "285. It goes up 15 at each step, so multiply: 19 × 15 = 285.",
+          "shuffle": true,
+          "pic": {
+            "kind": "plane",
+            "x": 8,
+            "y": 6,
+            "sy": 15,
+            "xl": "Hours",
+            "yl": "Dollars",
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    15
+                  ],
+                  [
+                    2,
+                    30
+                  ],
+                  [
+                    3,
+                    45
+                  ],
+                  [
+                    4,
+                    60
+                  ],
+                  [
+                    5,
+                    75
+                  ],
+                  [
+                    6,
+                    90
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana and Lea go on in the same way. How many more kilometers does Ana ride than Lea in 15 days?",
+          "answer": "120",
+          "wrong": [
+            {
+              "option": "240",
+              "text": "That is what Ana alone has. Each day the difference grows by 16 − 8 = 8. 15 × 8 = 120."
+            },
+            {
+              "option": "360",
+              "text": "That adds the two; subtract. Each day the difference grows by 16 − 8 = 8. 15 × 8 = 120."
+            },
+            {
+              "option": "128",
+              "text": "That is 8 too much. Each day the difference grows by 16 − 8 = 8. 15 × 8 = 120."
+            }
+          ],
+          "right": "120. Each day the difference grows by 16 − 8 = 8. 15 × 8 = 120.",
+          "shuffle": true,
+          "pic": {
+            "kind": "plane",
+            "x": 8,
+            "y": 6,
+            "sy": 8,
+            "xl": "Days",
+            "yl": "Kilometers",
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    16
+                  ],
+                  [
+                    2,
+                    32
+                  ],
+                  [
+                    3,
+                    48
+                  ]
+                ],
+                "n": "Ana"
+              },
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    8
+                  ],
+                  [
+                    2,
+                    16
+                  ],
+                  [
+                    3,
+                    24
+                  ]
+                ],
+                "n": "Lea"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "What a graph tells",
+        "text": "Read the names of the axes first: they tell what each number of a point means. Go right to a number, then up to the line, and read across to the other axis. You can also go backward, from the y-axis to the line and down. A line that goes up by the same amount at each step has one amount for each hour or each pack. Multiply it to go further than the graph. If the line does not start at 0, there was something at the start: count it once. A steeper line grows faster. A flat line means that nothing changes, and a line going down means less."
+      },
+      {
+        "heading": "Example",
+        "text": "If the point (1, 30) is on a line from 0, then 30 more are added each time, and at 40 the line is at 1,200."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The graph shows the pages Mei reads. What does the point (3, 60) tell?",
+            "answer": "60 pages in 3 days",
+            "wrong": [
+              {
+                "option": "3 pages in 60 days",
+                "text": "The numbers are switched: the first number is read on the axis going across. Across it shows 3 days, up it shows 60 pages."
+              },
+              {
+                "option": "60 pages in 1 day",
+                "text": "That is the amount in 3, not in 1. Across it shows 3 days, up it shows 60 pages."
+              },
+              {
+                "option": "60 pages in 4 days",
+                "text": "The first number is 3, not 4. Across it shows 3 days, up it shows 60 pages."
+              }
+            ],
+            "right": "60 pages in 3 days. Across it shows 3 days, up it shows 60 pages.",
+            "pic": {
+              "kind": "plane",
+              "x": 8,
+              "y": 6,
+              "sy": 10,
+              "xl": "Days",
+              "yl": "Pages",
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      20
+                    ],
+                    [
+                      2,
+                      40
+                    ],
+                    [
+                      3,
+                      60
+                    ]
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The graph shows the water that flows into a pool. How many gallons flow into the pool in 3 minutes?",
+            "answer": "18",
+            "wrong": [
+              {
+                "option": "24",
+                "text": "That is for 4 minutes. Go right to 3, then up to the line: 18."
+              },
+              {
+                "option": "21",
+                "text": "That is one space too high. Go right to 3, then up to the line: 18."
+              },
+              {
+                "option": "27",
+                "text": "That is 9 too much. Go right to 3, then up to the line: 18."
+              }
+            ],
+            "right": "18. Go right to 3, then up to the line: 18.",
+            "shuffle": true,
+            "pic": {
+              "kind": "plane",
+              "x": 8,
+              "y": 6,
+              "sy": 3,
+              "xl": "Minutes",
+              "yl": "Gallons",
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      6
+                    ],
+                    [
+                      2,
+                      12
+                    ],
+                    [
+                      3,
+                      18
+                    ]
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The graph shows the water that flows into a pool. How many gallons flow into the pool each minute?",
+            "answer": "15",
+            "wrong": [
+              {
+                "option": "14",
+                "text": "That is 1 too little. At 1 minute the line is at 15, and it goes up 15 at each step."
+              },
+              {
+                "option": "30",
+                "text": "That is for 2 minutes. At 1 minute the line is at 15, and it goes up 15 at each step."
+              },
+              {
+                "option": "60",
+                "text": "That is for all 4 minutes. At 1 minute the line is at 15, and it goes up 15 at each step."
+              }
+            ],
+            "right": "15. At 1 minute the line is at 15, and it goes up 15 at each step.",
+            "shuffle": true,
+            "pic": {
+              "kind": "plane",
+              "x": 8,
+              "y": 6,
+              "sy": 10,
+              "xl": "Minutes",
+              "yl": "Gallons",
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      15
+                    ],
+                    [
+                      2,
+                      30
+                    ],
+                    [
+                      3,
+                      45
+                    ],
+                    [
+                      4,
+                      60
+                    ]
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The graph shows the weight of equal crates of apples. How many crates hold 75 pounds?",
+            "answer": "3",
+            "wrong": [
+              {
+                "option": "4",
+                "text": "In 4 crates it is 100. Go up to 75, then right to the line, and down: 3."
+              },
+              {
+                "option": "75",
+                "text": "That is the number of pounds. Go up to 75, then right to the line, and down: 3."
+              },
+              {
+                "option": "5",
+                "text": "In 5 crates it is 125. Go up to 75, then right to the line, and down: 3."
+              }
+            ],
+            "right": "3. Go up to 75, then right to the line, and down: 3.",
+            "shuffle": true,
+            "pic": {
+              "kind": "plane",
+              "x": 8,
+              "y": 6,
+              "sy": 25,
+              "xl": "Crates",
+              "yl": "Pounds",
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      25
+                    ],
+                    [
+                      2,
+                      50
+                    ],
+                    [
+                      3,
+                      75
+                    ],
+                    [
+                      4,
+                      100
+                    ],
+                    [
+                      5,
+                      125
+                    ],
+                    [
+                      6,
+                      150
+                    ]
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The graph shows the water that flows into a pool. It goes on in the same way. How many gallons flow into the pool in 18 minutes?",
+            "answer": "360",
+            "wrong": [
+              {
+                "option": "60",
+                "text": "That is where the graph ends, at 3 minutes. It goes up 20 at each step, so multiply: 18 × 20 = 360."
+              },
+              {
+                "option": "80",
+                "text": "That is for 4 minutes. It goes up 20 at each step, so multiply: 18 × 20 = 360."
+              },
+              {
+                "option": "380",
+                "text": "That is for 19 minutes. It goes up 20 at each step, so multiply: 18 × 20 = 360."
+              }
+            ],
+            "right": "360. It goes up 20 at each step, so multiply: 18 × 20 = 360.",
+            "shuffle": true,
+            "pic": {
+              "kind": "plane",
+              "x": 8,
+              "y": 6,
+              "sy": 10,
+              "xl": "Minutes",
+              "yl": "Gallons",
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      20
+                    ],
+                    [
+                      2,
+                      40
+                    ],
+                    [
+                      3,
+                      60
+                    ]
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Mei and Kai go on in the same way. How many more miles does Mei ride than Kai in 8 days?",
+            "answer": "80",
+            "wrong": [
+              {
+                "option": "10",
+                "text": "That is after 1 day. Each day the difference grows by 20 − 10 = 10. 8 × 10 = 80."
+              },
+              {
+                "option": "30",
+                "text": "That is after 3 days, where the graph ends. Each day the difference grows by 20 − 10 = 10. 8 × 10 = 80."
+              },
+              {
+                "option": "160",
+                "text": "That is what Mei alone has. Each day the difference grows by 20 − 10 = 10. 8 × 10 = 80."
+              }
+            ],
+            "right": "80. Each day the difference grows by 20 − 10 = 10. 8 × 10 = 80.",
+            "shuffle": true,
+            "pic": {
+              "kind": "plane",
+              "x": 8,
+              "y": 6,
+              "sy": 10,
+              "xl": "Days",
+              "yl": "Miles",
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      20
+                    ],
+                    [
+                      2,
+                      40
+                    ],
+                    [
+                      3,
+                      60
+                    ]
+                  ],
+                  "n": "Mei"
+                },
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      10
+                    ],
+                    [
+                      2,
+                      20
+                    ],
+                    [
+                      3,
+                      30
+                    ]
+                  ],
+                  "n": "Kai"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,312 @@
+{
+  "id": "g5-14.1.2",
+  "number": "14.1.2",
+  "name": "Objects on a coordinate plane",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Read a map",
+      "text": "A map can lie on a coordinate plane, so every place has an ordered pair. Start at (0, 0). First count the spaces going right, then the spaces going up. To walk from one place to another on the grid lines, count how many spaces you go left or right, and how many you go up or down. Going right makes the first number greater, going left makes it smaller. Going up makes the second number greater, going down makes it smaller. The place halfway between two others is halfway for both numbers."
+    },
+    {
+      "heading": "Example",
+      "text": "From a tree at (30, 20), walk 10 left and 15 up: you come to (20, 35)."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The map shows a campsite. What is at (1, 6)?",
+          "answer": "The tower",
+          "wrong": [
+            {
+              "option": "The cave",
+              "text": "The two numbers are switched: the first number goes right, the second goes up. Go 1 right and 6 up from (0, 0)."
+            },
+            {
+              "option": "The forest",
+              "text": "The forest is at (3, 5). Go 1 right and 6 up from (0, 0)."
+            },
+            {
+              "option": "The well",
+              "text": "The well is at (10, 3). Go 1 right and 6 up from (0, 0)."
+            }
+          ],
+          "right": "The tower. Go 1 right and 6 up from (0, 0).",
+          "pic": {
+            "kind": "plane",
+            "x": 10,
+            "y": 6,
+            "pts": [
+              [
+                1,
+                6,
+                "Tower"
+              ],
+              [
+                6,
+                1,
+                "Cave"
+              ],
+              [
+                3,
+                5,
+                "Forest"
+              ],
+              [
+                10,
+                3,
+                "Well"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The map shows a farm. Where is the garden?",
+          "answer": "(6, 2)",
+          "wrong": [
+            {
+              "option": "(2, 6)",
+              "text": "The two numbers are switched: the first number goes right, the second goes up. The garden is 6 right and 2 up."
+            },
+            {
+              "option": "(2, 1)",
+              "text": "That is the gate. The garden is 6 right and 2 up."
+            },
+            {
+              "option": "(7, 2)",
+              "text": "That is one unit too far right. The garden is 6 right and 2 up."
+            }
+          ],
+          "right": "(6, 2). The garden is 6 right and 2 up.",
+          "pic": {
+            "kind": "plane",
+            "x": 10,
+            "y": 6,
+            "pts": [
+              [
+                6,
+                2,
+                "Garden"
+              ],
+              [
+                2,
+                1,
+                "Gate"
+              ],
+              [
+                9,
+                6,
+                "Mill"
+              ],
+              [
+                5,
+                5,
+                "Pond"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei is at the market and walks 4 right and 2 down. At which point is Mei then?",
+          "answer": "(6, 4)",
+          "wrong": [
+            {
+              "option": "(6, 8)",
+              "text": "That goes up, not down. Start at (2, 6). First number: 2 + 4 = 6. Second number: 6 − 2 = 4."
+            },
+            {
+              "option": "(0, 10)",
+              "text": "That mixes up the two steps. Start at (2, 6). First number: 2 + 4 = 6. Second number: 6 − 2 = 4."
+            },
+            {
+              "option": "(4, 6)",
+              "text": "The two numbers are switched: the first number goes right, the second goes up. Start at (2, 6). First number: 2 + 4 = 6. Second number: 6 − 2 = 4."
+            }
+          ],
+          "right": "(6, 4). Start at (2, 6). First number: 2 + 4 = 6. Second number: 6 − 2 = 4.",
+          "pic": {
+            "kind": "plane",
+            "x": 10,
+            "y": 6,
+            "pts": [
+              [
+                2,
+                6,
+                "Market"
+              ],
+              [
+                8,
+                1,
+                "Bank"
+              ],
+              [
+                9,
+                5,
+                "Park"
+              ],
+              [
+                1,
+                3,
+                "Zoo"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which way goes from the museum to the park on the grid lines?",
+          "answer": "4 left, 3 down",
+          "wrong": [
+            {
+              "option": "4 right, 3 up",
+              "text": "That is the way back, from the park to the museum. From (9, 6) to (5, 3): 4 left, 3 down."
+            },
+            {
+              "option": "4 right, 3 down",
+              "text": "Look again: left or right? From (9, 6) to (5, 3): 4 left, 3 down."
+            },
+            {
+              "option": "3 left, 4 down",
+              "text": "That mixes up the way across and the way up or down. From (9, 6) to (5, 3): 4 left, 3 down."
+            }
+          ],
+          "right": "4 left, 3 down. From (9, 6) to (5, 3): 4 left, 3 down.",
+          "pic": {
+            "kind": "plane",
+            "x": 10,
+            "y": 6,
+            "pts": [
+              [
+                9,
+                6,
+                "Museum"
+              ],
+              [
+                5,
+                3,
+                "Park"
+              ],
+              [
+                6,
+                5,
+                "Zoo"
+              ],
+              [
+                3,
+                4,
+                "Bank"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei walks on the grid lines. How many units is it from the market to the zoo, and then to the pool?",
+          "answer": "13",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "That is only the way to the zoo. To the zoo: 6 units. To the pool: 7 units. 6 + 7 = 13."
+            },
+            {
+              "option": "7",
+              "text": "That is only the way from the zoo to the pool. To the zoo: 6 units. To the pool: 7 units. 6 + 7 = 13."
+            },
+            {
+              "option": "12",
+              "text": "That is 1 too little. To the zoo: 6 units. To the pool: 7 units. 6 + 7 = 13."
+            }
+          ],
+          "right": "13. To the zoo: 6 units. To the pool: 7 units. 6 + 7 = 13.",
+          "shuffle": true,
+          "pic": {
+            "kind": "plane",
+            "x": 10,
+            "y": 6,
+            "pts": [
+              [
+                1,
+                2,
+                "Market"
+              ],
+              [
+                3,
+                6,
+                "Zoo"
+              ],
+              [
+                7,
+                3,
+                "Pool"
+              ],
+              [
+                6,
+                1,
+                "Library"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A new sign goes exactly halfway between the pool and the museum. Which ordered pair names its place?",
+          "answer": "(6, 4)",
+          "wrong": [
+            {
+              "option": "(4, 6)",
+              "text": "The two numbers are switched: the first number goes right, the second goes up. First number: 6 is halfway from 3 to 9. Second number: 4 is halfway from 3 to 5."
+            },
+            {
+              "option": "(3, 1)",
+              "text": "That is half the way, but it starts at the origin. First number: 6 is halfway from 3 to 9. Second number: 4 is halfway from 3 to 5."
+            },
+            {
+              "option": "(6, 2)",
+              "text": "That is how far apart they are. First number: 6 is halfway from 3 to 9. Second number: 4 is halfway from 3 to 5."
+            }
+          ],
+          "right": "(6, 4). First number: 6 is halfway from 3 to 9. Second number: 4 is halfway from 3 to 5.",
+          "pic": {
+            "kind": "plane",
+            "x": 10,
+            "y": 6,
+            "pts": [
+              [
+                9,
+                3,
+                "Pool"
+              ],
+              [
+                3,
+                5,
+                "Museum"
+              ],
+              [
+                1,
+                4,
+                "Park"
+              ],
+              [
+                7,
+                6,
+                "Library"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

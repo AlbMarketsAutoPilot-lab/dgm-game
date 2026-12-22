@@ -51,8 +51,8 @@ describe("course", () => {
       const g4 = COURSE.filter((e) => e.grade.id === "g4" && e.topic.number === t);
       expect([g4.length, g4[0].number, g4[g4.length - 1].number]).toEqual([n, first, last]);
     }
-    // Grade 5 (owner's lists, M9): Topic 1, 22 chapters from 1.1.1 to 1.7.1 (1.1.3 the owner-approved sample); Topic 2, 15 chapters; Topic 3, 17 chapters (3.6.1 created); Topic 4, 19 chapters; Topic 5, 15 chapters; Topic 6, 13 chapters; Topic 7, 22 chapters; Topic 8, 30 chapters; Topic 9, 13 chapters; Topic 10, 7 chapters; Topic 11, 9 chapters; Topic 12, 16 chapters; Topic 13, 10 chapters
-    for (const [t, n, first, last] of [["1", 22, "1.1.1", "1.7.1"], ["2", 15, "2.1.1", "2.6.1"], ["3", 17, "3.1.1", "3.9.2"], ["4", 19, "4.1.1", "4.9.2"], ["5", 15, "5.1.1", "5.8.2"], ["6", 13, "6.1.1", "6.6.1"], ["7", 22, "7.1.1", "7.12.3"], ["8", 30, "8.1.1", "8.9.2"], ["9", 13, "9.1.1", "9.8.1"], ["10", 7, "10.1.1", "10.4.1"], ["11", 9, "11.1.1", "11.5.1"], ["12", 16, "12.1.1", "12.9.1"], ["13", 10, "13.1.1", "13.4.3"]] as const) {
+    // Grade 5 (owner's lists, M9): Topic 1, 22 chapters from 1.1.1 to 1.7.1 (1.1.3 the owner-approved sample); Topic 2, 15 chapters; Topic 3, 17 chapters (3.6.1 created); Topic 4, 19 chapters; Topic 5, 15 chapters; Topic 6, 13 chapters; Topic 7, 22 chapters; Topic 8, 30 chapters; Topic 9, 13 chapters; Topic 10, 7 chapters; Topic 11, 9 chapters; Topic 12, 16 chapters; Topic 13, 10 chapters; Topic 14, 6 chapters
+    for (const [t, n, first, last] of [["1", 22, "1.1.1", "1.7.1"], ["2", 15, "2.1.1", "2.6.1"], ["3", 17, "3.1.1", "3.9.2"], ["4", 19, "4.1.1", "4.9.2"], ["5", 15, "5.1.1", "5.8.2"], ["6", 13, "6.1.1", "6.6.1"], ["7", 22, "7.1.1", "7.12.3"], ["8", 30, "8.1.1", "8.9.2"], ["9", 13, "9.1.1", "9.8.1"], ["10", 7, "10.1.1", "10.4.1"], ["11", 9, "11.1.1", "11.5.1"], ["12", 16, "12.1.1", "12.9.1"], ["13", 10, "13.1.1", "13.4.3"], ["14", 6, "14.1.1", "14.4.1"]] as const) {
       const g5 = COURSE.filter((e) => e.grade.id === "g5" && e.topic.number === t);
       expect([g5.length, g5[0].number, g5[g5.length - 1].number]).toEqual([n, first, last]);
     }

@@ -1,0 +1,247 @@
+{
+  "id": "g5-14.2.1",
+  "number": "14.2.1",
+  "name": "Graph points on a coordinate plane",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Right, then up",
+      "text": "To graph an ordered pair, put your pencil on the origin, not on 1. Move right as many units as the first number says. Then move up as many units as the second number says, and draw the point. A 0 means: do not move that way. Points can make a pattern: find the step from one to the next and repeat it. Points can also be corners of a figure. In a rectangle with sides along the grid lines, corners straight above each other share the first number, and corners beside each other share the second. The length of a side is the difference of the numbers that change."
+    },
+    {
+      "heading": "Example",
+      "text": "Corners at (20, 30) and (60, 30): the side is 40 units long."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which point is at (6, 1)?",
+          "answer": "Point A",
+          "wrong": [
+            {
+              "option": "Point B",
+              "text": "Point B is at (1, 1). Go 6 right and 1 up from (0, 0)."
+            },
+            {
+              "option": "Point C",
+              "text": "Point C is at (6, 4). Go 6 right and 1 up from (0, 0)."
+            },
+            {
+              "option": "Point D",
+              "text": "The two numbers are switched: the first number goes right, the second goes up. Go 6 right and 1 up from (0, 0)."
+            }
+          ],
+          "right": "Point A. Go 6 right and 1 up from (0, 0).",
+          "pic": {
+            "kind": "plane",
+            "x": 10,
+            "y": 6,
+            "pts": [
+              [
+                6,
+                1,
+                "A"
+              ],
+              [
+                1,
+                1,
+                "B"
+              ],
+              [
+                6,
+                4,
+                "C"
+              ],
+              [
+                1,
+                6,
+                "D"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "You start at the origin. Which way takes you to (4, 5)?",
+          "answer": "4 right, then 5 up",
+          "wrong": [
+            {
+              "option": "4 up, then 5 right",
+              "text": "The two numbers are switched. The first number goes right, the second goes up."
+            },
+            {
+              "option": "5 right, then 4 up",
+              "text": "The two numbers are switched. The first number goes right, the second goes up."
+            },
+            {
+              "option": "9 right, then 5 up",
+              "text": "Do not add the numbers. The first number goes right, the second goes up."
+            }
+          ],
+          "right": "4 right, then 5 up. The first number goes right, the second goes up."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei wants to graph (6, 2) and draws point P. What is the mistake?",
+          "answer": "One unit too low",
+          "wrong": [
+            {
+              "option": "The numbers are switched",
+              "text": "Switched, it would be at (2, 6). Point P is at (6, 1), not at (6, 2)."
+            },
+            {
+              "option": "One unit too far up",
+              "text": "That would be at (6, 3). Point P is at (6, 1), not at (6, 2)."
+            },
+            {
+              "option": "One unit too far right",
+              "text": "That would be at (7, 2). Point P is at (6, 1), not at (6, 2)."
+            }
+          ],
+          "right": "One unit too low. Point P is at (6, 1), not at (6, 2).",
+          "pic": {
+            "kind": "plane",
+            "x": 10,
+            "y": 6,
+            "pts": [
+              [
+                6,
+                1,
+                "P"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Points A, B, and C make a pattern. Which ordered pair comes next?",
+          "answer": "(6, 1)",
+          "wrong": [
+            {
+              "option": "(6, 2)",
+              "text": "Each step goes up or down too. Each step is 1 right and 1 down. From C at (5, 2) you come to (6, 1)."
+            },
+            {
+              "option": "(5, 1)",
+              "text": "Each step goes right too. Each step is 1 right and 1 down. From C at (5, 2) you come to (6, 1)."
+            },
+            {
+              "option": "(1, 6)",
+              "text": "The two numbers are switched: the first number goes right, the second goes up. Each step is 1 right and 1 down. From C at (5, 2) you come to (6, 1)."
+            }
+          ],
+          "right": "(6, 1). Each step is 1 right and 1 down. From C at (5, 2) you come to (6, 1).",
+          "pic": {
+            "kind": "plane",
+            "x": 10,
+            "y": 6,
+            "pts": [
+              [
+                3,
+                4,
+                "A"
+              ],
+              [
+                4,
+                3,
+                "B"
+              ],
+              [
+                5,
+                2,
+                "C"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Slide the whole triangle 2 left and 1 down. Which ordered pair names the new corner A?",
+          "answer": "(5, 0)",
+          "wrong": [
+            {
+              "option": "(9, 2)",
+              "text": "That moves it the other way. Corner A is at (7, 1). 7 − 2 = 5 and 1 − 1 = 0."
+            },
+            {
+              "option": "(0, 5)",
+              "text": "The two numbers are switched: the first number goes right, the second goes up. Corner A is at (7, 1). 7 − 2 = 5 and 1 − 1 = 0."
+            },
+            {
+              "option": "(7, 1)",
+              "text": "That is where corner A is now. Corner A is at (7, 1). 7 − 2 = 5 and 1 − 1 = 0."
+            }
+          ],
+          "right": "(5, 0). Corner A is at (7, 1). 7 − 2 = 5 and 1 − 1 = 0.",
+          "pic": {
+            "kind": "plane",
+            "x": 10,
+            "y": 6,
+            "pts": [
+              [
+                7,
+                1,
+                "A"
+              ],
+              [
+                9,
+                1,
+                "B"
+              ],
+              [
+                10,
+                6,
+                "C"
+              ]
+            ],
+            "loop": [
+              [
+                7,
+                1
+              ],
+              [
+                9,
+                1
+              ],
+              [
+                10,
+                6
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A rectangle has its corners at (10, 5), (23, 5), (23, 11), and (10, 11). What is its perimeter, in units?",
+          "answer": "38",
+          "wrong": [
+            {
+              "option": "19",
+              "text": "That is only two of the four sides. One side is 23 − 10 = 13 units, the other is 11 − 5 = 6 units. 2 × 13 + 2 × 6 = 38."
+            },
+            {
+              "option": "78",
+              "text": "That is the area. One side is 23 − 10 = 13 units, the other is 11 − 5 = 6 units. 2 × 13 + 2 × 6 = 38."
+            },
+            {
+              "option": "68",
+              "text": "That uses the coordinates as if they were lengths. One side is 23 − 10 = 13 units, the other is 11 − 5 = 6 units. 2 × 13 + 2 × 6 = 38."
+            }
+          ],
+          "right": "38. One side is 23 − 10 = 13 units, the other is 11 − 5 = 6 units. 2 × 13 + 2 × 6 = 38.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

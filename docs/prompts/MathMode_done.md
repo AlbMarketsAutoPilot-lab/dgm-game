@@ -1628,6 +1628,19 @@
   part stands for, how it changes with the story; larger numbers, remainders and a number that is not needed.
   No measurement units, no pictures. Short expressions in a question stay on one line (no-break spaces); the longest
   texts seen at 390x844, 360x640 and 844x390.
+- **Grade 5 Topic 14 "Graph Points on the Coordinate Plane" (M9, 22 Dec 2026), 6 chapters, 14.1.1 to 14.4.1** (owner's
+  list, 4 lessons, none created). One file, `src/math/g5/t14.ts`; `test/g5/check14.ts` works every answer out again from
+  the picture's points, table, and lines. No grade below has a coordinate plane (Common Core 5.G.A.1, 5.G.A.2,
+  5.OA.B.3): the axes, the origin, coordinates, points on an axis, points told by clues; places on a map (moves, ways,
+  trips, the nearest place, halfway); points from ordered pairs, which mistake someone made, a pattern of points, the
+  fourth corner of a rectangle, a triangle that slides, perimeter and area from corners; tables of data and their graphs
+  (a missing or wrong point, a number read halfway between two marks, the least scale that fits); rules (y = 3 × x + 2)
+  forward and backward, the rule that fits every row, two patterns as ordered pairs and how they compare; line graphs
+  (what a point tells, the amount for each one, further than the graph, a start above 0, two lines, a rest on a ride).
+  **Metric and US:** 14.3.1 and 14.4.1 (centimeters, kilometers, liters, kilograms / inches, miles, gallons, pounds).
+  Picture: `plane` (`src/render/art-vol.ts`) is new: a grid with letters, words, lines or a figure, axis names and
+  scales, and a table on its left or alone; 6 spaces high with short questions, so that its numbers stay readable; seen
+  at 390x844, 360x640 and 844x390.
 - **Metric and US conversion of the older Topics: done (owner, 17 Dec 2026).** A search of every chapter for unit words
   and marks found that every Grade 2 and Grade 3 chapter with a measurement unit has its US version (Grade 2: 36 chapters,
   Grade 3: 45); Grade 4 was built with both (32). Kindergarten and Grade 1 use no standard units (cups of water, steps),
@@ -1636,7 +1649,7 @@
   recommendation, asked by the owner). `docs/prompts/MathMode_M9_G5.md` is the Grade 5 session card: token saving
   (one Topic per session, medium effort after Topic 1, reading by parts, tests split per Topic), better quality (more
   sentence forms, real contexts, more steps), the set-up around the sample chapter g5-1.1.3, and the prompt to paste.
-- **The next session:** Grade 5 Topic 14, from `docs/prompts/MathMode_M9_G5.md` (medium effort).
+- **The next session:** Grade 5 Topic 15, from `docs/prompts/MathMode_M9_G5.md` (medium effort).
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

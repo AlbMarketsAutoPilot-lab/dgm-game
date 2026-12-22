@@ -1,0 +1,202 @@
+{
+  "id": "g5-14.1.1",
+  "number": "14.1.1",
+  "name": "Describe the coordinate plane",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two number lines",
+      "text": "A coordinate plane has two number lines, called axes. The x-axis goes across, the y-axis goes up. They meet at the origin, the point (0, 0). Every point has a name made of two numbers, an ordered pair. The first number, the x-coordinate, tells how far right to go from the origin. The second number, the y-coordinate, tells how far up. The order matters: switch the numbers and you come to another point. If the first number is 0, you do not go right, so the point is on the y-axis. If the second number is 0, it is on the x-axis."
+    },
+    {
+      "heading": "Example",
+      "text": "The point (40, 25) is 40 units right of the y-axis and 25 units above the x-axis."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the x-axis of a coordinate plane?",
+          "answer": "The number line going across",
+          "wrong": [
+            {
+              "option": "The number line going up",
+              "text": "That is the y-axis. The x-axis is this: the number line going across."
+            },
+            {
+              "option": "The point where the axes meet",
+              "text": "That is the origin. The x-axis is this: the number line going across."
+            },
+            {
+              "option": "How far up a point is",
+              "text": "That is the y-coordinate. The x-axis is this: the number line going across."
+            }
+          ],
+          "right": "The number line going across. The x-axis is this: the number line going across."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many units above the x-axis is point A?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "That is 1 too little. Count the spaces up from the x-axis: 3."
+            },
+            {
+              "option": "1",
+              "text": "That is 2 too little. Count the spaces up from the x-axis: 3."
+            },
+            {
+              "option": "8",
+              "text": "That is how far it is from the y-axis. Count the spaces up from the x-axis: 3."
+            }
+          ],
+          "right": "3. Count the spaces up from the x-axis: 3.",
+          "shuffle": true,
+          "pic": {
+            "kind": "plane",
+            "x": 10,
+            "y": 6,
+            "pts": [
+              [
+                8,
+                3,
+                "A"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which ordered pair names point C?",
+          "answer": "(5, 1)",
+          "wrong": [
+            {
+              "option": "(1, 5)",
+              "text": "The two numbers are switched: the first number goes right, the second goes up. Point C is 5 right and 1 up."
+            },
+            {
+              "option": "(2, 3)",
+              "text": "That is point A. Point C is 5 right and 1 up."
+            },
+            {
+              "option": "(5, 2)",
+              "text": "That is one unit too far up. Point C is 5 right and 1 up."
+            }
+          ],
+          "right": "(5, 1). Point C is 5 right and 1 up.",
+          "pic": {
+            "kind": "plane",
+            "x": 10,
+            "y": 6,
+            "pts": [
+              [
+                2,
+                3,
+                "A"
+              ],
+              [
+                8,
+                2,
+                "B"
+              ],
+              [
+                5,
+                1,
+                "C"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "You graph (16, 7) from the origin. What is the 16 for?",
+          "answer": "Go 16 units right",
+          "wrong": [
+            {
+              "option": "Go 16 units up",
+              "text": "The 16 is the first number. The first number goes right, the second goes up."
+            },
+            {
+              "option": "Go 7 units up",
+              "text": "That is what the 7 tells. The first number goes right, the second goes up."
+            },
+            {
+              "option": "Go 7 units right",
+              "text": "The number is 16, not 7. The first number goes right, the second goes up."
+            }
+          ],
+          "right": "Go 16 units right. The first number goes right, the second goes up."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many units apart are points A and B?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "That counts only the points between them. Both have the x-coordinate 3. Subtract the others: 6 − 3 = 3."
+            },
+            {
+              "option": "1",
+              "text": "That is 2 too little. Both have the x-coordinate 3. Subtract the others: 6 − 3 = 3."
+            },
+            {
+              "option": "0",
+              "text": "That is 3 too few. Both have the x-coordinate 3. Subtract the others: 6 − 3 = 3."
+            }
+          ],
+          "right": "3. Both have the x-coordinate 3. Subtract the others: 6 − 3 = 3.",
+          "shuffle": true,
+          "pic": {
+            "kind": "plane",
+            "x": 10,
+            "y": 6,
+            "pts": [
+              [
+                3,
+                3,
+                "A"
+              ],
+              [
+                3,
+                6,
+                "B"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A point is 4 units to the right of the y-axis. It is 3 times as far above the x-axis. Which ordered pair names it?",
+          "answer": "(4, 12)",
+          "wrong": [
+            {
+              "option": "(12, 4)",
+              "text": "The two numbers are switched: the first number goes right, the second goes up. Up: 3 × 4 = 12."
+            },
+            {
+              "option": "(4, 7)",
+              "text": "\"3 times as far\" means multiply by 3. Up: 3 × 4 = 12."
+            },
+            {
+              "option": "(12, 12)",
+              "text": "Only the way up is multiplied. Up: 3 × 4 = 12."
+            }
+          ],
+          "right": "(4, 12). Up: 3 × 4 = 12."
+        }
+      ]
+    }
+  ]
+}

@@ -45,3 +45,71 @@ export function prism(p: Prism): string {
   const say = p.cols.map(([l, h]) => `${p.ask === "l" ? "?" : l} long and ${h} tall`).join(", ");
   return `<svg class="art qz-count" viewBox="-2 -2 ${f1(W + 6)} ${f1(H + 9)}" role="img" aria-label="${p.ask ? "A prism with one unknown edge" : `${one ? "A rectangular prism" : `A figure of ${n} prisms`}, in ${p.u}: ${say}, ${p.w} wide`}.">${s}</svg>`;
 }
+
+// ---- Math mode M9 (Grade 5 Topic 14): a coordinate plane (first quadrant) ----
+// `x` and `y`: how many spaces each axis has; `sx`, `sy`: what a space stands for (1). `pts`: points with a letter or a word
+// beside them. `lns`: points joined by lines, with a name at the end; `loop` joins a figure's corners without new dots.
+// `xl`, `yl`: what the axes count (else x and y; a graph with them has wider spaces). `mark`: the x-axis, the y-axis or the
+// origin is red, with a question mark. `tab`: a table of two columns on its left (`ask`: row and column of the question
+// mark); `bare`: the table only.
+type XY = [number, number];
+export type Plane = {
+  kind: "plane"; x: number; y: number; sx?: number; sy?: number; pts?: [number, number, string?][]; lns?: { p: XY[]; n?: string }[]; loop?: XY[];
+  xl?: string; yl?: string; mark?: "x" | "y" | "o"; tab?: { head: [string, string]; rows: XY[]; ask?: XY }; bare?: true;
+};
+export function plane(p: Plane): string {
+  const FS = 19, cw = p.xl ? 30 : 22, ch = 22, sx = p.sx ?? 1, sy = p.sy ?? 1, com = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","), wide = (t: string, f = FS) => t.length * f * 0.58;
+  const txt = (x: number, y: number, t: string, a = "middle", f = FS, fill = INK) => `<text x="${f1(x)}" y="${f1(y)}" text-anchor="${a}" font-size="${f}" font-weight="700" fill="${fill}" stroke="#fffaf0" stroke-width="4" paint-order="stroke" stroke-linejoin="round">${t}</text>`;
+  const box = (x: number, y: number) => `<rect x="${f1(x - 13)}" y="${f1(y - 13)}" width="26" height="26" rx="5" fill="#ffffff" stroke="${C.red}" stroke-width="2.4"/><text x="${f1(x)}" y="${f1(y + 7)}" text-anchor="middle" font-size="20" font-weight="700" fill="${C.red}">?</text>`;
+  let s = "", tw = 0;
+  const gh = p.bare ? 0 : 27 + p.y * ch + 27, rh = 29, th = p.tab ? (p.tab.rows.length + 1) * rh : 0, H = Math.max(gh, th + 20);
+  if (p.tab) {
+    const t = p.tab, y0 = (H - th) / 2, w = t.head.map((h, i) => Math.max(46, wide(h) + 14, ...t.rows.map((r) => wide(com(r[i]), 20) + 16)));
+    tw = 10 + w[0] + w[1];
+    [0, 1].forEach((c) => {
+      const x = 10 + (c ? w[0] : 0);
+      s += `<rect x="${f1(x)}" y="${f1(y0)}" width="${f1(w[c])}" height="${rh}" fill="#f2e6c8" stroke="${INK}" stroke-width="1.4"/>` + txt(x + w[c] / 2, y0 + 20, t.head[c]);
+      t.rows.forEach((r, i) => {
+        const y = y0 + rh * (i + 1);
+        s += `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w[c])}" height="${rh}" fill="#fffdf6" stroke="#b9a7c9" stroke-width="1.4"/>` + (t.ask && t.ask[0] === i && t.ask[1] === c ? box(x + w[c] / 2, y + rh / 2) : txt(x + w[c] / 2, y + 21, com(r[c]), "middle", 20));
+      });
+    });
+  }
+  let W = tw + 10;
+  if (!p.bare) {
+    const ox = tw + 18 + Math.max(...Array.from({ length: p.y }, (_, i) => wide(com((i + 1) * sy)))), oy = 27 + p.y * ch, ax = ox + p.x * cw, X = (v: number) => ox + (v / sx) * cw, Y = (v: number) => oy - (v / sy) * ch;
+    W = ax + 22 + wide(p.xl ?? "x") + 8;
+    for (const l of p.lns ?? []) if (l.n) W = Math.max(W, X(l.p[l.p.length - 1][0]) + 14 + wide(l.n) + 8);
+    let g = "";
+    for (let i = 1; i <= p.x; i++) g += `M${f1(ox + i * cw)} ${oy}V${oy - p.y * ch}`;
+    for (let i = 1; i <= p.y; i++) g += `M${f1(ox)} ${oy - i * ch}H${f1(ax)}`;
+    s += `<rect x="${f1(ox)}" y="${oy - p.y * ch}" width="${p.x * cw}" height="${p.y * ch}" fill="#ffffff"/><path d="${g}" stroke="#b7c6dc" stroke-width="1.3" fill="none"/>`;
+    const axis = (d: string, on: boolean) => `<path d="${d}" fill="none" stroke="${on ? C.red : INK}" stroke-width="${on ? 4.6 : 2.6}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    s += axis(`M${f1(ox)} ${oy}H${f1(ax + 14)}m-6 -5l6 5l-6 5`, p.mark === "x") + axis(`M${f1(ox)} ${oy}V${oy - p.y * ch - 14}m-5 6l5 -6l5 6`, p.mark === "y");
+    for (let i = 1; i <= p.x; i++) s += txt(ox + i * cw, oy + 20, com(i * sx));
+    for (let i = 1; i <= p.y; i++) s += txt(ox - 7, oy - i * ch + 6, com(i * sy), "end");
+    s += txt(ox - 7, oy + 18, "0", "end");
+    if (!p.mark) s += txt(ax + 20, oy + 6, p.xl ?? "x", "start") + txt(ox + 11, 17, p.yl ?? "y", "start");
+    if (p.mark === "x") s += box(ox + 5 * cw, oy - 1.5 * ch);
+    if (p.mark === "y") s += box(ox + 1.5 * cw, oy - 4 * ch);
+    if (p.mark === "o") s += `<path d="M${f1(ox + 2.3 * cw)} ${f1(oy - 2.3 * ch)}L${f1(ox + 12)} ${oy - 12}m9 0h-9v-9" fill="none" stroke="${C.red}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${f1(ox)}" cy="${oy}" r="6.5" fill="${C.red}"/>` + box(ox + 2.8 * cw, oy - 2.8 * ch);
+    const dot = (x: number, y: number, c: string) => `<circle cx="${f1(X(x))}" cy="${f1(Y(y))}" r="5.4" fill="${c}" stroke="#ffffff" stroke-width="1.6"/>`;
+    if (p.loop) s += `<path d="M${p.loop.map(([x, y]) => `${f1(X(x))} ${f1(Y(y))}`).join("L")}z" fill="#a4cbec66" stroke="${C.deep}" stroke-width="2.4" stroke-linejoin="round"/>`;
+    (p.lns ?? []).forEach((l, i) => {
+      const c = i ? C.red : C.deep, [ex, ey] = l.p[l.p.length - 1];
+      s += `<path d="M${l.p.map(([x, y]) => `${f1(X(x))} ${f1(Y(y))}`).join("L")}" fill="none" stroke="${c}" stroke-width="2.8" stroke-linejoin="round"${i ? ` stroke-dasharray="7 4"` : ""}/>` + l.p.map(([x, y]) => dot(x, y, c)).join("") + (l.n ? txt(X(ex) + 9, Y(ey) + 6, l.n, "start", FS, c) : "");
+    });
+    let lab = "";
+    for (const [x, y, t] of p.pts ?? []) {
+      s += dot(x, y, C.deep);
+      if (t) lab += t.length > 1 ? (X(x) + 9 + wide(t) > ax + 4 ? txt(X(x) - 9, Y(y) + 6, t, "end") : txt(X(x) + 9, Y(y) + 6, t, "start")) : y === p.y * sy ? txt(X(x) + 9, Y(y) + 3, t, "start", 20) : txt(X(x) + 5, Y(y) - 7, t, "start", 20); // the top row: beside the point, not on the axis name
+    }
+    s += lab;
+  }
+  const at = ([x, y]: readonly [number, number, ...unknown[]]) => `(${x}, ${y})`, say = [
+    p.tab ? `A table, ${p.tab.head.join(" and ")}: ${p.tab.rows.map((r, i) => r.map((v, c) => (p.tab!.ask && p.tab!.ask[0] === i && p.tab!.ask[1] === c ? "?" : v)).join(" and ")).join("; ")}.` : "",
+    p.bare ? "" : `A coordinate plane${p.xl ? `, ${p.xl} across and ${p.yl} up` : ""}${p.mark ? ", one part marked in red" : ""}${p.pts?.length ? `, with points: ${p.pts.map((q) => `${q[2] ?? ""} ${at(q)}`.trim()).join(", ")}` : ""}${p.lns ? `, with ${p.lns.map((l) => `a line ${l.n ?? ""} through ${l.p.map(at).join(", ")}`).join(" and ")}` : ""}.`,
+  ].filter(Boolean).join(" ");
+  const card = `<rect class="bgc" x="2" y="5" width="${f1(W)}" height="${f1(H)}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${f1(W)}" height="${f1(H)}" rx="10" fill="#fffaf0" ${S}/>`;
+  return `<svg class="art qz-count" viewBox="-2 -2 ${f1(W + 6)} ${f1(H + 9)}" role="img" aria-label="${say}">${card}${s}</svg>`;
+}
