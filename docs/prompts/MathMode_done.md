@@ -1682,6 +1682,11 @@
   slanted side). **Metric and US:** 17.7.1, 17.7.2 and 17.10.2. New picture kinds in `src/render/art-vol.ts`: `iline` (integer number line,
   across or upright), `quad4` (four quadrants; 5 across and 3 up, or its numbers are too small on a phone held sideways),
   `para` (parallelogram, on a grid or with lengths), `tdia` (tape diagram), `pstrip` (percent strip), `rtab` (ratio table); seen at 390x844, 360x640 and 844x390.
+- **Grade 5 end-of-grade checks (owner, 22 Dec 2026: "Start Grade 5 checks"):** Grade 5 is complete (Topics 1-17, 256
+  chapters). Unit tests on every chapter of every grade: 34 files, 247 tests passed, rules log empty. They ran in parts,
+  4 at a time, in about 30 minutes: `MATH_ALL=1` for Kindergarten to Grade 4, one file each, and for the other files;
+  Grade 5 by `G5_TOPIC` 1 to 17. Browser checks: 35 of 35 passed, in about 30 minutes, with no change. Not merged: waits
+  for the owner.
 - **Metric and US conversion of the older Topics: done (owner, 17 Dec 2026).** A search of every chapter for unit words
   and marks found that every Grade 2 and Grade 3 chapter with a measurement unit has its US version (Grade 2: 36 chapters,
   Grade 3: 45); Grade 4 was built with both (32). Kindergarten and Grade 1 use no standard units (cups of water, steps),
@@ -1690,7 +1695,7 @@
   recommendation, asked by the owner). `docs/prompts/MathMode_M9_G5.md` is the Grade 5 session card: token saving
   (one Topic per session, medium effort after Topic 1, reading by parts, tests split per Topic), better quality (more
   sentence forms, real contexts, more steps), the set-up around the sample chapter g5-1.1.3, and the prompt to paste.
-- **The next session:** the end of Grade 5 (Topics 1 to 17 are done), from `docs/prompts/MathMode_M9_G5.md` (medium effort).
+- **Next:** the merge of Grade 5 to main, when the owner asks. No grade comes after it in `data/math/course.json`.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),
