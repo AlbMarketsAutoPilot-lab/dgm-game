@@ -1,0 +1,411 @@
+{
+  "id": "g6-4.10.1",
+  "number": "4.10.1",
+  "name": "Write an equation from a graph using a table",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Points, table, equation",
+      "text": "The points of a line are pairs of x and y. To find its equation, choose points that lie exactly on the grid, and write them in a table: x first, then y. Look at the numbers on both axes, because one space can stand for more than 1. Then find the rule of the table. How much does y grow when x grows by 1? That is the number in front of x. Where does the line meet the y-axis? There x is 0, and you see what is added. Check the equation with another point."
+    },
+    {
+      "heading": "Example",
+      "text": "Points (0, 400), (1, 700), (2, 1,000): y grows by 300 and starts at 400, so y = 300x + 400."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The table shows points of the line. Which equation belongs to the graph?",
+          "answer": "y = 2x",
+          "wrong": [
+            {
+              "option": "y = x/2",
+              "text": "For x = 1 it gives y = 0.5, not 2. The point (2, 4) fits: 2 × 2 = 4."
+            },
+            {
+              "option": "y = x + 1",
+              "text": "For x = 2 it gives y = 3, not 4. The point (2, 4) fits: 2 × 2 = 4."
+            },
+            {
+              "option": "y = x + 2",
+              "text": "For x = 1 it gives y = 3, not 2. The point (2, 4) fits: 2 × 2 = 4."
+            }
+          ],
+          "right": "y = 2x. The point (2, 4) fits: 2 × 2 = 4.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    3,
+                    6
+                  ]
+                ]
+              }
+            ],
+            "tab": {
+              "head": [
+                "x",
+                "y"
+              ],
+              "rows": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  6
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The table shows points of the line. Which equation belongs to the graph?",
+          "answer": "y = 2x + 1",
+          "wrong": [
+            {
+              "option": "y = 2x − 1",
+              "text": "For x = 1 it gives y = 1, not 3. The point (2, 5) fits: 2 × 2 + 1 = 5."
+            },
+            {
+              "option": "y = 2x",
+              "text": "For x = 1 it gives y = 2, not 3. The point (2, 5) fits: 2 × 2 + 1 = 5."
+            },
+            {
+              "option": "y = x + 2",
+              "text": "For x = 2 it gives y = 4, not 5. The point (2, 5) fits: 2 × 2 + 1 = 5."
+            }
+          ],
+          "right": "y = 2x + 1. The point (2, 5) fits: 2 × 2 + 1 = 5.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    2,
+                    5
+                  ]
+                ]
+              }
+            ],
+            "tab": {
+              "head": [
+                "x",
+                "y"
+              ],
+              "rows": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  2,
+                  5
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The table and the graph belong together. Which number is missing?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "Go straight down from the point. The point (1, 20) is on the line."
+            },
+            {
+              "option": "20",
+              "text": "That is y. The point (1, 20) is on the line."
+            },
+            {
+              "option": "3",
+              "text": "That is 2 too much. The point (1, 20) is on the line."
+            }
+          ],
+          "right": "1. The point (1, 20) is on the line.",
+          "shuffle": true,
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sy": 5,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    15
+                  ],
+                  [
+                    1,
+                    20
+                  ],
+                  [
+                    2,
+                    25
+                  ],
+                  [
+                    3,
+                    30
+                  ]
+                ]
+              }
+            ],
+            "tab": {
+              "head": [
+                "x",
+                "y"
+              ],
+              "rows": [
+                [
+                  0,
+                  15
+                ],
+                [
+                  1,
+                  20
+                ],
+                [
+                  2,
+                  25
+                ],
+                [
+                  3,
+                  30
+                ]
+              ],
+              "ask": [
+                1,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The table shows points of the line. Which equation belongs to the graph?",
+          "answer": "y = 5x + 15",
+          "wrong": [
+            {
+              "option": "y = 5x",
+              "text": "For x = 1 it gives y = 5, not 20. The point (2, 25) fits: 5 × 2 + 15 = 25."
+            },
+            {
+              "option": "y = 5x − 15",
+              "text": "For x = 1 it gives y = −10, not 20. The point (2, 25) fits: 5 × 2 + 15 = 25."
+            },
+            {
+              "option": "y = 15x + 5",
+              "text": "For x = 2 it gives y = 35, not 25. The point (2, 25) fits: 5 × 2 + 15 = 25."
+            }
+          ],
+          "right": "y = 5x + 15. The point (2, 25) fits: 5 × 2 + 15 = 25.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sy": 5,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    15
+                  ],
+                  [
+                    1,
+                    20
+                  ],
+                  [
+                    2,
+                    25
+                  ],
+                  [
+                    3,
+                    30
+                  ]
+                ]
+              }
+            ],
+            "tab": {
+              "head": [
+                "x",
+                "y"
+              ],
+              "rows": [
+                [
+                  0,
+                  15
+                ],
+                [
+                  1,
+                  20
+                ],
+                [
+                  2,
+                  25
+                ],
+                [
+                  3,
+                  30
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Make a table from the points of this line. Which equation do you find?",
+          "answer": "y = x + 2",
+          "wrong": [
+            {
+              "option": "y = x − 2",
+              "text": "For x = 1 it gives y = −1, not 3. The point (2, 4) fits: 2 + 2 = 4."
+            },
+            {
+              "option": "y = 2x + 1",
+              "text": "For x = 2 it gives y = 5, not 4. The point (2, 4) fits: 2 + 2 = 4."
+            },
+            {
+              "option": "y = 2x",
+              "text": "For x = 1 it gives y = 2, not 3. The point (2, 4) fits: 2 + 2 = 4."
+            }
+          ],
+          "right": "y = x + 2. The point (2, 4) fits: 2 + 2 = 4.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    3,
+                    5
+                  ],
+                  [
+                    4,
+                    6
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The line goes on in the same way. What is y for x = 17?",
+          "answer": "19",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "That is for x = 16. The equation is y = x + 2, and 17 + 2 = 19."
+            },
+            {
+              "option": "20",
+              "text": "That is for x = 18. The equation is y = x + 2, and 17 + 2 = 19."
+            },
+            {
+              "option": "21",
+              "text": "That is 2 too much. The equation is y = x + 2, and 17 + 2 = 19."
+            }
+          ],
+          "right": "19. The equation is y = x + 2, and 17 + 2 = 19.",
+          "shuffle": true,
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    3,
+                    5
+                  ],
+                  [
+                    4,
+                    6
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

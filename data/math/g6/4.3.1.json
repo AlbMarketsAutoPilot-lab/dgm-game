@@ -1,0 +1,153 @@
+{
+  "id": "g6-4.3.1",
+  "number": "4.3.1",
+  "name": "Solve one-step addition and subtraction equations with whole numbers",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Undo it",
+      "text": "Adding and subtracting undo each other: they are inverse operations. To solve an equation, get the letter alone. See what is done to it, and do the inverse on both sides. If a number is added to the letter, subtract this number. If a number is subtracted from the letter, add it. The letter may also stand on the right side; the steps are the same. If two numbers are added one after the other, put them together first. At the end, put your solution into the equation and check it."
+    },
+    {
+      "heading": "Example",
+      "text": "z + 1,200 = 5,000: subtract 1,200 from both sides, and z = 3,800. Check: 3,800 and 1,200 make 5,000."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find w if w + 245 = 622.",
+          "answer": "377",
+          "wrong": [
+            {
+              "option": "245",
+              "text": "245 is what is added to w. Subtract 245 from both sides: 622 − 245 = 377."
+            },
+            {
+              "option": "867",
+              "text": "245 is added to w, so the inverse step is to subtract it. Subtract 245 from both sides: 622 − 245 = 377."
+            },
+            {
+              "option": "622",
+              "text": "622 is w and 245 together. Subtract 245 from both sides: 622 − 245 = 377."
+            }
+          ],
+          "right": "377. Subtract 245 from both sides: 622 − 245 = 377.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find w if w − 373 = 184.",
+          "answer": "557",
+          "wrong": [
+            {
+              "option": "184",
+              "text": "184 is what is left after 373 is taken away. Add 373 to both sides: 184 + 373 = 557."
+            },
+            {
+              "option": "457",
+              "text": "Check the hundreds. Add 373 to both sides: 184 + 373 = 557."
+            },
+            {
+              "option": "547",
+              "text": "Check the tens. Add 373 to both sides: 184 + 373 = 557."
+            }
+          ],
+          "right": "557. Add 373 to both sides: 184 + 373 = 557.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Solve 144 = y − 143. What is y?",
+          "answer": "287",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "143 is taken away from y, so the inverse step is to add it. Add 143 to both sides: 144 + 143 = 287."
+            },
+            {
+              "option": "144",
+              "text": "144 is what is left after 143 is taken away. Add 143 to both sides: 144 + 143 = 287."
+            },
+            {
+              "option": "430",
+              "text": "Add 143 only once. Add 143 to both sides: 144 + 143 = 287."
+            }
+          ],
+          "right": "287. Add 143 to both sides: 144 + 143 = 287.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "You want to solve 390 = k − 95 in one step. What do you do?",
+          "answer": "Add 95 to both sides",
+          "wrong": [
+            {
+              "option": "Subtract 95 from both sides",
+              "text": "The inverse of subtracting 95 is adding 95. 95 is taken away from k, so the inverse step is to add it. Then k = 485."
+            },
+            {
+              "option": "Add 390 to both sides",
+              "text": "Then k still does not stand alone. 95 is taken away from k, so the inverse step is to add it. Then k = 485."
+            },
+            {
+              "option": "Multiply both sides by 95",
+              "text": "The inverse of subtracting 95 is adding 95. 95 is taken away from k, so the inverse step is to add it. Then k = 485."
+            }
+          ],
+          "right": "Add 95 to both sides. 95 is taken away from k, so the inverse step is to add it. Then k = 485."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "For m + 279 = 620, Mei finds m = 341. Where is the mistake?",
+          "answer": "Nothing: 341 is the solution",
+          "wrong": [
+            {
+              "option": "Adding 279; the right step is subtracting 279",
+              "text": "That would not lead to 341. Mei wrote 620 − 279 = 341."
+            },
+            {
+              "option": "Dividing by 279; the right step is subtracting 279",
+              "text": "That would not lead to 341. Mei wrote 620 − 279 = 341."
+            },
+            {
+              "option": "Multiplying by 279; the right step is subtracting 279",
+              "text": "That would not lead to 341. Mei wrote 620 − 279 = 341."
+            }
+          ],
+          "right": "Nothing: 341 is the solution. Mei wrote 620 − 279 = 341."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is p if p + 24 + 53 = 252?",
+          "answer": "175",
+          "wrong": [
+            {
+              "option": "174",
+              "text": "That is 1 too little. Put the two numbers together: 24 + 53 = 77. Then 252 − 77 = 175."
+            },
+            {
+              "option": "173",
+              "text": "That is 2 too little. Put the two numbers together: 24 + 53 = 77. Then 252 − 77 = 175."
+            },
+            {
+              "option": "172",
+              "text": "That is 3 too little. Put the two numbers together: 24 + 53 = 77. Then 252 − 77 = 175."
+            }
+          ],
+          "right": "175. Put the two numbers together: 24 + 53 = 77. Then 252 − 77 = 175.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

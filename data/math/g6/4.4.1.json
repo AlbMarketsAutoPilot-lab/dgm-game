@@ -1,0 +1,153 @@
+{
+  "id": "g6-4.4.1",
+  "number": "4.4.1",
+  "name": "Solve one-step multiplication and division equations with whole numbers",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multiply or divide on both sides",
+      "text": "Multiplying and dividing undo each other. If the letter is multiplied by a number, as in 500z, divide both sides by this number. If the letter is divided by a number, as in z/500, multiply both sides by it. Do not subtract the number in front of a letter: it is a factor, and nothing was added. The letter may stand on the right side too. Check the solution: put it in for the letter, and see if both sides are equal. If you need more than the letter, such as 2z, find z first."
+    },
+    {
+      "heading": "Example",
+      "text": "500z = 4,000: divide both sides by 500, and z = 8. z/500 = 9: multiply both sides by 500, and z = 4,500."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find m if 8m = 152.",
+          "answer": "19",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "8 is the number that multiplies m, not m itself. Divide both sides by 8: 152 ÷ 8 = 19."
+            },
+            {
+              "option": "9",
+              "text": "Check the tens. Divide both sides by 8: 152 ÷ 8 = 19."
+            },
+            {
+              "option": "1,216",
+              "text": "Here m is multiplied by 8, so the inverse step is to divide by it. Divide both sides by 8: 152 ÷ 8 = 19."
+            }
+          ],
+          "right": "19. Divide both sides by 8: 152 ÷ 8 = 19.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Solve y/10 = 19. What is y?",
+          "answer": "190",
+          "wrong": [
+            {
+              "option": "209",
+              "text": "That is 19 × 11, not 19 × 10. Multiply both sides by 10: 19 × 10 = 190."
+            },
+            {
+              "option": "200",
+              "text": "Check the tens. Multiply both sides by 10: 19 × 10 = 190."
+            },
+            {
+              "option": "191",
+              "text": "That is 1 too much. Multiply both sides by 10: 19 × 10 = 190."
+            }
+          ],
+          "right": "190. Multiply both sides by 10: 19 × 10 = 190.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Solve 36 = w/11. What is w?",
+          "answer": "396",
+          "wrong": [
+            {
+              "option": "47",
+              "text": "Here w is divided by 11, so the inverse step is to multiply by it. Multiply both sides by 11: 36 × 11 = 396."
+            },
+            {
+              "option": "36",
+              "text": "36 is what comes out after the division. Multiply both sides by 11: 36 × 11 = 396."
+            },
+            {
+              "option": "386",
+              "text": "Check the tens. Multiply both sides by 11: 36 × 11 = 396."
+            }
+          ],
+          "right": "396. Multiply both sides by 11: 36 × 11 = 396.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which step gives you w alone in w/6 = 35?",
+          "answer": "Multiply both sides by 6",
+          "wrong": [
+            {
+              "option": "Divide both sides by 6",
+              "text": "The inverse of dividing by 6 is multiplying by 6. w is divided by 6, so the inverse step is to multiply by it. Then w = 210."
+            },
+            {
+              "option": "Multiply both sides by 35",
+              "text": "Then w still does not stand alone. w is divided by 6, so the inverse step is to multiply by it. Then w = 210."
+            },
+            {
+              "option": "Add 6 to both sides",
+              "text": "The inverse of dividing by 6 is multiplying by 6. w is divided by 6, so the inverse step is to multiply by it. Then w = 210."
+            }
+          ],
+          "right": "Multiply both sides by 6. w is divided by 6, so the inverse step is to multiply by it. Then w = 210."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei solves 12c = 324 and gets c = 27. What went wrong?",
+          "answer": "Nothing: 27 is the solution",
+          "wrong": [
+            {
+              "option": "Subtracting 12; the right step is dividing by 12",
+              "text": "That would not lead to 27. Mei wrote 324 ÷ 12 = 27."
+            },
+            {
+              "option": "Multiplying by 12; the right step is dividing by 12",
+              "text": "That would not lead to 27. Mei wrote 324 ÷ 12 = 27."
+            },
+            {
+              "option": "Adding 12; the right step is dividing by 12",
+              "text": "That would not lead to 27. Mei wrote 324 ÷ 12 = 27."
+            }
+          ],
+          "right": "Nothing: 27 is the solution. Mei wrote 324 ÷ 12 = 27."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "You know that 6y = 84. Find the value of y + 32.",
+          "answer": "46",
+          "wrong": [
+            {
+              "option": "14",
+              "text": "That is y, not yet y + 32. First y = 14, because 84 ÷ 6 = 14. Then 14 + 32 = 46."
+            },
+            {
+              "option": "38",
+              "text": "6 is not y. First solve the equation. First y = 14, because 84 ÷ 6 = 14. Then 14 + 32 = 46."
+            },
+            {
+              "option": "536",
+              "text": "Here y is multiplied by 6, so the inverse step is to divide by it. First y = 14, because 84 ÷ 6 = 14. Then 14 + 32 = 46."
+            }
+          ],
+          "right": "46. First y = 14, because 84 ÷ 6 = 14. Then 14 + 32 = 46.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

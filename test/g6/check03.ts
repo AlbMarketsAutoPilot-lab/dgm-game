@@ -6,12 +6,12 @@ import { expect } from "vitest";
 import type { Question } from "../../src/math/course";
 import type { CountPic } from "../../src/render/art-count";
 
-const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ", clean = (t: string) => t.replace(/\u00a0/g, " ").replace(/(\d),(?=\d{3}(?!\d))/g, "$1");
-const near = (a: number, b: number) => Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a), Math.abs(b));
+const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ"; export const clean = (t: string) => t.replace(/\u00a0/g, " ").replace(/(\d),(?=\d{3}(?!\d))/g, "$1");
+export const near = (a: number, b: number) => Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a), Math.abs(b));
 type Vars = Record<string, number>;
 const F = "(?:\\d+ )?\\d+\\/\\d+";
 /** the value of an expression as a child reads it: "2(x + 3)²", "1 1/2 x", "5c/6", "[20 − (3 + 5)] ÷ 4" */
-function ev(e: string, v: Vars = {}): number {
+export function ev(e: string, v: Vars = {}): number {
   let s = e.trim().replace(/\$/g, "");
   expect(/^[\d\s.+−×÷/()[\]a-z⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ]+$/.test(s) && !/[a-z]{4}/.test(s), `an expression: ${e}`).toBe(true);
   s = s.replace(new RegExp(`(?<![\\d./a-z])${F}(?![\\d/])`, "g"), (m) => { const [w, f] = m.includes(" ") ? m.split(" ") : ["0", m]; return `((${w})+(${f}))`; });
@@ -20,11 +20,11 @@ function ev(e: string, v: Vars = {}): number {
   s = s.replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-").replace(/[a-z]/g, (c) => { expect(c in v, `a value for ${c} in ${e}`).toBe(true); return `(${v[c]})`; });
   return Function(`return (${s});`)() as number;
 }
-const letters = (e: string) => [...new Set(e.match(/[a-zⁿ]/g) ?? [])].map((c) => (c === "ⁿ" ? "n" : c));
+export const letters = (e: string) => [...new Set(e.match(/[a-zⁿ]/g) ?? [])].map((c) => (c === "ⁿ" ? "n" : c));
 const TRY = [[7.25, 3.5, 11.125], [2, 5, 9], [13.75, 1.5, 0.625], [0.8, 17.3, 4.1]];
 const eqv = (a: string, b: string) => { const l = [...new Set([...letters(a), ...letters(b)])].sort(); return TRY.every((t) => { const v = Object.fromEntries(l.map((c, i) => [c, t[i]])); return near(ev(a, v), ev(b, v)); }); };
 /** the expressions in a text: longest runs of numbers, single letters, signs and parentheses; "=" and blanks may be in them */
-function runs(t: string): string[] {
+export function runs(t: string): string[] {
   const w = t.replace(/[?:;"“”]/g, " | ").split(/\s+/), out: string[] = []; let cur: string[] = [];
   const flush = () => { while (cur.length && /^[+−×÷=]$/.test(cur[cur.length - 1])) cur.pop(); while (cur.length && /^[+−×÷=]$/.test(cur[0])) cur.shift(); if (cur.length) out.push(cur.join(" ")); cur = []; };
   for (let i = 0; i < w.length; i++) {
@@ -41,10 +41,10 @@ function runs(t: string): string[] {
   return out;
 }
 /** every sum in a correction is right: "3 × 25 = 75", and for every value of the letters "9 × 2x = 18x" */
-const worked = (t: string) => {
+export const worked = (t: string) => {
   for (const r of runs(t)) { const s = r.split(" = "); if (s.length < 2 || r.includes("___")) continue; const l = letters(r); if (l.length && (/^[a-z]²?$/.test(s[0]) || !s.every((x) => /[a-z]/.test(x)))) continue; for (const x of s.slice(1)) expect(eqv(s[0], x), `${r} in: ${t}`).toBe(true); }
 };
-const nums = (t: string) => (t.match(new RegExp(`${F}|\\d+(?:\\.\\d+)?`, "g")) ?? []).map((x) => ev(x));
+export const nums = (t: string) => (t.match(new RegExp(`${F}|\\d+(?:\\.\\d+)?`, "g")) ?? []).map((x) => ev(x));
 const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a), lcm = (a: number, b: number) => (a / gcd(a, b)) * b, abs = Math.abs;
 const all = (f: (a: number, b: number) => number) => (l: number[]) => l.reduce(f), G_ = all(gcd), L_ = all(lcm), sum = all((a, b) => a + b);
 const primes = (n: number): number[] => { const o: number[] = []; for (let p = 2; n > 1; p++) while (n % p === 0) { o.push(p); n /= p; } return o; };

@@ -1,0 +1,278 @@
+{
+  "id": "g6-4.10.2",
+  "number": "4.10.2",
+  "name": "Complete a table and graph a two-variable equation",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "From the rule to the line",
+      "text": "To graph an equation with two letters, first make a table. Choose small values of x, such as 0, 1 and 2, and work out y for each one. Every column gives a point: go across to x, and then up to y. The points lie on a straight line; join them. A point is on the graph if its two numbers make the equation true, so you can test any point without drawing. On the y-axis, x is always 0. Be careful with the order: in a pair, x comes first."
+    },
+    {
+      "heading": "Example",
+      "text": "y = 400x + 500: (0, 500), (1, 900) and (2, 1,300) are points of the graph."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Complete the table for y = 7x + 1. Which point does the column with the question mark give?",
+          "answer": "(1, 8)",
+          "wrong": [
+            {
+              "option": "(1, 7)",
+              "text": "The 1 is missing. 7 × 1 + 1 = 8."
+            },
+            {
+              "option": "(1, 9)",
+              "text": "Work out y again. 7 × 1 + 1 = 8."
+            },
+            {
+              "option": "(1, 14)",
+              "text": "Multiply first, then add. 7 × 1 + 1 = 8."
+            }
+          ],
+          "right": "(1, 8). 7 × 1 + 1 = 8.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                0,
+                1,
+                2,
+                4
+              ],
+              [
+                1,
+                "?",
+                15,
+                29
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "You plot a table for y = 6x + 2. Which point do you draw?",
+          "answer": "(8, 50)",
+          "wrong": [
+            {
+              "option": "(50, 8)",
+              "text": "The two numbers are switched: x comes first. 6 × 8 + 2 = 50."
+            },
+            {
+              "option": "(3, 18)",
+              "text": "6 × 3 + 2 = 20, not 18. 6 × 8 + 2 = 50."
+            },
+            {
+              "option": "(4, 36)",
+              "text": "6 × 4 + 2 = 26, not 36. 6 × 8 + 2 = 50."
+            }
+          ],
+          "right": "(8, 50). 6 × 8 + 2 = 50."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Make a table for y = 2x + 1. Which graph do you get?",
+          "answer": "Line through (0, 1), (1, 3), (2, 5)",
+          "wrong": [
+            {
+              "option": "Line through (0, 2), (1, 3), (2, 4)",
+              "text": "Here the two numbers are switched. The point (1, 3) fits: 2 × 1 + 1 = 3."
+            },
+            {
+              "option": "Line through (1, 0), (3, 1), (5, 2)",
+              "text": "Here x and y are switched. The point (1, 3) fits: 2 × 1 + 1 = 3."
+            },
+            {
+              "option": "Line through (0, 0), (1, 2), (2, 4)",
+              "text": "At x = 0, y must be 1. The point (1, 3) fits: 2 × 1 + 1 = 3."
+            }
+          ],
+          "right": "Line through (0, 1), (1, 3), (2, 5). The point (1, 3) fits: 2 × 1 + 1 = 3.",
+          "optionPics": {
+            "Line through (0, 1), (1, 3), (2, 5)": {
+              "kind": "plane",
+              "x": 5,
+              "y": 6,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      1,
+                      3
+                    ],
+                    [
+                      2,
+                      5
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Line through (0, 2), (1, 3), (2, 4)": {
+              "kind": "plane",
+              "x": 5,
+              "y": 6,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      2
+                    ],
+                    [
+                      1,
+                      3
+                    ],
+                    [
+                      2,
+                      4
+                    ],
+                    [
+                      3,
+                      5
+                    ],
+                    [
+                      4,
+                      6
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Line through (1, 0), (3, 1), (5, 2)": {
+              "kind": "plane",
+              "x": 5,
+              "y": 6,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      3,
+                      1
+                    ],
+                    [
+                      5,
+                      2
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Line through (0, 0), (1, 2), (2, 4)": {
+              "kind": "plane",
+              "x": 5,
+              "y": 6,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      2
+                    ],
+                    [
+                      2,
+                      4
+                    ],
+                    [
+                      3,
+                      6
+                    ]
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which point does NOT lie on the graph of y = 6x?",
+          "answer": "(5, 32)",
+          "wrong": [
+            {
+              "option": "(8, 48)",
+              "text": "This point fits: 6 × 8 = 48. 6 × 5 = 30, not 32."
+            },
+            {
+              "option": "(6, 36)",
+              "text": "This point fits: 6 × 6 = 36. 6 × 5 = 30, not 32."
+            },
+            {
+              "option": "(2, 12)",
+              "text": "This point fits: 6 × 2 = 12. 6 × 5 = 30, not 32."
+            }
+          ],
+          "right": "(5, 32). 6 × 5 = 30, not 32."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Where does the graph of y = 4x + 8 meet the y-axis?",
+          "answer": "(0, 8)",
+          "wrong": [
+            {
+              "option": "(0, 4)",
+              "text": "Put x = 0 in: 4 × 0 is 0. On the y-axis, x is 0, and 4 × 0 + 8 = 8."
+            },
+            {
+              "option": "(1, 12)",
+              "text": "This point is on the graph, but not on the y-axis. On the y-axis, x is 0, and 4 × 0 + 8 = 8."
+            },
+            {
+              "option": "(0, 0)",
+              "text": "For x = 0, y is 8, not 0. On the y-axis, x is 0, and 4 × 0 + 8 = 8."
+            }
+          ],
+          "right": "(0, 8). On the y-axis, x is 0, and 4 × 0 + 8 = 8."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "On the graph of y = 4x + 2, which x belongs to y = 30?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "Subtract the 2, do not add it. 30 − 2 = 28, and 28 ÷ 4 = 7."
+            },
+            {
+              "option": "28",
+              "text": "Divide by 4 too. 30 − 2 = 28, and 28 ÷ 4 = 7."
+            },
+            {
+              "option": "122",
+              "text": "Here 30 is y, not x. 30 − 2 = 28, and 28 ÷ 4 = 7."
+            }
+          ],
+          "right": "7. 30 − 2 = 28, and 28 ÷ 4 = 7.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

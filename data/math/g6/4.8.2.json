@@ -1,0 +1,324 @@
+{
+  "id": "g6-4.8.2",
+  "number": "4.8.2",
+  "name": "Identify independent and dependent variables in tables and graphs",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "First row, first number, across",
+      "text": "In a table of two variables, each column is a pair. The independent variable usually stands in the first row, and the dependent one below it. Do not rely on that: ask which one depends on the other. In a graph, the independent variable goes across, on the horizontal axis, and the dependent variable goes up, on the vertical axis. So in an ordered pair, the independent value comes first. To see how one variable changes with the other, compare two columns, or two points of the line."
+    },
+    {
+      "heading": "Example",
+      "text": "A lamp uses 600 units in 1 hour and 1,200 in 2 hours: the points are (1, 600) and (2, 1,200)."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A hall is filled row by row, with 9 chairs in every row. The table shows the number of rows and the number of all chairs. Which row holds the independent variable?",
+          "answer": "The row “Rows”",
+          "wrong": [
+            {
+              "option": "The row “Chairs”",
+              "text": "That is the dependent variable. The number of all chairs depends on the number of rows."
+            },
+            {
+              "option": "Neither row",
+              "text": "Both rows hold a variable, and one of them depends on the other. The number of all chairs depends on the number of rows."
+            },
+            {
+              "option": "Both rows",
+              "text": "One of the two depends on the other. The number of all chairs depends on the number of rows."
+            }
+          ],
+          "right": "The row “Rows”. The number of all chairs depends on the number of rows.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "Rows",
+              "Chairs"
+            ],
+            "rows": [
+              [
+                3,
+                4,
+                5,
+                7
+              ],
+              [
+                27,
+                36,
+                45,
+                63
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The table shows the number of boxes and the number of all pencils. What is the dependent variable when the independent variable is 3?",
+          "answer": "72",
+          "wrong": [
+            {
+              "option": "96",
+              "text": "Look at the right column. The number of all pencils depends on the number of boxes."
+            },
+            {
+              "option": "73",
+              "text": "That is 1 too much. The number of all pencils depends on the number of boxes."
+            },
+            {
+              "option": "74",
+              "text": "That is 2 too much. The number of all pencils depends on the number of boxes."
+            }
+          ],
+          "right": "72. The number of all pencils depends on the number of boxes.",
+          "shuffle": true,
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "Boxes",
+              "Pencils"
+            ],
+            "rows": [
+              [
+                2,
+                3,
+                4,
+                6
+              ],
+              [
+                48,
+                72,
+                96,
+                144
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "In this graph, p is the number of all pencils, and b is the number of boxes. Which axis shows the independent variable?",
+          "answer": "The horizontal axis, with b",
+          "wrong": [
+            {
+              "option": "The horizontal axis, with p",
+              "text": "Read the letter at the end of this axis again. The number of all pencils depends on the number of boxes. The independent variable stands on the horizontal axis."
+            },
+            {
+              "option": "The vertical axis, with b",
+              "text": "Read the letter at the end of this axis again. The number of all pencils depends on the number of boxes. The independent variable stands on the horizontal axis."
+            },
+            {
+              "option": "The vertical axis, with p",
+              "text": "That is the dependent variable. The number of all pencils depends on the number of boxes. The independent variable stands on the horizontal axis."
+            }
+          ],
+          "right": "The horizontal axis, with b. The number of all pencils depends on the number of boxes. The independent variable stands on the horizontal axis.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sy": 20,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    20
+                  ],
+                  [
+                    2,
+                    40
+                  ],
+                  [
+                    3,
+                    60
+                  ],
+                  [
+                    4,
+                    80
+                  ],
+                  [
+                    5,
+                    100
+                  ],
+                  [
+                    6,
+                    120
+                  ]
+                ]
+              }
+            ],
+            "xl": "b",
+            "yl": "p"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The graph shows how the number of all chairs, c, depends on the number of rows, r. Read c for r = 3.",
+          "answer": "60",
+          "wrong": [
+            {
+              "option": "80",
+              "text": "Go up from the right number on the horizontal axis. The point (3, 60) is on the line."
+            },
+            {
+              "option": "61",
+              "text": "That is 1 too much. The point (3, 60) is on the line."
+            },
+            {
+              "option": "62",
+              "text": "That is 2 too much. The point (3, 60) is on the line."
+            }
+          ],
+          "right": "60. The point (3, 60) is on the line.",
+          "shuffle": true,
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sy": 20,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    20
+                  ],
+                  [
+                    2,
+                    40
+                  ],
+                  [
+                    3,
+                    60
+                  ],
+                  [
+                    4,
+                    80
+                  ],
+                  [
+                    5,
+                    100
+                  ],
+                  [
+                    6,
+                    120
+                  ]
+                ]
+              }
+            ],
+            "xl": "r",
+            "yl": "c"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The table shows the number of cars and the money raised. How much does the dependent variable change when the independent variable goes up by 2?",
+          "answer": "18",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "Multiply 9 by 2, do not add. For 1 more, it grows by 9, and 2 × 9 = 18."
+            },
+            {
+              "option": "2",
+              "text": "That is the change of the independent variable. For 1 more, it grows by 9, and 2 × 9 = 18."
+            },
+            {
+              "option": "27",
+              "text": "That is for a change of 3. For 1 more, it grows by 9, and 2 × 9 = 18."
+            }
+          ],
+          "right": "18. For 1 more, it grows by 9, and 2 × 9 = 18.",
+          "shuffle": true,
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "Cars",
+              "Money ($)"
+            ],
+            "rows": [
+              [
+                3,
+                4,
+                5,
+                7
+              ],
+              [
+                27,
+                36,
+                45,
+                63
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam earns $21 for every hour of work. How do you label the axes for a graph of this table?",
+          "answer": "Hours across, money earned up",
+          "wrong": [
+            {
+              "option": "Hours across, pay for one hour up",
+              "text": "The pay for one hour stays the same. The money earned depends on the number of hours."
+            },
+            {
+              "option": "Money earned across, hours up",
+              "text": "The independent variable goes across. The money earned depends on the number of hours."
+            },
+            {
+              "option": "Pay for one hour across, money earned up",
+              "text": "The pay for one hour stays the same. The money earned depends on the number of hours."
+            }
+          ],
+          "right": "Hours across, money earned up. The money earned depends on the number of hours.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "Hours",
+              "Money ($)"
+            ],
+            "rows": [
+              [
+                1,
+                2,
+                3,
+                5
+              ],
+              [
+                21,
+                42,
+                63,
+                105
+              ]
+            ],
+            "xy": true
+          }
+        }
+      ]
+    }
+  ]
+}

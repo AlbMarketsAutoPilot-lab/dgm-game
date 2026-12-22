@@ -1,0 +1,199 @@
+{
+  "id": "g6-4.7.2",
+  "number": "4.7.2",
+  "name": "Write inequalities from number lines",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Read the graph",
+      "text": "A graph tells you an inequality in two steps. Look at the circle first: it shows the number. If it is open, this number is left out, and the sign is > or <. If it is closed, the number belongs to the solutions, and the sign is ≥ or ≤. Then look at the arrow. If it goes to the right, the letter is greater than the number. If it goes to the left, it is less. You can also write the number first; then the sign turns around, and its open side still points to the greater value."
+    },
+    {
+      "heading": "Example",
+      "text": "An open circle at 800 and an arrow to the left: z < 800, or 800 > z."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which inequality does this graph show?",
+          "answer": "n ≥ 19",
+          "wrong": [
+            {
+              "option": "n ≤ 19",
+              "text": "The arrow goes to the right, to the greater numbers. The circle at 19 is closed, and the arrow goes to the right."
+            },
+            {
+              "option": "n < 19",
+              "text": "The arrow goes to the right, to the greater numbers. The circle at 19 is closed, and the arrow goes to the right."
+            },
+            {
+              "option": "n > 19",
+              "text": "Look at the circle: closed means that the number belongs to it. The circle at 19 is closed, and the arrow goes to the right."
+            }
+          ],
+          "right": "n ≥ 19. The circle at 19 is closed, and the arrow goes to the right.",
+          "pic": {
+            "kind": "ray",
+            "lo": 15,
+            "hi": 21,
+            "at": 19,
+            "open": false,
+            "dir": 1
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number is NOT a solution in this graph?",
+          "answer": "0",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "The circle at 9 is closed, so this number belongs to it. 0 lies on the other side."
+            },
+            {
+              "option": "11",
+              "text": "11 lies on the side of the arrow. 0 lies on the other side."
+            },
+            {
+              "option": "29",
+              "text": "29 lies on the side of the arrow. 0 lies on the other side."
+            }
+          ],
+          "right": "0. 0 lies on the other side.",
+          "pic": {
+            "kind": "ray",
+            "lo": 7,
+            "hi": 13,
+            "at": 9,
+            "open": false,
+            "dir": 1
+          },
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The solutions for c are drawn here. Which inequality is it?",
+          "answer": "c ≤ −1",
+          "wrong": [
+            {
+              "option": "c > −1",
+              "text": "The arrow goes to the left, to the smaller numbers. The circle at −1 is closed, and the arrow goes to the left."
+            },
+            {
+              "option": "c < −1",
+              "text": "Look at the circle: closed means that the number belongs to it. The circle at −1 is closed, and the arrow goes to the left."
+            },
+            {
+              "option": "c ≥ −1",
+              "text": "The arrow goes to the left, to the smaller numbers. The circle at −1 is closed, and the arrow goes to the left."
+            }
+          ],
+          "right": "c ≤ −1. The circle at −1 is closed, and the arrow goes to the left.",
+          "pic": {
+            "kind": "ray",
+            "lo": -3,
+            "hi": 3,
+            "at": -1,
+            "open": false,
+            "dir": -1
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Read the graph. Which sentence is true for all the solutions?",
+          "answer": "The number m is more than 37",
+          "wrong": [
+            {
+              "option": "The number m is less than 37",
+              "text": "The solutions are greater, so the arrow goes to the right. The circle at 37 is open, and the arrow goes to the right."
+            },
+            {
+              "option": "The number m is at most 37",
+              "text": "The solutions are greater, so the arrow goes to the right. The circle at 37 is open, and the arrow goes to the right."
+            },
+            {
+              "option": "The number m is no less than 37",
+              "text": "The circle is open, so the number is left out. The circle at 37 is open, and the arrow goes to the right."
+            }
+          ],
+          "right": "The number m is more than 37. The circle at 37 is open, and the arrow goes to the right.",
+          "pic": {
+            "kind": "ray",
+            "lo": 34,
+            "hi": 40,
+            "at": 37,
+            "open": true,
+            "dir": 1
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which inequality does this graph show?",
+          "answer": "y ≤ 3.5",
+          "wrong": [
+            {
+              "option": "y ≥ 3.5",
+              "text": "The arrow goes to the left, to the smaller numbers. The circle at 3.5 is closed, and the arrow goes to the left."
+            },
+            {
+              "option": "y > 3.5",
+              "text": "The arrow goes to the left, to the smaller numbers. The circle at 3.5 is closed, and the arrow goes to the left."
+            },
+            {
+              "option": "y < 3.5",
+              "text": "Look at the circle: closed means that the number belongs to it. The circle at 3.5 is closed, and the arrow goes to the left."
+            }
+          ],
+          "right": "y ≤ 3.5. The circle at 3.5 is closed, and the arrow goes to the left.",
+          "pic": {
+            "kind": "ray",
+            "lo": 4,
+            "hi": 12,
+            "den": 2,
+            "at": 7,
+            "open": false,
+            "dir": -1
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Here the number stands first. Which inequality fits the graph?",
+          "answer": "−1 > x",
+          "wrong": [
+            {
+              "option": "−1 ≤ x",
+              "text": "Read it from x: here x is less than the number. It says the same as x < −1."
+            },
+            {
+              "option": "−1 ≥ x",
+              "text": "The circle is open. It says the same as x < −1."
+            },
+            {
+              "option": "−1 < x",
+              "text": "Read it from x: here x is less than the number. It says the same as x < −1."
+            }
+          ],
+          "right": "−1 > x. It says the same as x < −1.",
+          "pic": {
+            "kind": "ray",
+            "lo": -4,
+            "hi": 2,
+            "at": -1,
+            "open": true,
+            "dir": -1
+          }
+        }
+      ]
+    }
+  ]
+}

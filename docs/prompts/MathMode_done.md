@@ -1741,7 +1741,19 @@
   US:** 3.2.5 and 3.5.3. Pictures: the new kinds `amod` (an area model with letters) and `xbar` (strips of boxes with letters and
   numbers); the "?" of a factor `tree` is narrower. Seen at 390x844, 360x640 and 844x390. Repaired on the way: parentheses that also
   moved an exponent (3.3.3), and questions whose wrong answers were only the next numbers (real slips added).
-- **Next:** Grade 6 Topic 4, in a new session, from its card `docs/prompts/MathMode_M9_G6.md`. Both cut-off repairs are on main
+- **Grade 6 Topic 4 "Represent and Solve Equations and Inequalities" (M9, 22 Dec 2026), 31 chapters, 4.1.1 to 4.10.5** (owner's
+  list, 10 lessons; the "Also consider" items are chapters; none created). `src/math/g6/t04.ts`, 186 question makers, most with two
+  sentence forms. An equation is kept as x, a and b with x (op) a = b, so its solution, its wrong answers and their corrections
+  come from the numbers; `src/math/g6/expr.ts` is used for the letters. `checkT4` in `test/g6/check04.ts` works every answer out
+  again: it solves each equation with its own solver, reads the stories with its own list, and reads the balance, bars, number lines,
+  tables and graphs. It goes past Grade 5 (Common Core 6.EE.B.5 to B.8 and 6.EE.C.9): solutions of equations, properties of equality,
+  one-step equations with whole numbers, decimals, fractions and mixed numbers, diagrams and stories, inequalities and their graphs
+  (open and closed circle, negative numbers), dependent and independent variables, and tables, equations and graphs of two variables.
+  **Metric and US:** 4.5.3, 4.9.3 and 4.10.5. Pictures: the new kinds `ray` (an inequality on a number line), `bal` (a balance with
+  a letter) and `ebar` (a whole above its parts, or two bars that are compared). Seen at 390x844, 360x640 and 844x390. Repaired on
+  the way: up to a quarter of the questions of some solving chapters had only numbers next to the answer as wrong answers (real
+  slips added on both sides), corrections that said the same sentence twice, and small labels in `ebar`.
+- **Next:** Grade 6 Topic 5, in a new session, from its card `docs/prompts/MathMode_M9_G6.md`. Both cut-off repairs are on main
   (pull request #82).
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

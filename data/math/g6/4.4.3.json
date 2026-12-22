@@ -1,0 +1,153 @@
+{
+  "id": "g6-4.4.3",
+  "number": "4.4.3",
+  "name": "Solve one-step multiplication and division equations: word problems",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Equal groups in stories",
+      "text": "Many stories have equal groups. Three numbers belong to them: how many groups, how many in each group, and how many in all. Which one is not told? Give it a letter. If you know the total, write a multiplication equation, and divide to solve it. If the total is unknown and is shared equally, write a division equation, and multiply to solve it. “Times as many” is multiplication too: the greater amount is the product. If there are groups inside groups, multiply the two numbers of groups first."
+    },
+    {
+      "heading": "Example",
+      "text": "30 trucks carry 6,000 boxes. 30n = 6,000, so there are 200 boxes on each truck."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A theater has 11 equal rows and 264 seats in all. How many seats are in each row?",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "2,904",
+              "text": "Write the equation first: 11m = 264. 11m = 264. Divide both sides by 11: 264 ÷ 11 = 24."
+            },
+            {
+              "option": "253",
+              "text": "Write the equation first: 11m = 264. 11m = 264. Divide both sides by 11: 264 ÷ 11 = 24."
+            },
+            {
+              "option": "264",
+              "text": "264 is the whole product. 11m = 264. Divide both sides by 11: 264 ÷ 11 = 24."
+            }
+          ],
+          "right": "24. 11m = 264. Divide both sides by 11: 264 ÷ 11 = 24.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A team wins prize money and splits it equally among its 12 players. Each player gets $44. How many dollars is the prize?",
+          "answer": "528",
+          "wrong": [
+            {
+              "option": "572",
+              "text": "That is 44 × 13, not 44 × 12. m/12 = 44. Multiply both sides by 12: 44 × 12 = 528."
+            },
+            {
+              "option": "538",
+              "text": "Check the tens. m/12 = 44. Multiply both sides by 12: 44 × 12 = 528."
+            },
+            {
+              "option": "529",
+              "text": "That is 1 too much. m/12 = 44. Multiply both sides by 12: 44 × 12 = 528."
+            }
+          ],
+          "right": "528. m/12 = 44. Multiply both sides by 12: 44 × 12 = 528.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A theater has 8 equal rows and 336 seats in all. Which equation helps you find the number of seats in each row, m?",
+          "answer": "8m = 336",
+          "wrong": [
+            {
+              "option": "m/8 = 336",
+              "text": "That divides m by 8. Here m is the number of seats in each row, and m = 42."
+            },
+            {
+              "option": "m − 8 = 336",
+              "text": "That takes 8 away from m. Here m is the number of seats in each row, and m = 42."
+            },
+            {
+              "option": "m + 8 = 336",
+              "text": "That adds 8 to m. Here m is the number of seats in each row, and m = 42."
+            }
+          ],
+          "right": "8m = 336. Here m is the number of seats in each row, and m = 42."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A team wins prize money and splits it equally among its 16 players. Each player gets $30. How many dollars is the prize?",
+          "answer": "480",
+          "wrong": [
+            {
+              "option": "46",
+              "text": "Write the equation first: m/16 = 30. m/16 = 30. Multiply both sides by 16: 30 × 16 = 480."
+            },
+            {
+              "option": "30",
+              "text": "30 is what comes out after the division. m/16 = 30. Multiply both sides by 16: 30 × 16 = 480."
+            },
+            {
+              "option": "510",
+              "text": "That is 30 × 17, not 30 × 16. m/16 = 30. Multiply both sides by 16: 30 × 16 = 480."
+            }
+          ],
+          "right": "480. m/16 = 30. Multiply both sides by 16: 30 × 16 = 480.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A printer prints 16 pages every minute. It has to print 464 pages. Which equation and solution show the number of minutes, x?",
+          "answer": "16x = 464, so x = 29",
+          "wrong": [
+            {
+              "option": "16x = 464, so x = 7,424",
+              "text": "Here x is multiplied by 16, so the inverse step is to divide by it. Divide both sides by 16: 464 ÷ 16 = 29."
+            },
+            {
+              "option": "x − 16 = 464, so x = 480",
+              "text": "That takes 16 away from x. Divide both sides by 16: 464 ÷ 16 = 29."
+            },
+            {
+              "option": "x/16 = 464, so x = 7,424",
+              "text": "That divides x by 16. Divide both sides by 16: 464 ÷ 16 = 29."
+            }
+          ],
+          "right": "16x = 464, so x = 29. Divide both sides by 16: 464 ÷ 16 = 29."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "3 classes each send 8 teams with the same number of players to a sports day. There are 456 players in all. How many players are in each team?",
+          "answer": "19",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "That is 1 too little. 3 × 8 = 24. Then 456 ÷ 24 = 19."
+            },
+            {
+              "option": "152",
+              "text": "The 8 is missing. 3 × 8 = 24. Then 456 ÷ 24 = 19."
+            },
+            {
+              "option": "41",
+              "text": "Multiply 3 and 8, do not add them. 3 × 8 = 24. Then 456 ÷ 24 = 19."
+            }
+          ],
+          "right": "19. 3 × 8 = 24. Then 456 ÷ 24 = 19.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "id": "g6-4.7.3",
+  "number": "4.7.3",
+  "name": "Write and graph inequalities: word problems",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Words for a border",
+      "text": "Rules in real life often have a border. “At least” and “no less than” mean: this number or more, so write ≥. “At most” and “no more than” mean: this number or less, so write ≤. “More than”, “over” and “above” leave the number out, and so do “less than”, “fewer than”, “under” and “below”. Then graph it: a closed circle if the border itself is allowed, an open one if it is not. If a part is used already, subtract it from the border first. Count people and things only with whole numbers."
+    },
+    {
+      "heading": "Example",
+      "text": "“A plane carries at most 300 people”: p ≤ 300, a closed circle at 300 and an arrow to the left."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Fewer than 15 seats are still free. Which inequality fits the number of free seats, f?",
+          "answer": "f < 15",
+          "wrong": [
+            {
+              "option": "f ≤ 15",
+              "text": "15 itself does not belong to the solutions. The words mean: less than 15."
+            },
+            {
+              "option": "f > 15",
+              "text": "The solutions are less, not greater. The words mean: less than 15."
+            },
+            {
+              "option": "f ≥ 15",
+              "text": "The solutions are less, not greater. The words mean: less than 15."
+            }
+          ],
+          "right": "f < 15. The words mean: less than 15."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Fewer than 17 seats are still free. f < 17 is the inequality. Which value of f is possible?",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "17",
+              "text": "“Less than” leaves 17 out. 14 is less than 17."
+            },
+            {
+              "option": "19",
+              "text": "19 is greater than 17. 14 is less than 17."
+            },
+            {
+              "option": "18",
+              "text": "18 is greater than 17. 14 is less than 17."
+            }
+          ],
+          "right": "14. 14 is less than 17.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "In this cave, it is always warmer than −1 degrees. Which graph shows the temperature in degrees?",
+          "answer": "Open circle at −1, arrow to the right",
+          "wrong": [
+            {
+              "option": "Closed circle at −1, arrow to the left",
+              "text": "The solutions are greater, so the arrow goes to the right. That is t > −1."
+            },
+            {
+              "option": "Open circle at −1, arrow to the left",
+              "text": "The solutions are greater, so the arrow goes to the right. That is t > −1."
+            },
+            {
+              "option": "Closed circle at −1, arrow to the right",
+              "text": "The sign > leaves the number out, so the circle is open. That is t > −1."
+            }
+          ],
+          "right": "Open circle at −1, arrow to the right. That is t > −1.",
+          "optionPics": {
+            "Open circle at −1, arrow to the right": {
+              "kind": "ray",
+              "lo": -3,
+              "hi": 3,
+              "at": -1,
+              "open": true,
+              "dir": 1
+            },
+            "Closed circle at −1, arrow to the left": {
+              "kind": "ray",
+              "lo": -3,
+              "hi": 3,
+              "at": -1,
+              "open": false,
+              "dir": -1
+            },
+            "Open circle at −1, arrow to the left": {
+              "kind": "ray",
+              "lo": -3,
+              "hi": 3,
+              "at": -1,
+              "open": true,
+              "dir": -1
+            },
+            "Closed circle at −1, arrow to the right": {
+              "kind": "ray",
+              "lo": -3,
+              "hi": 3,
+              "at": -1,
+              "open": false,
+              "dir": 1
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which sentence fits the graph?",
+          "answer": "The box holds fewer than 6 books",
+          "wrong": [
+            {
+              "option": "The box holds no more than 6 books",
+              "text": "The circle is open, so the number is left out. The circle at 6 is open, and the arrow goes to the left."
+            },
+            {
+              "option": "The box holds no fewer than 6 books",
+              "text": "The solutions are less, so the arrow goes to the left. The circle at 6 is open, and the arrow goes to the left."
+            },
+            {
+              "option": "The box holds more than 6 books",
+              "text": "The solutions are less, so the arrow goes to the left. The circle at 6 is open, and the arrow goes to the left."
+            }
+          ],
+          "right": "The box holds fewer than 6 books. The circle at 6 is open, and the arrow goes to the left.",
+          "pic": {
+            "kind": "ray",
+            "lo": 2,
+            "hi": 8,
+            "at": 6,
+            "open": true,
+            "dir": -1
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A boat may carry at most 80 people, and 50 are on it now. Which inequality gives the number of people who may still get on, x?",
+          "answer": "x ≤ 30",
+          "wrong": [
+            {
+              "option": "x ≤ 80",
+              "text": "The 50 count already, so subtract them. x + 50 ≤ 80, and 80 − 50 = 30."
+            },
+            {
+              "option": "x ≥ 30",
+              "text": "The solutions are less, not greater. x + 50 ≤ 80, and 80 − 50 = 30."
+            },
+            {
+              "option": "x ≤ 130",
+              "text": "Subtract the 50, do not add them. x + 50 ≤ 80, and 80 − 50 = 30."
+            }
+          ],
+          "right": "x ≤ 30. x + 50 ≤ 80, and 80 − 50 = 30."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Each group must have more than 5 and at most 13 students. How many whole numbers fit both rules?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "Look at the words: does 13 belong to it? The whole numbers from 6 to 13 fit."
+            },
+            {
+              "option": "6",
+              "text": "That is 2 too little. The whole numbers from 6 to 13 fit."
+            },
+            {
+              "option": "9",
+              "text": "Count again from the first to the last possible number. The whole numbers from 6 to 13 fit."
+            }
+          ],
+          "right": "8. The whole numbers from 6 to 13 fit.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "id": "g6-4.4.4",
+  "number": "4.4.4",
+  "name": "Solve one-step equations with whole numbers",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Four operations, one idea",
+      "text": "Every one-step equation is solved in the same way. Look at the letter and ask: what is done to it? Then do the inverse on both sides. Added? Subtract. Subtracted? Add. Multiplied? Divide. Divided? Multiply. So the sign in the equation tells you which operation you must not repeat. The letter can be on either side. If you compare several equations, solve each one first: great numbers in an equation do not mean a great solution. Two equations can look different and have the same solution."
+    },
+    {
+      "heading": "Example",
+      "text": "z − 700 = 1,000 and z/2 = 850 have the same solution: 1,700."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the solution of 379 + m = 851?",
+          "answer": "472",
+          "wrong": [
+            {
+              "option": "379",
+              "text": "379 is what is added to m. Subtract 379 from both sides: 851 − 379 = 472."
+            },
+            {
+              "option": "1,230",
+              "text": "379 is added to m, so the inverse step is to subtract it. Subtract 379 from both sides: 851 − 379 = 472."
+            },
+            {
+              "option": "851",
+              "text": "851 is m and 379 together. Subtract 379 from both sides: 851 − 379 = 472."
+            }
+          ],
+          "right": "472. Subtract 379 from both sides: 851 − 379 = 472.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which step gives you n alone in n − 89 = 259?",
+          "answer": "Add 89 to both sides",
+          "wrong": [
+            {
+              "option": "Subtract 89 from both sides",
+              "text": "The inverse of subtracting 89 is adding 89. 89 is taken away from n, so the inverse step is to add it. Then n = 348."
+            },
+            {
+              "option": "Multiply both sides by 89",
+              "text": "The inverse of subtracting 89 is adding 89. 89 is taken away from n, so the inverse step is to add it. Then n = 348."
+            },
+            {
+              "option": "Add 259 to both sides",
+              "text": "Then n still does not stand alone. 89 is taken away from n, so the inverse step is to add it. Then n = 348."
+            }
+          ],
+          "right": "Add 89 to both sides. 89 is taken away from n, so the inverse step is to add it. Then n = 348."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Solve 618 = 319 + n. What is n?",
+          "answer": "299",
+          "wrong": [
+            {
+              "option": "937",
+              "text": "319 is added to n, so the inverse step is to subtract it. Subtract 319 from both sides: 618 − 319 = 299."
+            },
+            {
+              "option": "618",
+              "text": "618 is n and 319 together. Subtract 319 from both sides: 618 − 319 = 299."
+            },
+            {
+              "option": "319",
+              "text": "319 is what is added to n. Subtract 319 from both sides: 618 − 319 = 299."
+            }
+          ],
+          "right": "299. Subtract 319 from both sides: 618 − 319 = 299.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which equation has the same solution as m − 379 = 146?",
+          "answer": "m + 182 = 707",
+          "wrong": [
+            {
+              "option": "m + 293 = 819",
+              "text": "Its solution is 526. Both have the solution 525."
+            },
+            {
+              "option": "7m = 3,745",
+              "text": "Its solution is 535. Both have the solution 525."
+            },
+            {
+              "option": "m + 343 = 867",
+              "text": "Its solution is 524. Both have the solution 525."
+            }
+          ],
+          "right": "m + 182 = 707. Both have the solution 525."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which equation has the greatest solution?",
+          "answer": "p − 373 = 111",
+          "wrong": [
+            {
+              "option": "6p = 228",
+              "text": "Its solution is 38. p − 373 = 111 has the solution 484: 111 + 373 = 484."
+            },
+            {
+              "option": "p/15 = 23",
+              "text": "Its solution is 345. p − 373 = 111 has the solution 484: 111 + 373 = 484."
+            },
+            {
+              "option": "p + 332 = 777",
+              "text": "Its solution is 445. p − 373 = 111 has the solution 484: 111 + 373 = 484."
+            }
+          ],
+          "right": "p − 373 = 111. p − 373 = 111 has the solution 484: 111 + 373 = 484."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "x − 62 = 404, and 15y = 345. How much greater than y is x?",
+          "answer": "443",
+          "wrong": [
+            {
+              "option": "489",
+              "text": "Subtract at the end, do not add. x = 466 and y = 23, and 466 − 23 = 443."
+            },
+            {
+              "option": "466",
+              "text": "That is only x. x = 466 and y = 23, and 466 − 23 = 443."
+            },
+            {
+              "option": "453",
+              "text": "Check the tens. x = 466 and y = 23, and 466 − 23 = 443."
+            }
+          ],
+          "right": "443. x = 466 and y = 23, and 466 − 23 = 443.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

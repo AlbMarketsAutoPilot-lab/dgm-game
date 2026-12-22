@@ -1,0 +1,449 @@
+{
+  "id": "g6-4.10.3",
+  "number": "4.10.3",
+  "name": "Graph a relationship between two variables",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Draw a story",
+      "text": "A graph can show how two quantities of a story belong together. Put the independent variable across and the dependent variable up, and write the names on the axes. Then make a table. What is there at the start, for 0? This is where the line begins. How much comes for each 1 more? So high the line climbs with every step. Choose the numbers on the axis so that the greatest value fits: with 6 spaces, each one must stand for at least one sixth of it. Then draw the points and join them."
+    },
+    {
+      "heading": "Example",
+      "text": "A truck brings 700 stones every day, and 200 are there: the line starts at (0, 200) and goes through (1, 900)."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A game costs $30 to join and $6 for every round. You graph the rounds across and the total cost up. Which point is on the graph?",
+          "answer": "(7, 72)",
+          "wrong": [
+            {
+              "option": "(72, 7)",
+              "text": "The first number belongs to the rounds. 7 × 6 + 30 = 72."
+            },
+            {
+              "option": "(7, 78)",
+              "text": "That is one step too far up. 7 × 6 + 30 = 72."
+            },
+            {
+              "option": "(7, 42)",
+              "text": "The 30 at the start is missing. 7 × 6 + 30 = 72."
+            }
+          ],
+          "right": "(7, 72). 7 × 6 + 30 = 72."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "There are 10 cans in a store room, and 20 more come every hour. The table is for its graph. What belongs in the red box?",
+          "answer": "50",
+          "wrong": [
+            {
+              "option": "22",
+              "text": "Multiply 2 by 20. 2 × 20 + 10 = 50."
+            },
+            {
+              "option": "40",
+              "text": "The 10 at the start is missing. 2 × 20 + 10 = 50."
+            },
+            {
+              "option": "30",
+              "text": "That is one step too few. 2 × 20 + 10 = 50."
+            }
+          ],
+          "right": "50. 2 × 20 + 10 = 50.",
+          "shuffle": true,
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "h",
+              "c"
+            ],
+            "rows": [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                10,
+                30,
+                "?"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A machine makes 4 toys every hour. Here h is the hours, and t is the toys. Which graph fits?",
+          "answer": "Line through (0, 0), (1, 4), (2, 8)",
+          "wrong": [
+            {
+              "option": "Line through (0, 4), (1, 6), (2, 8)",
+              "text": "Look how much y grows from one point to the next. t = 4h, so the point (1, 4) is on the line."
+            },
+            {
+              "option": "Line through (0, 2), (1, 6), (2, 10)",
+              "text": "At x = 0, y must be 0. t = 4h, so the point (1, 4) is on the line."
+            },
+            {
+              "option": "Line through (0, 0), (1, 2), (2, 4)",
+              "text": "Look how much y grows from one point to the next. t = 4h, so the point (1, 4) is on the line."
+            }
+          ],
+          "right": "Line through (0, 0), (1, 4), (2, 8). t = 4h, so the point (1, 4) is on the line.",
+          "optionPics": {
+            "Line through (0, 0), (1, 4), (2, 8)": {
+              "kind": "plane",
+              "x": 5,
+              "y": 6,
+              "sy": 2,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      4
+                    ],
+                    [
+                      2,
+                      8
+                    ],
+                    [
+                      3,
+                      12
+                    ]
+                  ]
+                }
+              ],
+              "xl": "h",
+              "yl": "t"
+            },
+            "Line through (0, 4), (1, 6), (2, 8)": {
+              "kind": "plane",
+              "x": 5,
+              "y": 6,
+              "sy": 2,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      4
+                    ],
+                    [
+                      1,
+                      6
+                    ],
+                    [
+                      2,
+                      8
+                    ],
+                    [
+                      3,
+                      10
+                    ],
+                    [
+                      4,
+                      12
+                    ]
+                  ]
+                }
+              ],
+              "xl": "h",
+              "yl": "t"
+            },
+            "Line through (0, 2), (1, 6), (2, 10)": {
+              "kind": "plane",
+              "x": 5,
+              "y": 6,
+              "sy": 2,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      2
+                    ],
+                    [
+                      1,
+                      6
+                    ],
+                    [
+                      2,
+                      10
+                    ]
+                  ]
+                }
+              ],
+              "xl": "h",
+              "yl": "t"
+            },
+            "Line through (0, 0), (1, 2), (2, 4)": {
+              "kind": "plane",
+              "x": 5,
+              "y": 6,
+              "sy": 2,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      2
+                    ],
+                    [
+                      2,
+                      4
+                    ],
+                    [
+                      3,
+                      6
+                    ],
+                    [
+                      4,
+                      8
+                    ],
+                    [
+                      5,
+                      10
+                    ]
+                  ]
+                }
+              ],
+              "xl": "h",
+              "yl": "t"
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai reads 12 pages every minute. The graph shall go up to m = 12, and the vertical axis has 6 spaces. What is the smallest number that a space can stand for?",
+          "answer": "25",
+          "wrong": [
+            {
+              "option": "20",
+              "text": "6 × 20 = 120, and that is not enough. The greatest value is 12 × 12 = 144, and 6 × 25 = 150 is enough."
+            },
+            {
+              "option": "30",
+              "text": "A smaller number is enough too. The greatest value is 12 × 12 = 144, and 6 × 25 = 150 is enough."
+            },
+            {
+              "option": "40",
+              "text": "A smaller number is enough too. The greatest value is 12 × 12 = 144, and 6 × 25 = 150 is enough."
+            }
+          ],
+          "right": "25. The greatest value is 12 × 12 = 144, and 6 × 25 = 150 is enough.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei has 10 shells and finds 20 more every day. Here d is the days, and s is the shells. Which graph fits?",
+          "answer": "Line through (0, 10), (1, 30), (2, 50)",
+          "wrong": [
+            {
+              "option": "Line through (0, 20), (1, 40), (2, 60)",
+              "text": "At x = 0, y must be 10. s = 20d + 10, so the point (1, 30) is on the line."
+            },
+            {
+              "option": "Line through (1, 0), (3, 10), (5, 20)",
+              "text": "Here x and y are switched. s = 20d + 10, so the point (1, 30) is on the line."
+            },
+            {
+              "option": "Line through (0, 20), (1, 30), (2, 40)",
+              "text": "Look how much y grows from one point to the next. s = 20d + 10, so the point (1, 30) is on the line."
+            }
+          ],
+          "right": "Line through (0, 10), (1, 30), (2, 50). s = 20d + 10, so the point (1, 30) is on the line.",
+          "optionPics": {
+            "Line through (0, 10), (1, 30), (2, 50)": {
+              "kind": "plane",
+              "x": 5,
+              "y": 6,
+              "sy": 10,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      10
+                    ],
+                    [
+                      1,
+                      30
+                    ],
+                    [
+                      2,
+                      50
+                    ]
+                  ]
+                }
+              ],
+              "xl": "d",
+              "yl": "s"
+            },
+            "Line through (0, 20), (1, 40), (2, 60)": {
+              "kind": "plane",
+              "x": 5,
+              "y": 6,
+              "sy": 10,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      20
+                    ],
+                    [
+                      1,
+                      40
+                    ],
+                    [
+                      2,
+                      60
+                    ]
+                  ]
+                }
+              ],
+              "xl": "d",
+              "yl": "s"
+            },
+            "Line through (1, 0), (3, 10), (5, 20)": {
+              "kind": "plane",
+              "x": 5,
+              "y": 6,
+              "sy": 10,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      3,
+                      10
+                    ],
+                    [
+                      5,
+                      20
+                    ]
+                  ]
+                }
+              ],
+              "xl": "d",
+              "yl": "s"
+            },
+            "Line through (0, 20), (1, 30), (2, 40)": {
+              "kind": "plane",
+              "x": 5,
+              "y": 6,
+              "sy": 10,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      20
+                    ],
+                    [
+                      1,
+                      30
+                    ],
+                    [
+                      2,
+                      40
+                    ],
+                    [
+                      3,
+                      50
+                    ],
+                    [
+                      4,
+                      60
+                    ]
+                  ]
+                }
+              ],
+              "xl": "d",
+              "yl": "s"
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "There are 10 cans in a store room, and 5 more come every hour. Tao graphs c, the cans, for h, the hours. What is wrong?",
+          "answer": "Nothing: the graph is right",
+          "wrong": [
+            {
+              "option": "The line grows by the wrong amount",
+              "text": "The line grows by 5 each time, as it must. The line must start at 10 and grow by 5 each time."
+            },
+            {
+              "option": "The names of the axes are switched",
+              "text": "The name h stands on the horizontal axis, as it must. The line must start at 10 and grow by 5 each time."
+            },
+            {
+              "option": "The line starts at the wrong point",
+              "text": "At h = 0, the line is at 10, as it must be. The line must start at 10 and grow by 5 each time."
+            }
+          ],
+          "right": "Nothing: the graph is right. The line must start at 10 and grow by 5 each time.",
+          "pic": {
+            "kind": "plane",
+            "x": 5,
+            "y": 6,
+            "sy": 5,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    10
+                  ],
+                  [
+                    1,
+                    15
+                  ],
+                  [
+                    2,
+                    20
+                  ],
+                  [
+                    3,
+                    25
+                  ],
+                  [
+                    4,
+                    30
+                  ]
+                ]
+              }
+            ],
+            "xl": "h",
+            "yl": "c"
+          }
+        }
+      ]
+    }
+  ]
+}

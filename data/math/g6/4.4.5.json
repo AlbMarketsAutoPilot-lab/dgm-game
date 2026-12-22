@@ -1,0 +1,149 @@
+{
+  "id": "g6-4.4.5",
+  "number": "4.4.5",
+  "name": "Which word problem matches the one-step equation?",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The story behind the signs",
+      "text": "Each operation tells its own kind of story. The letter plus a number: something comes to an unknown amount. The letter minus a number: something is taken away from it. A number times the letter: there are equal groups, and the letter is the size of one. The letter divided by a number: an unknown amount is shared equally. The number after the equal sign is always the result. To find the right story, ask three things: what is unknown, what happens to it, and what comes out at the end?"
+    },
+    {
+      "heading": "Example",
+      "text": "z/40 = 200 fits this story: z coins are put into 40 bags, and there are 200 coins in each bag."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Ana has m dollars, spends $4, and has $76 left. Which equation matches this story?",
+          "answer": "m − 4 = 76",
+          "wrong": [
+            {
+              "option": "4m = 76",
+              "text": "That is 4 times m. Here something is taken away."
+            },
+            {
+              "option": "m/4 = 76",
+              "text": "That divides m by 4. Here something is taken away."
+            },
+            {
+              "option": "76m = 4",
+              "text": "The two numbers have changed places. Here something is taken away."
+            }
+          ],
+          "right": "m − 4 = 76. Here something is taken away."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which word problem fits the equation k + 6 = 102?",
+          "answer": "Ana has k stickers, gets 6 more, and has 102 then.",
+          "wrong": [
+            {
+              "option": "Ana has 6 packs with k stickers each, 102 in all.",
+              "text": "Here equal groups are put together. Here something is added."
+            },
+            {
+              "option": "Ana has k stickers, gives 6 away, and has 102 left.",
+              "text": "Here something is taken away. Here something is added."
+            },
+            {
+              "option": "Ana shares k stickers among 6 friends. Each gets 102.",
+              "text": "Here something is shared into equal parts. Here something is added."
+            }
+          ],
+          "right": "Ana has k stickers, gets 6 more, and has 102 then. Here something is added."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A band sells 58 tickets for Friday, 91 fewer than for Sunday. p − 91 = 58 matches this story. What is p?",
+          "answer": "The number of tickets for Sunday",
+          "wrong": [
+            {
+              "option": "The number of tickets for Friday",
+              "text": "The letter stands for the number that the story does not tell. How many tickets does it sell for Sunday: that is the question."
+            },
+            {
+              "option": "All the tickets together",
+              "text": "The letter stands for the number that the story does not tell. How many tickets does it sell for Sunday: that is the question."
+            },
+            {
+              "option": "The difference of the tickets",
+              "text": "The letter stands for the number that the story does not tell. How many tickets does it sell for Sunday: that is the question."
+            }
+          ],
+          "right": "The number of tickets for Sunday. How many tickets does it sell for Sunday: that is the question."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which word problem fits the equation x/9 = 162?",
+          "answer": "Sam shares x stickers among 9 friends. Each gets 162.",
+          "wrong": [
+            {
+              "option": "Sam has x stickers, gives 9 away, and has 162 left.",
+              "text": "Here something is taken away. Here something is shared into equal parts."
+            },
+            {
+              "option": "Sam has x stickers, gets 9 more, and has 162 then.",
+              "text": "Here something is added. Here something is shared into equal parts."
+            },
+            {
+              "option": "Sam has 9 packs with x stickers each, 162 in all.",
+              "text": "Here equal groups are put together. Here something is shared into equal parts."
+            }
+          ],
+          "right": "Sam shares x stickers among 9 friends. Each gets 162. Here something is shared into equal parts."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "k − 4 = 28: “Kai has k stickers, gives ___ away, and has ___ left.” Which numbers fill the blanks, in this order?",
+          "answer": "4 and 28",
+          "wrong": [
+            {
+              "option": "28 and 4",
+              "text": "The two numbers have changed places. Here something is taken away. The equation has 4 and 28 in the same roles."
+            },
+            {
+              "option": "32 and 28",
+              "text": "32 is not in the equation. Here something is taken away. The equation has 4 and 28 in the same roles."
+            },
+            {
+              "option": "4 and 32",
+              "text": "32 is not in the equation. Here something is taken away. The equation has 4 and 28 in the same roles."
+            }
+          ],
+          "right": "4 and 28. Here something is taken away. The equation has 4 and 28 in the same roles."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Only one of these word problems is solved by x + 323 = 410. Which one?",
+          "answer": "Sam has read 323 pages of a book with 410 pages.",
+          "wrong": [
+            {
+              "option": "Sam cuts a long roll of stickers into 323 equal strips. Each strip has 410 stickers.",
+              "text": "That is x/323 = 410. Here x is the number of pages left."
+            },
+            {
+              "option": "323 fans leave a game early, and 410 fans stay until the end.",
+              "text": "That is x − 323 = 410. Here x is the number of pages left."
+            },
+            {
+              "option": "A printer prints 323 pages every minute. It has to print 410 pages.",
+              "text": "That is 323x = 410. Here x is the number of pages left."
+            }
+          ],
+          "right": "Sam has read 323 pages of a book with 410 pages. Here x is the number of pages left."
+        }
+      ]
+    }
+  ]
+}
