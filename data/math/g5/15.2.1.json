@@ -1,0 +1,355 @@
+{
+  "id": "g5-15.2.1",
+  "number": "15.2.1",
+  "name": "Complete a table for a two-variable relationship",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Put x into the rule",
+      "text": "Two variables, x and y, can belong together by a rule. Take the x of a row and put it into the rule in place of the letter. Work out the parentheses first, then multiply or divide, then add or subtract, and write y beside x. If x is missing, start with y and undo the steps in the opposite order. Rows can skip numbers, so do not just go on from the row above. In a story, ask what stays the same: an amount at the start counts once, and an amount for each one is multiplied. When no rule is given, find one that fits every row."
+    },
+    {
+      "heading": "Example",
+      "text": "Rule y = 20 × (x + 50): for x = 30, y = 20 × 80 = 1,600."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use y = x − 38 to complete the table. What is the missing y?",
+          "answer": "53",
+          "wrong": [
+            {
+              "option": "20",
+              "text": "That is y for x = 58. 91 − 38 = 53."
+            },
+            {
+              "option": "52",
+              "text": "That is 1 too little. 91 − 38 = 53."
+            },
+            {
+              "option": "63",
+              "text": "Regroup: that is 10 too much. 91 − 38 = 53."
+            }
+          ],
+          "right": "53. 91 − 38 = 53.",
+          "shuffle": true,
+          "pic": {
+            "kind": "plane",
+            "x": 0,
+            "y": 0,
+            "bare": true,
+            "tab": {
+              "head": [
+                "x",
+                "y"
+              ],
+              "rows": [
+                [
+                  58,
+                  20
+                ],
+                [
+                  68,
+                  30
+                ],
+                [
+                  73,
+                  35
+                ],
+                [
+                  91,
+                  53
+                ]
+              ],
+              "ask": [
+                3,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A box of tiles costs $19. Complete the table. What is the missing number?",
+          "answer": "152",
+          "wrong": [
+            {
+              "option": "133",
+              "text": "That is for 7. 8 × 19 = 152."
+            },
+            {
+              "option": "27",
+              "text": "That adds; each one costs the same, so multiply. 8 × 19 = 152."
+            },
+            {
+              "option": "171",
+              "text": "That is for 9. 8 × 19 = 152."
+            }
+          ],
+          "right": "152. 8 × 19 = 152.",
+          "shuffle": true,
+          "pic": {
+            "kind": "plane",
+            "x": 0,
+            "y": 0,
+            "bare": true,
+            "tab": {
+              "head": [
+                "Boxes",
+                "Dollars"
+              ],
+              "rows": [
+                [
+                  5,
+                  95
+                ],
+                [
+                  7,
+                  133
+                ],
+                [
+                  8,
+                  152
+                ],
+                [
+                  11,
+                  209
+                ]
+              ],
+              "ask": [
+                2,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use y = 9 × (x + 4) to complete the table. What is the missing y?",
+          "answer": "63",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "That adds all three numbers. 3 + 4 = 7, and 9 × 7 = 63."
+            },
+            {
+              "option": "31",
+              "text": "Do the parentheses first: that multiplies only x by 9. 3 + 4 = 7, and 9 × 7 = 63."
+            },
+            {
+              "option": "72",
+              "text": "That is y for x = 4. 3 + 4 = 7, and 9 × 7 = 63."
+            }
+          ],
+          "right": "63. 3 + 4 = 7, and 9 × 7 = 63.",
+          "shuffle": true,
+          "pic": {
+            "kind": "plane",
+            "x": 0,
+            "y": 0,
+            "bare": true,
+            "tab": {
+              "head": [
+                "x",
+                "y"
+              ],
+              "rows": [
+                [
+                  3,
+                  63
+                ],
+                [
+                  4,
+                  72
+                ],
+                [
+                  6,
+                  90
+                ],
+                [
+                  9,
+                  117
+                ]
+              ],
+              "ask": [
+                0,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The table follows y = 4 × (x + 7). Which x is missing?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "33",
+              "text": "That takes away 7, but does not divide by 4. Go backward: 40 ÷ 4 = 10, and 10 − 7 = 3."
+            },
+            {
+              "option": "10",
+              "text": "Take away 7 too. Go backward: 40 ÷ 4 = 10, and 10 − 7 = 3."
+            },
+            {
+              "option": "188",
+              "text": "That puts y into the rule; go backward. Go backward: 40 ÷ 4 = 10, and 10 − 7 = 3."
+            }
+          ],
+          "right": "3. Go backward: 40 ÷ 4 = 10, and 10 − 7 = 3.",
+          "shuffle": true,
+          "pic": {
+            "kind": "plane",
+            "x": 0,
+            "y": 0,
+            "bare": true,
+            "tab": {
+              "head": [
+                "x",
+                "y"
+              ],
+              "rows": [
+                [
+                  2,
+                  36
+                ],
+                [
+                  3,
+                  40
+                ],
+                [
+                  4,
+                  44
+                ],
+                [
+                  6,
+                  52
+                ]
+              ],
+              "ask": [
+                1,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A shop has 254 balloons and uses 14 for each party. Which number is missing in the table?",
+          "answer": "58",
+          "wrong": [
+            {
+              "option": "240",
+              "text": "That is after 1, not after 14. 14 × 14 = 196, and 254 − 196 = 58."
+            },
+            {
+              "option": "196",
+              "text": "That is how many are used, not how many are left. 14 × 14 = 196, and 254 − 196 = 58."
+            },
+            {
+              "option": "72",
+              "text": "That is after 13. 14 × 14 = 196, and 254 − 196 = 58."
+            }
+          ],
+          "right": "58. 14 × 14 = 196, and 254 − 196 = 58.",
+          "shuffle": true,
+          "pic": {
+            "kind": "plane",
+            "x": 0,
+            "y": 0,
+            "bare": true,
+            "tab": {
+              "head": [
+                "Parties",
+                "Balloons left"
+              ],
+              "rows": [
+                [
+                  5,
+                  184
+                ],
+                [
+                  7,
+                  156
+                ],
+                [
+                  13,
+                  72
+                ],
+                [
+                  14,
+                  58
+                ]
+              ],
+              "ask": [
+                3,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The table should follow y = 5 × (x + 6). One y is a mistake. Which one?",
+          "answer": "86",
+          "wrong": [
+            {
+              "option": "40",
+              "text": "It is right: 2 + 6 = 8, and 5 × 8 = 40. For x = 16 it must be 110: 16 + 6 = 22, and 5 × 22 = 110."
+            },
+            {
+              "option": "55",
+              "text": "It is right: 5 + 6 = 11, and 5 × 11 = 55. For x = 16 it must be 110: 16 + 6 = 22, and 5 × 22 = 110."
+            },
+            {
+              "option": "60",
+              "text": "It is right: 6 + 6 = 12, and 5 × 12 = 60. For x = 16 it must be 110: 16 + 6 = 22, and 5 × 22 = 110."
+            }
+          ],
+          "right": "86. For x = 16 it must be 110: 16 + 6 = 22, and 5 × 22 = 110.",
+          "pic": {
+            "kind": "plane",
+            "x": 0,
+            "y": 0,
+            "bare": true,
+            "tab": {
+              "head": [
+                "x",
+                "y"
+              ],
+              "rows": [
+                [
+                  2,
+                  40
+                ],
+                [
+                  5,
+                  55
+                ],
+                [
+                  6,
+                  60
+                ],
+                [
+                  16,
+                  86
+                ]
+              ]
+            }
+          },
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

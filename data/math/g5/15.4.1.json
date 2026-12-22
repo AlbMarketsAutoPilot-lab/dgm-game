@@ -1,0 +1,309 @@
+{
+  "id": "g5-15.4.1",
+  "number": "15.4.1",
+  "name": "Find the rule from a table: word problems",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Find what stays the same",
+      "text": "A table in a story often hides a rule. Look across each row, from the first number to the second, not only down the columns. Try one operation: does the same number work in every row? A rule that fits only one row is not the rule. When each one has the same amount, divide to find the amount for 1. Then multiply to go further than the table, or divide to go back. Sometimes there is also a fee that is paid once. Then look how much is added for each one more. Take that part away, and the fee is left."
+    },
+    {
+      "heading": "Example",
+      "text": "50 crates hold 5,000 plums: 5,000 ÷ 50 = 100 in each. Then 70 crates hold 7,000."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "One rule fits all the rows. How do you get from the price to the sale price?",
+          "answer": "Subtract 10",
+          "wrong": [
+            {
+              "option": "Add 10",
+              "text": "That goes from sale price back to price. 43 − 10 = 33, 49 − 10 = 39, 56 − 10 = 46."
+            },
+            {
+              "option": "Add 6",
+              "text": "That goes down the first column; look across each row. 43 − 10 = 33, 49 − 10 = 39, 56 − 10 = 46."
+            },
+            {
+              "option": "Subtract 11",
+              "text": "It fits no row of the table. 43 − 10 = 33, 49 − 10 = 39, 56 − 10 = 46."
+            }
+          ],
+          "right": "Subtract 10. 43 − 10 = 33, 49 − 10 = 39, 56 − 10 = 46.",
+          "pic": {
+            "kind": "plane",
+            "x": 0,
+            "y": 0,
+            "bare": true,
+            "tab": {
+              "head": [
+                "Price",
+                "Sale price"
+              ],
+              "rows": [
+                [
+                  43,
+                  33
+                ],
+                [
+                  49,
+                  39
+                ],
+                [
+                  56,
+                  46
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Every van takes the same number of children to camp. How many children are there for 1 van?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "24",
+              "text": "Do not subtract across the row; divide. 27 ÷ 3 = 9, 54 ÷ 6 = 9, 99 ÷ 11 = 9."
+            },
+            {
+              "option": "10",
+              "text": "3 × 10 = 30, not 27. 27 ÷ 3 = 9, 54 ÷ 6 = 9, 99 ÷ 11 = 9."
+            },
+            {
+              "option": "27",
+              "text": "That is for 3. 27 ÷ 3 = 9, 54 ÷ 6 = 9, 99 ÷ 11 = 9."
+            }
+          ],
+          "right": "9. 27 ÷ 3 = 9, 54 ÷ 6 = 9, 99 ÷ 11 = 9.",
+          "shuffle": true,
+          "pic": {
+            "kind": "plane",
+            "x": 0,
+            "y": 0,
+            "bare": true,
+            "tab": {
+              "head": [
+                "Vans",
+                "Children"
+              ],
+              "rows": [
+                [
+                  3,
+                  27
+                ],
+                [
+                  6,
+                  54
+                ],
+                [
+                  11,
+                  99
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Every team has the same number of players. How many players go with 36 teams?",
+          "answer": "180",
+          "wrong": [
+            {
+              "option": "60",
+              "text": "That goes on with the last jump of the table. 10 ÷ 2 = 5 for 1, and 36 × 5 = 180."
+            },
+            {
+              "option": "175",
+              "text": "That is for 35. 10 ÷ 2 = 5 for 1, and 36 × 5 = 180."
+            },
+            {
+              "option": "76",
+              "text": "Each one more adds 5, not 1. 10 ÷ 2 = 5 for 1, and 36 × 5 = 180."
+            }
+          ],
+          "right": "180. 10 ÷ 2 = 5 for 1, and 36 × 5 = 180.",
+          "shuffle": true,
+          "pic": {
+            "kind": "plane",
+            "x": 0,
+            "y": 0,
+            "bare": true,
+            "tab": {
+              "head": [
+                "Teams",
+                "Players"
+              ],
+              "rows": [
+                [
+                  2,
+                  10
+                ],
+                [
+                  8,
+                  40
+                ],
+                [
+                  10,
+                  50
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Each shelf holds the same number of books. How many shelves go with 624 books?",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "499",
+              "text": "That subtracts the difference of the first row; divide. 130 ÷ 5 = 26 for 1, and 624 ÷ 26 = 24."
+            },
+            {
+              "option": "25",
+              "text": "25 × 26 = 650, which is too many. 130 ÷ 5 = 26 for 1, and 624 ÷ 26 = 24."
+            },
+            {
+              "option": "26",
+              "text": "That is the number for 1 shelf. 130 ÷ 5 = 26 for 1, and 624 ÷ 26 = 24."
+            }
+          ],
+          "right": "24. 130 ÷ 5 = 26 for 1, and 624 ÷ 26 = 24.",
+          "shuffle": true,
+          "pic": {
+            "kind": "plane",
+            "x": 0,
+            "y": 0,
+            "bare": true,
+            "tab": {
+              "head": [
+                "Shelves",
+                "Books"
+              ],
+              "rows": [
+                [
+                  5,
+                  130
+                ],
+                [
+                  7,
+                  182
+                ],
+                [
+                  10,
+                  260
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A shop takes a fee once and the same price for each shirt. What is the price in dollars for 12 shirts?",
+          "answer": "185",
+          "wrong": [
+            {
+              "option": "168",
+              "text": "That leaves out the fee. Each shirt costs 14, and the fee is 73 − 4 × 14 = 17. So 17 + 12 × 14 = 185."
+            },
+            {
+              "option": "115",
+              "text": "That is for 7 shirts. Each shirt costs 14, and the fee is 73 − 4 × 14 = 17. So 17 + 12 × 14 = 185."
+            },
+            {
+              "option": "171",
+              "text": "That is for 11 shirts. Each shirt costs 14, and the fee is 73 − 4 × 14 = 17. So 17 + 12 × 14 = 185."
+            }
+          ],
+          "right": "185. Each shirt costs 14, and the fee is 73 − 4 × 14 = 17. So 17 + 12 × 14 = 185.",
+          "shuffle": true,
+          "pic": {
+            "kind": "plane",
+            "x": 0,
+            "y": 0,
+            "bare": true,
+            "tab": {
+              "head": [
+                "Shirts",
+                "Dollars"
+              ],
+              "rows": [
+                [
+                  4,
+                  73
+                ],
+                [
+                  5,
+                  87
+                ],
+                [
+                  6,
+                  101
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao says: \"To get the players, add 77 to the teams.\" Which rows does this rule fit?",
+          "answer": "Only the third row",
+          "wrong": [
+            {
+              "option": "Only the first row",
+              "text": "In the first row, 2 + 77 = 79, not 16. 11 + 77 = 88, but no other row fits. The rule for all the rows is to multiply by 8."
+            },
+            {
+              "option": "Only the second row",
+              "text": "In the second row, 9 + 77 = 86, not 72. 11 + 77 = 88, but no other row fits. The rule for all the rows is to multiply by 8."
+            },
+            {
+              "option": "None of the rows",
+              "text": "It fits one row. 11 + 77 = 88, but no other row fits. The rule for all the rows is to multiply by 8."
+            }
+          ],
+          "right": "Only the third row. 11 + 77 = 88, but no other row fits. The rule for all the rows is to multiply by 8.",
+          "pic": {
+            "kind": "plane",
+            "x": 0,
+            "y": 0,
+            "bare": true,
+            "tab": {
+              "head": [
+                "Teams",
+                "Players"
+              ],
+              "rows": [
+                [
+                  2,
+                  16
+                ],
+                [
+                  9,
+                  72
+                ],
+                [
+                  11,
+                  88
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

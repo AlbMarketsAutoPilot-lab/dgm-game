@@ -1,0 +1,1099 @@
+{
+  "id": "g5-15.4.2",
+  "number": "15.4.2",
+  "name": "Complete a table from a graph",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Read the line, fill the table",
+      "text": "Each point of a graph gives one row of a table. Look at the names of the axes: the one going across belongs to the first column, the one going up to the second. To fill in the second number, go right to the first number, then up to the line, and read across. To fill in the first number, start on the axis going up, go right to the line, and then down. Check the scale: a point between two marks stands for a number between them. If the table goes further than the graph, find how much the line goes up or down for each one more, and do not forget the start."
+    },
+    {
+      "heading": "Example",
+      "text": "The line passes a point halfway between 1,000 and 2,000: write 1,500 liters in the table."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The graph shows the height of a plant. What is the missing number in the table?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "That is one space too high. Go right to 4, then up to the line: it is at 6."
+            },
+            {
+              "option": "7",
+              "text": "That is for 5 on the axis going across. Go right to 4, then up to the line: it is at 6."
+            },
+            {
+              "option": "9",
+              "text": "That is 3 too much. Go right to 4, then up to the line: it is at 6."
+            }
+          ],
+          "right": "6. Go right to 4, then up to the line: it is at 6.",
+          "shuffle": true,
+          "pic": {
+            "kind": "plane",
+            "x": 8,
+            "y": 6,
+            "sy": 2,
+            "xl": "Weeks",
+            "yl": "Centimeters",
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    3,
+                    5
+                  ],
+                  [
+                    4,
+                    6
+                  ],
+                  [
+                    5,
+                    7
+                  ],
+                  [
+                    6,
+                    8
+                  ],
+                  [
+                    7,
+                    9
+                  ],
+                  [
+                    8,
+                    10
+                  ]
+                ]
+              }
+            ],
+            "tab": {
+              "head": [
+                "Weeks",
+                "Centimeters"
+              ],
+              "rows": [
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  4,
+                  6
+                ],
+                [
+                  8,
+                  10
+                ]
+              ],
+              "ask": [
+                2,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The graph shows the weight of equal boxes. What is the missing number in the table?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "At 3 the line is at 18. Go up to 24, then right to the line, and down: 4."
+            },
+            {
+              "option": "6",
+              "text": "At 6 the line would be at 36. Go up to 24, then right to the line, and down: 4."
+            },
+            {
+              "option": "5",
+              "text": "At 5 the line is at 30. Go up to 24, then right to the line, and down: 4."
+            }
+          ],
+          "right": "4. Go up to 24, then right to the line, and down: 4.",
+          "shuffle": true,
+          "pic": {
+            "kind": "plane",
+            "x": 8,
+            "y": 6,
+            "sy": 4,
+            "xl": "Boxes",
+            "yl": "Kilograms",
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    6
+                  ],
+                  [
+                    2,
+                    12
+                  ],
+                  [
+                    3,
+                    18
+                  ],
+                  [
+                    4,
+                    24
+                  ]
+                ]
+              }
+            ],
+            "tab": {
+              "head": [
+                "Boxes",
+                "Kilograms"
+              ],
+              "rows": [
+                [
+                  1,
+                  6
+                ],
+                [
+                  2,
+                  12
+                ],
+                [
+                  3,
+                  18
+                ],
+                [
+                  4,
+                  24
+                ]
+              ],
+              "ask": [
+                3,
+                0
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The graph shows the height of a plant. Which number is missing in the table?",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "That is for 0 on the axis going across. Go right to 1, then up to the line: halfway between 10 and 20 is 15."
+            },
+            {
+              "option": "20",
+              "text": "That is the mark above; the point is halfway. Go right to 1, then up to the line: halfway between 10 and 20 is 15."
+            },
+            {
+              "option": "25",
+              "text": "That is 10 too much. Go right to 1, then up to the line: halfway between 10 and 20 is 15."
+            }
+          ],
+          "right": "15. Go right to 1, then up to the line: halfway between 10 and 20 is 15.",
+          "shuffle": true,
+          "pic": {
+            "kind": "plane",
+            "x": 8,
+            "y": 6,
+            "sy": 10,
+            "xl": "Weeks",
+            "yl": "Centimeters",
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    10
+                  ],
+                  [
+                    1,
+                    15
+                  ],
+                  [
+                    2,
+                    20
+                  ],
+                  [
+                    3,
+                    25
+                  ],
+                  [
+                    4,
+                    30
+                  ],
+                  [
+                    5,
+                    35
+                  ],
+                  [
+                    6,
+                    40
+                  ],
+                  [
+                    7,
+                    45
+                  ],
+                  [
+                    8,
+                    50
+                  ]
+                ]
+              }
+            ],
+            "tab": {
+              "head": [
+                "Weeks",
+                "Centimeters"
+              ],
+              "rows": [
+                [
+                  0,
+                  10
+                ],
+                [
+                  1,
+                  15
+                ],
+                [
+                  4,
+                  30
+                ],
+                [
+                  8,
+                  50
+                ]
+              ],
+              "ask": [
+                1,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The graph shows the weight of equal boxes. One row of the table does not match it. Which one?",
+          "answer": "The row for 1 box",
+          "wrong": [
+            {
+              "option": "The row for 2 boxes",
+              "text": "It is right: at 2 the line is at 6. At 1 the line is at 3, not at 5."
+            },
+            {
+              "option": "The row for 3 boxes",
+              "text": "It is right: at 3 the line is at 9. At 1 the line is at 3, not at 5."
+            },
+            {
+              "option": "The row for 4 boxes",
+              "text": "It is right: at 4 the line is at 12. At 1 the line is at 3, not at 5."
+            }
+          ],
+          "right": "The row for 1 box. At 1 the line is at 3, not at 5.",
+          "pic": {
+            "kind": "plane",
+            "x": 8,
+            "y": 6,
+            "sy": 2,
+            "xl": "Boxes",
+            "yl": "Kilograms",
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    2,
+                    6
+                  ],
+                  [
+                    3,
+                    9
+                  ],
+                  [
+                    4,
+                    12
+                  ]
+                ]
+              }
+            ],
+            "tab": {
+              "head": [
+                "Boxes",
+                "Kilograms"
+              ],
+              "rows": [
+                [
+                  1,
+                  5
+                ],
+                [
+                  2,
+                  6
+                ],
+                [
+                  3,
+                  9
+                ],
+                [
+                  4,
+                  12
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The graph shows the water in a tank. It goes on in the same way. What is the missing number?",
+          "answer": "42",
+          "wrong": [
+            {
+              "option": "40",
+              "text": "That leaves out the 2 at the start. It starts at 2 and goes up 2 each time: 2 + 20 × 2 = 42."
+            },
+            {
+              "option": "10",
+              "text": "That is for 4; look at the number in the last row. It starts at 2 and goes up 2 each time: 2 + 20 × 2 = 42."
+            },
+            {
+              "option": "38",
+              "text": "That is 4 too little. It starts at 2 and goes up 2 each time: 2 + 20 × 2 = 42."
+            }
+          ],
+          "right": "42. It starts at 2 and goes up 2 each time: 2 + 20 × 2 = 42.",
+          "shuffle": true,
+          "pic": {
+            "kind": "plane",
+            "x": 8,
+            "y": 6,
+            "sy": 2,
+            "xl": "Minutes",
+            "yl": "Liters",
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    2,
+                    6
+                  ],
+                  [
+                    3,
+                    8
+                  ],
+                  [
+                    4,
+                    10
+                  ],
+                  [
+                    5,
+                    12
+                  ]
+                ]
+              }
+            ],
+            "tab": {
+              "head": [
+                "Minutes",
+                "Liters"
+              ],
+              "rows": [
+                [
+                  1,
+                  4
+                ],
+                [
+                  2,
+                  6
+                ],
+                [
+                  3,
+                  8
+                ],
+                [
+                  20,
+                  42
+                ]
+              ],
+              "ask": [
+                3,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Water runs out of a tank at the same speed all the time. After how many hours is it empty?",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "The graph ends there, but 80 liters are left. In 2 hours it loses 10 liters, so 5 in 1 hour, and 120 ÷ 5 = 24."
+            },
+            {
+              "option": "6",
+              "text": "At 6 hours there are still 90 liters. In 2 hours it loses 10 liters, so 5 in 1 hour, and 120 ÷ 5 = 24."
+            },
+            {
+              "option": "26",
+              "text": "That is 2 hours too long. In 2 hours it loses 10 liters, so 5 in 1 hour, and 120 ÷ 5 = 24."
+            }
+          ],
+          "right": "24. In 2 hours it loses 10 liters, so 5 in 1 hour, and 120 ÷ 5 = 24.",
+          "shuffle": true,
+          "pic": {
+            "kind": "plane",
+            "x": 8,
+            "y": 6,
+            "sy": 20,
+            "xl": "Hours",
+            "yl": "Liters",
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    120
+                  ],
+                  [
+                    2,
+                    110
+                  ],
+                  [
+                    4,
+                    100
+                  ],
+                  [
+                    6,
+                    90
+                  ],
+                  [
+                    8,
+                    80
+                  ]
+                ]
+              }
+            ],
+            "tab": {
+              "head": [
+                "Hours",
+                "Liters"
+              ],
+              "rows": [
+                [
+                  0,
+                  120
+                ],
+                [
+                  2,
+                  110
+                ],
+                [
+                  4,
+                  100
+                ],
+                [
+                  24,
+                  0
+                ]
+              ],
+              "ask": [
+                3,
+                0
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Read the line, fill the table",
+        "text": "Each point of a graph gives one row of a table. Look at the names of the axes: the one going across belongs to the first column, the one going up to the second. To fill in the second number, go right to the first number, then up to the line, and read across. To fill in the first number, start on the axis going up, go right to the line, and then down. Check the scale: a point between two marks stands for a number between them. If the table goes further than the graph, find how much the line goes up or down for each one more, and do not forget the start."
+      },
+      {
+        "heading": "Example",
+        "text": "The line passes a point halfway between 1,000 and 2,000: write 1,500 gallons in the table."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The graph shows the weight of equal boxes. What is the missing number in the table?",
+            "answer": "36",
+            "wrong": [
+              {
+                "option": "24",
+                "text": "That is for 2 on the axis going across. Go right to 3, then up to the line: it is at 36."
+              },
+              {
+                "option": "6",
+                "text": "That counts the spaces; each stands for 6. Go right to 3, then up to the line: it is at 36."
+              },
+              {
+                "option": "33",
+                "text": "That is 3 too little. Go right to 3, then up to the line: it is at 36."
+              }
+            ],
+            "right": "36. Go right to 3, then up to the line: it is at 36.",
+            "shuffle": true,
+            "pic": {
+              "kind": "plane",
+              "x": 8,
+              "y": 6,
+              "sy": 6,
+              "xl": "Boxes",
+              "yl": "Pounds",
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      12
+                    ],
+                    [
+                      2,
+                      24
+                    ],
+                    [
+                      3,
+                      36
+                    ]
+                  ]
+                }
+              ],
+              "tab": {
+                "head": [
+                  "Boxes",
+                  "Pounds"
+                ],
+                "rows": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    12
+                  ],
+                  [
+                    2,
+                    24
+                  ],
+                  [
+                    3,
+                    36
+                  ]
+                ],
+                "ask": [
+                  3,
+                  1
+                ]
+              }
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The graph shows the weight of equal boxes. Which number is missing in the table?",
+            "answer": "2",
+            "wrong": [
+              {
+                "option": "3",
+                "text": "At 3 the line is at 36. Go up to 24, then right to the line, and down: 2."
+              },
+              {
+                "option": "4",
+                "text": "At 4 the line would be at 48. Go up to 24, then right to the line, and down: 2."
+              },
+              {
+                "option": "1",
+                "text": "At 1 the line is at 12. Go up to 24, then right to the line, and down: 2."
+              }
+            ],
+            "right": "2. Go up to 24, then right to the line, and down: 2.",
+            "shuffle": true,
+            "pic": {
+              "kind": "plane",
+              "x": 8,
+              "y": 6,
+              "sy": 6,
+              "xl": "Boxes",
+              "yl": "Pounds",
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      12
+                    ],
+                    [
+                      2,
+                      24
+                    ],
+                    [
+                      3,
+                      36
+                    ]
+                  ]
+                }
+              ],
+              "tab": {
+                "head": [
+                  "Boxes",
+                  "Pounds"
+                ],
+                "rows": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    12
+                  ],
+                  [
+                    2,
+                    24
+                  ],
+                  [
+                    3,
+                    36
+                  ]
+                ],
+                "ask": [
+                  2,
+                  0
+                ]
+              }
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The graph shows the weight of equal boxes. Which number is missing in the table?",
+            "answer": "15",
+            "wrong": [
+              {
+                "option": "20",
+                "text": "That is for 4 on the axis going across. Go right to 3, then up to the line: halfway between 10 and 20 is 15."
+              },
+              {
+                "option": "10",
+                "text": "That is for 2 on the axis going across. Go right to 3, then up to the line: halfway between 10 and 20 is 15."
+              },
+              {
+                "option": "25",
+                "text": "That is 10 too much. Go right to 3, then up to the line: halfway between 10 and 20 is 15."
+              }
+            ],
+            "right": "15. Go right to 3, then up to the line: halfway between 10 and 20 is 15.",
+            "shuffle": true,
+            "pic": {
+              "kind": "plane",
+              "x": 8,
+              "y": 6,
+              "sy": 10,
+              "xl": "Boxes",
+              "yl": "Pounds",
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      5
+                    ],
+                    [
+                      2,
+                      10
+                    ],
+                    [
+                      3,
+                      15
+                    ],
+                    [
+                      4,
+                      20
+                    ],
+                    [
+                      5,
+                      25
+                    ],
+                    [
+                      6,
+                      30
+                    ],
+                    [
+                      7,
+                      35
+                    ],
+                    [
+                      8,
+                      40
+                    ]
+                  ]
+                }
+              ],
+              "tab": {
+                "head": [
+                  "Boxes",
+                  "Pounds"
+                ],
+                "rows": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    15
+                  ],
+                  [
+                    4,
+                    20
+                  ],
+                  [
+                    6,
+                    30
+                  ]
+                ],
+                "ask": [
+                  1,
+                  1
+                ]
+              }
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The graph shows how far a truck drives. Which row of the table is wrong?",
+            "answer": "The row for 3 hours",
+            "wrong": [
+              {
+                "option": "The row for 1 hour",
+                "text": "It is right: at 1 the line is at 75. At 3 the line is at 225, not at 275."
+              },
+              {
+                "option": "The row for 2 hours",
+                "text": "It is right: at 2 the line is at 150. At 3 the line is at 225, not at 275."
+              },
+              {
+                "option": "The row for 4 hours",
+                "text": "It is right: at 4 the line is at 300. At 3 the line is at 225, not at 275."
+              }
+            ],
+            "right": "The row for 3 hours. At 3 the line is at 225, not at 275.",
+            "pic": {
+              "kind": "plane",
+              "x": 8,
+              "y": 6,
+              "sy": 50,
+              "xl": "Hours",
+              "yl": "Miles",
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      75
+                    ],
+                    [
+                      2,
+                      150
+                    ],
+                    [
+                      3,
+                      225
+                    ],
+                    [
+                      4,
+                      300
+                    ]
+                  ]
+                }
+              ],
+              "tab": {
+                "head": [
+                  "Hours",
+                  "Miles"
+                ],
+                "rows": [
+                  [
+                    1,
+                    75
+                  ],
+                  [
+                    2,
+                    150
+                  ],
+                  [
+                    3,
+                    275
+                  ],
+                  [
+                    4,
+                    300
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The graph shows the height of a plant. It goes on in the same way. Which number is missing?",
+            "answer": "57",
+            "wrong": [
+              {
+                "option": "48",
+                "text": "That leaves out the 9 at the start. It starts at 9 and goes up 3 each time: 9 + 16 × 3 = 57."
+              },
+              {
+                "option": "54",
+                "text": "That is for 15. It starts at 9 and goes up 3 each time: 9 + 16 × 3 = 57."
+              },
+              {
+                "option": "21",
+                "text": "That is for 4; look at the number in the last row. It starts at 9 and goes up 3 each time: 9 + 16 × 3 = 57."
+              }
+            ],
+            "right": "57. It starts at 9 and goes up 3 each time: 9 + 16 × 3 = 57.",
+            "shuffle": true,
+            "pic": {
+              "kind": "plane",
+              "x": 8,
+              "y": 6,
+              "sy": 6,
+              "xl": "Weeks",
+              "yl": "Inches",
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      9
+                    ],
+                    [
+                      1,
+                      12
+                    ],
+                    [
+                      2,
+                      15
+                    ],
+                    [
+                      3,
+                      18
+                    ],
+                    [
+                      4,
+                      21
+                    ],
+                    [
+                      5,
+                      24
+                    ],
+                    [
+                      6,
+                      27
+                    ],
+                    [
+                      7,
+                      30
+                    ],
+                    [
+                      8,
+                      33
+                    ]
+                  ]
+                }
+              ],
+              "tab": {
+                "head": [
+                  "Weeks",
+                  "Inches"
+                ],
+                "rows": [
+                  [
+                    1,
+                    12
+                  ],
+                  [
+                    2,
+                    15
+                  ],
+                  [
+                    3,
+                    18
+                  ],
+                  [
+                    16,
+                    57
+                  ]
+                ],
+                "ask": [
+                  3,
+                  1
+                ]
+              }
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Water runs out of a tank at the same speed all the time. In how many hours is it empty?",
+            "answer": "22",
+            "wrong": [
+              {
+                "option": "44",
+                "text": "In 2 hours it loses 10, so in 1 hour 5. In 2 hours it loses 10 gallons, so 5 in 1 hour, and 110 ÷ 5 = 22."
+              },
+              {
+                "option": "24",
+                "text": "That is 2 hours too long. In 2 hours it loses 10 gallons, so 5 in 1 hour, and 110 ÷ 5 = 22."
+              },
+              {
+                "option": "23",
+                "text": "That is 1 too much. In 2 hours it loses 10 gallons, so 5 in 1 hour, and 110 ÷ 5 = 22."
+              }
+            ],
+            "right": "22. In 2 hours it loses 10 gallons, so 5 in 1 hour, and 110 ÷ 5 = 22.",
+            "shuffle": true,
+            "pic": {
+              "kind": "plane",
+              "x": 8,
+              "y": 6,
+              "sy": 20,
+              "xl": "Hours",
+              "yl": "Gallons",
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      110
+                    ],
+                    [
+                      2,
+                      100
+                    ],
+                    [
+                      4,
+                      90
+                    ],
+                    [
+                      6,
+                      80
+                    ],
+                    [
+                      8,
+                      70
+                    ]
+                  ]
+                }
+              ],
+              "tab": {
+                "head": [
+                  "Hours",
+                  "Gallons"
+                ],
+                "rows": [
+                  [
+                    0,
+                    110
+                  ],
+                  [
+                    2,
+                    100
+                  ],
+                  [
+                    4,
+                    90
+                  ],
+                  [
+                    22,
+                    0
+                  ]
+                ],
+                "ask": [
+                  3,
+                  0
+                ]
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,319 @@
+{
+  "id": "g5-15.3.2",
+  "number": "15.3.2",
+  "name": "Graph a two-variable relationship",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "From a rule to a line",
+      "text": "To graph a rule, choose some values of x, find y for each, and draw the points. Then join them. If y gets greater as x gets greater, the line goes up. If you take x away from a number, the line goes down. To test a point, put its x into the rule: you must get its y. To test a rule, try it with two points of the line, not with only one. In a story, x is what you choose, such as hours or boxes, and y is what comes out. Where two lines meet, both have the same x and the same y. After that point the steeper line is higher."
+    },
+    {
+      "heading": "Example",
+      "text": "Rule y = 100 − x: for x = 40, y = 60, so (40, 60) is on the line."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each sheet has 36 stamps. On a graph, x is the number of sheets and y is the number of stamps. Which point belongs on it?",
+          "answer": "(6, 216)",
+          "wrong": [
+            {
+              "option": "(216, 6)",
+              "text": "That says 216 sheets and only 6 stamps. 6 × 36 = 216."
+            },
+            {
+              "option": "(6, 252)",
+              "text": "252 stamps need 7 sheets. 6 × 36 = 216."
+            },
+            {
+              "option": "(6, 42)",
+              "text": "That adds; multiply the two numbers. 6 × 36 = 216."
+            }
+          ],
+          "right": "(6, 216). 6 × 36 = 216."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which point does not belong on the graph of y = x − 4?",
+          "answer": "Point C",
+          "wrong": [
+            {
+              "option": "Point A",
+              "text": "It belongs there: 4 − 4 = 0. It is at (10, 5), but 10 − 4 = 6."
+            },
+            {
+              "option": "Point B",
+              "text": "It belongs there: 9 − 4 = 5. It is at (10, 5), but 10 − 4 = 6."
+            },
+            {
+              "option": "Point D",
+              "text": "It belongs there: 5 − 4 = 1. It is at (10, 5), but 10 − 4 = 6."
+            }
+          ],
+          "right": "Point C. It is at (10, 5), but 10 − 4 = 6.",
+          "pic": {
+            "kind": "plane",
+            "x": 10,
+            "y": 6,
+            "pts": [
+              [
+                4,
+                0,
+                "A"
+              ],
+              [
+                9,
+                5,
+                "B"
+              ],
+              [
+                10,
+                5,
+                "C"
+              ],
+              [
+                5,
+                1,
+                "D"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which rule fits the line on the graph?",
+          "answer": "y = 2 × x",
+          "wrong": [
+            {
+              "option": "y = x ÷ 2",
+              "text": "It fits only (0, 0); it does not fit (1, 2). The line goes through (0, 0) and (3, 6)."
+            },
+            {
+              "option": "y = 9 − x",
+              "text": "It fits only (3, 6); it does not fit (0, 0). The line goes through (0, 0) and (3, 6)."
+            },
+            {
+              "option": "y = 3 × x",
+              "text": "It fits only (0, 0); it does not fit (1, 2). The line goes through (0, 0) and (3, 6)."
+            }
+          ],
+          "right": "y = 2 × x. The line goes through (0, 0) and (3, 6).",
+          "pic": {
+            "kind": "plane",
+            "x": 10,
+            "y": 6,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    3,
+                    6
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A trip costs $123, plus $11 for each guest. x is the guests, y is the dollars. Which rule do you graph?",
+          "answer": "y = 123 + 11 × x",
+          "wrong": [
+            {
+              "option": "y = 123 + x",
+              "text": "Each step changes y by 11, not by 1. Start with 123, and add 11 for each of the guests."
+            },
+            {
+              "option": "y = 11 + 123 × x",
+              "text": "The 123 counts only once; 11 is for each of the guests. Start with 123, and add 11 for each of the guests."
+            },
+            {
+              "option": "y = 11 × x",
+              "text": "That leaves out the 123 at the start. Start with 123, and add 11 for each of the guests."
+            }
+          ],
+          "right": "y = 123 + 11 × x. Start with 123, and add 11 for each of the guests."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "When Kai and Mei have the same amount of money, how many dollars does each have?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "35",
+              "text": "That is above the point where the lines meet. The lines meet at (3, 30): in week 3 both have $30."
+            },
+            {
+              "option": "40",
+              "text": "That is 10 too much. The lines meet at (3, 30): in week 3 both have $30."
+            },
+            {
+              "option": "45",
+              "text": "That is 15 too much. The lines meet at (3, 30): in week 3 both have $30."
+            }
+          ],
+          "right": "30. The lines meet at (3, 30): in week 3 both have $30.",
+          "shuffle": true,
+          "pic": {
+            "kind": "plane",
+            "x": 8,
+            "y": 6,
+            "sy": 10,
+            "xl": "Weeks",
+            "yl": "Dollars",
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    15
+                  ],
+                  [
+                    1,
+                    20
+                  ],
+                  [
+                    2,
+                    25
+                  ],
+                  [
+                    3,
+                    30
+                  ],
+                  [
+                    4,
+                    35
+                  ],
+                  [
+                    5,
+                    40
+                  ],
+                  [
+                    6,
+                    45
+                  ]
+                ],
+                "n": "Kai"
+              },
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    10
+                  ],
+                  [
+                    2,
+                    20
+                  ],
+                  [
+                    3,
+                    30
+                  ],
+                  [
+                    4,
+                    40
+                  ],
+                  [
+                    5,
+                    50
+                  ],
+                  [
+                    6,
+                    60
+                  ]
+                ],
+                "n": "Mei"
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which of these points does the line reach if it goes on in the same way?",
+          "answer": "(30, 28)",
+          "wrong": [
+            {
+              "option": "(30, 30)",
+              "text": "That is 2 too high for the line. The line shows y = x − 2, and 30 − 2 = 28."
+            },
+            {
+              "option": "(28, 30)",
+              "text": "The two numbers are switched: the first number goes right, the second goes up. The line shows y = x − 2, and 30 − 2 = 28."
+            },
+            {
+              "option": "(30, 27)",
+              "text": "That is 1 too low for the line. The line shows y = x − 2, and 30 − 2 = 28."
+            }
+          ],
+          "right": "(30, 28). The line shows y = x − 2, and 30 − 2 = 28.",
+          "pic": {
+            "kind": "plane",
+            "x": 10,
+            "y": 6,
+            "lns": [
+              {
+                "p": [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    5,
+                    3
+                  ],
+                  [
+                    6,
+                    4
+                  ],
+                  [
+                    7,
+                    5
+                  ],
+                  [
+                    8,
+                    6
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

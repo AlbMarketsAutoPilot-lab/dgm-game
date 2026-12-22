@@ -10,24 +10,24 @@ import type { IntroPart, Level, Question } from "../course";
 import type { CountPic } from "../../render/art-count";
 import { by, C, type Cand, cm, form, type Gen, I, nq, Q6, re, type TCand, tq, who, X } from "./shared";
 
-type Pt = [number, number];
-type Plane = Extract<CountPic, { kind: "plane" }>;
+export type Pt = [number, number];
+export type Plane = Extract<CountPic, { kind: "plane" }>;
 /** one of two or three question types in the same place of the quiz */
-const alt = (...f: Gen[]): Gen => (rnd, level) => pick(rnd, f)(rnd, level);
-const NB = "\u00a0", GX = 10, GY = 6, AB = ["A", "B", "C", "D"];
-const op = ([x, y]: Pt) => `(${cm(x)},${NB}${cm(y)})`;
-const same = (a: Pt, b: Pt) => a[0] === b[0] && a[1] === b[1];
-const apart = (a: Pt, b: Pt) => Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1])) >= 2;
+export const alt = (...f: Gen[]): Gen => (rnd, level) => pick(rnd, f)(rnd, level);
+export const NB = "\u00a0", GX = 10, GY = 6, AB = ["A", "B", "C", "D"];
+export const op = ([x, y]: Pt) => `(${cm(x)},${NB}${cm(y)})`;
+export const same = (a: Pt, b: Pt) => a[0] === b[0] && a[1] === b[1];
+export const apart = (a: Pt, b: Pt) => Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1])) >= 2;
 const inG = ([x, y]: Pt) => x >= 0 && y >= 0 && x <= GX && y <= GY;
-const pl = (pts: [number, number, string?][], more: Partial<Plane> = {}): Partial<Question> => ({ pic: { kind: "plane", x: GX, y: GY, pts, ...more } });
-const lets = (pts: Pt[]) => pts.map(([x, y], i): [number, number, string] => [x, y, AB[i]]);
-const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+export const pl = (pts: [number, number, string?][], more: Partial<Plane> = {}): Partial<Question> => ({ pic: { kind: "plane", x: GX, y: GY, pts, ...more } });
+export const lets = (pts: Pt[]) => pts.map(([x, y], i): [number, number, string] => [x, y, AB[i]]);
+export const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 const u = (n: number) => `${n} ${n === 1 ? "unit" : "units"}`;
 const goTo = ([x, y]: Pt) => `Go ${x} right and ${y} up from (0,${NB}0).`;
 /** a point of the grid whose two numbers are at least 2 apart (so that switching them is a clear mistake) */
 const uneven = (rnd: Rnd, hi = GX): Pt => re(() => { const p: Pt = [int(rnd, 1, hi), int(rnd, 1, GY)]; return Math.abs(p[0] - p[1]) >= 2 ? p : undefined; });
 /** n more points, none too near to another one */
-const more = (rnd: Rnd, have: Pt[], n: number, ok: (p: Pt) => boolean = () => true): Pt[] => {
+export const more = (rnd: Rnd, have: Pt[], n: number, ok: (p: Pt) => boolean = () => true): Pt[] => {
   for (;;) {
     const l = [...have];
     for (let t = 0; l.length < have.length + n && t < 200; t++) { const p: Pt = [int(rnd, 1, GX), int(rnd, 1, GY)]; if (l.every((q) => apart(p, q)) && ok(p)) l.push(p); }
@@ -35,11 +35,11 @@ const more = (rnd: Rnd, have: Pt[], n: number, ok: (p: Pt) => boolean = () => tr
   }
 };
 /** an ordered-pair answer: the slips that are other points, then points one unit off */
-const pq = (level: Level, q: string, a: Pt, cands: [Pt, string][], why: string, ex: Partial<Question> = {}, st: Pt = [1, 1]) => {
+export const pq = (level: Level, q: string, a: Pt, cands: [Pt, string][], why: string, ex: Partial<Question> = {}, st: Pt = [1, 1]) => {
   const near: [Pt, string][] = [[[a[0] + st[0], a[1]], "That is one space too far right."], [[a[0], a[1] + st[1]], "That is one space too far up."], [[a[0] - st[0], a[1]], "That is one space too far left."]];
   return tq(level, q, op(a), [...cands, ...near].filter(([p]) => p[0] >= 0 && p[1] >= 0 && !same(p, a)).map(([p, t]): TCand => [op(p), t]), why, ex);
 };
-const SW = "The two numbers are switched: the first number goes right, the second goes up.";
+export const SW = "The two numbers are switched: the first number goes right, the second goes up.";
 
 // ======================= 14.1.1: the parts of the plane, ordered pairs =======================
 const PART: Record<"x" | "y" | "o", string> = { x: "The x-axis", y: "The y-axis", o: "The origin" };

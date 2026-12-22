@@ -1641,6 +1641,20 @@
   Picture: `plane` (`src/render/art-vol.ts`) is new: a grid with letters, words, lines or a figure, axis names and
   scales, and a table on its left or alone; 6 spaces high with short questions, so that its numbers stay readable; seen
   at 390x844, 360x640 and 844x390.
+  Lesson 14-4 is complete with only 14.4.1 (owner, 22 Dec 2026).
+- **Grade 5 Topic 15 "Algebra: Analyze Patterns and Relationships" (M9, 22 Dec 2026), 7 chapters, 15.1.1 to 15.4.2**
+  (owner's list, 4 lessons; the "Also consider" items 15.3.2 and 15.4.2 are chapters; none created; the owner's picture
+  ends just below 15.4.2). One file, `src/math/g5/t15.ts`; `test/g5/check15.ts` works every answer out again from the
+  rules, tables, and graphs. Grade 4 has patterns and tables with one operation, Topic 14 rules such as y = 3 × x + 2 and
+  what one line tells; here (Common Core 5.OA.B.3): patterns with two-step rules, decimals, and fractions (next, missing,
+  the first number backward, which rule, the first number past 1,000); tables for x − 24, x ÷ 3 + 4, 5 × (x + 6), forward
+  and backward, stories with an amount left or a fee, a hidden rule, a wrong y; two patterns compared (times, a fraction
+  of, more than, a growing difference, the nth numbers, where one catches up, the first number in both); their points on a
+  graph (which point, the next, the rule of x or y, a wrong point, far past the graph, what is true of every point); rules
+  as lines, also lines that go down, y = x ÷ 2, two lines that meet; rules from tables in stories (what fits every row,
+  one, many, backward, a fee paid once, a rule that fits one row only); tables filled from a graph (y, x, between two
+  marks, a wrong row, past the graph, when a tank is empty). **Metric and US:** 15.4.2 (liters, kilometers, centimeters,
+  kilograms / gallons, miles, inches, pounds). No new picture kind (`plane`); seen at 390x844, 360x640 and 844x390.
 - **Metric and US conversion of the older Topics: done (owner, 17 Dec 2026).** A search of every chapter for unit words
   and marks found that every Grade 2 and Grade 3 chapter with a measurement unit has its US version (Grade 2: 36 chapters,
   Grade 3: 45); Grade 4 was built with both (32). Kindergarten and Grade 1 use no standard units (cups of water, steps),

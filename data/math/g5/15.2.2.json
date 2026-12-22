@@ -1,0 +1,213 @@
+{
+  "id": "g5-15.2.2",
+  "number": "15.2.2",
+  "name": "Compare patterns",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Look across, place by place",
+      "text": "Two patterns can be compared place by place: the first number with the first, the second with the second. If both start at 0, compare their steps: when one step is some times the other, so are all the numbers. If both add the same amount, the pattern that starts ahead stays ahead by the same amount. If they start together but add different amounts, their difference grows at each step. The start is the first number, so the tenth number comes after nine steps. A pattern with a greater step can catch up. Ask how much closer it gets at each step."
+    },
+    {
+      "heading": "Example",
+      "text": "Start at 0. A adds 30, B adds 600: B is always 20 times A."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Compare the two numbers in each row. Pattern B is how many times Pattern A?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "That is 1 too little. 64 ÷ 16 = 4, 96 ÷ 24 = 4, 128 ÷ 32 = 4."
+            },
+            {
+              "option": "8",
+              "text": "8 is the step of Pattern A, going down. 64 ÷ 16 = 4, 96 ÷ 24 = 4, 128 ÷ 32 = 4."
+            },
+            {
+              "option": "48",
+              "text": "That is how much greater B is in the first row only. 64 ÷ 16 = 4, 96 ÷ 24 = 4, 128 ÷ 32 = 4."
+            }
+          ],
+          "right": "4. 64 ÷ 16 = 4, 96 ÷ 24 = 4, 128 ÷ 32 = 4.",
+          "shuffle": true,
+          "pic": {
+            "kind": "plane",
+            "x": 0,
+            "y": 0,
+            "bare": true,
+            "tab": {
+              "head": [
+                "Pattern A",
+                "Pattern B"
+              ],
+              "rows": [
+                [
+                  16,
+                  64
+                ],
+                [
+                  24,
+                  96
+                ],
+                [
+                  32,
+                  128
+                ],
+                [
+                  40,
+                  160
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Look across each row. Each number of Pattern A is what fraction of the number of Pattern B?",
+          "answer": "1/5",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "That compares the other way: B with A. 5 × 5 = 25, so 5 is one of 5 equal parts of 25."
+            },
+            {
+              "option": "1/6",
+              "text": "One part too many. 5 × 5 = 25, so 5 is one of 5 equal parts of 25."
+            },
+            {
+              "option": "1/4",
+              "text": "One part too few. 5 × 5 = 25, so 5 is one of 5 equal parts of 25."
+            }
+          ],
+          "right": "1/5. 5 × 5 = 25, so 5 is one of 5 equal parts of 25.",
+          "pic": {
+            "kind": "plane",
+            "x": 0,
+            "y": 0,
+            "bare": true,
+            "tab": {
+              "head": [
+                "Pattern A",
+                "Pattern B"
+              ],
+              "rows": [
+                [
+                  5,
+                  25
+                ],
+                [
+                  10,
+                  50
+                ],
+                [
+                  15,
+                  75
+                ],
+                [
+                  20,
+                  100
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Pattern A: start at 11, add 8. Pattern B: start at 11, add 11. How do the numbers in the same place compare?",
+          "answer": "Their difference grows by 3",
+          "wrong": [
+            {
+              "option": "B is always 3 more than A",
+              "text": "That is true only in the second place. Both start at 11, and each time B adds 11 − 8 = 3 more."
+            },
+            {
+              "option": "Their difference grows by 11",
+              "text": "Pattern A grows too, by 8. Both start at 11, and each time B adds 11 − 8 = 3 more."
+            },
+            {
+              "option": "Their difference grows by 8",
+              "text": "That is what Pattern A adds. Both start at 11, and each time B adds 11 − 8 = 3 more."
+            }
+          ],
+          "right": "Their difference grows by 3. Both start at 11, and each time B adds 11 − 8 = 3 more."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Pattern A: start at 0, add 11. Pattern B: start at 2, add 20. By how much is B ahead of A at the 12th number?",
+          "answer": "101",
+          "wrong": [
+            {
+              "option": "92",
+              "text": "That is one step too few. B: 2 + 11 × 20 = 222. A: 0 + 11 × 11 = 121. The difference is 101."
+            },
+            {
+              "option": "220",
+              "text": "That is what B adds in all; A grows too. B: 2 + 11 × 20 = 222. A: 0 + 11 × 11 = 121. The difference is 101."
+            },
+            {
+              "option": "110",
+              "text": "The start is the 1st number, so the 12th comes after 11 steps. B: 2 + 11 × 20 = 222. A: 0 + 11 × 11 = 121. The difference is 101."
+            }
+          ],
+          "right": "101. B: 2 + 11 × 20 = 222. A: 0 + 11 × 11 = 121. The difference is 101.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Pattern A: start at 0, add 5. Pattern B: start at 0, add 14. Which number of B is in the same place as 50 in A?",
+          "answer": "140",
+          "wrong": [
+            {
+              "option": "154",
+              "text": "That is one step too late. 50 ÷ 5 = 10 steps, and 10 × 14 = 140."
+            },
+            {
+              "option": "126",
+              "text": "That is one step too early. 50 ÷ 5 = 10 steps, and 10 × 14 = 140."
+            },
+            {
+              "option": "64",
+              "text": "That adds 14 to the number of A. 50 ÷ 5 = 10 steps, and 10 × 14 = 140."
+            }
+          ],
+          "right": "140. 50 ÷ 5 = 10 steps, and 10 × 14 = 140.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Pattern A: start at 0, add 6. Pattern B: start at 0, add 8. After 0, which number is the first one in both patterns?",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "48",
+              "text": "It is in both patterns, but it is not the least one. 24 = 4 × 6 and 24 = 3 × 8; no lesser number works."
+            },
+            {
+              "option": "14",
+              "text": "That adds the two steps. 24 = 4 × 6 and 24 = 3 × 8; no lesser number works."
+            },
+            {
+              "option": "18",
+              "text": "It is in Pattern A, but not in Pattern B. 24 = 4 × 6 and 24 = 3 × 8; no lesser number works."
+            }
+          ],
+          "right": "24. 24 = 4 × 6 and 24 = 3 × 8; no lesser number works.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}
