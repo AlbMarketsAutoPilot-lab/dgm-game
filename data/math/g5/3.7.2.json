@@ -1,0 +1,153 @@
+{
+  "id": "g5-3.7.2",
+  "number": "3.7.2",
+  "name": "Multiply by 2-digit numbers",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multiply by two-digit numbers",
+      "text": "Multiply by a two-digit number in two rows, the ones row and the tens row, then add. For 3,804 times 26: 3,804 times 6 is 22,824; 3,804 times 20 is 76,080; the product is 98,904. To compare products, estimate first, then multiply the close ones. A missing factor is checked by multiplying back. Compensation changes a factor to a ten: 3,804 times 26 is 3,804 times 30, minus 4 groups of 3,804, which is 15,216."
+    },
+    {
+      "heading": "Example",
+      "text": "1,375 times 42: 2,750 plus 55,000 is 57,750."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Multiply: what is 358 × 26?",
+          "answer": "9,308",
+          "wrong": [
+            {
+              "option": "2,864",
+              "text": "The tens row needs its zero: 358 × 20 = 7,160, not 716. 358 × 6 = 2,148 and 358 × 20 = 7,160; 2,148 + 7,160 = 9,308."
+            },
+            {
+              "option": "7,868",
+              "text": "That forgets to add the regrouped digits. 358 × 6 = 2,148 and 358 × 20 = 7,160; 2,148 + 7,160 = 9,308."
+            },
+            {
+              "option": "7,160",
+              "text": "That is only the tens row: add the ones row, 2,148, too. 358 × 6 = 2,148 and 358 × 20 = 7,160; 2,148 + 7,160 = 9,308."
+            }
+          ],
+          "right": "9,308. 358 × 6 = 2,148 and 358 × 20 = 7,160; 2,148 + 7,160 = 9,308.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the product of 4,732 and 32?",
+          "answer": "151,424",
+          "wrong": [
+            {
+              "option": "1,514,240",
+              "text": "That has one zero too many. 4,732 × 2 = 9,464 and 4,732 × 30 = 141,960; 9,464 + 141,960 = 151,424."
+            },
+            {
+              "option": "151,434",
+              "text": "That is 10 too much. 4,732 × 2 = 9,464 and 4,732 × 30 = 141,960; 9,464 + 141,960 = 151,424."
+            },
+            {
+              "option": "151,444",
+              "text": "That is 20 too much. 4,732 × 2 = 9,464 and 4,732 × 30 = 141,960; 9,464 + 141,960 = 151,424."
+            }
+          ],
+          "right": "151,424. 4,732 × 2 = 9,464 and 4,732 × 30 = 141,960; 9,464 + 141,960 = 151,424.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which product is the least?",
+          "answer": "6,642 × 56",
+          "wrong": [
+            {
+              "option": "5,933 × 88",
+              "text": "5,933 × 88 = 522,104, more than 371,952. 6,642 × 56 = 371,952."
+            },
+            {
+              "option": "5,246 × 85",
+              "text": "5,246 × 85 = 445,910, more than 371,952. 6,642 × 56 = 371,952."
+            },
+            {
+              "option": "8,375 × 67",
+              "text": "8,375 × 67 = 561,125, more than 371,952. 6,642 × 56 = 371,952."
+            }
+          ],
+          "right": "6,642 × 56. 6,642 × 56 = 371,952."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What number makes this true? ___ × 73 = 720,656",
+          "answer": "9,872",
+          "wrong": [
+            {
+              "option": "9,871",
+              "text": "9,871 × 73 = 720,583. 9,872 × 73 = 720,656."
+            },
+            {
+              "option": "98,720",
+              "text": "98,720 × 73 = 7,206,560. 9,872 × 73 = 720,656."
+            },
+            {
+              "option": "9,873",
+              "text": "9,873 × 73 = 720,729. 9,872 × 73 = 720,656."
+            }
+          ],
+          "right": "9,872. 9,872 × 73 = 720,656.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea worked out 7,957 × 34 and got 55,699. Which is true?",
+          "answer": "The tens row is missing its zero",
+          "wrong": [
+            {
+              "option": "The regrouped digits were not added",
+              "text": "Adding them gives 270,538. 7,957 × 4 = 31,828 and 7,957 × 30 = 238,710; 31,828 + 238,710 = 270,538."
+            },
+            {
+              "option": "Only one row was found",
+              "text": "Both rows give 270,538. 7,957 × 4 = 31,828 and 7,957 × 30 = 238,710; 31,828 + 238,710 = 270,538."
+            },
+            {
+              "option": "It is right",
+              "text": "55,699 is not 270,538. 7,957 × 4 = 31,828 and 7,957 × 30 = 238,710; 31,828 + 238,710 = 270,538."
+            }
+          ],
+          "right": "The tens row is missing its zero. 7,957 × 4 = 31,828 and 7,957 × 30 = 238,710; 31,828 + 238,710 = 270,538."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What number makes this true? 8,985 × 79 = 8,985 × 80 − ___",
+          "answer": "8,985",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "That takes away 1; 8,985 × 80 has 1 more groups of 8,985. 80 is 1 more than 79: 8,985 × 80 has 1 more group of 8,985, 8,985 × 1 = 8,985."
+            },
+            {
+              "option": "8,975",
+              "text": "That is 10 too little. 80 is 1 more than 79: 8,985 × 80 has 1 more group of 8,985, 8,985 × 1 = 8,985."
+            },
+            {
+              "option": "8,965",
+              "text": "That is 20 too little. 80 is 1 more than 79: 8,985 × 80 has 1 more group of 8,985, 8,985 × 1 = 8,985."
+            }
+          ],
+          "right": "8,985. 80 is 1 more than 79: 8,985 × 80 has 1 more group of 8,985, 8,985 × 1 = 8,985.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

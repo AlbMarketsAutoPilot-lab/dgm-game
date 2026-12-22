@@ -1,0 +1,149 @@
+{
+  "id": "g5-1.5.3",
+  "number": "1.5.3",
+  "name": "Put decimal numbers in order",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Order decimals",
+      "text": "To order decimals, write them with the same number of places, then compare them place by place from the left. Least to greatest starts with the least; greatest to least starts with the greatest. Fractions are written as decimals first: 3/40 is 75/1,000, which is 0.075. For race times the least time is the fastest. To fill a box in a list, try each digit and keep those that make a number between its neighbors."
+    },
+    {
+      "heading": "Example",
+      "text": "From least to greatest: 0.079, 0.097, 0.907, 0.97."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which list goes from least to greatest?",
+          "answer": "10.306, 10.36, 10.6, 10.603",
+          "wrong": [
+            {
+              "option": "10.6, 10.36, 10.306, 10.603",
+              "text": "That orders the decimals by how many digits they have. Compare place by place from the left: 10.306, 10.36, 10.6, 10.603."
+            },
+            {
+              "option": "10.306, 10.6, 10.36, 10.603",
+              "text": "Two numbers in the middle are swapped. Compare place by place from the left: 10.306, 10.36, 10.6, 10.603."
+            },
+            {
+              "option": "10.603, 10.6, 10.36, 10.306",
+              "text": "That goes from greatest to least. Compare place by place from the left: 10.306, 10.36, 10.6, 10.603."
+            }
+          ],
+          "right": "10.306, 10.36, 10.6, 10.603. Compare place by place from the left: 10.306, 10.36, 10.6, 10.603."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Order 2.709, 2.907, 2.79 and 2.7 from least to greatest. Which number comes third?",
+          "answer": "2.79",
+          "wrong": [
+            {
+              "option": "2.7",
+              "text": "That comes first. In order: 2.7, 2.709, 2.79, 2.907; the third is 2.79."
+            },
+            {
+              "option": "2.709",
+              "text": "That comes second. In order: 2.7, 2.709, 2.79, 2.907; the third is 2.79."
+            },
+            {
+              "option": "2.907",
+              "text": "That comes fourth. In order: 2.7, 2.709, 2.79, 2.907; the third is 2.79."
+            }
+          ],
+          "right": "2.79. In order: 2.7, 2.709, 2.79, 2.907; the third is 2.79."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number goes in the blank to keep the list in order? 7.05, 7.06, ___, 7.07",
+          "answer": "7.069",
+          "wrong": [
+            {
+              "option": "7.16",
+              "text": "That is greater than 7.07. The blank must be greater than 7.06 and less than 7.07: 7.069 fits, since 7.060 < 7.069 < 7.070."
+            },
+            {
+              "option": "7.059",
+              "text": "That is less than 7.06. The blank must be greater than 7.06 and less than 7.07: 7.069 fits, since 7.060 < 7.069 < 7.070."
+            },
+            {
+              "option": "7.070",
+              "text": "That is equal to 7.07. The blank must be greater than 7.06 and less than 7.07: 7.069 fits, since 7.060 < 7.069 < 7.070."
+            }
+          ],
+          "right": "7.069. The blank must be greater than 7.06 and less than 7.07: 7.069 fits, since 7.060 < 7.069 < 7.070."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which list of fractions and decimals goes from least to greatest?",
+          "answer": "2/5, 0.405, 0.695, 7/10",
+          "wrong": [
+            {
+              "option": "0.405, 2/5, 0.695, 7/10",
+              "text": "2/5 is 0.4 and 0.405 is 0.405: they are swapped. As decimals: 2/5 = 0.4, 0.405, 0.695, 7/10 = 0.7."
+            },
+            {
+              "option": "2/5, 0.695, 0.405, 7/10",
+              "text": "0.405 is 0.405 and 0.695 is 0.695: they are swapped. As decimals: 2/5 = 0.4, 0.405, 0.695, 7/10 = 0.7."
+            },
+            {
+              "option": "2/5, 0.405, 7/10, 0.695",
+              "text": "0.695 is 0.695 and 7/10 is 0.7: they are swapped. As decimals: 2/5 = 0.4, 0.405, 0.695, 7/10 = 0.7."
+            }
+          ],
+          "right": "2/5, 0.405, 0.695, 7/10. As decimals: 2/5 = 0.4, 0.405, 0.695, 7/10 = 0.7."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "In a swim race, Mei finished in 52.5 seconds, Sam in 52.509, Ana in 52.59 and Tao in 52.905. The least time is the fastest. Who came in third?",
+          "answer": "Ana",
+          "wrong": [
+            {
+              "option": "Mei",
+              "text": "Mei came in first with 52.5. From the least time: Mei 52.5, Sam 52.509, Ana 52.59, Tao 52.905."
+            },
+            {
+              "option": "Sam",
+              "text": "Sam came in second with 52.509. From the least time: Mei 52.5, Sam 52.509, Ana 52.59, Tao 52.905."
+            },
+            {
+              "option": "Tao",
+              "text": "Tao came in fourth with 52.905. From the least time: Mei 52.5, Sam 52.509, Ana 52.59, Tao 52.905."
+            }
+          ],
+          "right": "Ana. From the least time: Mei 52.5, Sam 52.509, Ana 52.59, Tao 52.905."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which digit can go in the box to keep the list in order from least to greatest? 3.16, 3.1□, 3.175",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "That makes 3.16, equal to 3.16. 3.16 < 3.17 < 3.175."
+            },
+            {
+              "option": "5",
+              "text": "That makes 3.15, less than 3.16. 3.16 < 3.17 < 3.175."
+            },
+            {
+              "option": "8",
+              "text": "That makes 3.18, greater than 3.175. 3.16 < 3.17 < 3.175."
+            }
+          ],
+          "right": "7. 3.16 < 3.17 < 3.175."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "g5-1.3.5",
+  "number": "1.3.5",
+  "name": "Understanding decimals expressed in words",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Decimals in words",
+      "text": "To read a decimal, read the whole number, say \"and\" for the point, then read the digits after the point as one number and name the last place: 506.072 is five hundred six and seventy-two thousandths. \"And\" is used only for the point. Without \"and\", every word is after the point: five hundred seventy-two thousandths is 0.572. To write words in digits, the last place named tells how many places come after the point: thousandths need three, so seventy-two thousandths is 072 after the point. A misread place changes the number: subtract to see how much."
+    },
+    {
+      "heading": "Example",
+      "text": "Eight and nine hundredths is 8.09, not 8.9."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which words name 510.07?",
+          "answer": "five hundred ten and seven hundredths",
+          "wrong": [
+            {
+              "option": "five hundred ten and seven tenths",
+              "text": "That names 510.7: the last digit is one place too far left. Read the whole number, say \"and\" for the point, then read the decimal part and name its last place: five hundred ten and seven hundredths."
+            },
+            {
+              "option": "five hundred ten and seven thousandths",
+              "text": "That names 510.007: the last digit is one place too far right. Read the whole number, say \"and\" for the point, then read the decimal part and name its last place: five hundred ten and seven hundredths."
+            },
+            {
+              "option": "five hundred one and seven hundredths",
+              "text": "That names 501.07: the tens and ones are swapped. Read the whole number, say \"and\" for the point, then read the decimal part and name its last place: five hundred ten and seven hundredths."
+            }
+          ],
+          "right": "five hundred ten and seven hundredths. Read the whole number, say \"and\" for the point, then read the decimal part and name its last place: five hundred ten and seven hundredths."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Write three hundred seventy-one and eight thousandths in standard form.",
+          "answer": "371.008",
+          "wrong": [
+            {
+              "option": "371.08",
+              "text": "That puts the last digit one place too far left. The last place named tells how many places come after the point: 371.008."
+            },
+            {
+              "option": "371.0008",
+              "text": "That has four places after the point. The last place named tells how many places come after the point: 371.008."
+            },
+            {
+              "option": "0.008",
+              "text": "That leaves out the 371 wholes. The last place named tells how many places come after the point: 371.008."
+            }
+          ],
+          "right": "371.008. The last place named tells how many places come after the point: 371.008."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "4.061 is \"four and ___ thousandths.\" Which words go in the blank?",
+          "answer": "sixty-one",
+          "wrong": [
+            {
+              "option": "six hundred ten",
+              "text": "That is 4.61: the 0 in the tenths place was moved to the end. 4.061 has 61 thousandths: four and sixty-one thousandths."
+            },
+            {
+              "option": "sixteen",
+              "text": "That swaps the two digits. 4.061 has 61 thousandths: four and sixty-one thousandths."
+            },
+            {
+              "option": "six hundred one",
+              "text": "That is 4.601. 4.061 has 61 thousandths: four and sixty-one thousandths."
+            }
+          ],
+          "right": "sixty-one. 4.061 has 61 thousandths: four and sixty-one thousandths."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A runner finished in fifty-nine and one thousandth seconds. Which time is that, in seconds?",
+          "answer": "59.001",
+          "wrong": [
+            {
+              "option": "59.01",
+              "text": "That puts the last digit one place too far left. The last place named tells how many places come after the point: 59.001."
+            },
+            {
+              "option": "59.0001",
+              "text": "That has four places after the point. The last place named tells how many places come after the point: 59.001."
+            },
+            {
+              "option": "95.001",
+              "text": "That swaps the digits of the whole seconds. The last place named tells how many places come after the point: 59.001."
+            }
+          ],
+          "right": "59.001. The last place named tells how many places come after the point: 59.001."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which decimal does \"two hundred sixty-seven thousandths\" name?",
+          "answer": "0.267",
+          "wrong": [
+            {
+              "option": "200.067",
+              "text": "That puts a point after two hundred; without \"and\", every word is after the point. \"And\" marks the point. There is no \"and\", so all of it is after the point: 0.267."
+            },
+            {
+              "option": "200.67",
+              "text": "That makes it hundredths. \"And\" marks the point. There is no \"and\", so all of it is after the point: 0.267."
+            },
+            {
+              "option": "2.67",
+              "text": "That makes it hundredths, without a whole. \"And\" marks the point. There is no \"and\", so all of it is after the point: 0.267."
+            }
+          ],
+          "right": "0.267. \"And\" marks the point. There is no \"and\", so all of it is after the point: 0.267."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei reads 3.002 as \"three and two hundredths\". How much greater is the number Mei named than 3.002?",
+          "answer": "0.018",
+          "wrong": [
+            {
+              "option": "3.02",
+              "text": "That is the number Mei named; subtract 3.002 from it. Mei named 3.02; 3.02 − 3.002 = 0.018."
+            },
+            {
+              "option": "0.02",
+              "text": "That is only the part after the point that Mei named. Mei named 3.02; 3.02 − 3.002 = 0.018."
+            },
+            {
+              "option": "0.002",
+              "text": "That is the part after the point of 3.002. Mei named 3.02; 3.02 − 3.002 = 0.018."
+            }
+          ],
+          "right": "0.018. Mei named 3.02; 3.02 − 3.002 = 0.018."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "g5-17.4.3",
+  "number": "17.4.3",
+  "name": "Find the missing exponent or base",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Go backward from a power",
+      "text": "Sometimes you know the value of a power, but not its exponent or its base. Here a letter n stands for the missing number. If the exponent is missing, divide by the base again and again until you come to 1, and count the steps. If the base is missing, try numbers: is the value too small or too large? If there is another factor in front, divide by it first. If the two bases are different, write the greater one as a power of the smaller one, and count all the factors."
+    },
+    {
+      "heading": "Example",
+      "text": "n is missing in 20ⁿ = 8,000. Dividing by 20 gives 400, then 20, then 1. That is 3 steps, so n is 3."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "5ⁿ = 125. Which number is n?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "25",
+              "text": "That is 125 ÷ 5. 5 × 5 × 5 = 125."
+            },
+            {
+              "option": "4",
+              "text": "That is 1 more than the right number. 5 × 5 × 5 = 125."
+            },
+            {
+              "option": "2",
+              "text": "That is 1 less than the right number. 5 × 5 × 5 = 125."
+            }
+          ],
+          "right": "3. 5 × 5 × 5 = 125."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which base makes n⁵ equal to 32?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "That is the exponent. 2 × 2 × 2 × 2 × 2 = 32."
+            },
+            {
+              "option": "3",
+              "text": "That is 1 more than the right number. 2 × 2 × 2 × 2 × 2 = 32."
+            },
+            {
+              "option": "1",
+              "text": "That is 1 less than the right number. 2 × 2 × 2 × 2 × 2 = 32."
+            }
+          ],
+          "right": "2. 2 × 2 × 2 × 2 × 2 = 32."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which fraction times itself is 9/25?",
+          "answer": "3/5",
+          "wrong": [
+            {
+              "option": "9/50",
+              "text": "That is half of 9/25. 3 × 3 = 9 and 5 × 5 = 25."
+            },
+            {
+              "option": "1 4/5",
+              "text": "The numerator must be 3. 3 × 3 = 9 and 5 × 5 = 25."
+            },
+            {
+              "option": "3/25",
+              "text": "The denominator must be 5. 3 × 3 = 9 and 5 × 5 = 25."
+            }
+          ],
+          "right": "3/5. 3 × 3 = 9 and 5 × 5 = 25."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "9 × 3ⁿ = 729. Which number is n?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "81",
+              "text": "That is the power, 3ⁿ, not the exponent. 729 ÷ 9 = 81, and 81 = 3⁴."
+            },
+            {
+              "option": "27",
+              "text": "That is 81 ÷ 3. 729 ÷ 9 = 81, and 81 = 3⁴."
+            },
+            {
+              "option": "5",
+              "text": "That is 1 more than the right number. 729 ÷ 9 = 81, and 81 = 3⁴."
+            }
+          ],
+          "right": "4. 729 ÷ 9 = 81, and 81 = 3⁴."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "9³ = 3ⁿ. Which number is n?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "The base is 3 now, not 9, so the exponent changes. 9 = 3², and there are 3 of them: 3 × 2 = 6 factors."
+            },
+            {
+              "option": "2",
+              "text": "That is for one factor: 9 = 3². 9 = 3², and there are 3 of them: 3 × 2 = 6 factors."
+            },
+            {
+              "option": "5",
+              "text": "The numbers of factors are multiplied here. 9 = 3², and there are 3 of them: 3 × 2 = 6 factors."
+            }
+          ],
+          "right": "6. 9 = 3², and there are 3 of them: 3 × 2 = 6 factors."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A big cube is built from 216 unit cubes. How many unit cubes long is one edge?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "36",
+              "text": "That is one layer of the cube. 6 × 6 × 6 = 216."
+            },
+            {
+              "option": "72",
+              "text": "That is 216 ÷ 3. 6 × 6 × 6 = 216."
+            },
+            {
+              "option": "7",
+              "text": "That is 1 more than the right number. 6 × 6 × 6 = 216."
+            }
+          ],
+          "right": "6. 6 × 6 × 6 = 216."
+        }
+      ]
+    }
+  ]
+}

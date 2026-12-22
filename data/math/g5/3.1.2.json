@@ -1,0 +1,153 @@
+{
+  "id": "g5-3.1.2",
+  "number": "3.1.2",
+  "name": "Multiply numbers ending in zeros",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multiply numbers that end in zeros",
+      "text": "Multiply the numbers without their end zeros, then write all the end zeros after the product. For 23 times 400, 23 times 4 is 92, then two zeros: 9,200. For 70 times 1,800, 7 times 18 is 126, then three zeros: 126,000. Some products make zeros of their own: 25 times 4 is 100, so 250 times 40 is 10,000, with four zeros. Making one factor 10 times as great and the other 10 times as small keeps the product: 30 times 500 is the same as 300 times 50. To check a product, see whether its fact is right and count its zeros."
+    },
+    {
+      "heading": "Example",
+      "text": "64 times 300: 64 times 3 is 192, then two zeros: 19,200."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 99 × 600?",
+          "answer": "59,400",
+          "wrong": [
+            {
+              "option": "5,940",
+              "text": "That has one zero too few. 99 × 6 = 594, then 2 zeros: 59,400."
+            },
+            {
+              "option": "594",
+              "text": "That has two zeros too few. 99 × 6 = 594, then 2 zeros: 59,400."
+            },
+            {
+              "option": "594,000",
+              "text": "That has one zero too many. 99 × 6 = 594, then 2 zeros: 59,400."
+            }
+          ],
+          "right": "59,400. 99 × 6 = 594, then 2 zeros: 59,400.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the product: what is 9,600 × 900?",
+          "answer": "8,640,000",
+          "wrong": [
+            {
+              "option": "864,000",
+              "text": "That has one zero too few. 9 × 96 = 864, and the factors have 4 zeros: 8,640,000."
+            },
+            {
+              "option": "86,400",
+              "text": "That has two zeros too few. 9 × 96 = 864, and the factors have 4 zeros: 8,640,000."
+            },
+            {
+              "option": "86,400,000",
+              "text": "That has one zero too many. 9 × 96 = 864, and the factors have 4 zeros: 8,640,000."
+            }
+          ],
+          "right": "8,640,000. 9 × 96 = 864, and the factors have 4 zeros: 8,640,000.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the missing factor: ___ × 150 = 1,050,000",
+          "answer": "7,000",
+          "wrong": [
+            {
+              "option": "700",
+              "text": "That has one zero too few. 150 × 7 = 1,050, so the missing factor is 7 with 3 zeros: 150 × 7,000 = 1,050,000."
+            },
+            {
+              "option": "70",
+              "text": "That has two zeros too few. 150 × 7 = 1,050, so the missing factor is 7 with 3 zeros: 150 × 7,000 = 1,050,000."
+            },
+            {
+              "option": "6,000",
+              "text": "That is 1,000 too little. 150 × 7 = 1,050, so the missing factor is 7 with 3 zeros: 150 × 7,000 = 1,050,000."
+            }
+          ],
+          "right": "7,000. 150 × 7 = 1,050, so the missing factor is 7 with 3 zeros: 150 × 7,000 = 1,050,000.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the product: what is 600 × 2,500?",
+          "answer": "1,500,000",
+          "wrong": [
+            {
+              "option": "15,000,000",
+              "text": "That has one zero too many. 25 × 6 = 150, which has its own zeros; then 4 more: 1,500,000."
+            },
+            {
+              "option": "150,000,000",
+              "text": "That has two zeros too many. 25 × 6 = 150, which has its own zeros; then 4 more: 1,500,000."
+            },
+            {
+              "option": "1,510,000",
+              "text": "That is 10,000 too much. 25 × 6 = 150, which has its own zeros; then 4 more: 1,500,000."
+            }
+          ],
+          "right": "1,500,000. 25 × 6 = 150, which has its own zeros; then 4 more: 1,500,000.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which product is the same as 680 × 700?",
+          "answer": "6,800 × 70",
+          "wrong": [
+            {
+              "option": "6,800 × 7,000",
+              "text": "6,800 × 7,000 = 47,600,000, which is 100 times 476,000. One factor 10 times as great and the other 10 times as small keep the product: 6,800 × 70 = 476,000."
+            },
+            {
+              "option": "6,800 × 700",
+              "text": "6,800 × 700 = 4,760,000, which is 10 times 476,000. One factor 10 times as great and the other 10 times as small keep the product: 6,800 × 70 = 476,000."
+            },
+            {
+              "option": "680 × 70",
+              "text": "680 × 70 = 47,600, which is 1/10 times 476,000. One factor 10 times as great and the other 10 times as small keep the product: 6,800 × 70 = 476,000."
+            }
+          ],
+          "right": "6,800 × 70. One factor 10 times as great and the other 10 times as small keep the product: 6,800 × 70 = 476,000."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Check Kai's product: 7,000 × 600 = 4,200,000. Which is true?",
+          "answer": "It is right",
+          "wrong": [
+            {
+              "option": "It has one zero too few",
+              "text": "Count the zeros again. 7 × 6 = 42 and the factors have 5 zeros: 7,000 × 600 = 4,200,000."
+            },
+            {
+              "option": "It has one zero too many",
+              "text": "Count the zeros again. 7 × 6 = 42 and the factors have 5 zeros: 7,000 × 600 = 4,200,000."
+            },
+            {
+              "option": "Its basic fact is wrong",
+              "text": "The basic fact 7 × 6 = 42 is right in it. 7 × 6 = 42 and the factors have 5 zeros: 7,000 × 600 = 4,200,000."
+            }
+          ],
+          "right": "It is right. 7 × 6 = 42 and the factors have 5 zeros: 7,000 × 600 = 4,200,000."
+        }
+      ]
+    }
+  ]
+}

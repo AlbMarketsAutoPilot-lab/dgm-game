@@ -1,0 +1,149 @@
+{
+  "id": "g5-1.4.1",
+  "number": "1.4.1",
+  "name": "Convert decimals between standard and expanded form",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Expanded form of decimals",
+      "text": "Expanded form writes the value of each digit that is not 0: 608.059 is 600 plus 8 plus 0.05 plus 0.009. With fractions, each place after the point is a fraction: tenths are 1/10, hundredths 1/100, thousandths 1/1,000. So 608.059 is 6 times 100, plus 8 times 1, plus 5 times 1/100, plus 9 times 1/1,000. A 0 has no term, but it keeps its place in standard form. Terms can come in any order: put each digit in its own place. When a place holds 10 or more, regroup: 23 tenths are 2 ones and 3 tenths."
+    },
+    {
+      "heading": "Example",
+      "text": "800 plus 0.7 plus 0.002 is 800.702."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shows 59.071 in expanded form?",
+          "answer": "50 + 9 + 0.07 + 0.001",
+          "wrong": [
+            {
+              "option": "50 + 9 + 0.007 + 0.001",
+              "text": "That writes the 7 one place too far right. Each digit that is not 0 gives its value: 50 + 9 + 0.07 + 0.001."
+            },
+            {
+              "option": "50 + 90 + 0.07 + 0.001",
+              "text": "That writes the 9 one place too far left. Each digit that is not 0 gives its value: 50 + 9 + 0.07 + 0.001."
+            },
+            {
+              "option": "9 + 0.07 + 0.001",
+              "text": "That leaves out 50. Each digit that is not 0 gives its value: 50 + 9 + 0.07 + 0.001."
+            }
+          ],
+          "right": "50 + 9 + 0.07 + 0.001. Each digit that is not 0 gives its value: 50 + 9 + 0.07 + 0.001."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What number is 80 + 0.8 + 0.01 + 0.006?",
+          "answer": "80.816",
+          "wrong": [
+            {
+              "option": "8.816",
+              "text": "That leaves out a 0 that holds a place. Put each digit in its place, with 0 in the empty places: 80.816."
+            },
+            {
+              "option": "808.16",
+              "text": "That puts the point one place too far right. Put each digit in its place, with 0 in the empty places: 80.816."
+            },
+            {
+              "option": "8.0816",
+              "text": "That puts the point one place too far left. Put each digit in its place, with 0 in the empty places: 80.816."
+            }
+          ],
+          "right": "80.816. Put each digit in its place, with 0 in the empty places: 80.816."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which is 0.901 written with fractions?",
+          "answer": "9 × (1/10) + 1 × (1/1,000)",
+          "wrong": [
+            {
+              "option": "9 × (1/10) + 1 × (1/100)",
+              "text": "That gives the 1 the wrong fraction; it is in the ones place. Tenths are 1/10, hundredths 1/100 and thousandths 1/1,000: 9 × (1/10) + 1 × (1/1,000)."
+            },
+            {
+              "option": "9 × (1/100) + 1 × (1/1,000)",
+              "text": "That gives the 9 the wrong fraction; it is in the hundredths place. Tenths are 1/10, hundredths 1/100 and thousandths 1/1,000: 9 × (1/10) + 1 × (1/1,000)."
+            },
+            {
+              "option": "9 × 1 + 1 × (1/1,000)",
+              "text": "That gives the 9 the value of a ten; it is in the ones place. Tenths are 1/10, hundredths 1/100 and thousandths 1/1,000: 9 × (1/10) + 1 × (1/1,000)."
+            }
+          ],
+          "right": "9 × (1/10) + 1 × (1/1,000). Tenths are 1/10, hundredths 1/100 and thousandths 1/1,000: 9 × (1/10) + 1 × (1/1,000)."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Write 3 × 1 + 8 × (1/10) + 6 × (1/1,000) in standard form.",
+          "answer": "3.806",
+          "wrong": [
+            {
+              "option": "3.86",
+              "text": "That leaves out a 0 that holds a place. Each fraction names a place: 3 + 0.8 + 0.006 = 3.806."
+            },
+            {
+              "option": "38.06",
+              "text": "That puts the point one place too far right. Each fraction names a place: 3 + 0.8 + 0.006 = 3.806."
+            },
+            {
+              "option": "0.3806",
+              "text": "That puts the point one place too far left. Each fraction names a place: 3 + 0.8 + 0.006 = 3.806."
+            }
+          ],
+          "right": "3.806. Each fraction names a place: 3 + 0.8 + 0.006 = 3.806."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Write 5 + 80 + 0.008 + 0.09 in standard form.",
+          "answer": "85.098",
+          "wrong": [
+            {
+              "option": "58.089",
+              "text": "That writes the digits in the order given; put each digit in its own place. Order the values from the greatest place: 80 + 5 + 0.09 + 0.008 = 85.098."
+            },
+            {
+              "option": "85.98",
+              "text": "That leaves out a 0 that holds a place. Order the values from the greatest place: 80 + 5 + 0.09 + 0.008 = 85.098."
+            },
+            {
+              "option": "850.98",
+              "text": "That puts the point one place too far right. Order the values from the greatest place: 80 + 5 + 0.09 + 0.008 = 85.098."
+            }
+          ],
+          "right": "85.098. Order the values from the greatest place: 80 + 5 + 0.09 + 0.008 = 85.098."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Write 6 × 1 + 4 × (1/10) + 14 × (1/100) in standard form.",
+          "answer": "6.54",
+          "wrong": [
+            {
+              "option": "6.414",
+              "text": "That writes 14 side by side with the other digits; 14 hundredths must be regrouped. 14 hundredths = 1 tenth and 4 hundredths, so 6 + 0.4 + 0.14 = 6.54."
+            },
+            {
+              "option": "6.44",
+              "text": "That leaves out the 10 hundredths that make 1 tenth. 14 hundredths = 1 tenth and 4 hundredths, so 6 + 0.4 + 0.14 = 6.54."
+            },
+            {
+              "option": "20.4",
+              "text": "That reads 14 hundredths as ones. 14 hundredths = 1 tenth and 4 hundredths, so 6 + 0.4 + 0.14 = 6.54."
+            }
+          ],
+          "right": "6.54. 14 hundredths = 1 tenth and 4 hundredths, so 6 + 0.4 + 0.14 = 6.54."
+        }
+      ]
+    }
+  ]
+}

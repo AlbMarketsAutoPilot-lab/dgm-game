@@ -1,0 +1,154 @@
+{
+  "id": "g5-3.1.1",
+  "number": "3.1.1",
+  "name": "Multiplication patterns over increasing place values",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Patterns with zeros",
+      "text": "Use a basic fact, then count zeros. 4 times 9 is 36, so 4 times 90 is 360, 4 times 900 is 3,600, and 40 times 900 is 36,000: each zero in a factor puts one more zero in the product. When the basic fact ends in zero, keep its zero too: 5 times 6 is 30, so 50 times 600 is 30,000, which ends with four zeros. A power of ten is 1 with zeros: 10 to the third power is 1,000. So 3 times 10 to the second, times 7 times 10 to the third, is 21 times 10 to the fifth, 2,100,000. For a missing factor, find the fact, then count the zeros still needed."
+    },
+    {
+      "heading": "Example",
+      "text": "8 times 7,000: 8 times 7 is 56, then three zeros: 56,000."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Continue the pattern: 3 × 20 = 60, 3 × 200 = 600. What is 3 × 200,000?",
+          "answer": "600,000",
+          "wrong": [
+            {
+              "option": "60,000",
+              "text": "That has one zero too few. 3 × 2 = 6, and 200,000 has 5 zeros, so the product is 6 with 5 more zeros: 600,000."
+            },
+            {
+              "option": "6,000",
+              "text": "That has two zeros too few. 3 × 2 = 6, and 200,000 has 5 zeros, so the product is 6 with 5 more zeros: 600,000."
+            },
+            {
+              "option": "500,000",
+              "text": "That is 100,000 too little. 3 × 2 = 6, and 200,000 has 5 zeros, so the product is 6 with 5 more zeros: 600,000."
+            }
+          ],
+          "right": "600,000. 3 × 2 = 6, and 200,000 has 5 zeros, so the product is 6 with 5 more zeros: 600,000.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use 2 × 5 = 10: what is 2,000 × 5,000?",
+          "answer": "10,000,000",
+          "wrong": [
+            {
+              "option": "1,000,000",
+              "text": "That loses the zero of the basic fact 2 × 5 = 10. 2 × 5 = 10; the factors have 3 + 3 = 6 zeros, so the product is 10,000,000."
+            },
+            {
+              "option": "100,000,000",
+              "text": "That has one zero too many. 2 × 5 = 10; the factors have 3 + 3 = 6 zeros, so the product is 10,000,000."
+            },
+            {
+              "option": "1,000,000,000",
+              "text": "That has two zeros too many. 2 × 5 = 10; the factors have 3 + 3 = 6 zeros, so the product is 10,000,000."
+            }
+          ],
+          "right": "10,000,000. 2 × 5 = 10; the factors have 3 + 3 = 6 zeros, so the product is 10,000,000.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What number makes this true? 70 × ___ = 210,000",
+          "answer": "3,000",
+          "wrong": [
+            {
+              "option": "30,000",
+              "text": "That has one zero too many. 7 × 3 = 21, so the missing factor is 3 with 3 zeros: 70 × 3,000 = 210,000."
+            },
+            {
+              "option": "300,000",
+              "text": "That has two zeros too many. 7 × 3 = 21, so the missing factor is 3 with 3 zeros: 70 × 3,000 = 210,000."
+            },
+            {
+              "option": "4,000",
+              "text": "That is 1,000 too much. 7 × 3 = 21, so the missing factor is 3 with 3 zeros: 70 × 3,000 = 210,000."
+            }
+          ],
+          "right": "3,000. 7 × 3 = 21, so the missing factor is 3 with 3 zeros: 70 × 3,000 = 210,000.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many zeros are at the end of the product 700 × 8,000?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "That counts the zeros of one factor only. 7 × 8 = 56, and the factors have 5 zeros: 700 × 8,000 = 5,600,000, which ends with 5 zeros."
+            },
+            {
+              "option": "4",
+              "text": "That counts one zero too few. 7 × 8 = 56, and the factors have 5 zeros: 700 × 8,000 = 5,600,000, which ends with 5 zeros."
+            },
+            {
+              "option": "2",
+              "text": "That is 3 too little. 7 × 8 = 56, and the factors have 5 zeros: 700 × 8,000 = 5,600,000, which ends with 5 zeros."
+            }
+          ],
+          "right": "5. 7 × 8 = 56, and the factors have 5 zeros: 700 × 8,000 = 5,600,000, which ends with 5 zeros.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which multiplication has a product of 63,000,000?",
+          "answer": "7,000 × 9,000",
+          "wrong": [
+            {
+              "option": "7,000 × 8,000",
+              "text": "7,000 × 8,000 = 56,000,000. 7 × 9 = 63, with 6 more zeros: 63,000,000."
+            },
+            {
+              "option": "70,000 × 90,000",
+              "text": "70,000 × 90,000 = 6,300,000,000. 7 × 9 = 63, with 6 more zeros: 63,000,000."
+            },
+            {
+              "option": "70,000 × 9,000",
+              "text": "70,000 × 9,000 = 630,000,000. 7 × 9 = 63, with 6 more zeros: 63,000,000."
+            }
+          ],
+          "right": "7,000 × 9,000. 7 × 9 = 63, with 6 more zeros: 63,000,000."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is (7 × 10³) × (8 × 10³)?",
+          "answer": "56,000,000",
+          "wrong": [
+            {
+              "option": "5,600,000",
+              "text": "That has one zero too few. 7 × 8 = 56 and 10³ × 10³ = 10⁶: 56 × 10⁶ = 56,000,000."
+            },
+            {
+              "option": "560,000",
+              "text": "That has two zeros too few. 7 × 8 = 56 and 10³ × 10³ = 10⁶: 56 × 10⁶ = 56,000,000."
+            },
+            {
+              "option": "55,000,000",
+              "text": "That is 1,000,000 too little. 7 × 8 = 56 and 10³ × 10³ = 10⁶: 56 × 10⁶ = 56,000,000."
+            }
+          ],
+          "right": "56,000,000. 7 × 8 = 56 and 10³ × 10³ = 10⁶: 56 × 10⁶ = 56,000,000.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

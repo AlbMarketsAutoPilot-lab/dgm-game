@@ -1,0 +1,153 @@
+{
+  "id": "g5-17.4.2",
+  "number": "17.4.2",
+  "name": "Evaluate powers",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Work out the power first",
+      "text": "To evaluate a power, multiply the base by itself as many times as the exponent tells. Go step by step, and count the factors. The base can be a fraction: then the numerator and the denominator are both repeated. It can be a decimal: then count the decimal places of all the factors. If there are other operations, work out the power first, then multiply or divide, then add or subtract. The exponent belongs only to the number just before it. Something that doubles again and again grows as a power of 2."
+    },
+    {
+      "heading": "Example",
+      "text": "30³: 30 times 30 is 900, and 900 times 30 is 27,000."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Evaluate 10⁴.",
+          "answer": "10,000",
+          "wrong": [
+            {
+              "option": "40",
+              "text": "That is 10 × 4. 10⁴ = 10 × 10 × 10 × 10 = 10,000."
+            },
+            {
+              "option": "1,000",
+              "text": "One factor is missing. 10⁴ = 10 × 10 × 10 × 10 = 10,000."
+            },
+            {
+              "option": "1,048,576",
+              "text": "That is 4¹⁰. 10⁴ = 10 × 10 × 10 × 10 = 10,000."
+            }
+          ],
+          "right": "10,000. 10⁴ = 10 × 10 × 10 × 10 = 10,000.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 19 squared, or 19²?",
+          "answer": "361",
+          "wrong": [
+            {
+              "option": "400",
+              "text": "That is 20². 19 × 19 = 361."
+            },
+            {
+              "option": "380",
+              "text": "That is 19 × 20. 19 × 19 = 361."
+            },
+            {
+              "option": "399",
+              "text": "That is 38 too much. 19 × 19 = 361."
+            }
+          ],
+          "right": "361. 19 × 19 = 361.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Evaluate (8/9)².",
+          "answer": "64/81",
+          "wrong": [
+            {
+              "option": "8/81",
+              "text": "The numerator is a factor every time too. 8/9 × 8/9 = 64/81."
+            },
+            {
+              "option": "8/18",
+              "text": "Use the denominator as a factor 2 times. 8/9 × 8/9 = 64/81."
+            },
+            {
+              "option": "7 1/9",
+              "text": "The denominator is a factor every time too. 8/9 × 8/9 = 64/81."
+            }
+          ],
+          "right": "64/81. 8/9 × 8/9 = 64/81."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Evaluate (1.5)².",
+          "answer": "2.25",
+          "wrong": [
+            {
+              "option": "22.5",
+              "text": "The product needs one more decimal place. 1.5 × 1.5 = 2.25."
+            },
+            {
+              "option": "3",
+              "text": "That is 1.5 × 2. 1.5 × 1.5 = 2.25."
+            },
+            {
+              "option": "0.225",
+              "text": "That has one decimal place too many. 1.5 × 1.5 = 2.25."
+            }
+          ],
+          "right": "2.25. 1.5 × 1.5 = 2.25."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Evaluate 9 × 7².",
+          "answer": "441",
+          "wrong": [
+            {
+              "option": "126",
+              "text": "7² is not 7 × 2. First the power: 7² = 49. Then 9 × 49 = 441."
+            },
+            {
+              "option": "58",
+              "text": "That adds instead of multiplying. First the power: 7² = 49. Then 9 × 49 = 441."
+            },
+            {
+              "option": "49",
+              "text": "Now multiply by 9. First the power: 7² = 49. Then 9 × 49 = 441."
+            }
+          ],
+          "right": "441. First the power: 7² = 49. Then 9 × 49 = 441.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is the difference between 2⁸ and 8²?",
+          "answer": "192",
+          "wrong": [
+            {
+              "option": "256",
+              "text": "That is 2⁸; now subtract 8². 2⁸ = 256 and 8² = 64: 256 − 64 = 192."
+            },
+            {
+              "option": "320",
+              "text": "That adds the two powers. 2⁸ = 256 and 8² = 64: 256 − 64 = 192."
+            },
+            {
+              "option": "193",
+              "text": "That is 1 too much. 2⁸ = 256 and 8² = 64: 256 − 64 = 192."
+            }
+          ],
+          "right": "192. 2⁸ = 256 and 8² = 64: 256 − 64 = 192.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

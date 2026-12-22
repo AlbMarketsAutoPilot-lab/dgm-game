@@ -106,16 +106,17 @@ export function flines(ls: FLine[]): string {
 
 /** A line plot of lengths from `from` to `to` (counted in halves or fourths: q = 2 or 4), xs[i] X's over the length
  * from + i; `miss`: that length's X's rubbed out and a red question mark over it. */
-export function flplot(q: number, from: number, to: number, xs: number[], miss?: number, unit: "in" | "cm" = "in", w?: string, of = "lengths"): string {
+export function flplot(q: number, from: number, to: number, xs: number[], miss?: number, unit: "in" | "cm" = "in", w?: string, of = "lengths", flat = false): string {
+  // flat (Grade 5 Topic 10): low, with greater numbers and the unit beside the arrow, for questions with more text
   const word = w ?? (unit === "in" ? "inches" : "centimeters");
-  const span = to - from, u = q === 2 ? 52 : q === 8 ? 44 : 46, x0 = 30, top = Math.max(3, ...xs), step = 18, y = 10 + top * step + 10, H = y + (w ? 64 : 48), xe = x0 + span * u + 22, W = xe + (w ? 12 : unit === "in" ? 70 : 118);
+  const span = to - from, u = q === 2 ? 52 : q === 8 ? 44 : 46, x0 = 30, top = Math.max(flat ? 2 : 3, ...xs), step = flat ? 15 : 18, y = (flat ? 5 : 10) + top * step + (flat ? 7 : 10), H = y + (flat ? (q === 1 ? 33 : 46) : w ? 64 : 48), xe = x0 + span * u + 22, W = xe + (flat ? word.length * 9.5 + 14 : w ? 12 : unit === "in" ? 70 : 118);
   const x = (t: number) => x0 + (t - from) * u;
-  let s = card(W, H) + `<path d="M12 ${y}H${xe}M20 ${y - 6}l-8 6l8 6M${xe - 8} ${y - 6}l8 6l-8 6" fill="none" ${S2}/>` + (w ? txt(xe, y + 56, word, 17, INK, "end") : txt(xe + 6, y + 30, word, 18, INK, "start"));
+  let s = card(W, H) + `<path d="M12 ${y}H${xe}M20 ${y - 6}l-8 6l8 6M${xe - 8} ${y - 6}l8 6l-8 6" fill="none" ${S2}/>` + (flat ? txt(xe + 5, y + 6, word, 18, INK, "start") : w ? txt(xe, y + 56, word, 17, INK, "end") : txt(xe + 6, y + 30, word, 18, INK, "start"));
   for (let t = from; t <= to; t++) {
-    s += `<path d="M${x(t)} ${y - 7}V${y + 7}" stroke="${INK}" stroke-width="2"/>` + mixed(x(t), y + 24, t, q, 13);
+    s += `<path d="M${x(t)} ${y - 7}V${y + 7}" stroke="${INK}" stroke-width="2"/>` + mixed(x(t), y + (flat ? (q === 1 ? 18 : 25) : 24), t, q, flat ? 16 : 13);
     if (t === miss) { s += ask(x(t), y - 24); continue; }
     for (let j = 0; j < (xs[t - from] ?? 0); j++) {
-      const cy = y - 17 - j * step, r = 6.5;
+      const cy = y - (flat ? 14 : 17) - j * step, r = flat ? 5.5 : 6.5;
       s += `<path d="M${x(t) - r} ${cy - r}L${x(t) + r} ${cy + r}M${x(t) + r} ${cy - r}L${x(t) - r} ${cy + r}" stroke="#2f5a9e" stroke-width="3.4" stroke-linecap="round"/>`;
     }
   }
@@ -152,22 +153,85 @@ export function dgrid(n: 10 | 100, ks: number[], labs?: string[], c = 0, k2?: nu
   const label = `${one ? "A square" : `${ks.length} squares of the same size`}, each cut into ${part}: ${ks.map((k, g) => `${labs ? `${labs[g]}, ` : ""}${k} shaded${k2?.[g] ? ` and ${k2[g]} more in orange` : ""}${x?.[g] ? ` (${x[g]} of them crossed out)` : ""}`).join("; ")}.`;
   return svg(W, H, label, s);
 }
+/** Decimal times decimal on grids (Grade 5 Topic 4): squares of the same size, each one whole cut into 100 small squares
+ * (10 by 10). `a` tenths across: whole squares of 10 columns, then the rest of the columns on the next square, in blue;
+ * `b` tenths down: rows from the top of every square, in yellow; where both are shaded, in green, is a × b in
+ * hundredths. */
+export function mgrid(a: number, b: number): string {
+  const n = Math.max(1, Math.ceil(a / 10)), S0 = n === 1 ? 160 : n === 2 ? 140 : 116, gap = 18, x0 = 12, y0 = 12, W = x0 * 2 + n * S0 + (n - 1) * gap, H = y0 * 2 + S0, u = S0 / 10;
+  const BLUE = "#9fc0ee", YEL = "#f5e08c", GRN = "#5fae4c";
+  let s = card(W, H);
+  for (let g = 0; g < n; g++) {
+    const gx = x0 + g * (S0 + gap), cols = Math.min(10, a - 10 * g);
+    for (let c = 0; c < 10; c++) for (let r = 0; r < 10; r++) {
+      const A = c < cols, B = r < b, fill = A && B ? GRN : A ? BLUE : B ? YEL : "#ffffff";
+      s += `<rect x="${f2(gx + c * u)}" y="${f2(y0 + r * u)}" width="${f2(u)}" height="${f2(u)}" fill="${fill}" stroke="#8a7a90" stroke-width=".8"/>`;
+    }
+    if (cols > 0 && b > 0) s += `<rect x="${gx}" y="${y0}" width="${f2(cols * u)}" height="${f2(b * u)}" fill="none" stroke="${INK}" stroke-width="2.6"/>`;
+    s += `<rect x="${gx}" y="${y0}" width="${S0}" height="${S0}" fill="none" ${S2}/>`;
+  }
+  const label = `${n === 1 ? "A square" : `${n} squares of the same size`}, each cut into 100 equal small squares: ${a} columns shaded blue${n > 1 ? " across the squares" : ""}, ${b} rows shaded yellow${n > 1 ? " on each square" : ""}, and where they overlap, ${a * b} small squares, green.`;
+  return svg(W, H, label, s);
+}
+/** Fraction times fraction as an area (Grade 5 Topic 8): big squares of 1 unit, each cut into n columns and m rows; a/n is
+ * the way across, b/m the way down. `mode`: "mix" (a/n of the square blue, b/m yellow, both green), "plain" (only the
+ * rectangle a/n by b/m, blue), "parts" (both past 1: wholes by wholes blue, the rest across orange, the rest down
+ * yellow, the corner green), "bare" (the rectangle alone, no squares). `top` and `left`: the side's number beside it (1)
+ * or a red question mark (2). */
+export type FGrid = { a: number; n: number; b: number; m: number; mode?: "mix" | "plain" | "parts" | "bare"; top?: 1 | 2; left?: 1 | 2 };
+export function fgrid(p: FGrid): string {
+  const { a, n, b, m, mode = "plain" } = p, cx = Math.ceil(a / n), cy = Math.ceil(b / m), bare = mode === "bare", w = a / n, h = b / m;
+  const U = bare ? Math.min(230 / w, 120 / h) : cx * cy === 1 ? 170 : Math.min(150, 420 / cx, 260 / cy), V = bare ? Math.max(U, 46 / h) : m === 1 && b > 1 ? U * 0.4 : U, big = cx * cy > 1 && !bare ? 30 : 18;
+  const X0 = p.left ? 22 + big * 2 : 14, Y0 = p.top ? 8 + big * 2.4 : 14, W = X0 + (bare ? w : cx) * U + 14, H = Y0 + (bare ? h : cy) * V + 14, u = U / n, z = V / m;
+  const BLUE = "#9fc0ee", YEL = "#f5e08c", GRN = "#5fae4c", ORG = "#f2b06a";
+  let s = card(W, H);
+  if (bare) s += `<rect x="${X0}" y="${Y0}" width="${f2(w * U)}" height="${f2(h * V)}" fill="${BLUE}" ${S}/>`;
+  else {
+    for (let c = 0; c < cx * n; c++) for (let r = 0; r < cy * m; r++) {
+      const A = c < a, B = r < b, wc = c < Math.floor(a / n) * n, wr = r < Math.floor(b / m) * m;
+      const fill = mode === "mix" ? (A && B ? GRN : A ? BLUE : B ? YEL : "#ffffff") : !(A && B) ? "#ffffff" : mode === "plain" || (wc && wr) ? BLUE : wr ? ORG : wc ? YEL : GRN;
+      s += `<rect x="${f2(X0 + c * u)}" y="${f2(Y0 + r * z)}" width="${f2(u)}" height="${f2(z)}" fill="${fill}" stroke="#8a7a90" stroke-width="1.2"/>`;
+    }
+    for (let i = 0; i < cx; i++) for (let j = 0; j < cy; j++) s += `<rect x="${f2(X0 + i * U)}" y="${f2(Y0 + j * V)}" width="${f2(U)}" height="${f2(V)}" fill="none" ${S2}/>`;
+    s += `<rect x="${X0}" y="${Y0}" width="${f2(a * u)}" height="${f2(b * z)}" fill="none" ${S}/>`;
+  }
+  const lx = X0 + (w * U) / 2, ly = Y0 + (h * V) / 2;
+  if (p.top) s += p.top === 2 ? ask(lx, 26) : mixed(lx, 4 + big * 1.3, a, n, big);
+  if (p.left) s += p.left === 2 ? ask(30, ly) : mixed(14 + big, ly, b, m, big);
+  const side = (k: 1 | 2 | undefined, t: number, q: number) => (k === 1 ? ` marked ${mixedText(t, q)}` : k === 2 ? " marked with a question mark" : "");
+  const label = bare ? `A rectangle, its side across${side(p.top, a, n)}, its side down${side(p.left, b, m)}.`
+    : `${cx * cy === 1 ? "A square" : `${cy} by ${cx} ${V === U ? "squares" : "boxes"} of the same size`}, each cut into ${n} columns and ${m} rows: ${mode === "mix" ? `${a} columns shaded blue, ${b} rows shaded yellow, and where they overlap green` : `a shaded rectangle ${a} columns wide${side(p.top, a, n)} and ${b} rows tall${side(p.left, b, m)}`}.`;
+  return svg(W, H, label, s);
+}
+/** An array of counters in equal rows, the first `on` rows blue and the rest white (Grade 5 Topic 8). */
+export function farr(rows: number, cols: number, on: number): string {
+  const c = 26, g = 30, x0 = 16, y0 = 12, W = x0 * 2 + cols * c, H = y0 * 2 + rows * g;
+  let s = card(W, H);
+  for (let r = 0; r < rows; r++) {
+    s += `<rect x="${x0 - 6}" y="${y0 + r * g + 2}" width="${cols * c + 12}" height="${g - 4}" rx="9" fill="${r < on ? "#dce8fa" : "#f3ecdc"}"/>`;
+    for (let k = 0; k < cols; k++) s += `<circle cx="${x0 + k * c + c / 2}" cy="${y0 + r * g + g / 2}" r="9" fill="${r < on ? SHADE[0][0] : "#ffffff"}" stroke="${INK}" stroke-width="1.6"/>`;
+  }
+  return svg(W, H, `An array of counters: ${rows} equal rows of ${cols}, ${on === rows ? "all" : on || "none"} of the rows blue.`, s);
+}
 /** A decimal number line from a to b (in hundredths: 230 is 2.3), a tick every `by` hundredths (at most 20 spaces);
  * the numbers in `labs` written under their ticks (the two ends when left out), letters over ticks (`pts`), a red dot
- * (`dot`), a red question mark under a tick (`ask`). Wholes have the tallest ticks, tenths the middle ones. */
-export type DLine = { a: number; b: number; by: number; labs?: number[]; pts?: [number, string][]; dot?: number; ask?: number };
+ * (`dot`), a red question mark under a tick (`ask`). Wholes have the tallest ticks, tenths the middle ones. With `th`
+ * (Grade 5) the numbers are thousandths (2304 is 2.304): tenths have the tallest ticks, hundredths the middle ones. */
+export type DLine = { a: number; b: number; by: number; labs?: number[]; pts?: [number, string][]; dot?: number; ask?: number; th?: boolean };
+/** a decimal from thousandths: 2304 → "2.304", 2300 → "2.3" */
+const thText = (v: number) => { const w = Math.floor(v / 1000), r = v % 1000; return r ? `${w}.${String(r).padStart(3, "0").replace(/0+$/, "")}` : String(w); };
 export function dline(p: DLine): string {
   const T = (p.b - p.a) / p.by, u = Math.max(16, Math.min(40, 320 / T)), x0 = 30, W = x0 * 2 + T * u, top = p.pts?.length ? 34 : 16, y = top + 14, H = y + 56;
-  const X = (v: number) => x0 + ((v - p.a) / p.by) * u, labs = p.labs ?? [p.a, p.b];
+  const dt = p.th ? thText : decText, X = (v: number) => x0 + ((v - p.a) / p.by) * u, labs = p.labs ?? [p.a, p.b];
   let s = card(W, H) + `<path d="M10 ${y}H${W - 10}M18 ${y - 6}l-8 6l8 6M${W - 18} ${y - 6}l8 6l-8 6" fill="none" ${S2}/>`;
   for (let i = 0; i <= T; i++) {
-    const v = p.a + i * p.by, h = v % 100 === 0 ? 11 : v % 10 === 0 && p.by < 10 ? 9 : 7;
+    const v = p.a + i * p.by, h = v % 100 === 0 ? 11 : v % 10 === 0 && (p.th || p.by < 10) ? 9 : 7;
     s += `<path d="M${f2(X(v))} ${y - h}V${y + h}" stroke="${INK}" stroke-width="${h > 9 ? 2.4 : h > 7 ? 2 : 1.5}"/>`;
     if (v === p.ask) s += ask(X(v), y + 30);
-    else if (labs.includes(v)) s += txt(X(v), y + 40, decText(v), 21);
+    else if (labs.includes(v)) s += txt(X(v), y + 40, dt(v), 21);
   }
   for (const [v, l] of p.pts ?? []) s += `<circle cx="${f2(X(v))}" cy="${y}" r="6" fill="#3d6db3" stroke="#ffffff" stroke-width="1.5"/>` + txt(X(v), y - 15, l, 21, "#3d6db3");
   if (p.dot !== undefined) s += `<circle cx="${f2(X(p.dot))}" cy="${y}" r="8" fill="${C.red}" stroke="#ffffff" stroke-width="2"/>`;
-  const label = `A number line from ${decText(p.a)} to ${decText(p.b)} with a tick every ${decText(p.by)}, ${labs.filter((v) => v !== p.ask).map(decText).join(", ")} written${p.dot !== undefined ? `, a dot at ${decText(p.dot)}` : ""}${p.pts?.length ? `, ${p.pts.map(([v, l]) => `${l} at ${decText(v)}`).join(", ")}` : ""}${p.ask !== undefined ? ", a question mark under one tick" : ""}.`;
+  const label = `A number line from ${dt(p.a)} to ${dt(p.b)} with a tick every ${dt(p.by)}, ${labs.filter((v) => v !== p.ask).map(dt).join(", ")} written${p.dot !== undefined ? `, a dot at ${dt(p.dot)}` : ""}${p.pts?.length ? `, ${p.pts.map(([v, l]) => `${l} at ${dt(v)}`).join(", ")}` : ""}${p.ask !== undefined ? ", a question mark under one tick" : ""}.`;
   return svg(W, H, label, s);
 }

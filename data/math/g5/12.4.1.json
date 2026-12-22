@@ -1,0 +1,297 @@
+{
+  "id": "g5-12.4.1",
+  "number": "12.4.1",
+  "name": "Compare and convert metric units of length",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Powers of ten at work",
+      "text": "1 kilometer (km) = 1,000 meters (m), 1 meter = 100 centimeters (cm), 1 centimeter = 10 millimeters (mm). Each step is a power of ten, so you can write it with an exponent: from kilometers to meters, multiply by ten to the third power. Divide to get a bigger unit, multiply to get a smaller one. To see between which whole numbers a length lies, change both of them into the small unit."
+    },
+    {
+      "heading": "Example",
+      "text": "200 meters are 20,000 centimeters, or 200,000 millimeters."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Two pieces of rope are 125 and 205 millimeters long. How many centimeters is that together?",
+          "answer": "33",
+          "wrong": [
+            {
+              "option": "32",
+              "text": "The millimeters left over from both make 1 more centimeter. 125 + 205 = 330, and 330 ÷ 10 = 33."
+            },
+            {
+              "option": "31",
+              "text": "That is 2 too little. 125 + 205 = 330, and 330 ÷ 10 = 33."
+            },
+            {
+              "option": "30",
+              "text": "That is 3 too little. 125 + 205 = 330, and 330 ÷ 10 = 33."
+            }
+          ],
+          "right": "33. 125 + 205 = 330, and 330 ÷ 10 = 33.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which expression changes 6,200 millimeters into meters?",
+          "answer": "6,200 ÷ 10³",
+          "wrong": [
+            {
+              "option": "6,200 × 10³",
+              "text": "That goes the other way: meters are bigger, so divide. 1 meter is 1,000 millimeters, and 1,000 is 10³."
+            },
+            {
+              "option": "6,200 ÷ 10²",
+              "text": "10² is 100, but 1 meter is 1,000 millimeters. 1 meter is 1,000 millimeters, and 1,000 is 10³."
+            },
+            {
+              "option": "6,200 × 10²",
+              "text": "The step and the power of ten are both wrong. 1 meter is 1,000 millimeters, and 1,000 is 10³."
+            }
+          ],
+          "right": "6,200 ÷ 10³. 1 meter is 1,000 millimeters, and 1,000 is 10³."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which length is more than 6 centimeters but less than 7 centimeters?",
+          "answer": "61 millimeters",
+          "wrong": [
+            {
+              "option": "602 millimeters",
+              "text": "There are 10 millimeters in 1 centimeter, not 100. 6 centimeters is 60 millimeters, and 7 centimeters is 70 millimeters."
+            },
+            {
+              "option": "59 millimeters",
+              "text": "That is less than 6 centimeters. 6 centimeters is 60 millimeters, and 7 centimeters is 70 millimeters."
+            },
+            {
+              "option": "73 millimeters",
+              "text": "That is more than 7 centimeters. 6 centimeters is 60 millimeters, and 7 centimeters is 70 millimeters."
+            }
+          ],
+          "right": "61 millimeters. 6 centimeters is 60 millimeters, and 7 centimeters is 70 millimeters."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana writes: 900 centimeters = 90,000 meters. What do you say about it?",
+          "answer": "Divide, do not multiply",
+          "wrong": [
+            {
+              "option": "Use 100, not 10",
+              "text": "Ana did use 100. 1 meter is 100 centimeters, and 900 ÷ 100 = 9, so 900 centimeters should be 9 meters."
+            },
+            {
+              "option": "It is right",
+              "text": "900 centimeters is not 90,000 meters. 1 meter is 100 centimeters, and 900 ÷ 100 = 9, so 900 centimeters should be 9 meters."
+            },
+            {
+              "option": "Multiply, do not divide",
+              "text": "Meters are bigger, so there are fewer of them. 1 meter is 100 centimeters, and 900 ÷ 100 = 9, so 900 centimeters should be 9 meters."
+            }
+          ],
+          "right": "Divide, do not multiply. 1 meter is 100 centimeters, and 900 ÷ 100 = 9, so 900 centimeters should be 9 meters."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea has 9 centimeters 4 millimeters of ribbon. Mei has 89 millimeters. How many millimeters more does Lea have?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "Add the 4 millimeters of Lea too. Lea has 9 × 10 + 4 = 94 millimeters. 94 − 89 = 5."
+            },
+            {
+              "option": "4",
+              "text": "That is 1 too little. Lea has 9 × 10 + 4 = 94 millimeters. 94 − 89 = 5."
+            },
+            {
+              "option": "815",
+              "text": "There are 10 millimeters in 1 centimeter, not 100. Lea has 9 × 10 + 4 = 94 millimeters. 94 − 89 = 5."
+            }
+          ],
+          "right": "5. Lea has 9 × 10 + 4 = 94 millimeters. 94 − 89 = 5.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which list is in order, the least first?",
+          "answer": "596 cm, 7 m, 8,050 mm",
+          "wrong": [
+            {
+              "option": "7 m, 596 cm, 8,050 mm",
+              "text": "That looks at the numbers only, not at the units. In millimeters: 5,960 < 7,000 < 8,050."
+            },
+            {
+              "option": "8,050 mm, 7 m, 596 cm",
+              "text": "That goes from the greatest to the least. In millimeters: 5,960 < 7,000 < 8,050."
+            },
+            {
+              "option": "7 m, 8,050 mm, 596 cm",
+              "text": "7 m is more than 596 cm. In millimeters: 5,960 < 7,000 < 8,050."
+            }
+          ],
+          "right": "596 cm, 7 m, 8,050 mm. In millimeters: 5,960 < 7,000 < 8,050."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "One step or two",
+        "text": "1 foot (ft) = 12 inches (in.), 1 yard (yd) = 3 feet, 1 mile (mi) = 1,760 yards = 5,280 feet. Some changes need two steps. From yards to inches, multiply by 3 to get feet, then by 12 to get inches. To go back, divide by 12, then by 3. Divide to get a bigger unit, multiply to get a smaller one. To see between which whole numbers a length lies, change both of them into the small unit."
+      },
+      {
+        "heading": "Example",
+        "text": "200 yards are 600 feet, or 7,200 inches."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Two parts of a trail are 44,352 and 45,408 feet long. How many miles is that together?",
+            "answer": "17",
+            "wrong": [
+              {
+                "option": "16",
+                "text": "The feet left over from both make 1 more mile. 44,352 + 45,408 = 89,760, and 89,760 ÷ 5,280 = 17."
+              },
+              {
+                "option": "15",
+                "text": "That is 2 too little. 44,352 + 45,408 = 89,760, and 89,760 ÷ 5,280 = 17."
+              },
+              {
+                "option": "89,760",
+                "text": "That is the total in feet; change it into miles. 44,352 + 45,408 = 89,760, and 89,760 ÷ 5,280 = 17."
+              }
+            ],
+            "right": "17. 44,352 + 45,408 = 89,760, and 89,760 ÷ 5,280 = 17.",
+            "shuffle": true
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Which expression changes 7 yards into inches?",
+            "answer": "7 × 3 × 12",
+            "wrong": [
+              {
+                "option": "7 × 3 + 12",
+                "text": "Each foot is 12 inches: multiply again. First yards to feet (× 3), then feet to inches (× 12)."
+              },
+              {
+                "option": "7 × 3",
+                "text": "That gives feet only. First yards to feet (× 3), then feet to inches (× 12)."
+              },
+              {
+                "option": "7 ÷ 3 ÷ 12",
+                "text": "Inches are smaller, so there are more: multiply. First yards to feet (× 3), then feet to inches (× 12)."
+              }
+            ],
+            "right": "7 × 3 × 12. First yards to feet (× 3), then feet to inches (× 12)."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Which length is more than 11 yards but less than 12 yards?",
+            "answer": "420 inches",
+            "wrong": [
+              {
+                "option": "143 inches",
+                "text": "There are 36 inches in 1 yard, not 12. 11 yards is 396 inches, and 12 yards is 432 inches."
+              },
+              {
+                "option": "463 inches",
+                "text": "That is more than 12 yards. 11 yards is 396 inches, and 12 yards is 432 inches."
+              },
+              {
+                "option": "365 inches",
+                "text": "That is less than 11 yards. 11 yards is 396 inches, and 12 yards is 432 inches."
+              }
+            ],
+            "right": "420 inches. 11 yards is 396 inches, and 12 yards is 432 inches."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Tao writes: 42,240 miles = 8 feet. What do you say about it?",
+            "answer": "Multiply, do not divide",
+            "wrong": [
+              {
+                "option": "Use 5,280, not 1,760",
+                "text": "Tao did use 5,280. 1 mile is 5,280 feet, and 42,240 × 5,280 = 223,027,200, so 42,240 miles should be 223,027,200 feet."
+              },
+              {
+                "option": "Divide, do not multiply",
+                "text": "Feet are smaller, so there are more of them. 1 mile is 5,280 feet, and 42,240 × 5,280 = 223,027,200, so 42,240 miles should be 223,027,200 feet."
+              },
+              {
+                "option": "It is right",
+                "text": "42,240 miles is not 8 feet. 1 mile is 5,280 feet, and 42,240 × 5,280 = 223,027,200, so 42,240 miles should be 223,027,200 feet."
+              }
+            ],
+            "right": "Multiply, do not divide. 1 mile is 5,280 feet, and 42,240 × 5,280 = 223,027,200, so 42,240 miles should be 223,027,200 feet."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "9 yards 1 foot = ___ inches. What number goes in the blank?",
+            "answer": "336",
+            "wrong": [
+              {
+                "option": "28",
+                "text": "That is the number of feet; change them into inches too. 9 yards is 27 feet: 27 + 1 = 28 feet. Then 28 × 12 = 336."
+              },
+              {
+                "option": "325",
+                "text": "Change the 1 foot into inches too. 9 yards is 27 feet: 27 + 1 = 28 feet. Then 28 × 12 = 336."
+              },
+              {
+                "option": "348",
+                "text": "That is 1 foot too many. 9 yards is 27 feet: 27 + 1 = 28 feet. Then 28 × 12 = 336."
+              }
+            ],
+            "right": "336. 9 yards is 27 feet: 27 + 1 = 28 feet. Then 28 × 12 = 336.",
+            "shuffle": true
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Write 197 inches in yards, feet, and inches.",
+            "answer": "5 yd 1 ft 5 in.",
+            "wrong": [
+              {
+                "option": "5 yd 1 ft 4 in.",
+                "text": "Check the inches left over. 5 yards is 180 inches, and 17 inches are left. That is 1 foot 5 inches."
+              },
+              {
+                "option": "6 yd 1 ft 5 in.",
+                "text": "That is 1 yard too many. 5 yards is 180 inches, and 17 inches are left. That is 1 foot 5 inches."
+              },
+              {
+                "option": "4 yd 1 ft 5 in.",
+                "text": "That is 1 yard too few. 5 yards is 180 inches, and 17 inches are left. That is 1 foot 5 inches."
+              }
+            ],
+            "right": "5 yd 1 ft 5 in. 5 yards is 180 inches, and 17 inches are left. That is 1 foot 5 inches."
+          }
+        ]
+      }
+    ]
+  }
+}

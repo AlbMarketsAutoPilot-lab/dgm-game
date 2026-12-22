@@ -1,0 +1,324 @@
+{
+  "id": "g5-16.1.2",
+  "number": "16.1.2",
+  "name": "Scalene, isosceles, and equilateral triangles",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Compare the sides",
+      "text": "Scalene: no two sides are equal. Isosceles: at least 2 sides are equal. Equilateral: all 3 sides are equal, so it is isosceles too. Lengths can hide: write them in the same unit and with the same places (0.70 is 0.7, and 100 centimeters are 1 meter) before you compare. The perimeter is all 3 sides together. Take away the sides you know; if two equal sides are left, divide by 2. On a grid, two sides are equal when they cross the same numbers of spaces, such as 8 one way and 7 the other."
+    },
+    {
+      "heading": "Example",
+      "text": "An isosceles triangle has a perimeter of 100 centimeters, and its shortest side is 20 centimeters. The two equal sides share 80, so each is 40 centimeters long."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which of these triangles is isosceles? The sides are in centimeters.",
+          "answer": "9.7, 9.70, 4.2",
+          "wrong": [
+            {
+              "option": "2.4, 9.3, 9.2",
+              "text": "No two of these lengths are equal. The isosceles triangle has two equal lengths, written in two ways."
+            },
+            {
+              "option": "7.3, 3.1, 7.5",
+              "text": "No two of these lengths are equal. The isosceles triangle has two equal lengths, written in two ways."
+            },
+            {
+              "option": "4.1, 5.9, 5.8",
+              "text": "No two of these lengths are equal. The isosceles triangle has two equal lengths, written in two ways."
+            }
+          ],
+          "right": "9.7, 9.70, 4.2. The isosceles triangle has two equal lengths, written in two ways."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Three equal sides make a triangle with a perimeter of 40.8 centimeters. How many centimeters long is one side?",
+          "answer": "13.6",
+          "wrong": [
+            {
+              "option": "13.7",
+              "text": "Three of these make a little more than the perimeter. All 3 sides are equal: 40.8 ÷ 3 = 13.6."
+            },
+            {
+              "option": "12.6",
+              "text": "That is 1 too little. All 3 sides are equal: 40.8 ÷ 3 = 13.6."
+            },
+            {
+              "option": "27.2",
+              "text": "That is the length of two sides. All 3 sides are equal: 40.8 ÷ 3 = 13.6."
+            }
+          ],
+          "right": "13.6. All 3 sides are equal: 40.8 ÷ 3 = 13.6."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "An isosceles triangle has a perimeter of 30.7 centimeters. Its shortest side is 4.3 centimeters. How long is each of its equal sides, in centimeters?",
+          "answer": "13.2",
+          "wrong": [
+            {
+              "option": "35",
+              "text": "Subtract the short side from the perimeter. 30.7 − 4.3 = 26.4 for the two equal sides, and 26.4 ÷ 2 = 13.2."
+            },
+            {
+              "option": "22.1",
+              "text": "The two equal sides are the long ones; take away the short side only once. 30.7 − 4.3 = 26.4 for the two equal sides, and 26.4 ÷ 2 = 13.2."
+            },
+            {
+              "option": "26.4",
+              "text": "That is both equal sides together; divide by 2. 30.7 − 4.3 = 26.4 for the two equal sides, and 26.4 ÷ 2 = 13.2."
+            }
+          ],
+          "right": "13.2. 30.7 − 4.3 = 26.4 for the two equal sides, and 26.4 ÷ 2 = 13.2."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The sides of a triangular garden bed are 0.61 m, 45 cm, and 61 cm. Which names fit it?",
+          "answer": "only isosceles",
+          "wrong": [
+            {
+              "option": "scalene and isosceles",
+              "text": "No triangle is both: scalene means no equal sides. 0.61 m = 61 cm. In one unit the sides are 61, 61, and 45. Exactly 2 are equal."
+            },
+            {
+              "option": "isosceles and equilateral",
+              "text": "Equilateral means that all 3 sides are equal. 0.61 m = 61 cm. In one unit the sides are 61, 61, and 45. Exactly 2 are equal."
+            },
+            {
+              "option": "only scalene",
+              "text": "Scalene means that no two sides are equal. 0.61 m = 61 cm. In one unit the sides are 61, 61, and 45. Exactly 2 are equal."
+            }
+          ],
+          "right": "only isosceles. 0.61 m = 61 cm. In one unit the sides are 61, 61, and 45. Exactly 2 are equal."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "AB and AC are the equal sides of isosceles triangle ABC. Which point can be C?",
+          "answer": "(6, 4)",
+          "wrong": [
+            {
+              "option": "(6, 3)",
+              "text": "From A to that point is 2 spaces one way and 2 the other: another length than AB. From A to B and from A to C is 1 space one way and 2 the other: the same length."
+            },
+            {
+              "option": "(3, 6)",
+              "text": "From A to that point is 1 space one way and 1 the other: another length than AB. From A to B and from A to C is 1 space one way and 2 the other: the same length."
+            },
+            {
+              "option": "(1, 5)",
+              "text": "From A to that point is 3 spaces straight: another length than AB. From A to B and from A to C is 1 space one way and 2 the other: the same length."
+            }
+          ],
+          "right": "(6, 4). From A to B and from A to C is 1 space one way and 2 the other: the same length.",
+          "pic": {
+            "kind": "plane",
+            "x": 10,
+            "y": 6,
+            "pts": [
+              [
+                4,
+                5,
+                "A"
+              ],
+              [
+                2,
+                4,
+                "B"
+              ]
+            ],
+            "lns": [
+              {
+                "p": [
+                  [
+                    4,
+                    5
+                  ],
+                  [
+                    2,
+                    4
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A wire just makes an equilateral triangle with sides of 14.4 centimeters. The same wire then makes an isosceles triangle with two sides of 18.1 centimeters. How many centimeters long is its third side?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "25.1",
+              "text": "Take away both equal sides, not just one. The wire is 3 × 14.4 = 43.2 long. Two sides use 2 × 18.1 = 36.2, and 43.2 − 36.2 = 7."
+            },
+            {
+              "option": "43.2",
+              "text": "That is the whole wire. The wire is 3 × 14.4 = 43.2 long. Two sides use 2 × 18.1 = 36.2, and 43.2 − 36.2 = 7."
+            },
+            {
+              "option": "36.2",
+              "text": "That is the two equal sides together. The wire is 3 × 14.4 = 43.2 long. Two sides use 2 × 18.1 = 36.2, and 43.2 − 36.2 = 7."
+            }
+          ],
+          "right": "7. The wire is 3 × 14.4 = 43.2 long. Two sides use 2 × 18.1 = 36.2, and 43.2 − 36.2 = 7."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Compare the sides",
+        "text": "Scalene: no two sides are equal. Isosceles: at least 2 sides are equal. Equilateral: all 3 sides are equal, so it is isosceles too. Lengths can hide: write them with the same unit and in simplest form (6/12 is 1/2, and 12 inches are 1 foot) before you compare. The perimeter is all 3 sides together. Take away the sides you know; if two equal sides are left, divide by 2. On a grid, two sides are equal when they cross the same numbers of spaces, such as 8 one way and 7 the other."
+      },
+      {
+        "heading": "Example",
+        "text": "An isosceles triangle has a perimeter of 100 inches, and its shortest side is 20 inches. The two equal sides share 80, so each is 40 inches long."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Which of these triangles is scalene? The sides are in inches.",
+            "answer": "6 3/4, 8, 6 1/4",
+            "wrong": [
+              {
+                "option": "8 6/8, 8 3/4, 7 1/2",
+                "text": "Two of these lengths are equal; they are only written in different ways. The scalene triangle has 3 different lengths."
+              },
+              {
+                "option": "9, 8 2/4, 8 1/2",
+                "text": "Two of these lengths are equal; they are only written in different ways. The scalene triangle has 3 different lengths."
+              },
+              {
+                "option": "4 1/2, 3 2/8, 3 1/4",
+                "text": "Two of these lengths are equal; they are only written in different ways. The scalene triangle has 3 different lengths."
+              }
+            ],
+            "right": "6 3/4, 8, 6 1/4. The scalene triangle has 3 different lengths."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Three equal sides make a triangle with a perimeter of 10 1/2 inches. How many inches long is one side?",
+            "answer": "3 1/2",
+            "wrong": [
+              {
+                "option": "7",
+                "text": "That is the length of two sides. All 3 sides are equal: 10 1/2 ÷ 3 = 3 1/2."
+              },
+              {
+                "option": "4 1/2",
+                "text": "That is 1 too much. All 3 sides are equal: 10 1/2 ÷ 3 = 3 1/2."
+              },
+              {
+                "option": "31 1/2",
+                "text": "Divide the perimeter by 3; do not multiply. All 3 sides are equal: 10 1/2 ÷ 3 = 3 1/2."
+              }
+            ],
+            "right": "3 1/2. All 3 sides are equal: 10 1/2 ÷ 3 = 3 1/2."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "An isosceles triangle has a perimeter of 32 inches. Its shortest side is 9 inches. How long is each of its equal sides, in inches?",
+            "answer": "11 1/2",
+            "wrong": [
+              {
+                "option": "9",
+                "text": "That is the shortest side. 32 − 9 = 23 for the two equal sides, and 23 ÷ 2 = 11 1/2."
+              },
+              {
+                "option": "41",
+                "text": "Subtract the short side from the perimeter. 32 − 9 = 23 for the two equal sides, and 23 ÷ 2 = 11 1/2."
+              },
+              {
+                "option": "14",
+                "text": "The two equal sides are the long ones; take away the short side only once. 32 − 9 = 23 for the two equal sides, and 23 ÷ 2 = 11 1/2."
+              }
+            ],
+            "right": "11 1/2. 32 − 9 = 23 for the two equal sides, and 23 ÷ 2 = 11 1/2."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A triangle has sides of 60 in., 3 1/2 ft, and 24 in. Which names fit it?",
+            "answer": "only scalene",
+            "wrong": [
+              {
+                "option": "isosceles and equilateral",
+                "text": "Equilateral means that all 3 sides are equal. 3 1/2 ft = 42 in. In one unit the sides are 42, 24, and 60. No two are equal."
+              },
+              {
+                "option": "scalene and isosceles",
+                "text": "No triangle is both: scalene means no equal sides. 3 1/2 ft = 42 in. In one unit the sides are 42, 24, and 60. No two are equal."
+              },
+              {
+                "option": "only isosceles",
+                "text": "Change every side to one unit and compare. 3 1/2 ft = 42 in. In one unit the sides are 42, 24, and 60. No two are equal."
+              }
+            ],
+            "right": "only scalene. 3 1/2 ft = 42 in. In one unit the sides are 42, 24, and 60. No two are equal."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Two sides of a triangular garden are 11 1/4 yards each. The third side is 1 1/4 yards longer. A fence costs $6 per yard. How much is a fence around the garden?",
+            "answer": "$210",
+            "wrong": [
+              {
+                "option": "$135",
+                "text": "That leaves out the third side. The third side is 11 1/4 + 1 1/4 = 12 1/2. The perimeter is 35 yards, and 35 × 6 = 210."
+              },
+              {
+                "option": "$202.50",
+                "text": "The third side is longer than the others. The third side is 11 1/4 + 1 1/4 = 12 1/2. The perimeter is 35 yards, and 35 × 6 = 210."
+              },
+              {
+                "option": "$216",
+                "text": "That is 1 yard too much. The third side is 11 1/4 + 1 1/4 = 12 1/2. The perimeter is 35 yards, and 35 × 6 = 210."
+              }
+            ],
+            "right": "$210. The third side is 11 1/4 + 1 1/4 = 12 1/2. The perimeter is 35 yards, and 35 × 6 = 210."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A wire just makes an equilateral triangle with sides of 11 3/4 inches. The same wire then makes an isosceles triangle with two sides of 14 1/4 inches. How many inches long is its third side?",
+            "answer": "6 3/4",
+            "wrong": [
+              {
+                "option": "28 1/2",
+                "text": "That is the two equal sides together. The wire is 3 × 11 3/4 = 35 1/4 long. Two sides use 2 × 14 1/4 = 28 1/2, and 35 1/4 − 28 1/2 = 6 3/4."
+              },
+              {
+                "option": "21",
+                "text": "Take away both equal sides, not just one. The wire is 3 × 11 3/4 = 35 1/4 long. Two sides use 2 × 14 1/4 = 28 1/2, and 35 1/4 − 28 1/2 = 6 3/4."
+              },
+              {
+                "option": "35 1/4",
+                "text": "That is the whole wire. The wire is 3 × 11 3/4 = 35 1/4 long. Two sides use 2 × 14 1/4 = 28 1/2, and 35 1/4 − 28 1/2 = 6 3/4."
+              }
+            ],
+            "right": "6 3/4. The wire is 3 × 11 3/4 = 35 1/4 long. Two sides use 2 × 14 1/4 = 28 1/2, and 35 1/4 − 28 1/2 = 6 3/4."
+          }
+        ]
+      }
+    ]
+  }
+}

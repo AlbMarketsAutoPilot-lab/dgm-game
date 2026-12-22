@@ -1,0 +1,155 @@
+{
+  "id": "g5-5.8.1",
+  "number": "5.8.1",
+  "name": "Divide 4-digit numbers by 2-digit numbers: word problems",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Make sense of the problem",
+      "text": "Ask what you know, what you need, and which numbers matter. A story can have a number you do not need, such as how many doors a hall has. 1,243 seats in 11 rows are 113 in each row, however many doors there are. If some money is spent first, subtract it, then divide the rest. If everyone needs a place and some are left over, one more bus or box is needed. When a plan does not work, try another one, and check with multiplication."
+    },
+    {
+      "heading": "Example",
+      "text": "$1,000, minus $120, is $880: 80 tickets at $11."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A road crew plants 1,596 trees along 42 streets, the same number on each. How many trees are on each street?",
+          "answer": "38",
+          "wrong": [
+            {
+              "option": "380",
+              "text": "The digits are one place too far to the left. 42 × 38 = 1,596, so 1,596 ÷ 42 = 38."
+            },
+            {
+              "option": "48",
+              "text": "42 × 48 = 2,016, which is more than 1,596. 42 × 38 = 1,596, so 1,596 ÷ 42 = 38."
+            },
+            {
+              "option": "39",
+              "text": "42 × 39 = 1,638, which is more than 1,596. 42 × 38 = 1,596, so 1,596 ÷ 42 = 38."
+            }
+          ],
+          "right": "38. 42 × 38 = 1,596, so 1,596 ÷ 42 = 38.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A team earns $1,554 by washing cars for 21 days, the same amount each day. How much does it earn each day?",
+          "answer": "$74",
+          "wrong": [
+            {
+              "option": "$64",
+              "text": "21 × 64 = 1,344: ten more groups of 21 fit. 21 × 74 = 1,554, so 1,554 ÷ 21 = 74."
+            },
+            {
+              "option": "$73",
+              "text": "21 × 73 = 1,533: one more group of 21 fits. 21 × 74 = 1,554, so 1,554 ÷ 21 = 74."
+            },
+            {
+              "option": "$72",
+              "text": "That is 2 too little. 21 × 74 = 1,554, so 1,554 ÷ 21 = 74."
+            }
+          ],
+          "right": "$74. 21 × 74 = 1,554, so 1,554 ÷ 21 = 74.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A concert hall has 2,090 seats in 22 equal rows and 10 doors. How many seats are in each row?",
+          "answer": "95",
+          "wrong": [
+            {
+              "option": "85",
+              "text": "22 × 85 = 1,870: ten more groups of 22 fit. The 10 is not needed. 22 × 95 = 2,090, so 2,090 ÷ 22 = 95."
+            },
+            {
+              "option": "209",
+              "text": "The 10 is not needed: it does not tell how many groups there are. The 10 is not needed. 22 × 95 = 2,090, so 2,090 ÷ 22 = 95."
+            },
+            {
+              "option": "950",
+              "text": "The digits are one place too far to the left. The 10 is not needed. 22 × 95 = 2,090, so 2,090 ÷ 22 = 95."
+            }
+          ],
+          "right": "95. The 10 is not needed. 22 × 95 = 2,090, so 2,090 ÷ 22 = 95.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A bakery has 5,371 rolls to deliver in boxes of 67. How many boxes are needed for all the rolls?",
+          "answer": "81",
+          "wrong": [
+            {
+              "option": "80",
+              "text": "11 are still left, and they need one more. 5,371 ÷ 67 = 80 R 11: 80 full ones, and one more for the 11 that are left, 81."
+            },
+            {
+              "option": "71",
+              "text": "Check the division: that is 10 too few. 5,371 ÷ 67 = 80 R 11: 80 full ones, and one more for the 11 that are left, 81."
+            },
+            {
+              "option": "11",
+              "text": "That is the remainder. 5,371 ÷ 67 = 80 R 11: 80 full ones, and one more for the 11 that are left, 81."
+            }
+          ],
+          "right": "81. 5,371 ÷ 67 = 80 R 11: 80 full ones, and one more for the 11 that are left, 81.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A school has $2,632 for books. It pays $500 for shelves and spends the rest on books at $41 each. How many books does it buy?",
+          "answer": "52",
+          "wrong": [
+            {
+              "option": "42",
+              "text": "41 × 42 = 1,722: ten more groups of 41 fit. $2,632 − $500 = $2,132, and 2,132 ÷ 41 = 52."
+            },
+            {
+              "option": "64",
+              "text": "Take away the $500 first. $2,632 − $500 = $2,132, and 2,132 ÷ 41 = 52."
+            },
+            {
+              "option": "76",
+              "text": "The $500 is spent, so subtract it. $2,632 − $500 = $2,132, and 2,132 ÷ 41 = 52."
+            }
+          ],
+          "right": "52. $2,632 − $500 = $2,132, and 2,132 ÷ 41 = 52.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A farm fills 45 baskets with 49 plums each. It repacks all the plums in boxes of 56, as many full boxes as possible. How many plums are left over?",
+          "answer": "21",
+          "wrong": [
+            {
+              "option": "39",
+              "text": "That is how many are full, not what is left. 45 × 49 = 2,205. 56 × 39 = 2,184, and 2,205 − 2,184 = 21, so 2,205 ÷ 56 = 39 R 21."
+            },
+            {
+              "option": "35",
+              "text": "That is how many are missing for one more. 45 × 49 = 2,205. 56 × 39 = 2,184, and 2,205 − 2,184 = 21, so 2,205 ÷ 56 = 39 R 21."
+            },
+            {
+              "option": "77",
+              "text": "77 is enough for one more. 45 × 49 = 2,205. 56 × 39 = 2,184, and 2,205 − 2,184 = 21, so 2,205 ÷ 56 = 39 R 21."
+            }
+          ],
+          "right": "21. 45 × 49 = 2,205. 56 × 39 = 2,184, and 2,205 − 2,184 = 21, so 2,205 ÷ 56 = 39 R 21.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

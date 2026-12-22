@@ -1,0 +1,464 @@
+{
+  "id": "g5-16.2.2",
+  "number": "16.2.2",
+  "name": "Classify quadrilaterals",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Test one rule at a time",
+      "text": "To sort quadrilaterals, ask: How many pairs of parallel sides? Are there 4 right angles? Are there 4 equal sides? A shape belongs to a group when it follows the rule, even if it has a better name: a square follows the rules for rectangles and for rhombuses. In a parallelogram, angles across from each other are equal, and angles next to each other add up to 180°. A fact that every shape of a group has cannot tell you more; look for a new fact. When a corner moves, test the new shape from the start."
+    },
+    {
+      "heading": "Example",
+      "text": "Is a square a parallelogram? It has 2 pairs of parallel sides, so yes. It belongs in that group, and also with the rectangles and the rhombuses."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find every rhombus. Which shapes are they?",
+          "answer": "A, C, and E",
+          "wrong": [
+            {
+              "option": "A and C",
+              "text": "E belongs too. Look for 4 equal sides; a square has them too."
+            },
+            {
+              "option": "A and E",
+              "text": "C belongs too. Look for 4 equal sides; a square has them too."
+            },
+            {
+              "option": "A, B, C, and E",
+              "text": "B does not belong. Look for 4 equal sides; a square has them too."
+            }
+          ],
+          "right": "A, C, and E. Look for 4 equal sides; a square has them too.",
+          "pic": {
+            "kind": "geoMany",
+            "items": [
+              {
+                "pts": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    0,
+                    3
+                  ]
+                ],
+                "c": 5,
+                "ticks": true,
+                "rt": true
+              },
+              {
+                "pts": [
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    3,
+                    4
+                  ]
+                ],
+                "c": 2,
+                "ticks": true,
+                "rt": true
+              },
+              {
+                "pts": [
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    0,
+                    4
+                  ]
+                ],
+                "c": 3,
+                "ticks": true,
+                "rt": true
+              },
+              {
+                "pts": [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    3,
+                    1
+                  ]
+                ],
+                "c": 0,
+                "ticks": true,
+                "rt": true
+              },
+              {
+                "pts": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "c": 4,
+                "ticks": true,
+                "rt": true
+              }
+            ],
+            "letters": true,
+            "grid": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Ring 1 is for shapes with 4 right angles. Ring 2 is for shapes with 4 equal sides. Where does this shape belong?",
+          "answer": "outside both rings",
+          "wrong": [
+            {
+              "option": "only in Ring 2",
+              "text": "Check each rule by itself. 4 right angles: no. 4 equal sides: no."
+            },
+            {
+              "option": "in both rings",
+              "text": "In both rings means that both rules fit. 4 right angles: no. 4 equal sides: no."
+            },
+            {
+              "option": "only in Ring 1",
+              "text": "Check each rule by itself. 4 right angles: no. 4 equal sides: no."
+            }
+          ],
+          "right": "outside both rings. 4 right angles: no. 4 equal sides: no.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  4,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "c": 3,
+              "ticks": true,
+              "rt": true
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Shapes B, C, and E belong together, and the others do not. Which rule sorts them?",
+          "answer": "4 right angles",
+          "wrong": [
+            {
+              "option": "no right angles",
+              "text": "That rule gives A and D. It fits B, C, and E, and it does not fit A and D."
+            },
+            {
+              "option": "4 equal sides",
+              "text": "That rule gives B and C. It fits B, C, and E, and it does not fit A and D."
+            },
+            {
+              "option": "exactly 1 parallel pair",
+              "text": "That rule gives A and D. It fits B, C, and E, and it does not fit A and D."
+            }
+          ],
+          "right": "4 right angles. It fits B, C, and E, and it does not fit A and D.",
+          "pic": {
+            "kind": "geoMany",
+            "items": [
+              {
+                "pts": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "c": 3,
+                "ticks": true,
+                "rt": true
+              },
+              {
+                "pts": [
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    4,
+                    2
+                  ]
+                ],
+                "c": 1,
+                "ticks": true,
+                "rt": true
+              },
+              {
+                "pts": [
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    4,
+                    3
+                  ]
+                ],
+                "c": 5,
+                "ticks": true,
+                "rt": true
+              },
+              {
+                "pts": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                "c": 2,
+                "ticks": true,
+                "rt": true
+              },
+              {
+                "pts": [
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "c": 0,
+                "ticks": true,
+                "rt": true
+              }
+            ],
+            "letters": true,
+            "grid": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which four angles, in order, can belong to a parallelogram that is not a rectangle?",
+          "answer": "54°, 126°, 54°, 126°",
+          "wrong": [
+            {
+              "option": "90°, 90°, 90°, 90°",
+              "text": "With 4 right angles it is a rectangle. Angles across from each other are equal, and angles next to each other add up to 180°: 54 + 126 = 180."
+            },
+            {
+              "option": "54°, 136°, 54°, 136°",
+              "text": "These add up to 380°, not 360°. Angles across from each other are equal, and angles next to each other add up to 180°: 54 + 126 = 180."
+            },
+            {
+              "option": "54°, 126°, 49°, 131°",
+              "text": "Angles across from each other must be equal. Angles across from each other are equal, and angles next to each other add up to 180°: 54 + 126 = 180."
+            }
+          ],
+          "right": "54°, 126°, 54°, 126°. Angles across from each other are equal, and angles next to each other add up to 180°: 54 + 126 = 180."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Corner B moves to (7, 5). What is the best name for the new quadrilateral?",
+          "answer": "parallelogram",
+          "wrong": [
+            {
+              "option": "trapezoid",
+              "text": "A trapezoid has exactly 1 pair of parallel sides. Now it has 2 pairs of parallel sides, no right angles, and sides that are not all equal."
+            },
+            {
+              "option": "square",
+              "text": "A square needs 4 right angles and 4 equal sides. Now it has 2 pairs of parallel sides, no right angles, and sides that are not all equal."
+            },
+            {
+              "option": "rhombus",
+              "text": "A rhombus needs 4 equal sides. Now it has 2 pairs of parallel sides, no right angles, and sides that are not all equal."
+            }
+          ],
+          "right": "parallelogram. Now it has 2 pairs of parallel sides, no right angles, and sides that are not all equal.",
+          "pic": {
+            "kind": "plane",
+            "x": 10,
+            "y": 6,
+            "pts": [
+              [
+                10,
+                1,
+                "A"
+              ],
+              [
+                10,
+                4,
+                "B"
+              ],
+              [
+                5,
+                6,
+                "C"
+              ],
+              [
+                8,
+                2,
+                "D"
+              ]
+            ],
+            "loop": [
+              [
+                10,
+                1
+              ],
+              [
+                10,
+                4
+              ],
+              [
+                5,
+                6
+              ],
+              [
+                8,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A shape is a parallelogram. Which extra fact makes it a rectangle?",
+          "answer": "One angle is 90°.",
+          "wrong": [
+            {
+              "option": "Opposite angles are equal.",
+              "text": "Every parallelogram has this. What is missing is 4 right angles; in a parallelogram, one right angle gives all 4."
+            },
+            {
+              "option": "Two sides that meet are equal.",
+              "text": "That makes it a rhombus. What is missing is 4 right angles; in a parallelogram, one right angle gives all 4."
+            },
+            {
+              "option": "All 4 sides are equal.",
+              "text": "That makes it a rhombus. What is missing is 4 right angles; in a parallelogram, one right angle gives all 4."
+            }
+          ],
+          "right": "One angle is 90°. What is missing is 4 right angles; in a parallelogram, one right angle gives all 4."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "g5-17.5.1",
+  "number": "17.5.1",
+  "name": "Does x satisfy an equation?",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Put the number in for x",
+      "text": "An equation says that two sides are equal. The letter x stands for a number. A number beside x is multiplied by it: 40x means 40 times x. To see if a number satisfies the equation, put it in the place of x and work out the left side. Then work out the right side. If both sides are equal, the number is a solution. If they are not, it is no solution. Multiply before you add or subtract. If x is on both sides, put the same number in both places."
+    },
+    {
+      "heading": "Example",
+      "text": "Does x = 30 satisfy 40x + 500 = 1,700? 40 times 30 is 1,200, and 500 more is 1,700. Both sides are equal, so yes."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Does x = 5 satisfy 5x = 35?",
+          "answer": "No, the left side is 25",
+          "wrong": [
+            {
+              "option": "Yes, both sides are 35",
+              "text": "Work out the left side again. 5 × 5 = 25."
+            },
+            {
+              "option": "No, the left side is 55",
+              "text": "5x means 5 × x. 5 × 5 = 25."
+            },
+            {
+              "option": "Yes, both sides are 25",
+              "text": "The right side is 35. 5 × 5 = 25."
+            }
+          ],
+          "right": "No, the left side is 25. 5 × 5 = 25."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which equation has the solution x = 9?",
+          "answer": "x + 9 = 18",
+          "wrong": [
+            {
+              "option": "4x = 38",
+              "text": "4 × 9 = 36, not 38. 9 + 9 = 18."
+            },
+            {
+              "option": "x − 7 = 12",
+              "text": "9 − 7 = 2, not 12. 9 + 9 = 18."
+            },
+            {
+              "option": "x + 36 = 50",
+              "text": "9 + 36 = 45, not 50. 9 + 9 = 18."
+            }
+          ],
+          "right": "x + 9 = 18. 9 + 9 = 18."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Is x = 6 a solution of 2x + 27 = 39?",
+          "answer": "Yes, both sides are 39",
+          "wrong": [
+            {
+              "option": "No, the left side is 53",
+              "text": "2x means 2 × 6, not 26. 2 × 6 + 27 = 39."
+            },
+            {
+              "option": "No, the left side is 35",
+              "text": "2x means 2 × x, not 2 + x. 2 × 6 + 27 = 39."
+            },
+            {
+              "option": "Yes, both sides are 53",
+              "text": "The right side is 39. 2 × 6 + 27 = 39."
+            }
+          ],
+          "right": "Yes, both sides are 39. 2 × 6 + 27 = 39."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which equation is NOT true for x = 12?",
+          "answer": "7x − 21 = 73",
+          "wrong": [
+            {
+              "option": "9x − 29 = 79",
+              "text": "9 × 12 − 29 = 79, so it is true. 7 × 12 − 21 = 63, not 73."
+            },
+            {
+              "option": "x + 12 = 24",
+              "text": "12 + 12 = 24, so it is true. 7 × 12 − 21 = 63, not 73."
+            },
+            {
+              "option": "x + 34 = 46",
+              "text": "12 + 34 = 46, so it is true. 7 × 12 − 21 = 63, not 73."
+            }
+          ],
+          "right": "7x − 21 = 73. 7 × 12 − 21 = 63, not 73."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Does x = 11 satisfy 4x = 2x + 22?",
+          "answer": "Yes, both sides are 44",
+          "wrong": [
+            {
+              "option": "No, 44 is not equal to 22",
+              "text": "On the right, add 22 too. Left: 4 × 11 = 44. Right: 2 × 11 + 22 = 44."
+            },
+            {
+              "option": "No, 15 is not equal to 35",
+              "text": "4x means 4 × x, not 4 + x. Left: 4 × 11 = 44. Right: 2 × 11 + 22 = 44."
+            },
+            {
+              "option": "Yes, both sides are 22",
+              "text": "The right side is 2x + 22, not only 2x. Left: 4 × 11 = 44. Right: 2 × 11 + 22 = 44."
+            }
+          ],
+          "right": "Yes, both sides are 44. Left: 4 × 11 = 44. Right: 2 × 11 + 22 = 44."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Does x = 1.9 satisfy 4x + 5.7 = 13.4?",
+          "answer": "No, the left side is 13.3",
+          "wrong": [
+            {
+              "option": "Yes, both sides are 13.4",
+              "text": "Work out the left side again. 4 × 1.9 + 5.7 = 13.3."
+            },
+            {
+              "option": "No, the left side is 7.6",
+              "text": "Do not forget to add 5.7. 4 × 1.9 + 5.7 = 13.3."
+            },
+            {
+              "option": "Yes, both sides are 13.3",
+              "text": "The right side is 13.4. 4 × 1.9 + 5.7 = 13.3."
+            }
+          ],
+          "right": "No, the left side is 13.3. 4 × 1.9 + 5.7 = 13.3."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "id": "g5-1.2.3",
+  "number": "1.2.3",
+  "name": "Write numbers in words",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Number names",
+      "text": "To write a large number in words, read each group of three digits and add its name: billion, million, thousand, then the last group with no name. 23,040,005,600 is twenty-three billion, forty million, five thousand, six hundred. A group of only zeros is not read, and whole numbers never use \"and\". Short word form mixes digits and names: 23 billion, 40 million, 5 thousand, 600. To write a name in digits, give each group after the first three digits, with zeros in front where needed. To compare a name with a number, write the name in digits first."
+    },
+    {
+      "heading": "Example",
+      "text": "Fifty-one billion, seven million, eighty is 51,007,000,080."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which is 73,000,901 written in words?",
+          "answer": "seventy-three million, nine hundred one",
+          "wrong": [
+            {
+              "option": "seven hundred three million, nine hundred one",
+              "text": "That names 703,000,901: a digit is one place too far left. Read each group of three and its name: seventy-three million, nine hundred one."
+            },
+            {
+              "option": "seventy million, three hundred thousand, nine hundred one",
+              "text": "That names 70,300,901: a digit is one place too far right. Read each group of three and its name: seventy-three million, nine hundred one."
+            },
+            {
+              "option": "eighty-three million, nine hundred one",
+              "text": "That names 83,000,901: the first group is off. Read each group of three and its name: seventy-three million, nine hundred one."
+            }
+          ],
+          "right": "seventy-three million, nine hundred one. Read each group of three and its name: seventy-three million, nine hundred one."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is eighty million, four hundred two thousand, four hundred ninety in digits?",
+          "answer": "80,402,490",
+          "wrong": [
+            {
+              "option": "80,420,490",
+              "text": "That puts a digit one place too far left. Each named group gets three digits, with zeros where needed: 80,402,490."
+            },
+            {
+              "option": "80,402,500",
+              "text": "That is 10 too much. Each named group gets three digits, with zeros where needed: 80,402,490."
+            },
+            {
+              "option": "80,402,510",
+              "text": "That is 20 too much. Each named group gets three digits, with zeros where needed: 80,402,490."
+            }
+          ],
+          "right": "80,402,490. Each named group gets three digits, with zeros where needed: 80,402,490.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "In words, 9,015,288,009 is nine billion, ___ million, two hundred eighty-eight thousand, nine. Which words go in the blank?",
+          "answer": "fifteen",
+          "wrong": [
+            {
+              "option": "fifty-one",
+              "text": "That swaps the digits: it is 51 million. The millions group of 9,015,288,009 is 15: fifteen million."
+            },
+            {
+              "option": "one hundred fifty",
+              "text": "That is 150 million, one place too high. The millions group of 9,015,288,009 is 15: fifteen million."
+            },
+            {
+              "option": "ten",
+              "text": "That leaves out the 5 million. The millions group of 9,015,288,009 is 15: fifteen million."
+            }
+          ],
+          "right": "fifteen. The millions group of 9,015,288,009 is 15: fifteen million."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A city says its new bridge cost two hundred million, eighty thousand, four hundred eighty-two dollars. Which amount is that?",
+          "answer": "$200,080,482",
+          "wrong": [
+            {
+              "option": "$200,084,082",
+              "text": "That puts a digit one place too far left. Each group named gets three digits: $200,080,482."
+            },
+            {
+              "option": "$20,080,482",
+              "text": "That puts a digit one place too far right. Each group named gets three digits: $200,080,482."
+            },
+            {
+              "option": "$2,000,804,820",
+              "text": "That has one zero too many. Each group named gets three digits: $200,080,482."
+            }
+          ],
+          "right": "$200,080,482. Each group named gets three digits: $200,080,482."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is 56 million, 3 thousand, 6 in standard form?",
+          "answer": "56,003,006",
+          "wrong": [
+            {
+              "option": "5,636",
+              "text": "That leaves out the zeros: each group after the millions has three digits. 56,000,000 + 3,000 + 6 = 56,003,006."
+            },
+            {
+              "option": "5,603,006",
+              "text": "That reads 56 million as 5,600,000. 56,000,000 + 3,000 + 6 = 56,003,006."
+            },
+            {
+              "option": "56,030,006",
+              "text": "That reads 3 thousand as 30 thousand. 56,000,000 + 3,000 + 6 = 56,003,006."
+            }
+          ],
+          "right": "56,003,006. 56,000,000 + 3,000 + 6 = 56,003,006.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which amount is less than five hundred sixty-three million, seven hundred sixty dollars?",
+          "answer": "$562,000,760",
+          "wrong": [
+            {
+              "option": "$563,000,760",
+              "text": "That is the same amount, not less. In digits, five hundred sixty-three million, seven hundred sixty dollars is $563,000,760, and $562,000,760 is less."
+            },
+            {
+              "option": "$564,000,760",
+              "text": "That is greater: compare place by place from the left. In digits, five hundred sixty-three million, seven hundred sixty dollars is $563,000,760, and $562,000,760 is less."
+            },
+            {
+              "option": "$1,000,000,000",
+              "text": "That has more digits, so it is greater. In digits, five hundred sixty-three million, seven hundred sixty dollars is $563,000,760, and $562,000,760 is less."
+            }
+          ],
+          "right": "$562,000,760. In digits, five hundred sixty-three million, seven hundred sixty dollars is $563,000,760, and $562,000,760 is less."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "id": "g5-5.6.2",
+  "number": "5.6.2",
+  "name": "Adjust quotients",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Fix a trial quotient",
+      "text": "Rounding the divisor gives a first try, and it may be off. For 170 divided by 19, try 9: 9 times 19 is 171, more than 170, so 9 is too big. Go down to 8: 152, and 18 is left, less than 19, so 8 is right. If what is left is as big as the divisor or bigger, the try is too small: go up. The best multiple of the divisor is the closest one that does not go over. With a remainder that is too big, take out more groups and add them to the quotient."
+    },
+    {
+      "heading": "Example",
+      "text": "170 divided by 19 is 8 R 18, not 7 R 37."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Mei tries 9 for 536 ÷ 63, but 9 × 63 = 567. Which whole number is the quotient, without the remainder?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "567 is more than 536. 9 is too big: 8 × 63 = 504, and 536 − 504 = 32, less than 63."
+            },
+            {
+              "option": "7",
+              "text": "7 × 63 = 441: one more group fits. 9 is too big: 8 × 63 = 504, and 536 − 504 = 32, less than 63."
+            },
+            {
+              "option": "80",
+              "text": "That is one zero too many. 9 is too big: 8 × 63 = 504, and 536 − 504 = 32, less than 63."
+            }
+          ],
+          "right": "8. 9 is too big: 8 × 63 = 504, and 536 − 504 = 32, less than 63.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the greatest multiple of 67 that is not more than 397?",
+          "answer": "335",
+          "wrong": [
+            {
+              "option": "268",
+              "text": "335 is a multiple of 67 too, and it is closer. 67 × 5 = 335, and 67 × 6 = 402 goes over 397."
+            },
+            {
+              "option": "402",
+              "text": "402 is more than 397. 67 × 5 = 335, and 67 × 6 = 402 goes over 397."
+            },
+            {
+              "option": "350",
+              "text": "That is a multiple of 70, not of 67. 67 × 5 = 335, and 67 × 6 = 402 goes over 397."
+            }
+          ],
+          "right": "335. 67 × 5 = 335, and 67 × 6 = 402 goes over 397.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "To find 159 ÷ 38, Sam tries 3: 3 × 38 = 114. What should Sam do now?",
+          "answer": "Try 4",
+          "wrong": [
+            {
+              "option": "Keep 3",
+              "text": "Check the product and what is left. 159 − 114 = 45, which is not less than 38, so 3 is too small."
+            },
+            {
+              "option": "Try 2",
+              "text": "A smaller number leaves too much. 159 − 114 = 45, which is not less than 38, so 3 is too small."
+            },
+            {
+              "option": "Try 30",
+              "text": "Ten times as many groups go far over. 159 − 114 = 45, which is not less than 38, so 3 is too small."
+            }
+          ],
+          "right": "Try 4. 159 − 114 = 45, which is not less than 38, so 3 is too small."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "For 194 ÷ 26, 6 groups of 26 leave 38. Which is true?",
+          "answer": "6 is too small: 38 is more than 26",
+          "wrong": [
+            {
+              "option": "6 is right: 38 is the remainder",
+              "text": "Compare what is left with the divisor. What is left must be less than 26; one more group of 26 fits."
+            },
+            {
+              "option": "6 is too big: 38 is more than 26",
+              "text": "Compare what is left with the divisor. What is left must be less than 26; one more group of 26 fits."
+            },
+            {
+              "option": "6 is too big: 38 is left over",
+              "text": "Compare what is left with the divisor. What is left must be less than 26; one more group of 26 fits."
+            }
+          ],
+          "right": "6 is too small: 38 is more than 26. What is left must be less than 26; one more group of 26 fits."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei tries 86 for 2,834 ÷ 33. 86 × 33 = 2,838, which is 4 too much. What is 2,834 ÷ 33?",
+          "answer": "85 R 29",
+          "wrong": [
+            {
+              "option": "86 R 4",
+              "text": "2,838 is already more than 2,834, so 86 is too big. 33 × 85 = 2,805, and 2,834 − 2,805 = 29, so 2,834 ÷ 33 = 85 R 29."
+            },
+            {
+              "option": "87 R 29",
+              "text": "86 is too big, so go down, not up. 33 × 85 = 2,805, and 2,834 − 2,805 = 29, so 2,834 ÷ 33 = 85 R 29."
+            },
+            {
+              "option": "84 R 62",
+              "text": "The remainder 62 is not less than 33. 33 × 85 = 2,805, and 2,834 − 2,805 = 29, so 2,834 ÷ 33 = 85 R 29."
+            }
+          ],
+          "right": "85 R 29. 33 × 85 = 2,805, and 2,834 − 2,805 = 29, so 2,834 ÷ 33 = 85 R 29."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "3,197 ÷ 81 = 38 R 119 cannot be right. What should it be?",
+          "answer": "39 R 38",
+          "wrong": [
+            {
+              "option": "40 R 38",
+              "text": "Only 1 more group of 81 fits in 119. 119 is one more group of 81 and 38. 81 × 39 = 3,159, and 3,197 − 3,159 = 38, so 3,197 ÷ 81 = 39 R 38."
+            },
+            {
+              "option": "37 R 200",
+              "text": "The remainder grew; it must be made smaller. 119 is one more group of 81 and 38. 81 × 39 = 3,159, and 3,197 − 3,159 = 38, so 3,197 ÷ 81 = 39 R 38."
+            },
+            {
+              "option": "38 R 38",
+              "text": "The groups of 81 taken from 119 must be added to the quotient. 119 is one more group of 81 and 38. 81 × 39 = 3,159, and 3,197 − 3,159 = 38, so 3,197 ÷ 81 = 39 R 38."
+            }
+          ],
+          "right": "39 R 38. 119 is one more group of 81 and 38. 81 × 39 = 3,159, and 3,197 − 3,159 = 38, so 3,197 ÷ 81 = 39 R 38."
+        }
+      ]
+    }
+  ]
+}

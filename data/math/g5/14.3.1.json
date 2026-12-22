@@ -1,0 +1,896 @@
+{
+  "id": "g5-14.3.1",
+  "number": "14.3.1",
+  "name": "Graph points from a table",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "From a table to a graph",
+      "text": "Each row of a table gives one ordered pair. The number from the first column goes first: go right to it. The number beside it goes second: go up to it. Draw a point, then take the next row. Look at the scale of the y-axis first. One space can stand for 2, 5, 10, or another number, so read the marks. A number between two marks goes between them: half a space stands for half of the scale. When you are done, count: a table with 5 rows needs 5 points. The greatest number tells how far the axis must go."
+    },
+    {
+      "heading": "Example",
+      "text": "A row with 12 and 250 is the point (12, 250). With 100 for each space, it is halfway from 200 to 300."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The table shows the water in a tank after each hour. Which point on a graph stands for hour 1?",
+          "answer": "(1, 10)",
+          "wrong": [
+            {
+              "option": "(10, 1)",
+              "text": "The two numbers are switched: the first number goes right, the second goes up. Hour 1 goes first, then the number beside it, 10."
+            },
+            {
+              "option": "(1, 30)",
+              "text": "That number belongs to hour 3. Hour 1 goes first, then the number beside it, 10."
+            },
+            {
+              "option": "(3, 10)",
+              "text": "That is hour 3, not hour 1. Hour 1 goes first, then the number beside it, 10."
+            }
+          ],
+          "right": "(1, 10). Hour 1 goes first, then the number beside it, 10.",
+          "pic": {
+            "kind": "plane",
+            "x": 0,
+            "y": 0,
+            "bare": true,
+            "tab": {
+              "head": [
+                "Hour",
+                "Liters"
+              ],
+              "rows": [
+                [
+                  1,
+                  10
+                ],
+                [
+                  3,
+                  30
+                ],
+                [
+                  6,
+                  40
+                ],
+                [
+                  7,
+                  50
+                ],
+                [
+                  8,
+                  60
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The table shows the points Sam scores in each game. Which point shows game 2 on the graph?",
+          "answer": "Point D",
+          "wrong": [
+            {
+              "option": "Point A",
+              "text": "Point A is above 5: that is game 5. Go right to 2, then up to 10."
+            },
+            {
+              "option": "Point B",
+              "text": "Point B is above 3: that is game 3. Go right to 2, then up to 10."
+            },
+            {
+              "option": "Point C",
+              "text": "Point C is above 2, but it shows 60, not 10. Go right to 2, then up to 10."
+            }
+          ],
+          "right": "Point D. Go right to 2, then up to 10.",
+          "pic": {
+            "kind": "plane",
+            "x": 8,
+            "y": 6,
+            "sy": 10,
+            "xl": "Game",
+            "yl": "Points",
+            "pts": [
+              [
+                5,
+                10,
+                "A"
+              ],
+              [
+                3,
+                60,
+                "B"
+              ],
+              [
+                2,
+                60,
+                "C"
+              ],
+              [
+                2,
+                10,
+                "D"
+              ]
+            ],
+            "tab": {
+              "head": [
+                "Game",
+                "Points"
+              ],
+              "rows": [
+                [
+                  2,
+                  10
+                ],
+                [
+                  3,
+                  60
+                ],
+                [
+                  5,
+                  20
+                ],
+                [
+                  6,
+                  30
+                ],
+                [
+                  8,
+                  50
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The table shows the points Mei scores in each game. One of its points is missing on the graph. Which one?",
+          "answer": "(1, 6)",
+          "wrong": [
+            {
+              "option": "(3, 12)",
+              "text": "This point is on the graph already. The graph has no point above 1, and the table says 6 for game 1."
+            },
+            {
+              "option": "(6, 1)",
+              "text": "The two numbers are switched: the first number goes right, the second goes up. The graph has no point above 1, and the table says 6 for game 1."
+            },
+            {
+              "option": "(1, 12)",
+              "text": "The table has another number for game 1. The graph has no point above 1, and the table says 6 for game 1."
+            }
+          ],
+          "right": "(1, 6). The graph has no point above 1, and the table says 6 for game 1.",
+          "pic": {
+            "kind": "plane",
+            "x": 8,
+            "y": 6,
+            "sy": 2,
+            "xl": "Game",
+            "yl": "Points",
+            "pts": [
+              [
+                2,
+                10
+              ],
+              [
+                3,
+                12
+              ],
+              [
+                4,
+                8
+              ],
+              [
+                7,
+                2
+              ]
+            ],
+            "tab": {
+              "head": [
+                "Game",
+                "Points"
+              ],
+              "rows": [
+                [
+                  1,
+                  6
+                ],
+                [
+                  2,
+                  10
+                ],
+                [
+                  3,
+                  12
+                ],
+                [
+                  4,
+                  8
+                ],
+                [
+                  7,
+                  2
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The table shows the height of a plant after each week. One point of the graph is wrong. Where should it be?",
+          "answer": "(8, 60)",
+          "wrong": [
+            {
+              "option": "(8, 40)",
+              "text": "That is where the wrong point is now. Above 8 the point shows 40, but the table says 60."
+            },
+            {
+              "option": "(60, 8)",
+              "text": "The two numbers are switched: the first number goes right, the second goes up. Above 8 the point shows 40, but the table says 60."
+            },
+            {
+              "option": "(4, 30)",
+              "text": "This point is on the graph already, and it is right. Above 8 the point shows 40, but the table says 60."
+            }
+          ],
+          "right": "(8, 60). Above 8 the point shows 40, but the table says 60.",
+          "pic": {
+            "kind": "plane",
+            "x": 8,
+            "y": 6,
+            "sy": 10,
+            "xl": "Week",
+            "yl": "Centimeters",
+            "pts": [
+              [
+                2,
+                20
+              ],
+              [
+                4,
+                30
+              ],
+              [
+                6,
+                40
+              ],
+              [
+                7,
+                50
+              ],
+              [
+                8,
+                40
+              ]
+            ],
+            "tab": {
+              "head": [
+                "Week",
+                "Centimeters"
+              ],
+              "rows": [
+                [
+                  2,
+                  20
+                ],
+                [
+                  4,
+                  30
+                ],
+                [
+                  6,
+                  40
+                ],
+                [
+                  7,
+                  50
+                ],
+                [
+                  8,
+                  60
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The table shows the pages Tao reads each day. Use the graph to find the missing number.",
+          "answer": "18",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "The point is above that mark. The point above 8 is halfway from 16 to 20: 18."
+            },
+            {
+              "option": "20",
+              "text": "The point is below that mark. The point above 8 is halfway from 16 to 20: 18."
+            },
+            {
+              "option": "22",
+              "text": "That is one space too high. The point above 8 is halfway from 16 to 20: 18."
+            }
+          ],
+          "right": "18. The point above 8 is halfway from 16 to 20: 18.",
+          "shuffle": true,
+          "pic": {
+            "kind": "plane",
+            "x": 8,
+            "y": 6,
+            "sy": 4,
+            "xl": "Day",
+            "yl": "Pages",
+            "pts": [
+              [
+                1,
+                16
+              ],
+              [
+                4,
+                12
+              ],
+              [
+                5,
+                24
+              ],
+              [
+                6,
+                8
+              ],
+              [
+                8,
+                18
+              ]
+            ],
+            "tab": {
+              "head": [
+                "Day",
+                "Pages"
+              ],
+              "rows": [
+                [
+                  1,
+                  16
+                ],
+                [
+                  4,
+                  12
+                ],
+                [
+                  5,
+                  24
+                ],
+                [
+                  6,
+                  8
+                ],
+                [
+                  8,
+                  18
+                ]
+              ],
+              "ask": [
+                4,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The table shows the kilometers Ana rides each day. Each space of the y-axis stands for 10. How high does the point for day 8 go?",
+          "answer": "Halfway from 50 to 60",
+          "wrong": [
+            {
+              "option": "On the mark 60",
+              "text": "55 is less than 60. The table says 55, and half a space is 5."
+            },
+            {
+              "option": "On the mark 50",
+              "text": "55 is more than 50. The table says 55, and half a space is 5."
+            },
+            {
+              "option": "Halfway from 60 to 70",
+              "text": "That would be 65. The table says 55, and half a space is 5."
+            }
+          ],
+          "right": "Halfway from 50 to 60. The table says 55, and half a space is 5.",
+          "pic": {
+            "kind": "plane",
+            "x": 0,
+            "y": 0,
+            "bare": true,
+            "tab": {
+              "head": [
+                "Day",
+                "Kilometers"
+              ],
+              "rows": [
+                [
+                  1,
+                  40
+                ],
+                [
+                  2,
+                  50
+                ],
+                [
+                  5,
+                  30
+                ],
+                [
+                  6,
+                  10
+                ],
+                [
+                  8,
+                  55
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "From a table to a graph",
+        "text": "Each row of a table gives one ordered pair. The number from the first column goes first: go right to it. The number beside it goes second: go up to it. Draw a point, then take the next row. Look at the scale of the y-axis first. One space can stand for 2, 5, 10, or another number, so read the marks. A number between two marks goes between them: half a space stands for half of the scale. When you are done, count: a table with 5 rows needs 5 points. The greatest number tells how far the axis must go."
+      },
+      {
+        "heading": "Example",
+        "text": "A row with 12 and 250 is the point (12, 250). With 100 for each space, it is halfway from 200 to 300."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The table shows the miles Tao rides each day. Which ordered pair do you graph for day 1?",
+            "answer": "(1, 30)",
+            "wrong": [
+              {
+                "option": "(30, 1)",
+                "text": "The two numbers are switched: the first number goes right, the second goes up. Day 1 goes first, then the number beside it, 30."
+              },
+              {
+                "option": "(1, 15)",
+                "text": "That number belongs to day 4. Day 1 goes first, then the number beside it, 30."
+              },
+              {
+                "option": "(4, 30)",
+                "text": "That is day 4, not day 1. Day 1 goes first, then the number beside it, 30."
+              }
+            ],
+            "right": "(1, 30). Day 1 goes first, then the number beside it, 30.",
+            "pic": {
+              "kind": "plane",
+              "x": 0,
+              "y": 0,
+              "bare": true,
+              "tab": {
+                "head": [
+                  "Day",
+                  "Miles"
+                ],
+                "rows": [
+                  [
+                    1,
+                    30
+                  ],
+                  [
+                    4,
+                    15
+                  ],
+                  [
+                    6,
+                    20
+                  ],
+                  [
+                    7,
+                    5
+                  ],
+                  [
+                    8,
+                    10
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The table shows the visitors of a small museum each day. Which point shows day 6 on the graph?",
+            "answer": "Point D",
+            "wrong": [
+              {
+                "option": "Point A",
+                "text": "Point A is above 1: that is day 1. Go right to 6, then up to 20."
+              },
+              {
+                "option": "Point B",
+                "text": "Point B is above 6, but it shows 40, not 20. Go right to 6, then up to 20."
+              },
+              {
+                "option": "Point C",
+                "text": "Point C is above 4: that is day 4. Go right to 6, then up to 20."
+              }
+            ],
+            "right": "Point D. Go right to 6, then up to 20.",
+            "pic": {
+              "kind": "plane",
+              "x": 8,
+              "y": 6,
+              "sy": 10,
+              "xl": "Day",
+              "yl": "Visitors",
+              "pts": [
+                [
+                  1,
+                  40,
+                  "A"
+                ],
+                [
+                  6,
+                  40,
+                  "B"
+                ],
+                [
+                  4,
+                  20,
+                  "C"
+                ],
+                [
+                  6,
+                  20,
+                  "D"
+                ]
+              ],
+              "tab": {
+                "head": [
+                  "Day",
+                  "Visitors"
+                ],
+                "rows": [
+                  [
+                    1,
+                    40
+                  ],
+                  [
+                    2,
+                    60
+                  ],
+                  [
+                    4,
+                    30
+                  ],
+                  [
+                    5,
+                    50
+                  ],
+                  [
+                    6,
+                    20
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The table shows the visitors of a small museum each day. One of its points is missing on the graph. Which one?",
+            "answer": "(1, 2)",
+            "wrong": [
+              {
+                "option": "(3, 10)",
+                "text": "This point is on the graph already. The graph has no point above 1, and the table says 2 for day 1."
+              },
+              {
+                "option": "(2, 1)",
+                "text": "The two numbers are switched: the first number goes right, the second goes up. The graph has no point above 1, and the table says 2 for day 1."
+              },
+              {
+                "option": "(1, 10)",
+                "text": "The table has another number for day 1. The graph has no point above 1, and the table says 2 for day 1."
+              }
+            ],
+            "right": "(1, 2). The graph has no point above 1, and the table says 2 for day 1.",
+            "pic": {
+              "kind": "plane",
+              "x": 8,
+              "y": 6,
+              "sy": 2,
+              "xl": "Day",
+              "yl": "Visitors",
+              "pts": [
+                [
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  10
+                ],
+                [
+                  7,
+                  12
+                ],
+                [
+                  8,
+                  6
+                ]
+              ],
+              "tab": {
+                "head": [
+                  "Day",
+                  "Visitors"
+                ],
+                "rows": [
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    4
+                  ],
+                  [
+                    3,
+                    10
+                  ],
+                  [
+                    7,
+                    12
+                  ],
+                  [
+                    8,
+                    6
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The table shows the pages Kai reads each day. One point of the graph is wrong. Where should it be?",
+            "answer": "(1, 8)",
+            "wrong": [
+              {
+                "option": "(1, 10)",
+                "text": "That is where the wrong point is now. Above 1 the point shows 10, but the table says 8."
+              },
+              {
+                "option": "(8, 1)",
+                "text": "The two numbers are switched: the first number goes right, the second goes up. Above 1 the point shows 10, but the table says 8."
+              },
+              {
+                "option": "(2, 10)",
+                "text": "This point is on the graph already, and it is right. Above 1 the point shows 10, but the table says 8."
+              }
+            ],
+            "right": "(1, 8). Above 1 the point shows 10, but the table says 8.",
+            "pic": {
+              "kind": "plane",
+              "x": 8,
+              "y": 6,
+              "sy": 2,
+              "xl": "Day",
+              "yl": "Pages",
+              "pts": [
+                [
+                  1,
+                  10
+                ],
+                [
+                  2,
+                  10
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  6,
+                  12
+                ],
+                [
+                  8,
+                  2
+                ]
+              ],
+              "tab": {
+                "head": [
+                  "Day",
+                  "Pages"
+                ],
+                "rows": [
+                  [
+                    1,
+                    8
+                  ],
+                  [
+                    2,
+                    10
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    6,
+                    12
+                  ],
+                  [
+                    8,
+                    2
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The table shows the pages Lea reads each day. Use the graph to find the missing number.",
+            "answer": "14",
+            "wrong": [
+              {
+                "option": "12",
+                "text": "The point is above that mark. The point above 3 is halfway from 12 to 16: 14."
+              },
+              {
+                "option": "13",
+                "text": "Half a space is 2, not 1. The point above 3 is halfway from 12 to 16: 14."
+              },
+              {
+                "option": "16",
+                "text": "The point is below that mark. The point above 3 is halfway from 12 to 16: 14."
+              }
+            ],
+            "right": "14. The point above 3 is halfway from 12 to 16: 14.",
+            "shuffle": true,
+            "pic": {
+              "kind": "plane",
+              "x": 8,
+              "y": 6,
+              "sy": 4,
+              "xl": "Day",
+              "yl": "Pages",
+              "pts": [
+                [
+                  3,
+                  14
+                ],
+                [
+                  5,
+                  24
+                ],
+                [
+                  6,
+                  20
+                ],
+                [
+                  7,
+                  4
+                ],
+                [
+                  8,
+                  12
+                ]
+              ],
+              "tab": {
+                "head": [
+                  "Day",
+                  "Pages"
+                ],
+                "rows": [
+                  [
+                    3,
+                    14
+                  ],
+                  [
+                    5,
+                    24
+                  ],
+                  [
+                    6,
+                    20
+                  ],
+                  [
+                    7,
+                    4
+                  ],
+                  [
+                    8,
+                    12
+                  ]
+                ],
+                "ask": [
+                  0,
+                  1
+                ]
+              }
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The table shows the height of a plant after each week. The y-axis has 8 equal spaces. What is the least whole number each space can count, so that every point fits?",
+            "answer": "12",
+            "wrong": [
+              {
+                "option": "11",
+                "text": "8 spaces of 11 go up to 88 only. The greatest number is 91, and 8 × 12 = 96."
+              },
+              {
+                "option": "8",
+                "text": "That is the number of spaces. The greatest number is 91, and 8 × 12 = 96."
+              },
+              {
+                "option": "13",
+                "text": "13 fits too, but it is not the least. The greatest number is 91, and 8 × 12 = 96."
+              }
+            ],
+            "right": "12. The greatest number is 91, and 8 × 12 = 96.",
+            "shuffle": true,
+            "pic": {
+              "kind": "plane",
+              "x": 0,
+              "y": 0,
+              "bare": true,
+              "tab": {
+                "head": [
+                  "Week",
+                  "Inches"
+                ],
+                "rows": [
+                  [
+                    1,
+                    37
+                  ],
+                  [
+                    2,
+                    48
+                  ],
+                  [
+                    3,
+                    57
+                  ],
+                  [
+                    4,
+                    59
+                  ],
+                  [
+                    5,
+                    91
+                  ]
+                ]
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "id": "g5-5.4.1",
+  "number": "5.4.1",
+  "name": "Divide by 2-digit numbers using partial quotients",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Partial quotients",
+      "text": "Take away easy groups of the divisor again and again, then add how many groups you took. For 299 divided by 23: 10 groups of 23 are 230, and 69 is left. 3 groups of 23 are 69, and nothing is left. The quotient is 10 and 3 together, 13. A good first partial quotient is the greatest multiple of 10 that still fits. Go on until what is left is less than the divisor: that is the remainder."
+    },
+    {
+      "heading": "Example",
+      "text": "310 divided by 23: 10 groups, then 3 groups, and 11 is left: 13 R 11."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The first partial quotient of 2,310 ÷ 35 is 60. How much of 2,310 is left to divide?",
+          "answer": "210",
+          "wrong": [
+            {
+              "option": "175",
+              "text": "That takes away one group of 35 too many. 60 × 35 = 2,100, and 2,310 − 2,100 = 210."
+            },
+            {
+              "option": "2,100",
+              "text": "That is what 60 groups use, not what is left. 60 × 35 = 2,100, and 2,310 − 2,100 = 210."
+            },
+            {
+              "option": "2,250",
+              "text": "Subtract 60 groups of 35, not 60. 60 × 35 = 2,100, and 2,310 − 2,100 = 210."
+            }
+          ],
+          "right": "210. 60 × 35 = 2,100, and 2,310 − 2,100 = 210.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "1,792 ÷ 56: first 20 groups of 56, then 10 groups, then 2 groups use up all of 1,792. What is the quotient?",
+          "answer": "32",
+          "wrong": [
+            {
+              "option": "42",
+              "text": "The 10 groups were added twice. 20 + 10 + 2 = 32, and 32 × 56 = 1,792."
+            },
+            {
+              "option": "320",
+              "text": "That is one zero too many. 20 + 10 + 2 = 32, and 32 × 56 = 1,792."
+            },
+            {
+              "option": "40",
+              "text": "Add the partial quotients one by one. 20 + 10 + 2 = 32, and 32 × 56 = 1,792."
+            }
+          ],
+          "right": "32. 20 + 10 + 2 = 32, and 32 × 56 = 1,792.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The first partial quotient of 6,472 ÷ 85 is a multiple of 10. What is the greatest it can be?",
+          "answer": "70",
+          "wrong": [
+            {
+              "option": "60",
+              "text": "It works, but 85 × 70 = 5,950 works too and is greater. 85 × 70 = 5,950 fits in 6,472; 85 × 80 = 6,800 does not."
+            },
+            {
+              "option": "50",
+              "text": "It works, but a greater one works too. 85 × 70 = 5,950 fits in 6,472; 85 × 80 = 6,800 does not."
+            },
+            {
+              "option": "40",
+              "text": "That is 30 too little. 85 × 70 = 5,950 fits in 6,472; 85 × 80 = 6,800 does not."
+            }
+          ],
+          "right": "70. 85 × 70 = 5,950 fits in 6,472; 85 × 80 = 6,800 does not.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "To find 2,769 ÷ 71, Mei takes away 20 groups and has 1,349 left. What is the quotient?",
+          "answer": "39",
+          "wrong": [
+            {
+              "option": "390",
+              "text": "The digits are one place too far to the left. 1,349 ÷ 71 = 19, and 20 + 19 = 39."
+            },
+            {
+              "option": "49",
+              "text": "71 × 49 = 3,479, which is more than 2,769. 1,349 ÷ 71 = 19, and 20 + 19 = 39."
+            },
+            {
+              "option": "40",
+              "text": "71 × 40 = 2,840, which is more than 2,769. 1,349 ÷ 71 = 19, and 20 + 19 = 39."
+            }
+          ],
+          "right": "39. 1,349 ÷ 71 = 19, and 20 + 19 = 39.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam divides 1,697 by 31 with the partial quotients 50 and 1 and stops with 116 left. What is the right quotient with its remainder?",
+          "answer": "54 R 23",
+          "wrong": [
+            {
+              "option": "51 R 116",
+              "text": "116 is not less than 31, so more groups fit. 3 more groups of 31 fit in 116, and 23 is left. 31 × 54 = 1,674, and 1,697 − 1,674 = 23, so 1,697 ÷ 31 = 54 R 23."
+            },
+            {
+              "option": "55 R 23",
+              "text": "Only 3 more groups of 31 fit in 116. 3 more groups of 31 fit in 116, and 23 is left. 31 × 54 = 1,674, and 1,697 − 1,674 = 23, so 1,697 ÷ 31 = 54 R 23."
+            },
+            {
+              "option": "51 R 23",
+              "text": "The groups taken from the last 116 count too. 3 more groups of 31 fit in 116, and 23 is left. 31 × 54 = 1,674, and 1,697 − 1,674 = 23, so 1,697 ÷ 31 = 54 R 23."
+            }
+          ],
+          "right": "54 R 23. 3 more groups of 31 fit in 116, and 23 is left. 31 × 54 = 1,674, and 1,697 − 1,674 = 23, so 1,697 ÷ 31 = 54 R 23."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Use partial quotients to find 5,441 ÷ 92. What is the quotient with its remainder?",
+          "answer": "59 R 13",
+          "wrong": [
+            {
+              "option": "58 R 105",
+              "text": "The remainder 105 is not less than 92: one more group fits. 92 × 59 = 5,428, and 5,441 − 5,428 = 13, so 5,441 ÷ 92 = 59 R 13."
+            },
+            {
+              "option": "13 R 59",
+              "text": "The quotient and the remainder are switched. 92 × 59 = 5,428, and 5,441 − 5,428 = 13, so 5,441 ÷ 92 = 59 R 13."
+            },
+            {
+              "option": "590 R 13",
+              "text": "The digits of the quotient are one place too far to the left. 92 × 59 = 5,428, and 5,441 − 5,428 = 13, so 5,441 ÷ 92 = 59 R 13."
+            }
+          ],
+          "right": "59 R 13. 92 × 59 = 5,428, and 5,441 − 5,428 = 13, so 5,441 ÷ 92 = 59 R 13."
+        }
+      ]
+    }
+  ]
+}

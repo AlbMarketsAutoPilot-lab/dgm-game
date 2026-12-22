@@ -1,0 +1,155 @@
+{
+  "id": "g5-11.2.3",
+  "number": "11.2.3",
+  "name": "Volume of rectangular prisms made of unit cubes: word problems",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Stories with cubes",
+      "text": "Things of the same cube shape are packed in rows and layers. First find one layer: the rows times the number in each row. Then multiply by the number of layers. If you know all the cubes and the base, divide by one layer to find how many layers there are. Cubes that are left over do not make a full layer. When some layers are used, count the layers that stay. Read the end of the story again: does it ask for the cubes used, the cubes left, or the layers?"
+    },
+    {
+      "heading": "Example",
+      "text": "A crate has 20 layers, and each layer has 10 rows of 15 cubes. One layer has 150 cubes, so the crate has 3,000."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sam packs wooden blocks of the same size: 4 rows of 12 in each layer, and 8 layers. How many wooden blocks are there in all?",
+          "answer": "384",
+          "wrong": [
+            {
+              "option": "48",
+              "text": "That is one layer only. One layer has 4 × 12 = 48; 8 layers have 48 × 8 = 384."
+            },
+            {
+              "option": "432",
+              "text": "That is one layer too many. One layer has 4 × 12 = 48; 8 layers have 48 × 8 = 384."
+            },
+            {
+              "option": "394",
+              "text": "That is 10 too much. One layer has 4 × 12 = 48; 8 layers have 48 × 8 = 384."
+            }
+          ],
+          "right": "384. One layer has 4 × 12 = 48; 8 layers have 48 × 8 = 384.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Kai builds a solid block of unit cubes 11 cubes long, 4 cubes wide, and 7 cubes tall. How many cubes does Kai use?",
+          "answer": "308",
+          "wrong": [
+            {
+              "option": "22",
+              "text": "That adds the three edges; multiply them. 11 × 4 = 44 cubes in one layer, and 44 × 7 = 308 in all."
+            },
+            {
+              "option": "352",
+              "text": "That is one layer too many. 11 × 4 = 44 cubes in one layer, and 44 × 7 = 308 in all."
+            },
+            {
+              "option": "318",
+              "text": "That is 10 too much. 11 × 4 = 44 cubes in one layer, and 44 × 7 = 308 in all."
+            }
+          ],
+          "right": "308. 11 × 4 = 44 cubes in one layer, and 44 × 7 = 308 in all.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai uses all of 672 unit cubes to build a solid prism 12 cubes long and 7 cubes wide. How many cubes tall is it?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "That uses only 12 × 7 × 7 = 588 cubes. One layer has 12 × 7 = 84 cubes: 672 ÷ 84 = 8."
+            },
+            {
+              "option": "6",
+              "text": "That is 2 too little. One layer has 12 × 7 = 84 cubes: 672 ÷ 84 = 8."
+            },
+            {
+              "option": "5",
+              "text": "That is 3 too little. One layer has 12 × 7 = 84 cubes: 672 ÷ 84 = 8."
+            }
+          ],
+          "right": "8. One layer has 12 × 7 = 84 cubes: 672 ÷ 84 = 8.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Lea has 528 unit cubes and builds a solid prism 8 cubes long, 7 cubes wide, and 9 cubes tall. How many cubes are left over?",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "17",
+              "text": "Work out the prism again: 8 × 7 × 9 = 504. The prism takes 8 × 7 × 9 = 504 cubes: 528 − 504 = 24."
+            },
+            {
+              "option": "23",
+              "text": "That is 1 too little. The prism takes 8 × 7 × 9 = 504 cubes: 528 − 504 = 24."
+            },
+            {
+              "option": "22",
+              "text": "That is 2 too little. The prism takes 8 × 7 × 9 = 504 cubes: 528 − 504 = 24."
+            }
+          ],
+          "right": "24. The prism takes 8 × 7 × 9 = 504 cubes: 528 − 504 = 24.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A crate has 9 layers of toy blocks, 12 by 4 in each layer. 2 full layers and 16 more toy blocks are used. How many toy blocks are left?",
+          "answer": "320",
+          "wrong": [
+            {
+              "option": "336",
+              "text": "That leaves out the 16 more. 9 − 2 = 7 layers stay: 48 × 7 = 336. 336 − 16 = 320."
+            },
+            {
+              "option": "414",
+              "text": "That takes away 2 toy blocks, not 2 layers. 9 − 2 = 7 layers stay: 48 × 7 = 336. 336 − 16 = 320."
+            },
+            {
+              "option": "352",
+              "text": "That adds the 16 more; take them away. 9 − 2 = 7 layers stay: 48 × 7 = 336. 336 − 16 = 320."
+            }
+          ],
+          "right": "320. 9 − 2 = 7 layers stay: 48 × 7 = 336. 336 − 16 = 320.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea has 169 unit cubes and builds a solid prism with a base 5 cubes long and 7 cubes wide. How many full layers can it have at most?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "There are cubes for one more layer: 35 × 4 = 140. One layer has 5 × 7 = 35 cubes. 169 ÷ 35 is 4 with 29 left over."
+            },
+            {
+              "option": "2",
+              "text": "That is 2 too little. One layer has 5 × 7 = 35 cubes. 169 ÷ 35 is 4 with 29 left over."
+            },
+            {
+              "option": "5",
+              "text": "That needs 35 × 5 = 175 cubes. One layer has 5 × 7 = 35 cubes. 169 ÷ 35 is 4 with 29 left over."
+            }
+          ],
+          "right": "4. One layer has 5 × 7 = 35 cubes. 169 ÷ 35 is 4 with 29 left over.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

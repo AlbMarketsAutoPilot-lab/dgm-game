@@ -1,0 +1,149 @@
+{
+  "id": "g5-4.6.3",
+  "number": "4.6.3",
+  "name": "Multiply two decimals: products up to hundredths",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two decimals",
+      "text": "Multiply as if there were no points, then give the product as many decimal places as the factors have in all. For 6.3 times 8.6, 63 times 86 is 5,418, and the factors have 2 places: 54.18. Every part counts: 6 times 8 and 0.3 times 0.6 are not enough, because 6 times 0.6 and 0.3 times 8 are missing. Estimate to check: 6 times 9 is 54. To compare products, find each one."
+    },
+    {
+      "heading": "Example",
+      "text": "0.7 times 5.4: 7 times 54 is 378, so 3.78."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 2.2 × 3.2?",
+          "answer": "7.04",
+          "wrong": [
+            {
+              "option": "6.04",
+              "text": "That multiplies the wholes and the decimal parts only: the cross parts are missing. 22 × 32 = 704, and the factors have 2 decimal places in all: 2.2 × 3.2 = 7.04."
+            },
+            {
+              "option": "0.704",
+              "text": "The decimal point is one place too far to the left. 22 × 32 = 704, and the factors have 2 decimal places in all: 2.2 × 3.2 = 7.04."
+            },
+            {
+              "option": "70.4",
+              "text": "The decimal point is one place too far to the right. 22 × 32 = 704, and the factors have 2 decimal places in all: 2.2 × 3.2 = 7.04."
+            }
+          ],
+          "right": "7.04. 22 × 32 = 704, and the factors have 2 decimal places in all: 2.2 × 3.2 = 7.04."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Multiply: 0.6 × 2.8. What is the product?",
+          "answer": "1.68",
+          "wrong": [
+            {
+              "option": "0.48",
+              "text": "That multiplies the wholes and the decimal parts only: the cross parts are missing. 6 × 28 = 168, and the factors have 2 decimal places in all: 0.6 × 2.8 = 1.68."
+            },
+            {
+              "option": "0.168",
+              "text": "The decimal point is one place too far to the left. 6 × 28 = 168, and the factors have 2 decimal places in all: 0.6 × 2.8 = 1.68."
+            },
+            {
+              "option": "1.67",
+              "text": "That is 0.01 too little. 6 × 28 = 168, and the factors have 2 decimal places in all: 0.6 × 2.8 = 1.68."
+            }
+          ],
+          "right": "1.68. 6 × 28 = 168, and the factors have 2 decimal places in all: 0.6 × 2.8 = 1.68."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Multiply: 33.2 × 7.3. What is the product?",
+          "answer": "242.36",
+          "wrong": [
+            {
+              "option": "231.06",
+              "text": "That multiplies the wholes and the decimal parts only: the cross parts are missing. 332 × 73 = 24,236, and the factors have 2 decimal places in all: 33.2 × 7.3 = 242.36."
+            },
+            {
+              "option": "24.236",
+              "text": "The decimal point is one place too far to the left. 332 × 73 = 24,236, and the factors have 2 decimal places in all: 33.2 × 7.3 = 242.36."
+            },
+            {
+              "option": "2,423.6",
+              "text": "The decimal point is one place too far to the right. 332 × 73 = 24,236, and the factors have 2 decimal places in all: 33.2 × 7.3 = 242.36."
+            }
+          ],
+          "right": "242.36. 332 × 73 = 24,236, and the factors have 2 decimal places in all: 33.2 × 7.3 = 242.36."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which is the product of 1.8 × 9.7? Estimate first.",
+          "answer": "17.46",
+          "wrong": [
+            {
+              "option": "1.746",
+              "text": "That is about 10 times too small: the estimate is 20. 1.8 × 9.7 is about 2 × 10 = 20, and 17.46 is close to it."
+            },
+            {
+              "option": "0.1746",
+              "text": "That is about 100 times too small: the estimate is 20. 1.8 × 9.7 is about 2 × 10 = 20, and 17.46 is close to it."
+            },
+            {
+              "option": "174.6",
+              "text": "That is about 10 times too great: the estimate is 20. 1.8 × 9.7 is about 2 × 10 = 20, and 17.46 is close to it."
+            }
+          ],
+          "right": "17.46. 1.8 × 9.7 is about 2 × 10 = 20, and 17.46 is close to it."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana worked out 8.3 × 9.9 and got 82.17. Which is true?",
+          "answer": "It is right",
+          "wrong": [
+            {
+              "option": "The product needs two decimal places",
+              "text": "That mistake would give 821.7. 83 × 99 = 8,217, and the factors have 2 decimal places in all: 8.3 × 9.9 = 82.17."
+            },
+            {
+              "option": "The cross parts were left out",
+              "text": "That mistake would give 72.27. 83 × 99 = 8,217, and the factors have 2 decimal places in all: 8.3 × 9.9 = 82.17."
+            },
+            {
+              "option": "The factors were added",
+              "text": "That mistake would give 18.2. 83 × 99 = 8,217, and the factors have 2 decimal places in all: 8.3 × 9.9 = 82.17."
+            }
+          ],
+          "right": "It is right. 83 × 99 = 8,217, and the factors have 2 decimal places in all: 8.3 × 9.9 = 82.17."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which product is the greatest?",
+          "answer": "4.2 × 4.4",
+          "wrong": [
+            {
+              "option": "4.4 × 3.7",
+              "text": "4.4 × 3.7 = 16.28. 4.2 × 4.4 = 18.48, the greatest of the four."
+            },
+            {
+              "option": "1.7 × 3.5",
+              "text": "1.7 × 3.5 = 5.95. 4.2 × 4.4 = 18.48, the greatest of the four."
+            },
+            {
+              "option": "3.6 × 4.7",
+              "text": "3.6 × 4.7 = 16.92. 4.2 × 4.4 = 18.48, the greatest of the four."
+            }
+          ],
+          "right": "4.2 × 4.4. 4.2 × 4.4 = 18.48, the greatest of the four."
+        }
+      ]
+    }
+  ]
+}

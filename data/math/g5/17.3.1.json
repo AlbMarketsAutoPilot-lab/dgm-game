@@ -1,0 +1,229 @@
+{
+  "id": "g5-17.3.1",
+  "number": "17.3.1",
+  "name": "Points on a coordinate plane",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Four quadrants",
+      "text": "The two axes go on past 0, so they cut the plane into four quadrants. The first number of an ordered pair tells how far to go right, or left if it is negative. The second tells how far to go up, or down if it is negative. Quadrant I is at the top right. Then count on against the clock: II is at the top left, III at the bottom left, and IV at the bottom right. A point can also lie between the grid lines, at a decimal. If an axis is a mirror, only one number changes its sign. Two points on different sides of an axis: add their distances from it."
+    },
+    {
+      "heading": "Example",
+      "text": "The point (−50, 45) is 50 left and 45 up, in Quadrant II."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which ordered pair names point A?",
+          "answer": "(−4, −2)",
+          "wrong": [
+            {
+              "option": "(−2, −4)",
+              "text": "The numbers are switched: the first one goes left or right. 4 units left and 2 down from (0, 0)."
+            },
+            {
+              "option": "(−4, 2)",
+              "text": "Point A is below the x-axis. 4 units left and 2 down from (0, 0)."
+            },
+            {
+              "option": "(4, −2)",
+              "text": "Point A is left of the y-axis. 4 units left and 2 down from (0, 0)."
+            }
+          ],
+          "right": "(−4, −2). 4 units left and 2 down from (0, 0).",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [
+              [
+                -4,
+                -2,
+                "A"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which point has the coordinates (−2, 1)?",
+          "answer": "Point A",
+          "wrong": [
+            {
+              "option": "Point B",
+              "text": "That point is at (2, 1). 2 units left and 1 up from (0, 0)."
+            },
+            {
+              "option": "Point C",
+              "text": "That point is at (−2, −1). 2 units left and 1 up from (0, 0)."
+            },
+            {
+              "option": "Point D",
+              "text": "That point is at (2, −1). 2 units left and 1 up from (0, 0)."
+            }
+          ],
+          "right": "Point A. 2 units left and 1 up from (0, 0).",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [
+              [
+                -2,
+                1,
+                "A"
+              ],
+              [
+                2,
+                1,
+                "B"
+              ],
+              [
+                -2,
+                -1,
+                "C"
+              ],
+              [
+                2,
+                -1,
+                "D"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "You graph (−3, −7). In which quadrant does it lie?",
+          "answer": "Quadrant III",
+          "wrong": [
+            {
+              "option": "Quadrant I",
+              "text": "In Quadrant I, both numbers are positive. Go left, then down: both numbers are negative."
+            },
+            {
+              "option": "Quadrant II",
+              "text": "In Quadrant II, the first is negative, the second positive. Go left, then down: both numbers are negative."
+            },
+            {
+              "option": "Quadrant IV",
+              "text": "In Quadrant IV, the first is positive, the second negative. Go left, then down: both numbers are negative."
+            }
+          ],
+          "right": "Quadrant III. Go left, then down: both numbers are negative."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which ordered pair with a decimal names point A?",
+          "answer": "(−1.5, 1.5)",
+          "wrong": [
+            {
+              "option": "(−2.5, 2.5)",
+              "text": "It is half a space past a line, not one and a half. 1.5 units left and 1.5 up from (0, 0)."
+            },
+            {
+              "option": "(1.5, −1.5)",
+              "text": "The numbers are switched. 1.5 units left and 1.5 up from (0, 0)."
+            },
+            {
+              "option": "(1.5, 1.5)",
+              "text": "Point A is left of the y-axis. 1.5 units left and 1.5 up from (0, 0)."
+            }
+          ],
+          "right": "(−1.5, 1.5). 1.5 units left and 1.5 up from (0, 0).",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [
+              [
+                -1.5,
+                1.5,
+                "A"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Point A is reflected over the y-axis, as in a mirror. Where is its image?",
+          "answer": "(4, −2)",
+          "wrong": [
+            {
+              "option": "(−4, 2)",
+              "text": "That is reflected over the x-axis. Over the y-axis, only the first number changes its sign."
+            },
+            {
+              "option": "(4, 2)",
+              "text": "Only one of the numbers changes its sign. Over the y-axis, only the first number changes its sign."
+            },
+            {
+              "option": "(−4, −2)",
+              "text": "That is point A itself. Over the y-axis, only the first number changes its sign."
+            }
+          ],
+          "right": "(4, −2). Over the y-axis, only the first number changes its sign.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [
+              [
+                -4,
+                -2,
+                "A"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is the distance from A to B, in units?",
+          "answer": "5.5",
+          "wrong": [
+            {
+              "option": "3.5",
+              "text": "The points are on different sides of an axis: add the two distances. It is 4.5 from −4.5 to 0 and 1 from 0 to 1: 4.5 + 1 = 5.5."
+            },
+            {
+              "option": "6.5",
+              "text": "Count the spaces, not the lines. It is 4.5 from −4.5 to 0 and 1 from 0 to 1: 4.5 + 1 = 5.5."
+            },
+            {
+              "option": "1",
+              "text": "That is only from the axis to one of the points. It is 4.5 from −4.5 to 0 and 1 from 0 to 1: 4.5 + 1 = 5.5."
+            }
+          ],
+          "right": "5.5. It is 4.5 from −4.5 to 0 and 1 from 0 to 1: 4.5 + 1 = 5.5.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [
+              [
+                -4.5,
+                1,
+                "A"
+              ],
+              [
+                1,
+                1,
+                "B"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

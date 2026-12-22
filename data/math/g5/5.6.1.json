@@ -1,0 +1,152 @@
+{
+  "id": "g5-5.6.1",
+  "number": "5.6.1",
+  "name": "Divide 4-digit numbers by 2-digit numbers",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Greater dividends",
+      "text": "Find where the quotient starts. For 1,342 divided by 11, 13 hundreds can be shared among 11 groups, so it starts in the hundreds place: 1 hundred each, and 2 hundreds are left. Trade them: 24 tens give 2 tens each, and 2 tens are left. 22 ones give 2 each: 122. If a place gets nothing, write a 0: 1,133 divided by 11 is 103. When the divisor is missing, divide the dividend by the quotient. The remainder is less than the divisor."
+    },
+    {
+      "heading": "Example",
+      "text": "1,140 divided by 11: 103 groups use 1,133, so 103 R 7."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "In 7,914 ÷ 84, where does the first digit of the quotient go?",
+          "answer": "In the tens place",
+          "wrong": [
+            {
+              "option": "In the ones place",
+              "text": "84 already goes into 791 tens. 79 hundreds are fewer than 84, but 791 tens are enough, so the quotient starts in the tens place."
+            },
+            {
+              "option": "In the hundreds place",
+              "text": "79 hundreds are fewer than 84, so no group gets a hundred. 79 hundreds are fewer than 84, but 791 tens are enough, so the quotient starts in the tens place."
+            },
+            {
+              "option": "In the thousands place",
+              "text": "The first digits of 7,914 cannot be shared among 84 groups. 79 hundreds are fewer than 84, but 791 tens are enough, so the quotient starts in the tens place."
+            }
+          ],
+          "right": "In the tens place. 79 hundreds are fewer than 84, but 791 tens are enough, so the quotient starts in the tens place."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Divide 5,325 by 71. What is the quotient?",
+          "answer": "75",
+          "wrong": [
+            {
+              "option": "750",
+              "text": "The digits are one place too far to the left. 71 × 75 = 5,325, so 5,325 ÷ 71 = 75."
+            },
+            {
+              "option": "85",
+              "text": "71 × 85 = 6,035, which is more than 5,325. 71 × 75 = 5,325, so 5,325 ÷ 71 = 75."
+            },
+            {
+              "option": "76",
+              "text": "71 × 76 = 5,396, which is more than 5,325. 71 × 75 = 5,325, so 5,325 ÷ 71 = 75."
+            }
+          ],
+          "right": "75. 71 × 75 = 5,325, so 5,325 ÷ 71 = 75.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Divide 5,126 by 53. What is the quotient with its remainder?",
+          "answer": "96 R 38",
+          "wrong": [
+            {
+              "option": "97 R 15",
+              "text": "53 × 97 = 5,141, which is more than 5,126. 53 × 96 = 5,088, and 5,126 − 5,088 = 38, so 5,126 ÷ 53 = 96 R 38."
+            },
+            {
+              "option": "38 R 96",
+              "text": "The quotient and the remainder are switched. 53 × 96 = 5,088, and 5,126 − 5,088 = 38, so 5,126 ÷ 53 = 96 R 38."
+            },
+            {
+              "option": "95 R 91",
+              "text": "The remainder 91 is not less than 53: one more group fits. 53 × 96 = 5,088, and 5,126 − 5,088 = 38, so 5,126 ÷ 53 = 96 R 38."
+            }
+          ],
+          "right": "96 R 38. 53 × 96 = 5,088, and 5,126 − 5,088 = 38, so 5,126 ÷ 53 = 96 R 38."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Think about each place: what is 1,284 ÷ 12?",
+          "answer": "107",
+          "wrong": [
+            {
+              "option": "17",
+              "text": "The quotient needs a 0 in the tens place. 12 × 107 = 1,284, so 1,284 ÷ 12 = 107."
+            },
+            {
+              "option": "170",
+              "text": "The 0 goes in the tens place, not in the ones place. 12 × 107 = 1,284, so 1,284 ÷ 12 = 107."
+            },
+            {
+              "option": "1,007",
+              "text": "There is one 0 too many. 12 × 107 = 1,284, so 1,284 ÷ 12 = 107."
+            }
+          ],
+          "right": "107. 12 × 107 = 1,284, so 1,284 ÷ 12 = 107.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "1,995 ÷ ___ = 57. What is the missing divisor?",
+          "answer": "35",
+          "wrong": [
+            {
+              "option": "45",
+              "text": "45 × 57 = 2,565, not 1,995. 1,995 ÷ 57 = 35, so 1,995 ÷ 35 = 57."
+            },
+            {
+              "option": "36",
+              "text": "36 × 57 = 2,052, not 1,995. 1,995 ÷ 57 = 35, so 1,995 ÷ 35 = 57."
+            },
+            {
+              "option": "350",
+              "text": "That is one zero too many. 1,995 ÷ 57 = 35, so 1,995 ÷ 35 = 57."
+            }
+          ],
+          "right": "35. 1,995 ÷ 57 = 35, so 1,995 ÷ 35 = 57.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is 6,037 ÷ 35? Write the remainder too.",
+          "answer": "172 R 17",
+          "wrong": [
+            {
+              "option": "1,720 R 17",
+              "text": "The digits of the quotient are one place too far to the left. 35 × 172 = 6,020, and 6,037 − 6,020 = 17, so 6,037 ÷ 35 = 172 R 17."
+            },
+            {
+              "option": "17 R 172",
+              "text": "The quotient and the remainder are switched. 35 × 172 = 6,020, and 6,037 − 6,020 = 17, so 6,037 ÷ 35 = 172 R 17."
+            },
+            {
+              "option": "173 R 18",
+              "text": "35 × 173 = 6,055, which is more than 6,037. 35 × 172 = 6,020, and 6,037 − 6,020 = 17, so 6,037 ÷ 35 = 172 R 17."
+            }
+          ],
+          "right": "172 R 17. 35 × 172 = 6,020, and 6,037 − 6,020 = 17, so 6,037 ÷ 35 = 172 R 17."
+        }
+      ]
+    }
+  ]
+}

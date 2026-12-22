@@ -1,0 +1,223 @@
+{
+  "id": "g5-5.3.1",
+  "number": "5.3.1",
+  "name": "Divide by 2-digit numbers using models",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Division on an area model",
+      "text": "In a division model the divisor is at the side, the parts of the dividend are inside and the quotient is on top. For 208 divided by 16, 10 groups of 16 are 160, and 3 more groups are 48. The parts 160 and 48 make 208, so the quotient is 10 and 3 together, 13. A number on top is the part below it divided by the side. Split the dividend, never the divisor. If the parts make less than the dividend, what is missing is the remainder."
+    },
+    {
+      "heading": "Example",
+      "text": "215 divided by 16: the parts use 208, and 7 is left: 13 R 7."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Part of the top is missing in this model of 2,052 ÷ 54. What number goes there?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "300",
+              "text": "That is one zero too many. The part below it is 1,620, and 1,620 ÷ 54 = 30."
+            },
+            {
+              "option": "40",
+              "text": "54 × 40 = 2,160, not 1,620. The part below it is 1,620, and 1,620 ÷ 54 = 30."
+            },
+            {
+              "option": "38",
+              "text": "That is the whole quotient. The part below it is 1,620, and 1,620 ÷ 54 = 30."
+            }
+          ],
+          "right": "30. The part below it is 1,620, and 1,620 ÷ 54 = 30.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              30,
+              8
+            ],
+            "side": 54,
+            "show": [
+              1620,
+              432
+            ],
+            "wide": true,
+            "askTop": 0
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "One part is missing inside this model of 1,472 ÷ 32. What number goes there?",
+          "answer": "1,280",
+          "wrong": [
+            {
+              "option": "72",
+              "text": "Multiply the top by the side; do not add. 32 × 40 = 1,280; the parts 1,280 and 192 make 1,472."
+            },
+            {
+              "option": "1,248",
+              "text": "That is one group of 32 too few. 32 × 40 = 1,280; the parts 1,280 and 192 make 1,472."
+            },
+            {
+              "option": "1,270",
+              "text": "That is 10 too little. 32 × 40 = 1,280; the parts 1,280 and 192 make 1,472."
+            }
+          ],
+          "right": "1,280. 32 × 40 = 1,280; the parts 1,280 and 192 make 1,472.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              40,
+              6
+            ],
+            "side": 32,
+            "show": [
+              null,
+              192
+            ],
+            "wide": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The model shows 5,363 ÷ 31 with one number missing on top. What is the whole quotient?",
+          "answer": "173",
+          "wrong": [
+            {
+              "option": "73",
+              "text": "The missing number belongs to the quotient too. 31 × 100 = 3,100, 31 × 70 = 2,170, 31 × 3 = 93: the parts make 5,363, and the tops make 173."
+            },
+            {
+              "option": "1,730",
+              "text": "That is one zero too many. 31 × 100 = 3,100, 31 × 70 = 2,170, 31 × 3 = 93: the parts make 5,363, and the tops make 173."
+            },
+            {
+              "option": "183",
+              "text": "31 × 183 is more than 5,363. 31 × 100 = 3,100, 31 × 70 = 2,170, 31 × 3 = 93: the parts make 5,363, and the tops make 173."
+            }
+          ],
+          "right": "173. 31 × 100 = 3,100, 31 × 70 = 2,170, 31 × 3 = 93: the parts make 5,363, and the tops make 173.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              100,
+              70,
+              3
+            ],
+            "side": 31,
+            "show": [
+              3100,
+              2170,
+              93
+            ],
+            "wide": true,
+            "askTop": 0
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which is equal to 748 ÷ 34?",
+          "answer": "(680 ÷ 34) + (68 ÷ 34)",
+          "wrong": [
+            {
+              "option": "(748 ÷ 34) + (68 ÷ 34)",
+              "text": "The first part is already all of 748. 680 + 68 = 748, and both parts divide by 34: 20 + 2 = 22."
+            },
+            {
+              "option": "(748 ÷ 30) + (748 ÷ 4)",
+              "text": "Split the dividend, never the divisor. 680 + 68 = 748, and both parts divide by 34: 20 + 2 = 22."
+            },
+            {
+              "option": "(680 ÷ 34) + (680 ÷ 34)",
+              "text": "680 and 680 do not make 748. 680 + 68 = 748, and both parts divide by 34: 20 + 2 = 22."
+            }
+          ],
+          "right": "(680 ÷ 34) + (68 ÷ 34). 680 + 68 = 748, and both parts divide by 34: 20 + 2 = 22."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What number is missing at the side of this division model?",
+          "answer": "46",
+          "wrong": [
+            {
+              "option": "56",
+              "text": "20 × 56 = 1,120, not 920. 920 ÷ 20 = 46, and 7 × 46 = 322. The model shows 1,242 ÷ 46 = 27."
+            },
+            {
+              "option": "460",
+              "text": "That is one zero too many. 920 ÷ 20 = 46, and 7 × 46 = 322. The model shows 1,242 ÷ 46 = 27."
+            },
+            {
+              "option": "47",
+              "text": "That is 1 too much. 920 ÷ 20 = 46, and 7 × 46 = 322. The model shows 1,242 ÷ 46 = 27."
+            }
+          ],
+          "right": "46. 920 ÷ 20 = 46, and 7 × 46 = 322. The model shows 1,242 ÷ 46 = 27.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              20,
+              7
+            ],
+            "side": 46,
+            "show": [
+              920,
+              322
+            ],
+            "wide": true,
+            "askSide": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "1,037 is divided by 12. The model shows the part of 1,037 that is used up. What is the quotient with its remainder?",
+          "answer": "86 R 5",
+          "wrong": [
+            {
+              "option": "87 R 5",
+              "text": "The remainder does not add a group: it is less than 12. The parts make 960 + 72 = 1,032. 1,037 − 1,032 = 5 is left."
+            },
+            {
+              "option": "86 R 17",
+              "text": "The remainder must be less than 12. The parts make 960 + 72 = 1,032. 1,037 − 1,032 = 5 is left."
+            },
+            {
+              "option": "80 R 5",
+              "text": "Add every number on top. The parts make 960 + 72 = 1,032. 1,037 − 1,032 = 5 is left."
+            }
+          ],
+          "right": "86 R 5. The parts make 960 + 72 = 1,032. 1,037 − 1,032 = 5 is left.",
+          "pic": {
+            "kind": "amodel",
+            "top": [
+              80,
+              6
+            ],
+            "side": 12,
+            "show": [
+              960,
+              72
+            ],
+            "wide": true
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "id": "g5-8.2.1",
+  "number": "8.2.1",
+  "name": "Multiply fractions by whole numbers using arrays",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "A fraction of an array",
+      "text": "The denominator tells you into how many equal parts all the counters are shared. The numerator tells you how many of these parts you take. In an array with 11 equal rows, one row is 1/11 of the counters, and 4 rows are 4/11 of them. So first find one part by dividing, then multiply by the numerator. What is not colored is the rest: 7/11. If you see only 4/11 of an array, share these counters into 4 rows; 11 such rows are the whole array."
+    },
+    {
+      "heading": "Example",
+      "text": "132 counters in 11 rows: one row has 12, so 5/11 of them are 60."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The array has 40 counters in 4 equal rows. The blue part is 3/4 of them. What is 3/4 × 40?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "120",
+              "text": "That multiplies by 3 but does not divide by 4. 40 counters in 4 equal rows are 10 in each row. 3 rows are 3 × 10 = 30."
+            },
+            {
+              "option": "37",
+              "text": "That takes 3 away. 40 counters in 4 equal rows are 10 in each row. 3 rows are 3 × 10 = 30."
+            },
+            {
+              "option": "31",
+              "text": "That is 1 too much. 40 counters in 4 equal rows are 10 in each row. 3 rows are 3 × 10 = 30."
+            }
+          ],
+          "right": "30. 40 counters in 4 equal rows are 10 in each row. 3 rows are 3 × 10 = 30.",
+          "shuffle": true,
+          "pic": {
+            "kind": "farr",
+            "rows": 4,
+            "cols": 10,
+            "on": 3
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Tao wants to color 2/3 of the counters blue and starts with 1/3 of them. How many counters is that?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "That is the number of rows. 1/3 of the counters is one of the 3 equal rows: 30 ÷ 3 = 10."
+            },
+            {
+              "option": "20",
+              "text": "That is already 2/3. 1/3 of the counters is one of the 3 equal rows: 30 ÷ 3 = 10."
+            },
+            {
+              "option": "27",
+              "text": "That takes 3 away. 1/3 of the counters is one of the 3 equal rows: 30 ÷ 3 = 10."
+            }
+          ],
+          "right": "10. 1/3 of the counters is one of the 3 equal rows: 30 ÷ 3 = 10.",
+          "shuffle": true,
+          "pic": {
+            "kind": "farr",
+            "rows": 3,
+            "cols": 10,
+            "on": 0
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The array has equal rows. Which multiplication gives the number of blue counters?",
+          "answer": "2/3 × 30",
+          "wrong": [
+            {
+              "option": "2/4 × 30",
+              "text": "There are 3 rows, not 4. 2 of the 3 equal rows are blue, so it is 2/3 of all 30 counters: 20."
+            },
+            {
+              "option": "1/3 × 30",
+              "text": "That gives one row only. 2 of the 3 equal rows are blue, so it is 2/3 of all 30 counters: 20."
+            },
+            {
+              "option": "2/3 × 10",
+              "text": "That takes 2/3 of one row, not of all the counters. 2 of the 3 equal rows are blue, so it is 2/3 of all 30 counters: 20."
+            }
+          ],
+          "right": "2/3 × 30. 2 of the 3 equal rows are blue, so it is 2/3 of all 30 counters: 20.",
+          "pic": {
+            "kind": "farr",
+            "rows": 3,
+            "cols": 10,
+            "on": 2
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The number of white counters is ___ × 24. Which fraction of all the counters is white?",
+          "answer": "1/6",
+          "wrong": [
+            {
+              "option": "1/4",
+              "text": "That counts the columns, not the rows. 1 of the 6 equal rows is white: 1/6 × 24 = 4."
+            },
+            {
+              "option": "5/6",
+              "text": "That is the blue part. 1 of the 6 equal rows is white: 1/6 × 24 = 4."
+            },
+            {
+              "option": "1/5",
+              "text": "That compares white with blue, not with all the counters. 1 of the 6 equal rows is white: 1/6 × 24 = 4."
+            }
+          ],
+          "right": "1/6. 1 of the 6 equal rows is white: 1/6 × 24 = 4.",
+          "pic": {
+            "kind": "farr",
+            "rows": 6,
+            "cols": 4,
+            "on": 5
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The blue counters are 1/6 of 48. How many more must be colored to make 1/3 of 48?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "That is all of 1/3 × 48. 1/3 × 48 = 16 and 1/6 × 48 = 8. 16 − 8 = 8."
+            },
+            {
+              "option": "32",
+              "text": "Those counters stay white. 1/3 × 48 = 16 and 1/6 × 48 = 8. 16 − 8 = 8."
+            },
+            {
+              "option": "40",
+              "text": "That colors all the counters. 1/3 × 48 = 16 and 1/6 × 48 = 8. 16 − 8 = 8."
+            }
+          ],
+          "right": "8. 1/3 × 48 = 16 and 1/6 × 48 = 8. 16 − 8 = 8.",
+          "shuffle": true,
+          "pic": {
+            "kind": "farr",
+            "rows": 6,
+            "cols": 8,
+            "on": 1
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "You see 3/4 of the counters of an array. How many counters does the whole array have?",
+          "answer": "36",
+          "wrong": [
+            {
+              "option": "27",
+              "text": "That is only the part in the picture. 3 equal rows are 3/4, so one row of 9 is 1/4. All 4 rows are 4 × 9 = 36."
+            },
+            {
+              "option": "108",
+              "text": "That multiplies by 4 but does not divide by 3. 3 equal rows are 3/4, so one row of 9 is 1/4. All 4 rows are 4 × 9 = 36."
+            },
+            {
+              "option": "37",
+              "text": "That is 1 too much. 3 equal rows are 3/4, so one row of 9 is 1/4. All 4 rows are 4 × 9 = 36."
+            }
+          ],
+          "right": "36. 3 equal rows are 3/4, so one row of 9 is 1/4. All 4 rows are 4 × 9 = 36.",
+          "shuffle": true,
+          "pic": {
+            "kind": "farr",
+            "rows": 3,
+            "cols": 9,
+            "on": 3
+          }
+        }
+      ]
+    }
+  ]
+}

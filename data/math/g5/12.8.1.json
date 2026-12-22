@@ -1,0 +1,303 @@
+{
+  "id": "g5-12.8.1",
+  "number": "12.8.1",
+  "name": "Multi-step problems with customary unit conversions",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Change, then solve",
+      "text": "Long stories mix units. Read the end first: which unit does the question ask for? Write down what you know, and change the units so that they match. 1 kilometer (km) = 1,000 meters (m), 1 meter = 100 centimeters (cm), 1 centimeter = 10 millimeters (mm). 1 kilogram (kg) = 1,000 grams (g), 1 gram = 1,000 milligrams (mg). Then go step by step: multiply for equal groups, add the parts, subtract what is used, and divide to share or to count how many fit. Work in the small unit as long as you can: the numbers stay whole."
+    },
+    {
+      "heading": "Example",
+      "text": "40 pieces of 50 centimeters are 2,000 centimeters, or 20 meters."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Ana buys 4,750 grams of cheese. The price is $20 for each kilogram. How much does Ana pay?",
+          "answer": "$95",
+          "wrong": [
+            {
+              "option": "$80",
+              "text": "That pays for 4 kilograms only. 4,750 grams is 4 3/4 kilograms, and 4 3/4 × 20 = 95."
+            },
+            {
+              "option": "$20",
+              "text": "That is the price of 1 kilogram. 4,750 grams is 4 3/4 kilograms, and 4 3/4 × 20 = 95."
+            },
+            {
+              "option": "$100",
+              "text": "That pays for 5 kilograms. 4,750 grams is 4 3/4 kilograms, and 4 3/4 × 20 = 95."
+            }
+          ],
+          "right": "$95. 4,750 grams is 4 3/4 kilograms, and 4 3/4 × 20 = 95."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "One lap around a park is 250 meters. Lea runs 8 laps a day for 4 days. How many kilometers does Lea run?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "8,000",
+              "text": "That is in meters; change it into kilometers. 250 × 8 × 4 = 8,000 meters, and 8,000 ÷ 1,000 = 8."
+            },
+            {
+              "option": "32",
+              "text": "That is the number of laps. 250 × 8 × 4 = 8,000 meters, and 8,000 ÷ 1,000 = 8."
+            },
+            {
+              "option": "16",
+              "text": "That is twice as far. 250 × 8 × 4 = 8,000 meters, and 8,000 ÷ 1,000 = 8."
+            }
+          ],
+          "right": "8. 250 × 8 × 4 = 8,000 meters, and 8,000 ÷ 1,000 = 8.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei mixes 3 liters of juice, 350 milliliters of water, and 150 milliliters of lemonade. How many bottles of 250 milliliters can Mei fill?",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "3,500",
+              "text": "That is the number of milliliters; share it into bottles. In milliliters: 3,000 + 350 + 150 = 3,500. Then 3,500 ÷ 250 = 14."
+            },
+            {
+              "option": "15",
+              "text": "There is not enough for one more bottle. In milliliters: 3,000 + 350 + 150 = 3,500. Then 3,500 ÷ 250 = 14."
+            },
+            {
+              "option": "16",
+              "text": "That is 2 too much. In milliliters: 3,000 + 350 + 150 = 3,500. Then 3,500 ÷ 250 = 14."
+            }
+          ],
+          "right": "14. In milliliters: 3,000 + 350 + 150 = 3,500. Then 3,500 ÷ 250 = 14.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei makes 12 red bows and 3 blue bows. Each bow takes 80 centimeters of ribbon. How many meters of ribbon does Mei need?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "That is 1 too little. 12 + 3 = 15 bows, 15 × 80 = 1,200 centimeters, and 1,200 ÷ 100 = 12."
+            },
+            {
+              "option": "10",
+              "text": "That is 2 too little. 12 + 3 = 15 bows, 15 × 80 = 1,200 centimeters, and 1,200 ÷ 100 = 12."
+            },
+            {
+              "option": "9",
+              "text": "That is 3 too little. 12 + 3 = 15 bows, 15 × 80 = 1,200 centimeters, and 1,200 ÷ 100 = 12."
+            }
+          ],
+          "right": "12. 12 + 3 = 15 bows, 15 × 80 = 1,200 centimeters, and 1,200 ÷ 100 = 12.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A garden is a rectangle 20 meters long and 8 meters wide. A fence of panels, each 40 centimeters wide, goes all around it. How many panels are needed?",
+          "answer": "140",
+          "wrong": [
+            {
+              "option": "70",
+              "text": "That is for one long and one short side; there are two of each. Around: 2 × (20 + 8) = 56 meters, or 5,600 centimeters. 5,600 ÷ 40 = 140."
+            },
+            {
+              "option": "400",
+              "text": "That uses the area; the fence goes around. Around: 2 × (20 + 8) = 56 meters, or 5,600 centimeters. 5,600 ÷ 40 = 140."
+            },
+            {
+              "option": "144",
+              "text": "The panels meet at the corners; do not add more. Around: 2 × (20 + 8) = 56 meters, or 5,600 centimeters. 5,600 ÷ 40 = 140."
+            }
+          ],
+          "right": "140. Around: 2 × (20 + 8) = 56 meters, or 5,600 centimeters. 5,600 ÷ 40 = 140.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A cart can carry 29 kilograms. On it are 13 boxes of 800 grams each and 18 bags of 450 grams each. How many more grams can it carry?",
+          "answer": "10,500",
+          "wrong": [
+            {
+              "option": "18,500",
+              "text": "That is what is on it already. 13 × 800 = 10,400 and 18 × 450 = 8,100. 29,000 − 10,400 − 8,100 = 10,500."
+            },
+            {
+              "option": "18,600",
+              "text": "That leaves out the bags. 13 × 800 = 10,400 and 18 × 450 = 8,100. 29,000 − 10,400 − 8,100 = 10,500."
+            },
+            {
+              "option": "20,900",
+              "text": "That leaves out the boxes. 13 × 800 = 10,400 and 18 × 450 = 8,100. 29,000 − 10,400 − 8,100 = 10,500."
+            }
+          ],
+          "right": "10,500. 13 × 800 = 10,400 and 18 × 450 = 8,100. 29,000 − 10,400 − 8,100 = 10,500.",
+          "shuffle": true
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Change, then solve",
+        "text": "Long stories mix units. Read the end first: which unit does the question ask for? Write down what you know, and change the units so that they match. 1 foot (ft) = 12 inches (in.), 1 yard (yd) = 3 feet, 1 mile (mi) = 1,760 yards = 5,280 feet. 1 pound (lb) = 16 ounces (oz), 1 ton (T) = 2,000 pounds. Then go step by step: multiply for equal groups, add the parts, subtract what is used, and divide to share or to count how many fit. Work in the small unit as long as you can: the numbers stay whole."
+      },
+      {
+        "heading": "Example",
+        "text": "40 pieces of 18 inches are 720 inches, or 20 yards."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Tao buys 56 ounces of nuts. The price is $12 for each pound. How much does Tao pay?",
+            "answer": "$42",
+            "wrong": [
+              {
+                "option": "$36",
+                "text": "That pays for 3 pounds only. 56 ounces is 3 1/2 pounds, and 3 1/2 × 12 = 42."
+              },
+              {
+                "option": "$12",
+                "text": "That is the price of 1 pound. 56 ounces is 3 1/2 pounds, and 3 1/2 × 12 = 42."
+              },
+              {
+                "option": "$168",
+                "text": "That pays $12 for each fourth of a pound. 56 ounces is 3 1/2 pounds, and 3 1/2 × 12 = 42."
+              }
+            ],
+            "right": "$42. 56 ounces is 3 1/2 pounds, and 3 1/2 × 12 = 42."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "One lap around a park is 880 yards. Ana runs 2 laps a day for 6 days. How many miles does Ana run?",
+            "answer": "6",
+            "wrong": [
+              {
+                "option": "3",
+                "text": "That counts 1 lap a day only. 880 × 2 × 6 = 10,560 yards, and 10,560 ÷ 1,760 = 6."
+              },
+              {
+                "option": "1",
+                "text": "That is for 1 day only. 880 × 2 × 6 = 10,560 yards, and 10,560 ÷ 1,760 = 6."
+              },
+              {
+                "option": "4",
+                "text": "Multiply 2 laps by 6 days; do not add. 880 × 2 × 6 = 10,560 yards, and 10,560 ÷ 1,760 = 6."
+              }
+            ],
+            "right": "6. 880 × 2 × 6 = 10,560 yards, and 10,560 ÷ 1,760 = 6.",
+            "shuffle": true
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Mei mixes 3 quarts of juice, 1 pint of water, and 4 cups of lemonade. How many bottles of 2 cups can Mei fill?",
+            "answer": "9",
+            "wrong": [
+              {
+                "option": "4",
+                "text": "That adds the numbers without changing the units. In cups: 12 + 2 + 4 = 18. Then 18 ÷ 2 = 9."
+              },
+              {
+                "option": "8",
+                "text": "That leaves out the 1 pint of water. In cups: 12 + 2 + 4 = 18. Then 18 ÷ 2 = 9."
+              },
+              {
+                "option": "18",
+                "text": "That is the number of cups; share it into bottles. In cups: 12 + 2 + 4 = 18. Then 18 ÷ 2 = 9."
+              }
+            ],
+            "right": "9. In cups: 12 + 2 + 4 = 18. Then 18 ÷ 2 = 9.",
+            "shuffle": true
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Mei makes 11 red bows and 5 blue bows. Each bow takes 9 inches of ribbon. How many yards of ribbon does Mei need?",
+            "answer": "4",
+            "wrong": [
+              {
+                "option": "3",
+                "text": "That is 1 too little. 11 + 5 = 16 bows, 16 × 9 = 144 inches, and 144 ÷ 36 = 4."
+              },
+              {
+                "option": "144",
+                "text": "That is in inches; change it into yards. 11 + 5 = 16 bows, 16 × 9 = 144 inches, and 144 ÷ 36 = 4."
+              },
+              {
+                "option": "12",
+                "text": "That is in feet; 1 yard is 36 inches. 11 + 5 = 16 bows, 16 × 9 = 144 inches, and 144 ÷ 36 = 4."
+              }
+            ],
+            "right": "4. 11 + 5 = 16 bows, 16 × 9 = 144 inches, and 144 ÷ 36 = 4.",
+            "shuffle": true
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A garden is a rectangle 18 feet long and 16 feet wide. A fence of panels, each 24 inches wide, goes all around it. How many panels are needed?",
+            "answer": "34",
+            "wrong": [
+              {
+                "option": "17",
+                "text": "That is for one long and one short side; there are two of each. Around: 2 × (18 + 16) = 68 feet, or 816 inches. 816 ÷ 24 = 34."
+              },
+              {
+                "option": "68",
+                "text": "That is the distance around in feet. Around: 2 × (18 + 16) = 68 feet, or 816 inches. 816 ÷ 24 = 34."
+              },
+              {
+                "option": "144",
+                "text": "That uses the area; the fence goes around. Around: 2 × (18 + 16) = 68 feet, or 816 inches. 816 ÷ 24 = 34."
+              }
+            ],
+            "right": "34. Around: 2 × (18 + 16) = 68 feet, or 816 inches. 816 ÷ 24 = 34.",
+            "shuffle": true
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A truck can carry 2 tons. On it are 32 boxes of 43 pounds each and 26 bags of 49 pounds each. How many more pounds can it carry?",
+            "answer": "1,350",
+            "wrong": [
+              {
+                "option": "1,340",
+                "text": "That is 10 too little. 32 × 43 = 1,376 and 26 × 49 = 1,274. 4,000 − 1,376 − 1,274 = 1,350."
+              },
+              {
+                "option": "1,330",
+                "text": "That is 20 too little. 32 × 43 = 1,376 and 26 × 49 = 1,274. 4,000 − 1,376 − 1,274 = 1,350."
+              },
+              {
+                "option": "1,320",
+                "text": "That is 30 too little. 32 × 43 = 1,376 and 26 × 49 = 1,274. 4,000 − 1,376 − 1,274 = 1,350."
+              }
+            ],
+            "right": "1,350. 32 × 43 = 1,376 and 26 × 49 = 1,274. 4,000 − 1,376 − 1,274 = 1,350.",
+            "shuffle": true
+          }
+        ]
+      }
+    ]
+  }
+}

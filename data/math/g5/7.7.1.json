@@ -1,0 +1,195 @@
+{
+  "id": "g5-7.7.1",
+  "number": "7.7.1",
+  "name": "Add mixed numbers with like denominators",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Add mixed numbers",
+      "text": "A mixed number is full strips and some parts of one more strip. With like denominators, add the whole numbers and add the parts. 2 5/22 and 1 7/22 are 3 wholes and 12 parts of twenty-seconds: 3 6/11 in simplest form. If the parts make more than one strip, trade them for a whole: 1 15/22 and 1 17/22 are 2 wholes and 32 parts. 22 of the parts make a whole, so it is 3 10/22, or 3 5/11. With three numbers do the same."
+    },
+    {
+      "heading": "Example",
+      "text": "32 parts of twenty-seconds are 1 whole and 10 parts."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The strips show 1 3/10 + 1 3/10. What is the sum in simplest form?",
+          "answer": "2 3/5",
+          "wrong": [
+            {
+              "option": "2 3/10",
+              "text": "That adds the numerators and the denominators. Add the whole strips, then the parts: 1 3/10 + 1 3/10 = 2 6/10 = 2 3/5."
+            },
+            {
+              "option": "3 3/5",
+              "text": "That is one whole too many. Add the whole strips, then the parts: 1 3/10 + 1 3/10 = 2 6/10 = 2 3/5."
+            },
+            {
+              "option": "2 7/10",
+              "text": "That is 1/10 too much. Add the whole strips, then the parts: 1 3/10 + 1 3/10 = 2 6/10 = 2 3/5."
+            }
+          ],
+          "right": "2 3/5. Add the whole strips, then the parts: 1 3/10 + 1 3/10 = 2 6/10 = 2 3/5.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 10,
+                "k": 10
+              },
+              {
+                "n": 10,
+                "k": 3
+              },
+              {
+                "n": 10,
+                "k": 0,
+                "k2": 10
+              },
+              {
+                "n": 10,
+                "k": 0,
+                "k2": 3
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the sum 3 1/9 + 6 5/9. Write the answer in simplest form.",
+          "answer": "9 2/3",
+          "wrong": [
+            {
+              "option": "9 1/3",
+              "text": "That adds the numerators and the denominators. 3 1/9 + 6 5/9 = 9 6/9 = 9 2/3."
+            },
+            {
+              "option": "10 2/3",
+              "text": "That is one whole too many. 3 1/9 + 6 5/9 = 9 6/9 = 9 2/3."
+            },
+            {
+              "option": "9 7/9",
+              "text": "That is 1/9 too much. 3 1/9 + 6 5/9 = 9 6/9 = 9 2/3."
+            }
+          ],
+          "right": "9 2/3. 3 1/9 + 6 5/9 = 9 6/9 = 9 2/3."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Blue strips and orange strips are added. Which addition is it?",
+          "answer": "1 5/8 + 1 5/8",
+          "wrong": [
+            {
+              "option": "5/8 + 1 5/8",
+              "text": "One full blue strip was left out. Blue: 1 full strip and 5/8. Orange: 1 full strip and 5/8."
+            },
+            {
+              "option": "5/8 + 5/8",
+              "text": "The full strips were left out. Blue: 1 full strip and 5/8. Orange: 1 full strip and 5/8."
+            },
+            {
+              "option": "1 5/8 + 5/8",
+              "text": "One full orange strip was left out. Blue: 1 full strip and 5/8. Orange: 1 full strip and 5/8."
+            }
+          ],
+          "right": "1 5/8 + 1 5/8. Blue: 1 full strip and 5/8. Orange: 1 full strip and 5/8.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 8,
+                "k": 8
+              },
+              {
+                "n": 8,
+                "k": 5
+              },
+              {
+                "n": 8,
+                "k": 0,
+                "k2": 8
+              },
+              {
+                "n": 8,
+                "k": 0,
+                "k2": 5
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the sum 12 5/16 + 5 15/16. Write the answer in simplest form.",
+          "answer": "18 1/4",
+          "wrong": [
+            {
+              "option": "17 5/8",
+              "text": "That adds the numerators and the denominators. 12 5/16 + 5 15/16 = 17 20/16 = 18 4/16 = 18 1/4."
+            },
+            {
+              "option": "6 3/8",
+              "text": "That subtracts instead of adding. 12 5/16 + 5 15/16 = 17 20/16 = 18 4/16 = 18 1/4."
+            },
+            {
+              "option": "17 1/4",
+              "text": "The fractions make more than one whole, and that whole was left out. 12 5/16 + 5 15/16 = 17 20/16 = 18 4/16 = 18 1/4."
+            }
+          ],
+          "right": "18 1/4. 12 5/16 + 5 15/16 = 17 20/16 = 18 4/16 = 18 1/4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Add: 2 7/10 + 8 7/10 + 2 1/10. What is the sum in simplest form?",
+          "answer": "13 1/2",
+          "wrong": [
+            {
+              "option": "4 4/5",
+              "text": "8 7/10 was left out. 2 7/10 + 8 7/10 + 2 1/10 = 12 15/10 = 13 5/10 = 13 1/2."
+            },
+            {
+              "option": "11 2/5",
+              "text": "2 1/10 was left out. 2 7/10 + 8 7/10 + 2 1/10 = 12 15/10 = 13 5/10 = 13 1/2."
+            },
+            {
+              "option": "12 1/2",
+              "text": "The fractions make more than one whole, and that whole was left out. 2 7/10 + 8 7/10 + 2 1/10 = 12 15/10 = 13 5/10 = 13 1/2."
+            }
+          ],
+          "right": "13 1/2. 2 7/10 + 8 7/10 + 2 1/10 = 12 15/10 = 13 5/10 = 13 1/2."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A theater group practices for 2 3/4 hours on Friday, 5 3/4 hours on Saturday and 2 3/4 hours on Sunday. How many hours does it practice in all? Write the answer in simplest form.",
+          "answer": "11 1/4",
+          "wrong": [
+            {
+              "option": "8 1/2",
+              "text": "2 3/4 was left out. 2 3/4 + 5 3/4 + 2 3/4 = 9 9/4 = 11 1/4."
+            },
+            {
+              "option": "9 3/4",
+              "text": "That adds the numerators and the denominators. 2 3/4 + 5 3/4 + 2 3/4 = 9 9/4 = 11 1/4."
+            },
+            {
+              "option": "5 1/2",
+              "text": "5 3/4 was left out. 2 3/4 + 5 3/4 + 2 3/4 = 9 9/4 = 11 1/4."
+            }
+          ],
+          "right": "11 1/4. 2 3/4 + 5 3/4 + 2 3/4 = 9 9/4 = 11 1/4."
+        }
+      ]
+    }
+  ]
+}

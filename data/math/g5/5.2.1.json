@@ -1,0 +1,151 @@
+{
+  "id": "g5-5.2.1",
+  "number": "5.2.1",
+  "name": "Estimate quotients: 2-digit divisors",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Estimate quotients",
+      "text": "Compatible numbers are easy to divide. For 1,257 divided by 41, 41 is close to 40 and 1,257 is close to 1,200, so the quotient is about 30. Choose the closest numbers that make a basic fact. To see how many digits the quotient has, multiply the divisor by 10 and by 100 and compare. If the dividend was rounded down and the divisor up, the exact quotient is more than the estimate; if it was the other way, it is less. An answer far from the estimate is not reasonable."
+    },
+    {
+      "heading": "Example",
+      "text": "1,257 is between 41 times 30, 1,230, and 41 times 40, 1,640."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use compatible numbers to estimate 3,132 ÷ 43. What is the estimate?",
+          "answer": "80",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "That is one zero too few. 43 is close to 40, and 3,132 is close to 3,200: 3,200 ÷ 40 = 80."
+            },
+            {
+              "option": "800",
+              "text": "That is one zero too many. 43 is close to 40, and 3,132 is close to 3,200: 3,200 ÷ 40 = 80."
+            },
+            {
+              "option": "130",
+              "text": "40 × 130 = 5,200, far from 3,132. 43 is close to 40, and 3,132 is close to 3,200: 3,200 ÷ 40 = 80."
+            }
+          ],
+          "right": "80. 43 is close to 40, and 3,132 is close to 3,200: 3,200 ÷ 40 = 80.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many digits are in the whole-number part of 254 ÷ 37?",
+          "answer": "1 digit",
+          "wrong": [
+            {
+              "option": "2 digits",
+              "text": "The quotient is less than 10, because 37 × 10 = 370. 37 × 10 = 370 is too much, so the quotient has 1 digit."
+            },
+            {
+              "option": "3 digits",
+              "text": "The quotient is less than 10, because 37 × 10 = 370. 37 × 10 = 370 is too much, so the quotient has 1 digit."
+            },
+            {
+              "option": "4 digits",
+              "text": "The quotient is less than 10, because 37 × 10 = 370. 37 × 10 = 370 is too much, so the quotient has 1 digit."
+            }
+          ],
+          "right": "1 digit. 37 × 10 = 370 is too much, so the quotient has 1 digit."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "1,146 ÷ 45 is between which two tens?",
+          "answer": "20 and 30",
+          "wrong": [
+            {
+              "option": "30 and 40",
+              "text": "45 × 30 = 1,350 is already more than 1,146. 45 × 20 = 900 and 45 × 30 = 1,350; 1,146 is between them."
+            },
+            {
+              "option": "10 and 20",
+              "text": "45 × 20 = 900 still fits in 1,146. 45 × 20 = 900 and 45 × 30 = 1,350; 1,146 is between them."
+            },
+            {
+              "option": "40 and 50",
+              "text": "45 × 40 = 1,800 is already more than 1,146. 45 × 20 = 900 and 45 × 30 = 1,350; 1,146 is between them."
+            }
+          ],
+          "right": "20 and 30. 45 × 20 = 900 and 45 × 30 = 1,350; 1,146 is between them."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which compatible numbers are best to estimate 64,962 ÷ 82?",
+          "answer": "64,000 ÷ 80",
+          "wrong": [
+            {
+              "option": "64,000 ÷ 90",
+              "text": "82 is closer to 80 than to 90. 82 is close to 80, and 64,962 is close to 64,000: 64,000 ÷ 80 = 800."
+            },
+            {
+              "option": "56,000 ÷ 80",
+              "text": "56,000 is farther from 64,962 than 64,000 is. 82 is close to 80, and 64,962 is close to 64,000: 64,000 ÷ 80 = 800."
+            },
+            {
+              "option": "80,000 ÷ 80",
+              "text": "80,000 is far from 64,962. 82 is close to 80, and 64,962 is close to 64,000: 64,000 ÷ 80 = 800."
+            }
+          ],
+          "right": "64,000 ÷ 80. 82 is close to 80, and 64,962 is close to 64,000: 64,000 ÷ 80 = 800."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam estimates 5,495 ÷ 73 with 5,600 ÷ 70 = 80. What is true of the exact quotient?",
+          "answer": "Less than 80",
+          "wrong": [
+            {
+              "option": "More than 80",
+              "text": "It is the other way around. 5,495 is less than 5,600, and groups of 73 are bigger than groups of 70, so fewer groups fit."
+            },
+            {
+              "option": "Exactly 80",
+              "text": "Both numbers were changed, so the estimate is not exact. 5,495 is less than 5,600, and groups of 73 are bigger than groups of 70, so fewer groups fit."
+            },
+            {
+              "option": "Less than 8",
+              "text": "The estimate is close, so the exact quotient cannot be that far away. 5,495 is less than 5,600, and groups of 73 are bigger than groups of 70, so fewer groups fit."
+            }
+          ],
+          "right": "Less than 80. 5,495 is less than 5,600, and groups of 73 are bigger than groups of 70, so fewer groups fit."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Use an estimate. Which answer is reasonable for 2,268 ÷ 54?",
+          "answer": "42",
+          "wrong": [
+            {
+              "option": "420",
+              "text": "50 × 420 = 21,000, not close to 2,268. 50 × 42 = 2,100, close to 2,268."
+            },
+            {
+              "option": "4",
+              "text": "50 × 4 = 200, not close to 2,268. 50 × 42 = 2,100, close to 2,268."
+            },
+            {
+              "option": "402",
+              "text": "50 × 402 = 20,100, not close to 2,268. 50 × 42 = 2,100, close to 2,268."
+            }
+          ],
+          "right": "42. 50 × 42 = 2,100, close to 2,268.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

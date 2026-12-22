@@ -1,0 +1,149 @@
+{
+  "id": "g5-2.2.2",
+  "number": "2.2.2",
+  "name": "Estimate sums and differences of decimals using benchmarks",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Estimate with benchmarks",
+      "text": "Benchmarks are easy numbers: whole numbers, and the quarter, half and three quarters between them (0.25, 0.5 and 0.75 past a whole). Replace each number with the benchmark it is closest to, then add or subtract. 4.27 is close to 4.25 and 1.74 is close to 1.75, so 4.27 plus 1.74 is about 6. 7.52 minus 2.23 is about 7.5 minus 2.25, which is 5.25. A benchmark can be closer than the nearest whole number or tenth: 3.26 rounds to 3.3, but its benchmark is 3.25. The exact answer is not the estimate."
+    },
+    {
+      "heading": "Example",
+      "text": "0.48 plus 0.77 plus 2.02 is about 0.5 plus 0.75 plus 2, which is 3.25."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which benchmark is 2.524 closest to? Benchmarks are whole numbers and the quarters, halves and three quarters between them.",
+          "answer": "2.5",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "That is the nearest whole number; a quarter or a half is closer. 2.524 is only 0.024 from 2.5."
+            },
+            {
+              "option": "2.25",
+              "text": "That is one quarter too far down. 2.524 is only 0.024 from 2.5."
+            },
+            {
+              "option": "2.75",
+              "text": "That is one quarter too far up. 2.524 is only 0.024 from 2.5."
+            }
+          ],
+          "right": "2.5. 2.524 is only 0.024 from 2.5."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Estimate 0.24 + 4.72 with benchmarks.",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "4.96",
+              "text": "That is the exact answer, not an estimate. With benchmarks: 0.25 + 4.75 = 5."
+            },
+            {
+              "option": "5.25",
+              "text": "That uses a benchmark one quarter off. With benchmarks: 0.25 + 4.75 = 5."
+            },
+            {
+              "option": "4.75",
+              "text": "That uses a benchmark one quarter off. With benchmarks: 0.25 + 4.75 = 5."
+            }
+          ],
+          "right": "5. With benchmarks: 0.25 + 4.75 = 5."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Estimate 6.46 − 3.779 with benchmarks.",
+          "answer": "2.75",
+          "wrong": [
+            {
+              "option": "2.681",
+              "text": "That is the exact answer, not an estimate. With benchmarks: 6.5 − 3.75 = 2.75."
+            },
+            {
+              "option": "2",
+              "text": "That rounds to whole numbers; benchmarks also use quarters and halves. With benchmarks: 6.5 − 3.75 = 2.75."
+            },
+            {
+              "option": "2.5",
+              "text": "That uses a benchmark one quarter off. With benchmarks: 6.5 − 3.75 = 2.75."
+            }
+          ],
+          "right": "2.75. With benchmarks: 6.5 − 3.75 = 2.75."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Estimate 8.74 + 3.506 + 7.51 with benchmarks.",
+          "answer": "19.75",
+          "wrong": [
+            {
+              "option": "19.756",
+              "text": "That is the exact answer, not an estimate. With benchmarks: 8.75 + 3.5 + 7.5 = 19.75."
+            },
+            {
+              "option": "21",
+              "text": "That rounds to whole numbers; benchmarks also use quarters and halves. With benchmarks: 8.75 + 3.5 + 7.5 = 19.75."
+            },
+            {
+              "option": "19.5",
+              "text": "That uses a benchmark one quarter off. With benchmarks: 8.75 + 3.5 + 7.5 = 19.75."
+            }
+          ],
+          "right": "19.75. With benchmarks: 8.75 + 3.5 + 7.5 = 19.75."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which sum is about 2.5? Use benchmarks.",
+          "answer": "1.52 + 0.98",
+          "wrong": [
+            {
+              "option": "1.04 + 0.98",
+              "text": "With benchmarks it is about 1 + 1 = 2. 1.52 + 0.98 is about 1.5 + 1 = 2.5."
+            },
+            {
+              "option": "1.48 + 0.71",
+              "text": "With benchmarks it is about 1.5 + 0.75 = 2.25. 1.52 + 0.98 is about 1.5 + 1 = 2.5."
+            },
+            {
+              "option": "1.01 + 1.78",
+              "text": "With benchmarks it is about 1 + 1.75 = 2.75. 1.52 + 0.98 is about 1.5 + 1 = 2.5."
+            }
+          ],
+          "right": "1.52 + 0.98. 1.52 + 0.98 is about 1.5 + 1 = 2.5."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea has $22 and spends $1.21 on lunch. Use benchmarks to estimate how much is left.",
+          "answer": "$20.75",
+          "wrong": [
+            {
+              "option": "$20.79",
+              "text": "That is the exact amount, not an estimate. $22 − $1.25 = $20.75."
+            },
+            {
+              "option": "$21.00",
+              "text": "That rounds to whole dollars; benchmarks also use quarters and halves. $22 − $1.25 = $20.75."
+            },
+            {
+              "option": "$20.50",
+              "text": "That uses a benchmark one quarter off. $22 − $1.25 = $20.75."
+            }
+          ],
+          "right": "$20.75. $22 − $1.25 = $20.75."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "id": "g5-17.5.2",
+  "number": "17.5.2",
+  "name": "Which x satisfies an equation?",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Find the solution",
+      "text": "The solution of an equation is the number that makes it true. You can find it in two ways. You can try the numbers: put each one in for x, and see if both sides are equal. Or you can go backward with the opposite operation: subtract what was added, add what was subtracted, divide by a number that multiplies x, and multiply by a number that divides it. If there are two steps, undo the last one first. In the end, always put your number in for x to check it. A solution can also be a fraction or a decimal."
+    },
+    {
+      "heading": "Example",
+      "text": "In 50x + 700 = 2,700, take away 700 first. Then 50x is 2,000, so x is 40."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which x makes x + 37 = 142 true?",
+          "answer": "105",
+          "wrong": [
+            {
+              "option": "115",
+              "text": "115 + 37 = 152. 105 + 37 = 142."
+            },
+            {
+              "option": "95",
+              "text": "95 + 37 = 132. 105 + 37 = 142."
+            },
+            {
+              "option": "142",
+              "text": "142 is the sum, not x. 105 + 37 = 142."
+            }
+          ],
+          "right": "105. 105 + 37 = 142.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number is the solution of x ÷ 7 = 11?",
+          "answer": "77",
+          "wrong": [
+            {
+              "option": "84",
+              "text": "84 ÷ 7 = 12. 77 ÷ 7 = 11."
+            },
+            {
+              "option": "70",
+              "text": "70 ÷ 7 = 10. 77 ÷ 7 = 11."
+            },
+            {
+              "option": "18",
+              "text": "Multiply 11 by 7, do not add. 77 ÷ 7 = 11."
+            }
+          ],
+          "right": "77. 77 ÷ 7 = 11.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which value of x satisfies x − 2 = 0.42?",
+          "answer": "2.42",
+          "wrong": [
+            {
+              "option": "3.42",
+              "text": "That is 1 too much. 2.42 − 2 = 0.42."
+            },
+            {
+              "option": "1.58",
+              "text": "Add 2, do not subtract it. 2.42 − 2 = 0.42."
+            },
+            {
+              "option": "1.42",
+              "text": "That is 1 too little. 2.42 − 2 = 0.42."
+            }
+          ],
+          "right": "2.42. 2.42 − 2 = 0.42."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which x makes x + 1/5 = 4/5 true?",
+          "answer": "3/5",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "Subtract 1/5, do not add it. 3/5 + 1/5 = 4/5."
+            },
+            {
+              "option": "4/5",
+              "text": "That is the sum, not x. 3/5 + 1/5 = 4/5."
+            },
+            {
+              "option": "3/10",
+              "text": "The parts stay the same size. 3/5 + 1/5 = 4/5."
+            }
+          ],
+          "right": "3/5. 3/5 + 1/5 = 4/5."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number is the solution of 5x − 6 = 29?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "30",
+              "text": "That subtracts 5; divide by 5. 5 × 7 − 6 = 35 − 6 = 29."
+            },
+            {
+              "option": "9",
+              "text": "5 × 9 − 6 = 39. 5 × 7 − 6 = 35 − 6 = 29."
+            },
+            {
+              "option": "6",
+              "text": "5 × 6 − 6 = 24. 5 × 7 − 6 = 35 − 6 = 29."
+            }
+          ],
+          "right": "7. 5 × 7 − 6 = 35 − 6 = 29.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai buys 4 packs of x cards and gives 15 cards away. 77 cards are left: 4x − 15 = 77. Which x fits?",
+          "answer": "23",
+          "wrong": [
+            {
+              "option": "88",
+              "text": "That subtracts 4; divide by 4. 4 × 23 = 92, and 92 − 15 = 77."
+            },
+            {
+              "option": "26",
+              "text": "4 × 26 is 104, which is too much. 4 × 23 = 92, and 92 − 15 = 77."
+            },
+            {
+              "option": "22",
+              "text": "4 × 22 is 88, which is too little. 4 × 23 = 92, and 92 − 15 = 77."
+            }
+          ],
+          "right": "23. 4 × 23 = 92, and 92 − 15 = 77.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

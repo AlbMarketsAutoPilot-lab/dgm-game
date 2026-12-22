@@ -1,0 +1,149 @@
+{
+  "id": "g5-1.7.1",
+  "number": "1.7.1",
+  "name": "Number sequences involving decimals",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Decimal patterns",
+      "text": "A number pattern follows a rule, such as \"add 0.008\". Find the rule by subtracting a number from the next one, and check it works for every step. Line up the points when you add or subtract: 9.98 plus 0.008 is 9.988. When 10 tenths come together, they make 1 whole. To find a missing number, add the rule to the number before it. The 8th number of a pattern is the start plus 7 steps, because the first number has no step."
+    },
+    {
+      "heading": "Example",
+      "text": "Starting at 0.001 and adding 0.008: 0.001, 0.009, 0.017."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What comes next? 1.5, 1.8, 2.1, ___",
+          "answer": "2.4",
+          "wrong": [
+            {
+              "option": "2.2",
+              "text": "That adds 0.1; find the rule first. Each number is 0.3 more than the one before: 2.1 + 0.3 = 2.4."
+            },
+            {
+              "option": "2.7",
+              "text": "That adds the rule two times. Each number is 0.3 more than the one before: 2.1 + 0.3 = 2.4."
+            },
+            {
+              "option": "2.13",
+              "text": "That adds the rule with the points not lined up. Each number is 0.3 more than the one before: 2.1 + 0.3 = 2.4."
+            }
+          ],
+          "right": "2.4. Each number is 0.3 more than the one before: 2.1 + 0.3 = 2.4."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What rule makes this pattern? 6.15, 6, 5.85, 5.7",
+          "answer": "Subtract 0.15",
+          "wrong": [
+            {
+              "option": "Subtract 1.5",
+              "text": "That step is ten times too big. 6.15 − 0.15 = 6, 6 − 0.15 = 5.85, and so on: each step takes away 0.15."
+            },
+            {
+              "option": "Subtract 0.015",
+              "text": "That step is ten times too small. 6.15 − 0.15 = 6, 6 − 0.15 = 5.85, and so on: each step takes away 0.15."
+            },
+            {
+              "option": "Add 0.15",
+              "text": "The numbers get smaller. 6.15 − 0.15 = 6, 6 − 0.15 = 5.85, and so on: each step takes away 0.15."
+            }
+          ],
+          "right": "Subtract 0.15. 6.15 − 0.15 = 6, 6 − 0.15 = 5.85, and so on: each step takes away 0.15."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the missing number? 1.95, 2.2, 2.45, ___, 2.95",
+          "answer": "2.7",
+          "wrong": [
+            {
+              "option": "2.475",
+              "text": "That adds the step with the points not lined up. Each step adds 0.25: 2.45 + 0.25 = 2.7."
+            },
+            {
+              "option": "2.95",
+              "text": "That adds the step twice. Each step adds 0.25: 2.45 + 0.25 = 2.7."
+            },
+            {
+              "option": "2.71",
+              "text": "That is 0.01 too much. Each step adds 0.25: 2.45 + 0.25 = 2.7."
+            }
+          ],
+          "right": "2.7. Each step adds 0.25: 2.45 + 0.25 = 2.7."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What comes next? 9.05, 8.7, 8.35, 8, ___",
+          "answer": "7.65",
+          "wrong": [
+            {
+              "option": "8.35",
+              "text": "That adds the step; the numbers get smaller. Each number is 0.35 less than the one before: 8 − 0.35 = 7.65."
+            },
+            {
+              "option": "7.965",
+              "text": "That subtracts with the points not lined up. Each number is 0.35 less than the one before: 8 − 0.35 = 7.65."
+            },
+            {
+              "option": "7.3",
+              "text": "That subtracts the step twice. Each number is 0.35 less than the one before: 8 − 0.35 = 7.65."
+            }
+          ],
+          "right": "7.65. Each number is 0.35 less than the one before: 8 − 0.35 = 7.65."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A pattern starts at 0.28 and adds 0.015 each time. What is the 5th number?",
+          "answer": "0.34",
+          "wrong": [
+            {
+              "option": "0.355",
+              "text": "That adds 5 steps; the first number has no step, so there are 4. The 5th number is the first plus 4 steps: 0.28 + 4 × 0.015 = 0.34."
+            },
+            {
+              "option": "0.325",
+              "text": "That adds 3 steps; there are 4. The 5th number is the first plus 4 steps: 0.28 + 4 × 0.015 = 0.34."
+            },
+            {
+              "option": "0.075",
+              "text": "That leaves out the first number. The 5th number is the first plus 4 steps: 0.28 + 4 × 0.015 = 0.34."
+            }
+          ],
+          "right": "0.34. The 5th number is the first plus 4 steps: 0.28 + 4 × 0.015 = 0.34."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A bus ticket costs $4.72 this year. The price goes up by $0.20 each year. What will it cost in 6 years?",
+          "answer": "$5.92",
+          "wrong": [
+            {
+              "option": "$5.72",
+              "text": "That adds 5 raises; in 6 years there are 6. $4.72 + 6 × $0.20 = $5.92."
+            },
+            {
+              "option": "$6.12",
+              "text": "That adds 7 raises. $4.72 + 6 × $0.20 = $5.92."
+            },
+            {
+              "option": "$4.92",
+              "text": "That adds only one year's raise. $4.72 + 6 × $0.20 = $5.92."
+            }
+          ],
+          "right": "$5.92. $4.72 + 6 × $0.20 = $5.92."
+        }
+      ]
+    }
+  ]
+}

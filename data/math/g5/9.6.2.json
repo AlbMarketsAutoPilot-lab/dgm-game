@@ -1,0 +1,214 @@
+{
+  "id": "g5-9.6.2",
+  "number": "9.6.2",
+  "name": "Divide unit fractions and whole numbers using number lines",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Number of hops, length of a hop",
+      "text": "A number line shows both kinds of division. How many hops of 1/11 lead to 4? That is 4 divided by 1/11: 44 hops. How long is one hop if 4 equal hops lead to 1/11? That is 1/11 divided by 4: 1/44. So read first what you know, the length of a hop or the number of hops. From one point to another, find the distance first. If you know one hop, you can find where any number of hops ends."
+    },
+    {
+      "heading": "Example",
+      "text": "2 equal hops to 1/13: each hop is 1/26 long."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Point A is at 1/5. Which expression gives the length of one of the 4 equal hops?",
+          "answer": "1/5 ÷ 4",
+          "wrong": [
+            {
+              "option": "4 ÷ 1/5",
+              "text": "That divides 4 wholes, not the part 1/5. The way to A is 1/5, and it is divided into 4 equal hops."
+            },
+            {
+              "option": "4 ÷ 5",
+              "text": "That shares 4 wholes by 5. The way to A is 1/5, and it is divided into 4 equal hops."
+            },
+            {
+              "option": "5 ÷ 4",
+              "text": "The part is 1/5 of the whole, not 5 wholes. The way to A is 1/5, and it is divided into 4 equal hops."
+            }
+          ],
+          "right": "1/5 ÷ 4. The way to A is 1/5, and it is divided into 4 equal hops.",
+          "pic": {
+            "kind": "fline",
+            "n": 20,
+            "to": 1,
+            "hops": 4,
+            "pts": [
+              [
+                4,
+                "A"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Point A is at 1/3. The way to A is divided into 5 equal hops. What is 1/3 ÷ 5?",
+          "answer": "1/15",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "That is 5 ÷ 1/3: a part of 1/3 is less than 1. 3 × 5 = 15 parts of this size make 1 whole, so 1/3 ÷ 5 = 1/15."
+            },
+            {
+              "option": "1 2/3",
+              "text": "That is 1/3 times 5, a multiplication. 3 × 5 = 15 parts of this size make 1 whole, so 1/3 ÷ 5 = 1/15."
+            },
+            {
+              "option": "3/5",
+              "text": "That is 3 ÷ 5. 3 × 5 = 15 parts of this size make 1 whole, so 1/3 ÷ 5 = 1/15."
+            }
+          ],
+          "right": "1/15. 3 × 5 = 15 parts of this size make 1 whole, so 1/3 ÷ 5 = 1/15.",
+          "pic": {
+            "kind": "fline",
+            "n": 15,
+            "to": 1,
+            "hops": 5,
+            "pts": [
+              [
+                5,
+                "A"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Point A is at 1/5, and 4 equal hops lead to it from 0. Where do 7 hops of this length end? Write the answer in simplest form.",
+          "answer": "7/20",
+          "wrong": [
+            {
+              "option": "1/20",
+              "text": "That is where the first hop ends. One hop is 1/5 ÷ 4 = 1/20. 7 hops end at 7/20."
+            },
+            {
+              "option": "1 3/4",
+              "text": "That is as if point A were at 1. One hop is 1/5 ÷ 4 = 1/20. 7 hops end at 7/20."
+            },
+            {
+              "option": "3/10",
+              "text": "That is one hop too few. One hop is 1/5 ÷ 4 = 1/20. 7 hops end at 7/20."
+            }
+          ],
+          "right": "7/20. One hop is 1/5 ÷ 4 = 1/20. 7 hops end at 7/20.",
+          "pic": {
+            "kind": "fline",
+            "n": 20,
+            "to": 1,
+            "hops": 4,
+            "pts": [
+              [
+                4,
+                "A"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many hops of 1/3 lead from point A to point B?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "That counts the marks, not the spaces between them. From A to B it is 6 − 4 = 2. Each whole has 3 parts of 1/3: 2 ÷ 1/3 = 2 × 3 = 6."
+            },
+            {
+              "option": "12",
+              "text": "That goes from 0 to A. From A to B it is 6 − 4 = 2. Each whole has 3 parts of 1/3: 2 ÷ 1/3 = 2 × 3 = 6."
+            },
+            {
+              "option": "18",
+              "text": "That starts at 0, not at A. From A to B it is 6 − 4 = 2. Each whole has 3 parts of 1/3: 2 ÷ 1/3 = 2 × 3 = 6."
+            }
+          ],
+          "right": "6. From A to B it is 6 − 4 = 2. Each whole has 3 parts of 1/3: 2 ÷ 1/3 = 2 × 3 = 6.",
+          "shuffle": true,
+          "pic": {
+            "kind": "fline",
+            "n": 3,
+            "to": 6,
+            "pts": [
+              [
+                12,
+                "A"
+              ],
+              [
+                18,
+                "B"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "3 equal hops lead from 0 to A, and A is at 1/4. The line goes on to 5. How many of these hops lead from 0 to 5?",
+          "answer": "60",
+          "wrong": [
+            {
+              "option": "72",
+              "text": "That goes one whole too far. One hop is 1/4 ÷ 3 = 1/12, and 5 ÷ 1/12 = 5 × 12 = 60."
+            },
+            {
+              "option": "61",
+              "text": "That is 1 too much. One hop is 1/4 ÷ 3 = 1/12, and 5 ÷ 1/12 = 5 × 12 = 60."
+            },
+            {
+              "option": "62",
+              "text": "That is 2 too much. One hop is 1/4 ÷ 3 = 1/12, and 5 ÷ 1/12 = 5 × 12 = 60."
+            }
+          ],
+          "right": "60. One hop is 1/4 ÷ 3 = 1/12, and 5 ÷ 1/12 = 5 × 12 = 60.",
+          "shuffle": true,
+          "pic": {
+            "kind": "fline",
+            "n": 12,
+            "to": 1,
+            "hops": 3,
+            "pts": [
+              [
+                3,
+                "A"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The way from 0 to point A is divided by 4, and each part is 1/32. Which unit fraction is at A?",
+          "answer": "1/8",
+          "wrong": [
+            {
+              "option": "1/7",
+              "text": "1/7 ÷ 4 is 1/28. 4 hops of 1/32 are 4/32 = 1/8. Check: 1/8 ÷ 4 = 1/32."
+            },
+            {
+              "option": "1/128",
+              "text": "That divides 1/32 by 4 again. 4 hops of 1/32 are 4/32 = 1/8. Check: 1/8 ÷ 4 = 1/32."
+            },
+            {
+              "option": "1/4",
+              "text": "4 is the number of hops, not of parts in 1. 4 hops of 1/32 are 4/32 = 1/8. Check: 1/8 ÷ 4 = 1/32."
+            }
+          ],
+          "right": "1/8. 4 hops of 1/32 are 4/32 = 1/8. Check: 1/8 ÷ 4 = 1/32."
+        }
+      ]
+    }
+  ]
+}

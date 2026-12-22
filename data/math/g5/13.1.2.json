@@ -1,0 +1,151 @@
+{
+  "id": "g5-13.1.2",
+  "number": "13.1.2",
+  "name": "Identify mistakes involving the order of operations",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Find the mistake",
+      "text": "These mistakes happen often: adding or subtracting before multiplying or dividing, skipping the parentheses, multiplying before dividing when the ÷ is on the left, adding before subtracting when the − is on the left. To check someone's work, do the steps yourself, one at a time. Compare each line with the line before it: the value must stay the same. The first line that does not fit has the mistake; the lines after it can be worked out well and still end in a wrong number."
+    },
+    {
+      "heading": "Example",
+      "text": "Someone says that 700 + 200 × 3 is 2,700. That adds first. The right way is to multiply first: 700 and 600 make 1,300."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Mei works out 47 + 12 × 7 − 6 and gets 407. What did Mei do wrong?",
+          "answer": "Added before multiplying",
+          "wrong": [
+            {
+              "option": "Nothing: the answer is right",
+              "text": "The right value is 125. First 12 × 7 = 84, then 47 + 84 = 131, then 131 − 6 = 125. The value is 125."
+            },
+            {
+              "option": "Skipped the parentheses",
+              "text": "There are no parentheses here. First 12 × 7 = 84, then 47 + 84 = 131, then 131 − 6 = 125. The value is 125."
+            },
+            {
+              "option": "Multiplied before adding",
+              "text": "That is the right order here, and it does not give this answer. First 12 × 7 = 84, then 47 + 84 = 131, then 131 − 6 = 125. The value is 125."
+            }
+          ],
+          "right": "Added before multiplying. First 12 × 7 = 84, then 47 + 84 = 131, then 131 − 6 = 125. The value is 125."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Ana writes 10 × (22 − 8) + 4 = 216. There is a mistake. What is the correct value?",
+          "answer": "144",
+          "wrong": [
+            {
+              "option": "136",
+              "text": "That subtracts 4 from 140 instead of adding. First 22 − 8 = 14, then 10 × 14 = 140, then 140 + 4 = 144."
+            },
+            {
+              "option": "216",
+              "text": "That skips the parentheses. Do what is inside them first. First 22 − 8 = 14, then 10 × 14 = 140, then 140 + 4 = 144."
+            },
+            {
+              "option": "180",
+              "text": "That adds or subtracts before it multiplies or divides. First 22 − 8 = 14, then 10 × 14 = 140, then 140 + 4 = 144."
+            }
+          ],
+          "right": "144. First 22 − 8 = 14, then 10 × 14 = 140, then 140 + 4 = 144.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana says that 60 ÷ 6 × 10 + 11 is 12. Mei says that it is 111. Who is right?",
+          "answer": "Only Mei",
+          "wrong": [
+            {
+              "option": "Only Ana",
+              "text": "Ana's answer, 12, is wrong. First 60 ÷ 6 = 10, then 10 × 10 = 100, then 100 + 11 = 111."
+            },
+            {
+              "option": "Neither of them",
+              "text": "One of them is right. First 60 ÷ 6 = 10, then 10 × 10 = 100, then 100 + 11 = 111."
+            },
+            {
+              "option": "Both of them",
+              "text": "An expression has only one value, so they cannot both be right. First 60 ÷ 6 = 10, then 10 × 10 = 100, then 100 + 11 = 111."
+            }
+          ],
+          "right": "Only Mei. First 60 ÷ 6 = 10, then 10 × 10 = 100, then 100 + 11 = 111."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana works out 12 ÷ 2 × 3 + 11 and gets 13. What did Ana do wrong?",
+          "answer": "Multiplied before dividing",
+          "wrong": [
+            {
+              "option": "Nothing: the answer is right",
+              "text": "The right value is 29. First 12 ÷ 2 = 6, then 6 × 3 = 18, then 18 + 11 = 29. The value is 29."
+            },
+            {
+              "option": "Divided before multiplying",
+              "text": "That is the right order here, and it does not give this answer. First 12 ÷ 2 = 6, then 6 × 3 = 18, then 18 + 11 = 29. The value is 29."
+            },
+            {
+              "option": "Added before multiplying",
+              "text": "That would give another number. First 12 ÷ 2 = 6, then 6 × 3 = 18, then 18 + 11 = 29. The value is 29."
+            }
+          ],
+          "right": "Multiplied before dividing. First 12 ÷ 2 = 6, then 6 × 3 = 18, then 18 + 11 = 29. The value is 29."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam works out 57 + 40 ÷ 4 × 5 − 11. Line 1: 57 + 10 × 5 − 11. Line 2: 67 × 5 − 11. Line 3: 335 − 11. Line 4: 324. Which line has the first mistake?",
+          "answer": "Line 2",
+          "wrong": [
+            {
+              "option": "Line 1",
+              "text": "Line 1 is right: 40 ÷ 4 = 10. The next step should be 10 × 5 = 50."
+            },
+            {
+              "option": "Line 3",
+              "text": "Line 3 follows from the line before it. The mistake came earlier. The next step should be 10 × 5 = 50."
+            },
+            {
+              "option": "Line 4",
+              "text": "Line 4 follows from the line before it. The mistake came earlier. The next step should be 10 × 5 = 50."
+            }
+          ],
+          "right": "Line 2. The next step should be 10 × 5 = 50."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai only works from left to right in 17 + 6 × 12 − 7. How much too big is Kai's answer?",
+          "answer": "187",
+          "wrong": [
+            {
+              "option": "82",
+              "text": "That is the right value. Compare the two answers. Kai gets 269. The right value is 82: first 6 × 12 = 72, then 17 + 72 = 89, then 89 − 7 = 82. 269 − 82 = 187."
+            },
+            {
+              "option": "269",
+              "text": "That is Kai's answer. Compare it with the right value. Kai gets 269. The right value is 82: first 6 × 12 = 72, then 17 + 72 = 89, then 89 − 7 = 82. 269 − 82 = 187."
+            },
+            {
+              "option": "351",
+              "text": "Subtract the two answers, do not add them. Kai gets 269. The right value is 82: first 6 × 12 = 72, then 17 + 72 = 89, then 89 − 7 = 82. 269 − 82 = 187."
+            }
+          ],
+          "right": "187. Kai gets 269. The right value is 82: first 6 × 12 = 72, then 17 + 72 = 89, then 89 − 7 = 82. 269 − 82 = 187.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

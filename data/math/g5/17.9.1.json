@@ -1,0 +1,156 @@
+{
+  "id": "g5-17.9.1",
+  "number": "17.9.1",
+  "name": "Convert between percents, fractions, and decimals",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Percent means out of 100",
+      "text": "Fractions, decimals, and percents are three ways to write the same number. Percent means out of 100. To change a percent into a decimal, divide by 100: the point moves two places to the left. To change a decimal into a percent, multiply by 100. To change a fraction into a percent, make the denominator 100, or divide the numerator by the denominator first. To change a percent into a fraction, write it over 100 and simplify. 1 whole is 100%, so a number greater than 1 is more than 100%."
+    },
+    {
+      "heading": "Example",
+      "text": "1% = 1/100 = 0.01, and 500% is 5 wholes."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "There are 100 squares. What percent are blue?",
+          "answer": "6%",
+          "wrong": [
+            {
+              "option": "94%",
+              "text": "That is the white part. 6 of 100 squares are blue, and percent means out of 100."
+            },
+            {
+              "option": "11%",
+              "text": "Count the full columns again: each is 10%. 6 of 100 squares are blue, and percent means out of 100."
+            },
+            {
+              "option": "16%",
+              "text": "Count the full columns again: each is 10%. 6 of 100 squares are blue, and percent means out of 100."
+            }
+          ],
+          "right": "6%. 6 of 100 squares are blue, and percent means out of 100.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              6
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Write 54% as a decimal.",
+          "answer": "0.54",
+          "wrong": [
+            {
+              "option": "54",
+              "text": "Percent means out of 100. 54% = 54/100 = 0.54."
+            },
+            {
+              "option": "0.054",
+              "text": "Divide by 100, not by 1,000. 54% = 54/100 = 0.54."
+            },
+            {
+              "option": "5.4",
+              "text": "Divide by 100, not by 10. 54% = 54/100 = 0.54."
+            }
+          ],
+          "right": "0.54. 54% = 54/100 = 0.54."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which percent is equal to 2/5?",
+          "answer": "40%",
+          "wrong": [
+            {
+              "option": "20%",
+              "text": "That is only 1/5. Multiply both numbers by 20: 2/5 = 40/100."
+            },
+            {
+              "option": "10%",
+              "text": "That multiplies the numerator and the denominator. Multiply both numbers by 20: 2/5 = 40/100."
+            },
+            {
+              "option": "60%",
+              "text": "That is the rest up to 1 whole. Multiply both numbers by 20: 2/5 = 40/100."
+            }
+          ],
+          "right": "40%. Multiply both numbers by 20: 2/5 = 40/100."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which fraction is equal to 60%? Write the answer in simplest form.",
+          "answer": "3/5",
+          "wrong": [
+            {
+              "option": "1/60",
+              "text": "60 is the number of hundredths. 60% = 60/100. Divide both numbers by 20."
+            },
+            {
+              "option": "3/20",
+              "text": "Divide both numbers by the same number. 60% = 60/100. Divide both numbers by 20."
+            },
+            {
+              "option": "2/5",
+              "text": "That is the rest up to 100%. 60% = 60/100. Divide both numbers by 20."
+            }
+          ],
+          "right": "3/5. 60% = 60/100. Divide both numbers by 20."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which decimal is equal to 430%?",
+          "answer": "4.3",
+          "wrong": [
+            {
+              "option": "43",
+              "text": "Divide by 100, not by 10. 430 ÷ 100 = 4.3."
+            },
+            {
+              "option": "0.3",
+              "text": "400% is 4 whole. 430 ÷ 100 = 4.3."
+            },
+            {
+              "option": "0.43",
+              "text": "Divide by 100, not by 1,000. 430 ÷ 100 = 4.3."
+            }
+          ],
+          "right": "4.3. 430 ÷ 100 = 4.3."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Write all four as percents. Which one is the least?",
+          "answer": "3/5",
+          "wrong": [
+            {
+              "option": "0.72",
+              "text": "It is 72%, and the least is 60%. As percents they are 60%, 67%, 72%, 77%."
+            },
+            {
+              "option": "77%",
+              "text": "It is 77%, and the least is 60%. As percents they are 60%, 67%, 72%, 77%."
+            },
+            {
+              "option": "67%",
+              "text": "It is 67%, and the least is 60%. As percents they are 60%, 67%, 72%, 77%."
+            }
+          ],
+          "right": "3/5. As percents they are 60%, 67%, 72%, 77%."
+        }
+      ]
+    }
+  ]
+}

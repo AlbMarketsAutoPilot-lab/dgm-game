@@ -1,0 +1,215 @@
+{
+  "id": "g5-7.4.1",
+  "number": "7.4.1",
+  "name": "Subtract fractions with unlike denominators using models",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Take parts away",
+      "text": "To take one fraction from another, cut the strip into parts that fit both. For 6/7 minus 1/2, use fourteenths: 12 parts are shaded, and 7 of them are crossed out. 5 parts are left, 5/14. The shaded part and the crossed-out part are both fractions of the whole strip. If you know the start and what is left, their difference was taken away. If there are not enough parts in the last strip, cross out parts of a full strip too."
+    },
+    {
+      "heading": "Example",
+      "text": "12 fourteenths minus 7 fourteenths is 5/14."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The crossed-out parts are taken away. Which subtraction does the strip show, in simplest form?",
+          "answer": "7/8 − 1/2",
+          "wrong": [
+            {
+              "option": "7/8 − 5/8",
+              "text": "Count the crossed-out parts again. The strip has 8 equal parts: 7 shaded, 7/8, and 4 crossed out, 4/8 = 1/2."
+            },
+            {
+              "option": "7/8 − 3/8",
+              "text": "That takes away the parts that are left. The strip has 8 equal parts: 7 shaded, 7/8, and 4 crossed out, 4/8 = 1/2."
+            },
+            {
+              "option": "1 − 1/2",
+              "text": "The first fraction is the shaded part, not the whole strip. The strip has 8 equal parts: 7 shaded, 7/8, and 4 crossed out, 4/8 = 1/2."
+            }
+          ],
+          "right": "7/8 − 1/2. The strip has 8 equal parts: 7 shaded, 7/8, and 4 crossed out, 4/8 = 1/2.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 8,
+                "k": 7,
+                "x": 4
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Both strips are cut into twelfths: they show 5/6 and 3/4. What is the difference in simplest form?",
+          "answer": "1/12",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "That subtracts the numerators and the denominators. 5/6 − 3/4 = 10/12 − 9/12 = 1/12."
+            },
+            {
+              "option": "1 7/12",
+              "text": "That adds instead of subtracting. 5/6 − 3/4 = 10/12 − 9/12 = 1/12."
+            },
+            {
+              "option": "1/6",
+              "text": "That changes the denominators but not the numerators. 5/6 − 3/4 = 10/12 − 9/12 = 1/12."
+            }
+          ],
+          "right": "1/12. 5/6 − 3/4 = 10/12 − 9/12 = 1/12.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 12,
+                "k": 10
+              },
+              {
+                "n": 12,
+                "k": 9
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The shaded part of the strip is a painted wall. Mei paints over 1/2 of the whole wall in white. What fraction of the wall keeps the old color, in simplest form?",
+          "answer": "1/3",
+          "wrong": [
+            {
+              "option": "2/3",
+              "text": "That changes the denominators but not the numerators. The shaded part is 5/6. 5/6 − 1/2 = 5/6 − 3/6 = 2/6 = 1/3."
+            },
+            {
+              "option": "1",
+              "text": "That subtracts the numerators and the denominators. The shaded part is 5/6. 5/6 − 1/2 = 5/6 − 3/6 = 2/6 = 1/3."
+            },
+            {
+              "option": "1 1/3",
+              "text": "That adds instead of subtracting. The shaded part is 5/6. 5/6 − 1/2 = 5/6 − 3/6 = 2/6 = 1/3."
+            }
+          ],
+          "right": "1/3. The shaded part is 5/6. 5/6 − 1/2 = 5/6 − 3/6 = 2/6 = 1/3.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 6,
+                "k": 5
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "3/4 − ___ = 1/12. The crossed-out parts show the missing fraction. What is it, in simplest form?",
+          "answer": "2/3",
+          "wrong": [
+            {
+              "option": "5/6",
+              "text": "That adds instead of subtracting. 8 of the 12 parts are crossed out. 3/4 − 1/12 = 9/12 − 1/12 = 8/12 = 2/3."
+            },
+            {
+              "option": "1/6",
+              "text": "That changes the denominators but not the numerators. 8 of the 12 parts are crossed out. 3/4 − 1/12 = 9/12 − 1/12 = 8/12 = 2/3."
+            },
+            {
+              "option": "1/4",
+              "text": "That subtracts the numerators and the denominators. 8 of the 12 parts are crossed out. 3/4 − 1/12 = 9/12 − 1/12 = 8/12 = 2/3."
+            }
+          ],
+          "right": "2/3. 8 of the 12 parts are crossed out. 3/4 − 1/12 = 9/12 − 1/12 = 8/12 = 2/3.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 12,
+                "k": 9,
+                "x": 8
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The strip shows 3/4 in eighths. Take away 1/2 and then 1/8 of the strip. What is left, in simplest form?",
+          "answer": "1/8",
+          "wrong": [
+            {
+              "option": "1/4",
+              "text": "1/8 was left out. 3/4 − 1/2 − 1/8 = 6/8 − 4/8 − 1/8 = 2/8 − 1/8 = 1/8."
+            },
+            {
+              "option": "5/8",
+              "text": "1/2 was left out. 3/4 − 1/2 − 1/8 = 6/8 − 4/8 − 1/8 = 2/8 − 1/8 = 1/8."
+            },
+            {
+              "option": "3/8",
+              "text": "1/8 was added, not subtracted. 3/4 − 1/2 − 1/8 = 6/8 − 4/8 − 1/8 = 2/8 − 1/8 = 1/8."
+            }
+          ],
+          "right": "1/8. 3/4 − 1/2 − 1/8 = 6/8 − 4/8 − 1/8 = 2/8 − 1/8 = 1/8.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 8,
+                "k": 6
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Use the strips to subtract 1/2 from 1 1/5. What is the difference in simplest form?",
+          "answer": "7/10",
+          "wrong": [
+            {
+              "option": "1 3/10",
+              "text": "That takes the smaller fraction from the greater one. 1 1/5 − 1/2 = 1 2/10 − 5/10 = 12/10 − 5/10 = 7/10."
+            },
+            {
+              "option": "1 7/10",
+              "text": "That adds instead of subtracting. 1 1/5 − 1/2 = 1 2/10 − 5/10 = 12/10 − 5/10 = 7/10."
+            },
+            {
+              "option": "4/5",
+              "text": "That is 1/10 too much. 1 1/5 − 1/2 = 1 2/10 − 5/10 = 12/10 − 5/10 = 7/10."
+            }
+          ],
+          "right": "7/10. 1 1/5 − 1/2 = 1 2/10 − 5/10 = 12/10 − 5/10 = 7/10.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 10,
+                "k": 10,
+                "x": 3
+              },
+              {
+                "n": 10,
+                "k": 2,
+                "x": 2
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

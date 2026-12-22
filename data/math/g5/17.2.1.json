@@ -1,0 +1,250 @@
+{
+  "id": "g5-17.2.1",
+  "number": "17.2.1",
+  "name": "Graph integers on horizontal and vertical number lines",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Numbers on both sides of 0",
+      "text": "Integers are the counting numbers, 0, and the negative numbers. On a number line going across, the positive integers are to the right of 0, and the negative integers are to the left. On a number line going up, positive is above 0 and negative is below. The minus sign tells the side, and the number tells how far from 0. Look at the numbers on the line first, because one mark can stand for more than 1. When you move from one side to the other, go to 0 first and then on. The distance between two points on different sides is the sum of their distances from 0."
+    },
+    {
+      "heading": "Example",
+      "text": "From −30 go 50 units to the right: 30 of them take you to 0, and 20 more to 20."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which integer does point A show?",
+          "answer": "−9",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "That is on the other side of 0. Point A is 9 units to the left of 0."
+            },
+            {
+              "option": "−10",
+              "text": "Left of 0 the numbers go down as you go left. Point A is 9 units to the left of 0."
+            },
+            {
+              "option": "−8",
+              "text": "That is 1 more than −9. Point A is 9 units to the left of 0."
+            }
+          ],
+          "right": "−9. Point A is 9 units to the left of 0.",
+          "pic": {
+            "kind": "iline",
+            "lo": -10,
+            "hi": 10,
+            "st": 1,
+            "lab": 2,
+            "pts": [
+              [
+                -9,
+                "A"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which point shows the integer −3?",
+          "answer": "Point B",
+          "wrong": [
+            {
+              "option": "Point A",
+              "text": "That point is at 3. Go 3 units to the left of 0."
+            },
+            {
+              "option": "Point D",
+              "text": "That point is at −7. Go 3 units to the left of 0."
+            },
+            {
+              "option": "Point C",
+              "text": "That point is at 9. Go 3 units to the left of 0."
+            }
+          ],
+          "right": "Point B. Go 3 units to the left of 0.",
+          "pic": {
+            "kind": "iline",
+            "lo": -10,
+            "hi": 10,
+            "st": 1,
+            "lab": 2,
+            "pts": [
+              [
+                3,
+                "A"
+              ],
+              [
+                -3,
+                "B"
+              ],
+              [
+                9,
+                "C"
+              ],
+              [
+                -7,
+                "D"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Look at the marks. Which integer does point A show?",
+          "answer": "−20",
+          "wrong": [
+            {
+              "option": "−1",
+              "text": "One mark stands for 20, not 1. Each mark is 20, and point A is 1 mark below 0."
+            },
+            {
+              "option": "20",
+              "text": "Point A is below 0. Each mark is 20, and point A is 1 mark below 0."
+            },
+            {
+              "option": "0",
+              "text": "That is one mark nearer to 0. Each mark is 20, and point A is 1 mark below 0."
+            }
+          ],
+          "right": "−20. Each mark is 20, and point A is 1 mark below 0.",
+          "pic": {
+            "kind": "iline",
+            "lo": -100,
+            "hi": 100,
+            "st": 20,
+            "lab": 2,
+            "up": true,
+            "pts": [
+              [
+                -20,
+                "A"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Start at A and go 4 units up. Where are you?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "−1",
+              "text": "That is on the other side of 0. From −3 it is 3 units to 0, and then 1 unit more."
+            },
+            {
+              "option": "−7",
+              "text": "That goes the other way, not up. From −3 it is 3 units to 0, and then 1 unit more."
+            },
+            {
+              "option": "4",
+              "text": "That starts at 0, not at −3. From −3 it is 3 units to 0, and then 1 unit more."
+            }
+          ],
+          "right": "1. From −3 it is 3 units to 0, and then 1 unit more.",
+          "pic": {
+            "kind": "iline",
+            "lo": -5,
+            "hi": 5,
+            "st": 1,
+            "lab": 2,
+            "up": true,
+            "pts": [
+              [
+                -3,
+                "A"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many units apart are points A and B?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "The points are on different sides of 0: add their distances from 0. It is 3 units from −3 to 0 and 7 units from 0 to 7: 3 + 7 = 10."
+            },
+            {
+              "option": "3",
+              "text": "That is only the distance from −3 to 0. It is 3 units from −3 to 0 and 7 units from 0 to 7: 3 + 7 = 10."
+            },
+            {
+              "option": "11",
+              "text": "Count the spaces, not the marks. It is 3 units from −3 to 0 and 7 units from 0 to 7: 3 + 7 = 10."
+            }
+          ],
+          "right": "10. It is 3 units from −3 to 0 and 7 units from 0 to 7: 3 + 7 = 10.",
+          "shuffle": true,
+          "pic": {
+            "kind": "iline",
+            "lo": -10,
+            "hi": 10,
+            "st": 1,
+            "lab": 2,
+            "pts": [
+              [
+                7,
+                "A"
+              ],
+              [
+                -3,
+                "B"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Point C lies in the middle between points A and B. At which integer is it?",
+          "answer": "−3",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "That is on the other side of 0. A and B are 12 units apart, so go 6 units from each."
+            },
+            {
+              "option": "6",
+              "text": "That is the distance from A to the middle, not the place. A and B are 12 units apart, so go 6 units from each."
+            },
+            {
+              "option": "0",
+              "text": "0 is not equally far from both points. A and B are 12 units apart, so go 6 units from each."
+            }
+          ],
+          "right": "−3. A and B are 12 units apart, so go 6 units from each.",
+          "pic": {
+            "kind": "iline",
+            "lo": -10,
+            "hi": 10,
+            "st": 1,
+            "lab": 2,
+            "pts": [
+              [
+                -9,
+                "A"
+              ],
+              [
+                3,
+                "B"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

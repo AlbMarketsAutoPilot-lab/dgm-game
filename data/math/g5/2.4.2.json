@@ -1,0 +1,149 @@
+{
+  "id": "g5-2.4.2",
+  "number": "2.4.2",
+  "name": "Choose decimals with a particular sum",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Find a sum",
+      "text": "To find two numbers with a given sum, add the pairs and compare with the target. Look at the last places first: 2.46 and 3.84 end in 6 and 4, which make 10 hundredths, and their sum is 6.3. To find the number that adds to another to make a target, subtract: 9.2 minus 3.66 is 5.54. For three numbers, pick two, then find the third. For a price, take each known price from the total. The closest sum is the one with the smallest distance from the target."
+    },
+    {
+      "heading": "Example",
+      "text": "Which pair makes 8? 2.375 and 5.625, because 375 and 625 thousandths make a whole."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Pick the two numbers that add up to 4.9: 1.23, 3.67, 3.57, 1.22",
+          "answer": "1.23 and 3.67",
+          "wrong": [
+            {
+              "option": "3.67 and 1.22",
+              "text": "3.67 + 1.22 = 4.89, not 4.9. 1.23 + 3.67 = 4.9."
+            },
+            {
+              "option": "3.67 and 3.57",
+              "text": "3.67 + 3.57 = 7.24, not 4.9. 1.23 + 3.67 = 4.9."
+            },
+            {
+              "option": "3.57 and 1.22",
+              "text": "3.57 + 1.22 = 4.79, not 4.9. 1.23 + 3.67 = 4.9."
+            }
+          ],
+          "right": "1.23 and 3.67. 1.23 + 3.67 = 4.9."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What number added to 6.57 makes 12.7?",
+          "answer": "6.13",
+          "wrong": [
+            {
+              "option": "19.27",
+              "text": "That adds; find the missing part by subtracting. 12.7 − 6.57 = 6.13, and 6.57 + 6.13 = 12.7."
+            },
+            {
+              "option": "14.27",
+              "text": "That takes the smaller digit from the larger one in each place instead of regrouping. 12.7 − 6.57 = 6.13, and 6.57 + 6.13 = 12.7."
+            },
+            {
+              "option": "6.23",
+              "text": "That is 0.1 too much: check the tenths. 12.7 − 6.57 = 6.13, and 6.57 + 6.13 = 12.7."
+            }
+          ],
+          "right": "6.13. 12.7 − 6.57 = 6.13, and 6.57 + 6.13 = 12.7."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which two numbers have a sum of exactly 4? 2.024, 2.076, 1.976, 2.124",
+          "answer": "2.024 and 1.976",
+          "wrong": [
+            {
+              "option": "2.076 and 2.124",
+              "text": "2.076 + 2.124 = 4.2, not 4. 2.024 + 1.976 = 4."
+            },
+            {
+              "option": "2.076 and 1.976",
+              "text": "2.076 + 1.976 = 4.052, not 4. 2.024 + 1.976 = 4."
+            },
+            {
+              "option": "1.976 and 2.124",
+              "text": "1.976 + 2.124 = 4.1, not 4. 2.024 + 1.976 = 4."
+            }
+          ],
+          "right": "2.024 and 1.976. 2.024 + 1.976 = 4."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which three numbers have a sum of 12? 1.4, 2.22, 2.95, 7.67, 2.93",
+          "answer": "1.4, 7.67 and 2.93",
+          "wrong": [
+            {
+              "option": "1.4, 2.22 and 7.67",
+              "text": "1.4 + 2.22 + 7.67 = 11.29, not 12. 1.4 + 7.67 + 2.93 = 12."
+            },
+            {
+              "option": "1.4, 2.95 and 7.67",
+              "text": "1.4 + 2.95 + 7.67 = 12.02, not 12. 1.4 + 7.67 + 2.93 = 12."
+            },
+            {
+              "option": "2.95, 7.67 and 2.93",
+              "text": "2.95 + 7.67 + 2.93 = 13.55, not 12. 1.4 + 7.67 + 2.93 = 12."
+            }
+          ],
+          "right": "1.4, 7.67 and 2.93. 1.4 + 7.67 + 2.93 = 12."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana wants to buy three things for exactly $34.00 in all. Two of them cost $2.42 and $2.84. How much must the third one cost?",
+          "answer": "$28.74",
+          "wrong": [
+            {
+              "option": "$31.58",
+              "text": "That takes away only $2.42. $34.00 − $2.42 − $2.84 = $28.74."
+            },
+            {
+              "option": "$5.26",
+              "text": "That is the cost of the two things, not the third. $34.00 − $2.42 − $2.84 = $28.74."
+            },
+            {
+              "option": "$34.42",
+              "text": "That adds $2.84 instead of taking it away. $34.00 − $2.42 − $2.84 = $28.74."
+            }
+          ],
+          "right": "$28.74. $34.00 − $2.42 − $2.84 = $28.74."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which two numbers have the sum closest to 7.3? 2.26, 3.829, 5.049, 4.503",
+          "answer": "2.26 and 5.049",
+          "wrong": [
+            {
+              "option": "2.26 and 4.503",
+              "text": "2.26 + 4.503 = 6.763, which is 0.537 away from 7.3. 2.26 + 5.049 = 7.309, only 0.009 away from 7.3."
+            },
+            {
+              "option": "2.26 and 3.829",
+              "text": "2.26 + 3.829 = 6.089, which is 1.211 away from 7.3. 2.26 + 5.049 = 7.309, only 0.009 away from 7.3."
+            },
+            {
+              "option": "3.829 and 4.503",
+              "text": "3.829 + 4.503 = 8.332, which is 1.032 away from 7.3. 2.26 + 5.049 = 7.309, only 0.009 away from 7.3."
+            }
+          ],
+          "right": "2.26 and 5.049. 2.26 + 5.049 = 7.309, only 0.009 away from 7.3."
+        }
+      ]
+    }
+  ]
+}

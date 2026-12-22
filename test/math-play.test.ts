@@ -21,7 +21,8 @@ describe("the chapters a quiz offers", () => {
     expect(ids(offerFor(person(10)))).toEqual(["g5-1.1.1", "g5-1.1.2", "g5-1.1.3", "g5-1.1.4"]);
   });
   it("until M9: when none of the next 4 has its questions, the sample chapter's lesson again (test only)", () => {
-    expect(ids(offerFor(person(10, { [SAMPLE]: "111111" })))).toEqual(["g5-1.1.1", "g5-1.1.2", "g5-1.1.3", "g5-1.1.4"]);
+    // Grade 5 Topic 1 has its questions (M9): after the sample chapter, the next 4 not yet done
+    expect(ids(offerFor(person(10, { [SAMPLE]: "111111" })))).toEqual(["g5-1.1.1", "g5-1.1.2", "g5-1.1.4", "g5-1.2.1"]);
     expect(ids(offerFor(person(14)))).toEqual(["g5-1.1.1", "g5-1.1.2", "g5-1.1.3", "g5-1.1.4"]); // Grade 6 and up: none yet
   });
 });
@@ -46,14 +47,14 @@ describe("what a quiz keeps", () => {
   });
   it("a word or idea chapter moves on to its next block (after 5, block 1)", () => {
     const six = [true, true, true, true, true, true];
-    const a = afterQuiz(person(10), { chapter: "g5-2.1.1", done: true, right: six }, "words");
-    expect(a.block).toEqual({ "g5-2.1.1": 2 });
-    const b = afterQuiz({ ...person(10), block: { "g5-2.1.1": 5 } }, { chapter: "g5-2.1.1", done: true, right: six }, "words");
-    expect(b.block).toEqual({ "g5-2.1.1": 1 });
+    const a = afterQuiz(person(10), { chapter: "g5-99.1.1", done: true, right: six }, "words");
+    expect(a.block).toEqual({ "g5-99.1.1": 2 });
+    const b = afterQuiz({ ...person(10), block: { "g5-99.1.1": 5 } }, { chapter: "g5-99.1.1", done: true, right: six }, "words");
+    expect(b.block).toEqual({ "g5-99.1.1": 1 });
   });
   it("a word or idea chapter gives the questions of the nickname's block", () => {
     const q = (n: number) => [{ level: "easy" as const, points: 1, question: `block ${n}`, answer: "a", wrong: [], right: "" }];
-    const ch: Chapter = { id: "g5-2.1.1", number: "2.1.1", name: "", kind: "words", intro: [], sets: [1, 2, 3, 4, 5].map((n) => ({ questions: q(n) })) };
+    const ch: Chapter = { id: "g5-99.1.1", number: "99.1.1", name: "", kind: "words", intro: [], sets: [1, 2, 3, 4, 5].map((n) => ({ questions: q(n) })) };
     expect(questionsFor(ch, Math.random, 3)[0].question).toBe("block 3");
     expect(questionsFor(ch, Math.random, 5)[0].question).toBe("block 5");
   });

@@ -1,0 +1,152 @@
+{
+  "id": "g5-5.5.1",
+  "number": "5.5.1",
+  "name": "Divide 2-digit and 3-digit numbers by 2-digit numbers",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Divide by a two-digit number",
+      "text": "Share the tens first, then the ones. For 187 divided by 17: 18 tens shared among 17 groups give 1 ten each, and 1 ten is left. Trade it: 17 ones give 1 one each. The quotient is 11. If something is left at the end, it is the remainder, and it must be less than the divisor: 190 divided by 17 is 11 R 3. To check, multiply the divisor by the quotient and add the remainder. That also finds a missing dividend."
+    },
+    {
+      "heading": "Example",
+      "text": "93 divided by 41: 2 groups are 82, and 11 is left: 2 R 11."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 84 ÷ 15?",
+          "answer": "5 R 9",
+          "wrong": [
+            {
+              "option": "50 R 9",
+              "text": "The digits of the quotient are one place too far to the left. 15 × 5 = 75, and 84 − 75 = 9, so 84 ÷ 15 = 5 R 9."
+            },
+            {
+              "option": "4 R 24",
+              "text": "The remainder 24 is not less than 15: one more group fits. 15 × 5 = 75, and 84 − 75 = 9, so 84 ÷ 15 = 5 R 9."
+            },
+            {
+              "option": "6 R 6",
+              "text": "15 × 6 = 90, which is more than 84. 15 × 5 = 75, and 84 − 75 = 9, so 84 ÷ 15 = 5 R 9."
+            }
+          ],
+          "right": "5 R 9. 15 × 5 = 75, and 84 − 75 = 9, so 84 ÷ 15 = 5 R 9."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the quotient: 885 ÷ 15. What is it?",
+          "answer": "59",
+          "wrong": [
+            {
+              "option": "49",
+              "text": "15 × 49 = 735: ten more groups of 15 fit. 15 × 59 = 885, so 885 ÷ 15 = 59."
+            },
+            {
+              "option": "58",
+              "text": "15 × 58 = 870: one more group of 15 fits. 15 × 59 = 885, so 885 ÷ 15 = 59."
+            },
+            {
+              "option": "590",
+              "text": "The digits are one place too far to the left. 15 × 59 = 885, so 885 ÷ 15 = 59."
+            }
+          ],
+          "right": "59. 15 × 59 = 885, so 885 ÷ 15 = 59.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 929 ÷ 24? Write the remainder too.",
+          "answer": "38 R 17",
+          "wrong": [
+            {
+              "option": "39 R 7",
+              "text": "24 × 39 = 936, which is more than 929. 24 × 38 = 912, and 929 − 912 = 17, so 929 ÷ 24 = 38 R 17."
+            },
+            {
+              "option": "37 R 41",
+              "text": "The remainder 41 is not less than 24: one more group fits. 24 × 38 = 912, and 929 − 912 = 17, so 929 ÷ 24 = 38 R 17."
+            },
+            {
+              "option": "380 R 17",
+              "text": "The digits of the quotient are one place too far to the left. 24 × 38 = 912, and 929 − 912 = 17, so 929 ÷ 24 = 38 R 17."
+            }
+          ],
+          "right": "38 R 17. 24 × 38 = 912, and 929 − 912 = 17, so 929 ÷ 24 = 38 R 17."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which expression checks that 713 ÷ 56 = 12 R 41?",
+          "answer": "56 × 12 + 41",
+          "wrong": [
+            {
+              "option": "56 × 41 + 12",
+              "text": "The remainder is added; it is not a factor. Divisor times quotient, plus the remainder: 672 + 41 = 713."
+            },
+            {
+              "option": "12 × 41 + 56",
+              "text": "Multiply the divisor by the quotient. Divisor times quotient, plus the remainder: 672 + 41 = 713."
+            },
+            {
+              "option": "56 × 12 − 41",
+              "text": "The remainder is what is left over, so it is added back. Divisor times quotient, plus the remainder: 672 + 41 = 713."
+            }
+          ],
+          "right": "56 × 12 + 41. Divisor times quotient, plus the remainder: 672 + 41 = 713."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "996 is 99 tens and 6 ones. 83 groups share the tens, as many as possible each. How many tens are left over?",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "That is how many tens each group gets. 83 × 1 = 83 tens are shared, and 99 − 83 = 16 tens are left."
+            },
+            {
+              "option": "15",
+              "text": "That is 1 too little. 83 × 1 = 83 tens are shared, and 99 − 83 = 16 tens are left."
+            },
+            {
+              "option": "99",
+              "text": "99 tens are enough to give each group one more ten. 83 × 1 = 83 tens are shared, and 99 − 83 = 16 tens are left."
+            }
+          ],
+          "right": "16. 83 × 1 = 83 tens are shared, and 99 − 83 = 16 tens are left.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "___ ÷ 21 = 17 R 13. What number goes in the blank?",
+          "answer": "370",
+          "wrong": [
+            {
+              "option": "357",
+              "text": "That leaves out the remainder 13. 21 × 17 = 357, and 357 + 13 = 370."
+            },
+            {
+              "option": "378",
+              "text": "That is one more group of 21 in place of the remainder. 21 × 17 = 357, and 357 + 13 = 370."
+            },
+            {
+              "option": "391",
+              "text": "That is one group of 21 too many. 21 × 17 = 357, and 357 + 13 = 370."
+            }
+          ],
+          "right": "370. 21 × 17 = 357, and 357 + 13 = 370.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "id": "g5-7.9.1",
+  "number": "7.9.1",
+  "name": "Subtract mixed numbers with like denominators",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Subtract mixed numbers",
+      "text": "With like denominators, subtract the fractions and subtract the wholes. If the first fraction is too small, rename one whole. 3 5/22 minus 1 9/22: 5 parts are fewer than 9. One whole is 22 parts, so 3 5/22 is 2 27/22. Now 27 parts minus 9 parts is 18 parts, and 2 minus 1 is 1: 1 18/22, or 1 9/11. On the strips, cross out the parts of the last strip and then parts of a full strip. From a whole number, rename one whole first."
+    },
+    {
+      "heading": "Example",
+      "text": "4 minus 5/22 is 3 22/22 minus 5/22: 3 17/22."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The strips show 2 5/8 − 1/8. What is left, in simplest form?",
+          "answer": "2 1/2",
+          "wrong": [
+            {
+              "option": "2 3/4",
+              "text": "That adds instead of subtracting. 2 5/8 − 1/8 = 2 4/8 = 2 1/2."
+            },
+            {
+              "option": "1 1/2",
+              "text": "That takes one whole too many. 2 5/8 − 1/8 = 2 4/8 = 2 1/2."
+            },
+            {
+              "option": "2 5/8",
+              "text": "That is 1/8 too much. 2 5/8 − 1/8 = 2 4/8 = 2 1/2."
+            }
+          ],
+          "right": "2 1/2. 2 5/8 − 1/8 = 2 4/8 = 2 1/2.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 8,
+                "k": 8
+              },
+              {
+                "n": 8,
+                "k": 8
+              },
+              {
+                "n": 8,
+                "k": 5,
+                "x": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Subtract: 15 5/9 − 2 2/9. What is the difference in simplest form?",
+          "answer": "13 1/3",
+          "wrong": [
+            {
+              "option": "17 7/9",
+              "text": "That adds instead of subtracting. 15 5/9 − 2 2/9 = 13 3/9 = 13 1/3."
+            },
+            {
+              "option": "12 1/3",
+              "text": "That takes one whole too many. 15 5/9 − 2 2/9 = 13 3/9 = 13 1/3."
+            },
+            {
+              "option": "13 4/9",
+              "text": "That is 1/9 too much. 15 5/9 − 2 2/9 = 13 3/9 = 13 1/3."
+            }
+          ],
+          "right": "13 1/3. 15 5/9 − 2 2/9 = 13 3/9 = 13 1/3."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The crossed-out parts are taken away. Which subtraction is it?",
+          "answer": "2 1/4 − 1 3/4",
+          "wrong": [
+            {
+              "option": "2 1/4 − 2/4",
+              "text": "That takes away what is left. The strips show 2 1/4, and 7 parts, 1 3/4, are crossed out."
+            },
+            {
+              "option": "2 1/4 − 1 2/4",
+              "text": "Count the crossed-out parts again. The strips show 2 1/4, and 7 parts, 1 3/4, are crossed out."
+            },
+            {
+              "option": "2 1/4 − 1 1/4",
+              "text": "Count the crossed-out parts again. The strips show 2 1/4, and 7 parts, 1 3/4, are crossed out."
+            }
+          ],
+          "right": "2 1/4 − 1 3/4. The strips show 2 1/4, and 7 parts, 1 3/4, are crossed out.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 4,
+                "k": 4,
+                "x": 2
+              },
+              {
+                "n": 4,
+                "k": 4,
+                "x": 4
+              },
+              {
+                "n": 4,
+                "k": 1,
+                "x": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Subtract: 11 11/20 − 6 17/20. What is the difference in simplest form?",
+          "answer": "4 7/10",
+          "wrong": [
+            {
+              "option": "5 3/10",
+              "text": "That takes the smaller fraction from the greater one. 11 11/20 − 6 17/20 = 10 31/20 − 6 17/20 = 4 14/20 = 4 7/10."
+            },
+            {
+              "option": "18 2/5",
+              "text": "That adds instead of subtracting. 11 11/20 − 6 17/20 = 10 31/20 − 6 17/20 = 4 14/20 = 4 7/10."
+            },
+            {
+              "option": "5 7/10",
+              "text": "One whole was renamed, but it was not taken from the whole numbers. 11 11/20 − 6 17/20 = 10 31/20 − 6 17/20 = 4 14/20 = 4 7/10."
+            }
+          ],
+          "right": "4 7/10. 11 11/20 − 6 17/20 = 10 31/20 − 6 17/20 = 4 14/20 = 4 7/10."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Work from left to right: 7 − 4 4/9 − 1 2/9. What is it in simplest form?",
+          "answer": "1 1/3",
+          "wrong": [
+            {
+              "option": "5 7/9",
+              "text": "4 4/9 was left out. 7 − 4 4/9 − 1 2/9 = 2 5/9 − 1 2/9 = 1 3/9 = 1 1/3."
+            },
+            {
+              "option": "2 5/9",
+              "text": "1 2/9 was left out. 7 − 4 4/9 − 1 2/9 = 2 5/9 − 1 2/9 = 1 3/9 = 1 1/3."
+            },
+            {
+              "option": "3 7/9",
+              "text": "1 2/9 was added, not subtracted. 7 − 4 4/9 − 1 2/9 = 2 5/9 − 1 2/9 = 1 3/9 = 1 1/3."
+            }
+          ],
+          "right": "1 1/3. 7 − 4 4/9 − 1 2/9 = 2 5/9 − 1 2/9 = 1 3/9 = 1 1/3."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A baker has 10 5/12 trays of rolls. 3 11/12 trays are sold in the morning and 1 1/12 trays at noon. How many trays are left? Write the answer in simplest form.",
+          "answer": "5 5/12",
+          "wrong": [
+            {
+              "option": "6 1/2",
+              "text": "1 1/12 was left out. 10 5/12 − 3 11/12 − 1 1/12 = 6 6/12 − 1 1/12 = 5 5/12."
+            },
+            {
+              "option": "9 1/3",
+              "text": "3 11/12 was left out. 10 5/12 − 3 11/12 − 1 1/12 = 6 6/12 − 1 1/12 = 5 5/12."
+            },
+            {
+              "option": "7 7/12",
+              "text": "1 1/12 was added, not subtracted. 10 5/12 − 3 11/12 − 1 1/12 = 6 6/12 − 1 1/12 = 5 5/12."
+            }
+          ],
+          "right": "5 5/12. 10 5/12 − 3 11/12 − 1 1/12 = 6 6/12 − 1 1/12 = 5 5/12."
+        }
+      ]
+    }
+  ]
+}

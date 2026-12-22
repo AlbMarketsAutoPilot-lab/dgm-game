@@ -1,0 +1,149 @@
+{
+  "id": "g5-2.2.1",
+  "number": "2.2.1",
+  "name": "Estimate sums and differences of decimals using rounding",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Estimate by rounding",
+      "text": "An estimate tells about how much a sum or a difference is. Round each number first, then add or subtract the rounded numbers. To the nearest whole number, look at the tenths: 5 or more rounds up. To the nearest tenth, look at the hundredths. 46.72 plus 18.39 is about 47 plus 18, which is 65. 9.468 minus 3.734 is about 9.5 minus 3.7, which is 5.8. An estimate checks an answer: if an exact answer is far from it, look for a mistake, such as points not lined up. For prices, round to the nearest dollar."
+    },
+    {
+      "heading": "Example",
+      "text": "$24.39 plus $5.81 is about $24 plus $6, which is $30."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Round each number to the nearest whole number, then add: 19.71 + 16.96. What is the estimate?",
+          "answer": "37",
+          "wrong": [
+            {
+              "option": "36.67",
+              "text": "That is the exact answer, not an estimate: round first. Rounded to the nearest whole number: 20 + 17 = 37."
+            },
+            {
+              "option": "36",
+              "text": "That rounds one number the wrong way. Rounded to the nearest whole number: 20 + 17 = 37."
+            },
+            {
+              "option": "35",
+              "text": "That drops the digits instead of rounding. Rounded to the nearest whole number: 20 + 17 = 37."
+            }
+          ],
+          "right": "37. Rounded to the nearest whole number: 20 + 17 = 37."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Round each number to the nearest tenth, then subtract: 11.112 − 5.939. What is the estimate?",
+          "answer": "5.2",
+          "wrong": [
+            {
+              "option": "5.173",
+              "text": "That is the exact answer, not an estimate: round first. Rounded to the nearest tenth: 11.1 − 5.9 = 5.2."
+            },
+            {
+              "option": "5.1",
+              "text": "That rounds one number the wrong way. Rounded to the nearest tenth: 11.1 − 5.9 = 5.2."
+            },
+            {
+              "option": "5.3",
+              "text": "That rounds one number the wrong way. Rounded to the nearest tenth: 11.1 − 5.9 = 5.2."
+            }
+          ],
+          "right": "5.2. Rounded to the nearest tenth: 11.1 − 5.9 = 5.2."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Round to the nearest whole number to estimate 225.29 − 92.9.",
+          "answer": "132",
+          "wrong": [
+            {
+              "option": "132.39",
+              "text": "That is the exact answer, not an estimate: round first. Rounded to the nearest whole number: 225 − 93 = 132."
+            },
+            {
+              "option": "133",
+              "text": "That rounds every number up. Rounded to the nearest whole number: 225 − 93 = 132."
+            },
+            {
+              "option": "131",
+              "text": "That rounds one number the wrong way. Rounded to the nearest whole number: 225 − 93 = 132."
+            }
+          ],
+          "right": "132. Rounded to the nearest whole number: 225 − 93 = 132."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "About how much is 28.21 + 27.7 + 26.223? Round each number to the nearest whole number.",
+          "answer": "82",
+          "wrong": [
+            {
+              "option": "82.133",
+              "text": "That is the exact answer, not an estimate: round first. Rounded to the nearest whole number: 28 + 28 + 26 = 82."
+            },
+            {
+              "option": "81",
+              "text": "That drops the digits instead of rounding. Rounded to the nearest whole number: 28 + 28 + 26 = 82."
+            },
+            {
+              "option": "83",
+              "text": "That rounds one number the wrong way. Rounded to the nearest whole number: 28 + 28 + 26 = 82."
+            }
+          ],
+          "right": "82. Rounded to the nearest whole number: 28 + 28 + 26 = 82."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai found 26.86 − 8.9 = 17.96. Round each number to the nearest whole number. Is Kai's answer reasonable?",
+          "answer": "Yes, it is close to 18",
+          "wrong": [
+            {
+              "option": "No, it should be about 18",
+              "text": "17.96 is close to the estimate 18, so it is reasonable. 27 − 9 = 18, and 17.96 is close to it."
+            },
+            {
+              "option": "Yes, it is close to 19",
+              "text": "That estimate rounds one number the wrong way. 27 − 9 = 18, and 17.96 is close to it."
+            },
+            {
+              "option": "Yes, it is close to 17",
+              "text": "That estimate rounds one number the wrong way. 27 − 9 = 18, and 17.96 is close to it."
+            }
+          ],
+          "right": "Yes, it is close to 18. 27 − 9 = 18, and 17.96 is close to it."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea buys a game for $13.68, a book for $7.12 and a puzzle for $7.22. Round each price to the nearest dollar. About how much does Lea spend?",
+          "answer": "$28",
+          "wrong": [
+            {
+              "option": "$28.02",
+              "text": "That is the exact cost, not an estimate: round each price first. $14 + $7 + $7 = $28."
+            },
+            {
+              "option": "$27",
+              "text": "That drops the cents instead of rounding. $14 + $7 + $7 = $28."
+            },
+            {
+              "option": "$29",
+              "text": "That rounds one price the wrong way. $14 + $7 + $7 = $28."
+            }
+          ],
+          "right": "$28. $14 + $7 + $7 = $28."
+        }
+      ]
+    }
+  ]
+}

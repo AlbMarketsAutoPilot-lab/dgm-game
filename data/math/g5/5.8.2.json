@@ -1,0 +1,155 @@
+{
+  "id": "g5-5.8.2",
+  "number": "5.8.2",
+  "name": "Multi-step word problems: multiplicative comparison",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Times as many, step by step",
+      "text": "Draw one part for the smaller number. If the greater one is 11 times as many, it has 11 parts. If the greater number is 132, one part is 132 divided by 11, which is 12. Together they have 12 more than 132, and the difference is 12 less than 132. If you know only the total, it has 11 parts and 1 more, 12 parts in all, so divide by 12. If the greater one is shared, multiply first, then divide."
+    },
+    {
+      "heading": "Example",
+      "text": "144 in all, one has 11 times as many: 144 divided by 12 is 12."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Tao has 551 points in a game. That is 19 times as many as Lea has. How many points do they have together?",
+          "answer": "580",
+          "wrong": [
+            {
+              "option": "10,469",
+              "text": "The 551 is the greater number already. 551 ÷ 19 = 29, and 551 + 29 = 580."
+            },
+            {
+              "option": "590",
+              "text": "That is 10 too much. 551 ÷ 19 = 29, and 551 + 29 = 580."
+            },
+            {
+              "option": "600",
+              "text": "That is 20 too much. 551 ÷ 19 = 29, and 551 + 29 = 580."
+            }
+          ],
+          "right": "580. 551 ÷ 19 = 29, and 551 + 29 = 580.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Lea collects 944 stamps. That is 16 times as many as Tao collects. How many more stamps does Lea collect than Tao?",
+          "answer": "885",
+          "wrong": [
+            {
+              "option": "59",
+              "text": "That is the smaller number, not the difference. 944 ÷ 16 = 59, and 944 − 59 = 885."
+            },
+            {
+              "option": "1,003",
+              "text": "That is the total, not the difference. 944 ÷ 16 = 59, and 944 − 59 = 885."
+            },
+            {
+              "option": "928",
+              "text": "Divide by 16 first, then subtract the quotient. 944 ÷ 16 = 59, and 944 − 59 = 885."
+            }
+          ],
+          "right": "885. 944 ÷ 16 = 59, and 944 − 59 = 885.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A small farm has 152 plants. A big farm has 8 times as many, in 16 equal rows. How many plants are in each row of the big farm?",
+          "answer": "76",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "Multiply by 8 first. 8 × 152 = 1,216, and 1,216 ÷ 16 = 76."
+            },
+            {
+              "option": "10",
+              "text": "\"8 times as many\" means multiply, not add. 8 × 152 = 1,216, and 1,216 ÷ 16 = 76."
+            },
+            {
+              "option": "66",
+              "text": "16 × 66 = 1,056: ten more groups of 16 fit. 8 × 152 = 1,216, and 1,216 ÷ 16 = 76."
+            }
+          ],
+          "right": "76. 8 × 152 = 1,216, and 1,216 ÷ 16 = 76.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A small oven bakes 396 rolls in 18 hours, the same number each hour. A big oven bakes 9 times as many each hour. How many rolls does the big oven bake each hour?",
+          "answer": "198",
+          "wrong": [
+            {
+              "option": "22",
+              "text": "That is for the first one, each hour. 396 ÷ 18 = 22, and 9 × 22 = 198."
+            },
+            {
+              "option": "3,564",
+              "text": "That is what the second one makes in 18 hours. 396 ÷ 18 = 22, and 9 × 22 = 198."
+            },
+            {
+              "option": "208",
+              "text": "Check the product: that is 10 too much. 396 ÷ 18 = 22, and 9 × 22 = 198."
+            }
+          ],
+          "right": "198. 396 ÷ 18 = 22, and 9 × 22 = 198.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana and Mei have 1,575 cards together. Ana has 24 times as many as Mei. How many cards does Mei have?",
+          "answer": "63",
+          "wrong": [
+            {
+              "option": "1,512",
+              "text": "That is the greater number. The total is 24 + 1 = 25 equal parts: 1,575 ÷ 25 = 63."
+            },
+            {
+              "option": "65",
+              "text": "The total is 24 parts and 1 more part, so divide by 25, not 24. The total is 24 + 1 = 25 equal parts: 1,575 ÷ 25 = 63."
+            },
+            {
+              "option": "787",
+              "text": "The two shares are not equal. The total is 24 + 1 = 25 equal parts: 1,575 ÷ 25 = 63."
+            }
+          ],
+          "right": "63. The total is 24 + 1 = 25 equal parts: 1,575 ÷ 25 = 63.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A zoo sells 710 tickets online and 1,338 tickets at the gate. A small museum sells 64 tickets in all. The zoo's total is how many times as many as the museum's total?",
+          "answer": "32",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "Add both numbers of the greater total first. 710 + 1,338 = 2,048, and 2,048 ÷ 64 = 32."
+            },
+            {
+              "option": "20",
+              "text": "Add both numbers of the greater total first. 710 + 1,338 = 2,048, and 2,048 ÷ 64 = 32."
+            },
+            {
+              "option": "1,984",
+              "text": "How many times as many means divide, not subtract. 710 + 1,338 = 2,048, and 2,048 ÷ 64 = 32."
+            }
+          ],
+          "right": "32. 710 + 1,338 = 2,048, and 2,048 ÷ 64 = 32.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

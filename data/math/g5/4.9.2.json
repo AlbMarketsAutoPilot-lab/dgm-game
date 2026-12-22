@@ -1,0 +1,149 @@
+{
+  "id": "g5-4.9.2",
+  "number": "4.9.2",
+  "name": "Multiply money amounts: multi-step word problems",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Money in more than one step",
+      "text": "Plan the steps. Saving $6.25 a week for 7 weeks is $43.75; spending $15.80 leaves $27.95. Add a fee after multiplying. To find a saving, find the cost of buying one at a time, then subtract the pack price. Add hours first, then multiply by the pay per hour. With a budget, subtract each cost. Check each step with an estimate."
+    },
+    {
+      "heading": "Example",
+      "text": "3 shirts at $12.65 and 2 caps at $8.40 from $60: $37.95 and $16.80, so $5.25 is left."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Ana saves $8.35 a week for 6 weeks, then spends $2.35. How much is left?",
+          "answer": "$47.75",
+          "wrong": [
+            {
+              "option": "$50.10",
+              "text": "That forgets to subtract $2.35. 6 × $8.35 = $50.10, and $50.10 − $2.35 = $47.75."
+            },
+            {
+              "option": "$52.45",
+              "text": "That adds what was spent. 6 × $8.35 = $50.10, and $50.10 − $2.35 = $47.75."
+            },
+            {
+              "option": "$48.75",
+              "text": "That is $1 too much. 6 × $8.35 = $50.10, and $50.10 − $2.35 = $47.75."
+            }
+          ],
+          "right": "$47.75. 6 × $8.35 = $50.10, and $50.10 − $2.35 = $47.75."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Mei orders 3 pizzas at $9.75 each and pays $4.60 for delivery. What is the total?",
+          "answer": "$33.85",
+          "wrong": [
+            {
+              "option": "$29.25",
+              "text": "That leaves out the delivery. 3 × $9.75 = $29.25, and $29.25 + $4.60 = $33.85."
+            },
+            {
+              "option": "$14.35",
+              "text": "That is one pizza only. 3 × $9.75 = $29.25, and $29.25 + $4.60 = $33.85."
+            },
+            {
+              "option": "$32.85",
+              "text": "That is $1 too little. 3 × $9.75 = $29.25, and $29.25 + $4.60 = $33.85."
+            }
+          ],
+          "right": "$33.85. 3 × $9.75 = $29.25, and $29.25 + $4.60 = $33.85."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Single pens cost $2.95 each. A pack of 9 pens costs $11.90. How much is saved by buying the pack instead of 9 single pens?",
+          "answer": "$14.65",
+          "wrong": [
+            {
+              "option": "$26.55",
+              "text": "That is the cost of the single pens. 9 × $2.95 = $26.55, and $26.55 − $11.90 = $14.65."
+            },
+            {
+              "option": "$38.45",
+              "text": "That adds; the saving is a difference. 9 × $2.95 = $26.55, and $26.55 − $11.90 = $14.65."
+            },
+            {
+              "option": "$15.65",
+              "text": "That is $1 too much. 9 × $2.95 = $26.55, and $26.55 − $11.90 = $14.65."
+            }
+          ],
+          "right": "$14.65. 9 × $2.95 = $26.55, and $26.55 − $11.90 = $14.65."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei works 2.2 hours on Saturday and 5.2 hours on Sunday and earns $12.70 an hour. How much does Mei earn in all?",
+          "answer": "$93.98",
+          "wrong": [
+            {
+              "option": "$27.94",
+              "text": "That is Saturday only. 2.2 + 5.2 = 7.4 hours, and 7.4 × $12.70 = $93.98."
+            },
+            {
+              "option": "$20.10",
+              "text": "That adds the pay to the hours. 2.2 + 5.2 = 7.4 hours, and 7.4 × $12.70 = $93.98."
+            },
+            {
+              "option": "$92.98",
+              "text": "That is $1 too little. 2.2 + 5.2 = 7.4 hours, and 7.4 × $12.70 = $93.98."
+            }
+          ],
+          "right": "$93.98. 2.2 + 5.2 = 7.4 hours, and 7.4 × $12.70 = $93.98."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A club has $200. It buys 3 shirts at $6.10 each and 7 hats at $8.75 each. How much money is left?",
+          "answer": "$120.45",
+          "wrong": [
+            {
+              "option": "$79.55",
+              "text": "That is the cost, not what is left. 3 × $6.10 = $18.30 and 7 × $8.75 = $61.25; $200 − $18.30 − $61.25 = $120.45."
+            },
+            {
+              "option": "$119.45",
+              "text": "That is $1 too little. 3 × $6.10 = $18.30 and 7 × $8.75 = $61.25; $200 − $18.30 − $61.25 = $120.45."
+            },
+            {
+              "option": "$120.35",
+              "text": "That is $0.10 too little. 3 × $6.10 = $18.30 and 7 × $8.75 = $61.25; $200 − $18.30 − $61.25 = $120.45."
+            }
+          ],
+          "right": "$120.45. 3 × $6.10 = $18.30 and 7 × $8.75 = $61.25; $200 − $18.30 − $61.25 = $120.45."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam works 3.6 hours each week and earns $8.85 an hour. How much does Sam earn in 5 weeks?",
+          "answer": "$159.30",
+          "wrong": [
+            {
+              "option": "$1,593",
+              "text": "The decimal point is one place too far to the right. 3.6 × $8.85 = $31.86 a week, and 5 × $31.86 = $159.30."
+            },
+            {
+              "option": "$160.30",
+              "text": "That is $1 too much. 3.6 × $8.85 = $31.86 a week, and 5 × $31.86 = $159.30."
+            },
+            {
+              "option": "$159.40",
+              "text": "That is $0.10 too much. 3.6 × $8.85 = $31.86 a week, and 5 × $31.86 = $159.30."
+            }
+          ],
+          "right": "$159.30. 3.6 × $8.85 = $31.86 a week, and 5 × $31.86 = $159.30."
+        }
+      ]
+    }
+  ]
+}

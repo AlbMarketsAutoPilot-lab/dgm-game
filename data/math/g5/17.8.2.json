@@ -1,0 +1,179 @@
+{
+  "id": "g5-17.8.2",
+  "number": "17.8.2",
+  "name": "Benchmark percents with strip models: multiples of 10, 20, 25, 33, and 50",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Percents you should know",
+      "text": "Some percents are easy, because they cut a strip into a few equal parts. 50% is one half, 25% is one fourth, 20% is one fifth, and 10% is one tenth. One third is a little more than 33%: it is exactly 33 and one third percent. The strip has two rows of numbers: percents above, amounts below. To find a percent of an amount, find one part first and take it as many times as you need. If you know the amount of some parts, divide to find one part, and then find all of them. More than 100% is more than the whole."
+    },
+    {
+      "heading": "Example",
+      "text": "One tenth of 5,000 is 500. So 10% of 5,000 is 500."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The strip is 100%. Which percent belongs in the red box?",
+          "answer": "70%",
+          "wrong": [
+            {
+              "option": "30%",
+              "text": "That is the white part. 100% is cut into 10 equal parts, and 7 of them are blue."
+            },
+            {
+              "option": "60%",
+              "text": "That is one part too few. 100% is cut into 10 equal parts, and 7 of them are blue."
+            },
+            {
+              "option": "7%",
+              "text": "That is the number of blue parts. 100% is cut into 10 equal parts, and 7 of them are blue."
+            }
+          ],
+          "right": "70%. 100% is cut into 10 equal parts, and 7 of them are blue.",
+          "pic": {
+            "kind": "pstrip",
+            "n": 10,
+            "k": 7,
+            "pct": "?"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find 20% of 200.",
+          "answer": "40",
+          "wrong": [
+            {
+              "option": "160",
+              "text": "That is the white part. 20% is 1 of 5 equal parts: 200 ÷ 5 = 40."
+            },
+            {
+              "option": "80",
+              "text": "That is two parts. 20% is 1 of 5 equal parts: 200 ÷ 5 = 40."
+            },
+            {
+              "option": "20",
+              "text": "That is the percent, not the amount. 20% is 1 of 5 equal parts: 200 ÷ 5 = 40."
+            }
+          ],
+          "right": "40. 20% is 1 of 5 equal parts: 200 ÷ 5 = 40.",
+          "pic": {
+            "kind": "pstrip",
+            "n": 5,
+            "k": 1,
+            "pct": "20%",
+            "part": "?",
+            "whole": 200
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find 75% of 152.",
+          "answer": "114",
+          "wrong": [
+            {
+              "option": "38",
+              "text": "That is only one part, 25%. One part is 152 ÷ 4 = 38, and 3 × 38 = 114."
+            },
+            {
+              "option": "152",
+              "text": "That is one part too many. One part is 152 ÷ 4 = 38, and 3 × 38 = 114."
+            },
+            {
+              "option": "115",
+              "text": "That is 1 too much. One part is 152 ÷ 4 = 38, and 3 × 38 = 114."
+            }
+          ],
+          "right": "114. One part is 152 ÷ 4 = 38, and 3 × 38 = 114.",
+          "pic": {
+            "kind": "pstrip",
+            "n": 4,
+            "k": 3,
+            "pct": "75%",
+            "part": "?",
+            "whole": 152
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "80% of a number is 48. What is the number?",
+          "answer": "60",
+          "wrong": [
+            {
+              "option": "240",
+              "text": "48 is the whole blue part. One part is 48 ÷ 4 = 12, and 5 × 12 = 60."
+            },
+            {
+              "option": "12",
+              "text": "That is only the white part. One part is 48 ÷ 4 = 12, and 5 × 12 = 60."
+            },
+            {
+              "option": "72",
+              "text": "That is one part too many. One part is 48 ÷ 4 = 12, and 5 × 12 = 60."
+            }
+          ],
+          "right": "60. One part is 48 ÷ 4 = 12, and 5 × 12 = 60.",
+          "pic": {
+            "kind": "pstrip",
+            "n": 5,
+            "k": 4,
+            "pct": "80%",
+            "part": 48,
+            "whole": "?"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A runner has done 12 laps. That is 66 2/3% of the training. How many laps is the whole training?",
+          "answer": "18",
+          "wrong": [
+            {
+              "option": "36",
+              "text": "12 is 2 parts, not one. Think of 3 parts. One is 12 ÷ 2 = 6, and 3 × 6 = 18."
+            },
+            {
+              "option": "6",
+              "text": "That is only the rest. Think of 3 parts. One is 12 ÷ 2 = 6, and 3 × 6 = 18."
+            },
+            {
+              "option": "19",
+              "text": "That is 1 too much. Think of 3 parts. One is 12 ÷ 2 = 6, and 3 × 6 = 18."
+            }
+          ],
+          "right": "18. Think of 3 parts. One is 12 ÷ 2 = 6, and 3 × 6 = 18."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is 225% of 116?",
+          "answer": "261",
+          "wrong": [
+            {
+              "option": "145",
+              "text": "That is only the part past 100%. 100% is 116, and 25% is 29. 116 + 145 = 261."
+            },
+            {
+              "option": "241",
+              "text": "The percent is not a number of things. 100% is 116, and 25% is 29. 116 + 145 = 261."
+            },
+            {
+              "option": "290",
+              "text": "That is 25% too much. 100% is 116, and 25% is 29. 116 + 145 = 261."
+            }
+          ],
+          "right": "261. 100% is 116, and 25% is 29. 116 + 145 = 261."
+        }
+      ]
+    }
+  ]
+}

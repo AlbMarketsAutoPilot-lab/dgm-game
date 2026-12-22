@@ -1,0 +1,149 @@
+{
+  "id": "g5-7.5.4",
+  "number": "7.5.4",
+  "name": "Add 3 or more fractions: word problems",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Stories with three or four fractions",
+      "text": "Read what each fraction tells you. If the parts are put together, add them all with one common denominator. If the parts belong to one whole and the rest is asked, add them and take the sum away from 1. If there is a goal, take the sum away from the goal. For 3/11, 1/2 and 1/22 of a job: 6/22, 11/22 and 1/22 make 18/22, so 9/11 is done and 2/11 is left. Check that the answer makes sense in the story."
+    },
+    {
+      "heading": "Example",
+      "text": "3/22, 5/22 and 7/22 of an hour make 15/22 of an hour."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Kai reads for 3/8 hour, draws for 3/4 hour and plays chess for 1/2 hour. How many hours is that in all? Write the answer in simplest form.",
+          "answer": "1 5/8",
+          "wrong": [
+            {
+              "option": "1 1/8",
+              "text": "1/2 was left out. 3/8 + 3/4 + 1/2 = 3/8 + 6/8 + 4/8 = 13/8 = 1 5/8."
+            },
+            {
+              "option": "7/8",
+              "text": "3/4 was left out. 3/8 + 3/4 + 1/2 = 3/8 + 6/8 + 4/8 = 13/8 = 1 5/8."
+            },
+            {
+              "option": "1/2",
+              "text": "That adds the numerators and the denominators. 3/8 + 3/4 + 1/2 = 3/8 + 6/8 + 4/8 = 13/8 = 1 5/8."
+            }
+          ],
+          "right": "1 5/8. 3/8 + 3/4 + 1/2 = 3/8 + 6/8 + 4/8 = 13/8 = 1 5/8."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A class plants 1/5 of its garden with beans, 1/10 with carrots and 1/4 with onions. What fraction of the garden is planted? Give the answer in simplest form.",
+          "answer": "11/20",
+          "wrong": [
+            {
+              "option": "3/10",
+              "text": "1/4 was left out. 1/5 + 1/10 + 1/4 = 4/20 + 2/20 + 5/20 = 11/20."
+            },
+            {
+              "option": "3/19",
+              "text": "That adds the numerators and the denominators. 1/5 + 1/10 + 1/4 = 4/20 + 2/20 + 5/20 = 11/20."
+            },
+            {
+              "option": "3/20",
+              "text": "That changes the denominators but not the numerators. 1/5 + 1/10 + 1/4 = 4/20 + 2/20 + 5/20 = 11/20."
+            }
+          ],
+          "right": "11/20. 1/5 + 1/10 + 1/4 = 4/20 + 2/20 + 5/20 = 11/20."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Sam spends 2/3 of the pocket money on a book, 1/6 on a snack and 1/10 on a ticket. What fraction of the money is left? Give the answer in simplest form.",
+          "answer": "1/15",
+          "wrong": [
+            {
+              "option": "11/15",
+              "text": "2/3 was left out. 2/3 + 1/6 + 1/10 = 20/30 + 5/30 + 3/30 = 28/30 = 14/15. The rest is 1 − 14/15 = 1/15."
+            },
+            {
+              "option": "1/6",
+              "text": "1/10 was left out. 2/3 + 1/6 + 1/10 = 20/30 + 5/30 + 3/30 = 28/30 = 14/15. The rest is 1 − 14/15 = 1/15."
+            },
+            {
+              "option": "14/15",
+              "text": "That is the sum of the three parts, not the rest. 2/3 + 1/6 + 1/10 = 20/30 + 5/30 + 3/30 = 28/30 = 14/15. The rest is 1 − 14/15 = 1/15."
+            }
+          ],
+          "right": "1/15. 2/3 + 1/6 + 1/10 = 20/30 + 5/30 + 3/30 = 28/30 = 14/15. The rest is 1 − 14/15 = 1/15."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Three jars of the same size are 3/4, 5/12 and 7/8 full of paint. How many full jars of paint is that in all? Give the answer in simplest form.",
+          "answer": "2 1/24",
+          "wrong": [
+            {
+              "option": "5/8",
+              "text": "That adds the numerators and the denominators. 3/4 + 5/12 + 7/8 = 18/24 + 10/24 + 21/24 = 49/24 = 2 1/24."
+            },
+            {
+              "option": "1 5/8",
+              "text": "5/12 was left out. 3/4 + 5/12 + 7/8 = 18/24 + 10/24 + 21/24 = 49/24 = 2 1/24."
+            },
+            {
+              "option": "1 1/6",
+              "text": "7/8 was left out. 3/4 + 5/12 + 7/8 = 18/24 + 10/24 + 21/24 = 49/24 = 2 1/24."
+            }
+          ],
+          "right": "2 1/24. 3/4 + 5/12 + 7/8 = 18/24 + 10/24 + 21/24 = 49/24 = 2 1/24."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai practices the guitar for 2/3 hour on Monday, 1/2 hour on Tuesday, 1/6 hour on Thursday and 5/8 hour on Friday. How many hours does Kai practice that week? Write the answer in simplest form.",
+          "answer": "1 23/24",
+          "wrong": [
+            {
+              "option": "9/19",
+              "text": "That adds the numerators and the denominators. 2/3 + 1/2 + 1/6 + 5/8 = 16/24 + 12/24 + 4/24 + 15/24 = 47/24 = 1 23/24."
+            },
+            {
+              "option": "1 1/3",
+              "text": "5/8 was left out. 2/3 + 1/2 + 1/6 + 5/8 = 16/24 + 12/24 + 4/24 + 15/24 = 47/24 = 1 23/24."
+            },
+            {
+              "option": "3/8",
+              "text": "That changes the denominators but not the numerators. 2/3 + 1/2 + 1/6 + 5/8 = 16/24 + 12/24 + 4/24 + 15/24 = 47/24 = 1 23/24."
+            }
+          ],
+          "right": "1 23/24. 2/3 + 1/2 + 1/6 + 5/8 = 16/24 + 12/24 + 4/24 + 15/24 = 47/24 = 1 23/24."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A craft needs 1 sheet of gold paper. Mei has pieces of 1/3 sheet, 1/4 sheet and 1/12 sheet. How much more paper does Mei need, in sheets? Write the answer in simplest form.",
+          "answer": "1/3",
+          "wrong": [
+            {
+              "option": "5/12",
+              "text": "1/12 was left out. 1/3 + 1/4 + 1/12 = 4/12 + 3/12 + 1/12 = 8/12 = 2/3. Then 1 − 2/3 = 1/3."
+            },
+            {
+              "option": "2/3",
+              "text": "That is what there is already. 1/3 + 1/4 + 1/12 = 4/12 + 3/12 + 1/12 = 8/12 = 2/3. Then 1 − 2/3 = 1/3."
+            },
+            {
+              "option": "1 1/3",
+              "text": "That is one whole too many. 1/3 + 1/4 + 1/12 = 4/12 + 3/12 + 1/12 = 8/12 = 2/3. Then 1 − 2/3 = 1/3."
+            }
+          ],
+          "right": "1/3. 1/3 + 1/4 + 1/12 = 4/12 + 3/12 + 1/12 = 8/12 = 2/3. Then 1 − 2/3 = 1/3."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "id": "g5-16.2.3",
+  "number": "16.2.3",
+  "name": "Pick all the names for a quadrilateral",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "One shape, many names",
+      "text": "Start at the top and go down: every shape with 4 sides is a quadrilateral. With exactly 1 pair of parallel sides, it is a trapezoid, and no other name fits. With 2 pairs, it is a parallelogram. With 4 right angles, it is a rectangle too. With 4 equal sides, it is a rhombus too. With both, it is a square, and all 5 names fit. In a parallelogram, opposite sides are equal, and one right angle makes all 4 right. Two shapes share the names that are on both lists."
+    },
+    {
+      "heading": "Example",
+      "text": "What can we call a square tile? Quadrilateral, parallelogram, rectangle, rhombus, and square. When you count the rectangles in a box, count the squares too."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Besides quadrilateral, which names fit this shape?",
+          "answer": "parallelogram, rectangle",
+          "wrong": [
+            {
+              "option": "every name but trapezoid",
+              "text": "Those are the names of a square. It has 2 pairs of parallel sides, 4 right angles, and sides that are not all equal."
+            },
+            {
+              "option": "only parallelogram",
+              "text": "Those are the names of a parallelogram. It has 2 pairs of parallel sides, 4 right angles, and sides that are not all equal."
+            },
+            {
+              "option": "only trapezoid",
+              "text": "Those are the names of a trapezoid. It has 2 pairs of parallel sides, 4 right angles, and sides that are not all equal."
+            }
+          ],
+          "right": "parallelogram, rectangle. It has 2 pairs of parallel sides, 4 right angles, and sides that are not all equal.",
+          "pic": {
+            "kind": "geo",
+            "shape": {
+              "pts": [
+                [
+                  3,
+                  2
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  0
+                ]
+              ],
+              "c": 0,
+              "ticks": true,
+              "rt": true
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Two sides that meet in a parallelogram are 24 and 10 units long, with an angle of 90° between them. Which name does NOT fit it?",
+          "answer": "trapezoid",
+          "wrong": [
+            {
+              "option": "rectangle",
+              "text": "That name fits: it has 4 right angles. One right angle makes all 4 angles right. Its sides are 24 and 10 units, so they are not all equal. A trapezoid has exactly 1 pair of parallel sides."
+            },
+            {
+              "option": "parallelogram",
+              "text": "That name fits: it has 2 pairs of parallel sides. One right angle makes all 4 angles right. Its sides are 24 and 10 units, so they are not all equal. A trapezoid has exactly 1 pair of parallel sides."
+            },
+            {
+              "option": "quadrilateral",
+              "text": "It has 4 sides, so that name fits. One right angle makes all 4 angles right. Its sides are 24 and 10 units, so they are not all equal. A trapezoid has exactly 1 pair of parallel sides."
+            }
+          ],
+          "right": "trapezoid. One right angle makes all 4 angles right. Its sides are 24 and 10 units, so they are not all equal. A trapezoid has exactly 1 pair of parallel sides."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A box has 6 squares, 25 trapezoids, 13 rectangles that are not squares, and 10 rhombuses that are not squares. How many of the shapes are parallelograms?",
+          "answer": "29",
+          "wrong": [
+            {
+              "option": "23",
+              "text": "Squares are parallelograms too. Squares, rectangles, and rhombuses all have 2 pairs of parallel sides: 6 + 13 + 10 = 29."
+            },
+            {
+              "option": "28",
+              "text": "That is 1 too little. Squares, rectangles, and rhombuses all have 2 pairs of parallel sides: 6 + 13 + 10 = 29."
+            },
+            {
+              "option": "27",
+              "text": "That is 2 too little. Squares, rectangles, and rhombuses all have 2 pairs of parallel sides: 6 + 13 + 10 = 29."
+            }
+          ],
+          "right": "29. Squares, rectangles, and rhombuses all have 2 pairs of parallel sides: 6 + 13 + 10 = 29.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The best names for two shapes are trapezoid and rhombus. Besides quadrilateral, which names fit both shapes?",
+          "answer": "no other name",
+          "wrong": [
+            {
+              "option": "parallelogram, rectangle",
+              "text": "Not all of these names fit both, or one is missing. The names of a trapezoid: quadrilateral and trapezoid. The names of a rhombus: quadrilateral, parallelogram, and rhombus."
+            },
+            {
+              "option": "parallelogram, rhombus",
+              "text": "Not all of these names fit both, or one is missing. The names of a trapezoid: quadrilateral and trapezoid. The names of a rhombus: quadrilateral, parallelogram, and rhombus."
+            },
+            {
+              "option": "only parallelogram",
+              "text": "Not all of these names fit both, or one is missing. The names of a trapezoid: quadrilateral and trapezoid. The names of a rhombus: quadrilateral, parallelogram, and rhombus."
+            }
+          ],
+          "right": "no other name. The names of a trapezoid: quadrilateral and trapezoid. The names of a rhombus: quadrilateral, parallelogram, and rhombus."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "These names fit ABCD: quadrilateral and parallelogram. Which one more name fits?",
+          "answer": "rectangle",
+          "wrong": [
+            {
+              "option": "square",
+              "text": "That name does not fit. A square needs 4 right angles and 4 equal sides. It has 2 pairs of parallel sides, 4 right angles, and sides that are not all equal."
+            },
+            {
+              "option": "rhombus",
+              "text": "That name does not fit. A rhombus needs 4 equal sides. It has 2 pairs of parallel sides, 4 right angles, and sides that are not all equal."
+            },
+            {
+              "option": "trapezoid",
+              "text": "That name does not fit. A trapezoid has exactly 1 pair of parallel sides. It has 2 pairs of parallel sides, 4 right angles, and sides that are not all equal."
+            }
+          ],
+          "right": "rectangle. It has 2 pairs of parallel sides, 4 right angles, and sides that are not all equal.",
+          "pic": {
+            "kind": "plane",
+            "x": 10,
+            "y": 6,
+            "pts": [
+              [
+                6,
+                3,
+                "A"
+              ],
+              [
+                2,
+                3,
+                "B"
+              ],
+              [
+                2,
+                1,
+                "C"
+              ],
+              [
+                6,
+                1,
+                "D"
+              ]
+            ],
+            "loop": [
+              [
+                6,
+                3
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                6,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A shape is a parallelogram and a rhombus. Which can be its side lengths, in order?",
+          "answer": "12, 12, 12, 12",
+          "wrong": [
+            {
+              "option": "12, 20, 12, 22",
+              "text": "Sides across from each other must be equal. All 4 sides are equal."
+            },
+            {
+              "option": "12, 20, 12, 20",
+              "text": "A rhombus has 4 equal sides. All 4 sides are equal."
+            },
+            {
+              "option": "12, 12, 20, 20",
+              "text": "Sides across from each other must be equal. All 4 sides are equal."
+            }
+          ],
+          "right": "12, 12, 12, 12. All 4 sides are equal."
+        }
+      ]
+    }
+  ]
+}

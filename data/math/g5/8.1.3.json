@@ -1,0 +1,220 @@
+{
+  "id": "g5-8.1.3",
+  "number": "8.1.3",
+  "name": "Multiply fractions by whole numbers using models: complete the equation",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Models and equations",
+      "text": "Read an equation from a model step by step. The first number is the number of groups or hops. The fraction is one group. The product is everything together. For 5 times 4/11 there are 5 groups with 4 parts, 20 parts of 1/11: 20/11, or 1 9/11. If the number of groups is missing, count how many groups fit. If the fraction is missing, look at one group only, not at all of them. The same product can come from other groups: 20 parts are also 10 groups of 2/11."
+    },
+    {
+      "heading": "Example",
+      "text": "6 times 3/13 is 18 times 1/13: 18/13, or 1 5/13."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use the hops to complete the equation: 2 × 5/6 = ___. Give the answer in simplest form.",
+          "answer": "1 2/3",
+          "wrong": [
+            {
+              "option": "2 2/5",
+              "text": "That turns the fraction around. 2 × 5/6 = 10/6 = 1 2/3."
+            },
+            {
+              "option": "1/3",
+              "text": "That is 1/6 of 2, the other part. 2 × 5/6 = 10/6 = 1 2/3."
+            },
+            {
+              "option": "2 5/6",
+              "text": "That adds instead of multiplying. 2 × 5/6 = 10/6 = 1 2/3."
+            }
+          ],
+          "right": "1 2/3. 2 × 5/6 = 10/6 = 1 2/3.",
+          "pic": {
+            "kind": "fline",
+            "n": 6,
+            "to": 2,
+            "from": 0,
+            "hops": 2,
+            "step": 5
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Complete the equation for the red dot: ___ × 3/4 = 3 3/4. What number goes in the blank?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "That is the number of parts in one group. The dot is 15 parts from 0, and each group is 3 parts: 5 groups. 5 × 3/4 = 15/4 = 3 3/4."
+            },
+            {
+              "option": "15",
+              "text": "That is the number of parts of 1/4, not of 3/4. The dot is 15 parts from 0, and each group is 3 parts: 5 groups. 5 × 3/4 = 15/4 = 3 3/4."
+            },
+            {
+              "option": "12",
+              "text": "That takes one group away from the number of parts. The dot is 15 parts from 0, and each group is 3 parts: 5 groups. 5 × 3/4 = 15/4 = 3 3/4."
+            }
+          ],
+          "right": "5. The dot is 15 parts from 0, and each group is 3 parts: 5 groups. 5 × 3/4 = 15/4 = 3 3/4.",
+          "shuffle": true,
+          "pic": {
+            "kind": "fline",
+            "n": 4,
+            "to": 4,
+            "dot": 15
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Look at one strip after the other. 2 × ___ = 1 2/3. Which fraction goes in the blank?",
+          "answer": "5/6",
+          "wrong": [
+            {
+              "option": "5/12",
+              "text": "Each strip is 1 whole, not all of them together. Each strip has 5 of 6 parts in blue: 2 × 5/6 = 10/6 = 1 2/3."
+            },
+            {
+              "option": "1 2/3",
+              "text": "That is the product, all the strips together. Each strip has 5 of 6 parts in blue: 2 × 5/6 = 10/6 = 1 2/3."
+            },
+            {
+              "option": "1/6",
+              "text": "That is the white part of a strip. Each strip has 5 of 6 parts in blue: 2 × 5/6 = 10/6 = 1 2/3."
+            }
+          ],
+          "right": "5/6. Each strip has 5 of 6 parts in blue: 2 × 5/6 = 10/6 = 1 2/3.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 6,
+                "k": 5
+              },
+              {
+                "n": 6,
+                "k": 5
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use the strips to complete the equation: 4 × 5/6 = ___ × 1/6.",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "24",
+              "text": "That counts the white parts too. 4 strips with 5 blue parts are 4 × 5 = 20 parts of 1/6."
+            },
+            {
+              "option": "25",
+              "text": "That is one strip too many. 4 strips with 5 blue parts are 4 × 5 = 20 parts of 1/6."
+            },
+            {
+              "option": "21",
+              "text": "That is 1 too much. 4 strips with 5 blue parts are 4 × 5 = 20 parts of 1/6."
+            }
+          ],
+          "right": "20. 4 strips with 5 blue parts are 4 × 5 = 20 parts of 1/6.",
+          "shuffle": true,
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 6,
+                "k": 5
+              },
+              {
+                "n": 6,
+                "k": 5
+              },
+              {
+                "n": 6,
+                "k": 5
+              },
+              {
+                "n": 6,
+                "k": 5
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Each strip is 1 whole. The white parts show 2 × ___ = 5/6. Which fraction is missing?",
+          "answer": "5/12",
+          "wrong": [
+            {
+              "option": "7/12",
+              "text": "That is the blue part of a strip. Each strip has 5 of 12 parts in white: 2 × 5/12 = 10/12 = 5/6."
+            },
+            {
+              "option": "5/6",
+              "text": "That is the product, all the white parts together. Each strip has 5 of 12 parts in white: 2 × 5/12 = 10/12 = 5/6."
+            },
+            {
+              "option": "5/7",
+              "text": "That compares the white parts with the blue ones, not with the whole strip. Each strip has 5 of 12 parts in white: 2 × 5/12 = 10/12 = 5/6."
+            }
+          ],
+          "right": "5/12. Each strip has 5 of 12 parts in white: 2 × 5/12 = 10/12 = 5/6.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 12,
+                "k": 7
+              },
+              {
+                "n": 12,
+                "k": 7
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Complete the equation: 2 × 5/6 = 5 × ___. The hops show the left side. Which fraction goes in the blank?",
+          "answer": "1/3",
+          "wrong": [
+            {
+              "option": "1/2",
+              "text": "5 hops of 1/2 go too far. Both sides are 10 parts of 1/6. 10 parts in 5 equal hops are 2 parts each: 2/6 = 1/3."
+            },
+            {
+              "option": "1 2/3",
+              "text": "That is the product. Both sides are 10 parts of 1/6. 10 parts in 5 equal hops are 2 parts each: 2/6 = 1/3."
+            },
+            {
+              "option": "1/6",
+              "text": "That divides one hop by 5. Both sides are 10 parts of 1/6. 10 parts in 5 equal hops are 2 parts each: 2/6 = 1/3."
+            }
+          ],
+          "right": "1/3. Both sides are 10 parts of 1/6. 10 parts in 5 equal hops are 2 parts each: 2/6 = 1/3.",
+          "pic": {
+            "kind": "fline",
+            "n": 6,
+            "to": 2,
+            "from": 0,
+            "hops": 2,
+            "step": 5
+          }
+        }
+      ]
+    }
+  ]
+}

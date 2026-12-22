@@ -1,0 +1,176 @@
+{
+  "id": "g5-17.10.1",
+  "number": "17.10.1",
+  "name": "Understanding area of a parallelogram",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "From a slanted shape to a rectangle",
+      "text": "A parallelogram has two pairs of parallel sides. Cut off a triangle at one side with a cut straight up, and move it to the other side. You get a rectangle with the same base, the same height, and the same area. So the area of a parallelogram is base times height. The height goes straight up from the base and makes a right angle with it. It is not the slanted side: that one is longer. Two parallelograms with equal bases and equal heights have equal areas, even if one leans more than the other."
+    },
+    {
+      "heading": "Example",
+      "text": "A parallelogram with base 100 units and height 30 units covers 3,000 square units, just like a rectangle of 100 by 30 units."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each small square is 1 square unit. What is the area of the parallelogram, in square units?",
+          "answer": "32",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "Multiply the base and the height. The base is 8 and the height is 4: 8 × 4 = 32."
+            },
+            {
+              "option": "16",
+              "text": "That is half of it. The base is 8 and the height is 4: 8 × 4 = 32."
+            },
+            {
+              "option": "40",
+              "text": "Count the height again: go straight up. The base is 8 and the height is 4: 8 × 4 = 32."
+            }
+          ],
+          "right": "32. The base is 8 and the height is 4: 8 × 4 = 32.",
+          "shuffle": true,
+          "pic": {
+            "kind": "para",
+            "b": 8,
+            "h": 4,
+            "grid": 2
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The orange triangle moves to the dashed place on the right. Which rectangle does this make?",
+          "answer": "7 by 3 units",
+          "wrong": [
+            {
+              "option": "7 by 4 units",
+              "text": "The height does not change. The base stays 7 and the height stays 3. The area stays the same too."
+            },
+            {
+              "option": "8 by 3 units",
+              "text": "The triangle leaves the left side when it moves. The base stays 7 and the height stays 3. The area stays the same too."
+            },
+            {
+              "option": "6 by 3 units",
+              "text": "The triangle is added again on the right. The base stays 7 and the height stays 3. The area stays the same too."
+            }
+          ],
+          "right": "7 by 3 units. The base stays 7 and the height stays 3. The area stays the same too.",
+          "pic": {
+            "kind": "para",
+            "b": 7,
+            "h": 3,
+            "grid": 1,
+            "cut": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which length is the height for the bottom side?",
+          "answer": "13 units",
+          "wrong": [
+            {
+              "option": "14 units",
+              "text": "That is the slanted side. The height makes a right angle with the base. The dashed line goes straight up from the base."
+            },
+            {
+              "option": "20 units",
+              "text": "That is the base. The dashed line goes straight up from the base."
+            },
+            {
+              "option": "34 units",
+              "text": "That adds two sides. The dashed line goes straight up from the base."
+            }
+          ],
+          "right": "13 units. The dashed line goes straight up from the base.",
+          "pic": {
+            "kind": "para",
+            "b": 20,
+            "h": 13,
+            "sd": 14
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How do you find the area of this parallelogram?",
+          "answer": "13 × 15",
+          "wrong": [
+            {
+              "option": "15 × 16",
+              "text": "The base is missing. Area = base × height, as in a rectangle."
+            },
+            {
+              "option": "13 + 15",
+              "text": "Multiply the base and the height. Area = base × height, as in a rectangle."
+            },
+            {
+              "option": "13 + 16 + 13 + 16",
+              "text": "That is the perimeter. Area = base × height, as in a rectangle."
+            }
+          ],
+          "right": "13 × 15. Area = base × height, as in a rectangle.",
+          "pic": {
+            "kind": "para",
+            "b": 13,
+            "h": 15,
+            "sd": 16
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Compare a rectangle of 8 by 6 units and a parallelogram with base 8 units and height 8 units. Which is true?",
+          "answer": "The parallelogram has more area",
+          "wrong": [
+            {
+              "option": "They have the same area",
+              "text": "Compare 8 × 6 and 8 × 8. 8 × 6 = 48 and 8 × 8 = 64."
+            },
+            {
+              "option": "The rectangle has more area",
+              "text": "Compare 8 × 6 and 8 × 8. 8 × 6 = 48 and 8 × 8 = 64."
+            },
+            {
+              "option": "Nobody can know it",
+              "text": "Base and height are enough. 8 × 6 = 48 and 8 × 8 = 64."
+            }
+          ],
+          "right": "The parallelogram has more area. 8 × 6 = 48 and 8 × 8 = 64."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A frame of four sticks is a rectangle, 17 by 14 units. Pushed to the side, it is a parallelogram with base 17 units, and only 13 units high. How many square units smaller is its area?",
+          "answer": "17",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "That is how much lower it is. 17 × 14 = 238 and 17 × 13 = 221. 238 − 221 = 17."
+            },
+            {
+              "option": "221",
+              "text": "That is the new area. 17 × 14 = 238 and 17 × 13 = 221. 238 − 221 = 17."
+            },
+            {
+              "option": "238",
+              "text": "That is the area of the rectangle. 17 × 14 = 238 and 17 × 13 = 221. 238 − 221 = 17."
+            }
+          ],
+          "right": "17. 17 × 14 = 238 and 17 × 13 = 221. 238 − 221 = 17.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

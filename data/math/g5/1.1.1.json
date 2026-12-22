@@ -1,0 +1,153 @@
+{
+  "id": "g5-1.1.1",
+  "number": "1.1.1",
+  "name": "Evaluate powers of ten",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Powers of ten",
+      "text": "A power of ten is 10 multiplied by itself. The small raised number is the exponent: it tells how many tens are multiplied. Each ten adds one zero, so 10 with the exponent k is a 1 followed by k zeros, and 10¹ is just 10. The exponent is not a factor: never multiply 10 by it. Names come from the zeros: three zeros is a thousand, six a million and nine a billion; ten and one hundred come before each name. To add or subtract powers of ten, write each one as a number first, then add or subtract: 10⁹ plus 10⁷ is 1,000,000,000 plus 10,000,000, which is 1,010,000,000. Multiplying powers of ten joins their zeros: 1,000,000 times 10,000 is 10,000,000,000."
+    },
+    {
+      "heading": "Example",
+      "text": "10¹⁰ is ten tens multiplied: 10,000,000,000, ten billion."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 10⁶ in standard form?",
+          "answer": "1,000,000",
+          "wrong": [
+            {
+              "option": "60",
+              "text": "That is 10 × 6. The exponent is not a factor: it tells how many tens are multiplied. 10⁶ = 10 × 10 × 10 × 10 × 10 × 10 = 1,000,000: a 1 followed by 6 zeros."
+            },
+            {
+              "option": "100,000",
+              "text": "That has one zero too few. 10⁶ = 10 × 10 × 10 × 10 × 10 × 10 = 1,000,000: a 1 followed by 6 zeros."
+            },
+            {
+              "option": "10,000,000",
+              "text": "That has one zero too many. 10⁶ = 10 × 10 × 10 × 10 × 10 × 10 = 1,000,000: a 1 followed by 6 zeros."
+            }
+          ],
+          "right": "1,000,000. 10⁶ = 10 × 10 × 10 × 10 × 10 × 10 = 1,000,000: a 1 followed by 6 zeros.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "10⁶ is written as a 1 followed by zeros. How many zeros?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "That is one zero too few. The exponent 6 tells how many tens are multiplied, and each ten adds one zero: 10⁶ = 1,000,000."
+            },
+            {
+              "option": "7",
+              "text": "That counts every digit, the 1 too. The exponent 6 tells how many tens are multiplied, and each ten adds one zero: 10⁶ = 1,000,000."
+            },
+            {
+              "option": "10",
+              "text": "That is the base, 10, not the number of zeros. The exponent 6 tells how many tens are multiplied, and each ten adds one zero: 10⁶ = 1,000,000."
+            }
+          ],
+          "right": "6. The exponent 6 tells how many tens are multiplied, and each ten adds one zero: 10⁶ = 1,000,000.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How do you say 10⁹ in words?",
+          "answer": "one billion",
+          "wrong": [
+            {
+              "option": "ten billion",
+              "text": "That is 10¹⁰, one zero too many. 10⁹ = 1,000,000,000, which is one billion."
+            },
+            {
+              "option": "one hundred million",
+              "text": "That is 10⁸, one zero too few. 10⁹ = 1,000,000,000, which is one billion."
+            },
+            {
+              "option": "ninety",
+              "text": "That is 10 × 9 = 90. 10⁹ = 1,000,000,000, which is one billion."
+            }
+          ],
+          "right": "one billion. 10⁹ = 1,000,000,000, which is one billion."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 10⁵ + 10³?",
+          "answer": "101,000",
+          "wrong": [
+            {
+              "option": "80",
+              "text": "That reads 10⁵ as 10 × 5 and 10³ as 10 × 3. 10⁵ = 100,000 and 10³ = 1,000; 100,000 + 1,000 = 101,000."
+            },
+            {
+              "option": "100,030",
+              "text": "That reads 10³ as 10 × 3. 10⁵ = 100,000 and 10³ = 1,000; 100,000 + 1,000 = 101,000."
+            },
+            {
+              "option": "100,000,000",
+              "text": "That is 10⁸: the exponents were added. Find each power first, then add the numbers. 10⁵ = 100,000 and 10³ = 1,000; 100,000 + 1,000 = 101,000."
+            }
+          ],
+          "right": "101,000. 10⁵ = 100,000 and 10³ = 1,000; 100,000 + 1,000 = 101,000.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which is equal to 10⁸?",
+          "answer": "10,000 × 10,000",
+          "wrong": [
+            {
+              "option": "10 × 8",
+              "text": "10 × 8 = 80. The exponent is not a factor. 10,000 × 10,000 has 4 + 4 = 8 zeros: 100,000,000 = 10⁸."
+            },
+            {
+              "option": "10,000 + 10,000",
+              "text": "Adding gives 20,000. Powers of ten are multiplied, not added. 10,000 × 10,000 has 4 + 4 = 8 zeros: 100,000,000 = 10⁸."
+            },
+            {
+              "option": "10,000 × 100,000",
+              "text": "That is 1,000,000,000, one zero too many. 10,000 × 10,000 has 4 + 4 = 8 zeros: 100,000,000 = 10⁸."
+            }
+          ],
+          "right": "10,000 × 10,000. 10,000 × 10,000 has 4 + 4 = 8 zeros: 100,000,000 = 10⁸."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A city has 10⁶ people. A town has 10³ people. How many more people live in the city?",
+          "answer": "999,000",
+          "wrong": [
+            {
+              "option": "1,000",
+              "text": "That is 10³: the exponents were subtracted. Find each number first. 10⁶ = 1,000,000 and 10³ = 1,000; 1,000,000 − 1,000 = 999,000."
+            },
+            {
+              "option": "1,000,000",
+              "text": "That is only the larger number; subtract the smaller one. 10⁶ = 1,000,000 and 10³ = 1,000; 1,000,000 − 1,000 = 999,000."
+            },
+            {
+              "option": "999,900",
+              "text": "That reads 10³ with one zero too few. 10⁶ = 1,000,000 and 10³ = 1,000; 1,000,000 − 1,000 = 999,000."
+            }
+          ],
+          "right": "999,000. 10⁶ = 1,000,000 and 10³ = 1,000; 1,000,000 − 1,000 = 999,000.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

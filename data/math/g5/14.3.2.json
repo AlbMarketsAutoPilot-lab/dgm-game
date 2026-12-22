@@ -1,0 +1,264 @@
+{
+  "id": "g5-14.3.2",
+  "number": "14.3.2",
+  "name": "Use a rule to complete a table and a graph",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "One rule, many points",
+      "text": "A rule tells how to find y from x. Put each x into the rule, and write y beside it in the table. Then each row is an ordered pair to graph. To find a rule, test it with every row, not only the first one. Two patterns can also make ordered pairs: put the numbers in the same place together, x first. Remember that the start is the first number of a pattern. If both patterns start at 0, compare their steps: the numbers in the same place compare in the same way. To find x from y, go backward with the opposite steps."
+    },
+    {
+      "heading": "Example",
+      "text": "Rule y = 10 × x: the row for x = 50 has y = 500, so the point is (50, 500)."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Complete the table with the rule y = x + 3. What is the missing number?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "That multiplies by 3; the rule says add. Put 3 in place of x: 3 + 3 = 6."
+            },
+            {
+              "option": "8",
+              "text": "That is too much. Put 3 in place of x: 3 + 3 = 6."
+            },
+            {
+              "option": "7",
+              "text": "That is 1 too much. Put 3 in place of x: 3 + 3 = 6."
+            }
+          ],
+          "right": "6. Put 3 in place of x: 3 + 3 = 6.",
+          "shuffle": true,
+          "pic": {
+            "kind": "plane",
+            "x": 8,
+            "y": 6,
+            "pts": [
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                5
+              ]
+            ],
+            "tab": {
+              "head": [
+                "x",
+                "y"
+              ],
+              "rows": [
+                [
+                  1,
+                  4
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  3,
+                  6
+                ]
+              ],
+              "ask": [
+                2,
+                1
+              ]
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "You graph points with the rule y = x + 10. Which point is one of them?",
+          "answer": "(9, 19)",
+          "wrong": [
+            {
+              "option": "(19, 9)",
+              "text": "The numbers are switched: here y must be the greater one. 9 + 10 = 19."
+            },
+            {
+              "option": "(9, 90)",
+              "text": "That multiplies by 10; the rule says add. 9 + 10 = 19."
+            },
+            {
+              "option": "(9, 20)",
+              "text": "The second number is too great. 9 + 10 = 19."
+            }
+          ],
+          "right": "(9, 19). 9 + 10 = 19."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Pattern x: start at 0, add 9 each time. Pattern y: start at 0, add 11 each time. Put the sixth numbers together. Which ordered pair is it?",
+          "answer": "(45, 55)",
+          "wrong": [
+            {
+              "option": "(54, 66)",
+              "text": "The first number is 0, so the sixth comes after 5 steps. x: 0, 9, 18, 27, 36, 45. y: 0, 11, 22, 33, 44, 55."
+            },
+            {
+              "option": "(55, 45)",
+              "text": "The numbers are switched: pattern x goes first. x: 0, 9, 18, 27, 36, 45. y: 0, 11, 22, 33, 44, 55."
+            },
+            {
+              "option": "(36, 44)",
+              "text": "That is one step too early. x: 0, 9, 18, 27, 36, 45. y: 0, 11, 22, 33, 44, 55."
+            }
+          ],
+          "right": "(45, 55). x: 0, 9, 18, 27, 36, 45. y: 0, 11, 22, 33, 44, 55."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which rule fits the whole table and every point of the graph?",
+          "answer": "y = 8 × x",
+          "wrong": [
+            {
+              "option": "y = x + 7",
+              "text": "It fits only (1, 8). 8 × 1 = 8, 8 × 4 = 32, 8 × 5 = 40."
+            },
+            {
+              "option": "y = x + 28",
+              "text": "It fits only (4, 32). 8 × 1 = 8, 8 × 4 = 32, 8 × 5 = 40."
+            },
+            {
+              "option": "y = x + 35",
+              "text": "It fits only (5, 40). 8 × 1 = 8, 8 × 4 = 32, 8 × 5 = 40."
+            }
+          ],
+          "right": "y = 8 × x. 8 × 1 = 8, 8 × 4 = 32, 8 × 5 = 40.",
+          "pic": {
+            "kind": "plane",
+            "x": 8,
+            "y": 6,
+            "sy": 8,
+            "pts": [
+              [
+                1,
+                8
+              ],
+              [
+                4,
+                32
+              ],
+              [
+                5,
+                40
+              ]
+            ],
+            "tab": {
+              "head": [
+                "x",
+                "y"
+              ],
+              "rows": [
+                [
+                  1,
+                  8
+                ],
+                [
+                  4,
+                  32
+                ],
+                [
+                  5,
+                  40
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Pattern x: start at 0, add 8 each time. Pattern y: start at 0, add 16 each time. How do the numbers in the same place compare?",
+          "answer": "Each y is 2 times x",
+          "wrong": [
+            {
+              "option": "Each y is 8 more than x",
+              "text": "That is true only for 8 and 16. 16 is 2 × 8, and it stays so at every step: 32 is 2 × 16."
+            },
+            {
+              "option": "Each x is 2 times y",
+              "text": "It is the other way around: y has the greater numbers. 16 is 2 × 8, and it stays so at every step: 32 is 2 × 16."
+            },
+            {
+              "option": "Each y is 16 times x",
+              "text": "16 is the step of pattern y, not how the two compare. 16 is 2 × 8, and it stays so at every step: 32 is 2 × 16."
+            }
+          ],
+          "right": "Each y is 2 times x. 16 is 2 × 8, and it stays so at every step: 32 is 2 × 16."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The rule y = 2 × x + 10 gives y = 48. What is x?",
+          "answer": "19",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "2 × 18 + 10 = 46, which is too little. Go backward: 48 − 10 = 38, and 38 ÷ 2 = 19."
+            },
+            {
+              "option": "38",
+              "text": "That takes away 10, but does not divide by 2 yet. Go backward: 48 − 10 = 38, and 38 ÷ 2 = 19."
+            },
+            {
+              "option": "106",
+              "text": "That uses the rule forward; go backward. Go backward: 48 − 10 = 38, and 38 ÷ 2 = 19."
+            }
+          ],
+          "right": "19. Go backward: 48 − 10 = 38, and 38 ÷ 2 = 19.",
+          "shuffle": true,
+          "pic": {
+            "kind": "plane",
+            "x": 0,
+            "y": 0,
+            "bare": true,
+            "tab": {
+              "head": [
+                "x",
+                "y"
+              ],
+              "rows": [
+                [
+                  1,
+                  12
+                ],
+                [
+                  2,
+                  14
+                ],
+                [
+                  3,
+                  16
+                ],
+                [
+                  19,
+                  48
+                ]
+              ],
+              "ask": [
+                3,
+                0
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

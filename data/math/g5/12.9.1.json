@@ -1,0 +1,295 @@
+{
+  "id": "g5-12.9.1",
+  "number": "12.9.1",
+  "name": "Multi-step problems with customary or metric unit conversions",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Say it exactly",
+      "text": "A number without its unit says little. Be precise: say what the number counts, in which unit, and for how many things. Check each line of the work: is the number of small units right, is the step right? If things must fit, the answer is a whole number, and the rest is room left over. If you must buy enough, take one more pack when something is missing. 1 kilometer (km) = 1,000 meters (m), 1 meter = 100 centimeters (cm), 1 centimeter = 10 millimeters (mm). Never say \"about right\" when you can say how much is left or missing."
+    },
+    {
+      "heading": "Example",
+      "text": "A shelf 3 meters long holds 14 boxes of 21 centimeters. 6 centimeters are left."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "For 10 ribbons of 20 centimeters each, Ana writes 10 × 20 = 200 and 200 ÷ 100 = 2. What does the 2 stand for?",
+          "answer": "Meters in all 10 ribbons",
+          "wrong": [
+            {
+              "option": "Centimeters in all 10 ribbons",
+              "text": "Those are 200, not 2. 200 is the number of centimeters in all; dividing by 100 makes meters."
+            },
+            {
+              "option": "Meters in 1 ribbon",
+              "text": "The 2 is for all the ribbons together. 200 is the number of centimeters in all; dividing by 100 makes meters."
+            },
+            {
+              "option": "Centimeters in 1 ribbon",
+              "text": "Those are 20, not 2. 200 is the number of centimeters in all; dividing by 100 makes meters."
+            }
+          ],
+          "right": "Meters in all 10 ribbons. 200 is the number of centimeters in all; dividing by 100 makes meters."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A camp needs 6 kilograms of rice. Rice is sold in bags of 700 grams. How many bags must the camp buy to have enough?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "8 bags have 5,600 grams: not enough. The camp needs 6,000 grams. 8 × 700 = 5,600 is too little, and 9 × 700 = 6,300 is enough."
+            },
+            {
+              "option": "6",
+              "text": "That is the number of kilograms; a bag is not 1 kilogram. The camp needs 6,000 grams. 8 × 700 = 5,600 is too little, and 9 × 700 = 6,300 is enough."
+            },
+            {
+              "option": "10",
+              "text": "9 bags are enough. The camp needs 6,000 grams. 8 × 700 = 5,600 is too little, and 9 × 700 = 6,300 is enough."
+            }
+          ],
+          "right": "9. The camp needs 6,000 grams. 8 × 700 = 5,600 is too little, and 9 × 700 = 6,300 is enough.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana joins 8 pipes, each 4 meters 85 centimeters long. How long are they in all, in meters and centimeters?",
+          "answer": "38 meters 80 centimeters",
+          "wrong": [
+            {
+              "option": "32 meters 80 centimeters",
+              "text": "The centimeters together make more meters: add them. 8 × 4 = 32 meters and 8 × 85 = 680 centimeters. 680 centimeters is 6 meters 80 centimeters."
+            },
+            {
+              "option": "39 meters 80 centimeters",
+              "text": "That is 1 meter too much. 8 × 4 = 32 meters and 8 × 85 = 680 centimeters. 680 centimeters is 6 meters 80 centimeters."
+            },
+            {
+              "option": "32 meters 85 centimeters",
+              "text": "Take the 85 centimeters 8 times too. 8 × 4 = 32 meters and 8 × 85 = 680 centimeters. 680 centimeters is 6 meters 80 centimeters."
+            }
+          ],
+          "right": "38 meters 80 centimeters. 8 × 4 = 32 meters and 8 × 85 = 680 centimeters. 680 centimeters is 6 meters 80 centimeters."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A shelf is 2 meters 82 centimeters long. Boxes 34 centimeters wide stand on it side by side. How many boxes fit, and how much room is left?",
+          "answer": "8 boxes, 10 centimeters left",
+          "wrong": [
+            {
+              "option": "9 boxes, 24 centimeters left",
+              "text": "9 boxes are 306 centimeters wide: too much. The shelf is 282 centimeters long. 8 × 34 = 272, and 282 − 272 = 10."
+            },
+            {
+              "option": "5 boxes, 30 centimeters left",
+              "text": "The shelf is 82 centimeters longer. The shelf is 282 centimeters long. 8 × 34 = 272, and 282 − 272 = 10."
+            },
+            {
+              "option": "8 boxes, 24 centimeters left",
+              "text": "That is what is missing for one more box. The shelf is 282 centimeters long. 8 × 34 = 272, and 282 − 272 = 10."
+            }
+          ],
+          "right": "8 boxes, 10 centimeters left. The shelf is 282 centimeters long. 8 × 34 = 272, and 282 − 272 = 10."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam works out 3 times 6 kilograms 550 grams, in grams. Line 1: 6 × 1,000 = 6,000. Line 2: 6,000 + 550 = 6,550. Line 3: 6,550 + 3 = 6,553. Where is the mistake?",
+          "answer": "Line 3",
+          "wrong": [
+            {
+              "option": "There is no mistake",
+              "text": "Check each line against the units and the story. There are 3 pieces: multiply by 3, do not add 3."
+            },
+            {
+              "option": "Line 1",
+              "text": "Line 1 is right: 1 kilogram is 1,000 grams. There are 3 pieces: multiply by 3, do not add 3."
+            },
+            {
+              "option": "Line 2",
+              "text": "Line 2 is right: it adds the 550 grams. There are 3 pieces: multiply by 3, do not add 3."
+            }
+          ],
+          "right": "Line 3. There are 3 pieces: multiply by 3, do not add 3."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam makes 4 vases with 950 milliliters of water each and has 4 liters of water. Is that enough?",
+          "answer": "200 milliliters left over",
+          "wrong": [
+            {
+              "option": "Short by 200 milliliters",
+              "text": "Sam needs 3,800 milliliters and has 4,000: more than needed. Sam has 4,000 milliliters and needs 4 × 950 = 3,800. The difference is 200."
+            },
+            {
+              "option": "Exactly enough",
+              "text": "Sam needs 3,800 milliliters, not 4,000. Sam has 4,000 milliliters and needs 4 × 950 = 3,800. The difference is 200."
+            },
+            {
+              "option": "Short by 750 milliliters",
+              "text": "That is for 5 vases. Sam has 4,000 milliliters and needs 4 × 950 = 3,800. The difference is 200."
+            }
+          ],
+          "right": "200 milliliters left over. Sam has 4,000 milliliters and needs 4 × 950 = 3,800. The difference is 200."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Say it exactly",
+        "text": "A number without its unit says little. Be precise: say what the number counts, in which unit, and for how many things. Check each line of the work: is the number of small units right, is the step right? If things must fit, the answer is a whole number, and the rest is room left over. If you must buy enough, take one more pack when something is missing. 1 foot (ft) = 12 inches (in.), 1 yard (yd) = 3 feet, 1 mile (mi) = 1,760 yards = 5,280 feet. Never say \"about right\" when you can say how much is left or missing."
+      },
+      {
+        "heading": "Example",
+        "text": "A shelf 10 feet long holds 5 boxes of 23 inches. 5 inches are left."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "For 4 bottles of 16 fluid ounces each, Tao writes 4 × 16 = 64 and 64 ÷ 32 = 2. What does the 2 stand for?",
+            "answer": "Quarts in all 4 bottles",
+            "wrong": [
+              {
+                "option": "Fluid ounces in all 4 bottles",
+                "text": "Those are 64, not 2. 64 is the number of fluid ounces in all; dividing by 32 makes quarts."
+              },
+              {
+                "option": "Quarts in 1 bottle",
+                "text": "The 2 is for all the bottles together. 64 is the number of fluid ounces in all; dividing by 32 makes quarts."
+              },
+              {
+                "option": "Fluid ounces in 1 bottle",
+                "text": "Those are 16, not 2. 64 is the number of fluid ounces in all; dividing by 32 makes quarts."
+              }
+            ],
+            "right": "Quarts in all 4 bottles. 64 is the number of fluid ounces in all; dividing by 32 makes quarts."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A camp needs 4 pounds of rice. Rice is sold in bags of 14 ounces. How many bags must the camp buy to have enough?",
+            "answer": "5",
+            "wrong": [
+              {
+                "option": "6",
+                "text": "5 bags are enough. The camp needs 64 ounces. 4 × 14 = 56 is too little, and 5 × 14 = 70 is enough."
+              },
+              {
+                "option": "64",
+                "text": "That is the number of ounces. The camp needs 64 ounces. 4 × 14 = 56 is too little, and 5 × 14 = 70 is enough."
+              },
+              {
+                "option": "7",
+                "text": "That is 2 too much. The camp needs 64 ounces. 4 × 14 = 56 is too little, and 5 × 14 = 70 is enough."
+              }
+            ],
+            "right": "5. The camp needs 64 ounces. 4 × 14 = 56 is too little, and 5 × 14 = 70 is enough.",
+            "shuffle": true
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Sam packs 4 bags of 3 pounds 13 ounces each. How much do they weigh in all, in pounds and ounces?",
+            "answer": "15 pounds 4 ounces",
+            "wrong": [
+              {
+                "option": "12 pounds 4 ounces",
+                "text": "The ounces together make more pounds: add them. 4 × 3 = 12 pounds and 4 × 13 = 52 ounces. 52 ounces is 3 pounds 4 ounces."
+              },
+              {
+                "option": "16 pounds 4 ounces",
+                "text": "That is 1 pound too much. 4 × 3 = 12 pounds and 4 × 13 = 52 ounces. 52 ounces is 3 pounds 4 ounces."
+              },
+              {
+                "option": "14 pounds 4 ounces",
+                "text": "That is 1 pound too little. 4 × 3 = 12 pounds and 4 × 13 = 52 ounces. 52 ounces is 3 pounds 4 ounces."
+              }
+            ],
+            "right": "15 pounds 4 ounces. 4 × 3 = 12 pounds and 4 × 13 = 52 ounces. 52 ounces is 3 pounds 4 ounces."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A shelf is 8 feet 1 inch long. Boxes 17 inches wide stand on it side by side. How many boxes fit, and how much room is left?",
+            "answer": "5 boxes, 12 inches left",
+            "wrong": [
+              {
+                "option": "6 boxes, 5 inches left",
+                "text": "6 boxes are 102 inches wide: too much. The shelf is 97 inches long. 5 × 17 = 85, and 97 − 85 = 12."
+              },
+              {
+                "option": "5 boxes, 11 inches left",
+                "text": "The shelf is 1 inch longer. The shelf is 97 inches long. 5 × 17 = 85, and 97 − 85 = 12."
+              },
+              {
+                "option": "4 boxes, 29 inches left",
+                "text": "There is still room for one more box. The shelf is 97 inches long. 5 × 17 = 85, and 97 − 85 = 12."
+              }
+            ],
+            "right": "5 boxes, 12 inches left. The shelf is 97 inches long. 5 × 17 = 85, and 97 − 85 = 12."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Ana works out 4 times 5 feet 3 inches, in inches. Line 1: 5 × 12 = 60. Line 2: 60 + 3 = 63. Line 3: 63 × 4 = 252. Where is the mistake?",
+            "answer": "There is no mistake",
+            "wrong": [
+              {
+                "option": "Line 1",
+                "text": "Line 1 is right: 1 foot is 12 inches. Every line is right: 4 × 63 = 252."
+              },
+              {
+                "option": "Line 2",
+                "text": "Line 2 is right: it adds the 3 inches. Every line is right: 4 × 63 = 252."
+              },
+              {
+                "option": "Line 3",
+                "text": "Line 3 is right: it takes the amount 4 times. Every line is right: 4 × 63 = 252."
+              }
+            ],
+            "right": "There is no mistake. Every line is right: 4 × 63 = 252."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Lea makes 7 vases with 16 fluid ounces of water each and has 3 quarts of water. Is that enough?",
+            "answer": "Short by 16 fluid ounces",
+            "wrong": [
+              {
+                "option": "16 fluid ounces left over",
+                "text": "Lea needs 112 fluid ounces and has 96: less than needed. Lea has 96 fluid ounces and needs 7 × 16 = 112. The difference is 16."
+              },
+              {
+                "option": "Short by 64 fluid ounces",
+                "text": "There are 32 fluid ounces in 1 quart, not 16. Lea has 96 fluid ounces and needs 7 × 16 = 112. The difference is 16."
+              },
+              {
+                "option": "Exactly enough",
+                "text": "Lea needs 112 fluid ounces, not 96. Lea has 96 fluid ounces and needs 7 × 16 = 112. The difference is 16."
+              }
+            ],
+            "right": "Short by 16 fluid ounces. Lea has 96 fluid ounces and needs 7 × 16 = 112. The difference is 16."
+          }
+        ]
+      }
+    ]
+  }
+}

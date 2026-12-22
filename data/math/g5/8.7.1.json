@@ -1,0 +1,152 @@
+{
+  "id": "g5-8.7.1",
+  "number": "8.7.1",
+  "name": "Estimate products of mixed numbers",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Estimate a product",
+      "text": "Round each mixed number to the nearest whole number and multiply. 21 1/13 is close to 21, and 19 12/13 is close to 20: about 420. If both numbers were rounded up, the estimate is too great; if both were rounded down, it is too small. The exact product lies between the product of the lower whole numbers and the product of the upper ones. For a fraction of a number, choose a whole number close by that the denominator divides. An estimate shows at once which answer cannot be right."
+    },
+    {
+      "heading": "Example",
+      "text": "20 12/13 times 30 1/13 is about 21 times 30."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Estimate 8 7/8 × 3 1/8. Round each number to the nearest whole number.",
+          "answer": "27",
+          "wrong": [
+            {
+              "option": "24",
+              "text": "That leaves off the fractions without rounding. 8 7/8 is close to 9, and 3 1/8 is close to 3: 9 × 3 = 27."
+            },
+            {
+              "option": "12",
+              "text": "That adds instead of multiplying. 8 7/8 is close to 9, and 3 1/8 is close to 3: 9 × 3 = 27."
+            },
+            {
+              "option": "36",
+              "text": "That rounds both numbers up. 8 7/8 is close to 9, and 3 1/8 is close to 3: 9 × 3 = 27."
+            }
+          ],
+          "right": "27. 8 7/8 is close to 9, and 3 1/8 is close to 3: 9 × 3 = 27.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A floor is 3 5/6 units long and 6 11/12 units wide. Round to the nearest whole numbers. About how many square units is the floor?",
+          "answer": "28",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "That leaves off the fractions without rounding. 3 5/6 is close to 4, and 6 11/12 is close to 7: 4 × 7 = 28."
+            },
+            {
+              "option": "11",
+              "text": "That adds instead of multiplying. 3 5/6 is close to 4, and 6 11/12 is close to 7: 4 × 7 = 28."
+            },
+            {
+              "option": "21",
+              "text": "That is one group too few. 3 5/6 is close to 4, and 6 11/12 is close to 7: 4 × 7 = 28."
+            }
+          ],
+          "right": "28. 3 5/6 is close to 4, and 6 11/12 is close to 7: 4 × 7 = 28.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Without the exact answer: between which two numbers is 9 2/3 × 3 4/5?",
+          "answer": "27 and 40",
+          "wrong": [
+            {
+              "option": "40 and 55",
+              "text": "Both numbers are less than 10 and 4, so the product is less than 40. 9 × 3 = 27 is too little, and 10 × 4 = 40 is too much."
+            },
+            {
+              "option": "16 and 27",
+              "text": "Both numbers are greater than 9 and 3, so the product is greater than 27. 9 × 3 = 27 is too little, and 10 × 4 = 40 is too much."
+            },
+            {
+              "option": "12 and 14",
+              "text": "That adds the numbers. 9 × 3 = 27 is too little, and 10 × 4 = 40 is too much."
+            }
+          ],
+          "right": "27 and 40. 9 × 3 = 27 is too little, and 10 × 4 = 40 is too much."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use 9 × 12 as an estimate of 8 5/6 × 11 7/8. The estimate is ...",
+          "answer": "Greater than the exact product",
+          "wrong": [
+            {
+              "option": "Less than the exact product",
+              "text": "Compare each number with its rounded number. 9 is greater than 8 5/6, and 12 is greater than 11 7/8."
+            },
+            {
+              "option": "Equal to the exact product",
+              "text": "Compare each number with its rounded number. 9 is greater than 8 5/6, and 12 is greater than 11 7/8."
+            },
+            {
+              "option": "Half of the exact product",
+              "text": "Compare each number with its rounded number. 9 is greater than 8 5/6, and 12 is greater than 11 7/8."
+            }
+          ],
+          "right": "Greater than the exact product. 9 is greater than 8 5/6, and 12 is greater than 11 7/8."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Only one of these can be the exact product of 4 1/10 and 5 1/9. Use an estimate to find it.",
+          "answer": "20 43/45",
+          "wrong": [
+            {
+              "option": "29 43/45",
+              "text": "That is much too great. The product is about 4 × 5 = 20."
+            },
+            {
+              "option": "9 19/90",
+              "text": "That is close to the sum of the two numbers. The product is about 4 × 5 = 20."
+            },
+            {
+              "option": "40 43/45",
+              "text": "That is about twice the estimate. The product is about 4 × 5 = 20."
+            }
+          ],
+          "right": "20 43/45. The product is about 4 × 5 = 20."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Estimate 3/5 × 15 5/6. First change 15 5/6 to the closest whole number that you can divide by 5.",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "That is the whole number to use. Now take 3/5 of it. 15 5/6 is close to 15. 3/5 of 15 is 9."
+            },
+            {
+              "option": "12",
+              "text": "That uses 20, but 15 is closer. 15 5/6 is close to 15. 3/5 of 15 is 9."
+            },
+            {
+              "option": "10",
+              "text": "That is 1 too much. 15 5/6 is close to 15. 3/5 of 15 is 9."
+            }
+          ],
+          "right": "9. 15 5/6 is close to 15. 3/5 of 15 is 9.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

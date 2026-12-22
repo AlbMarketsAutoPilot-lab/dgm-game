@@ -117,3 +117,17 @@ export function table(head: [string, string], rows: [string, number][], marks = 
   const label = `A ${marks ? "tally chart" : "table"}, ${head[0]} and ${head[1]}: ${rows.map(([l, v], i) => `${l} ${i === ask_ ? "?" : v}`).join(", ")}.`;
   return svg(W, H, label, s);
 }
+
+/** A frequency table (Grade 5 Topic 10): the numbers (or groups such as 20–29) across, each with its frequency under it;
+ * narrow columns, so that six of them stay readable on a phone. The frequency of `ask` is a red question mark. */
+export function freq(head: [string, string], rows: [string, number][], ask_?: number): string {
+  const hw = Math.max(...head.map((h) => h.length)) * 12.5 + 20, cw = Math.max(54, Math.max(...rows.map(([l]) => l.length)) * 13 + 20), rh = 44, x0 = 8, y0 = 8, W = x0 * 2 + hw + rows.length * cw, H = y0 * 2 + 2 * rh;
+  let s = card(W, H) + `<rect x="${x0}" y="${y0}" width="${hw}" height="${2 * rh}" rx="5" fill="#f2e6c8" stroke="${INK}" stroke-width="1.4"/>`
+    + txt(x0 + hw / 2, y0 + 30, head[0], 22) + txt(x0 + hw / 2, y0 + rh + 30, head[1], 22);
+  rows.forEach(([l, v], i) => {
+    const x = x0 + hw + i * cw, y = y0 + rh;
+    s += `<rect x="${x}" y="${y0}" width="${cw}" height="${rh}" fill="#fbf3dd" stroke="#d8c8a8" stroke-width="1.4"/><rect x="${x}" y="${y}" width="${cw}" height="${rh}" fill="none" stroke="#d8c8a8" stroke-width="1.4"/>`
+      + txt(x + cw / 2, y0 + 31, l, 25, INK, "middle", 600) + (i === ask_ ? ask(x + cw / 2, y + rh / 2, 14) : txt(x + cw / 2, y + 32, v, 26));
+  });
+  return svg(W, H, `A frequency table, ${head[0]} and ${head[1]}: ${rows.map(([l, v], i) => `${l} ${i === ask_ ? "?" : v}`).join(", ")}.`, s);
+}

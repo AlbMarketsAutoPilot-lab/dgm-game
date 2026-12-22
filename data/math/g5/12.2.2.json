@@ -1,0 +1,296 @@
+{
+  "id": "g5-12.2.2",
+  "number": "12.2.2",
+  "name": "Convert customary units of volume involving fractions",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Parts of a full measure",
+      "text": "1 liter (L) = 1,000 milliliters (mL). A volume that is not a whole number of liters can be written with a fraction. The small units left over go on top, and the number of small units in one big unit goes at the bottom. Then simplify. To change a mixed number into the smaller unit, change the whole part, change the fraction part, and add. In a story, first find the total in the small unit, then change it once at the end."
+    },
+    {
+      "heading": "Example",
+      "text": "20,003 milliliters are 20 3/1,000 liters."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A barrel holds 7 1/5 liters of apple juice. How many milliliters is that?",
+          "answer": "7,200",
+          "wrong": [
+            {
+              "option": "7,000",
+              "text": "That leaves out the part after 7 liters. 7 liters is 7,000 milliliters, and 1/5 of a liter is 200 milliliters: 7,000 + 200 = 7,200."
+            },
+            {
+              "option": "72,000",
+              "text": "That is 10 times too many. 7 liters is 7,000 milliliters, and 1/5 of a liter is 200 milliliters: 7,000 + 200 = 7,200."
+            },
+            {
+              "option": "8,200",
+              "text": "That is 1 liter too much. 7 liters is 7,000 milliliters, and 1/5 of a liter is 200 milliliters: 7,000 + 200 = 7,200."
+            }
+          ],
+          "right": "7,200. 7 liters is 7,000 milliliters, and 1/5 of a liter is 200 milliliters: 7,000 + 200 = 7,200.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What fraction of a liter is 500 milliliters, in simplest form?",
+          "answer": "1/2",
+          "wrong": [
+            {
+              "option": "1/4",
+              "text": "That is out of 2 liters. 1 liter has 1,000 milliliters, so 500 milliliters are 500/1,000 of a liter, or 1/2."
+            },
+            {
+              "option": "1/3",
+              "text": "Simplify 500/1,000: divide the top and the bottom by the same number. 1 liter has 1,000 milliliters, so 500 milliliters are 500/1,000 of a liter, or 1/2."
+            },
+            {
+              "option": "2/3",
+              "text": "Adding 1 to the top and the bottom changes the fraction. 1 liter has 1,000 milliliters, so 500 milliliters are 500/1,000 of a liter, or 1/2."
+            }
+          ],
+          "right": "1/2. 1 liter has 1,000 milliliters, so 500 milliliters are 500/1,000 of a liter, or 1/2."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A tank holds 9,875 milliliters of water. Write it in liters, as a mixed number.",
+          "answer": "9 7/8",
+          "wrong": [
+            {
+              "option": "98 3/4",
+              "text": "That is 10 times too much. 1,000 milliliters make 1 liter. Take out 9 liters: 875 milliliters are left, and that is 7/8 of a liter."
+            },
+            {
+              "option": "9",
+              "text": "That leaves out the last 875 milliliters. 1,000 milliliters make 1 liter. Take out 9 liters: 875 milliliters are left, and that is 7/8 of a liter."
+            },
+            {
+              "option": "10 7/8",
+              "text": "That is 1 liter too much. 1,000 milliliters make 1 liter. Take out 9 liters: 875 milliliters are left, and that is 7/8 of a liter."
+            }
+          ],
+          "right": "9 7/8. 1,000 milliliters make 1 liter. Take out 9 liters: 875 milliliters are left, and that is 7/8 of a liter."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How do you write 3 1/2 liters in liters and milliliters?",
+          "answer": "3 liters 500 milliliters",
+          "wrong": [
+            {
+              "option": "3 liters 1 milliliter",
+              "text": "1 is only the top number of the fraction. 1/2 of a liter is 500 milliliters."
+            },
+            {
+              "option": "3 liters 2 milliliters",
+              "text": "2 is only the bottom number of the fraction. 1/2 of a liter is 500 milliliters."
+            },
+            {
+              "option": "4 liters 500 milliliters",
+              "text": "That is 1 liter too many. 1/2 of a liter is 500 milliliters."
+            }
+          ],
+          "right": "3 liters 500 milliliters. 1/2 of a liter is 500 milliliters."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which list is in order, the least first?",
+          "answer": "6 1/2 L, 7,440 mL, 7 1/2 L",
+          "wrong": [
+            {
+              "option": "6 1/2 L, 7 1/2 L, 7,440 mL",
+              "text": "That looks at the numbers only, not at the units. In milliliters: 6,500 < 7,440 < 7,500."
+            },
+            {
+              "option": "7 1/2 L, 7,440 mL, 6 1/2 L",
+              "text": "That goes from the greatest to the least. In milliliters: 6,500 < 7,440 < 7,500."
+            },
+            {
+              "option": "7,440 mL, 6 1/2 L, 7 1/2 L",
+              "text": "7,440 mL is more than 6 1/2 L. In milliliters: 6,500 < 7,440 < 7,500."
+            }
+          ],
+          "right": "6 1/2 L, 7,440 mL, 7 1/2 L. In milliliters: 6,500 < 7,440 < 7,500."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Each bowl takes 900 milliliters of soup. How much soup do 7 bowls take, in liters?",
+          "answer": "6 3/10",
+          "wrong": [
+            {
+              "option": "63",
+              "text": "That is 10 times too much. 7 × 900 = 6,300 milliliters. 1,000 milliliters make 1 liter. Take out 6 liters: 300 milliliters are left, and that is 3/10 of a liter."
+            },
+            {
+              "option": "7 3/10",
+              "text": "That is 1 liter too much. 7 × 900 = 6,300 milliliters. 1,000 milliliters make 1 liter. Take out 6 liters: 300 milliliters are left, and that is 3/10 of a liter."
+            },
+            {
+              "option": "6 7/10",
+              "text": "Use the milliliters left over, not the milliliters missing. 7 × 900 = 6,300 milliliters. 1,000 milliliters make 1 liter. Take out 6 liters: 300 milliliters are left, and that is 3/10 of a liter."
+            }
+          ],
+          "right": "6 3/10. 7 × 900 = 6,300 milliliters. 1,000 milliliters make 1 liter. Take out 6 liters: 300 milliliters are left, and that is 3/10 of a liter."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Parts of a full measure",
+        "text": "1 cup (c) = 8 fluid ounces (fl oz), 1 pint (pt) = 2 cups, 1 quart (qt) = 2 pints, 1 gallon (gal) = 4 quarts. A volume that is not a whole number of gallons, quarts, or cups can be written with a fraction. The small units left over go on top, and the number of small units in one big unit goes at the bottom. Then simplify. To change a mixed number into the smaller unit, change the whole part, change the fraction part, and add. In a story, first find the total in the small unit, then change it once at the end."
+      },
+      {
+        "heading": "Example",
+        "text": "323 fluid ounces are 40 cups and 3 fluid ounces, or 40 3/8 cups."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A barrel holds 4 1/2 quarts of apple juice. How many cups is that?",
+            "answer": "18",
+            "wrong": [
+              {
+                "option": "16",
+                "text": "That leaves out the part after 4 quarts. 4 quarts is 16 cups, and 1/2 of a quart is 2 cups: 16 + 2 = 18."
+              },
+              {
+                "option": "17",
+                "text": "1/2 of a quart is 2 cups, not 1. 4 quarts is 16 cups, and 1/2 of a quart is 2 cups: 16 + 2 = 18."
+              },
+              {
+                "option": "9",
+                "text": "There are 4 cups in 1 quart, not 2. 4 quarts is 16 cups, and 1/2 of a quart is 2 cups: 16 + 2 = 18."
+              }
+            ],
+            "right": "18. 4 quarts is 16 cups, and 1/2 of a quart is 2 cups: 16 + 2 = 18.",
+            "shuffle": true
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "2 cups are a part of a gallon. Which part, in simplest form?",
+            "answer": "1/8",
+            "wrong": [
+              {
+                "option": "1/4",
+                "text": "There are 16 cups in 1 gallon, not 8. 1 gallon has 16 cups, so 2 cups are 2/16 of a gallon, or 1/8."
+              },
+              {
+                "option": "2/9",
+                "text": "Adding 1 to the top and the bottom changes the fraction. 1 gallon has 16 cups, so 2 cups are 2/16 of a gallon, or 1/8."
+              },
+              {
+                "option": "1/9",
+                "text": "Simplify 2/16: divide the top and the bottom by the same number. 1 gallon has 16 cups, so 2 cups are 2/16 of a gallon, or 1/8."
+              }
+            ],
+            "right": "1/8. 1 gallon has 16 cups, so 2 cups are 2/16 of a gallon, or 1/8."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A tank holds 10 quarts of water. Write it in gallons, as a mixed number.",
+            "answer": "2 1/2",
+            "wrong": [
+              {
+                "option": "2 1/5",
+                "text": "2 quarts are not 1/5 of a gallon: 1 gallon has 4 quarts. 4 quarts make 1 gallon. Take out 2 gallons: 2 quarts are left, and that is 1/2 of a gallon."
+              },
+              {
+                "option": "5",
+                "text": "There are 4 quarts in 1 gallon, not 2. 4 quarts make 1 gallon. Take out 2 gallons: 2 quarts are left, and that is 1/2 of a gallon."
+              },
+              {
+                "option": "2",
+                "text": "That leaves out the last 2 quarts. 4 quarts make 1 gallon. Take out 2 gallons: 2 quarts are left, and that is 1/2 of a gallon."
+              }
+            ],
+            "right": "2 1/2. 4 quarts make 1 gallon. Take out 2 gallons: 2 quarts are left, and that is 1/2 of a gallon."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "How do you write 7 1/8 gallons in gallons and pints?",
+            "answer": "7 gallons 1 pint",
+            "wrong": [
+              {
+                "option": "7 gallons 7 pints",
+                "text": "That is the part that is missing. 1/8 of a gallon is 1 pint."
+              },
+              {
+                "option": "7 gallons 2 pints",
+                "text": "That counts the part twice. 1/8 of a gallon is 1 pint."
+              },
+              {
+                "option": "1 gallon 7 pints",
+                "text": "The gallons come first. 1/8 of a gallon is 1 pint."
+              }
+            ],
+            "right": "7 gallons 1 pint. 1/8 of a gallon is 1 pint."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Which list goes from the least to the greatest?",
+            "answer": "45 fl oz, 3 1/2 pt, 8 1/4 c",
+            "wrong": [
+              {
+                "option": "3 1/2 pt, 8 1/4 c, 45 fl oz",
+                "text": "That looks at the numbers only, not at the units. In fluid ounces: 45 < 56 < 66."
+              },
+              {
+                "option": "8 1/4 c, 3 1/2 pt, 45 fl oz",
+                "text": "That goes from the greatest to the least. In fluid ounces: 45 < 56 < 66."
+              },
+              {
+                "option": "3 1/2 pt, 45 fl oz, 8 1/4 c",
+                "text": "3 1/2 pt is more than 45 fl oz. In fluid ounces: 45 < 56 < 66."
+              }
+            ],
+            "right": "45 fl oz, 3 1/2 pt, 8 1/4 c. In fluid ounces: 45 < 56 < 66."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Each bowl takes 2 1/2 pints of soup. How many cups of soup do 5 bowls take?",
+            "answer": "25",
+            "wrong": [
+              {
+                "option": "5",
+                "text": "That is for 1 bowl only. 2 pints is 4 cups, and 1/2 of a pint is 1 cup: 4 + 1 = 5. 5 × 5 = 25."
+              },
+              {
+                "option": "20",
+                "text": "That leaves out the 1/2 of a pint for each bowl. 2 pints is 4 cups, and 1/2 of a pint is 1 cup: 4 + 1 = 5. 5 × 5 = 25."
+              },
+              {
+                "option": "30",
+                "text": "That is for 6 bowls. 2 pints is 4 cups, and 1/2 of a pint is 1 cup: 4 + 1 = 5. 5 × 5 = 25."
+              }
+            ],
+            "right": "25. 2 pints is 4 cups, and 1/2 of a pint is 1 cup: 4 + 1 = 5. 5 × 5 = 25.",
+            "shuffle": true
+          }
+        ]
+      }
+    ]
+  }
+}

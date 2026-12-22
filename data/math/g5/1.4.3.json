@@ -1,0 +1,149 @@
+{
+  "id": "g5-1.4.3",
+  "number": "1.4.3",
+  "name": "Place values in decimal numbers",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Places in decimals",
+      "text": "The places mirror around the ones: tens and tenths, hundreds and hundredths. Names ending in \"th\" are after the point. The value of a digit is the digit times its place: in 830.592 the 9 is in the hundredths place, worth 0.09, and the 8 in the hundreds place, worth 800. To find a number from its digits, put each in its place and write 0 in the empty places. To add 0.01, add 1 to the hundredths; when a place reaches 10, regroup it as 1 in the place to its left. To take away from a 0, regroup 1 from the place to its left."
+    },
+    {
+      "heading": "Example",
+      "text": "0.091 plus 0.01 is 0.101: 9 plus 1 hundredths regroups."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "In 723.506, which digit is in the thousandths place?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "That is the digit in the hundredths place. The places are hundreds, tens, ones, then after the point tenths, hundredths, thousandths: the thousandths digit is 6."
+            },
+            {
+              "option": "5",
+              "text": "That is the digit in the tenths place. The places are hundreds, tens, ones, then after the point tenths, hundredths, thousandths: the thousandths digit is 6."
+            },
+            {
+              "option": "3",
+              "text": "That is the digit in the ones place. The places are hundreds, tens, ones, then after the point tenths, hundredths, thousandths: the thousandths digit is 6."
+            }
+          ],
+          "right": "6. The places are hundreds, tens, ones, then after the point tenths, hundredths, thousandths: the thousandths digit is 6."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "In 628.419, what is the 9 worth?",
+          "answer": "0.009",
+          "wrong": [
+            {
+              "option": "0.09",
+              "text": "That is one place too far left. The 9 is in the thousandths place: 0.009."
+            },
+            {
+              "option": "0.0009",
+              "text": "That is one place too far right. The 9 is in the thousandths place: 0.009."
+            },
+            {
+              "option": "9",
+              "text": "That is only the digit, not its value. The 9 is in the thousandths place: 0.009."
+            }
+          ],
+          "right": "0.009. The 9 is in the thousandths place: 0.009."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "In 793.065, in which place is the 7?",
+          "answer": "hundreds",
+          "wrong": [
+            {
+              "option": "hundredths",
+              "text": "That is the mirror place on the other side of the ones: \"th\" names are after the point. Counting from the point, the 7 is in the hundreds place."
+            },
+            {
+              "option": "tens",
+              "text": "That place is 1 place to the right of the 7. Counting from the point, the 7 is in the hundreds place."
+            },
+            {
+              "option": "ones",
+              "text": "That place is 2 places to the right of the 7. Counting from the point, the 7 is in the hundreds place."
+            }
+          ],
+          "right": "hundreds. Counting from the point, the 7 is in the hundreds place."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "In which number is the 6 worth 0.06?",
+          "answer": "250.367",
+          "wrong": [
+            {
+              "option": "138.206",
+              "text": "There the 6 is in the thousandths place. A value of 0.06 is 6 hundredths: the 6 must be in the hundredths place."
+            },
+            {
+              "option": "245.607",
+              "text": "There the 6 is in the tenths place. A value of 0.06 is 6 hundredths: the 6 must be in the hundredths place."
+            },
+            {
+              "option": "631.487",
+              "text": "There the 6 is in the hundreds place. A value of 0.06 is 6 hundredths: the 6 must be in the hundredths place."
+            }
+          ],
+          "right": "250.367. A value of 0.06 is 6 hundredths: the 6 must be in the hundredths place."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A number has 2 hundreds, 3 tenths and 9 thousandths, and 0 in every other place. What is the number?",
+          "answer": "200.309",
+          "wrong": [
+            {
+              "option": "20.309",
+              "text": "That leaves out a 0 that holds a place. Put each digit in its place and 0 in the empty places: 200.309."
+            },
+            {
+              "option": "200.039",
+              "text": "That swaps the tenths and the hundredths. Put each digit in its place and 0 in the empty places: 200.309."
+            },
+            {
+              "option": "20.03",
+              "text": "That puts every digit one place too far right. Put each digit in its place and 0 in the empty places: 200.309."
+            }
+          ],
+          "right": "200.309. Put each digit in its place and 0 in the empty places: 200.309."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What number is 0.01 more than 2.796?",
+          "answer": "2.806",
+          "wrong": [
+            {
+              "option": "2.797",
+              "text": "That adds to the place to the right. 2.796 + 0.01 = 2.806: 10 in a place regroups as 1 in the place to its left."
+            },
+            {
+              "option": "2.896",
+              "text": "That adds to the place to the left. 2.796 + 0.01 = 2.806: 10 in a place regroups as 1 in the place to its left."
+            },
+            {
+              "option": "2.706",
+              "text": "That writes 0 for the 9 + 1 but does not regroup the 1 to the next place. 2.796 + 0.01 = 2.806: 10 in a place regroups as 1 in the place to its left."
+            }
+          ],
+          "right": "2.806. 2.796 + 0.01 = 2.806: 10 in a place regroups as 1 in the place to its left."
+        }
+      ]
+    }
+  ]
+}

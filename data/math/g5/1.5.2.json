@@ -1,0 +1,149 @@
+{
+  "id": "g5-1.5.2",
+  "number": "1.5.2",
+  "name": "Compare decimal numbers",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Compare decimals",
+      "text": "Line up the points and compare place by place from the left: wholes, tenths, hundredths, thousandths. The first place that differs decides. A longer decimal is not always greater: 61.3 > 61.298, because 3 tenths beat 2 tenths. Write zeros at the end so both have the same places: 61.300 and 61.298. Fractions and number names are compared after writing them as decimals: 6/10 is 0.6. The least number with three places greater than 61.29 is 61.291."
+    },
+    {
+      "heading": "Example",
+      "text": "61.3 > 61.298 > 61.289."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which comparison is true?",
+          "answer": "23.215 < 23.3",
+          "wrong": [
+            {
+              "option": "23.215 > 23.3",
+              "text": "That takes the longer decimal as greater. Compare place by place: the tenths 3 and 2 decide, so 23.3 > 23.215."
+            },
+            {
+              "option": "23.3 < 23.215",
+              "text": "That turns the comparison around. Compare place by place: the tenths 3 and 2 decide, so 23.3 > 23.215."
+            },
+            {
+              "option": "23.215 = 23.3",
+              "text": "The two numbers are not equal. Compare place by place: the tenths 3 and 2 decide, so 23.3 > 23.215."
+            }
+          ],
+          "right": "23.215 < 23.3. Compare place by place: the tenths 3 and 2 decide, so 23.3 > 23.215."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number is greater than 3.23?",
+          "answer": "3.3",
+          "wrong": [
+            {
+              "option": "3.229",
+              "text": "That is one thousandth less. Compare place by place from the left: 3.3 > 3.23."
+            },
+            {
+              "option": "3.203",
+              "text": "That has a 0 inside; 3.203 is less. Compare place by place from the left: 3.3 > 3.23."
+            },
+            {
+              "option": "3.230",
+              "text": "That is equal to 3.23: zeros at the end do not change it. Compare place by place from the left: 3.3 > 3.23."
+            }
+          ],
+          "right": "3.3. Compare place by place from the left: 3.3 > 3.23."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number is greater than 0.75?",
+          "answer": "76/100",
+          "wrong": [
+            {
+              "option": "749/1,000",
+              "text": "That is not it: 749/1,000 is 0.749, less than 0.75. Write each as a decimal and compare: 76/100 is 0.76, greater than 0.75."
+            },
+            {
+              "option": "7/10",
+              "text": "That is not it: 7/10 is 0.7, less than 0.75. Write each as a decimal and compare: 76/100 is 0.76, greater than 0.75."
+            },
+            {
+              "option": "75/100",
+              "text": "That is not it: 75/100 is 0.75, equal to 0.75. Write each as a decimal and compare: 76/100 is 0.76, greater than 0.75."
+            }
+          ],
+          "right": "76/100. Write each as a decimal and compare: 76/100 is 0.76, greater than 0.75."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number is greater than eight and twenty-five thousandths?",
+          "answer": "8.25",
+          "wrong": [
+            {
+              "option": "8.024",
+              "text": "That is one thousandth less. In digits, eight and twenty-five thousandths is 8.025, and 8.25 is greater."
+            },
+            {
+              "option": "8.002",
+              "text": "That is less: it has fewer thousandths. In digits, eight and twenty-five thousandths is 8.025, and 8.25 is greater."
+            },
+            {
+              "option": "8.025",
+              "text": "That is the same number written in digits. In digits, eight and twenty-five thousandths is 8.025, and 8.25 is greater."
+            }
+          ],
+          "right": "8.25. In digits, eight and twenty-five thousandths is 8.025, and 8.25 is greater."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which comparison is NOT true?",
+          "answer": "1.2 < 1.145",
+          "wrong": [
+            {
+              "option": "4.189 < 4.19",
+              "text": "That one is true. 1.2 < 1.145 is not true: 1.2 has 2 tenths and 1.145 only 1."
+            },
+            {
+              "option": "6/10 = 0.6",
+              "text": "That one is true. 1.2 < 1.145 is not true: 1.2 has 2 tenths and 1.145 only 1."
+            },
+            {
+              "option": "1.1 = 1.100",
+              "text": "That one is true. 1.2 < 1.145 is not true: 1.2 has 2 tenths and 1.145 only 1."
+            }
+          ],
+          "right": "1.2 < 1.145. 1.2 < 1.145 is not true: 1.2 has 2 tenths and 1.145 only 1."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is the greatest number with three decimal places that is less than 4.84?",
+          "answer": "4.839",
+          "wrong": [
+            {
+              "option": "4.830",
+              "text": "That is less than 4.84, but 4.839 is greater and still less. 4.84 = 4.840; one thousandth less is 4.839."
+            },
+            {
+              "option": "4.841",
+              "text": "That is greater than 4.84. 4.84 = 4.840; one thousandth less is 4.839."
+            },
+            {
+              "option": "4.084",
+              "text": "That is less, but not the greatest: 4.839 is greater. 4.84 = 4.840; one thousandth less is 4.839."
+            }
+          ],
+          "right": "4.839. 4.84 = 4.840; one thousandth less is 4.839."
+        }
+      ]
+    }
+  ]
+}

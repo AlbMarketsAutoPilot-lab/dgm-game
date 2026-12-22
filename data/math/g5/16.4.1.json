@@ -1,0 +1,195 @@
+{
+  "id": "g5-16.4.1",
+  "number": "16.4.1",
+  "name": "Identify the relationships between quadrilaterals",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Say it and prove it",
+      "text": "An argument needs a reason that is always enough. To prove a name, show what the name needs: 2 pairs of parallel sides for a parallelogram, 4 right angles for a rectangle, 4 equal sides for a rhombus, both for a square. A fact that other shapes have too is not enough. To prove that a sentence is wrong, find one shape that breaks it. Relationships also help you work: if a shape is a rectangle and a rhombus, it is a square, and its area is side times side. When groups share squares, count the squares only once."
+    },
+    {
+      "heading": "Example",
+      "text": "\"Every quadrilateral with 2 equal sides is a rhombus.\" Is that true? A rectangle of 30 by 40 has equal sides across from each other, but it is no rhombus. The sentence is wrong."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sam says that a quadrilateral is a trapezoid. Which fact is enough to prove it?",
+          "answer": "exactly 1 parallel pair",
+          "wrong": [
+            {
+              "option": "2 pairs of parallel sides",
+              "text": "That does not show exactly 1 pair of parallel sides. A trapezoid has exactly 1 pair of parallel sides."
+            },
+            {
+              "option": "2 right angles",
+              "text": "That does not show exactly 1 pair of parallel sides. A trapezoid has exactly 1 pair of parallel sides."
+            },
+            {
+              "option": "2 equal sides",
+              "text": "That does not show exactly 1 pair of parallel sides. A trapezoid has exactly 1 pair of parallel sides."
+            }
+          ],
+          "right": "exactly 1 parallel pair. A trapezoid has exactly 1 pair of parallel sides."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Finish the argument: A trapezoid is ___ a square. Which words are right?",
+          "answer": "never",
+          "wrong": [
+            {
+              "option": "always",
+              "text": "Trapezoids are not squares. A trapezoid has only 1 pair of parallel sides; a square has 2."
+            },
+            {
+              "option": "only with 4 right angles",
+              "text": "A trapezoid cannot have that. A trapezoid has only 1 pair of parallel sides; a square has 2."
+            },
+            {
+              "option": "only with 4 equal sides",
+              "text": "A trapezoid cannot have that. A trapezoid has only 1 pair of parallel sides; a square has 2."
+            }
+          ],
+          "right": "never. A trapezoid has only 1 pair of parallel sides; a square has 2."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao says, \"Every quadrilateral with parallel sides is a parallelogram.\" Which shape shows the mistake?",
+          "answer": "a trapezoid with a 76° angle",
+          "wrong": [
+            {
+              "option": "a 24 by 21 rectangle",
+              "text": "The sentence is true for it: it has parallel sides and is a parallelogram. For a trapezoid with a 76° angle, it fails. It has parallel sides, but only 1 pair."
+            },
+            {
+              "option": "a 10 by 10 square",
+              "text": "The sentence is true for it: it has parallel sides and is a parallelogram. For a trapezoid with a 76° angle, it fails. It has parallel sides, but only 1 pair."
+            },
+            {
+              "option": "a rhombus with a 119° angle",
+              "text": "The sentence is true for it: it has parallel sides and is a parallelogram. For a trapezoid with a 76° angle, it fails. It has parallel sides, but only 1 pair."
+            }
+          ],
+          "right": "a trapezoid with a 76° angle. For a trapezoid with a 76° angle, it fails. It has parallel sides, but only 1 pair."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which words describe quadrilateral ABCD?",
+          "answer": "a rectangle and a rhombus",
+          "wrong": [
+            {
+              "option": "a parallelogram, nothing more",
+              "text": "Check the angles and the lengths of the sides again. It has 2 pairs of parallel sides, 4 right angles, and 4 equal sides."
+            },
+            {
+              "option": "a trapezoid",
+              "text": "Check the angles and the lengths of the sides again. It has 2 pairs of parallel sides, 4 right angles, and 4 equal sides."
+            },
+            {
+              "option": "a rhombus, but not a square",
+              "text": "Check the angles and the lengths of the sides again. It has 2 pairs of parallel sides, 4 right angles, and 4 equal sides."
+            }
+          ],
+          "right": "a rectangle and a rhombus. It has 2 pairs of parallel sides, 4 right angles, and 4 equal sides.",
+          "pic": {
+            "kind": "plane",
+            "x": 10,
+            "y": 6,
+            "pts": [
+              [
+                2,
+                2,
+                "A"
+              ],
+              [
+                6,
+                1,
+                "B"
+              ],
+              [
+                7,
+                5,
+                "C"
+              ],
+              [
+                3,
+                6,
+                "D"
+              ]
+            ],
+            "loop": [
+              [
+                2,
+                2
+              ],
+              [
+                6,
+                1
+              ],
+              [
+                7,
+                5
+              ],
+              [
+                3,
+                6
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A rhombus is also a rectangle. Its perimeter is 32 units. What is its area, in square units?",
+          "answer": "64",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "Multiply the side by itself; do not double it. It must be a square. Each side is 32 ÷ 4 = 8, and 8 × 8 = 64."
+            },
+            {
+              "option": "8",
+              "text": "That is one side. It must be a square. Each side is 32 ÷ 4 = 8, and 8 × 8 = 64."
+            },
+            {
+              "option": "128",
+              "text": "That is two squares. It must be a square. Each side is 32 ÷ 4 = 8, and 8 × 8 = 64."
+            }
+          ],
+          "right": "64. It must be a square. Each side is 32 ÷ 4 = 8, and 8 × 8 = 64."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A box holds 37 parallelograms. 19 have 4 right angles, 20 have 4 equal sides, and 14 have both. How many are rectangles, but not squares?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "That is 1 too little. Shapes with both are squares: 19 − 14 = 5."
+            },
+            {
+              "option": "6",
+              "text": "Those are the rhombuses that are not squares. Shapes with both are squares: 19 − 14 = 5."
+            },
+            {
+              "option": "14",
+              "text": "Those are the squares. Shapes with both are squares: 19 − 14 = 5."
+            }
+          ],
+          "right": "5. Shapes with both are squares: 19 − 14 = 5.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

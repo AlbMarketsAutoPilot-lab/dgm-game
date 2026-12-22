@@ -1,0 +1,155 @@
+{
+  "id": "g5-13.4.3",
+  "number": "13.4.3",
+  "name": "Add, subtract, multiply, and divide whole numbers: word problems",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Choose the operation",
+      "text": "Before you calculate, ask what the story does. Are two amounts compared? Find out who has more: \"300 fewer than on Sunday\" means that Sunday has more. Are there equal groups? Multiply for all of them; divide to find one group or the number of groups. Something left over can be the answer, can be left out, or can need one more box. Some stories give a number that you do not need: leave it out. An estimate tells you if your answer can be right."
+    },
+    {
+      "heading": "Example",
+      "text": "90,000 fans on Sunday, 300 fewer than on Monday: Monday had 90,300 fans."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A stadium had 67,757 fans on Friday. That was 8,054 more than on Saturday. How many fans came on Saturday?",
+          "answer": "59,703",
+          "wrong": [
+            {
+              "option": "75,811",
+              "text": "The other number is smaller: subtract. 67,757 − 8,054 = 59,703."
+            },
+            {
+              "option": "60,703",
+              "text": "Check the thousands: that is 1,000 too many. 67,757 − 8,054 = 59,703."
+            },
+            {
+              "option": "59,713",
+              "text": "That is 10 too much. 67,757 − 8,054 = 59,703."
+            }
+          ],
+          "right": "59,703. 67,757 − 8,054 = 59,703.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A train ticket costs $438. How many dollars do 65 tickets cost?",
+          "answer": "28,470",
+          "wrong": [
+            {
+              "option": "4,818",
+              "text": "The 6 in 65 stands for tens. 438 × 65 = 28,470."
+            },
+            {
+              "option": "28,032",
+              "text": "That is one 438 too few. 438 × 65 = 28,470."
+            },
+            {
+              "option": "503",
+              "text": "These are equal groups: multiply, do not add. 438 × 65 = 28,470."
+            }
+          ],
+          "right": "28,470. 438 × 65 = 28,470.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A town library has 4,275 books. That is 25 times as many as the school has. How many books does the school have?",
+          "answer": "171",
+          "wrong": [
+            {
+              "option": "161",
+              "text": "That is 10 too few. Check the tens. 4,275 ÷ 25 = 171."
+            },
+            {
+              "option": "1,710",
+              "text": "That is 10 times too many. Check the place value. 4,275 ÷ 25 = 171."
+            },
+            {
+              "option": "4,250",
+              "text": "Divide to find it, do not subtract. 4,275 ÷ 25 = 171."
+            }
+          ],
+          "right": "171. 4,275 ÷ 25 = 171.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A shop packs 3,256 pens in boxes of 45. How many pens are left after the full boxes?",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "That is 1 too little. 3,240 is 72 × 45, and 16 are left."
+            },
+            {
+              "option": "14",
+              "text": "That is 2 too little. 3,240 is 72 × 45, and 16 are left."
+            },
+            {
+              "option": "72",
+              "text": "That is the number of full boxes. 3,240 is 72 × 45, and 16 are left."
+            }
+          ],
+          "right": "16. 3,240 is 72 × 45, and 16 are left.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A school needs $10,926 for a new playground. 20 classes raise $254 each. How many dollars are still missing?",
+          "answer": "5,846",
+          "wrong": [
+            {
+              "option": "5,080",
+              "text": "That is only 254 × 20. The question asks for more. First 254 × 20 = 5,080, then 10,926 − 5,080 = 5,846."
+            },
+            {
+              "option": "5,836",
+              "text": "That is 10 too little. Check the tens. First 254 × 20 = 5,080, then 10,926 − 5,080 = 5,846."
+            },
+            {
+              "option": "5,746",
+              "text": "That is 100 too little. First 254 × 20 = 5,080, then 10,926 − 5,080 = 5,846."
+            }
+          ],
+          "right": "5,846. First 254 × 20 = 5,080, then 10,926 − 5,080 = 5,846.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A train has 11 cars with 85 seats each. It rides for 141 minutes with 654 people, one in each seat. How many seats are empty?",
+          "answer": "281",
+          "wrong": [
+            {
+              "option": "935",
+              "text": "That is the number of all the seats. The minutes are not needed. 11 × 85 = 935. 935 − 654 = 281."
+            },
+            {
+              "option": "422",
+              "text": "The minutes do not belong in this answer. The minutes are not needed. 11 × 85 = 935. 935 − 654 = 281."
+            },
+            {
+              "option": "1,589",
+              "text": "Subtract the people from the seats, do not add them. The minutes are not needed. 11 × 85 = 935. 935 − 654 = 281."
+            }
+          ],
+          "right": "281. The minutes are not needed. 11 × 85 = 935. 935 − 654 = 281.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

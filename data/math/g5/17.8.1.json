@@ -1,0 +1,219 @@
+{
+  "id": "g5-17.8.1",
+  "number": "17.8.1",
+  "name": "What percentage is illustrated?",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The whole is 100%",
+      "text": "Percent means out of 100. The whole picture is always 100%. If it is a big square of 100 small ones, each small square is 1%, and a full column is 10%. If a strip or a group has fewer parts, find out how much one part is: divide 100% by the number of equal parts. Then multiply by the parts you see. The part that is not colored is the rest up to 100%. If there are two whole pictures, there can be more than 100%. A percent does not have to be a whole number."
+    },
+    {
+      "heading": "Example",
+      "text": "A strip has 50 equal parts, and 1 part is blue. Each part is 2%, so 2% is blue and 98% is white."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What percent of the strip is blue?",
+          "answer": "20%",
+          "wrong": [
+            {
+              "option": "1%",
+              "text": "1 is the number of blue parts. Each of the 5 parts is 20%, so 1 of them are 20%."
+            },
+            {
+              "option": "80%",
+              "text": "That is the white part. Each of the 5 parts is 20%, so 1 of them are 20%."
+            },
+            {
+              "option": "10%",
+              "text": "Each part is 20%, not 10%. Each of the 5 parts is 20%, so 1 of them are 20%."
+            }
+          ],
+          "right": "20%. Each of the 5 parts is 20%, so 1 of them are 20%.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 5,
+                "k": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "There are 100 squares. What percent are not blue?",
+          "answer": "12%",
+          "wrong": [
+            {
+              "option": "88%",
+              "text": "That is the blue part. 88 squares are blue, and 100 − 88 = 12."
+            },
+            {
+              "option": "22%",
+              "text": "Count the full columns again: each is 10%. 88 squares are blue, and 100 − 88 = 12."
+            },
+            {
+              "option": "2%",
+              "text": "Count the full columns again: each is 10%. 88 squares are blue, and 100 − 88 = 12."
+            }
+          ],
+          "right": "12%. 88 squares are blue, and 100 − 88 = 12.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              88
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "All these shapes are 100%. What percent of them are squares?",
+          "answer": "85%",
+          "wrong": [
+            {
+              "option": "17%",
+              "text": "17 is the number of squares, not the percent. 17 of 20 shapes are squares. Each shape is 5%."
+            },
+            {
+              "option": "15%",
+              "text": "That is the percent of the triangles. 17 of 20 shapes are squares. Each shape is 5%."
+            },
+            {
+              "option": "95%",
+              "text": "That is 10% too much. 17 of 20 shapes are squares. Each shape is 5%."
+            }
+          ],
+          "right": "85%. 17 of 20 shapes are squares. Each shape is 5%.",
+          "pic": {
+            "kind": "group",
+            "rows": [
+              [
+                "square",
+                "square",
+                "square",
+                "square",
+                "square",
+                "triangle",
+                "square",
+                "square",
+                "square",
+                "square"
+              ],
+              [
+                "square",
+                "square",
+                "square",
+                "square",
+                "square",
+                "square",
+                "triangle",
+                "square",
+                "triangle",
+                "square"
+              ]
+            ],
+            "bg": "card"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "45% of the squares should be blue. How many more must be painted?",
+          "answer": "37",
+          "wrong": [
+            {
+              "option": "45",
+              "text": "That counts the blue squares again. 45% is 45 squares, and 45 − 8 = 37."
+            },
+            {
+              "option": "92",
+              "text": "That would make all the squares blue. 45% is 45 squares, and 45 − 8 = 37."
+            },
+            {
+              "option": "55",
+              "text": "Those are the squares that stay white. 45% is 45 squares, and 45 − 8 = 37."
+            }
+          ],
+          "right": "37. 45% is 45 squares, and 45 − 8 = 37.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              8
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Each big square is 100%. What percent is blue in all?",
+          "answer": "139%",
+          "wrong": [
+            {
+              "option": "39%",
+              "text": "The first big square counts too: it is 100%. The first is 100% and the second is 39%."
+            },
+            {
+              "option": "129%",
+              "text": "Count the squares in the second one again. The first is 100% and the second is 39%."
+            },
+            {
+              "option": "149%",
+              "text": "Count the full columns again: each is 10%. The first is 100% and the second is 39%."
+            }
+          ],
+          "right": "139%. The first is 100% and the second is 39%.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              100,
+              39
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What percent of the strip is blue? All the parts are equal.",
+          "answer": "12.5%",
+          "wrong": [
+            {
+              "option": "25%",
+              "text": "Count the blue parts again. Each of the 8 parts is 100 ÷ 8 = 12.5 percent."
+            },
+            {
+              "option": "8%",
+              "text": "That is a number of parts, not a percent. Each of the 8 parts is 100 ÷ 8 = 12.5 percent."
+            },
+            {
+              "option": "10%",
+              "text": "There are 8 parts, not 10. Each of the 8 parts is 100 ÷ 8 = 12.5 percent."
+            }
+          ],
+          "right": "12.5%. Each of the 8 parts is 100 ÷ 8 = 12.5 percent.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 8,
+                "k": 1
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

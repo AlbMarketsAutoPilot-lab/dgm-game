@@ -1,0 +1,535 @@
+{
+  "id": "g5-10.4.1",
+  "number": "10.4.1",
+  "name": "Interpret line plots with fractions: multi-step problems",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Check the steps",
+      "text": "Before you believe an answer, work it out yourself. With line plots, some mistakes come again and again. Someone adds each mark once, but 3 X's mean three times. Someone counts the X's, but wants the total of the amounts. Someone divides by the number of marks, but every X is one share. Someone forgets that \"at least\" counts the number itself and \"more than\" does not. Try each mistake: which one gives the wrong answer you see? If none does and your answer is the same, there is no mistake. In long problems, write down every step."
+    },
+    {
+      "heading": "Example",
+      "text": "Two X's over 3/10 and one over 9/10 make 1 1/2, not 1 1/5."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The line plot shows the liters of paint in each can. Which count of the cans is right?",
+          "answer": "At least 1/2 liter: 6",
+          "wrong": [
+            {
+              "option": "At most 2/3 liter: 4",
+              "text": "\"At most 2/3\" counts 2/3 too. It is 7. \"At least 1/2\" counts 1/2 too."
+            },
+            {
+              "option": "Less than 1/2 liter: 4",
+              "text": "\"Less than 1/2\" does not count 1/2 itself. It is 2. \"At least 1/2\" counts 1/2 too."
+            },
+            {
+              "option": "More than 1/2 liter: 6",
+              "text": "\"More than 1/2\" does not count 1/2 itself. It is 4. \"At least 1/2\" counts 1/2 too."
+            }
+          ],
+          "right": "At least 1/2 liter: 6. \"At least 1/2\" counts 1/2 too.",
+          "pic": {
+            "kind": "flplot",
+            "q": 6,
+            "from": 0,
+            "to": 8,
+            "xs": [
+              0,
+              0,
+              2,
+              2,
+              3,
+              1,
+              0,
+              0,
+              0
+            ],
+            "w": "liters",
+            "of": "amounts",
+            "flat": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The line plot shows the liters of paint in each can. How many liters of paint are in all the cans with less than 7/8 liter together?",
+          "answer": "1 3/4",
+          "wrong": [
+            {
+              "option": "4 3/8",
+              "text": "\"Less than 7/8\" does not count 7/8 itself. Add 3 X's: 2 × 1/2 + 3/4 = 1 3/4."
+            },
+            {
+              "option": "3 5/8",
+              "text": "Those are the others. Add 3 X's: 2 × 1/2 + 3/4 = 1 3/4."
+            },
+            {
+              "option": "1 1/4",
+              "text": "That adds each mark only once; add every X. Add 3 X's: 2 × 1/2 + 3/4 = 1 3/4."
+            }
+          ],
+          "right": "1 3/4. Add 3 X's: 2 × 1/2 + 3/4 = 1 3/4.",
+          "pic": {
+            "kind": "flplot",
+            "q": 8,
+            "from": 0,
+            "to": 8,
+            "xs": [
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              1,
+              3,
+              1
+            ],
+            "w": "liters",
+            "of": "amounts",
+            "flat": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The line plot shows the kilograms of rice in each bag. Kai says that the total is 6 1/2 kilograms. What is Kai's mistake?",
+          "answer": "Each mark was added only once",
+          "wrong": [
+            {
+              "option": "There is no mistake",
+              "text": "Then the answer would be 12 5/8. Marks with more X's must be added more than once. The total is 2 × 1 1/8 + 3 × 1 1/2 + 1 7/8 + 2 × 2 = 12 5/8."
+            },
+            {
+              "option": "The X's were counted, not added",
+              "text": "Then the answer would be 8. Marks with more X's must be added more than once. The total is 2 × 1 1/8 + 3 × 1 1/2 + 1 7/8 + 2 × 2 = 12 5/8."
+            },
+            {
+              "option": "The last X was left out",
+              "text": "Then the answer would be 10 5/8. Marks with more X's must be added more than once. The total is 2 × 1 1/8 + 3 × 1 1/2 + 1 7/8 + 2 × 2 = 12 5/8."
+            }
+          ],
+          "right": "Each mark was added only once. Marks with more X's must be added more than once. The total is 2 × 1 1/8 + 3 × 1 1/2 + 1 7/8 + 2 × 2 = 12 5/8.",
+          "pic": {
+            "kind": "flplot",
+            "q": 8,
+            "from": 8,
+            "to": 16,
+            "xs": [
+              0,
+              2,
+              0,
+              0,
+              3,
+              0,
+              0,
+              1,
+              2
+            ],
+            "w": "kilograms",
+            "of": "amounts",
+            "flat": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The line plot shows the meters of wire in each piece. How many more meters are needed to have 11 meters in all?",
+          "answer": "3 3/4",
+          "wrong": [
+            {
+              "option": "5 1/4",
+              "text": "That adds each mark only once; add every X. Now there are 1 1/8 + 1 1/4 + 2 × 1 1/2 + 1 7/8 = 7 1/4. 11 − 7 1/4 = 3 3/4."
+            },
+            {
+              "option": "7 1/4",
+              "text": "That is what is there now, not what is needed. Now there are 1 1/8 + 1 1/4 + 2 × 1 1/2 + 1 7/8 = 7 1/4. 11 − 7 1/4 = 3 3/4."
+            },
+            {
+              "option": "4 3/4",
+              "text": "That is 1 meter too much. Now there are 1 1/8 + 1 1/4 + 2 × 1 1/2 + 1 7/8 = 7 1/4. 11 − 7 1/4 = 3 3/4."
+            }
+          ],
+          "right": "3 3/4. Now there are 1 1/8 + 1 1/4 + 2 × 1 1/2 + 1 7/8 = 7 1/4. 11 − 7 1/4 = 3 3/4.",
+          "pic": {
+            "kind": "flplot",
+            "q": 8,
+            "from": 8,
+            "to": 16,
+            "xs": [
+              0,
+              1,
+              1,
+              0,
+              2,
+              0,
+              0,
+              1,
+              0
+            ],
+            "w": "meters",
+            "of": "amounts",
+            "flat": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The line plot shows the kilograms of clay in each box. Then each box gets 1/4 kilogram more. How many kilograms are there in all now?",
+          "answer": "5 3/4",
+          "wrong": [
+            {
+              "option": "4 1/4",
+              "text": "That adds 1/4 only once, but there are 7 boxes. Before: 3 × 1/3 + 1/2 + 3 × 5/6 = 4. 7 × 1/4 = 1 3/4 is added. 4 + 1 3/4 = 5 3/4."
+            },
+            {
+              "option": "4",
+              "text": "That is the total before. Before: 3 × 1/3 + 1/2 + 3 × 5/6 = 4. 7 × 1/4 = 1 3/4 is added. 4 + 1 3/4 = 5 3/4."
+            },
+            {
+              "option": "1 3/4",
+              "text": "That is only what was added. Before: 3 × 1/3 + 1/2 + 3 × 5/6 = 4. 7 × 1/4 = 1 3/4 is added. 4 + 1 3/4 = 5 3/4."
+            }
+          ],
+          "right": "5 3/4. Before: 3 × 1/3 + 1/2 + 3 × 5/6 = 4. 7 × 1/4 = 1 3/4 is added. 4 + 1 3/4 = 5 3/4.",
+          "pic": {
+            "kind": "flplot",
+            "q": 6,
+            "from": 0,
+            "to": 8,
+            "xs": [
+              0,
+              0,
+              3,
+              1,
+              0,
+              3,
+              0,
+              0,
+              0
+            ],
+            "w": "kilograms",
+            "of": "amounts",
+            "flat": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The line plot shows the meters of ribbon in each piece. The ribbon from all the pieces of more than 1 2/3 meters is sold in parts of 1/6 meter for $5 each. How many dollars is that?",
+          "answer": "110",
+          "wrong": [
+            {
+              "option": "22",
+              "text": "That is the number of small parts, not the dollars. 2 × 1 5/6 = 3 2/3. 3 2/3 ÷ 1/6 = 22 small parts, and 22 × 5 = 110."
+            },
+            {
+              "option": "260",
+              "text": "\"More than 1 2/3\" does not count 1 2/3 itself. 2 × 1 5/6 = 3 2/3. 3 2/3 ÷ 1/6 = 22 small parts, and 22 × 5 = 110."
+            },
+            {
+              "option": "330",
+              "text": "That sells the ribbon from all the pieces. 2 × 1 5/6 = 3 2/3. 3 2/3 ÷ 1/6 = 22 small parts, and 22 × 5 = 110."
+            }
+          ],
+          "right": "110. 2 × 1 5/6 = 3 2/3. 3 2/3 ÷ 1/6 = 22 small parts, and 22 × 5 = 110.",
+          "shuffle": true,
+          "pic": {
+            "kind": "flplot",
+            "q": 6,
+            "from": 6,
+            "to": 14,
+            "xs": [
+              0,
+              2,
+              0,
+              0,
+              3,
+              2,
+              0,
+              0,
+              0
+            ],
+            "w": "meters",
+            "of": "amounts",
+            "flat": true
+          }
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Check the steps",
+        "text": "Before you believe an answer, work it out yourself. With line plots, some mistakes come again and again. Someone adds each mark once, but 3 X's mean three times. Someone counts the X's, but wants the total of the amounts. Someone divides by the number of marks, but every X is one share. Someone forgets that \"at least\" counts the number itself and \"more than\" does not. Try each mistake: which one gives the wrong answer you see? If none does and your answer is the same, there is no mistake. In long problems, write down every step."
+      },
+      {
+        "heading": "Example",
+        "text": "Two X's over 3/10 and one over 9/10 make 1 1/2, not 1 1/5."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The line plot shows the pounds of clay in each box. Which count of the boxes is right?",
+            "answer": "At most 2 1/2 pounds: 9",
+            "wrong": [
+              {
+                "option": "At least 2 1/4 pounds: 4",
+                "text": "\"At least 2 1/4\" counts 2 1/4 too. It is 7. \"At most 2 1/2\" counts 2 1/2 too."
+              },
+              {
+                "option": "Less than 2 1/4 pounds: 6",
+                "text": "\"Less than 2 1/4\" does not count 2 1/4 itself. It is 3. \"At most 2 1/2\" counts 2 1/2 too."
+              },
+              {
+                "option": "More than 2 1/2 pounds: 4",
+                "text": "\"More than 2 1/2\" does not count 2 1/2 itself. It is 1. \"At most 2 1/2\" counts 2 1/2 too."
+              }
+            ],
+            "right": "At most 2 1/2 pounds: 9. \"At most 2 1/2\" counts 2 1/2 too.",
+            "pic": {
+              "kind": "flplot",
+              "q": 8,
+              "from": 16,
+              "to": 24,
+              "xs": [
+                0,
+                3,
+                3,
+                0,
+                3,
+                0,
+                0,
+                1,
+                0
+              ],
+              "w": "pounds",
+              "of": "amounts",
+              "flat": true
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The line plot shows the yards of ribbon in each piece. How many yards of ribbon are in all the pieces of less than 7/8 yard together?",
+            "answer": "1 3/8",
+            "wrong": [
+              {
+                "option": "4",
+                "text": "\"Less than 7/8\" does not count 7/8 itself. Add 4 X's: 1/4 + 3 × 3/8 = 1 3/8."
+              },
+              {
+                "option": "5 5/8",
+                "text": "Those are the others. Add 4 X's: 1/4 + 3 × 3/8 = 1 3/8."
+              },
+              {
+                "option": "5/8",
+                "text": "That adds each mark only once; add every X. Add 4 X's: 1/4 + 3 × 3/8 = 1 3/8."
+              }
+            ],
+            "right": "1 3/8. Add 4 X's: 1/4 + 3 × 3/8 = 1 3/8.",
+            "pic": {
+              "kind": "flplot",
+              "q": 8,
+              "from": 0,
+              "to": 8,
+              "xs": [
+                0,
+                0,
+                1,
+                3,
+                0,
+                0,
+                0,
+                3,
+                3
+              ],
+              "w": "yards",
+              "of": "amounts",
+              "flat": true
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The line plot shows the quarts of paint in each can. Ana says that the total is 8 quarts. What is Ana's mistake?",
+            "answer": "The X's were counted, not added",
+            "wrong": [
+              {
+                "option": "The last X was left out",
+                "text": "Then the answer would be 17 2/3. 8 is only the number of cans. The total is 2 × 2 + 2 × 2 1/6 + 3 + 3 × 3 1/6 = 20 5/6."
+              },
+              {
+                "option": "There is no mistake",
+                "text": "Then the answer would be 20 5/6. 8 is only the number of cans. The total is 2 × 2 + 2 × 2 1/6 + 3 + 3 × 3 1/6 = 20 5/6."
+              },
+              {
+                "option": "Each mark was added only once",
+                "text": "Then the answer would be 10 1/3. 8 is only the number of cans. The total is 2 × 2 + 2 × 2 1/6 + 3 + 3 × 3 1/6 = 20 5/6."
+              }
+            ],
+            "right": "The X's were counted, not added. 8 is only the number of cans. The total is 2 × 2 + 2 × 2 1/6 + 3 + 3 × 3 1/6 = 20 5/6.",
+            "pic": {
+              "kind": "flplot",
+              "q": 6,
+              "from": 12,
+              "to": 20,
+              "xs": [
+                2,
+                2,
+                0,
+                0,
+                0,
+                0,
+                1,
+                3,
+                0
+              ],
+              "w": "quarts",
+              "of": "amounts",
+              "flat": true
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The line plot shows the quarts of paint in each can. How many more quarts are needed to have 17 quarts in all?",
+            "answer": "3 5/6",
+            "wrong": [
+              {
+                "option": "9 1/2",
+                "text": "That adds each mark only once; add every X. Now there are 2 + 2 2/3 + 3 × 2 5/6 = 13 1/6. 17 − 13 1/6 = 3 5/6."
+              },
+              {
+                "option": "13 1/6",
+                "text": "That is what is there now, not what is needed. Now there are 2 + 2 2/3 + 3 × 2 5/6 = 13 1/6. 17 − 13 1/6 = 3 5/6."
+              },
+              {
+                "option": "4 5/6",
+                "text": "That is 1 quart too much. Now there are 2 + 2 2/3 + 3 × 2 5/6 = 13 1/6. 17 − 13 1/6 = 3 5/6."
+              }
+            ],
+            "right": "3 5/6. Now there are 2 + 2 2/3 + 3 × 2 5/6 = 13 1/6. 17 − 13 1/6 = 3 5/6.",
+            "pic": {
+              "kind": "flplot",
+              "q": 6,
+              "from": 12,
+              "to": 20,
+              "xs": [
+                1,
+                0,
+                0,
+                0,
+                1,
+                3,
+                0,
+                0,
+                0
+              ],
+              "w": "quarts",
+              "of": "amounts",
+              "flat": true
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The line plot shows the yards of ribbon in each piece. Then each piece gets 1/3 yard more. How many yards are there in all now?",
+            "answer": "5 1/8",
+            "wrong": [
+              {
+                "option": "3 11/24",
+                "text": "That adds 1/3 only once, but there are 6 pieces. Before: 1/8 + 2 × 3/8 + 3 × 3/4 = 3 1/8. 6 × 1/3 = 2 is added. 3 1/8 + 2 = 5 1/8."
+              },
+              {
+                "option": "3 1/8",
+                "text": "That is the total before. Before: 1/8 + 2 × 3/8 + 3 × 3/4 = 3 1/8. 6 × 1/3 = 2 is added. 3 1/8 + 2 = 5 1/8."
+              },
+              {
+                "option": "2",
+                "text": "That is only what was added. Before: 1/8 + 2 × 3/8 + 3 × 3/4 = 3 1/8. 6 × 1/3 = 2 is added. 3 1/8 + 2 = 5 1/8."
+              }
+            ],
+            "right": "5 1/8. Before: 1/8 + 2 × 3/8 + 3 × 3/4 = 3 1/8. 6 × 1/3 = 2 is added. 3 1/8 + 2 = 5 1/8.",
+            "pic": {
+              "kind": "flplot",
+              "q": 8,
+              "from": 0,
+              "to": 8,
+              "xs": [
+                0,
+                1,
+                0,
+                2,
+                0,
+                0,
+                3,
+                0,
+                0
+              ],
+              "w": "yards",
+              "of": "amounts",
+              "flat": true
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The line plot shows the pounds of rice in each bag. The rice from all the bags of at least 1 pound is sold in parts of 1/6 pound for $4 each. How many dollars is that?",
+            "answer": "108",
+            "wrong": [
+              {
+                "option": "148",
+                "text": "That sells the rice from all the bags. 1 + 3 × 1 1/6 = 4 1/2. 4 1/2 ÷ 1/6 = 27 small parts, and 27 × 4 = 108."
+              },
+              {
+                "option": "109",
+                "text": "That is 1 too much. 1 + 3 × 1 1/6 = 4 1/2. 4 1/2 ÷ 1/6 = 27 small parts, and 27 × 4 = 108."
+              },
+              {
+                "option": "110",
+                "text": "That is 2 too much. 1 + 3 × 1 1/6 = 4 1/2. 4 1/2 ÷ 1/6 = 27 small parts, and 27 × 4 = 108."
+              }
+            ],
+            "right": "108. 1 + 3 × 1 1/6 = 4 1/2. 4 1/2 ÷ 1/6 = 27 small parts, and 27 × 4 = 108.",
+            "shuffle": true,
+            "pic": {
+              "kind": "flplot",
+              "q": 6,
+              "from": 0,
+              "to": 8,
+              "xs": [
+                0,
+                0,
+                0,
+                2,
+                1,
+                0,
+                1,
+                3,
+                0
+              ],
+              "w": "pounds",
+              "of": "amounts",
+              "flat": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

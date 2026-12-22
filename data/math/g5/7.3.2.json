@@ -1,0 +1,149 @@
+{
+  "id": "g5-7.3.2",
+  "number": "7.3.2",
+  "name": "Add fractions with unlike denominators",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Add unlike fractions",
+      "text": "First find the least common denominator. Then rename both fractions with it, multiplying each numerator too. Now add the numerators and keep the denominator. At the end write the sum in simplest form. For 3/11 and 5/22 the LCD is 22: 6/22 and 5/22 make 11 twenty-seconds, and that is one half. Never add the denominators: the size of the parts does not change. If the numerator is greater than the denominator, write a mixed number."
+    },
+    {
+      "heading": "Example",
+      "text": "7/11 and 13/22: 14/22 and 13/22 make 27/22, which is 1 5/22."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Add: 3/10 + 1/20. What is the sum in simplest form?",
+          "answer": "7/20",
+          "wrong": [
+            {
+              "option": "2/15",
+              "text": "That adds the numerators and the denominators. 3/10 + 1/20 = 6/20 + 1/20 = 7/20."
+            },
+            {
+              "option": "1/4",
+              "text": "That subtracts instead of adding. 3/10 + 1/20 = 6/20 + 1/20 = 7/20."
+            },
+            {
+              "option": "1/5",
+              "text": "That changes the denominators but not the numerators. 3/10 + 1/20 = 6/20 + 1/20 = 7/20."
+            }
+          ],
+          "right": "7/20. 3/10 + 1/20 = 6/20 + 1/20 = 7/20."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which sum shows 2/3 + 1/7 with the least common denominator?",
+          "answer": "14/21 + 3/21",
+          "wrong": [
+            {
+              "option": "28/42 + 6/42",
+              "text": "42 is a common denominator, but not the least one. The least common denominator is 21: 2/3 = 14/21, 1/7 = 3/21."
+            },
+            {
+              "option": "2/21 + 1/21",
+              "text": "That changes the denominators but not the numerators. The least common denominator is 21: 2/3 = 14/21, 1/7 = 3/21."
+            },
+            {
+              "option": "14/21 + 1/21",
+              "text": "The numerator of 1/7 was not multiplied. The least common denominator is 21: 2/3 = 14/21, 1/7 = 3/21."
+            }
+          ],
+          "right": "14/21 + 3/21. The least common denominator is 21: 2/3 = 14/21, 1/7 = 3/21."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find 20/21 + 1/6. The sum is more than 1: write it as a mixed number in simplest form.",
+          "answer": "1 5/42",
+          "wrong": [
+            {
+              "option": "1/2",
+              "text": "That changes the denominators but not the numerators. 20/21 + 1/6 = 40/42 + 7/42 = 47/42 = 1 5/42."
+            },
+            {
+              "option": "11/14",
+              "text": "That subtracts instead of adding. 20/21 + 1/6 = 40/42 + 7/42 = 47/42 = 1 5/42."
+            },
+            {
+              "option": "7/9",
+              "text": "That adds the numerators and the denominators. 20/21 + 1/6 = 40/42 + 7/42 = 47/42 = 1 5/42."
+            }
+          ],
+          "right": "1 5/42. 20/21 + 1/6 = 40/42 + 7/42 = 47/42 = 1 5/42."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao works out 2/3 + 1/5 and gets 13/15. What did Tao do?",
+          "answer": "Worked it out right",
+          "wrong": [
+            {
+              "option": "Did not rename the numerators",
+              "text": "Then the answer would be 3/15. 2/3 + 1/5 = 10/15 + 3/15 = 13/15."
+            },
+            {
+              "option": "Added the denominators too",
+              "text": "Then the answer would be 3/8. 2/3 + 1/5 = 10/15 + 3/15 = 13/15."
+            },
+            {
+              "option": "Subtracted the fractions",
+              "text": "Then the answer would be 7/15. 2/3 + 1/5 = 10/15 + 3/15 = 13/15."
+            }
+          ],
+          "right": "Worked it out right. 2/3 + 1/5 = 10/15 + 3/15 = 13/15."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam's bus ride takes 7/8 hour and the walk to the museum takes 5/6 hour. How many hours does the trip take in all? Give the answer in simplest form.",
+          "answer": "1 17/24",
+          "wrong": [
+            {
+              "option": "6/7",
+              "text": "That adds the numerators and the denominators. 7/8 + 5/6 = 21/24 + 20/24 = 41/24 = 1 17/24."
+            },
+            {
+              "option": "1/2",
+              "text": "That changes the denominators but not the numerators. 7/8 + 5/6 = 21/24 + 20/24 = 41/24 = 1 17/24."
+            },
+            {
+              "option": "1/24",
+              "text": "That subtracts instead of adding. 7/8 + 5/6 = 21/24 + 20/24 = 41/24 = 1 17/24."
+            }
+          ],
+          "right": "1 17/24. 7/8 + 5/6 = 21/24 + 20/24 = 41/24 = 1 17/24."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Add, then compare with 1. Which sum is less than 1?",
+          "answer": "1/6 + 7/10",
+          "wrong": [
+            {
+              "option": "3/8 + 4/5",
+              "text": "3/8 + 4/5 = 15/40 + 32/40 = 47/40 = 1 7/40. 1/6 + 7/10 = 5/30 + 21/30 = 26/30 = 13/15."
+            },
+            {
+              "option": "5/6 + 3/8",
+              "text": "5/6 + 3/8 = 20/24 + 9/24 = 29/24 = 1 5/24. 1/6 + 7/10 = 5/30 + 21/30 = 26/30 = 13/15."
+            },
+            {
+              "option": "2/3 + 3/7",
+              "text": "2/3 + 3/7 = 14/21 + 9/21 = 23/21 = 1 2/21. 1/6 + 7/10 = 5/30 + 21/30 = 26/30 = 13/15."
+            }
+          ],
+          "right": "1/6 + 7/10. 1/6 + 7/10 = 5/30 + 21/30 = 26/30 = 13/15."
+        }
+      ]
+    }
+  ]
+}

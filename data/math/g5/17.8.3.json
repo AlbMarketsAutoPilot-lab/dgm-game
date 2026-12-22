@@ -1,0 +1,178 @@
+{
+  "id": "g5-17.8.3",
+  "number": "17.8.3",
+  "name": "Convert fractions to percents using grid models",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Paint the fraction",
+      "text": "A grid of 100 squares shows fractions and percents at the same time. Each square is 1/100, and that is 1%. To show a fraction, cut the grid into as many equal groups as the denominator says, and paint as many of them as the numerator says. Count the painted squares: that is the percent. You can also multiply the numerator and the denominator by the same number until the denominator is 100. If the denominator is 200, divide both by 2. Sometimes the last square is only half painted. Then the percent ends in a half."
+    },
+    {
+      "heading": "Example",
+      "text": "1/100 is 1 square, or 1%, and 99/100 is 99 squares, or 99%."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The grid shows 1/20. Which percent does it show?",
+          "answer": "5%",
+          "wrong": [
+            {
+              "option": "1%",
+              "text": "1 is the numerator, not the percent. 5 of the 100 squares are blue, so 1/20 = 5%."
+            },
+            {
+              "option": "95%",
+              "text": "That is the white part. 5 of the 100 squares are blue, so 1/20 = 5%."
+            },
+            {
+              "option": "15%",
+              "text": "That is 10% too much. 5 of the 100 squares are blue, so 1/20 = 5%."
+            }
+          ],
+          "right": "5%. 5 of the 100 squares are blue, so 1/20 = 5%.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              5
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many squares of a 100-square grid show the fraction 31/50?",
+          "answer": "62",
+          "wrong": [
+            {
+              "option": "31",
+              "text": "31 squares are only 31/100. 1/50 of the grid is 100 ÷ 50 = 2, so 31/50 is 62 squares, or 62%."
+            },
+            {
+              "option": "38",
+              "text": "Those squares stay white. 1/50 of the grid is 100 ÷ 50 = 2, so 31/50 is 62 squares, or 62%."
+            },
+            {
+              "option": "2",
+              "text": "That is only 1/50. 1/50 of the grid is 100 ÷ 50 = 2, so 31/50 is 62 squares, or 62%."
+            }
+          ],
+          "right": "62. 1/50 of the grid is 100 ÷ 50 = 2, so 31/50 is 62 squares, or 62%."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which fraction of the grid is blue? Write the answer in simplest form.",
+          "answer": "9/10",
+          "wrong": [
+            {
+              "option": "19/20",
+              "text": "Count the squares in the last column again. 90% = 90/100. Divide both numbers by 10."
+            },
+            {
+              "option": "9/11",
+              "text": "Divide 100 by the same number too. 90% = 90/100. Divide both numbers by 10."
+            },
+            {
+              "option": "9/20",
+              "text": "The grid has 100 squares, not 200. 90% = 90/100. Divide both numbers by 10."
+            }
+          ],
+          "right": "9/10. 90% = 90/100. Divide both numbers by 10.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              90
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Both grids together are 1 whole. What percent of the whole is blue?",
+          "answer": "52%",
+          "wrong": [
+            {
+              "option": "75%",
+              "text": "That looks at the first grid only. 75 + 29 = 104 of 200 squares are blue. 104/200 = 52/100."
+            },
+            {
+              "option": "29%",
+              "text": "That looks at the second grid only. 75 + 29 = 104 of 200 squares are blue. 104/200 = 52/100."
+            },
+            {
+              "option": "48%",
+              "text": "That is the white part. 75 + 29 = 104 of 200 squares are blue. 104/200 = 52/100."
+            }
+          ],
+          "right": "52%. 75 + 29 = 104 of 200 squares are blue. 104/200 = 52/100.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              75,
+              29
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "You paint 1/8 of a grid of 100 squares. The last square is only half blue. What percent of the grid is blue?",
+          "answer": "12.5%",
+          "wrong": [
+            {
+              "option": "12%",
+              "text": "The half square counts too. 1/8 is 100 ÷ 8 = 12.5 squares, and 1/8 is 12.5 squares."
+            },
+            {
+              "option": "13%",
+              "text": "The last square is only half blue. 1/8 is 100 ÷ 8 = 12.5 squares, and 1/8 is 12.5 squares."
+            },
+            {
+              "option": "87.5%",
+              "text": "That is the white part. 1/8 is 100 ÷ 8 = 12.5 squares, and 1/8 is 12.5 squares."
+            }
+          ],
+          "right": "12.5%. 1/8 is 100 ÷ 8 = 12.5 squares, and 1/8 is 12.5 squares."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The grid should show 3/5. How many more squares must be painted?",
+          "answer": "19",
+          "wrong": [
+            {
+              "option": "60",
+              "text": "That counts the blue squares again. 3/5 is 60 squares, and 60 − 41 = 19."
+            },
+            {
+              "option": "40",
+              "text": "Those squares stay white. 3/5 is 60 squares, and 60 − 41 = 19."
+            },
+            {
+              "option": "59",
+              "text": "That would make the whole grid blue. 3/5 is 60 squares, and 60 − 41 = 19."
+            }
+          ],
+          "right": "19. 3/5 is 60 squares, and 60 − 41 = 19.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              41
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

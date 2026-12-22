@@ -1,0 +1,149 @@
+{
+  "id": "g5-13.3.1",
+  "number": "13.3.1",
+  "name": "Comparison statements with numerical expressions",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Compare without calculating",
+      "text": "You can compare two expressions without working them out. Look for the same group in both. If one of them is 5 × the group, it is 5 times as large. If the group is divided by 5, the result is 1/5 as large. If 5 is added, it is only 5 more; if 5 is taken away, it is 5 less. Seven groups are two groups more than five groups. In words, \"10 less than 3 times a score\" means: first 3 times the score, then take 10 away."
+    },
+    {
+      "heading": "Example",
+      "text": "6 × (5,000 + 700) is 6 times as large as 5,000 + 700, and it is 2 groups more than 4 × (5,000 + 700)."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Look at (211 − 33) + 4. How does its value compare with 211 − 33?",
+          "answer": "It is 4 more",
+          "wrong": [
+            {
+              "option": "It is 4 times as large",
+              "text": "That would be 4 × (211 − 33). The group 211 − 33 is in both; look at what happens to it."
+            },
+            {
+              "option": "It is 1/4 as large",
+              "text": "That would be (211 − 33) ÷ 4. The group 211 − 33 is in both; look at what happens to it."
+            },
+            {
+              "option": "It is 4 less",
+              "text": "That would be (211 − 33) − 4. The group 211 − 33 is in both; look at what happens to it."
+            }
+          ],
+          "right": "It is 4 more. The group 211 − 33 is in both; look at what happens to it."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which of these is true? Look at the group 113 + 74; do not calculate.",
+          "answer": "113 + 74 < 3 × (113 + 74)",
+          "wrong": [
+            {
+              "option": "113 + 74 < (113 + 74) − 2",
+              "text": "113 + 74 is greater than (113 + 74) − 2. The same group is on both sides; only what is done to it is different."
+            },
+            {
+              "option": "(113 + 74) + 2 < 113 + 74",
+              "text": "(113 + 74) + 2 is greater than 113 + 74. The same group is on both sides; only what is done to it is different."
+            },
+            {
+              "option": "(113 + 74) ÷ 3 < (113 + 74) ÷ 5",
+              "text": "(113 + 74) ÷ 3 is greater than (113 + 74) ÷ 5. The same group is on both sides; only what is done to it is different."
+            }
+          ],
+          "right": "113 + 74 < 3 × (113 + 74). The same group is on both sides; only what is done to it is different."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which expression is 1/9 as large as 249 + 52?",
+          "answer": "(249 + 52) ÷ 9",
+          "wrong": [
+            {
+              "option": "249 + 52 ÷ 9",
+              "text": "Only 52 is divided by 9. Divide the whole group 249 + 52 by 9."
+            },
+            {
+              "option": "9 × (249 + 52)",
+              "text": "That is 9 times as large. Divide the whole group 249 + 52 by 9."
+            },
+            {
+              "option": "249 + 52 − 9",
+              "text": "That is only 9 less. Divide the whole group 249 + 52 by 9."
+            }
+          ],
+          "right": "(249 + 52) ÷ 9. Divide the whole group 249 + 52 by 9."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Do not calculate. How much greater is 9 × (161 − 72) than 8 × (161 − 72)?",
+          "answer": "161 − 72",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "The difference is 1 whole group, not 1. 9 groups are 1 group more than 8 groups of 161 − 72."
+            },
+            {
+              "option": "17 × (161 − 72)",
+              "text": "That adds the two amounts. 9 groups are 1 group more than 8 groups of 161 − 72."
+            },
+            {
+              "option": "2 × (161 − 72)",
+              "text": "Count again how many groups more there are. 9 groups are 1 group more than 8 groups of 161 − 72."
+            }
+          ],
+          "right": "161 − 72. 9 groups are 1 group more than 8 groups of 161 − 72."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A = 6 × (179 − 82), B = (179 − 82) ÷ 6, C = (179 − 82) − 7. Do not calculate. Put them in order from least to greatest.",
+          "answer": "B, C, A",
+          "wrong": [
+            {
+              "option": "A, C, B",
+              "text": "That goes from greatest to least. Dividing the group 179 − 82 makes it much smaller, multiplying it makes it much larger, and taking away 7 changes it only a little."
+            },
+            {
+              "option": "C, A, B",
+              "text": "Two of them are in the wrong places. Dividing the group 179 − 82 makes it much smaller, multiplying it makes it much larger, and taking away 7 changes it only a little."
+            },
+            {
+              "option": "C, B, A",
+              "text": "Two of them are in the wrong places. Dividing the group 179 − 82 makes it much smaller, multiplying it makes it much larger, and taking away 7 changes it only a little."
+            }
+          ],
+          "right": "B, C, A. Dividing the group 179 − 82 makes it much smaller, multiplying it makes it much larger, and taking away 7 changes it only a little."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana scores 232 + 83 points in a game. Kai scores 2 × (232 + 83) + 11 points. How does Kai's score compare with Ana's?",
+          "answer": "11 more than 2 times Ana's",
+          "wrong": [
+            {
+              "option": "11 less than 2 times Ana's",
+              "text": "The sign + means 11 more. Ana's score is the group 232 + 83: 2 times that group, then 11 more."
+            },
+            {
+              "option": "2 more than 11 times Ana's",
+              "text": "Ana's score is multiplied by 2, not by 11. Ana's score is the group 232 + 83: 2 times that group, then 11 more."
+            },
+            {
+              "option": "11 more than 1/2 of Ana's",
+              "text": "Ana's score is multiplied by 2, not divided. Ana's score is the group 232 + 83: 2 times that group, then 11 more."
+            }
+          ],
+          "right": "11 more than 2 times Ana's. Ana's score is the group 232 + 83: 2 times that group, then 11 more."
+        }
+      ]
+    }
+  ]
+}

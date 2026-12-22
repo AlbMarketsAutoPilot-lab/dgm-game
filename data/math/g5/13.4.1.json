@@ -1,0 +1,155 @@
+{
+  "id": "g5-13.4.1",
+  "number": "13.4.1",
+  "name": "Multi-step word problems",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Plan before you calculate",
+      "text": "Read the question at the end of the story first. What do you need to know to answer it? Write down the steps in order, and say what each result means. Do not stop too early: the number you find after one step is often not the answer. When something is left over, think: do you need one more, or do you leave it out? When two shops are compared, find the whole cost in both. At the end, ask if your answer makes sense."
+    },
+    {
+      "heading": "Example",
+      "text": "A hall has 90 rows of 100 seats, and 2,000 seats are empty. There are 9,000 seats, so 7,000 people are in the hall."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A farm packs 20 crates of 28 apples and 9 crates of 16 oranges. How many more apples than oranges are packed?",
+          "answer": "416",
+          "wrong": [
+            {
+              "option": "144",
+              "text": "That is only 9 × 16. The question asks for more. First 20 × 28 = 560, then 9 × 16 = 144, then 560 − 144 = 416."
+            },
+            {
+              "option": "406",
+              "text": "That is 10 too little. Check the tens. First 20 × 28 = 560, then 9 × 16 = 144, then 560 − 144 = 416."
+            },
+            {
+              "option": "396",
+              "text": "That is 20 too little. First 20 × 28 = 560, then 9 × 16 = 144, then 560 − 144 = 416."
+            }
+          ],
+          "right": "416. First 20 × 28 = 560, then 9 × 16 = 144, then 560 − 144 = 416.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Mei wants a bike that costs $232. Mei saves $24 a week for 8 weeks, but then spends $28 of it. How many more dollars does Mei need?",
+          "answer": "68",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "That does the steps in the wrong order: 232 − 24 × 8 − 28. First 24 × 8 = 192, then 192 − 28 = 164, then 232 − 164 = 68."
+            },
+            {
+              "option": "58",
+              "text": "That is 10 too little. Check the tens. First 24 × 8 = 192, then 192 − 28 = 164, then 232 − 164 = 68."
+            },
+            {
+              "option": "192",
+              "text": "That is only 24 × 8. The question asks for more. First 24 × 8 = 192, then 192 − 28 = 164, then 232 − 164 = 68."
+            }
+          ],
+          "right": "68. First 24 × 8 = 192, then 192 − 28 = 164, then 232 − 164 = 68.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A printer makes 22 cards a minute. After 21 minutes, all the cards go into packs of 14. Each pack sells for $9. How many dollars do all the packs bring in?",
+          "answer": "297",
+          "wrong": [
+            {
+              "option": "33",
+              "text": "That is only 462 ÷ 14. The question asks for more. First 22 × 21 = 462, then 462 ÷ 14 = 33, then 33 × 9 = 297."
+            },
+            {
+              "option": "42",
+              "text": "That adds 33 and 9 instead of multiplying. First 22 × 21 = 462, then 462 ÷ 14 = 33, then 33 × 9 = 297."
+            },
+            {
+              "option": "462",
+              "text": "That is only 22 × 21. The question asks for more. First 22 × 21 = 462, then 462 ÷ 14 = 33, then 33 × 9 = 297."
+            }
+          ],
+          "right": "297. First 22 × 21 = 462, then 462 ÷ 14 = 33, then 33 × 9 = 297.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "7 friends rent a boat for 3 hours. The boat costs $44 an hour, and they buy snacks for $29. They share the whole cost equally. How many dollars does each friend pay?",
+          "answer": "23",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "That is 10 too little. Check the tens. First 44 × 3 = 132, then 132 + 29 = 161, then 161 ÷ 7 = 23."
+            },
+            {
+              "option": "22",
+              "text": "That is 1 too little. First 44 × 3 = 132, then 132 + 29 = 161, then 161 ÷ 7 = 23."
+            },
+            {
+              "option": "21",
+              "text": "That is 2 too little. First 44 × 3 = 132, then 132 + 29 = 161, then 161 ÷ 7 = 23."
+            }
+          ],
+          "right": "23. First 44 × 3 = 132, then 132 + 29 = 161, then 161 ÷ 7 = 23.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A baker has 204 eggs. Each cake takes 9 eggs and sells for $21. The baker makes as many cakes as possible and sells them all. How many dollars does the baker get?",
+          "answer": "462",
+          "wrong": [
+            {
+              "option": "483",
+              "text": "There are not enough eggs for 23 cakes. 204 ÷ 9 is 22 with 6 left over, so there are 22 cakes. 22 × 21 = 462."
+            },
+            {
+              "option": "4,284",
+              "text": "Each cake takes many eggs: divide first. 204 ÷ 9 is 22 with 6 left over, so there are 22 cakes. 22 × 21 = 462."
+            },
+            {
+              "option": "504",
+              "text": "That is 42 too much. 204 ÷ 9 is 22 with 6 left over, so there are 22 cakes. 22 × 21 = 462."
+            }
+          ],
+          "right": "462. 204 ÷ 9 is 22 with 6 left over, so there are 22 cakes. 22 × 21 = 462.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao needs 32 notebooks. Shop A sells packs of 8 for $34. Shop B sells single notebooks for $6. How many dollars does Tao save by buying packs at Shop A?",
+          "answer": "56",
+          "wrong": [
+            {
+              "option": "14",
+              "text": "That is what one pack saves. Shop A: 32 ÷ 8 = 4 packs, 4 × 34 = 136. Shop B: 32 × 6 = 192. 192 − 136 = 56."
+            },
+            {
+              "option": "136",
+              "text": "That is the whole cost at Shop A. Shop A: 32 ÷ 8 = 4 packs, 4 × 34 = 136. Shop B: 32 × 6 = 192. 192 − 136 = 56."
+            },
+            {
+              "option": "192",
+              "text": "That is the whole cost at Shop B. Shop A: 32 ÷ 8 = 4 packs, 4 × 34 = 136. Shop B: 32 × 6 = 192. 192 − 136 = 56."
+            }
+          ],
+          "right": "56. Shop A: 32 ÷ 8 = 4 packs, 4 × 34 = 136. Shop B: 32 × 6 = 192. 192 − 136 = 56.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "id": "g5-1.3.2",
+  "number": "1.3.2",
+  "name": "Relationship between decimal place values",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Place-value relationships",
+      "text": "Each place is worth 10 times the place to its right and 1/10 of the place to its left: 1 is 10 tenths, a tenth is 10 hundredths, a hundredth is 10 thousandths. So 10 times a number moves each digit one place to the left: 10 times 0.025 is 0.25. 1/10 of a number moves each digit one place to the right: 1/10 of 0.25 is 0.025. Two places apart is 100 times, three places 1,000 times. To count a decimal in thousandths, write it with three places and read the digits: 1.25 is 1,250 thousandths."
+    },
+    {
+      "heading": "Example",
+      "text": "The 8 in 8.15 is 1,000 times the value of the 8 in 2.018."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 10 times 0.007?",
+          "answer": "0.07",
+          "wrong": [
+            {
+              "option": "0.0007",
+              "text": "That is 1/10 of it: the digit moved right. Times 10, each digit moves one place to the left: 0.007 becomes 0.07."
+            },
+            {
+              "option": "0.7",
+              "text": "That is 100 times: the digit moved two places. Times 10, each digit moves one place to the left: 0.007 becomes 0.07."
+            },
+            {
+              "option": "10.007",
+              "text": "That adds 10; it does not multiply. Times 10, each digit moves one place to the left: 0.007 becomes 0.07."
+            }
+          ],
+          "right": "0.07. Times 10, each digit moves one place to the left: 0.007 becomes 0.07."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 1/10 of 0.02?",
+          "answer": "0.002",
+          "wrong": [
+            {
+              "option": "0.2",
+              "text": "That is 10 times as much: the digit moved left. 1/10 of a number moves each digit one place to the right: 0.02 becomes 0.002."
+            },
+            {
+              "option": "0.0002",
+              "text": "That is 1/100: the digit moved two places. 1/10 of a number moves each digit one place to the right: 0.02 becomes 0.002."
+            },
+            {
+              "option": "2",
+              "text": "That is 100 times as much. 1/10 of a number moves each digit one place to the right: 0.02 becomes 0.002."
+            }
+          ],
+          "right": "0.002. 1/10 of a number moves each digit one place to the right: 0.02 becomes 0.002."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The 7 in 7.945 is how many times the value of the 7 in 1.397?",
+          "answer": "1,000 times",
+          "wrong": [
+            {
+              "option": "3 times",
+              "text": "3 is the number of places between them; each place is 10 times. The 7s are worth 7 and 0.007, 3 places apart: 1,000 times."
+            },
+            {
+              "option": "10,000 times",
+              "text": "That is one place too many. The 7s are worth 7 and 0.007, 3 places apart: 1,000 times."
+            },
+            {
+              "option": "100 times",
+              "text": "That is one place too few. The 7s are worth 7 and 0.007, 3 places apart: 1,000 times."
+            }
+          ],
+          "right": "1,000 times. The 7s are worth 7 and 0.007, 3 places apart: 1,000 times."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "0.9 is how many hundredths?",
+          "answer": "90",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "That counts tenths. 1 tenth = 10 hundredths = 100 thousandths, so 0.9 = 90 hundredths."
+            },
+            {
+              "option": "81",
+              "text": "That is 9 too little. 1 tenth = 10 hundredths = 100 thousandths, so 0.9 = 90 hundredths."
+            },
+            {
+              "option": "72",
+              "text": "That is 18 too little. 1 tenth = 10 hundredths = 100 thousandths, so 0.9 = 90 hundredths."
+            }
+          ],
+          "right": "90. 1 tenth = 10 hundredths = 100 thousandths, so 0.9 = 90 hundredths.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "0.2 is 10 times what number?",
+          "answer": "0.02",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "That is 10 times as much again; the number is 1/10 of it. The number is 1/10 of 0.2: 0.02."
+            },
+            {
+              "option": "0.002",
+              "text": "That is 1/100 of it. The number is 1/10 of 0.2: 0.02."
+            },
+            {
+              "option": "0.1",
+              "text": "That takes away one tenth. The number is 1/10 of 0.2: 0.02."
+            }
+          ],
+          "right": "0.02. The number is 1/10 of 0.2: 0.02."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which sentence is true?",
+          "answer": "0.01 is 10 times 0.001",
+          "wrong": [
+            {
+              "option": "0.3 is 1/10 of 0.03",
+              "text": "That is not true: compare the places of the digits. Each place is 10 times the place to its right; 0.01 is 10 times 0.001."
+            },
+            {
+              "option": "0.04 is 10 times 0.4",
+              "text": "That is not true: compare the places of the digits. Each place is 10 times the place to its right; 0.01 is 10 times 0.001."
+            },
+            {
+              "option": "0.6 is 10 times 0.006",
+              "text": "That is not true: compare the places of the digits. Each place is 10 times the place to its right; 0.01 is 10 times 0.001."
+            }
+          ],
+          "right": "0.01 is 10 times 0.001. Each place is 10 times the place to its right; 0.01 is 10 times 0.001."
+        }
+      ]
+    }
+  ]
+}

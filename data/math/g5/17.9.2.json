@@ -1,0 +1,149 @@
+{
+  "id": "g5-17.9.2",
+  "number": "17.9.2",
+  "name": "Convert between percents, fractions, and decimals: word problems",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Choose one way to write them",
+      "text": "In a story, a part of something can be a fraction, a decimal, or a percent. To compare or add such parts, write them all in the same way, for example as percents. A part of a group is a fraction: the part is above, and the whole group is below. Make the denominator 100 to get the percent. All the parts together are 100%, so you find the rest by subtracting from 100%. To find a percent of a number, write the percent as a simple fraction, and take that fraction of the number. Read again at the end: is it the part, or the rest?"
+    },
+    {
+      "heading": "Example",
+      "text": "1 of 100 lamps is broken. That is 1%, so 99% of them work."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Ana answers 8 of 25 quiz questions correctly. What percent is that?",
+          "answer": "32%",
+          "wrong": [
+            {
+              "option": "8%",
+              "text": "That is 8 out of 100, not out of 25. 8/25 = 32/100."
+            },
+            {
+              "option": "68%",
+              "text": "That is the other part. 8/25 = 32/100."
+            },
+            {
+              "option": "17%",
+              "text": "That is the number of the others. 8/25 = 32/100."
+            }
+          ],
+          "right": "32%. 8/25 = 32/100."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Tao has read 1/5 of a book. What percent of the book is left?",
+          "answer": "80%",
+          "wrong": [
+            {
+              "option": "20%",
+              "text": "That is the part that is done or full. 1/5 = 20%, and 100% − 20% = 80%."
+            },
+            {
+              "option": "99%",
+              "text": "1/5 is 20%, not 1%. 1/5 = 20%, and 100% − 20% = 80%."
+            },
+            {
+              "option": "90%",
+              "text": "That is 10% too much. 1/5 = 20%, and 100% − 20% = 80%."
+            }
+          ],
+          "right": "80%. 1/5 = 20%, and 100% − 20% = 80%."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The battery of Kai's phone is at 70%. What fraction of the battery is used up? Write the answer in simplest form.",
+          "answer": "3/10",
+          "wrong": [
+            {
+              "option": "7/10",
+              "text": "That is the 70%, not the rest. 100% − 70% = 30%, and 30% = 30/100 = 3/10."
+            },
+            {
+              "option": "1/70",
+              "text": "70 is a number of hundredths. 100% − 70% = 30%, and 30% = 30/100 = 3/10."
+            },
+            {
+              "option": "3/100",
+              "text": "Percent means out of 100. 100% − 70% = 30%, and 30% = 30/100 = 3/10."
+            }
+          ],
+          "right": "3/10. 100% − 70% = 30%, and 30% = 30/100 = 3/10."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "These are the parts of a race that four runners have finished: Lea 65%, Mei 0.81, Sam 14/25, Kai 11/20. Who has run the most?",
+          "answer": "Mei",
+          "wrong": [
+            {
+              "option": "Lea",
+              "text": "Lea is at 65%. 0.81 = 81% is the greatest part."
+            },
+            {
+              "option": "Sam",
+              "text": "Sam is at 56%. 0.81 = 81% is the greatest part."
+            },
+            {
+              "option": "Kai",
+              "text": "Kai is at 55%. 0.81 = 81% is the greatest part."
+            }
+          ],
+          "right": "Mei. 0.81 = 81% is the greatest part."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "In a class of 20 students, 5 walk to school and 3 ride a bike. The others take the bus. What percent take the bus?",
+          "answer": "60%",
+          "wrong": [
+            {
+              "option": "12%",
+              "text": "That is the number: 12 out of 20, not out of 100. 20 − 5 − 3 = 12, and 12/20 = 60/100."
+            },
+            {
+              "option": "40%",
+              "text": "That is the part of the first two groups together. 20 − 5 − 3 = 12, and 12/20 = 60/100."
+            },
+            {
+              "option": "25%",
+              "text": "That is the first group. 20 − 5 − 3 = 12, and 12/20 = 60/100."
+            }
+          ],
+          "right": "60%. 20 − 5 − 3 = 12, and 12/20 = 60/100."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "1/4 of a garden is grass and 0.58 of it is flowers. The rest is a path. What percent of the garden is the path?",
+          "answer": "17%",
+          "wrong": [
+            {
+              "option": "83%",
+              "text": "That is the first two parts together. 1/4 = 25% and 0.58 = 58%. 100 − 25 − 58 = 17."
+            },
+            {
+              "option": "75%",
+              "text": "Subtract the 58% too. 1/4 = 25% and 0.58 = 58%. 100 − 25 − 58 = 17."
+            },
+            {
+              "option": "42%",
+              "text": "Subtract the 25% too. 1/4 = 25% and 0.58 = 58%. 100 − 25 − 58 = 17."
+            }
+          ],
+          "right": "17%. 1/4 = 25% and 0.58 = 58%. 100 − 25 − 58 = 17."
+        }
+      ]
+    }
+  ]
+}

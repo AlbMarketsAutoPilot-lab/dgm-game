@@ -1,0 +1,301 @@
+{
+  "id": "g5-12.1.1",
+  "number": "12.1.1",
+  "name": "Compare and convert customary units of length",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Bigger unit, smaller number",
+      "text": "1 kilometer (km) = 1,000 meters (m), 1 meter = 100 centimeters (cm), 1 centimeter = 10 millimeters (mm). To change a small unit into a bigger one, divide: you need fewer big units. To change a big unit into a smaller one, multiply. For two steps, go through the unit in between. You can also open one big unit into small ones: the length stays the same. To put lengths in order, write all of them in the smallest unit first. A big number does not always mean a long length: look at the unit."
+    },
+    {
+      "heading": "Example",
+      "text": "30,000 centimeters are 300 meters."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A shell necklace is 250 millimeters long. What is that in centimeters?",
+          "answer": "25",
+          "wrong": [
+            {
+              "option": "24",
+              "text": "That is 1 centimeter too few. 1 centimeter is 10 millimeters, so divide: 250 ÷ 10 = 25."
+            },
+            {
+              "option": "23",
+              "text": "That is 2 too little. 1 centimeter is 10 millimeters, so divide: 250 ÷ 10 = 25."
+            },
+            {
+              "option": "2,500",
+              "text": "That multiplies; centimeters are bigger, so there are fewer of them. 1 centimeter is 10 millimeters, so divide: 250 ÷ 10 = 25."
+            }
+          ],
+          "right": "25. 1 centimeter is 10 millimeters, so divide: 250 ÷ 10 = 25.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A list gives sizes in millimeters. Which step changes each of them into meters?",
+          "answer": "Divide by 1,000",
+          "wrong": [
+            {
+              "option": "Multiply by 1,000",
+              "text": "That goes the other way, from meters to millimeters. 1 meter is 1,000 millimeters. Meters are bigger, so there are fewer of them: divide by 1,000."
+            },
+            {
+              "option": "Divide by 100",
+              "text": "There are 1,000 millimeters in 1 meter, not 100. 1 meter is 1,000 millimeters. Meters are bigger, so there are fewer of them: divide by 1,000."
+            },
+            {
+              "option": "Multiply by 100",
+              "text": "The step and the number are both wrong. 1 meter is 1,000 millimeters. Meters are bigger, so there are fewer of them: divide by 1,000."
+            }
+          ],
+          "right": "Divide by 1,000. 1 meter is 1,000 millimeters. Meters are bigger, so there are fewer of them: divide by 1,000."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "15 meters 450 millimeters = 14 meters ___ millimeters. What number goes in the blank?",
+          "answer": "1,450",
+          "wrong": [
+            {
+              "option": "2,450",
+              "text": "That opens 1 meter too many. 1 meter is opened into 1,000 millimeters: 1,000 + 450 = 1,450."
+            },
+            {
+              "option": "1,451",
+              "text": "That is 1 too much. 1 meter is opened into 1,000 millimeters: 1,000 + 450 = 1,450."
+            },
+            {
+              "option": "1,452",
+              "text": "That is 2 too much. 1 meter is opened into 1,000 millimeters: 1,000 + 450 = 1,450."
+            }
+          ],
+          "right": "1,450. 1 meter is opened into 1,000 millimeters: 1,000 + 450 = 1,450.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "7 meters 20 centimeters = ___ millimeters. What number goes in the blank?",
+          "answer": "7,200",
+          "wrong": [
+            {
+              "option": "7,210",
+              "text": "That is 1 centimeter too many. 7 meters is 700 centimeters: 700 + 20 = 720 centimeters. Then 720 × 10 = 7,200."
+            },
+            {
+              "option": "7,220",
+              "text": "That is 20 too much. 7 meters is 700 centimeters: 700 + 20 = 720 centimeters. Then 720 × 10 = 7,200."
+            },
+            {
+              "option": "7,230",
+              "text": "That is 30 too much. 7 meters is 700 centimeters: 700 + 20 = 720 centimeters. Then 720 × 10 = 7,200."
+            }
+          ],
+          "right": "7,200. 7 meters is 700 centimeters: 700 + 20 = 720 centimeters. Then 720 × 10 = 7,200.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei has 17 centimeters 3 millimeters of ribbon. Ana has 145 millimeters. How many millimeters more does Mei have?",
+          "answer": "28",
+          "wrong": [
+            {
+              "option": "25",
+              "text": "Add the 3 millimeters of Mei too. Mei has 17 × 10 + 3 = 173 millimeters. 173 − 145 = 28."
+            },
+            {
+              "option": "1,558",
+              "text": "There are 10 millimeters in 1 centimeter, not 100. Mei has 17 × 10 + 3 = 173 millimeters. 173 − 145 = 28."
+            },
+            {
+              "option": "318",
+              "text": "That adds the two; find how much more. Mei has 17 × 10 + 3 = 173 millimeters. 173 − 145 = 28."
+            }
+          ],
+          "right": "28. Mei has 17 × 10 + 3 = 173 millimeters. 173 − 145 = 28.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which list goes from the greatest to the least?",
+          "answer": "7,950 mm, 7 m, 684 cm",
+          "wrong": [
+            {
+              "option": "7,950 mm, 684 cm, 7 m",
+              "text": "That looks at the numbers only, not at the units. In millimeters: 7,950 > 7,000 > 6,840."
+            },
+            {
+              "option": "684 cm, 7 m, 7,950 mm",
+              "text": "That goes from the least to the greatest. In millimeters: 7,950 > 7,000 > 6,840."
+            },
+            {
+              "option": "684 cm, 7,950 mm, 7 m",
+              "text": "684 cm is less than 7,950 mm. In millimeters: 7,950 > 7,000 > 6,840."
+            }
+          ],
+          "right": "7,950 mm, 7 m, 684 cm. In millimeters: 7,950 > 7,000 > 6,840."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Bigger unit, smaller number",
+        "text": "1 foot (ft) = 12 inches (in.), 1 yard (yd) = 3 feet, 1 mile (mi) = 1,760 yards = 5,280 feet. To change a small unit into a bigger one, divide: you need fewer big units. To change a big unit into a smaller one, multiply. For two steps, go through the unit in between. You can also open one big unit into small ones: the length stays the same. To put lengths in order, write all of them in the smallest unit first. A big number does not always mean a long length: look at the unit."
+      },
+      {
+        "heading": "Example",
+        "text": "3,600 inches are 300 feet, or 100 yards."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A road is 52,800 feet long. How many miles is that?",
+            "answer": "10",
+            "wrong": [
+              {
+                "option": "9",
+                "text": "That is 1 mile too few. 1 mile is 5,280 feet, so divide: 52,800 ÷ 5,280 = 10."
+              },
+              {
+                "option": "8",
+                "text": "That is 2 too little. 1 mile is 5,280 feet, so divide: 52,800 ÷ 5,280 = 10."
+              },
+              {
+                "option": "7",
+                "text": "That is 3 too little. 1 mile is 5,280 feet, so divide: 52,800 ÷ 5,280 = 10."
+              }
+            ],
+            "right": "10. 1 mile is 5,280 feet, so divide: 52,800 ÷ 5,280 = 10.",
+            "shuffle": true
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Which step changes a number of yards into miles?",
+            "answer": "Divide by 1,760",
+            "wrong": [
+              {
+                "option": "Multiply by 1,760",
+                "text": "That goes the other way, from miles to yards. 1 mile is 1,760 yards. Miles are bigger, so there are fewer of them: divide by 1,760."
+              },
+              {
+                "option": "Divide by 5,280",
+                "text": "There are 1,760 yards in 1 mile, not 5,280. 1 mile is 1,760 yards. Miles are bigger, so there are fewer of them: divide by 1,760."
+              },
+              {
+                "option": "Multiply by 5,280",
+                "text": "The step and the number are both wrong. 1 mile is 1,760 yards. Miles are bigger, so there are fewer of them: divide by 1,760."
+              }
+            ],
+            "right": "Divide by 1,760. 1 mile is 1,760 yards. Miles are bigger, so there are fewer of them: divide by 1,760."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "30 feet 8 inches = 29 feet ___ inches. What number goes in the blank?",
+            "answer": "20",
+            "wrong": [
+              {
+                "option": "8",
+                "text": "The feet went down by 1, so the inches must go up. 1 foot is opened into 12 inches: 12 + 8 = 20."
+              },
+              {
+                "option": "18",
+                "text": "There are 12 inches in 1 foot, not 10. 1 foot is opened into 12 inches: 12 + 8 = 20."
+              },
+              {
+                "option": "32",
+                "text": "That opens 1 foot too many. 1 foot is opened into 12 inches: 12 + 8 = 20."
+              }
+            ],
+            "right": "20. 1 foot is opened into 12 inches: 12 + 8 = 20.",
+            "shuffle": true
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "9 yards 2 feet = ___ inches. What number goes in the blank?",
+            "answer": "348",
+            "wrong": [
+              {
+                "option": "29",
+                "text": "That is the number of feet; change them into inches too. 9 yards is 27 feet: 27 + 2 = 29 feet. Then 29 × 12 = 348."
+              },
+              {
+                "option": "326",
+                "text": "Change the 2 feet into inches too. 9 yards is 27 feet: 27 + 2 = 29 feet. Then 29 × 12 = 348."
+              },
+              {
+                "option": "132",
+                "text": "Change the yards into feet first. 9 yards is 27 feet: 27 + 2 = 29 feet. Then 29 × 12 = 348."
+              }
+            ],
+            "right": "348. 9 yards is 27 feet: 27 + 2 = 29 feet. Then 29 × 12 = 348.",
+            "shuffle": true
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Lea has 10 yards 3 inches of ribbon. Mei has 269 inches. How many inches more does Lea have?",
+            "answer": "94",
+            "wrong": [
+              {
+                "option": "91",
+                "text": "Add the 3 inches of Lea too. Lea has 10 × 36 + 3 = 363 inches. 363 − 269 = 94."
+              },
+              {
+                "option": "632",
+                "text": "That adds the two; find how much more. Lea has 10 × 36 + 3 = 363 inches. 363 − 269 = 94."
+              },
+              {
+                "option": "363",
+                "text": "That is all of Lea's ribbon. Lea has 10 × 36 + 3 = 363 inches. 363 − 269 = 94."
+              }
+            ],
+            "right": "94. Lea has 10 × 36 + 3 = 363 inches. 363 − 269 = 94.",
+            "shuffle": true
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Which list is in order, the greatest first?",
+            "answer": "7 ft, 73 in., 2 yd",
+            "wrong": [
+              {
+                "option": "73 in., 7 ft, 2 yd",
+                "text": "That looks at the numbers only, not at the units. In inches: 84 > 73 > 72."
+              },
+              {
+                "option": "2 yd, 73 in., 7 ft",
+                "text": "That goes from the least to the greatest. In inches: 84 > 73 > 72."
+              },
+              {
+                "option": "7 ft, 2 yd, 73 in.",
+                "text": "2 yd is less than 73 in. In inches: 84 > 73 > 72."
+              }
+            ],
+            "right": "7 ft, 73 in., 2 yd. In inches: 84 > 73 > 72."
+          }
+        ]
+      }
+    ]
+  }
+}

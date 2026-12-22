@@ -1,0 +1,149 @@
+{
+  "id": "g5-4.4.2",
+  "number": "4.4.2",
+  "name": "Multiply a decimal by a multi-digit whole number",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "A decimal times a multi-digit number",
+      "text": "Multiply the whole numbers with the standard algorithm, then place the point. For 86 times 5.07: 86 times 507 is 3,042 plus 40,560, which is 43,602. 5.07 has 2 decimal places, so the product is 436.02. The tens row ends in 0 because it multiplies by tens. A known product helps: 86 times 507 is 43,602, so 86 times 50.7 is 4,360.2. Check the point with an estimate: 90 times 5 is 450."
+    },
+    {
+      "heading": "Example",
+      "text": "604 times 3.8: 604 times 38 is 22,952; one place gives 2,295.2."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Multiply: 4.5 × 31. What is the product?",
+          "answer": "139.5",
+          "wrong": [
+            {
+              "option": "1,395",
+              "text": "The decimal point is one place too far to the right. 31 × 45 = 1,395, and the factors have 1 decimal place in all: 31 × 4.5 = 139.5."
+            },
+            {
+              "option": "139.6",
+              "text": "That is 0.1 too much. 31 × 45 = 1,395, and the factors have 1 decimal place in all: 31 × 4.5 = 139.5."
+            },
+            {
+              "option": "139.7",
+              "text": "That is 0.2 too much. 31 × 45 = 1,395, and the factors have 1 decimal place in all: 31 × 4.5 = 139.5."
+            }
+          ],
+          "right": "139.5. 31 × 45 = 1,395, and the factors have 1 decimal place in all: 31 × 4.5 = 139.5."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Multiply: 0.99 × 13. What is the product?",
+          "answer": "12.87",
+          "wrong": [
+            {
+              "option": "3.96",
+              "text": "The tens row needs its zero. 13 × 99 = 1,287, and the factors have 2 decimal places in all: 13 × 0.99 = 12.87."
+            },
+            {
+              "option": "128.7",
+              "text": "The decimal point is one place too far to the right. 13 × 99 = 1,287, and the factors have 2 decimal places in all: 13 × 0.99 = 12.87."
+            },
+            {
+              "option": "12.88",
+              "text": "That is 0.01 too much. 13 × 99 = 1,287, and the factors have 2 decimal places in all: 13 × 0.99 = 12.87."
+            }
+          ],
+          "right": "12.87. 13 × 99 = 1,287, and the factors have 2 decimal places in all: 13 × 0.99 = 12.87."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 258 × 9.53?",
+          "answer": "2,458.74",
+          "wrong": [
+            {
+              "option": "2,029.89",
+              "text": "The tens row needs its zero. 258 × 953 = 245,874, and the factors have 2 decimal places in all: 258 × 9.53 = 2,458.74."
+            },
+            {
+              "option": "743.34",
+              "text": "The hundreds row needs two zeros. 258 × 953 = 245,874, and the factors have 2 decimal places in all: 258 × 9.53 = 2,458.74."
+            },
+            {
+              "option": "24,587.4",
+              "text": "The decimal point is one place too far to the right. 258 × 953 = 245,874, and the factors have 2 decimal places in all: 258 × 9.53 = 2,458.74."
+            }
+          ],
+          "right": "2,458.74. 258 × 953 = 245,874, and the factors have 2 decimal places in all: 258 × 9.53 = 2,458.74."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use 29 × 94 = 2,726: what is 29 × 0.94?",
+          "answer": "27.26",
+          "wrong": [
+            {
+              "option": "272.6",
+              "text": "The decimal point is one place too far to the right. 0.94 is 94 with 2 decimal places, so the product 2,726 gets 2 decimal places: 27.26."
+            },
+            {
+              "option": "2,726",
+              "text": "The decimal point is two places too far to the right. 0.94 is 94 with 2 decimal places, so the product 2,726 gets 2 decimal places: 27.26."
+            },
+            {
+              "option": "27.27",
+              "text": "That is 0.01 too much. 0.94 is 94 with 2 decimal places, so the product 2,726 gets 2 decimal places: 27.26."
+            }
+          ],
+          "right": "27.26. 0.94 is 94 with 2 decimal places, so the product 2,726 gets 2 decimal places: 27.26."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai worked out 72 × 5.1 and got 3,672. Which is true?",
+          "answer": "The decimal point is in the wrong place",
+          "wrong": [
+            {
+              "option": "It is right",
+              "text": "It is not right. 72 × 51 = 3,672, and the factors have 1 decimal place in all: 72 × 5.1 = 367.2."
+            },
+            {
+              "option": "The tens row is missing its zero",
+              "text": "That mistake would give 45.9. 72 × 51 = 3,672, and the factors have 1 decimal place in all: 72 × 5.1 = 367.2."
+            },
+            {
+              "option": "Only the ones row was used",
+              "text": "That mistake would give 10.2. 72 × 51 = 3,672, and the factors have 1 decimal place in all: 72 × 5.1 = 367.2."
+            }
+          ],
+          "right": "The decimal point is in the wrong place. 72 × 51 = 3,672, and the factors have 1 decimal place in all: 72 × 5.1 = 367.2."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is 863 × 7.44?",
+          "answer": "6,420.72",
+          "wrong": [
+            {
+              "option": "6,018.96",
+              "text": "The tens row needs its zero. 863 × 744 = 642,072, and the factors have 2 decimal places in all: 863 × 7.44 = 6,420.72."
+            },
+            {
+              "option": "64,207.2",
+              "text": "The decimal point is one place too far to the right. 863 × 744 = 642,072, and the factors have 2 decimal places in all: 863 × 7.44 = 6,420.72."
+            },
+            {
+              "option": "6,420.73",
+              "text": "That is 0.01 too much. 863 × 744 = 642,072, and the factors have 2 decimal places in all: 863 × 7.44 = 6,420.72."
+            }
+          ],
+          "right": "6,420.72. 863 × 744 = 642,072, and the factors have 2 decimal places in all: 863 × 7.44 = 6,420.72."
+        }
+      ]
+    }
+  ]
+}

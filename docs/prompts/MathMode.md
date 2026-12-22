@@ -650,6 +650,11 @@ rules for M9:
 
 **How to talk and decide**
 - **Short, plain answers** (30 Nov 2026): the owner is on a limited plan; no repeated research, no long logs.
+- **Few tokens, never less quality** (owner, 17 Dec 2026: "we have to be very careful with token spending in claude.ai
+  pro plan so each step of work and each session should spend less possible tokens without loosing quality"): one
+  Topic per session; read only what the session card names, by parts; no subagents or web searches; print little; tests
+  once each; and every new session card ends with a prompt that also suggests the owner's settings for that session
+  (effort, what to read). The details are in the newest session card (`MathMode_M9_G5.md`, "Spend few tokens").
 - **STOP means stop at once.** A yes/no question is answered with yes or no first.
 - **Technical decisions are Claude's**: never ask the owner to choose between technical options.
 - **Never guess**: verify in the code, the docs or what the owner sends (images included); when unsure, ask.

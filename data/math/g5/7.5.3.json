@@ -1,0 +1,149 @@
+{
+  "id": "g5-7.5.3",
+  "number": "7.5.3",
+  "name": "Add or subtract three fractions with unlike denominators",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Three fractions, two signs",
+      "text": "Rename all three fractions with the same denominator. Then work from left to right: 1/2 plus 5/11 minus 3/22 is 11/22 and 10/22, minus 3/22, and that is 18/22, or 9/11. Parentheses come first: if a sum in parentheses is taken away, both of its numbers are taken away. If the first number is missing, go back from the end and add everything that was taken away. Watch each sign, it belongs to the number after it."
+    },
+    {
+      "heading": "Example",
+      "text": "21/22 minus the sum of 1/11 and 5/22 is 14/22, or 7/11."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Work from left to right: 1/3 + 3/8 − 1/6. What is it in simplest form?",
+          "answer": "13/24",
+          "wrong": [
+            {
+              "option": "7/8",
+              "text": "1/6 was added, not subtracted. 1/3 + 3/8 − 1/6 = 8/24 + 9/24 − 4/24 = 17/24 − 4/24 = 13/24."
+            },
+            {
+              "option": "17/24",
+              "text": "1/6 was left out. 1/3 + 3/8 − 1/6 = 8/24 + 9/24 − 4/24 = 17/24 − 4/24 = 13/24."
+            },
+            {
+              "option": "1/8",
+              "text": "That changes the denominators but not the numerators. 1/3 + 3/8 − 1/6 = 8/24 + 9/24 − 4/24 = 17/24 − 4/24 = 13/24."
+            }
+          ],
+          "right": "13/24. 1/3 + 3/8 − 1/6 = 8/24 + 9/24 − 4/24 = 17/24 − 4/24 = 13/24."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Work from left to right: 11/18 − 1/9 − 1/4. What is it in simplest form?",
+          "answer": "1/4",
+          "wrong": [
+            {
+              "option": "1/2",
+              "text": "1/4 was left out. 11/18 − 1/9 − 1/4 = 22/36 − 4/36 − 9/36 = 18/36 − 9/36 = 9/36 = 1/4."
+            },
+            {
+              "option": "3/4",
+              "text": "1/4 was added, not subtracted. 11/18 − 1/9 − 1/4 = 22/36 − 4/36 − 9/36 = 18/36 − 9/36 = 9/36 = 1/4."
+            },
+            {
+              "option": "13/36",
+              "text": "1/9 was left out. 11/18 − 1/9 − 1/4 = 22/36 − 4/36 − 9/36 = 18/36 − 9/36 = 9/36 = 1/4."
+            }
+          ],
+          "right": "1/4. 11/18 − 1/9 − 1/4 = 22/36 − 4/36 − 9/36 = 18/36 − 9/36 = 9/36 = 1/4."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the value of 3/4 − 3/20 + 1/2. Give the answer in simplest form.",
+          "answer": "1 1/10",
+          "wrong": [
+            {
+              "option": "1 1/4",
+              "text": "3/20 was left out. 3/4 − 3/20 + 1/2 = 15/20 − 3/20 + 10/20 = 12/20 + 10/20 = 1 2/20 = 1 1/10."
+            },
+            {
+              "option": "1/10",
+              "text": "1/2 was subtracted, not added. 3/4 − 3/20 + 1/2 = 15/20 − 3/20 + 10/20 = 12/20 + 10/20 = 1 2/20 = 1 1/10."
+            },
+            {
+              "option": "3/5",
+              "text": "1/2 was left out. 3/4 − 3/20 + 1/2 = 15/20 − 3/20 + 10/20 = 12/20 + 10/20 = 1 2/20 = 1 1/10."
+            }
+          ],
+          "right": "1 1/10. 3/4 − 3/20 + 1/2 = 15/20 − 3/20 + 10/20 = 12/20 + 10/20 = 1 2/20 = 1 1/10."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Do the parentheses first: 5/6 − (5/9 + 1/4). What is it in simplest form?",
+          "answer": "1/36",
+          "wrong": [
+            {
+              "option": "19/36",
+              "text": "1/4 is in the parentheses: it is taken away too. 5/9 + 1/4 = 20/36 + 9/36 = 29/36. Then 5/6 − 29/36 = 1/36. Or take both away: 5/6 − 5/9 − 1/4 = 30/36 − 20/36 − 9/36 = 10/36 − 9/36 = 1/36."
+            },
+            {
+              "option": "5/18",
+              "text": "1/4 was left out. 5/9 + 1/4 = 20/36 + 9/36 = 29/36. Then 5/6 − 29/36 = 1/36. Or take both away: 5/6 − 5/9 − 1/4 = 30/36 − 20/36 − 9/36 = 10/36 − 9/36 = 1/36."
+            },
+            {
+              "option": "7/12",
+              "text": "5/9 was left out. 5/9 + 1/4 = 20/36 + 9/36 = 29/36. Then 5/6 − 29/36 = 1/36. Or take both away: 5/6 − 5/9 − 1/4 = 30/36 − 20/36 − 9/36 = 10/36 − 9/36 = 1/36."
+            }
+          ],
+          "right": "1/36. 5/9 + 1/4 = 20/36 + 9/36 = 29/36. Then 5/6 − 29/36 = 1/36. Or take both away: 5/6 − 5/9 − 1/4 = 30/36 − 20/36 − 9/36 = 10/36 − 9/36 = 1/36."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "___ − 5/12 − 2/3 = 3/4. What is the missing number in simplest form?",
+          "answer": "1 5/6",
+          "wrong": [
+            {
+              "option": "5/6",
+              "text": "That changes the denominators but not the numerators. Add back both numbers: 3/4 + 5/12 + 2/3 = 9/12 + 5/12 + 8/12 = 22/12 = 1 10/12 = 1 5/6."
+            },
+            {
+              "option": "1 1/6",
+              "text": "2/3 was left out. Add back both numbers: 3/4 + 5/12 + 2/3 = 9/12 + 5/12 + 8/12 = 22/12 = 1 10/12 = 1 5/6."
+            },
+            {
+              "option": "1 5/12",
+              "text": "5/12 was left out. Add back both numbers: 3/4 + 5/12 + 2/3 = 9/12 + 5/12 + 8/12 = 22/12 = 1 10/12 = 1 5/6."
+            }
+          ],
+          "right": "1 5/6. Add back both numbers: 3/4 + 5/12 + 2/3 = 9/12 + 5/12 + 8/12 = 22/12 = 1 10/12 = 1 5/6."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Add 2/5 and 19/20. Then subtract 3/4 from the sum. What do you get? Write the answer in simplest form.",
+          "answer": "3/5",
+          "wrong": [
+            {
+              "option": "2 1/10",
+              "text": "3/4 was added, not subtracted. 2/5 + 19/20 − 3/4 = 8/20 + 19/20 − 15/20 = 1 7/20 − 15/20 = 12/20 = 3/5."
+            },
+            {
+              "option": "1 7/20",
+              "text": "3/4 was left out. 2/5 + 19/20 − 3/4 = 8/20 + 19/20 − 15/20 = 1 7/20 − 15/20 = 12/20 = 3/5."
+            },
+            {
+              "option": "9/10",
+              "text": "That changes the denominators but not the numerators. 2/5 + 19/20 − 3/4 = 8/20 + 19/20 − 15/20 = 1 7/20 − 15/20 = 12/20 = 3/5."
+            }
+          ],
+          "right": "3/5. 2/5 + 19/20 − 3/4 = 8/20 + 19/20 − 15/20 = 1 7/20 − 15/20 = 12/20 = 3/5."
+        }
+      ]
+    }
+  ]
+}

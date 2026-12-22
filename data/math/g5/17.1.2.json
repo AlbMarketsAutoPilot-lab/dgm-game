@@ -1,0 +1,152 @@
+{
+  "id": "g5-17.1.2",
+  "number": "17.1.2",
+  "name": "Divide fractions and whole numbers",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Turn the divisor around",
+      "text": "To divide by a number, you can multiply by its reciprocal. The reciprocal of a fraction is the fraction turned around: the numerator and the denominator change places. The first number stays as it is. Only the second number, the divisor, is turned around. A whole number has the denominator 1, so turned around it is a unit fraction. Think about the size of the answer too. If you divide by a fraction less than 1, the quotient is greater than the first number. If you divide a fraction by a whole number, the quotient is smaller than the fraction."
+    },
+    {
+      "heading": "Example",
+      "text": "To divide 90 by 10/11, multiply 90 by 11/10: the quotient is 99. It is greater than 90."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the quotient: 6 ÷ 2/3.",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "That multiplies by 3, but does not divide by 2. Multiply by the reciprocal: 6 × 3/2 = 9."
+            },
+            {
+              "option": "12",
+              "text": "That multiplies by 2. Multiply by the reciprocal: 6 × 3/2 = 9."
+            },
+            {
+              "option": "15",
+              "text": "That adds the first number once more. Multiply by the reciprocal: 6 × 3/2 = 9."
+            }
+          ],
+          "right": "9. Multiply by the reciprocal: 6 × 3/2 = 9.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 5/6 ÷ 8? Write the answer in simplest form.",
+          "answer": "5/48",
+          "wrong": [
+            {
+              "option": "6 2/3",
+              "text": "That multiplies by 8. Multiply by the reciprocal: 5/6 × 1/8 = 5/48."
+            },
+            {
+              "option": "5/14",
+              "text": "That adds the denominator and the whole number. Multiply by the reciprocal: 5/6 × 1/8 = 5/48."
+            },
+            {
+              "option": "9 3/5",
+              "text": "The fraction is turned around. Multiply by the reciprocal: 5/6 × 1/8 = 5/48."
+            }
+          ],
+          "right": "5/48. Multiply by the reciprocal: 5/6 × 1/8 = 5/48."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which product has the same value as 3/4 ÷ 7?",
+          "answer": "3/4 × 1/7",
+          "wrong": [
+            {
+              "option": "3/4 × 7",
+              "text": "The divisor must be turned around. The reciprocal of 7 is 1/7."
+            },
+            {
+              "option": "4/3 × 7",
+              "text": "Turn the second number around, not the first. The reciprocal of 7 is 1/7."
+            },
+            {
+              "option": "4/3 × 1/7",
+              "text": "Only the second number is turned around. The reciprocal of 7 is 1/7."
+            }
+          ],
+          "right": "3/4 × 1/7. The reciprocal of 7 is 1/7."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "___ ÷ 7/9 = 18. Which number is missing?",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "162",
+              "text": "That multiplies by 9 and leaves out the 7. Multiply back: 18 × 7/9 = 14."
+            },
+            {
+              "option": "126",
+              "text": "That still has to be divided by 9. Multiply back: 18 × 7/9 = 14."
+            },
+            {
+              "option": "18",
+              "text": "That is the quotient. Multiply back: 18 × 7/9 = 14."
+            }
+          ],
+          "right": "14. Multiply back: 18 × 7/9 = 14.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "2 friends share 3/10 of a cake equally. What fraction of the cake does each one get?",
+          "answer": "3/20",
+          "wrong": [
+            {
+              "option": "3/5",
+              "text": "That multiplies by 2. 3/10 ÷ 2 = 3/10 × 1/2 = 3/20."
+            },
+            {
+              "option": "1/4",
+              "text": "That adds the denominator and the whole number. 3/10 ÷ 2 = 3/10 × 1/2 = 3/20."
+            },
+            {
+              "option": "6 2/3",
+              "text": "The fraction is turned around. 3/10 ÷ 2 = 3/10 × 1/2 = 3/20."
+            }
+          ],
+          "right": "3/20. 3/10 ÷ 2 = 3/10 × 1/2 = 3/20."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A candle takes 7/8 of a block of wax. Ana uses up 21 blocks and sells each candle for $6. How many dollars is that in all?",
+          "answer": "144",
+          "wrong": [
+            {
+              "option": "24",
+              "text": "That is how many there are; now find the money. 21 ÷ 7/8 = 24, and 24 × 6 = 144."
+            },
+            {
+              "option": "126",
+              "text": "21 is what Ana has at the start, not how many are made. 21 ÷ 7/8 = 24, and 24 × 6 = 144."
+            },
+            {
+              "option": "882",
+              "text": "That multiplies by 7 where it should divide. 21 ÷ 7/8 = 24, and 24 × 6 = 144."
+            }
+          ],
+          "right": "144. 21 ÷ 7/8 = 24, and 24 × 6 = 144.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

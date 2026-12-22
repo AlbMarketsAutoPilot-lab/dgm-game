@@ -1,0 +1,149 @@
+{
+  "id": "g5-8.8.2",
+  "number": "8.8.2",
+  "name": "Scaling by fractions and mixed numbers",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Scaling fractions",
+      "text": "The same rule works for every number: a factor less than 1 makes it smaller, a factor greater than 1 makes it greater, and a factor equal to 1 keeps it. 5/13 times 3 1/11 is less than 3 1/11. 1 5/13 times 3 1/11 is more than 3 1/11. If one factor is greater than 1 and the other less than 1, the product is between them. To put things in order, compare every factor with 1 and with each other. Two scalings one after the other are one scaling: multiply the two factors."
+    },
+    {
+      "heading": "Example",
+      "text": "10/11 times 2 1/5 is 2, so both together make a number 2 times as great."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Without multiplying: which product is greater than 2 5/6?",
+          "answer": "2 5/6 × 2 5/6",
+          "wrong": [
+            {
+              "option": "1/9 × 2 5/6",
+              "text": "1/9 is less than 1, so the product is less than 2 5/6. 2 5/6 is greater than 1."
+            },
+            {
+              "option": "7/10 × 2 5/6",
+              "text": "7/10 is less than 1, so the product is less than 2 5/6. 2 5/6 is greater than 1."
+            },
+            {
+              "option": "2/3 × 2 5/6",
+              "text": "2/3 is less than 1, so the product is less than 2 5/6. 2 5/6 is greater than 1."
+            }
+          ],
+          "right": "2 5/6 × 2 5/6. 2 5/6 is greater than 1."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Do not multiply. What do you know about 2 1/5 × 8 1/6, and why?",
+          "answer": "More than 8 1/6, as 2 1/5 > 1",
+          "wrong": [
+            {
+              "option": "Less than 8 1/6, as 2 1/5 > 1",
+              "text": "2 1/5 is greater than 1, but that does not make the product less. 2 1/5 times a number is the whole number and more."
+            },
+            {
+              "option": "Equal to 8 1/6, as 2 1/5 = 1",
+              "text": "Compare 2 1/5 with 1 again. 2 1/5 times a number is the whole number and more."
+            },
+            {
+              "option": "Less than 8 1/6, as 2 1/5 < 1",
+              "text": "Compare 2 1/5 with 1 again. 2 1/5 times a number is the whole number and more."
+            }
+          ],
+          "right": "More than 8 1/6, as 2 1/5 > 1. 2 1/5 times a number is the whole number and more."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which factor makes 6 1/5 greater? ___ × 6 1/5",
+          "answer": "2 1/2",
+          "wrong": [
+            {
+              "option": "2/9",
+              "text": "That factor is less than 1, so the product is less than 6 1/5. 2 1/2 is greater than 1."
+            },
+            {
+              "option": "6/6",
+              "text": "6/6 is 1, so the product stays 6 1/5. 2 1/2 is greater than 1."
+            },
+            {
+              "option": "8/9",
+              "text": "That factor is less than 1, so the product is less than 6 1/5. 2 1/2 is greater than 1."
+            }
+          ],
+          "right": "2 1/2. 2 1/2 is greater than 1."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is true about 4 1/6 × 4/5, without multiplying?",
+          "answer": "Between 4/5 and 4 1/6",
+          "wrong": [
+            {
+              "option": "Equal to 4 1/6",
+              "text": "Only 1 times 4 1/6 is equal to 4 1/6. 4/5 makes 4 1/6 smaller, and 4 1/6 makes 4/5 greater."
+            },
+            {
+              "option": "Less than 4/5",
+              "text": "4 1/6 is greater than 1, so the product is greater than 4/5. 4/5 makes 4 1/6 smaller, and 4 1/6 makes 4/5 greater."
+            },
+            {
+              "option": "More than 4 1/6",
+              "text": "4/5 is less than 1, so the product is less than 4 1/6. 4/5 makes 4 1/6 smaller, and 4 1/6 makes 4/5 greater."
+            }
+          ],
+          "right": "Between 4/5 and 4 1/6. 4/5 makes 4 1/6 smaller, and 4 1/6 makes 4/5 greater."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Rope B is 2 5/6 times as long as Rope A. Rope C is 1 1/2 times as long as Rope A. Which order goes from the shortest to the longest?",
+          "answer": "A, C, B",
+          "wrong": [
+            {
+              "option": "B, C, A",
+              "text": "That goes from the greatest to the least. Rope A is 1 times itself. Compare 2 5/6 and 1 1/2 with 1."
+            },
+            {
+              "option": "A, B, C",
+              "text": "Compare each factor with 1. Rope A is 1 times itself. Compare 2 5/6 and 1 1/2 with 1."
+            },
+            {
+              "option": "C, A, B",
+              "text": "Compare each factor with 1. Rope A is 1 times itself. Compare 2 5/6 and 1 1/2 with 1."
+            }
+          ],
+          "right": "A, C, B. Rope A is 1 times itself. Compare 2 5/6 and 1 1/2 with 1."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A drawing is made 3/4 times as wide and then 1 3/4 times as wide as that. How many times as wide as at the start is it now? Write the answer in simplest form.",
+          "answer": "1 5/16",
+          "wrong": [
+            {
+              "option": "2 1/2",
+              "text": "That adds instead of multiplying. 3/4 × 1 3/4 = 3/4 × 7/4 = 21/16 = 1 5/16."
+            },
+            {
+              "option": "2 1/3",
+              "text": "That turns 3/4 around. 3/4 × 1 3/4 = 3/4 × 7/4 = 21/16 = 1 5/16."
+            },
+            {
+              "option": "3/4",
+              "text": "That multiplies only the whole number 1. 3/4 × 1 3/4 = 3/4 × 7/4 = 21/16 = 1 5/16."
+            }
+          ],
+          "right": "1 5/16. 3/4 × 1 3/4 = 3/4 × 7/4 = 21/16 = 1 5/16."
+        }
+      ]
+    }
+  ]
+}

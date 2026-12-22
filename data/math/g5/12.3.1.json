@@ -1,0 +1,300 @@
+{
+  "id": "g5-12.3.1",
+  "number": "12.3.1",
+  "name": "Compare and convert customary units of weight",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Heavy and light units",
+      "text": "1 kilogram (kg) = 1,000 grams (g), 1 gram = 1,000 milligrams (mg). To change a small unit into a bigger one, divide; to change a big unit into a smaller one, multiply. Before you work, ask: more units or fewer? A gram is light, so many grams make a kilogram. When someone's work looks strange, check two things: the step (multiply or divide) and the number of small units in the big one. To put amounts in order, write them all in the smallest unit."
+    },
+    {
+      "heading": "Example",
+      "text": "200,000 grams are 200 kilograms."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A sample of sand has a mass of 60,000 milligrams. What is that in grams?",
+          "answer": "60",
+          "wrong": [
+            {
+              "option": "59",
+              "text": "That is 1 gram too few. 1 gram is 1,000 milligrams, so divide: 60,000 ÷ 1,000 = 60."
+            },
+            {
+              "option": "58",
+              "text": "That is 2 too little. 1 gram is 1,000 milligrams, so divide: 60,000 ÷ 1,000 = 60."
+            },
+            {
+              "option": "57",
+              "text": "That is 3 too little. 1 gram is 1,000 milligrams, so divide: 60,000 ÷ 1,000 = 60."
+            }
+          ],
+          "right": "60. 1 gram is 1,000 milligrams, so divide: 60,000 ÷ 1,000 = 60.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A list gives sizes in milligrams. Which step changes each of them into grams?",
+          "answer": "Divide by 1,000",
+          "wrong": [
+            {
+              "option": "Multiply by 1,000",
+              "text": "That goes the other way, from grams to milligrams. 1 gram is 1,000 milligrams. Grams are bigger, so there are fewer of them: divide by 1,000."
+            },
+            {
+              "option": "Divide by 100",
+              "text": "There are 1,000 milligrams in 1 gram, not 100. 1 gram is 1,000 milligrams. Grams are bigger, so there are fewer of them: divide by 1,000."
+            },
+            {
+              "option": "Multiply by 100",
+              "text": "The step and the number are both wrong. 1 gram is 1,000 milligrams. Grams are bigger, so there are fewer of them: divide by 1,000."
+            }
+          ],
+          "right": "Divide by 1,000. 1 gram is 1,000 milligrams. Grams are bigger, so there are fewer of them: divide by 1,000."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "19 kilograms 300 grams = 18 kilograms ___ grams. What number goes in the blank?",
+          "answer": "1,300",
+          "wrong": [
+            {
+              "option": "2,300",
+              "text": "That opens 1 kilogram too many. 1 kilogram is opened into 1,000 grams: 1,000 + 300 = 1,300."
+            },
+            {
+              "option": "1,301",
+              "text": "That is 1 too much. 1 kilogram is opened into 1,000 grams: 1,000 + 300 = 1,300."
+            },
+            {
+              "option": "1,302",
+              "text": "That is 2 too much. 1 kilogram is opened into 1,000 grams: 1,000 + 300 = 1,300."
+            }
+          ],
+          "right": "1,300. 1 kilogram is opened into 1,000 grams: 1,000 + 300 = 1,300.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Lea writes: 17 grams = 1,700 milligrams. What do you say about it?",
+          "answer": "Use 1,000, not 100",
+          "wrong": [
+            {
+              "option": "Multiply, do not divide",
+              "text": "Lea did multiply. 1 gram is 1,000 milligrams, and 17 × 1,000 = 17,000, so 17 grams should be 17,000 milligrams."
+            },
+            {
+              "option": "It is right",
+              "text": "17 grams is not 1,700 milligrams. 1 gram is 1,000 milligrams, and 17 × 1,000 = 17,000, so 17 grams should be 17,000 milligrams."
+            },
+            {
+              "option": "Divide, do not multiply",
+              "text": "Milligrams are smaller, so there are more of them. 1 gram is 1,000 milligrams, and 17 × 1,000 = 17,000, so 17 grams should be 17,000 milligrams."
+            }
+          ],
+          "right": "Use 1,000, not 100. 1 gram is 1,000 milligrams, and 17 × 1,000 = 17,000, so 17 grams should be 17,000 milligrams."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai has 18 kilograms 150 grams of clay. Tao has 15,950 grams. How many grams more does Kai have?",
+          "answer": "2,200",
+          "wrong": [
+            {
+              "option": "34,100",
+              "text": "That adds the two; find how much more. Kai has 18 × 1,000 + 150 = 18,150 grams. 18,150 − 15,950 = 2,200."
+            },
+            {
+              "option": "18,150",
+              "text": "That is all of Kai's clay. Kai has 18 × 1,000 + 150 = 18,150 grams. 18,150 − 15,950 = 2,200."
+            },
+            {
+              "option": "3,200",
+              "text": "That is 1 kilogram too much. Kai has 18 × 1,000 + 150 = 18,150 grams. 18,150 − 15,950 = 2,200."
+            }
+          ],
+          "right": "2,200. Kai has 18 × 1,000 + 150 = 18,150 grams. 18,150 − 15,950 = 2,200.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which list goes from the least to the greatest?",
+          "answer": "6,900 g, 9 kg, 9 kg 700 g",
+          "wrong": [
+            {
+              "option": "9 kg, 9 kg 700 g, 6,900 g",
+              "text": "That looks at the numbers only, not at the units. In grams: 6,900 < 9,000 < 9,700."
+            },
+            {
+              "option": "9 kg 700 g, 9 kg, 6,900 g",
+              "text": "That goes from the greatest to the least. In grams: 6,900 < 9,000 < 9,700."
+            },
+            {
+              "option": "6,900 g, 9 kg 700 g, 9 kg",
+              "text": "9 kg 700 g is more than 9 kg. In grams: 6,900 < 9,000 < 9,700."
+            }
+          ],
+          "right": "6,900 g, 9 kg, 9 kg 700 g. In grams: 6,900 < 9,000 < 9,700."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Heavy and light units",
+        "text": "1 pound (lb) = 16 ounces (oz), 1 ton (T) = 2,000 pounds. To change a small unit into a bigger one, divide; to change a big unit into a smaller one, multiply. Before you work, ask: more units or fewer? An ounce is light, so many ounces make a pound. When someone's work looks strange, check two things: the step (multiply or divide) and the number of small units in the big one. To put amounts in order, write them all in the smallest unit."
+      },
+      {
+        "heading": "Example",
+        "text": "1,600 ounces are 100 pounds."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A load of bricks weighs 16,000 pounds. How many tons is that?",
+            "answer": "8",
+            "wrong": [
+              {
+                "option": "16",
+                "text": "There are 2,000 pounds in 1 ton, not 1,000. 1 ton is 2,000 pounds, so divide: 16,000 ÷ 2,000 = 8."
+              },
+              {
+                "option": "32,000,000",
+                "text": "That multiplies; tons are bigger, so there are fewer of them. 1 ton is 2,000 pounds, so divide: 16,000 ÷ 2,000 = 8."
+              },
+              {
+                "option": "14,000",
+                "text": "That takes away 2,000; divide by 2,000. 1 ton is 2,000 pounds, so divide: 16,000 ÷ 2,000 = 8."
+              }
+            ],
+            "right": "8. 1 ton is 2,000 pounds, so divide: 16,000 ÷ 2,000 = 8.",
+            "shuffle": true
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A list gives sizes in ounces. Which step changes each of them into pounds?",
+            "answer": "Divide by 16",
+            "wrong": [
+              {
+                "option": "Multiply by 16",
+                "text": "That goes the other way, from pounds to ounces. 1 pound is 16 ounces. Pounds are bigger, so there are fewer of them: divide by 16."
+              },
+              {
+                "option": "Divide by 8",
+                "text": "There are 16 ounces in 1 pound, not 8. 1 pound is 16 ounces. Pounds are bigger, so there are fewer of them: divide by 16."
+              },
+              {
+                "option": "Multiply by 8",
+                "text": "The step and the number are both wrong. 1 pound is 16 ounces. Pounds are bigger, so there are fewer of them: divide by 16."
+              }
+            ],
+            "right": "Divide by 16. 1 pound is 16 ounces. Pounds are bigger, so there are fewer of them: divide by 16."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "22 pounds 3 ounces = 21 pounds ___ ounces. What number goes in the blank?",
+            "answer": "19",
+            "wrong": [
+              {
+                "option": "3",
+                "text": "The pounds went down by 1, so the ounces must go up. 1 pound is opened into 16 ounces: 16 + 3 = 19."
+              },
+              {
+                "option": "11",
+                "text": "There are 16 ounces in 1 pound, not 8. 1 pound is opened into 16 ounces: 16 + 3 = 19."
+              },
+              {
+                "option": "35",
+                "text": "That opens 1 pound too many. 1 pound is opened into 16 ounces: 16 + 3 = 19."
+              }
+            ],
+            "right": "19. 1 pound is opened into 16 ounces: 16 + 3 = 19.",
+            "shuffle": true
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Two boxes weigh 9,000 and 5,000 pounds. How many tons is that together?",
+            "answer": "7",
+            "wrong": [
+              {
+                "option": "14,000",
+                "text": "That is the total in pounds; change it into tons. 9,000 + 5,000 = 14,000, and 14,000 ÷ 2,000 = 7."
+              },
+              {
+                "option": "14",
+                "text": "There are 2,000 pounds in 1 ton, not 1,000. 9,000 + 5,000 = 14,000, and 14,000 ÷ 2,000 = 7."
+              },
+              {
+                "option": "70",
+                "text": "That is 10 times too many. 9,000 + 5,000 = 14,000, and 14,000 ÷ 2,000 = 7."
+              }
+            ],
+            "right": "7. 9,000 + 5,000 = 14,000, and 14,000 ÷ 2,000 = 7.",
+            "shuffle": true
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Kai has 18 pounds 9 ounces of clay. Lea has 274 ounces. How many ounces more does Kai have?",
+            "answer": "23",
+            "wrong": [
+              {
+                "option": "14",
+                "text": "Add the 9 ounces of Kai too. Kai has 18 × 16 + 9 = 297 ounces. 297 − 274 = 23."
+              },
+              {
+                "option": "571",
+                "text": "That adds the two; find how much more. Kai has 18 × 16 + 9 = 297 ounces. 297 − 274 = 23."
+              },
+              {
+                "option": "297",
+                "text": "That is all of Kai's clay. Kai has 18 × 16 + 9 = 297 ounces. 297 − 274 = 23."
+              }
+            ],
+            "right": "23. Kai has 18 × 16 + 9 = 297 ounces. 297 − 274 = 23.",
+            "shuffle": true
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Which list goes from the greatest to the least?",
+            "answer": "2 lb, 1 lb 11 oz, 26 oz",
+            "wrong": [
+              {
+                "option": "26 oz, 2 lb, 1 lb 11 oz",
+                "text": "That looks at the numbers only, not at the units. In ounces: 32 > 27 > 26."
+              },
+              {
+                "option": "26 oz, 1 lb 11 oz, 2 lb",
+                "text": "That goes from the least to the greatest. In ounces: 32 > 27 > 26."
+              },
+              {
+                "option": "1 lb 11 oz, 26 oz, 2 lb",
+                "text": "1 lb 11 oz is less than 2 lb. In ounces: 32 > 27 > 26."
+              }
+            ],
+            "right": "2 lb, 1 lb 11 oz, 26 oz. In ounces: 32 > 27 > 26."
+          }
+        ]
+      }
+    ]
+  }
+}
