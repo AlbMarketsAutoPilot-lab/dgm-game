@@ -119,7 +119,7 @@ export function plane(p: Plane): string {
 // upper one first, joined by a line.
 export type Tree = { kind: "tree"; nodes: [string, number, number][]; links: XY[] };
 export function tree(p: Tree): string {
-  const FS = 23, rh = 48, bh = 34, wide = (t: string) => (t === "?" ? 116 : t.length * FS * 0.46 + 16), Y = (r: number) => 12 + r * rh;
+  const FS = 23, rh = 48, bh = 34, num = p.nodes.some(([t]) => /\d/.test(t)), wide = (t: string) => (t === "?" ? (num ? 40 : 116) : t.length * FS * 0.46 + 16), Y = (r: number) => 12 + r * rh;
   const W = Math.max(...p.nodes.map(([t, x]) => x + wide(t) / 2)) + 10, H = Y(Math.max(...p.nodes.map((n) => n[2]))) + bh + 12;
   let s = `<rect class="bgc" x="2" y="5" width="${f1(W)}" height="${f1(H)}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${f1(W)}" height="${f1(H)}" rx="10" fill="#fffaf0" ${S}/>`;
   for (const [a, b] of p.links) s += `<path d="M${p.nodes[a][1]} ${Y(p.nodes[a][2]) + bh}L${p.nodes[b][1]} ${Y(p.nodes[b][2])}" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>`;
@@ -127,7 +127,7 @@ export function tree(p: Tree): string {
     const w = wide(t), q = t === "?";
     s += `<rect x="${f1(x - w / 2)}" y="${Y(r)}" width="${f1(w)}" height="${bh}" rx="8" fill="${q ? "#ffffff" : "#d5e8f8"}" stroke="${q ? C.red : INK}" stroke-width="${q ? 2.8 : 2}"/><text x="${x}" y="${Y(r) + 25}" text-anchor="middle" font-size="${FS}" font-weight="700" fill="${q ? C.red : INK}">${t}</text>`;
   }
-  return `<svg class="art qz-count" viewBox="-2 -2 ${f1(W + 6)} ${f1(H + 9)}" role="img" aria-label="A tree of shapes: ${p.links.map(([a, b]) => `${p.nodes[a][0]} above ${p.nodes[b][0]}`).join("; ")}.">${s}</svg>`;
+  return `<svg class="art qz-count" viewBox="-2 -2 ${f1(W + 6)} ${f1(H + 9)}" role="img" aria-label="${p.nodes.some(([t]) => /\d/.test(t)) ? "A factor tree" : "A tree of shapes"}: ${p.links.map(([a, b]) => `${p.nodes[a][0]} above ${p.nodes[b][0]}`).join("; ")}.">${s}</svg>`;
 }
 
 // ---- Math mode M9 (Grade 5 Topic 17): integers, four quadrants, parallelograms ----
@@ -258,4 +258,31 @@ export function rtab(p: RTab): string {
     r.forEach((v, c) => { const x = 10 + hw + c * cw; s += `<rect x="${f1(x)}" y="${y}" width="${cw}" height="${rh}" fill="#ffffff" ${S2}/>` + (v === "?" ? q17(x + cw / 2, y + 27) : t17(x + cw / 2, y + 28, String(v), "middle", FS)); });
   });
   return card17(W, H, `A ratio table. ${p.heads.map((h, i) => `${h}: ${p.rows[i].join(", ")}`).join(". ")}.`, s);
+}
+// ---- Math mode M9 (Grade 6 Topic 3): area models and strips with letters ----
+const mark6 = (x: number, y: number, t: string, f = 24) => (t === "?" ? q17(x, y) : t17(x, y, t, "middle", f));
+const AREA6 = ["#a4cbec", "#f7d774", "#b9dfae"];
+// A rectangle cut into parts side by side: `side` on the left, the length of each part above it (`tops`), its area inside
+// (`parts`). Texts such as "3x"; "?" is a red question mark, "" stays empty.
+export type AMod = { kind: "amod"; side: string; tops: string[]; parts: string[] };
+export function amod(p: AMod): string {
+  const FS = 24, n = p.tops.length, w = p.tops.map((t, i) => (n === 3 ? 0 : /[a-z]/.test(t + p.parts[i]) ? 34 : 0) + 96), sw = Math.max(1, p.side.length) * FS * 0.56 + 26, h = 92, y = 44, W = sw + w.reduce((a, b) => a + b, 0) + 16, H = y + h + 16;
+  let s = mark6(sw / 2 + 2, y + h / 2 + 8, p.side), x = sw;
+  w.forEach((k, i) => { s += `<rect x="${f1(x)}" y="${y}" width="${k}" height="${h}" fill="${AREA6[i]}" ${S2}/>` + mark6(x + k / 2, y - 13, p.tops[i]) + mark6(x + k / 2, y + h / 2 + 8, p.parts[i]); x += k; });
+  const nm = (t: string) => (t === "?" ? "unknown" : t || "not given");
+  return card17(W, H, `A rectangle in ${n} parts: side ${nm(p.side)}; lengths ${p.tops.map(nm).join(", ")}; areas ${p.parts.map(nm).join(", ")}.`, s);
+}
+// Rows of boxes in one strip each: a box is a letter ("x", "2y") or a number ("1", "6"), as wide as its kind; `names` stand
+// on the left. "?" is a red question mark.
+export type XBar = { kind: "xbar"; rows: string[][]; names?: string[] };
+export function xbar(p: XBar): string {
+  const FS = 24, nw = p.names ? Math.max(...p.names.map((t) => t.length)) * FS * 0.56 + 22 : 12, bh = 40, gap = 12, wd = (t: string) => (/[a-z]/.test(t) ? (t.includes("y") ? 72 : 56) : t === "1" ? 27 : t === "?" ? 46 : 42);
+  const W = nw + Math.max(...p.rows.map((r) => r.reduce((a, t) => a + wd(t), 0))) + 14, H = 12 + p.rows.length * (bh + gap);
+  let s = "";
+  p.rows.forEach((r, i) => {
+    const y = 12 + i * (bh + gap); let x = nw;
+    if (p.names) s += t17(nw - 10, y + 28, p.names[i], "end", FS);
+    for (const t of r) { const k = wd(t); s += `<rect x="${f1(x)}" y="${y}" width="${k}" height="${bh}" fill="${t === "?" ? "#ffffff" : AREA6[/[a-z]/.test(t) ? (t.includes("y") ? 2 : 0) : 1]}" ${S2}/>` + mark6(x + k / 2, y + 28, t); x += k; }
+  });
+  return card17(W, H, `${p.rows.length === 1 ? "A strip" : "Strips"} of boxes: ${p.rows.map((r, i) => `${p.names ? `${p.names[i]}: ` : ""}${r.map((t) => (t === "?" ? "unknown" : t)).join(", ")}`).join("; ")}.`, s);
 }

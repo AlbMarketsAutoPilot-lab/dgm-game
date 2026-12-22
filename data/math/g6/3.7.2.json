@@ -1,0 +1,149 @@
+{
+  "id": "g6-3.7.2",
+  "number": "3.7.2",
+  "name": "Identify equivalent expressions I",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Always the same value",
+      "text": "Two expressions are equivalent if they have the same value for every number that the letter can stand for. To find out, write both in the simplest way: multiply out parentheses, and put like terms together. If the results are the same, only in another order perhaps, the expressions are equivalent. A sum of equal letters is a product, and a product of equal letters is a power. You can also test with a number. If the values are different, the expressions are not equivalent. But one equal value is not enough to be sure: it can happen by chance."
+    },
+    {
+      "heading": "Example",
+      "text": "100(z + 2) and 200 + 100z are equivalent."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which expression is equivalent to a × a × a × a + 12?",
+          "answer": "a⁴ + 12",
+          "wrong": [
+            {
+              "option": "(a + 12)⁴",
+              "text": "12 is not part of the power. a is a factor 4 times: that is a⁴."
+            },
+            {
+              "option": "4a + 12",
+              "text": "Here a is multiplied 4 times, not added. a is a factor 4 times: that is a⁴."
+            },
+            {
+              "option": "a³ + 12",
+              "text": "Count the factors a again. a is a factor 4 times: that is a⁴."
+            }
+          ],
+          "right": "a⁴ + 12. a is a factor 4 times: that is a⁴."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which expression always has the same value as 4w + 24?",
+          "answer": "4(w + 6)",
+          "wrong": [
+            {
+              "option": "4(4w + 6)",
+              "text": "4w must be divided by 4 too. 4 × w = 4w and 4 × 6 = 24."
+            },
+            {
+              "option": "4(w − 6)",
+              "text": "The sign is +. 4 × w = 4w and 4 × 6 = 24."
+            },
+            {
+              "option": "4(w + 24)",
+              "text": "24 must be divided by 4 too. 4 × w = 4w and 4 × 6 = 24."
+            }
+          ],
+          "right": "4(w + 6). 4 × w = 4w and 4 × 6 = 24."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Are 5(p + 4) and 20 + 5p equivalent?",
+          "answer": "Yes, 5(p + 4) is 5p + 20",
+          "wrong": [
+            {
+              "option": "No, 5(p + 4) is 5p + 4",
+              "text": "4 is multiplied by 5 too. The order of the two terms does not matter."
+            },
+            {
+              "option": "No, 5(p + 4) is p + 20",
+              "text": "Here p is multiplied by 5 too. The order of the two terms does not matter."
+            },
+            {
+              "option": "No, 5(p + 4) is 5p + 9",
+              "text": "5 and 4 are multiplied, not added. The order of the two terms does not matter."
+            }
+          ],
+          "right": "Yes, 5(p + 4) is 5p + 20. The order of the two terms does not matter."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Sam finds that 6a + 4 and 8a are both 16 for a = 2. Does that make them equivalent?",
+          "answer": "No, for a = 4 they are 28 and 32",
+          "wrong": [
+            {
+              "option": "No, for a = 4 they are 14 and 12",
+              "text": "6a means 6 × a, not 6 + a. One value of a with different results is enough to show that they are not equivalent."
+            },
+            {
+              "option": "Yes, for a = 4 both are 32",
+              "text": "For a = 4, 6a + 4 is 28. One value of a with different results is enough to show that they are not equivalent."
+            },
+            {
+              "option": "Yes, one equal value is enough",
+              "text": "Equivalent expressions have the same value for every number. One value of a with different results is enough to show that they are not equivalent."
+            }
+          ],
+          "right": "No, for a = 4 they are 28 and 32. One value of a with different results is enough to show that they are not equivalent."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Three of these are equivalent to 16y + 18. Which one is not?",
+          "answer": "2(8y + 18)",
+          "wrong": [
+            {
+              "option": "12y + 18 + 4y",
+              "text": "This one is equivalent: it can be written as 16y + 18. That is 16y + 36."
+            },
+            {
+              "option": "18 + 16y",
+              "text": "This one is equivalent: it can be written as 16y + 18. That is 16y + 36."
+            },
+            {
+              "option": "16y + 3 + 15",
+              "text": "This one is equivalent: it can be written as 16y + 18. That is 16y + 36."
+            }
+          ],
+          "right": "2(8y + 18). That is 16y + 36."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which expression has the same value as 3(4a + 2) + 10 for every a?",
+          "answer": "12a + 16",
+          "wrong": [
+            {
+              "option": "7a + 16",
+              "text": "3 and 4 are multiplied, not added. First 12a + 6 + 10. Then 6 + 10 = 16."
+            },
+            {
+              "option": "12a + 12",
+              "text": "2 is multiplied by 3 too. First 12a + 6 + 10. Then 6 + 10 = 16."
+            },
+            {
+              "option": "28a",
+              "text": "A term with a letter and a number are not like terms. First 12a + 6 + 10. Then 6 + 10 = 16."
+            }
+          ],
+          "right": "12a + 16. First 12a + 6 + 10. Then 6 + 10 = 16."
+        }
+      ]
+    }
+  ]
+}

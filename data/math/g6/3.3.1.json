@@ -1,0 +1,154 @@
+{
+  "id": "g6-3.3.1",
+  "number": "3.3.1",
+  "name": "Evaluate numerical expressions with or without parentheses",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The order of operations",
+      "text": "An expression has only one value, because everyone works in the same order. First comes what is inside parentheses. Then come the powers. Next, multiply and divide from left to right. Last, add and subtract from left to right. An exponent belongs only to what is right before it: a number, or a whole pair of parentheses. So 100 × z² and (100 × z)² are different. Inside the parentheses, the same order holds. If a number is missing, go backward: undo the last step first, and then the one before it. Or try numbers and check."
+    },
+    {
+      "heading": "Example",
+      "text": "100 + 2 × 10² = 100 + 200 = 300"
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Evaluate 3² + 6 × 12. What do you get?",
+          "answer": "81",
+          "wrong": [
+            {
+              "option": "78",
+              "text": "An exponent counts equal factors; it is not a factor itself. First 3² = 9, then 6 × 12 = 72, then 9 + 72 = 81."
+            },
+            {
+              "option": "72",
+              "text": "That is not the end: one more step is missing. First 3² = 9, then 6 × 12 = 72, then 9 + 72 = 81."
+            },
+            {
+              "option": "180",
+              "text": "Multiply and divide before you add and subtract. First 3² = 9, then 6 × 12 = 72, then 9 + 72 = 81."
+            }
+          ],
+          "right": "81. First 3² = 9, then 6 × 12 = 72, then 9 + 72 = 81.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the value of (11 − 8)² + 18.",
+          "answer": "27",
+          "wrong": [
+            {
+              "option": "24",
+              "text": "An exponent counts equal factors; it is not a factor itself. First 11 − 8 = 3, then 3² = 9, then 9 + 18 = 27."
+            },
+            {
+              "option": "75",
+              "text": "Work out the sum or difference in the parentheses before the exponent. First 11 − 8 = 3, then 3² = 9, then 9 + 18 = 27."
+            },
+            {
+              "option": "28",
+              "text": "That is 1 too much. First 11 − 8 = 3, then 3² = 9, then 9 + 18 = 27."
+            }
+          ],
+          "right": "27. First 11 − 8 = 3, then 3² = 9, then 9 + 18 = 27.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which step comes first in 197 − 2 × (3 + 4)²?",
+          "answer": "3 + 4",
+          "wrong": [
+            {
+              "option": "2 × 3",
+              "text": "The parentheses come before multiplying. First 3 + 4 = 7, then 7² = 49, then 2 × 49 = 98, then 197 − 98 = 99."
+            },
+            {
+              "option": "4²",
+              "text": "The exponent belongs to the whole parentheses, so work inside them first. First 3 + 4 = 7, then 7² = 49, then 2 × 49 = 98, then 197 − 98 = 99."
+            },
+            {
+              "option": "197 − 2",
+              "text": "Subtracting comes last here. First 3 + 4 = 7, then 7² = 49, then 2 × 49 = 98, then 197 − 98 = 99."
+            }
+          ],
+          "right": "3 + 4. First 3 + 4 = 7, then 7² = 49, then 2 × 49 = 98, then 197 − 98 = 99."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the difference between (2 × 5)² and 2 × 5²?",
+          "answer": "50",
+          "wrong": [
+            {
+              "option": "49",
+              "text": "That is 1 too little. (2 × 5)² = 100 and 2 × 5² = 50."
+            },
+            {
+              "option": "48",
+              "text": "That is 2 too little. (2 × 5)² = 100 and 2 × 5² = 50."
+            },
+            {
+              "option": "47",
+              "text": "That is 3 too little. (2 × 5)² = 100 and 2 × 5² = 50."
+            }
+          ],
+          "right": "50. (2 × 5)² = 100 and 2 × 5² = 50.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Find the value of 8² + 3 × (10 − 4)² ÷ 3.",
+          "answer": "100",
+          "wrong": [
+            {
+              "option": "28",
+              "text": "An exponent counts equal factors; it is not a factor itself. First 10 − 4 = 6, then 8² = 64, then 6² = 36, then 3 × 36 = 108, then 108 ÷ 3 = 36, then 64 + 36 = 100."
+            },
+            {
+              "option": "36",
+              "text": "That is not the end: one more step is missing. First 10 − 4 = 6, then 8² = 64, then 6² = 36, then 3 × 36 = 108, then 108 ÷ 3 = 36, then 64 + 36 = 100."
+            },
+            {
+              "option": "172",
+              "text": "The exponent belongs only to the number right before it. First 10 − 4 = 6, then 8² = 64, then 6² = 36, then 3 × 36 = 108, then 108 ÷ 3 = 36, then 64 + 36 = 100."
+            }
+          ],
+          "right": "100. First 10 − 4 = 6, then 8² = 64, then 6² = 36, then 3 × 36 = 108, then 108 ÷ 3 = 36, then 64 + 36 = 100.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Find the whole number n for which 36 + 5 × n² = 116.",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "That is n², not n. 36 + 5 × 4² = 116."
+            },
+            {
+              "option": "5",
+              "text": "36 + 5 × 5² = 161. 36 + 5 × 4² = 116."
+            },
+            {
+              "option": "3",
+              "text": "36 + 5 × 3² = 81. 36 + 5 × 4² = 116."
+            }
+          ],
+          "right": "4. 36 + 5 × 4² = 116.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

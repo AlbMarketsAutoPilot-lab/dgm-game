@@ -1,0 +1,263 @@
+{
+  "id": "g6-3.7.4",
+  "number": "3.7.4",
+  "name": "Identify equivalent expressions using strip models",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Strips of boxes",
+      "text": "A strip shows an expression as boxes in a row. A box with a letter is as long as the number that the letter stands for. A box with a number has this length. Count the boxes with the letter: that is its coefficient. Add the numbers in the other boxes. Two strips are equivalent if they have the same boxes, in any order, or if their numbers have the same sum. If a strip is repeated, you can multiply the whole strip, or count all the boxes of one kind. Both ways give the same length. Boxes with different letters stay apart."
+    },
+    {
+      "heading": "Example",
+      "text": "2 strips of z and 100: 2(z + 100) = 2z + 200"
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which expression is the length of the whole strip?",
+          "answer": "2a + 3",
+          "wrong": [
+            {
+              "option": "5a",
+              "text": "The small boxes are 1, not a. There are 2 boxes with a and 3 boxes with 1."
+            },
+            {
+              "option": "2(a + 3)",
+              "text": "The small boxes are there only once. There are 2 boxes with a and 3 boxes with 1."
+            },
+            {
+              "option": "a² + 3",
+              "text": "The boxes are added: 2a. There are 2 boxes with a and 3 boxes with 1."
+            }
+          ],
+          "right": "2a + 3. There are 2 boxes with a and 3 boxes with 1.",
+          "pic": {
+            "kind": "xbar",
+            "rows": [
+              [
+                "a",
+                "1",
+                "1",
+                "a",
+                "1"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which expression is the length of the 2 strips together?",
+          "answer": "2(p + 8)",
+          "wrong": [
+            {
+              "option": "2p + 8",
+              "text": "The 8 is in every strip. One strip is p + 8, and there are 2 of them."
+            },
+            {
+              "option": "18p",
+              "text": "The boxes with 8 have no p. One strip is p + 8, and there are 2 of them."
+            },
+            {
+              "option": "2 + p + 8",
+              "text": "There are 2 equal strips, so multiply. One strip is p + 8, and there are 2 of them."
+            }
+          ],
+          "right": "2(p + 8). One strip is p + 8, and there are 2 of them.",
+          "pic": {
+            "kind": "xbar",
+            "rows": [
+              [
+                "p",
+                "8"
+              ],
+              [
+                "p",
+                "8"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Are strips A and B equivalent?",
+          "answer": "No, A is 2n + 4 and B is 2n + 3",
+          "wrong": [
+            {
+              "option": "No, A is 2n + 3 and B is 2n + 4",
+              "text": "A and B are switched. Count the boxes with n and the boxes with 1 in each strip."
+            },
+            {
+              "option": "Yes, both are 2n + 4",
+              "text": "Count the boxes of B again. Count the boxes with n and the boxes with 1 in each strip."
+            },
+            {
+              "option": "Yes, both are 2n + 3",
+              "text": "Count the boxes of A again. Count the boxes with n and the boxes with 1 in each strip."
+            }
+          ],
+          "right": "No, A is 2n + 4 and B is 2n + 3. Count the boxes with n and the boxes with 1 in each strip.",
+          "pic": {
+            "kind": "xbar",
+            "rows": [
+              [
+                "1",
+                "1",
+                "n",
+                "1",
+                "1",
+                "n"
+              ],
+              [
+                "n",
+                "1",
+                "1",
+                "1",
+                "n"
+              ]
+            ],
+            "names": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Strips A and B are equally long for every p. What number belongs in the box with the question mark?",
+          "answer": "17",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "That is the other box of B. Both have 4 boxes with p, so the numbers must be equal: 23 − 6 = 17."
+            },
+            {
+              "option": "23",
+              "text": "B already has a box with 6. Both have 4 boxes with p, so the numbers must be equal: 23 − 6 = 17."
+            },
+            {
+              "option": "29",
+              "text": "Subtract the 6, do not add it. Both have 4 boxes with p, so the numbers must be equal: 23 − 6 = 17."
+            }
+          ],
+          "right": "17. Both have 4 boxes with p, so the numbers must be equal: 23 − 6 = 17.",
+          "shuffle": true,
+          "pic": {
+            "kind": "xbar",
+            "rows": [
+              [
+                "p",
+                "p",
+                "p",
+                "p",
+                "23"
+              ],
+              [
+                "p",
+                "p",
+                "p",
+                "p",
+                "?",
+                "6"
+              ]
+            ],
+            "names": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The 2 strips are put end to end. Which expression is the whole length?",
+          "answer": "2x + 2y + 22",
+          "wrong": [
+            {
+              "option": "x + y + 11",
+              "text": "That is only one strip. One strip is x + y + 11, and there are 2 of them."
+            },
+            {
+              "option": "2x + 2y + 11",
+              "text": "The 11 is in every strip. One strip is x + y + 11, and there are 2 of them."
+            },
+            {
+              "option": "4xy + 22",
+              "text": "Here x and y are different lengths and stay apart. One strip is x + y + 11, and there are 2 of them."
+            }
+          ],
+          "right": "2x + 2y + 22. One strip is x + y + 11, and there are 2 of them.",
+          "pic": {
+            "kind": "xbar",
+            "rows": [
+              [
+                "x",
+                "y",
+                "11"
+              ],
+              [
+                "x",
+                "y",
+                "11"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Three of these show the whole length of the 4 strips. Which one does not?",
+          "answer": "2(4n + 12)",
+          "wrong": [
+            {
+              "option": "48 + 8n",
+              "text": "This one is right: it is equivalent to 8n + 48. There are 4 strips, not 2."
+            },
+            {
+              "option": "8n + 48",
+              "text": "This one is right: it is equivalent to 8n + 48. There are 4 strips, not 2."
+            },
+            {
+              "option": "4(2n + 12)",
+              "text": "This one is right: it is equivalent to 8n + 48. There are 4 strips, not 2."
+            }
+          ],
+          "right": "2(4n + 12). There are 4 strips, not 2.",
+          "pic": {
+            "kind": "xbar",
+            "rows": [
+              [
+                "n",
+                "n",
+                "12"
+              ],
+              [
+                "n",
+                "n",
+                "12"
+              ],
+              [
+                "n",
+                "n",
+                "12"
+              ],
+              [
+                "n",
+                "n",
+                "12"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

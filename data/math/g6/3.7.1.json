@@ -1,0 +1,149 @@
+{
+  "id": "g6-3.7.1",
+  "number": "3.7.1",
+  "name": "Add and subtract like terms",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Put together what is alike",
+      "text": "Like terms have the same letter with the same exponent. Numbers without a letter are like terms too. Add or subtract the coefficients, and keep the letter as it is. A letter alone means one of it. Terms with different letters, or z and z², cannot be put together. The sign before a term belongs to it, so take it along when you change the order. Coefficients can be fractions or decimals; use what you know about adding them. If there are parentheses with a factor in front, multiply first. Then look for the like terms."
+    },
+    {
+      "heading": "Example",
+      "text": "100z + 7w + z = 101z + 7w"
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Combine the like terms in 20w + 11w. What do you get?",
+          "answer": "31w",
+          "wrong": [
+            {
+              "option": "31w²",
+              "text": "Like terms keep their letter: w, not w². 20 + 11 = 31, and the letter stays."
+            },
+            {
+              "option": "32w",
+              "text": "That is one w too many. 20 + 11 = 31, and the letter stays."
+            },
+            {
+              "option": "9w",
+              "text": "The terms are added. 20 + 11 = 31, and the letter stays."
+            }
+          ],
+          "right": "31w. 20 + 11 = 31, and the letter stays."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Simplify 7 + 18w + 17 + 19w. Which is right?",
+          "answer": "37w + 24",
+          "wrong": [
+            {
+              "option": "18w + 43",
+              "text": "19w belongs to the terms with w. 18w + 19w = 37w, and the numbers make 24."
+            },
+            {
+              "option": "342w + 24",
+              "text": "Like terms are added, not multiplied. 18w + 19w = 37w, and the numbers make 24."
+            },
+            {
+              "option": "61w",
+              "text": "24 has no w, so it stays apart. 18w + 19w = 37w, and the numbers make 24."
+            }
+          ],
+          "right": "37w + 24. 18w + 19w = 37w, and the numbers make 24."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Combine the like terms in 7s + 8t + 6s − 4t. What do you get?",
+          "answer": "13s + 4t",
+          "wrong": [
+            {
+              "option": "13s + 8t",
+              "text": "4t must still be subtracted. 7s + 6s = 13s and 8t − 4t = 4t."
+            },
+            {
+              "option": "15s + 10t",
+              "text": "Add the terms with the same letter, not the ones side by side. 7s + 6s = 13s and 8t − 4t = 4t."
+            },
+            {
+              "option": "13s + 12t",
+              "text": "The last term is subtracted. 7s + 6s = 13s and 8t − 4t = 4t."
+            }
+          ],
+          "right": "13s + 4t. 7s + 6s = 13s and 8t − 4t = 4t."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Simplify 7/8 x + 2 + 3/5 x. Which is right?",
+          "answer": "1 19/40 x + 2",
+          "wrong": [
+            {
+              "option": "21/40 x + 2",
+              "text": "The coefficients are added, not multiplied. 7/8 + 3/5 = 1 19/40, and the 2 stays."
+            },
+            {
+              "option": "3 19/40 x",
+              "text": "2 has no x, so it stays apart. 7/8 + 3/5 = 1 19/40, and the 2 stays."
+            },
+            {
+              "option": "1/4 x + 2",
+              "text": "Change the numerators too when you change the denominators. 7/8 + 3/5 = 1 19/40, and the 2 stays."
+            }
+          ],
+          "right": "1 19/40 x + 2. 7/8 + 3/5 = 1 19/40, and the 2 stays."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Simplify 3x² + 6x + 7x² + 4x. Which is right?",
+          "answer": "10x² + 10x",
+          "wrong": [
+            {
+              "option": "9x² + 11x",
+              "text": "Add the terms with the same letter and the same exponent. 3 + 7 = 10 for x², and 6 + 4 = 10 for x."
+            },
+            {
+              "option": "20x²",
+              "text": "Here x² and x are not like terms. 3 + 7 = 10 for x², and 6 + 4 = 10 for x."
+            },
+            {
+              "option": "20x³",
+              "text": "Here x² and x are not like terms. 3 + 7 = 10 for x², and 6 + 4 = 10 for x."
+            }
+          ],
+          "right": "10x² + 10x. 3 + 7 = 10 for x², and 6 + 4 = 10 for x."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Combine the like terms in 10(w + 12) + 8w. What do you get?",
+          "answer": "18w + 120",
+          "wrong": [
+            {
+              "option": "18w + 12",
+              "text": "12 is multiplied by 10 too. First 10w + 120 + 8w, and then add the terms with w."
+            },
+            {
+              "option": "138w",
+              "text": "A term with a letter and a number are not like terms. First 10w + 120 + 8w, and then add the terms with w."
+            },
+            {
+              "option": "80w + 120",
+              "text": "10w and 8w are added, not multiplied. First 10w + 120 + 8w, and then add the terms with w."
+            }
+          ],
+          "right": "18w + 120. First 10w + 120 + 8w, and then add the terms with w."
+        }
+      ]
+    }
+  ]
+}

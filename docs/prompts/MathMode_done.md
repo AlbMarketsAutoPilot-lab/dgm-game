@@ -1728,7 +1728,20 @@
   the grid (Grade 5's too). Seen at 390x844, 360x640 and 844x390. Repaired on the way: map questions with 3 to 5 lines on a phone
   held sideways (the scale now stands in the picture), place names over each other, and questions whose wrong answers were
   only the next numbers (real slips added).
-- **Next:** Grade 6 Topic 3, in a new session, from its card `docs/prompts/MathMode_M9_G6.md`. Both cut-off repairs are on main
+- **Grade 6 Topic 3 "Numeric and Algebraic Expressions" (M9, 22 Dec 2026), 33 chapters, 3.1.1 to 3.7.4** (owner's list, 7 lessons; the
+  "Also consider" items are chapters; none created). `src/math/g6/t03.ts`, 198 question makers, most with two sentence forms;
+  `src/math/g6/expr.ts` keeps an expression as a text, works it out step by step as exact fractions, puts numbers in for letters,
+  and works it out again with a real mistake (from left to right, parentheses left out, base times exponent, exponent on the whole
+  product, each number squared), so the wrong answers and their corrections come from the mistakes. `checkT3` in
+  `test/g6/check03.ts` has its own reader of expressions and works every answer and every line of a correction out again. It goes
+  past Grade 5 Topic 13 (Common Core 6.EE.A.1 to A.4, 6.NS.B.4): powers of whole numbers, fractions and decimals, powers of
+  ten, unknown bases and exponents, prime factorization (factor trees, exponents), GCF and LCM with word problems, sums as products,
+  order of operations with powers, brackets, fractions and decimals, finding mistakes, words and stories as expressions, terms and
+  coefficients, evaluating, the distributive property both ways, properties, like terms, and equivalent expressions. **Metric and
+  US:** 3.2.5 and 3.5.3. Pictures: the new kinds `amod` (an area model with letters) and `xbar` (strips of boxes with letters and
+  numbers); the "?" of a factor `tree` is narrower. Seen at 390x844, 360x640 and 844x390. Repaired on the way: parentheses that also
+  moved an exponent (3.3.3), and questions whose wrong answers were only the next numbers (real slips added).
+- **Next:** Grade 6 Topic 4, in a new session, from its card `docs/prompts/MathMode_M9_G6.md`. Both cut-off repairs are on main
   (pull request #82).
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

@@ -1,0 +1,151 @@
+{
+  "id": "g6-3.2.6",
+  "number": "3.2.6",
+  "name": "Factor numerical expressions using the distributive property",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Take out the common factor",
+      "text": "If two numbers in a sum have a common factor, the sum can be written as a product. Divide both numbers by the common factor. Write it in front, and the two results in parentheses with the same sign between them. This is the distributive property, used backward. With the greatest common factor in front, the numbers in the parentheses have no common factor but 1. To check, multiply: the factor in front times each number in the parentheses. A number missing in the parentheses is found by dividing. In a story, the factor in front can be the number of equal groups."
+    },
+    {
+      "heading": "Example",
+      "text": "1,100 + 1,300 = 100(11 + 13)"
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Write 216 + 168 as a product with the greatest common factor in front. Which is right?",
+          "answer": "24(9 + 7)",
+          "wrong": [
+            {
+              "option": "12(18 + 14)",
+              "text": "The value is right, but 12 is not the greatest common factor. 24 × 9 = 216 and 24 × 7 = 168."
+            },
+            {
+              "option": "24(9 + 168)",
+              "text": "168 must be divided by 24 too. 24 × 9 = 216 and 24 × 7 = 168."
+            },
+            {
+              "option": "24(216 + 168)",
+              "text": "Both numbers must be divided by 24. 24 × 9 = 216 and 24 × 7 = 168."
+            }
+          ],
+          "right": "24(9 + 7). 24 × 9 = 216 and 24 × 7 = 168."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "63 + 42 = 21(3 + ___). What is the missing number?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "21 × 1 = 21, not 42. 42 ÷ 21 = 2."
+            },
+            {
+              "option": "42",
+              "text": "42 must be divided by 21 too. 42 ÷ 21 = 2."
+            },
+            {
+              "option": "21",
+              "text": "Divide, do not subtract. 42 ÷ 21 = 2."
+            }
+          ],
+          "right": "2. 42 ÷ 21 = 2.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What number makes this true? ___(8 + 5) = 48 + 30",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 × 8 = 40, not 48. 48 ÷ 8 = 6 and 30 ÷ 5 = 6."
+            },
+            {
+              "option": "4",
+              "text": "That is 2 too little. 48 ÷ 8 = 6 and 30 ÷ 5 = 6."
+            },
+            {
+              "option": "78",
+              "text": "That is the whole sum; divide it by 13. 48 ÷ 8 = 6 and 30 ÷ 5 = 6."
+            }
+          ],
+          "right": "6. 48 ÷ 8 = 6 and 30 ÷ 5 = 6.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which expression is NOT equal to 150 + 90?",
+          "answer": "6(25 + 30)",
+          "wrong": [
+            {
+              "option": "10(15 + 9)",
+              "text": "This one is equal: multiply both numbers in the parentheses by 10. 6 × 25 = 150, but 6 × 30 = 180, not 90."
+            },
+            {
+              "option": "6(25 + 15)",
+              "text": "This one is equal: multiply both numbers in the parentheses by 6. 6 × 25 = 150, but 6 × 30 = 180, not 90."
+            },
+            {
+              "option": "15(10 + 6)",
+              "text": "This one is equal: multiply both numbers in the parentheses by 15. 6 × 25 = 150, but 6 × 30 = 180, not 90."
+            }
+          ],
+          "right": "6(25 + 30). 6 × 25 = 150, but 6 × 30 = 180, not 90."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which product is equal to 30 + 36 + 18 and has the GCF of all three numbers in front?",
+          "answer": "6(5 + 6 + 3)",
+          "wrong": [
+            {
+              "option": "6(5 + 6 + 18)",
+              "text": "18 must be divided by 6 too. 6 × 5 = 30, 6 × 6 = 36, and 6 × 3 = 18."
+            },
+            {
+              "option": "18(5 + 6 + 3)",
+              "text": "Take the common factor 6 once, not once for each number. 6 × 5 = 30, 6 × 6 = 36, and 6 × 3 = 18."
+            },
+            {
+              "option": "3(10 + 12 + 6)",
+              "text": "The value is right, but 3 is not the greatest common factor. 6 × 5 = 30, 6 × 6 = 36, and 6 × 3 = 18."
+            }
+          ],
+          "right": "6(5 + 6 + 3). 6 × 5 = 30, 6 × 6 = 36, and 6 × 3 = 18."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A shop puts 70 green and 30 black tea bags into as many equal boxes as possible, with nothing left over. Which expression shows (boxes) times (tea bags in one box)?",
+          "answer": "10(7 + 3)",
+          "wrong": [
+            {
+              "option": "7(10 + 3)",
+              "text": "The common factor 10 belongs in front. The greatest common factor of 70 and 30 is 10: 70 = 10 × 7 and 30 = 10 × 3."
+            },
+            {
+              "option": "5(14 + 6)",
+              "text": "That fits 5, but 10 is possible too, and it is greater. The greatest common factor of 70 and 30 is 10: 70 = 10 × 7 and 30 = 10 × 3."
+            },
+            {
+              "option": "10(10 + 10)",
+              "text": "The two numbers are mixed up. The greatest common factor of 70 and 30 is 10: 70 = 10 × 7 and 30 = 10 × 3."
+            }
+          ],
+          "right": "10(7 + 3). The greatest common factor of 70 and 30 is 10: 70 = 10 × 7 and 30 = 10 × 3."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "g6-3.3.6",
+  "number": "3.3.6",
+  "name": "Evaluate numerical expressions involving decimals",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Decimals keep the order",
+      "text": "With decimals, the order of operations is the same: parentheses, powers, multiplying and dividing, adding and subtracting. When you add or subtract, write the decimal points below each other. When you multiply, count the decimal places of both factors. A square has twice as many decimal places as its base: 0.01 times itself is 0.0001. When you divide by a decimal, move the point in both numbers until you divide by a whole number. It helps to estimate first: round the numbers, and look if your result is near."
+    },
+    {
+      "heading": "Example",
+      "text": "100 + 0.01 × 7 = 100.07"
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Evaluate 5.4 + 0.3 × 7. What do you get?",
+          "answer": "7.5",
+          "wrong": [
+            {
+              "option": "39.9",
+              "text": "Multiply and divide before you add and subtract. First 0.3 × 7 = 2.1, then 5.4 + 2.1 = 7.5."
+            },
+            {
+              "option": "3.3",
+              "text": "Add in the last step, do not subtract. First 0.3 × 7 = 2.1, then 5.4 + 2.1 = 7.5."
+            },
+            {
+              "option": "2.1",
+              "text": "That is not the end: one more step is missing. First 0.3 × 7 = 2.1, then 5.4 + 2.1 = 7.5."
+            }
+          ],
+          "right": "7.5. First 0.3 × 7 = 2.1, then 5.4 + 2.1 = 7.5."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the value of (8.3 + 3.4) × 1.1.",
+          "answer": "12.87",
+          "wrong": [
+            {
+              "option": "12.04",
+              "text": "Do what is inside the parentheses first. First 8.3 + 3.4 = 11.7, then 11.7 × 1.1 = 12.87."
+            },
+            {
+              "option": "12.8",
+              "text": "Multiply in the last step, do not add. First 8.3 + 3.4 = 11.7, then 11.7 × 1.1 = 12.87."
+            },
+            {
+              "option": "11.7",
+              "text": "That is not the end: one more step is missing. First 8.3 + 3.4 = 11.7, then 11.7 × 1.1 = 12.87."
+            }
+          ],
+          "right": "12.87. First 8.3 + 3.4 = 11.7, then 11.7 × 1.1 = 12.87."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the value of 9.8 − (1.4)².",
+          "answer": "7.84",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "An exponent counts equal factors; it is not a factor itself. First (1.4)² = 1.96, then 9.8 − 1.96 = 7.84."
+            },
+            {
+              "option": "11.76",
+              "text": "Subtract in the last step, do not add. First (1.4)² = 1.96, then 9.8 − 1.96 = 7.84."
+            },
+            {
+              "option": "1.96",
+              "text": "That is not the end: one more step is missing. First (1.4)² = 1.96, then 9.8 − 1.96 = 7.84."
+            }
+          ],
+          "right": "7.84. First (1.4)² = 1.96, then 9.8 − 1.96 = 7.84."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Evaluate 6.8 × 9 − 3.2 ÷ 0.2. What do you get?",
+          "answer": "45.2",
+          "wrong": [
+            {
+              "option": "290",
+              "text": "Multiply and divide before you add and subtract. First 6.8 × 9 = 61.2, then 3.2 ÷ 0.2 = 16, then 61.2 − 16 = 45.2."
+            },
+            {
+              "option": "197.2",
+              "text": "Do not add or subtract before you multiply or divide. First 6.8 × 9 = 61.2, then 3.2 ÷ 0.2 = 16, then 61.2 − 16 = 45.2."
+            },
+            {
+              "option": "77.2",
+              "text": "Subtract in the last step, do not add. First 6.8 × 9 = 61.2, then 3.2 ÷ 0.2 = 16, then 61.2 − 16 = 45.2."
+            }
+          ],
+          "right": "45.2. First 6.8 × 9 = 61.2, then 3.2 ÷ 0.2 = 16, then 61.2 − 16 = 45.2."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The value is 7.63. Which expression is it?",
+          "answer": "2.1 × 0.3 + 7",
+          "wrong": [
+            {
+              "option": "2.1 + 0.3 × 7",
+              "text": "Its value is 4.2. First 2.1 × 0.3 = 0.63, then 0.63 + 7 = 7.63."
+            },
+            {
+              "option": "2.1 × 7 + 0.3",
+              "text": "Its value is 15. First 2.1 × 0.3 = 0.63, then 0.63 + 7 = 7.63."
+            },
+            {
+              "option": "(2.1 + 0.3) × 7",
+              "text": "Its value is 16.8. First 2.1 × 0.3 = 0.63, then 0.63 + 7 = 7.63."
+            }
+          ],
+          "right": "2.1 × 0.3 + 7. First 2.1 × 0.3 = 0.63, then 0.63 + 7 = 7.63."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Find the value of 5 × (5.1 − 1.3)² + 0.7.",
+          "answer": "72.9",
+          "wrong": [
+            {
+              "option": "24.51",
+              "text": "Do what is inside the parentheses first. First 5.1 − 1.3 = 3.8, then (3.8)² = 14.44, then 5 × 14.44 = 72.2, then 72.2 + 0.7 = 72.9."
+            },
+            {
+              "option": "122.3",
+              "text": "Work out the sum or difference in the parentheses before the exponent. First 5.1 − 1.3 = 3.8, then (3.8)² = 14.44, then 5 × 14.44 = 72.2, then 72.2 + 0.7 = 72.9."
+            },
+            {
+              "option": "38.7",
+              "text": "An exponent counts equal factors; it is not a factor itself. First 5.1 − 1.3 = 3.8, then (3.8)² = 14.44, then 5 × 14.44 = 72.2, then 72.2 + 0.7 = 72.9."
+            }
+          ],
+          "right": "72.9. First 5.1 − 1.3 = 3.8, then (3.8)² = 14.44, then 5 × 14.44 = 72.2, then 72.2 + 0.7 = 72.9."
+        }
+      ]
+    }
+  ]
+}

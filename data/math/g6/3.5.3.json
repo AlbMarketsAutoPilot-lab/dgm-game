@@ -1,0 +1,298 @@
+{
+  "id": "g6-3.5.3",
+  "number": "3.5.3",
+  "name": "Evaluate variable expressions: word problems",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Use the formula",
+      "text": "A formula is an expression that works for many numbers. First find out what each letter means, and which number belongs to it. Then put the numbers in and use the order of operations. In a price, one part is often paid once, and the other part is multiplied. A distance is speed times time, and the parts of a trip are added. For a cube, a volume uses the edge three times, and an area uses it twice. If two offers are compared, work out both with the same number, and then subtract. Check at the end if the answer fits the story: is it much too large or much too small?"
+    },
+    {
+      "heading": "Example",
+      "text": "100 + 200d dollars for d = 3 days are 700 dollars."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Renting a canoe costs 60 + 14h dollars for h hours. What is the cost in dollars for 7 hours?",
+          "answer": "158",
+          "wrong": [
+            {
+              "option": "98",
+              "text": "That is not the end: one more step is missing. Put the numbers in: 60 + 14 × 7. First 14 × 7 = 98, then 60 + 98 = 158."
+            },
+            {
+              "option": "81",
+              "text": "Multiply 14 and 7, do not add them. Put the numbers in: 60 + 14 × 7. First 14 × 7 = 98, then 60 + 98 = 158."
+            },
+            {
+              "option": "157",
+              "text": "That is 1 too little. Put the numbers in: 60 + 14 × 7. First 14 × 7 = 98, then 60 + 98 = 158."
+            }
+          ],
+          "right": "158. Put the numbers in: 60 + 14 × 7. First 14 × 7 = 98, then 60 + 98 = 158.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A rectangle is a meters long and b meters wide, so it is 2(a + b) meters around. How many meters is that for a = 2.3 and b = 3.6?",
+          "answer": "11.8",
+          "wrong": [
+            {
+              "option": "8.28",
+              "text": "That multiplies the two sides, as for the area. Put the numbers in: 2 × (2.3 + 3.6). First 2.3 + 3.6 = 5.9, then 2 × 5.9 = 11.8."
+            },
+            {
+              "option": "5.9",
+              "text": "That is not the end: one more step is missing. Put the numbers in: 2 × (2.3 + 3.6). First 2.3 + 3.6 = 5.9, then 2 × 5.9 = 11.8."
+            },
+            {
+              "option": "7.9",
+              "text": "Multiply in the last step, do not add. Put the numbers in: 2 × (2.3 + 3.6). First 2.3 + 3.6 = 5.9, then 2 × 5.9 = 11.8."
+            }
+          ],
+          "right": "11.8. Put the numbers in: 2 × (2.3 + 3.6). First 2.3 + 3.6 = 5.9, then 2 × 5.9 = 11.8."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The volume of a cube with the edge s is s³. How many cubic centimeters is it for an edge of 2.5 centimeters?",
+          "answer": "15.625",
+          "wrong": [
+            {
+              "option": "6.25",
+              "text": "That is the area of one face. Put the numbers in: (2.5)³. (2.5)³ = 15.625."
+            },
+            {
+              "option": "37.5",
+              "text": "That is the area of all six faces. Put the numbers in: (2.5)³. (2.5)³ = 15.625."
+            },
+            {
+              "option": "7.5",
+              "text": "An exponent counts equal factors; it is not a factor itself. Put the numbers in: (2.5)³. (2.5)³ = 15.625."
+            }
+          ],
+          "right": "15.625. Put the numbers in: (2.5)³. (2.5)³ = 15.625."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A taxi takes $3.40 at the start and $2.20 for each kilometer: 3.4 + 2.2d. How many dollars does a ride of 23 kilometers cost?",
+          "answer": "54",
+          "wrong": [
+            {
+              "option": "128.8",
+              "text": "Do not add or subtract before you multiply or divide. Put the numbers in: 3.4 + 2.2 × 23. First 2.2 × 23 = 50.6, then 3.4 + 50.6 = 54."
+            },
+            {
+              "option": "50.6",
+              "text": "That is not the end: one more step is missing. Put the numbers in: 3.4 + 2.2 × 23. First 2.2 × 23 = 50.6, then 3.4 + 50.6 = 54."
+            },
+            {
+              "option": "28.6",
+              "text": "Multiply 2.2 and 23, do not add them. Put the numbers in: 3.4 + 2.2 × 23. First 2.2 × 23 = 50.6, then 3.4 + 50.6 = 54."
+            }
+          ],
+          "right": "54. Put the numbers in: 3.4 + 2.2 × 23. First 2.2 × 23 = 50.6, then 3.4 + 50.6 = 54."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A trip of x hours biking and y hours walking is 19x + 4y kilometers long. How many kilometers is it for x = 1 3/4 and y = 3/4?",
+          "answer": "36 1/4",
+          "wrong": [
+            {
+              "option": "57 1/2",
+              "text": "Each time belongs only to its own speed. Put the numbers in: 19 × 1 3/4 + 4 × 3/4. First 19 × 1 3/4 = 33 1/4, then 4 × 3/4 = 3, then 33 1/4 + 3 = 36 1/4."
+            },
+            {
+              "option": "27 15/16",
+              "text": "Multiply and divide before you add and subtract. Put the numbers in: 19 × 1 3/4 + 4 × 3/4. First 19 × 1 3/4 = 33 1/4, then 4 × 3/4 = 3, then 33 1/4 + 3 = 36 1/4."
+            },
+            {
+              "option": "30 1/4",
+              "text": "Add in the last step, do not subtract. Put the numbers in: 19 × 1 3/4 + 4 × 3/4. First 19 × 1 3/4 = 33 1/4, then 4 × 3/4 = 3, then 33 1/4 + 3 = 36 1/4."
+            }
+          ],
+          "right": "36 1/4. Put the numbers in: 19 × 1 3/4 + 4 × 3/4. First 19 × 1 3/4 = 33 1/4, then 4 × 3/4 = 3, then 33 1/4 + 3 = 36 1/4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "After n weeks Ana has saved 37 + 6n dollars, and Mei has saved 33 + 14n dollars. How many dollars apart are they after 17 weeks?",
+          "answer": "132",
+          "wrong": [
+            {
+              "option": "271",
+              "text": "That is only 33 + 14n. 37 + 6 × 17 = 139 and 33 + 14 × 17 = 271. 271 − 139 = 132."
+            },
+            {
+              "option": "410",
+              "text": "That adds the two amounts. 37 + 6 × 17 = 139 and 33 + 14 × 17 = 271. 271 − 139 = 132."
+            },
+            {
+              "option": "136",
+              "text": "The 37 and the 33 are different too. 37 + 6 × 17 = 139 and 33 + 14 × 17 = 271. 271 − 139 = 132."
+            }
+          ],
+          "right": "132. 37 + 6 × 17 = 139 and 33 + 14 × 17 = 271. 271 − 139 = 132.",
+          "shuffle": true
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Use the formula",
+        "text": "A formula is an expression that works for many numbers. First find out what each letter means, and which number belongs to it. Then put the numbers in and use the order of operations. In a price, one part is often paid once, and the other part is multiplied. A distance is speed times time, and the parts of a trip are added. For a cube, a volume uses the edge three times, and an area uses it twice. If two offers are compared, work out both with the same number, and then subtract. Check at the end if the answer fits the story: is it much too large or much too small?"
+      },
+      {
+        "heading": "Example",
+        "text": "100 + 200d dollars for d = 3 days are 700 dollars."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Renting a canoe costs 42 + 10h dollars for h hours. What is the cost in dollars for 5 hours?",
+            "answer": "92",
+            "wrong": [
+              {
+                "option": "50",
+                "text": "That is not the end: one more step is missing. Put the numbers in: 42 + 10 × 5. First 10 × 5 = 50, then 42 + 50 = 92."
+              },
+              {
+                "option": "57",
+                "text": "Multiply 10 and 5, do not add them. Put the numbers in: 42 + 10 × 5. First 10 × 5 = 50, then 42 + 50 = 92."
+              },
+              {
+                "option": "91",
+                "text": "That is 1 too little. Put the numbers in: 42 + 10 × 5. First 10 × 5 = 50, then 42 + 50 = 92."
+              }
+            ],
+            "right": "92. Put the numbers in: 42 + 10 × 5. First 10 × 5 = 50, then 42 + 50 = 92.",
+            "shuffle": true
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The perimeter of a rectangle with the sides a and b is 2(a + b). How many inches is it for a = 5.3 inches and b = 3.1 inches?",
+            "answer": "16.8",
+            "wrong": [
+              {
+                "option": "16.43",
+                "text": "That multiplies the two sides, as for the area. Put the numbers in: 2 × (5.3 + 3.1). First 5.3 + 3.1 = 8.4, then 2 × 8.4 = 16.8."
+              },
+              {
+                "option": "8.4",
+                "text": "That is not the end: one more step is missing. Put the numbers in: 2 × (5.3 + 3.1). First 5.3 + 3.1 = 8.4, then 2 × 8.4 = 16.8."
+              },
+              {
+                "option": "10.4",
+                "text": "Multiply in the last step, do not add. Put the numbers in: 2 × (5.3 + 3.1). First 5.3 + 3.1 = 8.4, then 2 × 8.4 = 16.8."
+              }
+            ],
+            "right": "16.8. Put the numbers in: 2 × (5.3 + 3.1). First 5.3 + 3.1 = 8.4, then 2 × 8.4 = 16.8."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A cube has edges of s inches and a volume of s³ cubic inches. What is its volume in cubic inches for s = 2 1/2?",
+            "answer": "15 5/8",
+            "wrong": [
+              {
+                "option": "6 1/4",
+                "text": "That is the area of one face. Put the numbers in: (2 1/2)³. (2 1/2)³ = 15 5/8."
+              },
+              {
+                "option": "37 1/2",
+                "text": "That is the area of all six faces. Put the numbers in: (2 1/2)³. (2 1/2)³ = 15 5/8."
+              },
+              {
+                "option": "7 1/2",
+                "text": "An exponent counts equal factors; it is not a factor itself. Put the numbers in: (2 1/2)³. (2 1/2)³ = 15 5/8."
+              }
+            ],
+            "right": "15 5/8. Put the numbers in: (2 1/2)³. (2 1/2)³ = 15 5/8."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A taxi takes $4.40 at the start and $2.40 for each mile: 4.4 + 2.4d. How many dollars does a ride of 12 miles cost?",
+            "answer": "33.2",
+            "wrong": [
+              {
+                "option": "18.8",
+                "text": "Multiply 2.4 and 12, do not add them. Put the numbers in: 4.4 + 2.4 × 12. First 2.4 × 12 = 28.8, then 4.4 + 28.8 = 33.2."
+              },
+              {
+                "option": "28.8",
+                "text": "That is not the end: one more step is missing. Put the numbers in: 4.4 + 2.4 × 12. First 2.4 × 12 = 28.8, then 4.4 + 28.8 = 33.2."
+              },
+              {
+                "option": "81.6",
+                "text": "Do not add or subtract before you multiply or divide. Put the numbers in: 4.4 + 2.4 × 12. First 2.4 × 12 = 28.8, then 4.4 + 28.8 = 33.2."
+              }
+            ],
+            "right": "33.2. Put the numbers in: 4.4 + 2.4 × 12. First 2.4 × 12 = 28.8, then 4.4 + 28.8 = 33.2."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Someone bikes 12 miles an hour for x hours and walks 2 miles an hour for y hours. How many miles is that for x = 1 1/3 and y = 1/2?",
+            "answer": "17",
+            "wrong": [
+              {
+                "option": "15",
+                "text": "Add in the last step, do not subtract. Put the numbers in: 12 × 1 1/3 + 2 × 1/2. First 12 × 1 1/3 = 16, then 2 × 1/2 = 1, then 16 + 1 = 17."
+              },
+              {
+                "option": "9",
+                "text": "Multiply and divide before you add and subtract. Put the numbers in: 12 × 1 1/3 + 2 × 1/2. First 12 × 1 1/3 = 16, then 2 × 1/2 = 1, then 16 + 1 = 17."
+              },
+              {
+                "option": "20",
+                "text": "Do not add or subtract before you multiply or divide. Put the numbers in: 12 × 1 1/3 + 2 × 1/2. First 12 × 1 1/3 = 16, then 2 × 1/2 = 1, then 16 + 1 = 17."
+              }
+            ],
+            "right": "17. Put the numbers in: 12 × 1 1/3 + 2 × 1/2. First 12 × 1 1/3 = 16, then 2 × 1/2 = 1, then 16 + 1 = 17.",
+            "shuffle": true
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Pool Blue costs 45 + 5n dollars for n visits, and Pool Green costs 14 + 14n dollars. How many dollars less is the cheaper one for 6 visits?",
+            "answer": "23",
+            "wrong": [
+              {
+                "option": "98",
+                "text": "That is only 14 + 14n. 45 + 5 × 6 = 75 and 14 + 14 × 6 = 98. 98 − 75 = 23."
+              },
+              {
+                "option": "173",
+                "text": "That adds the two amounts. 45 + 5 × 6 = 75 and 14 + 14 × 6 = 98. 98 − 75 = 23."
+              },
+              {
+                "option": "31",
+                "text": "That is the difference for n = 0. 45 + 5 × 6 = 75 and 14 + 14 × 6 = 98. 98 − 75 = 23."
+              }
+            ],
+            "right": "23. 45 + 5 × 6 = 75 and 14 + 14 × 6 = 98. 98 − 75 = 23.",
+            "shuffle": true
+          }
+        ]
+      }
+    ]
+  }
+}

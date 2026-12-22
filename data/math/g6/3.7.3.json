@@ -1,0 +1,150 @@
+{
+  "id": "g6-3.7.3",
+  "number": "3.7.3",
+  "name": "Identify equivalent expressions II",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Simplify both sides",
+      "text": "Longer expressions can look very different and still be equivalent. Go step by step. First multiply out all parentheses; each factor belongs only to its own parentheses. Then put the terms with the same letter together, and add the numbers. Watch the minus signs. Now compare: each letter must have the same coefficient on both sides, and the constants must be equal. If a number is missing, use this: compare the terms with the letter, or the constants, and work backward. A test with a small number quickly shows expressions that are not equivalent."
+    },
+    {
+      "heading": "Example",
+      "text": "100(z + 1) + z = 101z + 100"
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which two expressions are equivalent?",
+          "answer": "12n + 5n and 17n",
+          "wrong": [
+            {
+              "option": "(2n)² and 2n²",
+              "text": "The first one is 4n². Both can be written in the same way, so they are equal for every n."
+            },
+            {
+              "option": "9(n + 12) and 9n + 12",
+              "text": "The first one is 9n + 108. Both can be written in the same way, so they are equal for every n."
+            },
+            {
+              "option": "3n + n and 3n²",
+              "text": "The first one is 4n. Both can be written in the same way, so they are equal for every n."
+            }
+          ],
+          "right": "12n + 5n and 17n. Both can be written in the same way, so they are equal for every n."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which expression is equivalent to 3(p + 5q) + 7p?",
+          "answer": "10p + 15q",
+          "wrong": [
+            {
+              "option": "10p + 27q",
+              "text": "3 × 5 = 15, not 27. First 3p + 15q + 7p, and then add the terms with p."
+            },
+            {
+              "option": "10p + 8q",
+              "text": "3 and 5 are multiplied, not added. First 3p + 15q + 7p, and then add the terms with p."
+            },
+            {
+              "option": "10p + 5q",
+              "text": "5q is multiplied by 3 too. First 3p + 15q + 7p, and then add the terms with p."
+            }
+          ],
+          "right": "10p + 15q. First 3p + 15q + 7p, and then add the terms with p."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "9(5w + ___) + 9w = 54w + 63 is true for every w. What is the missing number?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 is the coefficient of w. 63 ÷ 9 = 7."
+            },
+            {
+              "option": "6",
+              "text": "9 × 6 = 54, not 63. 63 ÷ 9 = 7."
+            },
+            {
+              "option": "8",
+              "text": "9 × 8 = 72, not 63. 63 ÷ 9 = 7."
+            }
+          ],
+          "right": "7. 63 ÷ 9 = 7.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which expression has the same value as 2(p + 3) + 2(p + 4) for every p?",
+          "answer": "4p + 14",
+          "wrong": [
+            {
+              "option": "4p + 28",
+              "text": "Each number is multiplied only by the factor in front of its own parentheses. First 2p + 6 + 2p + 8, and then add the like terms."
+            },
+            {
+              "option": "4p + 10",
+              "text": "4 is multiplied by 2 too. First 2p + 6 + 2p + 8, and then add the like terms."
+            },
+            {
+              "option": "18p",
+              "text": "A term with a letter and a number are not like terms. First 2p + 6 + 2p + 8, and then add the like terms."
+            }
+          ],
+          "right": "4p + 14. First 2p + 6 + 2p + 8, and then add the like terms."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which expression does NOT always have the same value as 10a + 4b?",
+          "answer": "14ab",
+          "wrong": [
+            {
+              "option": "7a + 4b + 3a",
+              "text": "This one is equivalent: it can be written as 10a + 4b. Terms with a and terms with b stay apart."
+            },
+            {
+              "option": "2(5a + 2b)",
+              "text": "This one is equivalent: it can be written as 10a + 4b. Terms with a and terms with b stay apart."
+            },
+            {
+              "option": "5b + 10a − b",
+              "text": "This one is equivalent: it can be written as 10a + 4b. Terms with a and terms with b stay apart."
+            }
+          ],
+          "right": "14ab. Terms with a and terms with b stay apart."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which expression is equivalent to 8(w + 3) − 6w?",
+          "answer": "2w + 24",
+          "wrong": [
+            {
+              "option": "2(w + 3)",
+              "text": "That is 2w + 6, but the number must stay 24. First 8w + 24 − 6w. Then 8w − 6w = 2w."
+            },
+            {
+              "option": "2w + 3",
+              "text": "3 is multiplied by 8 too. First 8w + 24 − 6w. Then 8w − 6w = 2w."
+            },
+            {
+              "option": "26w",
+              "text": "A term with a letter and a number are not like terms. First 8w + 24 − 6w. Then 8w − 6w = 2w."
+            }
+          ],
+          "right": "2w + 24. First 8w + 24 − 6w. Then 8w − 6w = 2w."
+        }
+      ]
+    }
+  ]
+}

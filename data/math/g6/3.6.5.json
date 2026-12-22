@@ -1,0 +1,224 @@
+{
+  "id": "g6-3.6.5",
+  "number": "3.6.5",
+  "name": "Factor variable expressions: area models",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "From the area to the sides",
+      "text": "Here the areas of the parts are known, and the sides are not. The side on the left belongs to every part, so it must be a common factor of all the areas. The greatest common factor makes the side as great as possible. Divide each area by the side: this is the length of its part. The whole length is the sum of these lengths. Then the whole area is the side times the whole length, written with parentheses. If every area has the same letter, the side can have this letter as well. Multiply again to check that all the areas are right."
+    },
+    {
+      "heading": "Example",
+      "text": "Areas 200z and 300: the side is 100, the length is 2z + 3."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Both parts have the same side. What is the greatest whole number it can be, if the lengths above have whole numbers too?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "20",
+              "text": "That does not go into both 16 and 36. The greatest common factor of 16 and 36 is 4."
+            },
+            {
+              "option": "8",
+              "text": "That does not go into both 16 and 36. The greatest common factor of 16 and 36 is 4."
+            },
+            {
+              "option": "16",
+              "text": "That does not go into both 16 and 36. The greatest common factor of 16 and 36 is 4."
+            }
+          ],
+          "right": "4. The greatest common factor of 16 and 36 is 4.",
+          "shuffle": true,
+          "pic": {
+            "kind": "amod",
+            "side": "?",
+            "tops": [
+              "",
+              ""
+            ],
+            "parts": [
+              "16y",
+              "36"
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The side and the areas are given. Which length belongs at the question mark?",
+          "answer": "12n",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "The letter n is missing. 11 × 12n = 132n."
+            },
+            {
+              "option": "13n",
+              "text": "11 × 13 = 143, not 132. 11 × 12n = 132n."
+            },
+            {
+              "option": "121n",
+              "text": "Divide the area by the side, do not subtract. 11 × 12n = 132n."
+            }
+          ],
+          "right": "12n. 11 × 12n = 132n.",
+          "pic": {
+            "kind": "amod",
+            "side": "11",
+            "tops": [
+              "",
+              "?"
+            ],
+            "parts": [
+              "55m",
+              "132n"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which product is equal to the whole area of the model?",
+          "answer": "10(3y + 12)",
+          "wrong": [
+            {
+              "option": "10(15y)",
+              "text": "The two lengths are not like terms. The lengths are 3y and 12, because 10 × 3 = 30 and 10 × 12 = 120."
+            },
+            {
+              "option": "10(3 + 12)",
+              "text": "The letter y is lost. The lengths are 3y and 12, because 10 × 3 = 30 and 10 × 12 = 120."
+            },
+            {
+              "option": "10(30y + 12)",
+              "text": "30y is an area; the length is 3y. The lengths are 3y and 12, because 10 × 3 = 30 and 10 × 12 = 120."
+            }
+          ],
+          "right": "10(3y + 12). The lengths are 3y and 12, because 10 × 3 = 30 and 10 × 12 = 120.",
+          "pic": {
+            "kind": "amod",
+            "side": "10",
+            "tops": [
+              "",
+              ""
+            ],
+            "parts": [
+              "30y",
+              "120"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The side is the greatest common factor of the two areas. Which product is the whole area?",
+          "answer": "6(4p + 9q)",
+          "wrong": [
+            {
+              "option": "6(13p)",
+              "text": "The two lengths are not like terms. 6 × 4p = 24p and 6 × 9q = 54q."
+            },
+            {
+              "option": "3(8p + 18q)",
+              "text": "The area is right, but 3 is not the greatest common factor. 6 × 4p = 24p and 6 × 9q = 54q."
+            },
+            {
+              "option": "6(4p + 54q)",
+              "text": "54q is an area, not a length. 6 × 4p = 24p and 6 × 9q = 54q."
+            }
+          ],
+          "right": "6(4p + 9q). 6 × 4p = 24p and 6 × 9q = 54q.",
+          "pic": {
+            "kind": "amod",
+            "side": "?",
+            "tops": [
+              "?",
+              "?"
+            ],
+            "parts": [
+              "24p",
+              "54q"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How long is the whole upper side of this rectangle?",
+          "answer": "4a + 7b + 8",
+          "wrong": [
+            {
+              "option": "4a + 7b + 48",
+              "text": "48 is an area; divide it by 6. The lengths are 4a, 7b and 8."
+            },
+            {
+              "option": "4a + 15b",
+              "text": "The last area has no b. The lengths are 4a, 7b and 8."
+            },
+            {
+              "option": "4a + 7b",
+              "text": "The third part is missing. The lengths are 4a, 7b and 8."
+            }
+          ],
+          "right": "4a + 7b + 8. The lengths are 4a, 7b and 8.",
+          "pic": {
+            "kind": "amod",
+            "side": "6",
+            "tops": [
+              "",
+              "",
+              ""
+            ],
+            "parts": [
+              "24a",
+              "42b",
+              "48"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The side of this model is 3m. Which product is equal to the whole area?",
+          "answer": "3m(7n + 6)",
+          "wrong": [
+            {
+              "option": "3m(7n + 6m)",
+              "text": "The letter m is already in the side. 3m × 7n = 21mn and 3m × 6 = 18m."
+            },
+            {
+              "option": "3m(7n + 18)",
+              "text": "18m must be divided by 3 too. 3m × 7n = 21mn and 3m × 6 = 18m."
+            },
+            {
+              "option": "3(7n + 6)",
+              "text": "The side is 3m, not only 3. 3m × 7n = 21mn and 3m × 6 = 18m."
+            }
+          ],
+          "right": "3m(7n + 6). 3m × 7n = 21mn and 3m × 6 = 18m.",
+          "pic": {
+            "kind": "amod",
+            "side": "3m",
+            "tops": [
+              "?",
+              "?"
+            ],
+            "parts": [
+              "21mn",
+              "18m"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "g6-3.1.1",
+  "number": "3.1.1",
+  "name": "Write multiplication expressions using exponents",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Count equal factors",
+      "text": "A power is a short way to write a product of equal factors. The base is the factor, and the exponent tells how many times it is there. If the factors are mixed up, first put equal ones together and count each kind apart. A factor that is there only once needs no exponent. A fraction or a decimal as the base stands in parentheses, so that all of it is repeated. Letters work in the same way as numbers. Sometimes a factor is a power itself: then count the factors inside it too. If you make one choice after another, the numbers of choices are multiplied, so a power counts all the ways."
+    },
+    {
+      "heading": "Example",
+      "text": "z × z × 100 × z = 100z³"
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The factors are mixed up: 12 × 7 × 7 × 7 × 12 × 7. How is this written with exponents?",
+          "answer": "7⁴ × 12²",
+          "wrong": [
+            {
+              "option": "7³ × 12²",
+              "text": "Count every factor 7, the first one too. 7 is a factor 4 times, and 12 is a factor 2 times."
+            },
+            {
+              "option": "7⁴ + 12²",
+              "text": "The factors are multiplied, not added. 7 is a factor 4 times, and 12 is a factor 2 times."
+            },
+            {
+              "option": "84⁶",
+              "text": "Different bases must stay apart. 7 is a factor 4 times, and 12 is a factor 2 times."
+            }
+          ],
+          "right": "7⁴ × 12². 7 is a factor 4 times, and 12 is a factor 2 times."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which power is equal to 1/3 × 1/3 × 1/3?",
+          "answer": "(1/3)³",
+          "wrong": [
+            {
+              "option": "1³/3",
+              "text": "The whole fraction is the factor, so put it in parentheses. The factor 1/3 is there 3 times."
+            },
+            {
+              "option": "1/3 × 3",
+              "text": "That is 1/3 added 3 times. The factor 1/3 is there 3 times."
+            },
+            {
+              "option": "(1/3)⁴",
+              "text": "That is one factor too many. The factor 1/3 is there 3 times."
+            }
+          ],
+          "right": "(1/3)³. The factor 1/3 is there 3 times."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which expression is equal to 5 × b × a × b × b × b × a × a?",
+          "answer": "5a³b⁴",
+          "wrong": [
+            {
+              "option": "5a⁴b³",
+              "text": "The two exponents are switched. a is a factor 3 times, b is a factor 4 times, and 5 is there once."
+            },
+            {
+              "option": "5a³ + b⁴",
+              "text": "Everything here is multiplied, nothing is added. a is a factor 3 times, b is a factor 4 times, and 5 is there once."
+            },
+            {
+              "option": "5 × 3a × 4b",
+              "text": "A repeated factor gets an exponent, not a number in front. a is a factor 3 times, b is a factor 4 times, and 5 is there once."
+            }
+          ],
+          "right": "5a³b⁴. a is a factor 3 times, b is a factor 4 times, and 5 is there once."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Write out 4 × 5² × 3⁴. Which product do you get?",
+          "answer": "4 × 5 × 5 × 3 × 3 × 3 × 3",
+          "wrong": [
+            {
+              "option": "4 × 5 × 2 × 3 × 4",
+              "text": "An exponent is not a factor; it counts the factors. 4 is there once, 5 is there 2 times, and 3 is there 4 times."
+            },
+            {
+              "option": "4 × 4 × 5 × 5 × 3 × 3 × 3 × 3",
+              "text": "4 has no exponent, so it is there only once. 4 is there once, 5 is there 2 times, and 3 is there 4 times."
+            },
+            {
+              "option": "4 × 5 × 5 × 3 × 3 × 3",
+              "text": "One factor 3 is missing. 4 is there once, 5 is there 2 times, and 3 is there 4 times."
+            }
+          ],
+          "right": "4 × 5 × 5 × 3 × 3 × 3 × 3. 4 is there once, 5 is there 2 times, and 3 is there 4 times."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Write 5 × 125 × 125 × 25 as one power of 5.",
+          "answer": "5⁹",
+          "wrong": [
+            {
+              "option": "5⁴",
+              "text": "Some factors are powers themselves: 125 = 5³. The factors hold 1, 3, 3 and 2 times the 5, and that is 9 times."
+            },
+            {
+              "option": "5¹⁸",
+              "text": "Add the numbers of factors, do not multiply them. The factors hold 1, 3, 3 and 2 times the 5, and that is 9 times."
+            },
+            {
+              "option": "5⁸",
+              "text": "Count every factor 5 again. The factors hold 1, 3, 3 and 2 times the 5, and that is 9 times."
+            }
+          ],
+          "right": "5⁹. The factors hold 1, 3, 3 and 2 times the 5, and that is 9 times."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A lock has 4 wheels with 9 numbers each and 2 wheels with 5 shapes each. Which expression counts all the possible ways?",
+          "answer": "9⁴ × 5²",
+          "wrong": [
+            {
+              "option": "9 × 4 + 5 × 2",
+              "text": "Each place multiplies the number of ways. 9 × 9 × 9 × 9 ways for the first part, times 5 × 5 for the second part."
+            },
+            {
+              "option": "9² × 5⁴",
+              "text": "The two exponents are switched. 9 × 9 × 9 × 9 ways for the first part, times 5 × 5 for the second part."
+            },
+            {
+              "option": "(9 × 5)⁶",
+              "text": "Not every place has both kinds of choices. 9 × 9 × 9 × 9 ways for the first part, times 5 × 5 for the second part."
+            }
+          ],
+          "right": "9⁴ × 5². 9 × 9 × 9 × 9 ways for the first part, times 5 × 5 for the second part."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "g6-3.3.4",
+  "number": "3.3.4",
+  "name": "Write numerical expressions for word problems",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "One expression, whole story",
+      "text": "Read the story to the end, and then think about its steps in order. Which amounts are put together? Which are repeated, shared or taken away? Something that belongs together before it is multiplied or divided stands in parentheses. Something that is paid or taken away only once stands outside them. If the same factor is repeated again and again, use an exponent. Rows and columns of a square are a number times itself. If parentheses are already inside, use brackets around them. At the end, read your expression again and tell what each part means."
+    },
+    {
+      "heading": "Example",
+      "text": "3 people each pay 100 and 20 dollars, less 5 once: 3 × (100 + 20) − 5."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Lea buys 12 tickets for $19 each and 12 lunches for $14 each, and has a coupon for $6 off. Which expression shows how much it costs?",
+          "answer": "12 × (19 + 14) − 6",
+          "wrong": [
+            {
+              "option": "12 × 19 + 14 − 6",
+              "text": "The $14 is paid 12 times too. One person pays 19 + 14 dollars. Multiply by 12, and then subtract the coupon."
+            },
+            {
+              "option": "12 + (19 + 14) − 6",
+              "text": "The prices are paid 12 times, so multiply. One person pays 19 + 14 dollars. Multiply by 12, and then subtract the coupon."
+            },
+            {
+              "option": "12 × (19 + 14) + 6",
+              "text": "A coupon makes the price less. One person pays 19 + 14 dollars. Multiply by 12, and then subtract the coupon."
+            }
+          ],
+          "right": "12 × (19 + 14) − 6. One person pays 19 + 14 dollars. Multiply by 12, and then subtract the coupon."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sam has 6 packs of 20 stickers and 36 single stickers, and shares all of them equally among 6 children. Which expression shows how many go to each one?",
+          "answer": "(6 × 20 + 36) ÷ 6",
+          "wrong": [
+            {
+              "option": "6 × 20 + 36 ÷ 6",
+              "text": "Everything is shared, not only the 36. First everything together: 6 × 20 + 36. Then divide by 6."
+            },
+            {
+              "option": "6 × (20 + 36) ÷ 6",
+              "text": "The 36 are there once, not 6 times. First everything together: 6 × 20 + 36. Then divide by 6."
+            },
+            {
+              "option": "(6 × 20 + 36) × 6",
+              "text": "Sharing equally is dividing. First everything together: 6 × 20 + 36. Then divide by 6."
+            }
+          ],
+          "right": "(6 × 20 + 36) ÷ 6. First everything together: 6 × 20 + 36. Then divide by 6."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A square field has 9 rows of 9 plants. A square part with 3 rows of 3 plants is picked, and then 5 new plants are added. Which expression is the number of plants now?",
+          "answer": "9² − 3² + 5",
+          "wrong": [
+            {
+              "option": "(9 − 3)² + 5",
+              "text": "Subtract the squares, not the sides. All plants are 9 × 9. 3 × 3 are picked, and 5 come back."
+            },
+            {
+              "option": "9² − (3² + 5)",
+              "text": "The new plants are added, not taken away. All plants are 9 × 9. 3 × 3 are picked, and 5 come back."
+            },
+            {
+              "option": "9² − 3 + 5",
+              "text": "3 rows of 3 plants are picked. All plants are 9 × 9. 3 × 3 are picked, and 5 come back."
+            }
+          ],
+          "right": "9² − 3² + 5. All plants are 9 × 9. 3 × 3 are picked, and 5 come back."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "4 people start a chain letter. In every round, each new letter leads to 6 new letters. In round 3, 5 letters get lost. Which expression is the number that is left?",
+          "answer": "4 × 6³ − 5",
+          "wrong": [
+            {
+              "option": "4 × 6 × 3 − 5",
+              "text": "Each step multiplies by 6 again, so use an exponent. 6 is a factor 3 times, starting from 4. Then subtract 5."
+            },
+            {
+              "option": "4 + 6³ − 5",
+              "text": "Each of the 4 grows, so multiply. 6 is a factor 3 times, starting from 4. Then subtract 5."
+            },
+            {
+              "option": "(4 × 6)³ − 5",
+              "text": "The 4 is there only at the start. 6 is a factor 3 times, starting from 4. Then subtract 5."
+            }
+          ],
+          "right": "4 × 6³ − 5. 6 is a factor 3 times, starting from 4. Then subtract 5."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A shop makes 33 candles a day and sells 16 of them. After 4 days it gets 22 more candles. All of them are packed into 2 equal crates. Which expression gives the amount in one of them?",
+          "answer": "[(33 − 16) × 4 + 22] ÷ 2",
+          "wrong": [
+            {
+              "option": "(33 − 16) × 4 + 22 ÷ 2",
+              "text": "Everything is divided by 2, not only the 22. Each time 33 − 16 stay. Take that 4 times, add 22, and divide by 2."
+            },
+            {
+              "option": "[(33 − 16) × (4 + 22)] ÷ 2",
+              "text": "The 22 are added once. Each time 33 − 16 stay. Take that 4 times, add 22, and divide by 2."
+            },
+            {
+              "option": "[(33 + 16) × 4 + 22] ÷ 2",
+              "text": "The 16 are gone, so subtract them. Each time 33 − 16 stay. Take that 4 times, add 22, and divide by 2."
+            }
+          ],
+          "right": "[(33 − 16) × 4 + 22] ÷ 2. Each time 33 − 16 stay. Take that 4 times, add 22, and divide by 2."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A school orders 31 shirts. The first 24 cost $7 each, and every other one costs $4. Sending them costs $29. Which expression gives the total cost in dollars?",
+          "answer": "24 × 7 + (31 − 24) × 4 + 29",
+          "wrong": [
+            {
+              "option": "24 × 7 + 31 × 4 + 29",
+              "text": "24 of the 31 shirts already have the first price. 24 shirts cost $7 each, the other 31 − 24 cost $4 each, and sending is paid once."
+            },
+            {
+              "option": "31 × (7 + 4) + 29",
+              "text": "No shirt has both prices. 24 shirts cost $7 each, the other 31 − 24 cost $4 each, and sending is paid once."
+            },
+            {
+              "option": "24 × 4 + (31 − 24) × 7 + 29",
+              "text": "The two prices are switched. 24 shirts cost $7 each, the other 31 − 24 cost $4 each, and sending is paid once."
+            }
+          ],
+          "right": "24 × 7 + (31 − 24) × 4 + 29. 24 shirts cost $7 each, the other 31 − 24 cost $4 each, and sending is paid once."
+        }
+      ]
+    }
+  ]
+}
