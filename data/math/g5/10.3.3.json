@@ -1,0 +1,342 @@
+{
+  "id": "g5-10.3.3",
+  "number": "10.3.3",
+  "name": "Interpret frequency tables: multi-step problems",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two or more steps",
+      "text": "Plan before you calculate. For all the things in a table, multiply each number by its frequency, then add the products. Never add the top row alone: it shows each number only once. For a fraction, the denominator is the sum of all the frequencies. For equal shares, divide all the things by the sum of the frequencies; the answer can be a mixed number. If a frequency is missing and you know how many things there are, find how many are missing first, then divide by the number above it. \"At least\" and \"at most\" count the number itself."
+    },
+    {
+      "heading": "Example",
+      "text": "13 with frequency 20 and 16 with frequency 10: 260 and 160 make 420 things in 30 groups, so 14 each."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The frequency table shows the photos on each page. How many pages have fewer than 4 photos?",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "That is only the pages with exactly 4. 2, 3 fit: 8 + 8 = 16 pages."
+            },
+            {
+              "option": "15",
+              "text": "That is 1 too little. 2, 3 fit: 8 + 8 = 16 pages."
+            },
+            {
+              "option": "14",
+              "text": "That is 2 too little. 2, 3 fit: 8 + 8 = 16 pages."
+            }
+          ],
+          "right": "16. 2, 3 fit: 8 + 8 = 16 pages.",
+          "shuffle": true,
+          "pic": {
+            "kind": "freq",
+            "head": [
+              "Photos",
+              "Frequency"
+            ],
+            "rows": [
+              [
+                "2",
+                8
+              ],
+              [
+                "3",
+                8
+              ],
+              [
+                "4",
+                10
+              ],
+              [
+                "5",
+                5
+              ],
+              [
+                "6",
+                8
+              ],
+              [
+                "7",
+                11
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The frequency table shows the photos on each page. How many photos are on all the pages with 7 or 11 photos together?",
+          "answer": "134",
+          "wrong": [
+            {
+              "option": "252",
+              "text": "Multiply each number by its own frequency, then add. 5 × 7 = 35 and 9 × 11 = 99. 35 + 99 = 134."
+            },
+            {
+              "option": "154",
+              "text": "Not all of them have 11. 5 × 7 = 35 and 9 × 11 = 99. 35 + 99 = 134."
+            },
+            {
+              "option": "135",
+              "text": "That is 1 too much. 5 × 7 = 35 and 9 × 11 = 99. 35 + 99 = 134."
+            }
+          ],
+          "right": "134. 5 × 7 = 35 and 9 × 11 = 99. 35 + 99 = 134.",
+          "shuffle": true,
+          "pic": {
+            "kind": "freq",
+            "head": [
+              "Photos",
+              "Frequency"
+            ],
+            "rows": [
+              [
+                "6",
+                12
+              ],
+              [
+                "7",
+                5
+              ],
+              [
+                "8",
+                10
+              ],
+              [
+                "9",
+                11
+              ],
+              [
+                "10",
+                5
+              ],
+              [
+                "11",
+                9
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The frequency table shows the books in each box. How many books are in all the boxes together?",
+          "answer": "282",
+          "wrong": [
+            {
+              "option": "34",
+              "text": "That is the number of boxes, not of books. 5 × 6 + 4 × 7 + 12 × 8 + 2 × 9 + 11 × 10 = 282."
+            },
+            {
+              "option": "292",
+              "text": "That is one box too many. 5 × 6 + 4 × 7 + 12 × 8 + 2 × 9 + 11 × 10 = 282."
+            },
+            {
+              "option": "316",
+              "text": "That is one too many in each box. 5 × 6 + 4 × 7 + 12 × 8 + 2 × 9 + 11 × 10 = 282."
+            }
+          ],
+          "right": "282. 5 × 6 + 4 × 7 + 12 × 8 + 2 × 9 + 11 × 10 = 282.",
+          "shuffle": true,
+          "pic": {
+            "kind": "freq",
+            "head": [
+              "Books",
+              "Frequency"
+            ],
+            "rows": [
+              [
+                "6",
+                5
+              ],
+              [
+                "7",
+                4
+              ],
+              [
+                "8",
+                12
+              ],
+              [
+                "9",
+                2
+              ],
+              [
+                "10",
+                11
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The frequency table shows the eggs in each nest. How many more eggs are in all the nests with 2 eggs together than in all the nests with 1 egg together?",
+          "answer": "13",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "That compares one nest of each kind. 10 × 2 = 20 and 7 × 1 = 7. 20 − 7 = 13."
+            },
+            {
+              "option": "3",
+              "text": "That compares the numbers of nests. 10 × 2 = 20 and 7 × 1 = 7. 20 − 7 = 13."
+            },
+            {
+              "option": "7",
+              "text": "That is the second total only. 10 × 2 = 20 and 7 × 1 = 7. 20 − 7 = 13."
+            }
+          ],
+          "right": "13. 10 × 2 = 20 and 7 × 1 = 7. 20 − 7 = 13.",
+          "shuffle": true,
+          "pic": {
+            "kind": "freq",
+            "head": [
+              "Eggs",
+              "Frequency"
+            ],
+            "rows": [
+              [
+                "1",
+                7
+              ],
+              [
+                "2",
+                10
+              ],
+              [
+                "3",
+                5
+              ],
+              [
+                "4",
+                3
+              ],
+              [
+                "5",
+                10
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The frequency table shows the books in each box. Each book costs $3. How many dollars do all the books in the boxes with more than 4 books cost together?",
+          "answer": "144",
+          "wrong": [
+            {
+              "option": "27",
+              "text": "That pays for boxes, not for books. 6 × 5 + 3 × 6 = 48 books, and 48 × 3 = 144."
+            },
+            {
+              "option": "48",
+              "text": "That is the number of books, not the dollars. 6 × 5 + 3 × 6 = 48 books, and 48 × 3 = 144."
+            },
+            {
+              "option": "143",
+              "text": "That is 1 too little. 6 × 5 + 3 × 6 = 48 books, and 48 × 3 = 144."
+            }
+          ],
+          "right": "144. 6 × 5 + 3 × 6 = 48 books, and 48 × 3 = 144.",
+          "shuffle": true,
+          "pic": {
+            "kind": "freq",
+            "head": [
+              "Books",
+              "Frequency"
+            ],
+            "rows": [
+              [
+                "1",
+                2
+              ],
+              [
+                "2",
+                7
+              ],
+              [
+                "3",
+                9
+              ],
+              [
+                "4",
+                9
+              ],
+              [
+                "5",
+                6
+              ],
+              [
+                "6",
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The frequency table shows the photos on each page. There are 88 photos on all the pages together. Which frequency is missing?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "That is how many photos are missing; divide by 3. The other pages have 73 photos. 88 − 73 = 15, and 15 ÷ 3 = 5."
+            },
+            {
+              "option": "69",
+              "text": "That subtracts the numbers of pages, not of photos. The other pages have 73 photos. 88 − 73 = 15, and 15 ÷ 3 = 5."
+            },
+            {
+              "option": "3",
+              "text": "That is the number of photos, not the frequency. The other pages have 73 photos. 88 − 73 = 15, and 15 ÷ 3 = 5."
+            }
+          ],
+          "right": "5. The other pages have 73 photos. 88 − 73 = 15, and 15 ÷ 3 = 5.",
+          "shuffle": true,
+          "pic": {
+            "kind": "freq",
+            "head": [
+              "Photos",
+              "Frequency"
+            ],
+            "rows": [
+              [
+                "1",
+                2
+              ],
+              [
+                "2",
+                3
+              ],
+              [
+                "3",
+                5
+              ],
+              [
+                "4",
+                5
+              ],
+              [
+                "5",
+                9
+              ]
+            ],
+            "ask": 2
+          }
+        }
+      ]
+    }
+  ]
+}

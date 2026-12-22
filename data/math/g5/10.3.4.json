@@ -1,0 +1,255 @@
+{
+  "id": "g5-10.3.4",
+  "number": "10.3.4",
+  "name": "Create frequency tables",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "From a list to a table",
+      "text": "Write every number of the list once in the top row, in order. Go through the list and make a tally mark for each number; cross it out in the list. Then count the marks: that is the frequency. Check: the frequencies together are as many as the numbers in the list. If one is missing or wrong, the sum shows it. When there are many different numbers, use groups such as 70–79 and 80–89. The first and the last number both belong to the group: 70 and 79 are in 70–79, but 80 is in the next group."
+    },
+    {
+      "heading": "Example",
+      "text": "The list 71, 79, 80, 70, 84: the group 70–79 has 3 numbers, and 80–89 has 2."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "These are the numbers of muffins on each tray: 11, 9, 9, 11, 11, 10, 11, 10, 9, 11, 10, 8. Which frequency goes under 8 in a frequency table?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "That is the number itself, not how often it comes. 8 is in the list 1 time."
+            },
+            {
+              "option": "3",
+              "text": "That is the frequency of 9. 8 is in the list 1 time."
+            },
+            {
+              "option": "12",
+              "text": "That counts the whole list. 8 is in the list 1 time."
+            }
+          ],
+          "right": "1. 8 is in the list 1 time.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "These are the numbers of photos on each page: 10, 7, 8, 9, 10, 7, 8, 7, 7, 10, 10, 10, 7. A frequency table has the columns 7, 8, 9 and 10. Which frequencies go under them, in this order?",
+          "answer": "5, 2, 1, 5",
+          "wrong": [
+            {
+              "option": "5, 1, 2, 5",
+              "text": "The frequencies are in the opposite order. Count each number in the list. The frequencies add up to 13, as many as the list has numbers."
+            },
+            {
+              "option": "5, 3, 1, 5",
+              "text": "8 was counted once too often. Count each number in the list. The frequencies add up to 13, as many as the list has numbers."
+            },
+            {
+              "option": "5, 2, 1, 6",
+              "text": "10 was counted once too often. Count each number in the list. The frequencies add up to 13, as many as the list has numbers."
+            }
+          ],
+          "right": "5, 2, 1, 5. Count each number in the list. The frequencies add up to 13, as many as the list has numbers."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "These are the numbers of eggs in each nest: 10, 12, 10, 11, 10, 10, 13, 13, 10, 11, 13, 13. One frequency in the table is wrong. Under which number of eggs is it?",
+          "answer": "13",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "11 is in the list 2 times, as the table says. 13 is in the list 4 times, but the table says 3."
+            },
+            {
+              "option": "10",
+              "text": "10 is in the list 5 times, as the table says. 13 is in the list 4 times, but the table says 3."
+            },
+            {
+              "option": "12",
+              "text": "12 is in the list 1 time, as the table says. 13 is in the list 4 times, but the table says 3."
+            }
+          ],
+          "right": "13. 13 is in the list 4 times, but the table says 3.",
+          "shuffle": true,
+          "pic": {
+            "kind": "freq",
+            "head": [
+              "Eggs",
+              "Frequency"
+            ],
+            "rows": [
+              [
+                "10",
+                5
+              ],
+              [
+                "11",
+                2
+              ],
+              [
+                "12",
+                1
+              ],
+              [
+                "13",
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "These are the numbers of muffins on each tray: 9, 11, 12, 9, 10, 11, 9, 10, 12, 9, 10, 10, 10. The table is not finished: one number of the list is not counted yet. Which number is it?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "Every 10 of the list is in the table. 9 is in the list 4 times, but the table says 3."
+            },
+            {
+              "option": "11",
+              "text": "Every 11 of the list is in the table. 9 is in the list 4 times, but the table says 3."
+            },
+            {
+              "option": "12",
+              "text": "Every 12 of the list is in the table. 9 is in the list 4 times, but the table says 3."
+            }
+          ],
+          "right": "9. 9 is in the list 4 times, but the table says 3.",
+          "shuffle": true,
+          "pic": {
+            "kind": "freq",
+            "head": [
+              "Muffins",
+              "Frequency"
+            ],
+            "rows": [
+              [
+                "9",
+                3
+              ],
+              [
+                "10",
+                5
+              ],
+              [
+                "11",
+                2
+              ],
+              [
+                "12",
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "These are the points of a basketball team in its games: 39, 19, 40, 30, 12, 34, 30, 17, 49, 27, 24. The frequency table puts them into groups. Which frequency is missing?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "30 belongs to the group 30–39 too. The group 30–39 has 30, 30, 34, 39: 4 numbers."
+            },
+            {
+              "option": "5",
+              "text": "40 belongs to the next group. The group 30–39 has 30, 30, 34, 39: 4 numbers."
+            },
+            {
+              "option": "3",
+              "text": "39 belongs to the group 30–39 too. The group 30–39 has 30, 30, 34, 39: 4 numbers."
+            }
+          ],
+          "right": "4. The group 30–39 has 30, 30, 34, 39: 4 numbers.",
+          "shuffle": true,
+          "pic": {
+            "kind": "freq",
+            "head": [
+              "Points",
+              "Frequency"
+            ],
+            "rows": [
+              [
+                "10–19",
+                3
+              ],
+              [
+                "20–29",
+                2
+              ],
+              [
+                "30–39",
+                4
+              ],
+              [
+                "40–49",
+                2
+              ]
+            ],
+            "ask": 2
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The frequency table shows the points of a basketball team in its games. Then 4 more numbers come: 35, 47, 30, 29. What is the new frequency of the group 20–29?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "The new numbers must be counted too. 1 of the new numbers is from 20 to 29: 5 + 1 = 6."
+            },
+            {
+              "option": "1",
+              "text": "That counts only the new numbers. 1 of the new numbers is from 20 to 29: 5 + 1 = 6."
+            },
+            {
+              "option": "4",
+              "text": "That is 2 too little. 1 of the new numbers is from 20 to 29: 5 + 1 = 6."
+            }
+          ],
+          "right": "6. 1 of the new numbers is from 20 to 29: 5 + 1 = 6.",
+          "shuffle": true,
+          "pic": {
+            "kind": "freq",
+            "head": [
+              "Points",
+              "Frequency"
+            ],
+            "rows": [
+              [
+                "20–29",
+                5
+              ],
+              [
+                "30–39",
+                3
+              ],
+              [
+                "40–49",
+                4
+              ],
+              [
+                "50–59",
+                4
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

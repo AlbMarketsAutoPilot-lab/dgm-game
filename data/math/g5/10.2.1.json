@@ -1,0 +1,415 @@
+{
+  "id": "g5-10.2.1",
+  "number": "10.2.1",
+  "name": "Create line plots with fractions",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "One X for each measurement",
+      "text": "First choose the marks. Every measurement must be on a mark: for fifths and halves, use tenths, because 10 is the least common multiple of 5 and 2. Then put one X over its mark for each measurement. Equal fractions share a mark: 8/10 and 4/5 are the same place. Sometimes you must calculate first, for example subtract what was taken away or divide a total into equal parts. At the end, check: there are as many X's as measurements, and each mark has as many X's as the list says. If one X is missing and you know the total, add the X's you see and subtract."
+    },
+    {
+      "heading": "Example",
+      "text": "The list 2/5, 7/10, 4/10 needs a mark every 1/10. Two X's go over 2/5 and one over 7/10."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Tao measures 8 pieces of ribbon, in meters: 1/6, 2/6, 1 2/6, 1/6, 1/3, 1 1/6, 5/6, 1/6. In a line plot with a mark every 1/6 meter, how many X's go over 1/3?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "2/6 is the same amount as 1/3. 1/3 and 2/6 are equal, so the list has this amount 2 times."
+            },
+            {
+              "option": "0",
+              "text": "That is 2 too few. 1/3 and 2/6 are equal, so the list has this amount 2 times."
+            },
+            {
+              "option": "8",
+              "text": "That is the whole list. 1/3 and 2/6 are equal, so the list has this amount 2 times."
+            }
+          ],
+          "right": "2. 1/3 and 2/6 are equal, so the list has this amount 2 times.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The line plot shows the liters of paint in each can. Which list of measurements does it show?",
+          "answer": "5/8, 1/8, 1/8, 1",
+          "wrong": [
+            {
+              "option": "1/8, 1/8, 1, 1/2",
+              "text": "This list has 1/2 once too often and 5/8 once too few. There are 2 X's over 1/8 and 1 X over 5/8 and 1."
+            },
+            {
+              "option": "1/8, 1/8, 1, 1",
+              "text": "This list has 1 once too often and 5/8 once too few. There are 2 X's over 1/8 and 1 X over 5/8 and 1."
+            },
+            {
+              "option": "3/4, 1/8, 1, 1/8",
+              "text": "This list has 3/4 once too often and 5/8 once too few. There are 2 X's over 1/8 and 1 X over 5/8 and 1."
+            }
+          ],
+          "right": "5/8, 1/8, 1/8, 1. There are 2 X's over 1/8 and 1 X over 5/8 and 1.",
+          "pic": {
+            "kind": "flplot",
+            "q": 8,
+            "from": 0,
+            "to": 8,
+            "xs": [
+              0,
+              2,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            "w": "liters",
+            "of": "amounts",
+            "flat": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai measures 6 pieces of ribbon, in meters: 1 1/4, 1/4, 3/4, 5/6, 1/6, 5/6. The line plot starts at 0, every measurement must be on a mark, and the marks are as far apart as possible. How far apart are they, in meters?",
+          "answer": "1/12",
+          "wrong": [
+            {
+              "option": "1/6",
+              "text": "1 1/4 would fall between two marks. 12 is the least common multiple of the denominators, so every measurement is a number of parts of 1/12."
+            },
+            {
+              "option": "1/4",
+              "text": "5/6 would fall between two marks. 12 is the least common multiple of the denominators, so every measurement is a number of parts of 1/12."
+            },
+            {
+              "option": "1/24",
+              "text": "Every measurement fits, but the marks can be farther apart. 12 is the least common multiple of the denominators, so every measurement is a number of parts of 1/12."
+            }
+          ],
+          "right": "1/12. 12 is the least common multiple of the denominators, so every measurement is a number of parts of 1/12."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "On a line plot, there is a mark every 1/6 liter. 9 liters of juice are divided equally into 6 jugs. Over which mark do the 6 X's for these jugs go?",
+          "answer": "1 1/2",
+          "wrong": [
+            {
+              "option": "2/3",
+              "text": "That is 6 ÷ 9: the numbers are swapped. 9 ÷ 6 = 1 1/2, the same for each jug."
+            },
+            {
+              "option": "1/6",
+              "text": "That is the share of 1 liter, not of 9. 9 ÷ 6 = 1 1/2, the same for each jug."
+            },
+            {
+              "option": "9",
+              "text": "That is the amount of all of them together. 9 ÷ 6 = 1 1/2, the same for each jug."
+            }
+          ],
+          "right": "1 1/2. 9 ÷ 6 = 1 1/2, the same for each jug."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana measures 8 jugs of juice, in liters: 1 1/4, 1 3/4, 1 1/2, 1 1/4, 1 1/2, 1 3/4, 1 5/8, 1 1/4. One X is over the wrong mark. Over which mark should it be?",
+          "answer": "1 1/2",
+          "wrong": [
+            {
+              "option": "1 5/8",
+              "text": "The wrong X is there now; it must move. The list has 1 1/2 2 times, but the line plot shows 1 X there."
+            },
+            {
+              "option": "1 3/4",
+              "text": "1 3/4 already has all its X's. The list has 1 1/2 2 times, but the line plot shows 1 X there."
+            },
+            {
+              "option": "1 1/4",
+              "text": "1 1/4 already has all its X's. The list has 1 1/2 2 times, but the line plot shows 1 X there."
+            }
+          ],
+          "right": "1 1/2. The list has 1 1/2 2 times, but the line plot shows 1 X there.",
+          "pic": {
+            "kind": "flplot",
+            "q": 8,
+            "from": 8,
+            "to": 16,
+            "xs": [
+              0,
+              0,
+              3,
+              0,
+              1,
+              2,
+              2,
+              0,
+              0
+            ],
+            "w": "liters",
+            "of": "amounts",
+            "flat": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The line plot shows the liters of juice in each jug. One X is missing. All 6 jugs together have 10 5/6 liters. Over which mark does the last X go?",
+          "answer": "2 1/3",
+          "wrong": [
+            {
+              "option": "8 1/2",
+              "text": "That is the total of the X's you see. The X's you see make 1 1/6 + 2 × 1 1/2 + 2 × 2 1/6 = 8 1/2. 10 5/6 − 8 1/2 = 2 1/3."
+            },
+            {
+              "option": "6",
+              "text": "That adds each mark only once; add every X. The X's you see make 1 1/6 + 2 × 1 1/2 + 2 × 2 1/6 = 8 1/2. 10 5/6 − 8 1/2 = 2 1/3."
+            },
+            {
+              "option": "3 1/2",
+              "text": "That leaves out one X. The X's you see make 1 1/6 + 2 × 1 1/2 + 2 × 2 1/6 = 8 1/2. 10 5/6 − 8 1/2 = 2 1/3."
+            }
+          ],
+          "right": "2 1/3. The X's you see make 1 1/6 + 2 × 1 1/2 + 2 × 2 1/6 = 8 1/2. 10 5/6 − 8 1/2 = 2 1/3.",
+          "pic": {
+            "kind": "flplot",
+            "q": 6,
+            "from": 6,
+            "to": 14,
+            "xs": [
+              0,
+              1,
+              0,
+              2,
+              0,
+              0,
+              0,
+              2,
+              0
+            ],
+            "w": "liters",
+            "of": "amounts",
+            "flat": true
+          }
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "One X for each measurement",
+        "text": "First choose the marks. Every measurement must be on a mark: for fifths and halves, use tenths, because 10 is the least common multiple of 5 and 2. Then put one X over its mark for each measurement. Equal fractions share a mark: 8/10 and 4/5 are the same place. Sometimes you must calculate first, for example subtract what was taken away or divide a total into equal parts. At the end, check: there are as many X's as measurements, and each mark has as many X's as the list says. If one X is missing and you know the total, add the X's you see and subtract."
+      },
+      {
+        "heading": "Example",
+        "text": "The list 2/5, 7/10, 4/10 needs a mark every 1/10. Two X's go over 2/5 and one over 7/10."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Sam measures 7 pieces of wire, in yards: 1/6, 2/6, 1/6, 1, 5/6, 1/3, 1/3. In a line plot with a mark every 1/6 yard, how many X's go over 1/3?",
+            "answer": "3",
+            "wrong": [
+              {
+                "option": "2",
+                "text": "2/6 is the same amount as 1/3. 1/3 and 2/6 are equal, so the list has this amount 3 times."
+              },
+              {
+                "option": "1",
+                "text": "That is 2 too little. 1/3 and 2/6 are equal, so the list has this amount 3 times."
+              },
+              {
+                "option": "7",
+                "text": "That is the whole list. 1/3 and 2/6 are equal, so the list has this amount 3 times."
+              }
+            ],
+            "right": "3. 1/3 and 2/6 are equal, so the list has this amount 3 times.",
+            "shuffle": true
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The line plot shows the quarts of juice in each jug. Which list of measurements does it show?",
+            "answer": "2 3/4, 2 7/8, 2 1/4, 2 1/4",
+            "wrong": [
+              {
+                "option": "2 7/8, 2 7/8, 2 1/4, 2 3/4",
+                "text": "This list has 2 7/8 once too often and 2 1/4 once too few. There are 2 X's over 2 1/4 and 1 X over 2 3/4 and 2 7/8."
+              },
+              {
+                "option": "2 1/4, 2 1/4, 2 7/8, 2 1/4",
+                "text": "This list has 2 1/4 once too often and 2 3/4 once too few. There are 2 X's over 2 1/4 and 1 X over 2 3/4 and 2 7/8."
+              },
+              {
+                "option": "2 3/4, 2 1/2, 2 7/8, 2 1/4",
+                "text": "This list has 2 1/2 once too often and 2 1/4 once too few. There are 2 X's over 2 1/4 and 1 X over 2 3/4 and 2 7/8."
+              }
+            ],
+            "right": "2 3/4, 2 7/8, 2 1/4, 2 1/4. There are 2 X's over 2 1/4 and 1 X over 2 3/4 and 2 7/8.",
+            "pic": {
+              "kind": "flplot",
+              "q": 8,
+              "from": 16,
+              "to": 24,
+              "xs": [
+                0,
+                0,
+                2,
+                0,
+                0,
+                0,
+                1,
+                1,
+                0
+              ],
+              "w": "quarts",
+              "of": "amounts",
+              "flat": true
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Sam measures 6 pieces of ribbon, in yards: 3/4, 1/6, 1 5/6, 3/4, 1 1/4, 1 5/6. The line plot starts at 0, every measurement must be on a mark, and the marks are as far apart as possible. How far apart are they, in yards?",
+            "answer": "1/12",
+            "wrong": [
+              {
+                "option": "1/6",
+                "text": "3/4 would fall between two marks. 12 is the least common multiple of the denominators, so every measurement is a number of parts of 1/12."
+              },
+              {
+                "option": "1/4",
+                "text": "1/6 would fall between two marks. 12 is the least common multiple of the denominators, so every measurement is a number of parts of 1/12."
+              },
+              {
+                "option": "1/24",
+                "text": "Every measurement fits, but the marks can be farther apart. 12 is the least common multiple of the denominators, so every measurement is a number of parts of 1/12."
+              }
+            ],
+            "right": "1/12. 12 is the least common multiple of the denominators, so every measurement is a number of parts of 1/12."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "On a line plot, there is a mark every 1/8 yard. 7 yards of ribbon are divided equally into 8 pieces. Over which mark do the 8 X's for these pieces go?",
+            "answer": "7/8",
+            "wrong": [
+              {
+                "option": "1 1/7",
+                "text": "That is 8 ÷ 7: the numbers are swapped. 7 ÷ 8 = 7/8, the same for each piece."
+              },
+              {
+                "option": "1/8",
+                "text": "That is the share of 1 yard, not of 7. 7 ÷ 8 = 7/8, the same for each piece."
+              },
+              {
+                "option": "7",
+                "text": "That is the amount of all of them together. 7 ÷ 8 = 7/8, the same for each piece."
+              }
+            ],
+            "right": "7/8. 7 ÷ 8 = 7/8, the same for each piece."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Tao measures 8 pieces of ribbon, in yards: 1, 3/8, 3/8, 3/4, 3/8, 5/8, 1/2, 3/4. One X is over the wrong mark. Over which mark should it be?",
+            "answer": "5/8",
+            "wrong": [
+              {
+                "option": "3/8",
+                "text": "The wrong X is there now; it must move. The list has 5/8 once, but the line plot shows no X there."
+              },
+              {
+                "option": "3/4",
+                "text": "3/4 already has all its X's. The list has 5/8 once, but the line plot shows no X there."
+              },
+              {
+                "option": "1/2",
+                "text": "1/2 already has all its X's. The list has 5/8 once, but the line plot shows no X there."
+              }
+            ],
+            "right": "5/8. The list has 5/8 once, but the line plot shows no X there.",
+            "pic": {
+              "kind": "flplot",
+              "q": 8,
+              "from": 0,
+              "to": 8,
+              "xs": [
+                0,
+                0,
+                0,
+                4,
+                1,
+                0,
+                2,
+                0,
+                1
+              ],
+              "w": "yards",
+              "of": "amounts",
+              "flat": true
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The line plot shows the yards of ribbon in each piece. One X is missing. All 6 pieces together have 3 2/3 yards. Over which mark does the last X go?",
+            "answer": "1 1/6",
+            "wrong": [
+              {
+                "option": "2 1/2",
+                "text": "That is the total of the X's you see. The X's you see make 2 × 1/6 + 1/3 + 1/2 + 1 1/3 = 2 1/2. 3 2/3 − 2 1/2 = 1 1/6."
+              },
+              {
+                "option": "1 1/3",
+                "text": "That adds each mark only once; add every X. The X's you see make 2 × 1/6 + 1/3 + 1/2 + 1 1/3 = 2 1/2. 3 2/3 − 2 1/2 = 1 1/6."
+              },
+              {
+                "option": "1",
+                "text": "That is one mark too far to the left. The X's you see make 2 × 1/6 + 1/3 + 1/2 + 1 1/3 = 2 1/2. 3 2/3 − 2 1/2 = 1 1/6."
+              }
+            ],
+            "right": "1 1/6. The X's you see make 2 × 1/6 + 1/3 + 1/2 + 1 1/3 = 2 1/2. 3 2/3 − 2 1/2 = 1 1/6.",
+            "pic": {
+              "kind": "flplot",
+              "q": 6,
+              "from": 0,
+              "to": 8,
+              "xs": [
+                0,
+                2,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "w": "yards",
+              "of": "amounts",
+              "flat": true
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

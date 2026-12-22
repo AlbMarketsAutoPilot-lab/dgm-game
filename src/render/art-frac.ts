@@ -106,16 +106,17 @@ export function flines(ls: FLine[]): string {
 
 /** A line plot of lengths from `from` to `to` (counted in halves or fourths: q = 2 or 4), xs[i] X's over the length
  * from + i; `miss`: that length's X's rubbed out and a red question mark over it. */
-export function flplot(q: number, from: number, to: number, xs: number[], miss?: number, unit: "in" | "cm" = "in", w?: string, of = "lengths"): string {
+export function flplot(q: number, from: number, to: number, xs: number[], miss?: number, unit: "in" | "cm" = "in", w?: string, of = "lengths", flat = false): string {
+  // flat (Grade 5 Topic 10): low, with greater numbers and the unit beside the arrow, for questions with more text
   const word = w ?? (unit === "in" ? "inches" : "centimeters");
-  const span = to - from, u = q === 2 ? 52 : q === 8 ? 44 : 46, x0 = 30, top = Math.max(3, ...xs), step = 18, y = 10 + top * step + 10, H = y + (w ? 64 : 48), xe = x0 + span * u + 22, W = xe + (w ? 12 : unit === "in" ? 70 : 118);
+  const span = to - from, u = q === 2 ? 52 : q === 8 ? 44 : 46, x0 = 30, top = Math.max(flat ? 2 : 3, ...xs), step = flat ? 15 : 18, y = (flat ? 5 : 10) + top * step + (flat ? 7 : 10), H = y + (flat ? (q === 1 ? 33 : 46) : w ? 64 : 48), xe = x0 + span * u + 22, W = xe + (flat ? word.length * 9.5 + 14 : w ? 12 : unit === "in" ? 70 : 118);
   const x = (t: number) => x0 + (t - from) * u;
-  let s = card(W, H) + `<path d="M12 ${y}H${xe}M20 ${y - 6}l-8 6l8 6M${xe - 8} ${y - 6}l8 6l-8 6" fill="none" ${S2}/>` + (w ? txt(xe, y + 56, word, 17, INK, "end") : txt(xe + 6, y + 30, word, 18, INK, "start"));
+  let s = card(W, H) + `<path d="M12 ${y}H${xe}M20 ${y - 6}l-8 6l8 6M${xe - 8} ${y - 6}l8 6l-8 6" fill="none" ${S2}/>` + (flat ? txt(xe + 5, y + 6, word, 18, INK, "start") : w ? txt(xe, y + 56, word, 17, INK, "end") : txt(xe + 6, y + 30, word, 18, INK, "start"));
   for (let t = from; t <= to; t++) {
-    s += `<path d="M${x(t)} ${y - 7}V${y + 7}" stroke="${INK}" stroke-width="2"/>` + mixed(x(t), y + 24, t, q, 13);
+    s += `<path d="M${x(t)} ${y - 7}V${y + 7}" stroke="${INK}" stroke-width="2"/>` + mixed(x(t), y + (flat ? (q === 1 ? 18 : 25) : 24), t, q, flat ? 16 : 13);
     if (t === miss) { s += ask(x(t), y - 24); continue; }
     for (let j = 0; j < (xs[t - from] ?? 0); j++) {
-      const cy = y - 17 - j * step, r = 6.5;
+      const cy = y - (flat ? 14 : 17) - j * step, r = flat ? 5.5 : 6.5;
       s += `<path d="M${x(t) - r} ${cy - r}L${x(t) + r} ${cy + r}M${x(t) + r} ${cy - r}L${x(t) - r} ${cy + r}" stroke="#2f5a9e" stroke-width="3.4" stroke-linecap="round"/>`;
     }
   }

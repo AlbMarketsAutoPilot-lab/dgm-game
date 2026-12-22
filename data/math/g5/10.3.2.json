@@ -1,0 +1,339 @@
+{
+  "id": "g5-10.3.2",
+  "number": "10.3.2",
+  "name": "Interpret frequency tables: one-step problems",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "What is a frequency?",
+      "text": "A frequency table has two rows. The first row shows a number, and the row under it shows its frequency: how many times this number comes. If 14 is in the row \"Apples\" and 20 is its frequency, then 20 trees have 14 apples each. Do not mix up the two rows! The most frequent number has the greatest frequency. Add all the frequencies to find how many trees there are. Multiply a number by its frequency to find how many apples these trees have together. If a frequency is missing, work backward: subtract from the sum, or divide."
+    },
+    {
+      "heading": "Example",
+      "text": "Under 15 the frequency is 20: 20 trees with 15 apples each have 300 apples."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The frequency table shows the eggs in each nest. Which number of eggs is the most frequent?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "That is the frequency of 7, not the number of eggs. The greatest frequency is 12, and it stands under 7."
+            },
+            {
+              "option": "5",
+              "text": "That is the least frequent one. The greatest frequency is 12, and it stands under 7."
+            },
+            {
+              "option": "8",
+              "text": "That is 1 too much. The greatest frequency is 12, and it stands under 7."
+            }
+          ],
+          "right": "7. The greatest frequency is 12, and it stands under 7.",
+          "shuffle": true,
+          "pic": {
+            "kind": "freq",
+            "head": [
+              "Eggs",
+              "Frequency"
+            ],
+            "rows": [
+              [
+                "3",
+                10
+              ],
+              [
+                "4",
+                6
+              ],
+              [
+                "5",
+                4
+              ],
+              [
+                "6",
+                4
+              ],
+              [
+                "7",
+                12
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The frequency table shows the books in each box. How many more boxes have 7 books than 8 books?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "That compares the numbers of books; compare the frequencies. The frequencies are 12 and 2: 12 − 2 = 10."
+            },
+            {
+              "option": "14",
+              "text": "That adds the frequencies; subtract. The frequencies are 12 and 2: 12 − 2 = 10."
+            },
+            {
+              "option": "12",
+              "text": "That is the frequency of 7 only. The frequencies are 12 and 2: 12 − 2 = 10."
+            }
+          ],
+          "right": "10. The frequencies are 12 and 2: 12 − 2 = 10.",
+          "shuffle": true,
+          "pic": {
+            "kind": "freq",
+            "head": [
+              "Books",
+              "Frequency"
+            ],
+            "rows": [
+              [
+                "5",
+                12
+              ],
+              [
+                "6",
+                9
+              ],
+              [
+                "7",
+                12
+              ],
+              [
+                "8",
+                2
+              ],
+              [
+                "9",
+                7
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The frequency table shows the muffins on each tray. How many trays were counted for the table?",
+          "answer": "25",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "That counts the columns of the table. Add the frequencies: 3 + 3 + 3 + 9 + 7 = 25."
+            },
+            {
+              "option": "114",
+              "text": "That is the number of all the muffins, not of the trays. Add the frequencies: 3 + 3 + 3 + 9 + 7 = 25."
+            },
+            {
+              "option": "26",
+              "text": "That is 1 too much. Add the frequencies: 3 + 3 + 3 + 9 + 7 = 25."
+            }
+          ],
+          "right": "25. Add the frequencies: 3 + 3 + 3 + 9 + 7 = 25.",
+          "shuffle": true,
+          "pic": {
+            "kind": "freq",
+            "head": [
+              "Muffins",
+              "Frequency"
+            ],
+            "rows": [
+              [
+                "2",
+                3
+              ],
+              [
+                "3",
+                3
+              ],
+              [
+                "4",
+                3
+              ],
+              [
+                "5",
+                9
+              ],
+              [
+                "6",
+                7
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The frequency table shows the muffins on each tray. How many muffins are on all the trays with exactly 6 muffins together?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "That is the number of trays, not of muffins. 5 trays have 6 muffins each: 5 × 6 = 30."
+            },
+            {
+              "option": "6",
+              "text": "That is one tray only. 5 trays have 6 muffins each: 5 × 6 = 30."
+            },
+            {
+              "option": "36",
+              "text": "That is one tray too many. 5 trays have 6 muffins each: 5 × 6 = 30."
+            }
+          ],
+          "right": "30. 5 trays have 6 muffins each: 5 × 6 = 30.",
+          "shuffle": true,
+          "pic": {
+            "kind": "freq",
+            "head": [
+              "Muffins",
+              "Frequency"
+            ],
+            "rows": [
+              [
+                "5",
+                3
+              ],
+              [
+                "6",
+                5
+              ],
+              [
+                "7",
+                11
+              ],
+              [
+                "8",
+                6
+              ],
+              [
+                "9",
+                12
+              ],
+              [
+                "10",
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The frequency table shows the photos on each page. There are 55 pages in all. Which frequency is missing?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "46",
+              "text": "That is the sum of the other frequencies. The other frequencies make 46, and 55 − 46 = 9."
+            },
+            {
+              "option": "20",
+              "text": "That leaves out the frequency 11. The other frequencies make 46, and 55 − 46 = 9."
+            },
+            {
+              "option": "3",
+              "text": "That is the number of photos, not the frequency. The other frequencies make 46, and 55 − 46 = 9."
+            }
+          ],
+          "right": "9. The other frequencies make 46, and 55 − 46 = 9.",
+          "shuffle": true,
+          "pic": {
+            "kind": "freq",
+            "head": [
+              "Photos",
+              "Frequency"
+            ],
+            "rows": [
+              [
+                "3",
+                9
+              ],
+              [
+                "4",
+                11
+              ],
+              [
+                "5",
+                8
+              ],
+              [
+                "6",
+                8
+              ],
+              [
+                "7",
+                10
+              ],
+              [
+                "8",
+                9
+              ]
+            ],
+            "ask": 0
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The frequency table shows the marbles in each bag. There are 20 marbles in all the bags with 5 marbles together. Which frequency is missing?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "20",
+              "text": "That is the number of marbles, not of bags. 20 ÷ 5 = 4 bags."
+            },
+            {
+              "option": "15",
+              "text": "That subtracts 5; divide by 5. 20 ÷ 5 = 4 bags."
+            },
+            {
+              "option": "5",
+              "text": "That is the number of marbles in one bag. 20 ÷ 5 = 4 bags."
+            }
+          ],
+          "right": "4. 20 ÷ 5 = 4 bags.",
+          "shuffle": true,
+          "pic": {
+            "kind": "freq",
+            "head": [
+              "Marbles",
+              "Frequency"
+            ],
+            "rows": [
+              [
+                "2",
+                8
+              ],
+              [
+                "3",
+                3
+              ],
+              [
+                "4",
+                7
+              ],
+              [
+                "5",
+                4
+              ],
+              [
+                "6",
+                2
+              ]
+            ],
+            "ask": 3
+          }
+        }
+      ]
+    }
+  ]
+}

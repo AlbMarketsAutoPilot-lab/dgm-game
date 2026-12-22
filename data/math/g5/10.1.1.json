@@ -1,0 +1,261 @@
+{
+  "id": "g5-10.1.1",
+  "number": "10.1.1",
+  "name": "Interpret line plots with whole numbers",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Each X is one group",
+      "text": "In this line plot each X stands for one crate, and the number under it tells how many melons are in the crate. 3 X's over 11 mean 3 crates with 11 melons each, so 33 melons, not 3. For all the melons, do this for every mark and add. \"At least 12\" means 12 or more, \"at most 12\" means 12 or fewer; \"more than\" and \"fewer than\" leave out the number itself. For a fraction of the crates, the denominator is the number of all X's. To give every crate the same number, find all the melons first, then divide by the number of crates."
+    },
+    {
+      "heading": "Example",
+      "text": "2 X's over 11 and 1 X over 14: 36 melons in 3 crates, or 12 in each if they are shared equally."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The line plot shows the marbles in each bag. How many bags have more than 3 marbles?",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "Those are the others. 4, 5, 7, 9 fit: 5 + 3 + 2 + 1 = 11 bags."
+            },
+            {
+              "option": "4",
+              "text": "That is only the bags with exactly 3. 4, 5, 7, 9 fit: 5 + 3 + 2 + 1 = 11 bags."
+            },
+            {
+              "option": "10",
+              "text": "That is 1 too little. 4, 5, 7, 9 fit: 5 + 3 + 2 + 1 = 11 bags."
+            }
+          ],
+          "right": "11. 4, 5, 7, 9 fit: 5 + 3 + 2 + 1 = 11 bags.",
+          "shuffle": true,
+          "pic": {
+            "kind": "flplot",
+            "q": 1,
+            "from": 2,
+            "to": 9,
+            "xs": [
+              2,
+              4,
+              5,
+              3,
+              0,
+              2,
+              0,
+              1
+            ],
+            "w": "marbles",
+            "of": "bags",
+            "flat": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The line plot shows the eggs in each nest. How many eggs are in all the nests with exactly 5 eggs together?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "That is the number of nests, not of eggs. 2 nests have 5 eggs each: 2 × 5 = 10."
+            },
+            {
+              "option": "5",
+              "text": "That is one nest only. 2 nests have 5 eggs each: 2 × 5 = 10."
+            },
+            {
+              "option": "7",
+              "text": "That adds the two numbers; multiply them. 2 nests have 5 eggs each: 2 × 5 = 10."
+            }
+          ],
+          "right": "10. 2 nests have 5 eggs each: 2 × 5 = 10.",
+          "shuffle": true,
+          "pic": {
+            "kind": "flplot",
+            "q": 1,
+            "from": 4,
+            "to": 9,
+            "xs": [
+              1,
+              2,
+              3,
+              1,
+              5,
+              1
+            ],
+            "w": "eggs",
+            "of": "nests",
+            "flat": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The line plot shows the photos on each page. How many photos are on all the pages together?",
+          "answer": "31",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "That is the number of pages, not of photos. 3 × 1 + 1 × 2 + 4 × 5 + 1 × 6 = 31."
+            },
+            {
+              "option": "37",
+              "text": "That is one page too many. 3 × 1 + 1 × 2 + 4 × 5 + 1 × 6 = 31."
+            },
+            {
+              "option": "40",
+              "text": "That is one too many in each page. 3 × 1 + 1 × 2 + 4 × 5 + 1 × 6 = 31."
+            }
+          ],
+          "right": "31. 3 × 1 + 1 × 2 + 4 × 5 + 1 × 6 = 31.",
+          "shuffle": true,
+          "pic": {
+            "kind": "flplot",
+            "q": 1,
+            "from": 1,
+            "to": 6,
+            "xs": [
+              3,
+              1,
+              0,
+              0,
+              4,
+              1
+            ],
+            "w": "photos",
+            "of": "pages",
+            "flat": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The line plot shows the muffins on each tray. What fraction of the trays have more than 4 muffins?",
+          "answer": "7/13",
+          "wrong": [
+            {
+              "option": "8/13",
+              "text": "\"More than 4\" does not count 4 itself. 7 of the 13 trays: 7/13."
+            },
+            {
+              "option": "6/13",
+              "text": "That is the fraction of the others. 7 of the 13 trays: 7/13."
+            },
+            {
+              "option": "1/4",
+              "text": "That counts the numbers, not how often they come. 7 of the 13 trays: 7/13."
+            }
+          ],
+          "right": "7/13. 7 of the 13 trays: 7/13.",
+          "pic": {
+            "kind": "flplot",
+            "q": 1,
+            "from": 3,
+            "to": 8,
+            "xs": [
+              5,
+              1,
+              0,
+              0,
+              2,
+              5
+            ],
+            "w": "muffins",
+            "of": "trays",
+            "flat": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The line plot shows the muffins on each tray. The muffins are moved until every tray has the same number. How many muffins does each tray have then?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "That is the greatest number, not the equal share. 5 × 2 + 5 × 3 + 4 × 4 + 3 × 6 + 3 × 7 = 80 muffins in 20 trays: 80 ÷ 20 = 4."
+            },
+            {
+              "option": "16",
+              "text": "That divides by the number of columns, not by the number of trays. 5 × 2 + 5 × 3 + 4 × 4 + 3 × 6 + 3 × 7 = 80 muffins in 20 trays: 80 ÷ 20 = 4."
+            },
+            {
+              "option": "5",
+              "text": "That is 1 too much. 5 × 2 + 5 × 3 + 4 × 4 + 3 × 6 + 3 × 7 = 80 muffins in 20 trays: 80 ÷ 20 = 4."
+            }
+          ],
+          "right": "4. 5 × 2 + 5 × 3 + 4 × 4 + 3 × 6 + 3 × 7 = 80 muffins in 20 trays: 80 ÷ 20 = 4.",
+          "shuffle": true,
+          "pic": {
+            "kind": "flplot",
+            "q": 1,
+            "from": 0,
+            "to": 7,
+            "xs": [
+              0,
+              0,
+              5,
+              5,
+              4,
+              0,
+              3,
+              3
+            ],
+            "w": "muffins",
+            "of": "trays",
+            "flat": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The line plot shows the muffins on each tray. One more tray is not on it yet. With it, there are 71 muffins in all. How many muffins does it have?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "54",
+              "text": "That subtracts the number of trays, not of muffins. The line plot shows 3 × 1 + 2 × 2 + 3 × 3 + 2 × 4 + 3 × 5 + 1 × 6 + 3 × 7 = 66. 71 − 66 = 5."
+            },
+            {
+              "option": "66",
+              "text": "That is how many muffins the line plot shows. The line plot shows 3 × 1 + 2 × 2 + 3 × 3 + 2 × 4 + 3 × 5 + 1 × 6 + 3 × 7 = 66. 71 − 66 = 5."
+            },
+            {
+              "option": "6",
+              "text": "That leaves out one tray on the line plot. The line plot shows 3 × 1 + 2 × 2 + 3 × 3 + 2 × 4 + 3 × 5 + 1 × 6 + 3 × 7 = 66. 71 − 66 = 5."
+            }
+          ],
+          "right": "5. The line plot shows 3 × 1 + 2 × 2 + 3 × 3 + 2 × 4 + 3 × 5 + 1 × 6 + 3 × 7 = 66. 71 − 66 = 5.",
+          "shuffle": true,
+          "pic": {
+            "kind": "flplot",
+            "q": 1,
+            "from": 1,
+            "to": 7,
+            "xs": [
+              3,
+              2,
+              3,
+              2,
+              3,
+              1,
+              3
+            ],
+            "w": "muffins",
+            "of": "trays",
+            "flat": true
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -36,7 +36,6 @@ const allPairs = (l: number[]) => l.flatMap((x, i) => l.slice(i + 1).map((y) => 
 const round = (v: number, step: number) => Math.round(v / step + 1e-9) * step;
 const PLACE: Record<string, number> = { "whole number": 1, tenth: 0.1, hundredth: 0.01, dollar: 1 };
 const bm = (v: number) => round(v, 0.25);
-const W = (v: number) => Math.floor(v + 1e-9);
 /** a value written "2 wholes, 13 tenths and 1 hundredth" */
 const wthVal = (o: string) => { const m = /^(\d+) wholes?, (\d+) tenths? and (\d+) hundredths?$/.exec(o); expect(m, o).not.toBeNull(); return Number(m![1]) + Number(m![2]) / 10 + Number(m![3]) / 100; };
 // the digits of a number in thousandths, place 0 the thousandths

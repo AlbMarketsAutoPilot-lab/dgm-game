@@ -1573,6 +1573,18 @@
   standard says. **Metric and US:** 9.1.1, 9.2.2, 9.7.1 and 9.8.1 (kilometers, meters, kilograms, liters / miles, yards,
   pounds, quarts), each with its own numbers. No new picture kind; hops that end at a point A are new together, seen at
   390x844, 360x640 and 844x390. No answer is over 31 letters, and 0 is never an option.
+- **Grade 5 Topic 10 "Represent and Interpret Data" (M9, 22 Dec 2026), 7 chapters, 10.1.1 to 10.4.1** (owner's list, 4
+  lessons, none created). One file, `src/math/g5/t10.ts`; `test/g5/check10.ts` works every answer out again from the X's,
+  the table or the list, and checks every worked sum in the corrections. Grade 4 Topic 11 reads and makes line plots in
+  eighths, so Topic 10 goes on (Common Core 5.MD.B.2): line plots of whole numbers where each X is a group of things
+  (how many things in all, "at least" and "at most", a fraction of the groups, equal shares, one more group); line plots
+  in eighths and sixths from lists that mix 3/4 and 6/8, marks for unlike denominators, an X worked out first; all four
+  operations on what a line plot shows (parts of 1/8, a fraction of a column, the equal share, prices); which mistake
+  someone made; frequency tables, new in the course (one step, more steps, made from lists, groups such as 20–29).
+  **Metric and US:** 10.2.1, 10.3.1 and 10.4.1 (meters, liters, kilograms / yards, quarts, pounds). Pictures: `freq` (a
+  frequency table with narrow columns, `src/render/art-data.ts`) is new, and `flplot` has `flat` (low, greater numbers,
+  the unit beside the arrow) because long questions made the plot too small; seen at 390x844, 360x640 and 844x390. Fixed
+  with it: an unused line in `test/g5/check02.ts` (Topic 2) made `tsc`, and so `npm run build`, fail.
 - **Metric and US conversion of the older Topics: done (owner, 17 Dec 2026).** A search of every chapter for unit words
   and marks found that every Grade 2 and Grade 3 chapter with a measurement unit has its US version (Grade 2: 36 chapters,
   Grade 3: 45); Grade 4 was built with both (32). Kindergarten and Grade 1 use no standard units (cups of water, steps),
@@ -1581,7 +1593,7 @@
   recommendation, asked by the owner). `docs/prompts/MathMode_M9_G5.md` is the Grade 5 session card: token saving
   (one Topic per session, medium effort after Topic 1, reading by parts, tests split per Topic), better quality (more
   sentence forms, real contexts, more steps), the set-up around the sample chapter g5-1.1.3, and the prompt to paste.
-- **The next session:** Grade 5 Topic 10, from `docs/prompts/MathMode_M9_G5.md` (medium effort).
+- **The next session:** Grade 5 Topic 11, from `docs/prompts/MathMode_M9_G5.md` (medium effort).
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),
