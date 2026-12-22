@@ -1,0 +1,152 @@
+{
+  "id": "g5-7.6.1",
+  "number": "7.6.1",
+  "name": "Estimate sums and differences of mixed numbers",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Estimate with mixed numbers",
+      "text": "Look at the fraction. If it is close to 0, keep the whole number. If it is close to 1, go up to the next one: 4 21/23 is about 5. For the nearest half, a fraction close to one half stays one half: 4 11/23 is about 4 and a half. To find the whole numbers a sum is between, add the whole numbers and ask if the fractions together make more than 1. An estimate helps you see which answer can be right before you work it out."
+    },
+    {
+      "heading": "Example",
+      "text": "21 2/23 plus 4 21/23 is about 21 plus 5."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "About how much is 8 10/11 + 6 1/12? Round both numbers to the nearest whole number first.",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "14",
+              "text": "That uses the whole numbers and does not look at the fractions. 8 10/11 is close to 9 and 6 1/12 is close to 6: 9 + 6 = 15."
+            },
+            {
+              "option": "3",
+              "text": "That subtracts instead of adding. 8 10/11 is close to 9 and 6 1/12 is close to 6: 9 + 6 = 15."
+            },
+            {
+              "option": "13",
+              "text": "That is 2 too little. 8 10/11 is close to 9 and 6 1/12 is close to 6: 9 + 6 = 15."
+            }
+          ],
+          "right": "15. 8 10/11 is close to 9 and 6 1/12 is close to 6: 9 + 6 = 15.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "About how much is 11 11/12 − 3 1/12? Round both numbers to the nearest whole number first.",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "That adds instead of subtracting. 11 11/12 is close to 12 and 3 1/12 is close to 3: 12 − 3 = 9."
+            },
+            {
+              "option": "10",
+              "text": "That is 1 too much. 11 11/12 is close to 12 and 3 1/12 is close to 3: 12 − 3 = 9."
+            },
+            {
+              "option": "11",
+              "text": "That is 2 too much. 11 11/12 is close to 12 and 3 1/12 is close to 3: 12 − 3 = 9."
+            }
+          ],
+          "right": "9. 11 11/12 is close to 12 and 3 1/12 is close to 3: 12 − 3 = 9.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Estimate 8 5/12 − 3 9/10: round each number to the nearest half or whole number first. What is the estimate?",
+          "answer": "4 1/2",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "That is 1 1/2 too much. 8 5/12 is close to 8 1/2 and 3 9/10 is close to 4: 8 1/2 − 4 = 4 1/2."
+            },
+            {
+              "option": "5",
+              "text": "That is 1/2 too much. 8 5/12 is close to 8 1/2 and 3 9/10 is close to 4: 8 1/2 − 4 = 4 1/2."
+            },
+            {
+              "option": "5 1/2",
+              "text": "That is 1 too much. 8 5/12 is close to 8 1/2 and 3 9/10 is close to 4: 8 1/2 − 4 = 4 1/2."
+            }
+          ],
+          "right": "4 1/2. 8 5/12 is close to 8 1/2 and 3 9/10 is close to 4: 8 1/2 − 4 = 4 1/2."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The sum 3 1/6 + 8 1/4 is between two whole numbers. Which ones?",
+          "answer": "11 and 12",
+          "wrong": [
+            {
+              "option": "10 and 11",
+              "text": "The whole numbers alone make more. The whole numbers make 11, and the fractions together make less than 1."
+            },
+            {
+              "option": "12 and 13",
+              "text": "The two fractions together make less than 1. The whole numbers make 11, and the fractions together make less than 1."
+            },
+            {
+              "option": "13 and 14",
+              "text": "That is too much: add the whole numbers first. The whole numbers make 11, and the fractions together make less than 1."
+            }
+          ],
+          "right": "11 and 12. The whole numbers make 11, and the fractions together make less than 1."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Estimate first. Only one of these can be the exact answer to 15 7/12 − 3 1/8. Which one?",
+          "answer": "12 11/24",
+          "wrong": [
+            {
+              "option": "16 4/5",
+              "text": "That is too much for an answer close to 13. The estimate is 16 − 3 = 13. Exactly: 15 7/12 − 3 1/8 = 15 14/24 − 3 3/24 = 12 11/24."
+            },
+            {
+              "option": "17 1/9",
+              "text": "That is too much for an answer close to 13. The estimate is 16 − 3 = 13. Exactly: 15 7/12 − 3 1/8 = 15 14/24 − 3 3/24 = 12 11/24."
+            },
+            {
+              "option": "9 6/7",
+              "text": "That is too little for an answer close to 13. The estimate is 16 − 3 = 13. Exactly: 15 7/12 − 3 1/8 = 15 14/24 − 3 3/24 = 12 11/24."
+            }
+          ],
+          "right": "12 11/24. The estimate is 16 − 3 = 13. Exactly: 15 7/12 − 3 1/8 = 15 14/24 − 3 3/24 = 12 11/24."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A bakery uses 2 10/11 bags of flour on Friday, 4 1/14 bags on Saturday and 5 1/13 bags on Sunday. Round each number to the nearest whole number. About how many bags is that in all?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "5 1/13 was left out. 2 10/11 is close to 3, 4 1/14 is close to 4, 5 1/13 is close to 5: 3 + 4 + 5 = 12."
+            },
+            {
+              "option": "11",
+              "text": "That uses the whole numbers and does not look at the fractions. 2 10/11 is close to 3, 4 1/14 is close to 4, 5 1/13 is close to 5: 3 + 4 + 5 = 12."
+            },
+            {
+              "option": "13",
+              "text": "That is 1 too much. 2 10/11 is close to 3, 4 1/14 is close to 4, 5 1/13 is close to 5: 3 + 4 + 5 = 12."
+            }
+          ],
+          "right": "12. 2 10/11 is close to 3, 4 1/14 is close to 4, 5 1/13 is close to 5: 3 + 4 + 5 = 12.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

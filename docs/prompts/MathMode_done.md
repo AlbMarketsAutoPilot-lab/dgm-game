@@ -1523,6 +1523,26 @@
   own numbers; the rest is money, counts and hours. No new picture kind, so no screenshots. Introductions write the
   operations in words; no decimal and no whole number of 100 or more in an introduction is an answer. The long check
   takes a Lesson, not a chapter: `G5_TOPIC=6.1` (a chapter id there matches nothing and passes empty).
+- **Grade 5 Topic 7 "Use Equivalent Fractions to Add and Subtract Fractions" (M9, 22 Dec 2026), 22 chapters, 7.1.1 to
+  7.12.3** (owner's list, 12 lessons, none created; the "Also consider" items are 7.5.4, 7.11.3, 7.12.2 and 7.12.3). One
+  file, `src/math/g5/t07.ts`, 132 question types; `test/g5/check07.ts` works every answer out again from the question's
+  fractions, expressions, blanks, strips and stories (its own table of what each story asks) and checks that "simplest
+  form" is so. Grade 4 Topic 17 finds the least common denominator of pairs to 18 and adds or subtracts two unlike
+  fractions, so Topic 7 goes on (Common Core 5.NF.A.1-2): benchmarks 0, 1/2 and 1 for sums and differences and to show
+  that an answer is wrong; equal fractions through the simplest form and with two blanks; common denominators to 90
+  (another common one, a missing denominator, work to check); strips read back into an addition or subtraction, the
+  missing or white part, three colors, 1 r/m with parts crossed out; renaming with the LCD as its own step; what a child
+  did (added the denominators, did not rename the numerators ...); missing numbers in every place; + and − signs to
+  find; three and four fractions, parentheses; mixed numbers estimated, added and subtracted with renaming; equations
+  with n for stories; one-, two- and three-step stories. Every number answer is in simplest form. Shared by all: `calc`
+  (question, terms with signs) makes the answer, the worked steps and the slips. **Metric and US:** 7.11.2, 7.12.2 and
+  7.12.3 (kilometers, meters, kilograms, liters / miles, yards, pounds, gallons, cups), each with its own numbers; the
+  rest is hours, parts of a whole and counts. Introductions use elevenths, thirteenths and their multiples. No new
+  picture kind. Seen at 360x640 and 844x390: **answers over 31 letters are cut on a phone held sideways** (844x390, two
+  lines in a one-line button), so Topic 7 has none (tested); older chapters of Grades 1 to 5 still have some. The
+  chapters' strides through the seed start again at 1 (large strides made these question makers slow). `probe.ts`
+  allows 0 as a term in 7.1.1, where it is a benchmark. The long check in four parallel parts by Lesson takes about 3
+  minutes.
 - **Metric and US conversion of the older Topics: done (owner, 17 Dec 2026).** A search of every chapter for unit words
   and marks found that every Grade 2 and Grade 3 chapter with a measurement unit has its US version (Grade 2: 36 chapters,
   Grade 3: 45); Grade 4 was built with both (32). Kindergarten and Grade 1 use no standard units (cups of water, steps),
@@ -1531,7 +1551,7 @@
   recommendation, asked by the owner). `docs/prompts/MathMode_M9_G5.md` is the Grade 5 session card: token saving
   (one Topic per session, medium effort after Topic 1, reading by parts, tests split per Topic), better quality (more
   sentence forms, real contexts, more steps), the set-up around the sample chapter g5-1.1.3, and the prompt to paste.
-- **The next session:** Grade 5 Topic 7, from `docs/prompts/MathMode_M9_G5.md` (medium effort).
+- **The next session:** Grade 5 Topic 8, from `docs/prompts/MathMode_M9_G5.md` (medium effort).
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

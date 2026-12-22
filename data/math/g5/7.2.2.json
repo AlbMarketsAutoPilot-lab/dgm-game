@@ -1,0 +1,151 @@
+{
+  "id": "g5-7.2.2",
+  "number": "7.2.2",
+  "name": "Least common denominator",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The least common denominator",
+      "text": "To add or compare fractions, give them the same denominator. The least common denominator, LCD, is the smallest number that every denominator divides. For 22 and 33, count by 33: 33, 66. 22 divides 66, so the LCD is 66. The product of the denominators always works, but it is often not the least one, and every multiple of the LCD works too. Then rename: multiply each numerator by the same number as its denominator. 5/22 becomes 15/66 and 2/33 becomes 4/66."
+    },
+    {
+      "heading": "Example",
+      "text": "22 times 3 is 66, so 5 times 3 is 15: 15/66."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the least common denominator (LCD) of 3/10 and 7/16. What is it?",
+          "answer": "80",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "16 is not a multiple of 10. Count by 16 until 10 divides the number: 16, 32, 48, 64, 80."
+            },
+            {
+              "option": "2",
+              "text": "2 is the greatest common factor of the denominators. Count by 16 until 10 divides the number: 16, 32, 48, 64, 80."
+            },
+            {
+              "option": "160",
+              "text": "160 is a common denominator, but not the least one. Count by 16 until 10 divides the number: 16, 32, 48, 64, 80."
+            }
+          ],
+          "right": "80. Count by 16 until 10 divides the number: 16, 32, 48, 64, 80.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Write 1/6 and 8/27 with their least common denominator. What do you get?",
+          "answer": "9/54 and 16/54",
+          "wrong": [
+            {
+              "option": "1/54 and 8/54",
+              "text": "That changes the denominators but not the numerators. The LCD is 54: 1/6 = 9/54 and 8/27 = 16/54."
+            },
+            {
+              "option": "1/54 and 16/54",
+              "text": "The numerator of 1/6 was not multiplied. The LCD is 54: 1/6 = 9/54 and 8/27 = 16/54."
+            },
+            {
+              "option": "18/108 and 32/108",
+              "text": "108 is a common denominator, but not the least one. The LCD is 54: 1/6 = 9/54 and 8/27 = 16/54."
+            }
+          ],
+          "right": "9/54 and 16/54. The LCD is 54: 1/6 = 9/54 and 8/27 = 16/54."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The LCD of 1/12 and 5/18 is not the only common denominator. Which number is another one?",
+          "answer": "72",
+          "wrong": [
+            {
+              "option": "48",
+              "text": "48 is not a multiple of 18. 72 is a multiple of 12 and of 18, and the least one is 36."
+            },
+            {
+              "option": "36",
+              "text": "36 is the least common denominator. 72 is a multiple of 12 and of 18, and the least one is 36."
+            },
+            {
+              "option": "24",
+              "text": "24 is not a multiple of 18. 72 is a multiple of 12 and of 18, and the least one is 36."
+            }
+          ],
+          "right": "72. 72 is a multiple of 12 and of 18, and the least one is 36."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the least common denominator (LCD) of 1/4, 2/9 and 11/12. What is it?",
+          "answer": "36",
+          "wrong": [
+            {
+              "option": "72",
+              "text": "72 is a common denominator, but not the least one. 36 is the first multiple of 12 that 4 and 9 both divide."
+            },
+            {
+              "option": "108",
+              "text": "108 is a common denominator, but not the least one. 36 is the first multiple of 12 that 4 and 9 both divide."
+            },
+            {
+              "option": "48",
+              "text": "That is 12 too much. 36 is the first multiple of 12 that 4 and 9 both divide."
+            }
+          ],
+          "right": "36. 36 is the first multiple of 12 that 4 and 9 both divide.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The least common denominator of two fractions is 60. One denominator is 20. Which number can the other one be?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "29",
+              "text": "The LCD of 20 and 29 is 580. 60 is the least number that 20 and 6 both divide."
+            },
+            {
+              "option": "7",
+              "text": "The LCD of 20 and 7 is 140. 60 is the least number that 20 and 6 both divide."
+            },
+            {
+              "option": "28",
+              "text": "The LCD of 20 and 28 is 140. 60 is the least number that 20 and 6 both divide."
+            }
+          ],
+          "right": "6. 60 is the least number that 20 and 6 both divide."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam wants to write 4/5 and 5/6 with their least common denominator. Sam writes 48/60 and 50/60. What is true about this work?",
+          "answer": "Right, but it is not the LCD",
+          "wrong": [
+            {
+              "option": "Only the first one is wrong",
+              "text": "Check each numerator, then the denominator. The LCD is 30: 4/5 = 24/30 and 5/6 = 25/30."
+            },
+            {
+              "option": "Both are right",
+              "text": "Check each numerator, then the denominator. The LCD is 30: 4/5 = 24/30 and 5/6 = 25/30."
+            },
+            {
+              "option": "Only the second one is wrong",
+              "text": "Check each numerator, then the denominator. The LCD is 30: 4/5 = 24/30 and 5/6 = 25/30."
+            }
+          ],
+          "right": "Right, but it is not the LCD. The LCD is 30: 4/5 = 24/30 and 5/6 = 25/30."
+        }
+      ]
+    }
+  ]
+}

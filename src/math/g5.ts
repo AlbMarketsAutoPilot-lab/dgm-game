@@ -13,5 +13,6 @@ import { CHAPTERS as T3 } from "./g5/t03";
 import { CHAPTERS as T4 } from "./g5/t04";
 import { CHAPTERS as T5 } from "./g5/t05";
 import { CHAPTERS as T6 } from "./g5/t06";
+import { CHAPTERS as T7 } from "./g5/t07";
 
-export const G5: GkChapter[] = [...T1, ...T2, ...T3, ...T4, ...T5, ...T6];
+export const G5: GkChapter[] = [...T1, ...T2, ...T3, ...T4, ...T5, ...T6, ...T7];

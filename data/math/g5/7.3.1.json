@@ -1,0 +1,224 @@
+{
+  "id": "g5-7.3.1",
+  "number": "7.3.1",
+  "name": "Add fractions with unlike denominators using models",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Strips with the same parts",
+      "text": "Two fractions with unlike denominators have parts of different sizes, so you cannot count them together. Cut both strips into the same small parts. For 1/2 and 3/7, use fourteenths: the first is 7 parts and the second is 6 parts, 13 parts together. The strip shows 13/14, and 1 part is white. If you know the whole shaded part and one color, take that color away to find the other. If the parts fill more than one strip, count the full strip as 1."
+    },
+    {
+      "heading": "Example",
+      "text": "7 fourteenths and 6 fourteenths are 13/14."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The blue part and the orange part are added. Which addition is it, in simplest form?",
+          "answer": "3/4 + 1/6",
+          "wrong": [
+            {
+              "option": "3/4 + 11/12",
+              "text": "That counts the blue parts again with the orange ones. The strip has 12 equal parts: 9 blue, 9/12 = 3/4, and 2 orange, 2/12 = 1/6."
+            },
+            {
+              "option": "3/4 + 1/4",
+              "text": "That uses all the parts that are not blue. The strip has 12 equal parts: 9 blue, 9/12 = 3/4, and 2 orange, 2/12 = 1/6."
+            },
+            {
+              "option": "5/6 + 1/6",
+              "text": "Count the blue parts again. The strip has 12 equal parts: 9 blue, 9/12 = 3/4, and 2 orange, 2/12 = 1/6."
+            }
+          ],
+          "right": "3/4 + 1/6. The strip has 12 equal parts: 9 blue, 9/12 = 3/4, and 2 orange, 2/12 = 1/6.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 12,
+                "k": 9,
+                "k2": 2
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use the strips to add 1/8 and 1/4. What is the sum in simplest form?",
+          "answer": "3/8",
+          "wrong": [
+            {
+              "option": "1/4",
+              "text": "That changes the denominators but not the numerators. 1/8 + 1/4 = 1/8 + 2/8 = 3/8."
+            },
+            {
+              "option": "1/6",
+              "text": "That adds the numerators and the denominators. 1/8 + 1/4 = 1/8 + 2/8 = 3/8."
+            },
+            {
+              "option": "1/2",
+              "text": "That is 1/8 too much. 1/8 + 1/4 = 1/8 + 2/8 = 3/8."
+            }
+          ],
+          "right": "3/8. 1/8 + 1/4 = 1/8 + 2/8 = 3/8.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 8,
+                "k": 1
+              },
+              {
+                "n": 4,
+                "k": 0,
+                "k2": 1
+              },
+              {
+                "n": 8,
+                "k": 1,
+                "k2": 2
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The blue part is 4/5 of the strip. The blue and the orange parts together are 9/10. What fraction of the strip is orange, in simplest form?",
+          "answer": "1/10",
+          "wrong": [
+            {
+              "option": "1 7/10",
+              "text": "That adds instead of subtracting. 1 of the 10 parts is orange. 9/10 − 4/5 = 9/10 − 8/10 = 1/10."
+            },
+            {
+              "option": "1",
+              "text": "That subtracts the numerators and the denominators. 1 of the 10 parts is orange. 9/10 − 4/5 = 9/10 − 8/10 = 1/10."
+            },
+            {
+              "option": "1/2",
+              "text": "That changes the denominators but not the numerators. 1 of the 10 parts is orange. 9/10 − 4/5 = 9/10 − 8/10 = 1/10."
+            }
+          ],
+          "right": "1/10. 1 of the 10 parts is orange. 9/10 − 4/5 = 9/10 − 8/10 = 1/10.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 10,
+                "k": 8,
+                "k2": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The strip shows 1/12 + 1/2 + 1/3. What is the sum in simplest form?",
+          "answer": "11/12",
+          "wrong": [
+            {
+              "option": "3/17",
+              "text": "That adds the numerators and the denominators. 1/12 + 1/2 + 1/3 = 1/12 + 6/12 + 4/12 = 11/12."
+            },
+            {
+              "option": "5/12",
+              "text": "1/2 was left out. 1/12 + 1/2 + 1/3 = 1/12 + 6/12 + 4/12 = 11/12."
+            },
+            {
+              "option": "1/4",
+              "text": "That changes the denominators but not the numerators. 1/12 + 1/2 + 1/3 = 1/12 + 6/12 + 4/12 = 11/12."
+            }
+          ],
+          "right": "11/12. 1/12 + 1/2 + 1/3 = 1/12 + 6/12 + 4/12 = 11/12.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 12,
+                "k": 1,
+                "k2": 6,
+                "k3": 4
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei colors 1/4 of a strip blue and 1/6 of it orange. What fraction of the strip is still white, in simplest form?",
+          "answer": "7/12",
+          "wrong": [
+            {
+              "option": "3/4",
+              "text": "The orange part is not white. The colored part is 1/4 + 1/6 = 3/12 + 2/12 = 5/12, so 7/12 is white."
+            },
+            {
+              "option": "5/6",
+              "text": "The blue part is not white. The colored part is 1/4 + 1/6 = 3/12 + 2/12 = 5/12, so 7/12 is white."
+            },
+            {
+              "option": "5/12",
+              "text": "That is the colored part. The colored part is 1/4 + 1/6 = 3/12 + 2/12 = 5/12, so 7/12 is white."
+            }
+          ],
+          "right": "7/12. The colored part is 1/4 + 1/6 = 3/12 + 2/12 = 5/12, so 7/12 is white.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 12,
+                "k": 3,
+                "k2": 2
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "5/6 and 1/4 together fill more than one strip. What is their sum, as a mixed number in simplest form?",
+          "answer": "1 1/12",
+          "wrong": [
+            {
+              "option": "1/2",
+              "text": "That changes the denominators but not the numerators. 5/6 + 1/4 = 10/12 + 3/12 = 13/12 = 1 1/12."
+            },
+            {
+              "option": "7/12",
+              "text": "That subtracts instead of adding. 5/6 + 1/4 = 10/12 + 3/12 = 13/12 = 1 1/12."
+            },
+            {
+              "option": "3/5",
+              "text": "That adds the numerators and the denominators. 5/6 + 1/4 = 10/12 + 3/12 = 13/12 = 1 1/12."
+            }
+          ],
+          "right": "1 1/12. 5/6 + 1/4 = 10/12 + 3/12 = 13/12 = 1 1/12.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 12,
+                "k": 10,
+                "k2": 2
+              },
+              {
+                "n": 12,
+                "k": 0,
+                "k2": 1
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

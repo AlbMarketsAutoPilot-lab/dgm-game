@@ -1,0 +1,293 @@
+{
+  "id": "g5-7.12.3",
+  "number": "7.12.3",
+  "name": "Add and subtract fractions and mixed numbers: multi-step word problems",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "More than one step",
+      "text": "Plan first: what do you know, what is asked, which steps lead there? Parts of one amount are taken away one after the other. For the third side of a triangle, take both sides you know away from the perimeter. If one has more than another and both together are asked, first find the greater number, then add both. If the start is asked, go back from the end: add what was taken out and take away what was added. For all steps use one common denominator."
+    },
+    {
+      "heading": "Example",
+      "text": "6 9/22 and 2/11 more is 6 13/22; together they are 13."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A race has three parts: 5 1/6 kilometers of running, 1 3/8 kilometers of cycling and 3 3/4 kilometers on skates. How many kilometers long is the race? Give the answer in simplest form.",
+          "answer": "10 7/24",
+          "wrong": [
+            {
+              "option": "6 13/24",
+              "text": "3 3/4 was left out. 5 1/6 + 1 3/8 + 3 3/4 = 5 4/24 + 1 9/24 + 3 18/24 = 9 31/24 = 10 7/24."
+            },
+            {
+              "option": "9 7/24",
+              "text": "That changes the denominators but not the numerators. 5 1/6 + 1 3/8 + 3 3/4 = 5 4/24 + 1 9/24 + 3 18/24 = 9 31/24 = 10 7/24."
+            },
+            {
+              "option": "9 7/18",
+              "text": "That adds the numerators and the denominators. 5 1/6 + 1 3/8 + 3 3/4 = 5 4/24 + 1 9/24 + 3 18/24 = 9 31/24 = 10 7/24."
+            }
+          ],
+          "right": "10 7/24. 5 1/6 + 1 3/8 + 3 3/4 = 5 4/24 + 1 9/24 + 3 18/24 = 9 31/24 = 10 7/24."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Tao has 12 1/2 meters of string. Tao uses 3 1/8 meters for a kite and 2 1/4 meters for a parcel. How many meters of string are left? Give the answer in simplest form.",
+          "answer": "7 1/8",
+          "wrong": [
+            {
+              "option": "10 1/4",
+              "text": "3 1/8 was left out. 12 1/2 − 3 1/8 − 2 1/4 = 12 4/8 − 3 1/8 − 2 2/8 = 9 3/8 − 2 2/8 = 7 1/8."
+            },
+            {
+              "option": "11 5/8",
+              "text": "2 1/4 was added, not subtracted. 12 1/2 − 3 1/8 − 2 1/4 = 12 4/8 − 3 1/8 − 2 2/8 = 9 3/8 − 2 2/8 = 7 1/8."
+            },
+            {
+              "option": "9 3/8",
+              "text": "2 1/4 was left out. 12 1/2 − 3 1/8 − 2 1/4 = 12 4/8 − 3 1/8 − 2 2/8 = 9 3/8 − 2 2/8 = 7 1/8."
+            }
+          ],
+          "right": "7 1/8. 12 1/2 − 3 1/8 − 2 1/4 = 12 4/8 − 3 1/8 − 2 2/8 = 9 3/8 − 2 2/8 = 7 1/8."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A garden is a triangle. The fence around it is 20 1/6 meters long. Two sides are 5 1/5 meters and 6 1/3 meters long. How many meters long is the third side? Give the answer in simplest form.",
+          "answer": "8 19/30",
+          "wrong": [
+            {
+              "option": "21 3/10",
+              "text": "6 1/3 was added, not subtracted. 20 1/6 − 5 1/5 − 6 1/3 = 20 5/30 − 5 6/30 − 6 10/30 = 14 29/30 − 6 10/30 = 8 19/30."
+            },
+            {
+              "option": "13 5/6",
+              "text": "5 1/5 was left out. 20 1/6 − 5 1/5 − 6 1/3 = 20 5/30 − 5 6/30 − 6 10/30 = 14 29/30 − 6 10/30 = 8 19/30."
+            },
+            {
+              "option": "14 29/30",
+              "text": "6 1/3 was left out. 20 1/6 − 5 1/5 − 6 1/3 = 20 5/30 − 5 6/30 − 6 10/30 = 14 29/30 − 6 10/30 = 8 19/30."
+            }
+          ],
+          "right": "8 19/30. 20 1/6 − 5 1/5 − 6 1/3 = 20 5/30 − 5 6/30 − 6 10/30 = 14 29/30 − 6 10/30 = 8 19/30."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "There is 14 3/5 liters of lemonade at a fair. The guests drink 5 1/3 liters, and Lea makes 3 7/10 liters more. How many liters are there now? Give the answer in simplest form.",
+          "answer": "12 29/30",
+          "wrong": [
+            {
+              "option": "12 3/10",
+              "text": "That changes the denominators but not the numerators. 14 3/5 − 5 1/3 + 3 7/10 = 14 18/30 − 5 10/30 + 3 21/30 = 9 8/30 + 3 21/30 = 12 29/30."
+            },
+            {
+              "option": "9 4/15",
+              "text": "3 7/10 was left out. 14 3/5 − 5 1/3 + 3 7/10 = 14 18/30 − 5 10/30 + 3 21/30 = 9 8/30 + 3 21/30 = 12 29/30."
+            },
+            {
+              "option": "18 3/10",
+              "text": "5 1/3 was left out. 14 3/5 − 5 1/3 + 3 7/10 = 14 18/30 − 5 10/30 + 3 21/30 = 9 8/30 + 3 21/30 = 12 29/30."
+            }
+          ],
+          "right": "12 29/30. 14 3/5 − 5 1/3 + 3 7/10 = 14 18/30 − 5 10/30 + 3 21/30 = 9 8/30 + 3 21/30 = 12 29/30."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea bikes 5 1/3 kilometers. Sam bikes 1 2/5 kilometers farther than Lea. How many kilometers do they bike together? Write the answer in simplest form.",
+          "answer": "12 1/15",
+          "wrong": [
+            {
+              "option": "9 4/15",
+              "text": "Sam has more than Lea, not less. Sam: 5 1/3 + 1 2/5 = 5 5/15 + 1 6/15 = 6 11/15. Together: 5 1/3 + 6 11/15 = 12 1/15."
+            },
+            {
+              "option": "6 11/15",
+              "text": "That is Sam's number only. Sam: 5 1/3 + 1 2/5 = 5 5/15 + 1 6/15 = 6 11/15. Together: 5 1/3 + 6 11/15 = 12 1/15."
+            },
+            {
+              "option": "10 2/3",
+              "text": "Sam has 1 2/5 more, and it was left out. Sam: 5 1/3 + 1 2/5 = 5 5/15 + 1 6/15 = 6 11/15. Together: 5 1/3 + 6 11/15 = 12 1/15."
+            }
+          ],
+          "right": "12 1/15. Sam: 5 1/3 + 1 2/5 = 5 5/15 + 1 6/15 = 6 11/15. Together: 5 1/3 + 6 11/15 = 12 1/15."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai takes 5 2/3 liters of water out of a barrel. Then rain adds 1 11/12 liters. Now there is 7 1/2 liters in the barrel. How many liters were in it at the start? Write the answer in simplest form.",
+          "answer": "11 1/4",
+          "wrong": [
+            {
+              "option": "13 1/6",
+              "text": "1 11/12 was left out. Go back from the end: add what was taken out and take away what was added. 7 1/2 + 5 2/3 − 1 11/12 = 7 6/12 + 5 8/12 − 1 11/12 = 13 2/12 − 1 11/12 = 11 3/12 = 11 1/4."
+            },
+            {
+              "option": "15 1/12",
+              "text": "1 11/12 was added, not subtracted. Go back from the end: add what was taken out and take away what was added. 7 1/2 + 5 2/3 − 1 11/12 = 7 6/12 + 5 8/12 − 1 11/12 = 13 2/12 − 1 11/12 = 11 3/12 = 11 1/4."
+            },
+            {
+              "option": "5 7/12",
+              "text": "5 2/3 was left out. Go back from the end: add what was taken out and take away what was added. 7 1/2 + 5 2/3 − 1 11/12 = 7 6/12 + 5 8/12 − 1 11/12 = 13 2/12 − 1 11/12 = 11 3/12 = 11 1/4."
+            }
+          ],
+          "right": "11 1/4. Go back from the end: add what was taken out and take away what was added. 7 1/2 + 5 2/3 − 1 11/12 = 7 6/12 + 5 8/12 − 1 11/12 = 13 2/12 − 1 11/12 = 11 3/12 = 11 1/4."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "More than one step",
+        "text": "Plan first: what do you know, what is asked, which steps lead there? Parts of one amount are taken away one after the other. For the third side of a triangle, take both sides you know away from the perimeter. If one has more than another and both together are asked, first find the greater number, then add both. If the start is asked, go back from the end: add what was taken out and take away what was added. For all steps use one common denominator."
+      },
+      {
+        "heading": "Example",
+        "text": "6 9/22 and 2/11 more is 6 13/22; together they are 13."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Ana walks 3 5/8 miles on Friday, 3 1/3 miles on Saturday and 3 1/4 miles on Sunday. How many miles is that in all? Give the answer in simplest form.",
+            "answer": "10 5/24",
+            "wrong": [
+              {
+                "option": "6 23/24",
+                "text": "3 1/4 was left out. 3 5/8 + 3 1/3 + 3 1/4 = 3 15/24 + 3 8/24 + 3 6/24 = 9 29/24 = 10 5/24."
+              },
+              {
+                "option": "9 7/15",
+                "text": "That adds the numerators and the denominators. 3 5/8 + 3 1/3 + 3 1/4 = 3 15/24 + 3 8/24 + 3 6/24 = 9 29/24 = 10 5/24."
+              },
+              {
+                "option": "6 7/8",
+                "text": "3 1/3 was left out. 3 5/8 + 3 1/3 + 3 1/4 = 3 15/24 + 3 8/24 + 3 6/24 = 9 29/24 = 10 5/24."
+              }
+            ],
+            "right": "10 5/24. 3 5/8 + 3 1/3 + 3 1/4 = 3 15/24 + 3 8/24 + 3 6/24 = 9 29/24 = 10 5/24."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A board is 7 1/6 yards long. Tao saws off 1 1/2 yards for a shelf and 2 4/5 yards for a step. How many yards of the board are left? Give the answer in simplest form.",
+            "answer": "2 13/15",
+            "wrong": [
+              {
+                "option": "5 2/3",
+                "text": "2 4/5 was left out. 7 1/6 − 1 1/2 − 2 4/5 = 7 5/30 − 1 15/30 − 2 24/30 = 5 20/30 − 2 24/30 = 2 26/30 = 2 13/15."
+              },
+              {
+                "option": "8 7/15",
+                "text": "2 4/5 was added, not subtracted. 7 1/6 − 1 1/2 − 2 4/5 = 7 5/30 − 1 15/30 − 2 24/30 = 5 20/30 − 2 24/30 = 2 26/30 = 2 13/15."
+              },
+              {
+                "option": "4 11/30",
+                "text": "1 1/2 was left out. 7 1/6 − 1 1/2 − 2 4/5 = 7 5/30 − 1 15/30 − 2 24/30 = 5 20/30 − 2 24/30 = 2 26/30 = 2 13/15."
+              }
+            ],
+            "right": "2 13/15. 7 1/6 − 1 1/2 − 2 4/5 = 7 5/30 − 1 15/30 − 2 24/30 = 5 20/30 − 2 24/30 = 2 26/30 = 2 13/15."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The perimeter of a triangle is 20 1/3 yards. Two of its sides measure 6 7/8 yards and 4 7/12 yards. How many yards does the third side measure? Write the answer in simplest form.",
+            "answer": "8 7/8",
+            "wrong": [
+              {
+                "option": "18 1/24",
+                "text": "4 7/12 was added, not subtracted. 20 1/3 − 6 7/8 − 4 7/12 = 20 8/24 − 6 21/24 − 4 14/24 = 13 11/24 − 4 14/24 = 8 21/24 = 8 7/8."
+              },
+              {
+                "option": "13 11/24",
+                "text": "4 7/12 was left out. 20 1/3 − 6 7/8 − 4 7/12 = 20 8/24 − 6 21/24 − 4 14/24 = 13 11/24 − 4 14/24 = 8 21/24 = 8 7/8."
+              },
+              {
+                "option": "15 3/4",
+                "text": "6 7/8 was left out. 20 1/3 − 6 7/8 − 4 7/12 = 20 8/24 − 6 21/24 − 4 14/24 = 13 11/24 − 4 14/24 = 8 21/24 = 8 7/8."
+              }
+            ],
+            "right": "8 7/8. 20 1/3 − 6 7/8 − 4 7/12 = 20 8/24 − 6 21/24 − 4 14/24 = 13 11/24 − 4 14/24 = 8 21/24 = 8 7/8."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "There is 12 2/3 gallons of lemonade at a fair. The guests drink 4 2/5 gallons, and Lea makes 2 5/6 gallons more. How many gallons are there now? Write the answer in simplest form.",
+            "answer": "11 1/10",
+            "wrong": [
+              {
+                "option": "8 4/15",
+                "text": "2 5/6 was left out. 12 2/3 − 4 2/5 + 2 5/6 = 12 20/30 − 4 12/30 + 2 25/30 = 8 8/30 + 2 25/30 = 11 3/30 = 11 1/10."
+              },
+              {
+                "option": "15 1/2",
+                "text": "4 2/5 was left out. 12 2/3 − 4 2/5 + 2 5/6 = 12 20/30 − 4 12/30 + 2 25/30 = 8 8/30 + 2 25/30 = 11 3/30 = 11 1/10."
+              },
+              {
+                "option": "5 13/30",
+                "text": "2 5/6 was subtracted, not added. 12 2/3 − 4 2/5 + 2 5/6 = 12 20/30 − 4 12/30 + 2 25/30 = 8 8/30 + 2 25/30 = 11 3/30 = 11 1/10."
+              }
+            ],
+            "right": "11 1/10. 12 2/3 − 4 2/5 + 2 5/6 = 12 20/30 − 4 12/30 + 2 25/30 = 8 8/30 + 2 25/30 = 11 3/30 = 11 1/10."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Lea picks 7 1/12 pounds of cherries. Ana picks 1 5/8 pounds more than Lea. How many pounds do they pick together? Give the answer in simplest form.",
+            "answer": "15 19/24",
+            "wrong": [
+              {
+                "option": "12 13/24",
+                "text": "Ana has more than Lea, not less. Ana: 7 1/12 + 1 5/8 = 7 2/24 + 1 15/24 = 8 17/24. Together: 7 1/12 + 8 17/24 = 15 19/24."
+              },
+              {
+                "option": "8 17/24",
+                "text": "That is Ana's number only. Ana: 7 1/12 + 1 5/8 = 7 2/24 + 1 15/24 = 8 17/24. Together: 7 1/12 + 8 17/24 = 15 19/24."
+              },
+              {
+                "option": "14 1/6",
+                "text": "Ana has 1 5/8 more, and it was left out. Ana: 7 1/12 + 1 5/8 = 7 2/24 + 1 15/24 = 8 17/24. Together: 7 1/12 + 8 17/24 = 15 19/24."
+              }
+            ],
+            "right": "15 19/24. Ana: 7 1/12 + 1 5/8 = 7 2/24 + 1 15/24 = 8 17/24. Together: 7 1/12 + 8 17/24 = 15 19/24."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A shop sells 3 1/5 pounds of nuts and then gets 1 1/3 pounds more. Now it has 9 5/6 pounds of nuts. How many pounds did it have at the start? Give the answer in simplest form.",
+            "answer": "11 7/10",
+            "wrong": [
+              {
+                "option": "13 1/30",
+                "text": "1 1/3 was left out. Go back from the end: add what was taken out and take away what was added. 9 5/6 + 3 1/5 − 1 1/3 = 9 25/30 + 3 6/30 − 1 10/30 = 13 1/30 − 1 10/30 = 11 21/30 = 11 7/10."
+              },
+              {
+                "option": "8 1/2",
+                "text": "3 1/5 was left out. Go back from the end: add what was taken out and take away what was added. 9 5/6 + 3 1/5 − 1 1/3 = 9 25/30 + 3 6/30 − 1 10/30 = 13 1/30 − 1 10/30 = 11 21/30 = 11 7/10."
+              },
+              {
+                "option": "14 11/30",
+                "text": "1 1/3 was added, not subtracted. Go back from the end: add what was taken out and take away what was added. 9 5/6 + 3 1/5 − 1 1/3 = 9 25/30 + 3 6/30 − 1 10/30 = 13 1/30 − 1 10/30 = 11 21/30 = 11 7/10."
+              }
+            ],
+            "right": "11 7/10. Go back from the end: add what was taken out and take away what was added. 9 5/6 + 3 1/5 − 1 1/3 = 9 25/30 + 3 6/30 − 1 10/30 = 13 1/30 − 1 10/30 = 11 21/30 = 11 7/10."
+          }
+        ]
+      }
+    ]
+  }
+}

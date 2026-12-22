@@ -1,0 +1,149 @@
+{
+  "id": "g5-7.5.2",
+  "number": "7.5.2",
+  "name": "Add 3 or more fractions with unlike denominators",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Add more than two fractions",
+      "text": "Find one denominator that works for all of them. For 1/2, 2/11 and 3/22 it is 22: 11/22, 4/22 and 3/22 make 18/22, and that is 9/11. You can add in any order, so look first for fractions that make a whole: 5/13 and 8/13 are 1. If a sum must be a whole number and one fraction is missing, add the ones you know and take the sum away from the whole number. Count your addends at the end: no fraction may be left out."
+    },
+    {
+      "heading": "Example",
+      "text": "5/13, 2/11 and 8/13 make 1 2/11."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the sum 1/12 + 1/9 + 11/18. Write the answer in simplest form.",
+          "answer": "29/36",
+          "wrong": [
+            {
+              "option": "25/36",
+              "text": "1/9 was left out. 1/12 + 1/9 + 11/18 = 3/36 + 4/36 + 22/36 = 29/36."
+            },
+            {
+              "option": "1/3",
+              "text": "That adds the numerators and the denominators. 1/12 + 1/9 + 11/18 = 3/36 + 4/36 + 22/36 = 29/36."
+            },
+            {
+              "option": "13/36",
+              "text": "That changes the denominators but not the numerators. 1/12 + 1/9 + 11/18 = 3/36 + 4/36 + 22/36 = 29/36."
+            }
+          ],
+          "right": "29/36. 1/12 + 1/9 + 11/18 = 3/36 + 4/36 + 22/36 = 29/36."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which sum shows 1/6 + 1/2 + 7/12 with the least common denominator?",
+          "answer": "2/12 + 6/12 + 7/12",
+          "wrong": [
+            {
+              "option": "4/24 + 12/24 + 14/24",
+              "text": "24 is a common denominator, but not the least one. The least common denominator is 12: 1/6 = 2/12, 1/2 = 6/12."
+            },
+            {
+              "option": "2/12 + 1/12 + 7/12",
+              "text": "The numerator of 1/2 was not multiplied. The least common denominator is 12: 1/6 = 2/12, 1/2 = 6/12."
+            },
+            {
+              "option": "1/12 + 1/12 + 7/12",
+              "text": "That changes the denominators but not the numerators. The least common denominator is 12: 1/6 = 2/12, 1/2 = 6/12."
+            }
+          ],
+          "right": "2/12 + 6/12 + 7/12. The least common denominator is 12: 1/6 = 2/12, 1/2 = 6/12."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Add: 9/10 + 8/15 + 3/4. What is the sum, as a mixed number in simplest form?",
+          "answer": "2 11/60",
+          "wrong": [
+            {
+              "option": "20/29",
+              "text": "That adds the numerators and the denominators. 9/10 + 8/15 + 3/4 = 54/60 + 32/60 + 45/60 = 131/60 = 2 11/60."
+            },
+            {
+              "option": "1/3",
+              "text": "That changes the denominators but not the numerators. 9/10 + 8/15 + 3/4 = 54/60 + 32/60 + 45/60 = 131/60 = 2 11/60."
+            },
+            {
+              "option": "1 13/20",
+              "text": "8/15 was left out. 9/10 + 8/15 + 3/4 = 54/60 + 32/60 + 45/60 = 131/60 = 2 11/60."
+            }
+          ],
+          "right": "2 11/60. 9/10 + 8/15 + 3/4 = 54/60 + 32/60 + 45/60 = 131/60 = 2 11/60."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Look for two fractions that make a whole. What is 4/7 + 1/2 + 3/7 + 3/10 in simplest form?",
+          "answer": "1 4/5",
+          "wrong": [
+            {
+              "option": "1 3/10",
+              "text": "1/2 was left out. 4/7 + 3/7 = 1, and 1/2 + 3/10 = 5/10 + 3/10 = 8/10 = 4/5: in all 1 4/5."
+            },
+            {
+              "option": "1 1/2",
+              "text": "3/10 was left out. 4/7 + 3/7 = 1, and 1/2 + 3/10 = 5/10 + 3/10 = 8/10 = 4/5: in all 1 4/5."
+            },
+            {
+              "option": "1 2/5",
+              "text": "The numerators of the other two fractions were not renamed. 4/7 + 3/7 = 1, and 1/2 + 3/10 = 5/10 + 3/10 = 8/10 = 4/5: in all 1 4/5."
+            }
+          ],
+          "right": "1 4/5. 4/7 + 3/7 = 1, and 1/2 + 3/10 = 5/10 + 3/10 = 8/10 = 4/5: in all 1 4/5."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "2/3 + 1/8 + ___ = 1. What is the missing number in simplest form?",
+          "answer": "5/24",
+          "wrong": [
+            {
+              "option": "7/8",
+              "text": "2/3 must be taken away too. 2/3 + 1/8 = 16/24 + 3/24 = 19/24. Then 1 − 19/24 = 5/24."
+            },
+            {
+              "option": "1/3",
+              "text": "1/8 must be taken away too. 2/3 + 1/8 = 16/24 + 3/24 = 19/24. Then 1 − 19/24 = 5/24."
+            },
+            {
+              "option": "8/11",
+              "text": "The first two fractions were added across, numerators and denominators. 2/3 + 1/8 = 16/24 + 3/24 = 19/24. Then 1 − 19/24 = 5/24."
+            }
+          ],
+          "right": "5/24. 2/3 + 1/8 = 16/24 + 3/24 = 19/24. Then 1 − 19/24 = 5/24."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Add all four: 7/8 + 3/10 + 1/5 + 3/4. What is the sum in simplest form?",
+          "answer": "2 1/8",
+          "wrong": [
+            {
+              "option": "14/27",
+              "text": "That adds the numerators and the denominators. 7/8 + 3/10 + 1/5 + 3/4 = 35/40 + 12/40 + 8/40 + 30/40 = 85/40 = 2 5/40 = 2 1/8."
+            },
+            {
+              "option": "1 3/8",
+              "text": "3/4 was left out. 7/8 + 3/10 + 1/5 + 3/4 = 35/40 + 12/40 + 8/40 + 30/40 = 85/40 = 2 5/40 = 2 1/8."
+            },
+            {
+              "option": "7/20",
+              "text": "That changes the denominators but not the numerators. 7/8 + 3/10 + 1/5 + 3/4 = 35/40 + 12/40 + 8/40 + 30/40 = 85/40 = 2 5/40 = 2 1/8."
+            }
+          ],
+          "right": "2 1/8. 7/8 + 3/10 + 1/5 + 3/4 = 35/40 + 12/40 + 8/40 + 30/40 = 85/40 = 2 5/40 = 2 1/8."
+        }
+      ]
+    }
+  ]
+}
