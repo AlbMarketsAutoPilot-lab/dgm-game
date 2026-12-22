@@ -1600,6 +1600,21 @@
   new, and `build` has `mid` (bigger cubes in the middle of the card, only used here); seen at 390x844, 360x640 and
   844x390, with question texts shortened so that the pictures stay readable. Answers are 4 or more wherever a question
   has a number answer, so that three smaller wrong numbers above 0 always exist.
+- **Grade 5 Topic 12 "Convert Measurements" (M9, 22 Dec 2026), 16 chapters, 12.1.1 to 12.9.1** (owner's list, 9 lessons,
+  none created). One file, `src/math/g5/t12.ts`; `test/g5/check12.ts` works every answer out again from its own table of
+  unit sizes and the amounts in the question's words, and checks every worked sum in the corrections. Grade 4 Topic 13
+  changes bigger units into smaller ones, mixed amounts, tables and fractions below 1, so Topic 12 goes on (Common Core
+  5.MD.A.1): small units into bigger ones with larger numbers, three units at once (gallons, quarts, cups), a bigger unit
+  opened ("7 feet 4 inches = 6 feet ___ inches"), the step or the expression that changes a unit (powers of ten, × 3 ×
+  12), which mistake someone made, an amount between two whole numbers, three amounts in order; mixed numbers and decimals
+  of a unit both ways (45 inches = 3 3/4 feet, 95 grams = 0.095 kilograms, 2 feet 6 inches is 2.5 feet, not 2.6), how the
+  decimal point moves; time (fractions and tenths of an hour, two steps, days, hours, and minutes); stories with two to
+  four steps (cost, laps, panels, loads, recipes, two shops, lamps on a path); precise answers (what a number stands for,
+  the first wrong line, how many fit and what is left, how many packs to buy, enough or short by how much).
+  **Metric and US:** every chapter but 12.7.1 (time is the same in both); as in Grade 4, a chapter whose title names one
+  system keeps its title and its other version practices the same skill in the other system: the fraction chapters use
+  fractions of metric units, the decimal chapters decimals of US units (halves, fourths, eighths, tenths). No picture
+  kind is used; the longest texts (12.9.1) seen at 390x844, 360x640 and 844x390. Options are 31 letters at most.
 - **Metric and US conversion of the older Topics: done (owner, 17 Dec 2026).** A search of every chapter for unit words
   and marks found that every Grade 2 and Grade 3 chapter with a measurement unit has its US version (Grade 2: 36 chapters,
   Grade 3: 45); Grade 4 was built with both (32). Kindergarten and Grade 1 use no standard units (cups of water, steps),
@@ -1608,7 +1623,7 @@
   recommendation, asked by the owner). `docs/prompts/MathMode_M9_G5.md` is the Grade 5 session card: token saving
   (one Topic per session, medium effort after Topic 1, reading by parts, tests split per Topic), better quality (more
   sentence forms, real contexts, more steps), the set-up around the sample chapter g5-1.1.3, and the prompt to paste.
-- **The next session:** Grade 5 Topic 12, from `docs/prompts/MathMode_M9_G5.md` (medium effort).
+- **The next session:** Grade 5 Topic 13, from `docs/prompts/MathMode_M9_G5.md` (medium effort).
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

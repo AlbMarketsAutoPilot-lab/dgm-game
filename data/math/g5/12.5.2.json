@@ -1,0 +1,297 @@
+{
+  "id": "g5-12.5.2",
+  "number": "12.5.2",
+  "name": "Convert metric units of volume involving decimals",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Volumes with a decimal point",
+      "text": "1 liter (L) = 1,000 milliliters (mL). The factor is 1,000, so the decimal point moves 3 places: left from milliliters to liters, right from liters to milliliters. Fill empty places with zeros: 7 milliliters are 0.007 liters. In stories, change everything into the small unit first, then multiply, add, or subtract. Change back at the end if the question asks for it."
+    },
+    {
+      "heading": "Example",
+      "text": "20 liters and 7 milliliters are 20.007 liters."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A tank holds 7.545 liters of water. What is that in milliliters?",
+          "answer": "7,545",
+          "wrong": [
+            {
+              "option": "7,000",
+              "text": "That leaves out the part after 7 liters. 1 liter is 1,000 milliliters, so multiply: 7.545 × 1,000 = 7,545."
+            },
+            {
+              "option": "6,545",
+              "text": "That is 1 liter too little. 1 liter is 1,000 milliliters, so multiply: 7.545 × 1,000 = 7,545."
+            },
+            {
+              "option": "7,535",
+              "text": "That is 10 too little. 1 liter is 1,000 milliliters, so multiply: 7.545 × 1,000 = 7,545."
+            }
+          ],
+          "right": "7,545. 1 liter is 1,000 milliliters, so multiply: 7.545 × 1,000 = 7,545.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How do you write 5.89 liters in liters and milliliters?",
+          "answer": "5 liters 890 milliliters",
+          "wrong": [
+            {
+              "option": "5 liters 89 milliliters",
+              "text": "The digits after the point are parts of a liter, not milliliters. 0.89 of a liter is 890 milliliters."
+            },
+            {
+              "option": "5 liters 8,900 milliliters",
+              "text": "That is 10 times too much after the point. 0.89 of a liter is 890 milliliters."
+            },
+            {
+              "option": "5 liters 110 milliliters",
+              "text": "That is the part that is missing. 0.89 of a liter is 890 milliliters."
+            }
+          ],
+          "right": "5 liters 890 milliliters. 0.89 of a liter is 890 milliliters."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A barrel holds 9,820 milliliters of apple juice. How many liters is that, written as a decimal?",
+          "answer": "9.82",
+          "wrong": [
+            {
+              "option": "98.2",
+              "text": "That is 10 times too much. 1 liter is 1,000 milliliters, so divide: 9,820 ÷ 1,000 = 9.82."
+            },
+            {
+              "option": "9",
+              "text": "That leaves out the last 820 milliliters. 1 liter is 1,000 milliliters, so divide: 9,820 ÷ 1,000 = 9.82."
+            },
+            {
+              "option": "9.18",
+              "text": "Use the milliliters left over, not the milliliters missing. 1 liter is 1,000 milliliters, so divide: 9,820 ÷ 1,000 = 9.82."
+            }
+          ],
+          "right": "9.82. 1 liter is 1,000 milliliters, so divide: 9,820 ÷ 1,000 = 9.82."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "You change milliliters into liters. How does the decimal point move?",
+          "answer": "3 places to the left",
+          "wrong": [
+            {
+              "option": "3 places to the right",
+              "text": "That goes the other way: liters are bigger, so the number gets smaller. 1 liter is 1,000 milliliters: divide by 1,000."
+            },
+            {
+              "option": "2 places to the left",
+              "text": "That is for a factor of 100. 1 liter is 1,000 milliliters: divide by 1,000."
+            },
+            {
+              "option": "2 places to the right",
+              "text": "The direction and the number of places are both wrong. 1 liter is 1,000 milliliters: divide by 1,000."
+            }
+          ],
+          "right": "3 places to the left. 1 liter is 1,000 milliliters: divide by 1,000."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which amount equals 12.935 liters?",
+          "answer": "12,935 milliliters",
+          "wrong": [
+            {
+              "option": "129,350 milliliters",
+              "text": "1 liter is 1,000 milliliters, not 10,000. 1 liter is 1,000 milliliters: 12.935 × 1,000 = 12,935."
+            },
+            {
+              "option": "1,293.5 milliliters",
+              "text": "1 liter is 1,000 milliliters, not 100. 1 liter is 1,000 milliliters: 12.935 × 1,000 = 12,935."
+            },
+            {
+              "option": "129.35 milliliters",
+              "text": "1 liter is 1,000 milliliters, not 10. 1 liter is 1,000 milliliters: 12.935 × 1,000 = 12,935."
+            }
+          ],
+          "right": "12,935 milliliters. 1 liter is 1,000 milliliters: 12.935 × 1,000 = 12,935."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao has 9.45 liters of soup and makes 2 bowls with 740 milliliters each. How many milliliters of soup are left?",
+          "answer": "7,970",
+          "wrong": [
+            {
+              "option": "8,710",
+              "text": "That takes away 1 bowl only. 1 liter is 1,000 milliliters, so multiply: 9.45 × 1,000 = 9,450. 2 × 740 = 1,480, and 9,450 − 1,480 = 7,970."
+            },
+            {
+              "option": "9,450",
+              "text": "That is all the soup before. 1 liter is 1,000 milliliters, so multiply: 9.45 × 1,000 = 9,450. 2 × 740 = 1,480, and 9,450 − 1,480 = 7,970."
+            },
+            {
+              "option": "7,975",
+              "text": "That is 5 too much. 1 liter is 1,000 milliliters, so multiply: 9.45 × 1,000 = 9,450. 2 × 740 = 1,480, and 9,450 − 1,480 = 7,970."
+            }
+          ],
+          "right": "7,970. 1 liter is 1,000 milliliters, so multiply: 9.45 × 1,000 = 9,450. 2 × 740 = 1,480, and 9,450 − 1,480 = 7,970.",
+          "shuffle": true
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Volumes with a decimal point",
+        "text": "1 cup (c) = 8 fluid ounces (fl oz), 1 pint (pt) = 2 cups, 1 quart (qt) = 2 pints, 1 gallon (gal) = 4 quarts. A decimal part of a gallon is a part of 4 quarts, and a decimal part of a cup is a part of 8 fluid ounces. Multiply the decimal by that number. To go back, divide. In stories, change everything into the small unit first, then multiply, add, or subtract. Change back at the end if the question asks for it."
+      },
+      {
+        "heading": "Example",
+        "text": "20 gallons and 2 quarts are 20.5 gallons."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A barrel holds 8.5 gallons of apple juice. How many quarts is that?",
+            "answer": "34",
+            "wrong": [
+              {
+                "option": "32",
+                "text": "That leaves out the part after 8 gallons. 1 gallon is 4 quarts, so multiply: 8.5 × 4 = 34."
+              },
+              {
+                "option": "17",
+                "text": "There are 4 quarts in 1 gallon, not 2. 1 gallon is 4 quarts, so multiply: 8.5 × 4 = 34."
+              },
+              {
+                "option": "30",
+                "text": "That is 1 gallon too little. 1 gallon is 4 quarts, so multiply: 8.5 × 4 = 34."
+              }
+            ],
+            "right": "34. 1 gallon is 4 quarts, so multiply: 8.5 × 4 = 34.",
+            "shuffle": true
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "How do you write 11 quarts 2 cups in quarts only?",
+            "answer": "11.5",
+            "wrong": [
+              {
+                "option": "11.2",
+                "text": "2 cups are not 0.2 of a quart: 1 quart has 4 cups. 2 cups are 0.5 of a quart."
+              },
+              {
+                "option": "11",
+                "text": "That leaves out the last 2 cups. 2 cups are 0.5 of a quart."
+              },
+              {
+                "option": "12.5",
+                "text": "That is 1 quart too much. 2 cups are 0.5 of a quart."
+              }
+            ],
+            "right": "11.5. 2 cups are 0.5 of a quart."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A barrel holds 7 quarts of apple juice. Write it in gallons, as a decimal.",
+            "answer": "1.75",
+            "wrong": [
+              {
+                "option": "1.3",
+                "text": "3 quarts are not 0.3 of a gallon: 1 gallon has 4 quarts. 1 gallon is 4 quarts, so divide: 7 ÷ 4 = 1.75."
+              },
+              {
+                "option": "1.25",
+                "text": "Use the quarts left over, not the quarts missing. 1 gallon is 4 quarts, so divide: 7 ÷ 4 = 1.75."
+              },
+              {
+                "option": "1",
+                "text": "That leaves out the last 3 quarts. 1 gallon is 4 quarts, so divide: 7 ÷ 4 = 1.75."
+              }
+            ],
+            "right": "1.75. 1 gallon is 4 quarts, so divide: 7 ÷ 4 = 1.75."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Mei writes 3 quarts 1 cup as 3.1 quarts. That is wrong. What is the right number of quarts?",
+            "answer": "3.25",
+            "wrong": [
+              {
+                "option": "3",
+                "text": "That leaves out the last 1 cup. 1 quart has 4 cups, not 10, so 1 cup is 0.25 of a quart."
+              },
+              {
+                "option": "2.25",
+                "text": "That is 1 quart too little. 1 quart has 4 cups, not 10, so 1 cup is 0.25 of a quart."
+              },
+              {
+                "option": "4.25",
+                "text": "That is 1 quart too much. 1 quart has 4 cups, not 10, so 1 cup is 0.25 of a quart."
+              }
+            ],
+            "right": "3.25. 1 quart has 4 cups, not 10, so 1 cup is 0.25 of a quart."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Which list goes from the least to the greatest?",
+            "answer": "1.5 pt, 25 fl oz, 3.875 c",
+            "wrong": [
+              {
+                "option": "1.5 pt, 3.875 c, 25 fl oz",
+                "text": "That looks at the numbers only, not at the units. In fluid ounces: 24 < 25 < 31."
+              },
+              {
+                "option": "3.875 c, 25 fl oz, 1.5 pt",
+                "text": "That goes from the greatest to the least. In fluid ounces: 24 < 25 < 31."
+              },
+              {
+                "option": "3.875 c, 1.5 pt, 25 fl oz",
+                "text": "3.875 c is more than 1.5 pt. In fluid ounces: 24 < 25 < 31."
+              }
+            ],
+            "right": "1.5 pt, 25 fl oz, 3.875 c. In fluid ounces: 24 < 25 < 31."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Tao has 6.25 gallons of water and makes 6 buckets with 12 cups each. How many cups of water are left?",
+            "answer": "28",
+            "wrong": [
+              {
+                "option": "24",
+                "text": "Tao has 6.25 gallons, not only 6. 1 gallon is 16 cups, so multiply: 6.25 × 16 = 100. 6 × 12 = 72, and 100 − 72 = 28."
+              },
+              {
+                "option": "72",
+                "text": "That is what is used, not what is left. 1 gallon is 16 cups, so multiply: 6.25 × 16 = 100. 6 × 12 = 72, and 100 − 72 = 28."
+              },
+              {
+                "option": "88",
+                "text": "That takes away 1 bucket only. 1 gallon is 16 cups, so multiply: 6.25 × 16 = 100. 6 × 12 = 72, and 100 − 72 = 28."
+              }
+            ],
+            "right": "28. 1 gallon is 16 cups, so multiply: 6.25 × 16 = 100. 6 × 12 = 72, and 100 − 72 = 28.",
+            "shuffle": true
+          }
+        ]
+      }
+    ]
+  }
+}

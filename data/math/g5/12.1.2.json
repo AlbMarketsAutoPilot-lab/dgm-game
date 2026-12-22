@@ -1,0 +1,295 @@
+{
+  "id": "g5-12.1.2",
+  "number": "12.1.2",
+  "name": "Convert customary units of length involving fractions",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Parts of a unit",
+      "text": "1 kilometer (km) = 1,000 meters (m), 1 meter = 100 centimeters (cm), 1 centimeter = 10 millimeters (mm). When a length does not make whole meters, the rest is a fraction. Write what is left over the number that makes a whole one, then simplify. To go back, find the fraction of 100 centimeters and add it to the whole meters. Be careful: 5 centimeters are 5/100 of a meter, not 5/10. The bottom number tells how many small units make one big unit."
+    },
+    {
+      "heading": "Example",
+      "text": "2,007 centimeters are 20 7/100 meters."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A roll of tape is 9 3/4 meters long. How many centimeters is that?",
+          "answer": "975",
+          "wrong": [
+            {
+              "option": "900",
+              "text": "That leaves out the part after 9 meters. 9 meters is 900 centimeters, and 3/4 of a meter is 75 centimeters: 900 + 75 = 975."
+            },
+            {
+              "option": "903",
+              "text": "3/4 of a meter is 75 centimeters, not 3. 9 meters is 900 centimeters, and 3/4 of a meter is 75 centimeters: 900 + 75 = 975."
+            },
+            {
+              "option": "875",
+              "text": "That is 1 meter too little. 9 meters is 900 centimeters, and 3/4 of a meter is 75 centimeters: 900 + 75 = 975."
+            }
+          ],
+          "right": "975. 9 meters is 900 centimeters, and 3/4 of a meter is 75 centimeters: 900 + 75 = 975.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "500 meters are a part of a kilometer. Which part, in simplest form?",
+          "answer": "1/2",
+          "wrong": [
+            {
+              "option": "1/4",
+              "text": "That is out of 2 kilometers. 1 kilometer has 1,000 meters, so 500 meters are 500/1,000 of a kilometer, or 1/2."
+            },
+            {
+              "option": "2/3",
+              "text": "Adding 1 to the top and the bottom changes the fraction. 1 kilometer has 1,000 meters, so 500 meters are 500/1,000 of a kilometer, or 1/2."
+            },
+            {
+              "option": "1/3",
+              "text": "Simplify 500/1,000: divide the top and the bottom by the same number. 1 kilometer has 1,000 meters, so 500 meters are 500/1,000 of a kilometer, or 1/2."
+            }
+          ],
+          "right": "1/2. 1 kilometer has 1,000 meters, so 500 meters are 500/1,000 of a kilometer, or 1/2."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A road is 8,250 meters long. Write it in kilometers, as a mixed number.",
+          "answer": "8 1/4",
+          "wrong": [
+            {
+              "option": "82 1/2",
+              "text": "That is 10 times too much. 1,000 meters make 1 kilometer. Take out 8 kilometers: 250 meters are left, and that is 1/4 of a kilometer."
+            },
+            {
+              "option": "8",
+              "text": "That leaves out the last 250 meters. 1,000 meters make 1 kilometer. Take out 8 kilometers: 250 meters are left, and that is 1/4 of a kilometer."
+            },
+            {
+              "option": "8 3/4",
+              "text": "Use the meters left over, not the meters missing. 1,000 meters make 1 kilometer. Take out 8 kilometers: 250 meters are left, and that is 1/4 of a kilometer."
+            }
+          ],
+          "right": "8 1/4. 1,000 meters make 1 kilometer. Take out 8 kilometers: 250 meters are left, and that is 1/4 of a kilometer."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How do you write 3 1/2 centimeters in centimeters and millimeters?",
+          "answer": "3 centimeters 5 millimeters",
+          "wrong": [
+            {
+              "option": "3 centimeters 1 millimeter",
+              "text": "1 is only the top number of the fraction. 1/2 of a centimeter is 5 millimeters."
+            },
+            {
+              "option": "3 centimeters 2 millimeters",
+              "text": "2 is only the bottom number of the fraction. 1/2 of a centimeter is 5 millimeters."
+            },
+            {
+              "option": "4 centimeters 5 millimeters",
+              "text": "That is 1 centimeter too many. 1/2 of a centimeter is 5 millimeters."
+            }
+          ],
+          "right": "3 centimeters 5 millimeters. 1/2 of a centimeter is 5 millimeters."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which list goes from the least to the greatest?",
+          "answer": "5 9/10 m, 5,920 mm, 693 1/2 cm",
+          "wrong": [
+            {
+              "option": "5 9/10 m, 693 1/2 cm, 5,920 mm",
+              "text": "That looks at the numbers only, not at the units. In millimeters: 5,900 < 5,920 < 6,935."
+            },
+            {
+              "option": "693 1/2 cm, 5,920 mm, 5 9/10 m",
+              "text": "That goes from the greatest to the least. In millimeters: 5,900 < 5,920 < 6,935."
+            },
+            {
+              "option": "693 1/2 cm, 5 9/10 m, 5,920 mm",
+              "text": "693 1/2 cm is more than 5 9/10 m. In millimeters: 5,900 < 5,920 < 6,935."
+            }
+          ],
+          "right": "5 9/10 m, 5,920 mm, 693 1/2 cm. In millimeters: 5,900 < 5,920 < 6,935."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Each bow takes 75 centimeters of ribbon. How much ribbon do 10 bows take, in meters?",
+          "answer": "7 1/2",
+          "wrong": [
+            {
+              "option": "75",
+              "text": "That is 10 times too much. 10 × 75 = 750 centimeters. 100 centimeters make 1 meter. Take out 7 meters: 50 centimeters are left, and that is 1/2 of a meter."
+            },
+            {
+              "option": "8 1/2",
+              "text": "That is 1 meter too much. 10 × 75 = 750 centimeters. 100 centimeters make 1 meter. Take out 7 meters: 50 centimeters are left, and that is 1/2 of a meter."
+            },
+            {
+              "option": "7",
+              "text": "That leaves out the last 50 centimeters. 10 × 75 = 750 centimeters. 100 centimeters make 1 meter. Take out 7 meters: 50 centimeters are left, and that is 1/2 of a meter."
+            }
+          ],
+          "right": "7 1/2. 10 × 75 = 750 centimeters. 100 centimeters make 1 meter. Take out 7 meters: 50 centimeters are left, and that is 1/2 of a meter."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Parts of a unit",
+        "text": "1 foot (ft) = 12 inches (in.), 1 yard (yd) = 3 feet, 1 mile (mi) = 1,760 yards = 5,280 feet. When a length does not make whole feet, the rest is a fraction. Write what is left over the number that makes a whole one, then simplify. To go back, find the fraction of 12 inches and add it to the whole feet. Be careful: 7 inches are 7/12 of a foot, not 7/10. The bottom number tells how many small units make one big unit."
+      },
+      {
+        "heading": "Example",
+        "text": "247 inches are 20 feet and 7 inches, or 20 7/12 feet."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A road is 4 2/3 miles long. What is that in feet?",
+            "answer": "24,640",
+            "wrong": [
+              {
+                "option": "29,920",
+                "text": "That is 1 mile too much. 4 miles is 21,120 feet, and 2/3 of a mile is 3,520 feet: 21,120 + 3,520 = 24,640."
+              },
+              {
+                "option": "24,650",
+                "text": "That is 10 too much. 4 miles is 21,120 feet, and 2/3 of a mile is 3,520 feet: 21,120 + 3,520 = 24,640."
+              },
+              {
+                "option": "24,660",
+                "text": "That is 20 too much. 4 miles is 21,120 feet, and 2/3 of a mile is 3,520 feet: 21,120 + 3,520 = 24,640."
+              }
+            ],
+            "right": "24,640. 4 miles is 21,120 feet, and 2/3 of a mile is 3,520 feet: 21,120 + 3,520 = 24,640.",
+            "shuffle": true
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "3,520 feet are a part of a mile. Which part, in simplest form?",
+            "answer": "2/3",
+            "wrong": [
+              {
+                "option": "1/3",
+                "text": "That is the part missing to 1 mile. 1 mile has 5,280 feet, so 3,520 feet are 3,520/5,280 of a mile, or 2/3."
+              },
+              {
+                "option": "3/4",
+                "text": "Adding 1 to the top and the bottom changes the fraction. 1 mile has 5,280 feet, so 3,520 feet are 3,520/5,280 of a mile, or 2/3."
+              },
+              {
+                "option": "1/2",
+                "text": "Simplify 3,520/5,280: divide the top and the bottom by the same number. 1 mile has 5,280 feet, so 3,520 feet are 3,520/5,280 of a mile, or 2/3."
+              }
+            ],
+            "right": "2/3. 1 mile has 5,280 feet, so 3,520 feet are 3,520/5,280 of a mile, or 2/3."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A rope is 44 inches long. Write it in feet, as a mixed number.",
+            "answer": "3 2/3",
+            "wrong": [
+              {
+                "option": "3 4/5",
+                "text": "8 inches are not 4/5 of a foot: 1 foot has 12 inches. 12 inches make 1 foot. Take out 3 feet: 8 inches are left, and that is 2/3 of a foot."
+              },
+              {
+                "option": "3 1/3",
+                "text": "Use the inches left over, not the inches missing. 12 inches make 1 foot. Take out 3 feet: 8 inches are left, and that is 2/3 of a foot."
+              },
+              {
+                "option": "3",
+                "text": "That leaves out the last 8 inches. 12 inches make 1 foot. Take out 3 feet: 8 inches are left, and that is 2/3 of a foot."
+              }
+            ],
+            "right": "3 2/3. 12 inches make 1 foot. Take out 3 feet: 8 inches are left, and that is 2/3 of a foot."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "How do you write 10 1/3 yards in yards and inches?",
+            "answer": "10 yards 12 inches",
+            "wrong": [
+              {
+                "option": "10 yards 1 inch",
+                "text": "1 is only the top number of the fraction. 1/3 of a yard is 12 inches."
+              },
+              {
+                "option": "10 yards 24 inches",
+                "text": "That is the part that is missing. 1/3 of a yard is 12 inches."
+              },
+              {
+                "option": "10 yards 3 inches",
+                "text": "3 is only the bottom number of the fraction. 1/3 of a yard is 12 inches."
+              }
+            ],
+            "right": "10 yards 12 inches. 1/3 of a yard is 12 inches."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Which list is in order, the least first?",
+            "answer": "15 1/2 ft, 225 in., 6 1/2 yd",
+            "wrong": [
+              {
+                "option": "6 1/2 yd, 15 1/2 ft, 225 in.",
+                "text": "That looks at the numbers only, not at the units. In inches: 186 < 225 < 234."
+              },
+              {
+                "option": "6 1/2 yd, 225 in., 15 1/2 ft",
+                "text": "That goes from the greatest to the least. In inches: 186 < 225 < 234."
+              },
+              {
+                "option": "225 in., 6 1/2 yd, 15 1/2 ft",
+                "text": "225 in. is more than 15 1/2 ft. In inches: 186 < 225 < 234."
+              }
+            ],
+            "right": "15 1/2 ft, 225 in., 6 1/2 yd. In inches: 186 < 225 < 234."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Each bow takes 6 inches of ribbon. How many feet of ribbon do 11 bows take?",
+            "answer": "5 1/2",
+            "wrong": [
+              {
+                "option": "5 3/5",
+                "text": "6 inches are not 3/5 of a foot: 1 foot has 12 inches. 11 × 6 = 66 inches. 12 inches make 1 foot. Take out 5 feet: 6 inches are left, and that is 1/2 of a foot."
+              },
+              {
+                "option": "6 1/2",
+                "text": "That is 1 foot too much. 11 × 6 = 66 inches. 12 inches make 1 foot. Take out 5 feet: 6 inches are left, and that is 1/2 of a foot."
+              },
+              {
+                "option": "5",
+                "text": "That leaves out the last 6 inches. 11 × 6 = 66 inches. 12 inches make 1 foot. Take out 5 feet: 6 inches are left, and that is 1/2 of a foot."
+              }
+            ],
+            "right": "5 1/2. 11 × 6 = 66 inches. 12 inches make 1 foot. Take out 5 feet: 6 inches are left, and that is 1/2 of a foot."
+          }
+        ]
+      }
+    ]
+  }
+}

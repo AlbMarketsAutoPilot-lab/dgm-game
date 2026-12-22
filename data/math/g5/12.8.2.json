@@ -1,0 +1,305 @@
+{
+  "id": "g5-12.8.2",
+  "number": "12.8.2",
+  "name": "Multi-step problems with metric unit conversions",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Plan the steps",
+      "text": "Before you calculate, make a plan. What is one day, one shelf, one recipe? Then what are all of them? Change units where two amounts must match. 1 liter (L) = 1,000 milliliters (mL). 1 kilogram (kg) = 1,000 grams (g), 1 gram = 1,000 milligrams (mg). For things that stand in a line with equal spaces, count the spaces first: there is one more thing than spaces. When you compare two shops, find the price for the same amount in both. At the end, look at the unit of your answer."
+    },
+    {
+      "heading": "Example",
+      "text": "50 glasses of 200 milliliters are 10,000 milliliters, or 10 liters."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Lea drinks 6 glasses of water a day. Each glass holds 350 milliliters. How many liters of water does Lea drink in 10 days?",
+          "answer": "21",
+          "wrong": [
+            {
+              "option": "20",
+              "text": "That is 1 too little. 6 × 10 = 60 glasses, 60 × 350 = 21,000 milliliters, and 21,000 ÷ 1,000 = 21."
+            },
+            {
+              "option": "19",
+              "text": "That is 2 too little. 6 × 10 = 60 glasses, 60 × 350 = 21,000 milliliters, and 21,000 ÷ 1,000 = 21."
+            },
+            {
+              "option": "21,000",
+              "text": "That is in milliliters; change it into liters. 6 × 10 = 60 glasses, 60 × 350 = 21,000 milliliters, and 21,000 ÷ 1,000 = 21."
+            }
+          ],
+          "right": "21. 6 × 10 = 60 glasses, 60 × 350 = 21,000 milliliters, and 21,000 ÷ 1,000 = 21.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Books 35 millimeters thick stand side by side on a shelf 56 centimeters long. How many books fill 7 such shelves?",
+          "answer": "112",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "That is for 1 shelf only. A shelf is 560 millimeters long: 560 ÷ 35 = 16 books. 16 × 7 = 112."
+            },
+            {
+              "option": "128",
+              "text": "That is for 8 shelves. A shelf is 560 millimeters long: 560 ÷ 35 = 16 books. 16 × 7 = 112."
+            },
+            {
+              "option": "113",
+              "text": "That is 1 too much. A shelf is 560 millimeters long: 560 ÷ 35 = 16 books. 16 × 7 = 112."
+            }
+          ],
+          "right": "112. A shelf is 560 millimeters long: 560 ÷ 35 = 16 books. 16 × 7 = 112.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "400 milliliters of water flow out of a hose each second. 3 tubs hold 6 liters each. How many seconds does it take to fill them all?",
+          "answer": "45",
+          "wrong": [
+            {
+              "option": "18,000",
+              "text": "That is the number of milliliters. 3 × 6 = 18 liters, or 18,000 milliliters. 18,000 ÷ 400 = 45."
+            },
+            {
+              "option": "48",
+              "text": "That adds the tubs again. 3 × 6 = 18 liters, or 18,000 milliliters. 18,000 ÷ 400 = 45."
+            },
+            {
+              "option": "46",
+              "text": "That is 1 too much. 3 × 6 = 18 liters, or 18,000 milliliters. 18,000 ÷ 400 = 45."
+            }
+          ],
+          "right": "45. 3 × 6 = 18 liters, or 18,000 milliliters. 18,000 ÷ 400 = 45.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A recipe for 4 people takes 750 grams of pasta. A camp cooks it for 48 people. How many kilograms of pasta does the camp need?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "That is 1 too little. 48 ÷ 4 = 12 recipes, 12 × 750 = 9,000 grams, and 9,000 ÷ 1,000 = 9."
+            },
+            {
+              "option": "7",
+              "text": "That is 2 too little. 48 ÷ 4 = 12 recipes, 12 × 750 = 9,000 grams, and 9,000 ÷ 1,000 = 9."
+            },
+            {
+              "option": "9,000",
+              "text": "That is in grams; change it into kilograms. 48 ÷ 4 = 12 recipes, 12 × 750 = 9,000 grams, and 9,000 ÷ 1,000 = 9."
+            }
+          ],
+          "right": "9. 48 ÷ 4 = 12 recipes, 12 × 750 = 9,000 grams, and 9,000 ÷ 1,000 = 9.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A board is 4 meters long. Mei cuts off 3 shelves of 85 centimeters each and then cuts the rest into 5 equal blocks. How many centimeters long is each block?",
+          "answer": "29",
+          "wrong": [
+            {
+              "option": "28",
+              "text": "That is 1 too little. 400 − 3 × 85 = 145 centimeters are left, and 145 ÷ 5 = 29."
+            },
+            {
+              "option": "27",
+              "text": "That is 2 too little. 400 − 3 × 85 = 145 centimeters are left, and 145 ÷ 5 = 29."
+            },
+            {
+              "option": "26",
+              "text": "That is 3 too little. 400 − 3 × 85 = 145 centimeters are left, and 145 ÷ 5 = 29."
+            }
+          ],
+          "right": "29. 400 − 3 × 85 = 145 centimeters are left, and 145 ÷ 5 = 29.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A path is 40 meters long. Lamps stand along it, 125 centimeters apart, with one lamp at each end. How many lamps are there?",
+          "answer": "33",
+          "wrong": [
+            {
+              "option": "32",
+              "text": "That counts the spaces; there is one more lamp than spaces. 4,000 ÷ 125 = 32 spaces, and one lamp more than spaces: 32 + 1 = 33."
+            },
+            {
+              "option": "31",
+              "text": "That leaves out the lamps at both ends. 4,000 ÷ 125 = 32 spaces, and one lamp more than spaces: 32 + 1 = 33."
+            },
+            {
+              "option": "30",
+              "text": "That is 3 too little. 4,000 ÷ 125 = 32 spaces, and one lamp more than spaces: 32 + 1 = 33."
+            }
+          ],
+          "right": "33. 4,000 ÷ 125 = 32 spaces, and one lamp more than spaces: 32 + 1 = 33.",
+          "shuffle": true
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Plan the steps",
+        "text": "Before you calculate, make a plan. What is one day, one shelf, one recipe? Then what are all of them? Change units where two amounts must match. 1 cup (c) = 8 fluid ounces (fl oz), 1 pint (pt) = 2 cups, 1 quart (qt) = 2 pints, 1 gallon (gal) = 4 quarts. 1 pound (lb) = 16 ounces (oz), 1 ton (T) = 2,000 pounds. For things that stand in a line with equal spaces, count the spaces first: there is one more thing than spaces. When you compare two shops, find the price for the same amount in both. At the end, look at the unit of your answer."
+      },
+      {
+        "heading": "Example",
+        "text": "50 glasses of 16 fluid ounces are 800 fluid ounces, or 25 quarts."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Tao drinks 3 glasses of water a day. Each glass holds 16 fluid ounces. How many quarts of water does Tao drink in 8 days?",
+            "answer": "12",
+            "wrong": [
+              {
+                "option": "384",
+                "text": "That is in fluid ounces; change it into quarts. 3 × 8 = 24 glasses, 24 × 16 = 384 fluid ounces, and 384 ÷ 32 = 12."
+              },
+              {
+                "option": "24",
+                "text": "That is in pints; 1 quart is 32 fluid ounces. 3 × 8 = 24 glasses, 24 × 16 = 384 fluid ounces, and 384 ÷ 32 = 12."
+              },
+              {
+                "option": "13",
+                "text": "That is 1 too much. 3 × 8 = 24 glasses, 24 × 16 = 384 fluid ounces, and 384 ÷ 32 = 12."
+              }
+            ],
+            "right": "12. 3 × 8 = 24 glasses, 24 × 16 = 384 fluid ounces, and 384 ÷ 32 = 12.",
+            "shuffle": true
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Books 2 inches thick stand side by side on a shelf 2 feet long. How many books fill 7 such shelves?",
+            "answer": "84",
+            "wrong": [
+              {
+                "option": "12",
+                "text": "That is for 1 shelf only. A shelf is 24 inches long: 24 ÷ 2 = 12 books. 12 × 7 = 84."
+              },
+              {
+                "option": "19",
+                "text": "Each of the 7 shelves holds 12 books: multiply. A shelf is 24 inches long: 24 ÷ 2 = 12 books. 12 × 7 = 84."
+              },
+              {
+                "option": "96",
+                "text": "That is for 8 shelves. A shelf is 24 inches long: 24 ÷ 2 = 12 books. 12 × 7 = 84."
+              }
+            ],
+            "right": "84. A shelf is 24 inches long: 24 ÷ 2 = 12 books. 12 × 7 = 84.",
+            "shuffle": true
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "2 quarts of water flow out of a hose each second. How many seconds does it take to fill 3 tubs of 19 gallons each?",
+            "answer": "114",
+            "wrong": [
+              {
+                "option": "38",
+                "text": "That fills 1 tub only. 3 × 19 = 57 gallons, or 228 quarts. 228 ÷ 2 = 114."
+              },
+              {
+                "option": "57",
+                "text": "That is the number of gallons. 3 × 19 = 57 gallons, or 228 quarts. 228 ÷ 2 = 114."
+              },
+              {
+                "option": "113",
+                "text": "That is 1 too little. 3 × 19 = 57 gallons, or 228 quarts. 228 ÷ 2 = 114."
+              }
+            ],
+            "right": "114. 3 × 19 = 57 gallons, or 228 quarts. 228 ÷ 2 = 114.",
+            "shuffle": true
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A recipe for 4 people takes 10 ounces of rice. A camp cooks it for 32 people. How many pounds of rice does the camp need?",
+            "answer": "5",
+            "wrong": [
+              {
+                "option": "80",
+                "text": "That is in ounces; change it into pounds. 32 ÷ 4 = 8 recipes, 8 × 10 = 80 ounces, and 80 ÷ 16 = 5."
+              },
+              {
+                "option": "20",
+                "text": "10 ounces is for 4 people, not for 1. 32 ÷ 4 = 8 recipes, 8 × 10 = 80 ounces, and 80 ÷ 16 = 5."
+              },
+              {
+                "option": "8",
+                "text": "That is how many times the recipe is made. 32 ÷ 4 = 8 recipes, 8 × 10 = 80 ounces, and 80 ÷ 16 = 5."
+              }
+            ],
+            "right": "5. 32 ÷ 4 = 8 recipes, 8 × 10 = 80 ounces, and 80 ÷ 16 = 5.",
+            "shuffle": true
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A board is 7 feet long. Sam cuts off 6 shelves of 10 inches each and then cuts the rest into 4 equal blocks. How many inches long is each block?",
+            "answer": "6",
+            "wrong": [
+              {
+                "option": "5",
+                "text": "That is 1 too little. 84 − 6 × 10 = 24 inches are left, and 24 ÷ 4 = 6."
+              },
+              {
+                "option": "24",
+                "text": "That is the whole rest; it is cut into 4 blocks. 84 − 6 × 10 = 24 inches are left, and 24 ÷ 4 = 6."
+              },
+              {
+                "option": "21",
+                "text": "That forgets the shelves. 84 − 6 × 10 = 24 inches are left, and 24 ÷ 4 = 6."
+              }
+            ],
+            "right": "6. 84 − 6 × 10 = 24 inches are left, and 24 ÷ 4 = 6.",
+            "shuffle": true
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A path is 22 yards long. Lamps stand along it, 24 inches apart, with one lamp at each end. How many lamps are there?",
+            "answer": "34",
+            "wrong": [
+              {
+                "option": "35",
+                "text": "That is one lamp too many. 792 ÷ 24 = 33 spaces, and one lamp more than spaces: 33 + 1 = 34."
+              },
+              {
+                "option": "68",
+                "text": "The lamps stand on one line only. 792 ÷ 24 = 33 spaces, and one lamp more than spaces: 33 + 1 = 34."
+              },
+              {
+                "option": "36",
+                "text": "That is 2 too much. 792 ÷ 24 = 33 spaces, and one lamp more than spaces: 33 + 1 = 34."
+              }
+            ],
+            "right": "34. 792 ÷ 24 = 33 spaces, and one lamp more than spaces: 33 + 1 = 34.",
+            "shuffle": true
+          }
+        ]
+      }
+    ]
+  }
+}

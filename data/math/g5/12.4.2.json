@@ -1,0 +1,297 @@
+{
+  "id": "g5-12.4.2",
+  "number": "12.4.2",
+  "name": "Convert metric units of length involving decimals",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Lengths with a decimal point",
+      "text": "1 kilometer (km) = 1,000 meters (m), 1 meter = 100 centimeters (cm), 1 centimeter = 10 millimeters (mm). The units are powers of ten, so the digits stay and only the decimal point moves: 1 place for a factor of 10, 2 places for 100, 3 places for 1,000. To a bigger unit it moves left, to a smaller unit right. A zero can hold an empty place: 7 centimeters are 0.07 meters. To put lengths in order, write all of them in one unit."
+    },
+    {
+      "heading": "Example",
+      "text": "20 meters and 7 centimeters are 20.07 meters."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A strip of paper is 2.4 centimeters long. How many millimeters is that?",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "240",
+              "text": "There are 10 millimeters in 1 centimeter, not 100. 1 centimeter is 10 millimeters, so multiply: 2.4 × 10 = 24."
+            },
+            {
+              "option": "34",
+              "text": "That is 1 centimeter too much. 1 centimeter is 10 millimeters, so multiply: 2.4 × 10 = 24."
+            },
+            {
+              "option": "25",
+              "text": "That is 1 too much. 1 centimeter is 10 millimeters, so multiply: 2.4 × 10 = 24."
+            }
+          ],
+          "right": "24. 1 centimeter is 10 millimeters, so multiply: 2.4 × 10 = 24.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How do you write 1 meter 675 millimeters in meters only?",
+          "answer": "1.675",
+          "wrong": [
+            {
+              "option": "16.75",
+              "text": "That is 10 times too much. 675 millimeters are 0.675 of a meter."
+            },
+            {
+              "option": "2.675",
+              "text": "That is 1 meter too much. 675 millimeters are 0.675 of a meter."
+            },
+            {
+              "option": "1.325",
+              "text": "Use the millimeters left over, not the millimeters missing. 675 millimeters are 0.675 of a meter."
+            }
+          ],
+          "right": "1.675. 675 millimeters are 0.675 of a meter."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A fence is 829 centimeters long. How many meters is that, written as a decimal?",
+          "answer": "8.29",
+          "wrong": [
+            {
+              "option": "82.9",
+              "text": "That is 10 times too much. 1 meter is 100 centimeters, so divide: 829 ÷ 100 = 8.29."
+            },
+            {
+              "option": "0.829",
+              "text": "That is 10 times too little. 1 meter is 100 centimeters, so divide: 829 ÷ 100 = 8.29."
+            },
+            {
+              "option": "8",
+              "text": "That leaves out the last 29 centimeters. 1 meter is 100 centimeters, so divide: 829 ÷ 100 = 8.29."
+            }
+          ],
+          "right": "8.29. 1 meter is 100 centimeters, so divide: 829 ÷ 100 = 8.29."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "You change centimeters into millimeters. How does the decimal point move?",
+          "answer": "1 place to the right",
+          "wrong": [
+            {
+              "option": "1 place to the left",
+              "text": "That goes the other way: millimeters are smaller, so the number gets bigger. 1 centimeter is 10 millimeters: multiply by 10."
+            },
+            {
+              "option": "2 places to the right",
+              "text": "That is for a factor of 100. 1 centimeter is 10 millimeters: multiply by 10."
+            },
+            {
+              "option": "2 places to the left",
+              "text": "The direction and the number of places are both wrong. 1 centimeter is 10 millimeters: multiply by 10."
+            }
+          ],
+          "right": "1 place to the right. 1 centimeter is 10 millimeters: multiply by 10."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which list is in order, the least first?",
+          "answer": "2.675 m, 2,960 mm, 313.7 cm",
+          "wrong": [
+            {
+              "option": "2.675 m, 313.7 cm, 2,960 mm",
+              "text": "That looks at the numbers only, not at the units. In millimeters: 2,675 < 2,960 < 3,137."
+            },
+            {
+              "option": "313.7 cm, 2,960 mm, 2.675 m",
+              "text": "That goes from the greatest to the least. In millimeters: 2,675 < 2,960 < 3,137."
+            },
+            {
+              "option": "313.7 cm, 2.675 m, 2,960 mm",
+              "text": "313.7 cm is more than 2.675 m. In millimeters: 2,675 < 2,960 < 3,137."
+            }
+          ],
+          "right": "2.675 m, 2,960 mm, 313.7 cm. In millimeters: 2,675 < 2,960 < 3,137."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei has 5.62 meters of ribbon and makes 2 bows with 50 centimeters each. How many centimeters of ribbon are left?",
+          "answer": "462",
+          "wrong": [
+            {
+              "option": "512",
+              "text": "That takes away 1 bow only. 1 meter is 100 centimeters, so multiply: 5.62 × 100 = 562. 2 × 50 = 100, and 562 − 100 = 462."
+            },
+            {
+              "option": "562",
+              "text": "That is all the ribbon before. 1 meter is 100 centimeters, so multiply: 5.62 × 100 = 562. 2 × 50 = 100, and 562 − 100 = 462."
+            },
+            {
+              "option": "467",
+              "text": "That is 5 too much. 1 meter is 100 centimeters, so multiply: 5.62 × 100 = 562. 2 × 50 = 100, and 562 − 100 = 462."
+            }
+          ],
+          "right": "462. 1 meter is 100 centimeters, so multiply: 5.62 × 100 = 562. 2 × 50 = 100, and 562 − 100 = 462.",
+          "shuffle": true
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Lengths with a decimal point",
+        "text": "1 foot (ft) = 12 inches (in.), 1 yard (yd) = 3 feet, 1 mile (mi) = 1,760 yards = 5,280 feet. A decimal part of a foot is a part of 12 inches, not of 10: half a foot is 6 inches. So multiply the decimal by 12. To go back, divide the inches by 12. To put lengths in order, write all of them in one unit."
+      },
+      {
+        "heading": "Example",
+        "text": "20 feet and 6 inches are 20.5 feet."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A rope is 2.75 yards long. How many inches is that?",
+            "answer": "99",
+            "wrong": [
+              {
+                "option": "72",
+                "text": "That leaves out the part after 2 yards. 1 yard is 36 inches, so multiply: 2.75 × 36 = 99."
+              },
+              {
+                "option": "33",
+                "text": "There are 36 inches in 1 yard, not 12. 1 yard is 36 inches, so multiply: 2.75 × 36 = 99."
+              },
+              {
+                "option": "63",
+                "text": "That is 1 yard too little. 1 yard is 36 inches, so multiply: 2.75 × 36 = 99."
+              }
+            ],
+            "right": "99. 1 yard is 36 inches, so multiply: 2.75 × 36 = 99.",
+            "shuffle": true
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Which number of feet is the same as 4 feet 9 inches?",
+            "answer": "4.75",
+            "wrong": [
+              {
+                "option": "4.9",
+                "text": "9 inches are not 0.9 of a foot: 1 foot has 12 inches. 9 inches are 0.75 of a foot."
+              },
+              {
+                "option": "5.75",
+                "text": "That is 1 foot too much. 9 inches are 0.75 of a foot."
+              },
+              {
+                "option": "4",
+                "text": "That leaves out the last 9 inches. 9 inches are 0.75 of a foot."
+              }
+            ],
+            "right": "4.75. 9 inches are 0.75 of a foot."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A trail is 7,568 yards long. Write it in miles, as a decimal.",
+            "answer": "4.3",
+            "wrong": [
+              {
+                "option": "4.528",
+                "text": "528 yards are not 0.528 of a mile: 1 mile has 1,760 yards. 1 mile is 1,760 yards, so divide: 7,568 ÷ 1,760 = 4.3."
+              },
+              {
+                "option": "3.3",
+                "text": "That is 1 mile too little. 1 mile is 1,760 yards, so divide: 7,568 ÷ 1,760 = 4.3."
+              },
+              {
+                "option": "4.7",
+                "text": "Use the yards left over, not the yards missing. 1 mile is 1,760 yards, so divide: 7,568 ÷ 1,760 = 4.3."
+              }
+            ],
+            "right": "4.3. 1 mile is 1,760 yards, so divide: 7,568 ÷ 1,760 = 4.3."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Mei writes 8 feet 3 inches as 8.3 feet. That is wrong. What is the right number of feet?",
+            "answer": "8.25",
+            "wrong": [
+              {
+                "option": "8",
+                "text": "That leaves out the last 3 inches. 1 foot has 12 inches, not 10, so 3 inches are 0.25 of a foot."
+              },
+              {
+                "option": "9.25",
+                "text": "That is 1 foot too much. 1 foot has 12 inches, not 10, so 3 inches are 0.25 of a foot."
+              },
+              {
+                "option": "7.25",
+                "text": "That is 1 foot too little. 1 foot has 12 inches, not 10, so 3 inches are 0.25 of a foot."
+              }
+            ],
+            "right": "8.25. 1 foot has 12 inches, not 10, so 3 inches are 0.25 of a foot."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Which list goes from the least to the greatest?",
+            "answer": "11.5 ft, 152 in., 4.25 yd",
+            "wrong": [
+              {
+                "option": "4.25 yd, 11.5 ft, 152 in.",
+                "text": "That looks at the numbers only, not at the units. In inches: 138 < 152 < 153."
+              },
+              {
+                "option": "4.25 yd, 152 in., 11.5 ft",
+                "text": "That goes from the greatest to the least. In inches: 138 < 152 < 153."
+              },
+              {
+                "option": "152 in., 11.5 ft, 4.25 yd",
+                "text": "152 in. is more than 11.5 ft. In inches: 138 < 152 < 153."
+              }
+            ],
+            "right": "11.5 ft, 152 in., 4.25 yd. In inches: 138 < 152 < 153."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Sam has 2.5 feet of ribbon and makes 5 bows with 4 inches each. How many inches of ribbon are left?",
+            "answer": "10",
+            "wrong": [
+              {
+                "option": "20",
+                "text": "That is what is used, not what is left. 1 foot is 12 inches, so multiply: 2.5 × 12 = 30. 5 × 4 = 20, and 30 − 20 = 10."
+              },
+              {
+                "option": "26",
+                "text": "That takes away 1 bow only. 1 foot is 12 inches, so multiply: 2.5 × 12 = 30. 5 × 4 = 20, and 30 − 20 = 10."
+              },
+              {
+                "option": "30",
+                "text": "That is all the ribbon before. 1 foot is 12 inches, so multiply: 2.5 × 12 = 30. 5 × 4 = 20, and 30 − 20 = 10."
+              }
+            ],
+            "right": "10. 1 foot is 12 inches, so multiply: 2.5 × 12 = 30. 5 × 4 = 20, and 30 − 20 = 10.",
+            "shuffle": true
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,297 @@
+{
+  "id": "g5-12.6.2",
+  "number": "12.6.2",
+  "name": "Convert metric units of weight involving decimals",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Masses with a decimal point",
+      "text": "1 kilogram (kg) = 1,000 grams (g), 1 gram = 1,000 milligrams (mg). The factor is 1,000, so the decimal point moves 3 places: left to a bigger unit, right to a smaller one. Zeros hold the empty places: 7 grams are 0.007 kilograms. Write all amounts in one unit before you compare, add, or subtract them."
+    },
+    {
+      "heading": "Example",
+      "text": "20 kilograms and 7 grams are 20.007 kilograms."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A sack of rice has a mass of 9.28 kilograms. What is that in grams?",
+          "answer": "9,280",
+          "wrong": [
+            {
+              "option": "9,000",
+              "text": "That leaves out the part after 9 kilograms. 1 kilogram is 1,000 grams, so multiply: 9.28 × 1,000 = 9,280."
+            },
+            {
+              "option": "9,028",
+              "text": "0.28 of a kilogram is 280 grams, not 28. 1 kilogram is 1,000 grams, so multiply: 9.28 × 1,000 = 9,280."
+            },
+            {
+              "option": "928",
+              "text": "That is 10 times too few. 1 kilogram is 1,000 grams, so multiply: 9.28 × 1,000 = 9,280."
+            }
+          ],
+          "right": "9,280. 1 kilogram is 1,000 grams, so multiply: 9.28 × 1,000 = 9,280.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number of kilograms is the same as 2 kilograms 70 grams?",
+          "answer": "2.07",
+          "wrong": [
+            {
+              "option": "2.7",
+              "text": "70 grams are not 0.70 of a kilogram: 1 kilogram has 1,000 grams. 70 grams are 0.07 of a kilogram."
+            },
+            {
+              "option": "2.93",
+              "text": "Use the grams left over, not the grams missing. 70 grams are 0.07 of a kilogram."
+            },
+            {
+              "option": "2",
+              "text": "That leaves out the last 70 grams. 70 grams are 0.07 of a kilogram."
+            }
+          ],
+          "right": "2.07. 70 grams are 0.07 of a kilogram."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A crate has a mass of 5,195 grams. Write it in kilograms, as a decimal.",
+          "answer": "5.195",
+          "wrong": [
+            {
+              "option": "51.95",
+              "text": "That is 10 times too much. 1 kilogram is 1,000 grams, so divide: 5,195 ÷ 1,000 = 5.195."
+            },
+            {
+              "option": "5.805",
+              "text": "Use the grams left over, not the grams missing. 1 kilogram is 1,000 grams, so divide: 5,195 ÷ 1,000 = 5.195."
+            },
+            {
+              "option": "6.195",
+              "text": "That is 1 kilogram too much. 1 kilogram is 1,000 grams, so divide: 5,195 ÷ 1,000 = 5.195."
+            }
+          ],
+          "right": "5.195. 1 kilogram is 1,000 grams, so divide: 5,195 ÷ 1,000 = 5.195."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "You change milligrams into grams. How does the decimal point move?",
+          "answer": "3 places to the left",
+          "wrong": [
+            {
+              "option": "3 places to the right",
+              "text": "That goes the other way: grams are bigger, so the number gets smaller. 1 gram is 1,000 milligrams: divide by 1,000."
+            },
+            {
+              "option": "2 places to the left",
+              "text": "That is for a factor of 100. 1 gram is 1,000 milligrams: divide by 1,000."
+            },
+            {
+              "option": "2 places to the right",
+              "text": "The direction and the number of places are both wrong. 1 gram is 1,000 milligrams: divide by 1,000."
+            }
+          ],
+          "right": "3 places to the left. 1 gram is 1,000 milligrams: divide by 1,000."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which is another way to write 5.675 grams?",
+          "answer": "5,675 milligrams",
+          "wrong": [
+            {
+              "option": "56.75 milligrams",
+              "text": "1 gram is 1,000 milligrams, not 10. 1 gram is 1,000 milligrams: 5.675 × 1,000 = 5,675."
+            },
+            {
+              "option": "56,750 milligrams",
+              "text": "1 gram is 1,000 milligrams, not 10,000. 1 gram is 1,000 milligrams: 5.675 × 1,000 = 5,675."
+            },
+            {
+              "option": "567.5 milligrams",
+              "text": "1 gram is 1,000 milligrams, not 100. 1 gram is 1,000 milligrams: 5.675 × 1,000 = 5,675."
+            }
+          ],
+          "right": "5,675 milligrams. 1 gram is 1,000 milligrams: 5.675 × 1,000 = 5,675."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei has 7.675 kilograms of flour and makes 2 loaves with 505 grams each. How many grams of flour are left?",
+          "answer": "6,665",
+          "wrong": [
+            {
+              "option": "1,010",
+              "text": "That is what is used, not what is left. 1 kilogram is 1,000 grams, so multiply: 7.675 × 1,000 = 7,675. 2 × 505 = 1,010, and 7,675 − 1,010 = 6,665."
+            },
+            {
+              "option": "5,990",
+              "text": "Mei has 7.675 kilograms, not only 7. 1 kilogram is 1,000 grams, so multiply: 7.675 × 1,000 = 7,675. 2 × 505 = 1,010, and 7,675 − 1,010 = 6,665."
+            },
+            {
+              "option": "6,660",
+              "text": "That is 5 too little. 1 kilogram is 1,000 grams, so multiply: 7.675 × 1,000 = 7,675. 2 × 505 = 1,010, and 7,675 − 1,010 = 6,665."
+            }
+          ],
+          "right": "6,665. 1 kilogram is 1,000 grams, so multiply: 7.675 × 1,000 = 7,675. 2 × 505 = 1,010, and 7,675 − 1,010 = 6,665.",
+          "shuffle": true
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Weights with a decimal point",
+        "text": "1 pound (lb) = 16 ounces (oz), 1 ton (T) = 2,000 pounds. A decimal part of a pound is a part of 16 ounces, not of 10: half a pound is 8 ounces. Multiply the decimal by 16. To go back, divide the ounces by 16. Write all amounts in one unit before you compare, add, or subtract them."
+      },
+      {
+        "heading": "Example",
+        "text": "20 pounds and 8 ounces are 20.5 pounds."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The boxes on a ship weigh 9.5 tons. What is that in pounds?",
+            "answer": "19,000",
+            "wrong": [
+              {
+                "option": "21,000",
+                "text": "That is 1 ton too much. 1 ton is 2,000 pounds, so multiply: 9.5 × 2,000 = 19,000."
+              },
+              {
+                "option": "19,010",
+                "text": "That is 10 too much. 1 ton is 2,000 pounds, so multiply: 9.5 × 2,000 = 19,000."
+              },
+              {
+                "option": "19,020",
+                "text": "That is 20 too much. 1 ton is 2,000 pounds, so multiply: 9.5 × 2,000 = 19,000."
+              }
+            ],
+            "right": "19,000. 1 ton is 2,000 pounds, so multiply: 9.5 × 2,000 = 19,000.",
+            "shuffle": true
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "How do you write 8.375 pounds in pounds and ounces?",
+            "answer": "8 pounds 6 ounces",
+            "wrong": [
+              {
+                "option": "8 pounds 10 ounces",
+                "text": "That is the part that is missing. 0.375 of a pound is 6 ounces."
+              },
+              {
+                "option": "9 pounds 6 ounces",
+                "text": "That is 1 pound too many. 0.375 of a pound is 6 ounces."
+              },
+              {
+                "option": "8 pounds 12 ounces",
+                "text": "That counts the part twice. 0.375 of a pound is 6 ounces."
+              }
+            ],
+            "right": "8 pounds 6 ounces. 0.375 of a pound is 6 ounces."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The boxes on a ship weigh 14,600 pounds. Write it in tons, as a decimal.",
+            "answer": "7.3",
+            "wrong": [
+              {
+                "option": "7.6",
+                "text": "600 pounds are not 0.600 of a ton: 1 ton has 2,000 pounds. 1 ton is 2,000 pounds, so divide: 14,600 ÷ 2,000 = 7.3."
+              },
+              {
+                "option": "14.6",
+                "text": "There are 2,000 pounds in 1 ton, not 1,000. 1 ton is 2,000 pounds, so divide: 14,600 ÷ 2,000 = 7.3."
+              },
+              {
+                "option": "7",
+                "text": "That leaves out the last 600 pounds. 1 ton is 2,000 pounds, so divide: 14,600 ÷ 2,000 = 7.3."
+              }
+            ],
+            "right": "7.3. 1 ton is 2,000 pounds, so divide: 14,600 ÷ 2,000 = 7.3."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Tao writes 4 tons 600 pounds as 4.6 tons. That is wrong. What is the right number of tons?",
+            "answer": "4.3",
+            "wrong": [
+              {
+                "option": "4",
+                "text": "That leaves out the last 600 pounds. 1 ton has 2,000 pounds, not 1,000, so 600 pounds are 0.3 of a ton."
+              },
+              {
+                "option": "8.6",
+                "text": "There are 2,000 pounds in 1 ton, not 1,000. 1 ton has 2,000 pounds, not 1,000, so 600 pounds are 0.3 of a ton."
+              },
+              {
+                "option": "5.3",
+                "text": "That is 1 ton too much. 1 ton has 2,000 pounds, not 1,000, so 600 pounds are 0.3 of a ton."
+              }
+            ],
+            "right": "4.3. 1 ton has 2,000 pounds, not 1,000, so 600 pounds are 0.3 of a ton."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Which amount equals 1.75 tons?",
+            "answer": "3,500 pounds",
+            "wrong": [
+              {
+                "option": "1,750 pounds",
+                "text": "1 ton is 2,000 pounds, not 1,000. 1 ton is 2,000 pounds: 1.75 × 2,000 = 3,500."
+              },
+              {
+                "option": "2,075 pounds",
+                "text": "0.75 of a ton is 1,500 pounds, not 75. 1 ton is 2,000 pounds: 1.75 × 2,000 = 3,500."
+              },
+              {
+                "option": "2,000 pounds",
+                "text": "That leaves out the part after 1 ton. 1 ton is 2,000 pounds: 1.75 × 2,000 = 3,500."
+              }
+            ],
+            "right": "3,500 pounds. 1 ton is 2,000 pounds: 1.75 × 2,000 = 3,500."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Sam has 9.25 pounds of flour and makes 5 loaves with 2 ounces each. How many ounces of flour are left?",
+            "answer": "138",
+            "wrong": [
+              {
+                "option": "146",
+                "text": "That takes away 1 loaf only. 1 pound is 16 ounces, so multiply: 9.25 × 16 = 148. 5 × 2 = 10, and 148 − 10 = 138."
+              },
+              {
+                "option": "148",
+                "text": "That is all the flour before. 1 pound is 16 ounces, so multiply: 9.25 × 16 = 148. 5 × 2 = 10, and 148 − 10 = 138."
+              },
+              {
+                "option": "159",
+                "text": "Change 9.25 pounds into ounces again. 1 pound is 16 ounces, so multiply: 9.25 × 16 = 148. 5 × 2 = 10, and 148 − 10 = 138."
+              }
+            ],
+            "right": "138. 1 pound is 16 ounces, so multiply: 9.25 × 16 = 148. 5 × 2 = 10, and 148 − 10 = 138.",
+            "shuffle": true
+          }
+        ]
+      }
+    ]
+  }
+}

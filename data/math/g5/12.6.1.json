@@ -1,0 +1,297 @@
+{
+  "id": "g5-12.6.1",
+  "number": "12.6.1",
+  "name": "Compare and convert metric units of mass",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Grams by the thousand",
+      "text": "1 kilogram (kg) = 1,000 grams (g), 1 gram = 1,000 milligrams (mg). A thousand is ten to the third power, so from kilograms to grams you multiply by that power, and from grams to kilograms you divide by it. A bigger unit means a smaller number. If you add two amounts, use the same unit for both. To see between which whole numbers an amount lies, change both numbers into the small unit."
+    },
+    {
+      "heading": "Example",
+      "text": "300 kilograms are 300,000 grams."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Two boxes have masses of 2,450 and 2,550 milligrams. What is the total in grams?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "The milligrams left over from both make 1 more gram. 2,450 + 2,550 = 5,000, and 5,000 ÷ 1,000 = 5."
+            },
+            {
+              "option": "5,000",
+              "text": "That is the total in milligrams; change it into grams. 2,450 + 2,550 = 5,000, and 5,000 ÷ 1,000 = 5."
+            },
+            {
+              "option": "50",
+              "text": "There are 1,000 milligrams in 1 gram, not 100. 2,450 + 2,550 = 5,000, and 5,000 ÷ 1,000 = 5."
+            }
+          ],
+          "right": "5. 2,450 + 2,550 = 5,000, and 5,000 ÷ 1,000 = 5.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which expression changes 6,100 milligrams into grams?",
+          "answer": "6,100 ÷ 10³",
+          "wrong": [
+            {
+              "option": "6,100 × 10³",
+              "text": "That goes the other way: grams are bigger, so divide. 1 gram is 1,000 milligrams, and 1,000 is 10³."
+            },
+            {
+              "option": "6,100 ÷ 10²",
+              "text": "10² is 100, but 1 gram is 1,000 milligrams. 1 gram is 1,000 milligrams, and 1,000 is 10³."
+            },
+            {
+              "option": "6,100 × 10²",
+              "text": "The step and the power of ten are both wrong. 1 gram is 1,000 milligrams, and 1,000 is 10³."
+            }
+          ],
+          "right": "6,100 ÷ 10³. 1 gram is 1,000 milligrams, and 1,000 is 10³."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which mass is more than 7 grams but less than 8 grams?",
+          "answer": "7,490 milligrams",
+          "wrong": [
+            {
+              "option": "799 milligrams",
+              "text": "There are 1,000 milligrams in 1 gram, not 100. 7 grams is 7,000 milligrams, and 8 grams is 8,000 milligrams."
+            },
+            {
+              "option": "6,600 milligrams",
+              "text": "That is less than 7 grams. 7 grams is 7,000 milligrams, and 8 grams is 8,000 milligrams."
+            },
+            {
+              "option": "8,140 milligrams",
+              "text": "That is more than 8 grams. 7 grams is 7,000 milligrams, and 8 grams is 8,000 milligrams."
+            }
+          ],
+          "right": "7,490 milligrams. 7 grams is 7,000 milligrams, and 8 grams is 8,000 milligrams."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Sam writes: 5,000 grams = 5 kilograms. What do you say about it?",
+          "answer": "It is right",
+          "wrong": [
+            {
+              "option": "Divide, do not multiply",
+              "text": "Sam did divide. 1 kilogram is 1,000 grams, and 5,000 ÷ 1,000 = 5, so 5,000 grams is 5 kilograms."
+            },
+            {
+              "option": "Multiply, do not divide",
+              "text": "Kilograms are bigger, so there are fewer of them. 1 kilogram is 1,000 grams, and 5,000 ÷ 1,000 = 5, so 5,000 grams is 5 kilograms."
+            },
+            {
+              "option": "Use 1,000, not 100",
+              "text": "Sam did use 1,000. 1 kilogram is 1,000 grams, and 5,000 ÷ 1,000 = 5, so 5,000 grams is 5 kilograms."
+            }
+          ],
+          "right": "It is right. 1 kilogram is 1,000 grams, and 5,000 ÷ 1,000 = 5, so 5,000 grams is 5 kilograms."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "8 kilograms 61 grams = ___ milligrams. What number goes in the blank?",
+          "answer": "8,061,000",
+          "wrong": [
+            {
+              "option": "8,061",
+              "text": "That is the number of grams; change them into milligrams too. 8 kilograms is 8,000 grams: 8,000 + 61 = 8,061 grams. Then 8,061 × 1,000 = 8,061,000."
+            },
+            {
+              "option": "8,062,000",
+              "text": "That is 1 gram too many. 8 kilograms is 8,000 grams: 8,000 + 61 = 8,061 grams. Then 8,061 × 1,000 = 8,061,000."
+            },
+            {
+              "option": "8,063,000",
+              "text": "That is 2,000 too much. 8 kilograms is 8,000 grams: 8,000 + 61 = 8,061 grams. Then 8,061 × 1,000 = 8,061,000."
+            }
+          ],
+          "right": "8,061,000. 8 kilograms is 8,000 grams: 8,000 + 61 = 8,061 grams. Then 8,061 × 1,000 = 8,061,000.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which list is in order, the least first?",
+          "answer": "2,500 g, 3 kg, 3 kg 550 g",
+          "wrong": [
+            {
+              "option": "3 kg, 3 kg 550 g, 2,500 g",
+              "text": "That looks at the numbers only, not at the units. In grams: 2,500 < 3,000 < 3,550."
+            },
+            {
+              "option": "3 kg 550 g, 3 kg, 2,500 g",
+              "text": "That goes from the greatest to the least. In grams: 2,500 < 3,000 < 3,550."
+            },
+            {
+              "option": "2,500 g, 3 kg 550 g, 3 kg",
+              "text": "3 kg 550 g is more than 3 kg. In grams: 2,500 < 3,000 < 3,550."
+            }
+          ],
+          "right": "2,500 g, 3 kg, 3 kg 550 g. In grams: 2,500 < 3,000 < 3,550."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Ounces, pounds, tons",
+        "text": "1 pound (lb) = 16 ounces (oz), 1 ton (T) = 2,000 pounds. From tons to ounces there are two steps: multiply by 2,000 to get pounds, then by 16 to get ounces. To go back, divide. A bigger unit means a smaller number. If you add two amounts, use the same unit for both. To see between which whole numbers an amount lies, change both numbers into the small unit."
+      },
+      {
+        "heading": "Example",
+        "text": "200 pounds are 3,200 ounces."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Two boxes weigh 15,000 and 17,000 pounds. How many tons is that together?",
+            "answer": "16",
+            "wrong": [
+              {
+                "option": "15",
+                "text": "The pounds left over from both make 1 more ton. 15,000 + 17,000 = 32,000, and 32,000 ÷ 2,000 = 16."
+              },
+              {
+                "option": "14",
+                "text": "That is 2 too little. 15,000 + 17,000 = 32,000, and 32,000 ÷ 2,000 = 16."
+              },
+              {
+                "option": "13",
+                "text": "That is 3 too little. 15,000 + 17,000 = 32,000, and 32,000 ÷ 2,000 = 16."
+              }
+            ],
+            "right": "16. 15,000 + 17,000 = 32,000, and 32,000 ÷ 2,000 = 16.",
+            "shuffle": true
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Which expression changes 96,000 ounces into tons?",
+            "answer": "96,000 ÷ 16 ÷ 2,000",
+            "wrong": [
+              {
+                "option": "96,000 × 16 × 2,000",
+                "text": "Tons are bigger, so there are fewer: divide. First ounces to pounds (÷ 16), then pounds to tons (÷ 2,000)."
+              },
+              {
+                "option": "96,000 ÷ 16",
+                "text": "That gives pounds only. First ounces to pounds (÷ 16), then pounds to tons (÷ 2,000)."
+              },
+              {
+                "option": "96,000 ÷ 16 × 2,000",
+                "text": "Divide both times: ounces to pounds, then pounds to tons. First ounces to pounds (÷ 16), then pounds to tons (÷ 2,000)."
+              }
+            ],
+            "right": "96,000 ÷ 16 ÷ 2,000. First ounces to pounds (÷ 16), then pounds to tons (÷ 2,000)."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Which weight is more than 12 pounds but less than 13 pounds?",
+            "answer": "197 ounces",
+            "wrong": [
+              {
+                "option": "103 ounces",
+                "text": "There are 16 ounces in 1 pound, not 8. 12 pounds is 192 ounces, and 13 pounds is 208 ounces."
+              },
+              {
+                "option": "219 ounces",
+                "text": "That is more than 13 pounds. 12 pounds is 192 ounces, and 13 pounds is 208 ounces."
+              },
+              {
+                "option": "191 ounces",
+                "text": "That is less than 12 pounds. 12 pounds is 192 ounces, and 13 pounds is 208 ounces."
+              }
+            ],
+            "right": "197 ounces. 12 pounds is 192 ounces, and 13 pounds is 208 ounces."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Mei writes: 48 ounces = 3 pounds. What do you say about it?",
+            "answer": "It is right",
+            "wrong": [
+              {
+                "option": "Use 16, not 8",
+                "text": "Mei did use 16. 1 pound is 16 ounces, and 48 ÷ 16 = 3, so 48 ounces is 3 pounds."
+              },
+              {
+                "option": "Divide, do not multiply",
+                "text": "Mei did divide. 1 pound is 16 ounces, and 48 ÷ 16 = 3, so 48 ounces is 3 pounds."
+              },
+              {
+                "option": "Multiply, do not divide",
+                "text": "Pounds are bigger, so there are fewer of them. 1 pound is 16 ounces, and 48 ÷ 16 = 3, so 48 ounces is 3 pounds."
+              }
+            ],
+            "right": "It is right. 1 pound is 16 ounces, and 48 ÷ 16 = 3, so 48 ounces is 3 pounds."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Tao has 18 pounds 2 ounces of clay. Lea has 253 ounces. How many ounces more does Tao have?",
+            "answer": "37",
+            "wrong": [
+              {
+                "option": "35",
+                "text": "Add the 2 ounces of Tao too. Tao has 18 × 16 + 2 = 290 ounces. 290 − 253 = 37."
+              },
+              {
+                "option": "36",
+                "text": "That is 1 too little. Tao has 18 × 16 + 2 = 290 ounces. 290 − 253 = 37."
+              },
+              {
+                "option": "543",
+                "text": "That adds the two; find how much more. Tao has 18 × 16 + 2 = 290 ounces. 290 − 253 = 37."
+              }
+            ],
+            "right": "37. Tao has 18 × 16 + 2 = 290 ounces. 290 − 253 = 37.",
+            "shuffle": true
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Which list is in order, the greatest first?",
+            "answer": "9 lb, 8 lb 14 oz, 114 oz",
+            "wrong": [
+              {
+                "option": "114 oz, 9 lb, 8 lb 14 oz",
+                "text": "That looks at the numbers only, not at the units. In ounces: 144 > 142 > 114."
+              },
+              {
+                "option": "114 oz, 8 lb 14 oz, 9 lb",
+                "text": "That goes from the least to the greatest. In ounces: 144 > 142 > 114."
+              },
+              {
+                "option": "8 lb 14 oz, 9 lb, 114 oz",
+                "text": "8 lb 14 oz is less than 9 lb. In ounces: 144 > 142 > 114."
+              }
+            ],
+            "right": "9 lb, 8 lb 14 oz, 114 oz. In ounces: 144 > 142 > 114."
+          }
+        ]
+      }
+    ]
+  }
+}

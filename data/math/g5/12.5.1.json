@@ -1,0 +1,297 @@
+{
+  "id": "g5-12.5.1",
+  "number": "12.5.1",
+  "name": "Compare and convert metric units of volume",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Liters and milliliters",
+      "text": "1 liter (L) = 1,000 milliliters (mL). A thousand is ten to the third power, so multiply or divide by that power of ten. Divide to get a bigger unit, multiply to get a smaller one. Add two amounts in the same unit before you change it. If an amount lies between two whole numbers, change both of them into the small unit and compare. Check someone's work by asking: should there be more units or fewer?"
+    },
+    {
+      "heading": "Example",
+      "text": "300 liters are 300,000 milliliters."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Two cans hold 2,300 and 3,700 milliliters. What is the total in liters?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "The milliliters left over from both make 1 more liter. 2,300 + 3,700 = 6,000, and 6,000 ÷ 1,000 = 6."
+            },
+            {
+              "option": "4",
+              "text": "That is 2 too little. 2,300 + 3,700 = 6,000, and 6,000 ÷ 1,000 = 6."
+            },
+            {
+              "option": "6,000",
+              "text": "That is the total in milliliters; change it into liters. 2,300 + 3,700 = 6,000, and 6,000 ÷ 1,000 = 6."
+            }
+          ],
+          "right": "6. 2,300 + 3,700 = 6,000, and 6,000 ÷ 1,000 = 6.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Lea wants to write 1,400 milliliters in liters. Which expression works?",
+          "answer": "1,400 ÷ 10³",
+          "wrong": [
+            {
+              "option": "1,400 × 10³",
+              "text": "That goes the other way: liters are bigger, so divide. 1 liter is 1,000 milliliters, and 1,000 is 10³."
+            },
+            {
+              "option": "1,400 ÷ 10²",
+              "text": "10² is 100, but 1 liter is 1,000 milliliters. 1 liter is 1,000 milliliters, and 1,000 is 10³."
+            },
+            {
+              "option": "1,400 × 10²",
+              "text": "The step and the power of ten are both wrong. 1 liter is 1,000 milliliters, and 1,000 is 10³."
+            }
+          ],
+          "right": "1,400 ÷ 10³. 1 liter is 1,000 milliliters, and 1,000 is 10³."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which volume is more than 6 liters but less than 7 liters?",
+          "answer": "6,990 milliliters",
+          "wrong": [
+            {
+              "option": "699 milliliters",
+              "text": "There are 1,000 milliliters in 1 liter, not 100. 6 liters is 6,000 milliliters, and 7 liters is 7,000 milliliters."
+            },
+            {
+              "option": "5,590 milliliters",
+              "text": "That is less than 6 liters. 6 liters is 6,000 milliliters, and 7 liters is 7,000 milliliters."
+            },
+            {
+              "option": "7,860 milliliters",
+              "text": "That is more than 7 liters. 6 liters is 6,000 milliliters, and 7 liters is 7,000 milliliters."
+            }
+          ],
+          "right": "6,990 milliliters. 6 liters is 6,000 milliliters, and 7 liters is 7,000 milliliters."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Sam writes: 14 liters = 1,400 milliliters. What do you say about it?",
+          "answer": "Use 1,000, not 100",
+          "wrong": [
+            {
+              "option": "It is right",
+              "text": "14 liters is not 1,400 milliliters. 1 liter is 1,000 milliliters, and 14 × 1,000 = 14,000, so 14 liters should be 14,000 milliliters."
+            },
+            {
+              "option": "Multiply, do not divide",
+              "text": "Sam did multiply. 1 liter is 1,000 milliliters, and 14 × 1,000 = 14,000, so 14 liters should be 14,000 milliliters."
+            },
+            {
+              "option": "Divide, do not multiply",
+              "text": "Milliliters are smaller, so there are more of them. 1 liter is 1,000 milliliters, and 14 × 1,000 = 14,000, so 14 liters should be 14,000 milliliters."
+            }
+          ],
+          "right": "Use 1,000, not 100. 1 liter is 1,000 milliliters, and 14 × 1,000 = 14,000, so 14 liters should be 14,000 milliliters."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "29 liters 750 milliliters = 28 liters ___ milliliters. What number goes in the blank?",
+          "answer": "1,750",
+          "wrong": [
+            {
+              "option": "750",
+              "text": "The liters went down by 1, so the milliliters must go up. 1 liter is opened into 1,000 milliliters: 1,000 + 750 = 1,750."
+            },
+            {
+              "option": "850",
+              "text": "There are 1,000 milliliters in 1 liter, not 100. 1 liter is opened into 1,000 milliliters: 1,000 + 750 = 1,750."
+            },
+            {
+              "option": "751",
+              "text": "1 liter is 1,000 milliliters, not 1. 1 liter is opened into 1,000 milliliters: 1,000 + 750 = 1,750."
+            }
+          ],
+          "right": "1,750. 1 liter is opened into 1,000 milliliters: 1,000 + 750 = 1,750.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which list goes from the least to the greatest?",
+          "answer": "1,550 mL, 2 L, 2 L 200 mL",
+          "wrong": [
+            {
+              "option": "2 L, 2 L 200 mL, 1,550 mL",
+              "text": "That looks at the numbers only, not at the units. In milliliters: 1,550 < 2,000 < 2,200."
+            },
+            {
+              "option": "2 L 200 mL, 2 L, 1,550 mL",
+              "text": "That goes from the greatest to the least. In milliliters: 1,550 < 2,000 < 2,200."
+            },
+            {
+              "option": "2 L, 1,550 mL, 2 L 200 mL",
+              "text": "2 L is more than 1,550 mL. In milliliters: 1,550 < 2,000 < 2,200."
+            }
+          ],
+          "right": "1,550 mL, 2 L, 2 L 200 mL. In milliliters: 1,550 < 2,000 < 2,200."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Small and big measures",
+        "text": "1 cup (c) = 8 fluid ounces (fl oz), 1 pint (pt) = 2 cups, 1 quart (qt) = 2 pints, 1 gallon (gal) = 4 quarts. Some changes need more steps: from gallons to cups, multiply by 4 to get quarts, then by 4 again. To go back, divide. Divide to get a bigger unit, multiply to get a smaller one. Add two amounts in the same unit before you change it. If an amount lies between two whole numbers, change both of them into the small unit and compare. Check someone's work by asking: should there be more units or fewer?"
+      },
+      {
+        "heading": "Example",
+        "text": "200 gallons are 800 quarts, or 3,200 cups."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Two cans hold 42 and 18 cups. How many quarts is that together?",
+            "answer": "15",
+            "wrong": [
+              {
+                "option": "14",
+                "text": "The cups left over from both make 1 more quart. 42 + 18 = 60, and 60 ÷ 4 = 15."
+              },
+              {
+                "option": "13",
+                "text": "That is 2 too little. 42 + 18 = 60, and 60 ÷ 4 = 15."
+              },
+              {
+                "option": "60",
+                "text": "That is the total in cups; change it into quarts. 42 + 18 = 60, and 60 ÷ 4 = 15."
+              }
+            ],
+            "right": "15. 42 + 18 = 60, and 60 ÷ 4 = 15.",
+            "shuffle": true
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Which expression changes 2 quarts into cups?",
+            "answer": "2 × 2 × 2",
+            "wrong": [
+              {
+                "option": "2 × 2 + 2",
+                "text": "Each pint is 2 cups: multiply again. First quarts to pints (× 2), then pints to cups (× 2)."
+              },
+              {
+                "option": "2 × 2",
+                "text": "That gives pints only. First quarts to pints (× 2), then pints to cups (× 2)."
+              },
+              {
+                "option": "2 ÷ 2 ÷ 2",
+                "text": "Cups are smaller, so there are more: multiply. First quarts to pints (× 2), then pints to cups (× 2)."
+              }
+            ],
+            "right": "2 × 2 × 2. First quarts to pints (× 2), then pints to cups (× 2)."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Which volume is more than 12 gallons but less than 13 gallons?",
+            "answer": "51 quarts",
+            "wrong": [
+              {
+                "option": "25 quarts",
+                "text": "There are 4 quarts in 1 gallon, not 2. 12 gallons is 48 quarts, and 13 gallons is 52 quarts."
+              },
+              {
+                "option": "55 quarts",
+                "text": "That is more than 13 gallons. 12 gallons is 48 quarts, and 13 gallons is 52 quarts."
+              },
+              {
+                "option": "47 quarts",
+                "text": "That is less than 12 gallons. 12 gallons is 48 quarts, and 13 gallons is 52 quarts."
+              }
+            ],
+            "right": "51 quarts. 12 gallons is 48 quarts, and 13 gallons is 52 quarts."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Lea writes: 48 cups = 768 gallons. What do you say about it?",
+            "answer": "Divide, do not multiply",
+            "wrong": [
+              {
+                "option": "Multiply, do not divide",
+                "text": "Gallons are bigger, so there are fewer of them. 1 gallon is 16 cups, and 48 ÷ 16 = 3, so 48 cups should be 3 gallons."
+              },
+              {
+                "option": "It is right",
+                "text": "48 cups is not 768 gallons. 1 gallon is 16 cups, and 48 ÷ 16 = 3, so 48 cups should be 3 gallons."
+              },
+              {
+                "option": "Use 16, not 8",
+                "text": "Lea did use 16. 1 gallon is 16 cups, and 48 ÷ 16 = 3, so 48 cups should be 3 gallons."
+              }
+            ],
+            "right": "Divide, do not multiply. 1 gallon is 16 cups, and 48 ÷ 16 = 3, so 48 cups should be 3 gallons."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Lea has 17 gallons 1 quart of lemonade. Ana has 65 quarts. How many quarts more does Lea have?",
+            "answer": "4",
+            "wrong": [
+              {
+                "option": "134",
+                "text": "That adds the two; find how much more. Lea has 17 × 4 + 1 = 69 quarts. 69 − 65 = 4."
+              },
+              {
+                "option": "69",
+                "text": "That is all of Lea's lemonade. Lea has 17 × 4 + 1 = 69 quarts. 69 − 65 = 4."
+              },
+              {
+                "option": "8",
+                "text": "That is 1 gallon too much. Lea has 17 × 4 + 1 = 69 quarts. 69 − 65 = 4."
+              }
+            ],
+            "right": "4. Lea has 17 × 4 + 1 = 69 quarts. 69 − 65 = 4.",
+            "shuffle": true
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Which list is in order, the greatest first?",
+            "answer": "25 c, 6 qt, 11 pt",
+            "wrong": [
+              {
+                "option": "25 c, 11 pt, 6 qt",
+                "text": "That looks at the numbers only, not at the units. In cups: 25 > 24 > 22."
+              },
+              {
+                "option": "11 pt, 6 qt, 25 c",
+                "text": "That goes from the least to the greatest. In cups: 25 > 24 > 22."
+              },
+              {
+                "option": "6 qt, 11 pt, 25 c",
+                "text": "6 qt is less than 25 c. In cups: 25 > 24 > 22."
+              }
+            ],
+            "right": "25 c, 6 qt, 11 pt. In cups: 25 > 24 > 22."
+          }
+        ]
+      }
+    ]
+  }
+}
