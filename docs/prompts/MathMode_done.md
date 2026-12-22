@@ -1616,8 +1616,7 @@
   fractions of metric units, the decimal chapters decimals of US units (halves, fourths, eighths, tenths). No picture
   kind is used; the longest texts (12.9.1) seen at 390x844, 360x640 and 844x390. Options are 31 letters at most.
 - **Grade 5 Topic 13 "Write and Interpret Numerical Expressions" (M9, 22 Dec 2026), 10 chapters, 13.1.1 to 13.4.3**
-  (owner's list, 4 lessons, none created; the owner's image ends inside Lesson 13-3 after "Comparison statements with
-  numerical expressions": ask whether Lesson 13-3 has more). One file, `src/math/g5/t13.ts`: every expression is a text
+  (owner's list, 4 lessons, none created; the owner confirmed that Lesson 13-3 has only 13.3.1). One file, `src/math/g5/t13.ts`: every expression is a text
   that `run` works out step by step, the right way or with a real mistake (left to right, parentheses skipped, adding
   first, × before ÷, + before −), so wrong options and corrections follow from it. `test/g5/check13.ts` works every
   answer out again with its own arithmetic and its own tables of words and stories. The first Topic with the order of
