@@ -1701,7 +1701,8 @@
   every chapter at 11 screen sizes (every question of a quiz at 7). What was left, on the narrowest phones: a picture
   over the first long answer (320x568), long answers and pictures cut on a folded phone held sideways (653x280), and one
   long word or number wider than its button (320 and 280 wide). All repaired. The texts of the chapters did not change, and answers over 31 letters are fine now.
-- **Next:** nothing open for Grade 5. No grade comes after it in `data/math/course.json`.
+- **Next:** Grade 6 Topic 1, in a new session, from its card `docs/prompts/MathMode_M9_G6.md`. Both cut-off repairs are on main
+  (pull request #82).
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),
