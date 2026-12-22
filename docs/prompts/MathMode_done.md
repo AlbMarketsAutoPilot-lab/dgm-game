@@ -1539,7 +1539,8 @@
   7.12.3 (kilometers, meters, kilograms, liters / miles, yards, pounds, gallons, cups), each with its own numbers; the
   rest is hours, parts of a whole and counts. Introductions use elevenths, thirteenths and their multiples. No new
   picture kind. Seen at 360x640 and 844x390: **answers over 31 letters are cut on a phone held sideways** (844x390, two
-  lines in a one-line button), so Topic 7 has none (tested); older chapters of Grades 1 to 5 still have some. The
+  lines in a one-line button), so Topic 7 has none (tested); older chapters of Grades 1 to 5 still have some
+  (done since: no answer is cut any more, see "Cut-off answers" below). The
   chapters' strides through the seed start again at 1 (large strides made these question makers slow). `probe.ts`
   allows 0 as a term in 7.1.1, where it is a benchmark. The long check in four parallel parts by Lesson takes about 3
   minutes.
@@ -1685,8 +1686,8 @@
 - **Grade 5 end-of-grade checks (owner, 22 Dec 2026: "Start Grade 5 checks"):** Grade 5 is complete (Topics 1-17, 256
   chapters). Unit tests on every chapter of every grade: 34 files, 247 tests passed, rules log empty. They ran in parts,
   4 at a time, in about 30 minutes: `MATH_ALL=1` for Kindergarten to Grade 4, one file each, and for the other files;
-  Grade 5 by `G5_TOPIC` 1 to 17. Browser checks: 35 of 35 passed, in about 30 minutes, with no change. Not merged: waits
-  for the owner.
+  Grade 5 by `G5_TOPIC` 1 to 17. Browser checks: 35 of 35 passed, in about 30 minutes, with no change. Merged to main
+  on 22 Dec 2026 (pull request #81).
 - **Metric and US conversion of the older Topics: done (owner, 17 Dec 2026).** A search of every chapter for unit words
   and marks found that every Grade 2 and Grade 3 chapter with a measurement unit has its US version (Grade 2: 36 chapters,
   Grade 3: 45); Grade 4 was built with both (32). Kindergarten and Grade 1 use no standard units (cups of water, steps),
@@ -1695,7 +1696,12 @@
   recommendation, asked by the owner). `docs/prompts/MathMode_M9_G5.md` is the Grade 5 session card: token saving
   (one Topic per session, medium effort after Topic 1, reading by parts, tests split per Topic), better quality (more
   sentence forms, real contexts, more steps), the set-up around the sample chapter g5-1.1.3, and the prompt to paste.
-- **Next:** the merge of Grade 5 to main, when the owner asks. No grade comes after it in `data/math/course.json`.
+- **Cut-off answers: done (owner, 22 Dec 2026).** Commit 95a25e6 had already repaired the long answers in every grade
+  (`fitAnswers` in `src/ui/quiz.ts`). Checked again on the real quiz screen, with the longest questions and answers of
+  every chapter at 11 screen sizes (every question of a quiz at 7). What was left, on the narrowest phones: a picture
+  over the first long answer (320x568), long answers and pictures cut on a folded phone held sideways (653x280), and one
+  long word or number wider than its button (320 and 280 wide). All repaired. The texts of the chapters did not change, and answers over 31 letters are fine now.
+- **Next:** nothing open for Grade 5. No grade comes after it in `data/math/course.json`.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),
