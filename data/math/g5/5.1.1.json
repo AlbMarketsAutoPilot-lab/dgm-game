@@ -1,0 +1,154 @@
+{
+  "id": "g5-5.1.1",
+  "number": "5.1.1",
+  "name": "Division patterns over increasing place values",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Division patterns",
+      "text": "Start with a basic fact, such as 16 divided by 2 is 8. If only the dividend becomes 10 times as great, so does the quotient: 160 divided by 2 is 80. If only the divisor becomes 10 times as great, the quotient is divided by 10: 160 divided by 20 is 8. If both grow 10 times, the quotient stays the same. A smaller divisor makes a greater quotient. With a power of ten, find the number first: 16 times 10 to the third is 16,000. To find a missing dividend, multiply the quotient by the divisor."
+    },
+    {
+      "heading": "Example",
+      "text": "16,000 divided by 20 is the same as 1,600 divided by 2: 800."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use the basic fact 28 ÷ 7 = 4. What is 28,000 ÷ 70?",
+          "answer": "400",
+          "wrong": [
+            {
+              "option": "40",
+              "text": "That is one zero too few. Take one zero from each number: 28,000 ÷ 70 is the same as 2,800 ÷ 7, which is 400."
+            },
+            {
+              "option": "4,000",
+              "text": "That is 28,000 ÷ 7: the zero of 70 was not used. Take one zero from each number: 28,000 ÷ 70 is the same as 2,800 ÷ 7, which is 400."
+            },
+            {
+              "option": "40,000",
+              "text": "That is two zeros too many. Take one zero from each number: 28,000 ÷ 70 is the same as 2,800 ÷ 7, which is 400."
+            }
+          ],
+          "right": "400. Take one zero from each number: 28,000 ÷ 70 is the same as 2,800 ÷ 7, which is 400.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "350 ÷ 50 = 7, 3,500 ÷ 50 = 70, 35,000 ÷ 50 = ___. What is the next quotient in the pattern?",
+          "answer": "700",
+          "wrong": [
+            {
+              "option": "7,000",
+              "text": "That is one zero too many. The dividend is 10 times as great each time and the divisor stays the same, so the quotient is 10 times as great: 700."
+            },
+            {
+              "option": "70,000",
+              "text": "That is two zeros too many. The dividend is 10 times as great each time and the divisor stays the same, so the quotient is 10 times as great: 700."
+            },
+            {
+              "option": "770",
+              "text": "That is 70 too much. The dividend is 10 times as great each time and the divisor stays the same, so the quotient is 10 times as great: 700."
+            }
+          ],
+          "right": "700. The dividend is 10 times as great each time and the divisor stays the same, so the quotient is 10 times as great: 700.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "1,800 ÷ 3 changes to 18,000 ÷ 30. What happens to the quotient?",
+          "answer": "It stays the same",
+          "wrong": [
+            {
+              "option": "It is multiplied by 10",
+              "text": "Find both quotients and compare them. 1,800 ÷ 3 = 600 and 18,000 ÷ 30 = 600. Both numbers are 10 times as great, so the quotient does not change."
+            },
+            {
+              "option": "It is divided by 10",
+              "text": "Find both quotients and compare them. 1,800 ÷ 3 = 600 and 18,000 ÷ 30 = 600. Both numbers are 10 times as great, so the quotient does not change."
+            },
+            {
+              "option": "It is multiplied by 100",
+              "text": "Find both quotients and compare them. 1,800 ÷ 3 = 600 and 18,000 ÷ 30 = 600. Both numbers are 10 times as great, so the quotient does not change."
+            }
+          ],
+          "right": "It stays the same. 1,800 ÷ 3 = 600 and 18,000 ÷ 30 = 600. Both numbers are 10 times as great, so the quotient does not change."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is (24 × 10²) ÷ 30?",
+          "answer": "80",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "10² is not 10 × 2. 24 × 10² = 2,400, and 2,400 ÷ 30 = 80."
+            },
+            {
+              "option": "8",
+              "text": "That is one zero too few. 24 × 10² = 2,400, and 2,400 ÷ 30 = 80."
+            },
+            {
+              "option": "800",
+              "text": "The zero of 30 was not used. 24 × 10² = 2,400, and 2,400 ÷ 30 = 80."
+            }
+          ],
+          "right": "80. 24 × 10² = 2,400, and 2,400 ÷ 30 = 80.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "You know that 4,000 ÷ 50 = 80. Use it to find 40,000 ÷ 5. What is the quotient?",
+          "answer": "8,000",
+          "wrong": [
+            {
+              "option": "800",
+              "text": "Only one of the two changes was used. The dividend is 10 times as great, and the divisor went from 50 to 5, so the quotient is 10 times as great, then 10 times again: 8,000."
+            },
+            {
+              "option": "80,000",
+              "text": "That is one zero too many. The dividend is 10 times as great, and the divisor went from 50 to 5, so the quotient is 10 times as great, then 10 times again: 8,000."
+            },
+            {
+              "option": "800,000",
+              "text": "That is two zeros too many. The dividend is 10 times as great, and the divisor went from 50 to 5, so the quotient is 10 times as great, then 10 times again: 8,000."
+            }
+          ],
+          "right": "8,000. The dividend is 10 times as great, and the divisor went from 50 to 5, so the quotient is 10 times as great, then 10 times again: 8,000.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "___ ÷ 30 = 9,000. What number goes in the blank?",
+          "answer": "270,000",
+          "wrong": [
+            {
+              "option": "27,000",
+              "text": "27,000 ÷ 30 = 900, one zero too few. Multiply to find the dividend: 30 × 9,000 = 270,000."
+            },
+            {
+              "option": "2,700",
+              "text": "2,700 ÷ 30 = 90, two zeros too few. Multiply to find the dividend: 30 × 9,000 = 270,000."
+            },
+            {
+              "option": "2,700,000",
+              "text": "2,700,000 ÷ 30 = 90,000, one zero too many. Multiply to find the dividend: 30 × 9,000 = 270,000."
+            }
+          ],
+          "right": "270,000. Multiply to find the dividend: 30 × 9,000 = 270,000.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "id": "g5-5.5.2",
+  "number": "5.5.2",
+  "name": "Divide 2-digit and 3-digit numbers by 2-digit numbers: word problems",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "What does the remainder mean?",
+      "text": "Divide, then read the question again. 125 people in vans for 11: the quotient is 11 and 4 people are left. Everyone needs a seat, so 12 vans are needed. If the question asks what is left over, the answer is the remainder, 4. If it asks how many more fill the last van, take the remainder from 11: 7. If one number is 11 times as many as another, divide to find the smaller one. When there are packs first, multiply, then divide."
+    },
+    {
+      "heading": "Example",
+      "text": "3 packs of 44 cards in sets of 12: 132 cards, 11 sets."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A hotel shares 368 towels equally among 23 rooms. How many towels does each room get?",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "23 × 6 = 138: ten more groups of 23 fit. 23 × 16 = 368, so 368 ÷ 23 = 16."
+            },
+            {
+              "option": "15",
+              "text": "23 × 15 = 345: one more group of 23 fits. 23 × 16 = 368, so 368 ÷ 23 = 16."
+            },
+            {
+              "option": "14",
+              "text": "That is 2 too little. 23 × 16 = 368, so 368 ÷ 23 = 16."
+            }
+          ],
+          "right": "16. 23 × 16 = 368, so 368 ÷ 23 = 16.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sam's video has 817 likes. That is 19 times as many as Tao's video has. How many likes does Tao's video have?",
+          "answer": "43",
+          "wrong": [
+            {
+              "option": "798",
+              "text": "\"19 times as many\" does not mean 19 more. 19 × 43 = 817, so 817 ÷ 19 = 43."
+            },
+            {
+              "option": "430",
+              "text": "The digits are one place too far to the left. 19 × 43 = 817, so 817 ÷ 19 = 43."
+            },
+            {
+              "option": "53",
+              "text": "19 × 53 = 1,007, which is more than 817. 19 × 43 = 817, so 817 ÷ 19 = 43."
+            }
+          ],
+          "right": "43. 19 × 43 = 817, so 817 ÷ 19 = 43.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "689 students go to a science fair by bus. Each bus holds 38 students. How many buses are needed for all of them?",
+          "answer": "19",
+          "wrong": [
+            {
+              "option": "20",
+              "text": "One more is enough for the ones that are left. 689 ÷ 38 = 18 R 5: 18 full ones, and one more for the 5 that are left, 19."
+            },
+            {
+              "option": "29",
+              "text": "Check the division: that is 10 too many. 689 ÷ 38 = 18 R 5: 18 full ones, and one more for the 5 that are left, 19."
+            },
+            {
+              "option": "21",
+              "text": "That is 2 too much. 689 ÷ 38 = 18 R 5: 18 full ones, and one more for the 5 that are left, 19."
+            }
+          ],
+          "right": "19. 689 ÷ 38 = 18 R 5: 18 full ones, and one more for the 5 that are left, 19.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A jeweler has 387 beads and uses 17 for each necklace, making as many as possible. How many beads are left over?",
+          "answer": "13",
+          "wrong": [
+            {
+              "option": "22",
+              "text": "That is how many can be made, not what is left. 17 × 22 = 374, and 387 − 374 = 13, so 387 ÷ 17 = 22 R 13."
+            },
+            {
+              "option": "30",
+              "text": "30 is enough for one more. 17 × 22 = 374, and 387 − 374 = 13, so 387 ÷ 17 = 22 R 13."
+            },
+            {
+              "option": "23",
+              "text": "Check the subtraction: that is 10 too much. 17 × 22 = 374, and 387 − 374 = 13, so 387 ÷ 17 = 22 R 13."
+            }
+          ],
+          "right": "13. 17 × 22 = 374, and 387 − 374 = 13, so 387 ÷ 17 = 22 R 13.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A collector has 646 coins in pages of 44. All pages are full except the last one. How many more coins fill the last page?",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "That is 1 too little. 646 ÷ 44 = 14 R 30: the last one has 30, and 44 − 30 = 14."
+            },
+            {
+              "option": "30",
+              "text": "That is how many are on the last one already. 646 ÷ 44 = 14 R 30: the last one has 30, and 44 − 30 = 14."
+            },
+            {
+              "option": "15",
+              "text": "That counts the full ones and the last one. 646 ÷ 44 = 14 R 30: the last one has 30, and 44 − 30 = 14."
+            }
+          ],
+          "right": "14. 646 ÷ 44 = 14 R 30: the last one has 30, and 44 − 30 = 14.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A store gets 6 crates of 105 oranges and packs them all in bags of 18. How many bags does it fill?",
+          "answer": "35",
+          "wrong": [
+            {
+              "option": "25",
+              "text": "18 × 25 = 450: ten more groups of 18 fit. 6 × 105 = 630, and 630 ÷ 18 = 35."
+            },
+            {
+              "option": "34",
+              "text": "18 × 34 = 612: one more group of 18 fits. 6 × 105 = 630, and 630 ÷ 18 = 35."
+            },
+            {
+              "option": "33",
+              "text": "That is 2 too little. 6 × 105 = 630, and 630 ÷ 18 = 35."
+            }
+          ],
+          "right": "35. 6 × 105 = 630, and 630 ÷ 18 = 35.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

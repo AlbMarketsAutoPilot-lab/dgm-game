@@ -1484,6 +1484,26 @@
   `a` tenths across in blue, `b` tenths down in yellow, the overlap green and outlined; seen at 390x844, 360x640 and
   844x390. One estimate sentence was reworded because Grade 4 had the same one (`repeatsBelow`). Introductions write
   the operations in words; no decimal and no whole number of 100 or more in an introduction is an answer.
+- **Grade 5 Topic 5 "Use Models and Strategies to Divide Whole Numbers" (M9, 22 Dec 2026), 15 chapters, 5.1.1 to 5.8.2**
+  (owner's list, 8 lessons; the "Also consider" items 5.2.2, 5.7.2 and 5.8.2 are chapters; none created; the owner's
+  picture of Lesson 5-7 ends right after 5.7.2). One file, `src/math/g5/t05.ts`, 90 generators; `checkT5` in
+  `test/g5/check05.ts` works every answer out again from the question's divisions, blanks, trial quotients, estimates
+  (its own search for the closest basic fact), stories and area model. Grade 4 Topic 5 divides by one digit only; here
+  every divisor has two digits (Common Core 5.NBT.B.6, 5.NBT.A.2): patterns (the dividend, the divisor or both 10 times
+  as great, exponents, a missing dividend or divisor), numbers ending in zeros (the same quotient, a fact with its own
+  zero, divisors such as 25), estimates (compatible numbers, how many digits, between which tens, more or less than the
+  estimate, which answer is reasonable, enough or not, the difference of two estimates), area models (a missing top,
+  part or side, three parts, how to split, the quotient with its remainder), partial quotients (what is left, the
+  greatest first one, a child who stopped too early), sharing (tens left to trade, the check, the missing dividend),
+  what the remainder means (one more, left over, how many more fill the last one), 4-digit dividends (the place of the
+  first digit, a 0 inside, the missing divisor), adjusting a trial quotient (too big, too small, right, a remainder that
+  is too big), missing numbers (two divisions with the same quotient, 80 − ___), numbers chosen for a quotient (pairs,
+  a list, a quotient with a remainder, between two tens, the greatest), and stories with a number that is not needed,
+  money spent first, repacking, and times as many in two steps (together, how many more, the total split into parts).
+  Remainders are at least 4 and at least 4 less than the divisor, so no wrong option is 0; the mistakes of an estimate
+  are all more than a quarter away from it. Counts, money, days, hours and minutes only: no Metric and US versions. No
+  new picture kind (the division area model of Grade 4 with a two-digit side). Introductions write the operations in
+  words; no whole number of 100 or more in an introduction is an answer.
 - **Metric and US conversion of the older Topics: done (owner, 17 Dec 2026).** A search of every chapter for unit words
   and marks found that every Grade 2 and Grade 3 chapter with a measurement unit has its US version (Grade 2: 36 chapters,
   Grade 3: 45); Grade 4 was built with both (32). Kindergarten and Grade 1 use no standard units (cups of water, steps),
@@ -1492,7 +1512,7 @@
   recommendation, asked by the owner). `docs/prompts/MathMode_M9_G5.md` is the Grade 5 session card: token saving
   (one Topic per session, medium effort after Topic 1, reading by parts, tests split per Topic), better quality (more
   sentence forms, real contexts, more steps), the set-up around the sample chapter g5-1.1.3, and the prompt to paste.
-- **The next session:** Grade 5 Topic 5, from `docs/prompts/MathMode_M9_G5.md` (medium effort).
+- **The next session:** Grade 5 Topic 6, from `docs/prompts/MathMode_M9_G5.md` (medium effort).
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

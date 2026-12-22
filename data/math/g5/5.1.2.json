@@ -1,0 +1,154 @@
+{
+  "id": "g5-5.1.2",
+  "number": "5.1.2",
+  "name": "Divide numbers ending in zeros",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Numbers ending in zeros",
+      "text": "Dividing both numbers by 10 does not change the quotient, so you can take one zero from each: 1,800 divided by 20 is the same as 180 divided by 2, which is 90. Take the same number of zeros from both. Be careful when the basic fact has its own zero: 10 divided by 2 is 5, so 1,000 divided by 20 is 50. With a divisor such as 11, use a fact you know: 11 times 6 is 66, so 6,600 divided by 11 is 600. To compare two quotients, find both, then subtract."
+    },
+    {
+      "heading": "Example",
+      "text": "Check with multiplication: 20 times 90 is 1,800."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 42,000 ÷ 60?",
+          "answer": "700",
+          "wrong": [
+            {
+              "option": "70",
+              "text": "That is one zero too few. Take one zero from each number: 42,000 ÷ 60 is the same as 4,200 ÷ 6, which is 700."
+            },
+            {
+              "option": "7",
+              "text": "That is two zeros too few. Take one zero from each number: 42,000 ÷ 60 is the same as 4,200 ÷ 6, which is 700."
+            },
+            {
+              "option": "7,000",
+              "text": "The zero of 60 was not used. Take one zero from each number: 42,000 ÷ 60 is the same as 4,200 ÷ 6, which is 700."
+            }
+          ],
+          "right": "700. Take one zero from each number: 42,000 ÷ 60 is the same as 4,200 ÷ 6, which is 700.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many groups of 60 are in 4,200?",
+          "answer": "70",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "7 groups of 60 make only 420. 70 × 60 = 4,200."
+            },
+            {
+              "option": "60",
+              "text": "60 groups of 60 make 3,600. 70 × 60 = 4,200."
+            },
+            {
+              "option": "50",
+              "text": "That is 20 too little. 70 × 60 = 4,200."
+            }
+          ],
+          "right": "70. 70 × 60 = 4,200.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which division has the same quotient as 8,100 ÷ 90?",
+          "answer": "810 ÷ 9",
+          "wrong": [
+            {
+              "option": "8,100 ÷ 9",
+              "text": "Only one number lost its zero: 8,100 ÷ 9 = 900. Divide both numbers by 10: 810 ÷ 9. Both quotients are 90."
+            },
+            {
+              "option": "81,000 ÷ 90",
+              "text": "Only the dividend changed: 81,000 ÷ 90 = 900. Divide both numbers by 10: 810 ÷ 9. Both quotients are 90."
+            },
+            {
+              "option": "81 ÷ 9",
+              "text": "The dividend lost two zeros and the divisor only one: 81 ÷ 9 = 9. Divide both numbers by 10: 810 ÷ 9. Both quotients are 90."
+            }
+          ],
+          "right": "810 ÷ 9. Divide both numbers by 10: 810 ÷ 9. Both quotients are 90."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 4,000 ÷ 80? Watch the zeros.",
+          "answer": "50",
+          "wrong": [
+            {
+              "option": "500",
+              "text": "One zero of the dividend belongs to the basic fact and is used up. 40 ÷ 8 = 5. Take one zero from each number: 4,000 ÷ 80 is the same as 400 ÷ 8, which is 50."
+            },
+            {
+              "option": "5,000",
+              "text": "That is two zeros too many. 40 ÷ 8 = 5. Take one zero from each number: 4,000 ÷ 80 is the same as 400 ÷ 8, which is 50."
+            },
+            {
+              "option": "55",
+              "text": "That is 5 too much. 40 ÷ 8 = 5. Take one zero from each number: 4,000 ÷ 80 is the same as 400 ÷ 8, which is 50."
+            }
+          ],
+          "right": "50. 40 ÷ 8 = 5. Take one zero from each number: 4,000 ÷ 80 is the same as 400 ÷ 8, which is 50.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Divide 1,800 by 45. What is the quotient?",
+          "answer": "40",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "That is one zero too few. 45 × 4 = 180, so 45 × 40 = 1,800."
+            },
+            {
+              "option": "36",
+              "text": "That is 4 too little. 45 × 4 = 180, so 45 × 40 = 1,800."
+            },
+            {
+              "option": "400",
+              "text": "That is one zero too many. 45 × 4 = 180, so 45 × 40 = 1,800."
+            }
+          ],
+          "right": "40. 45 × 4 = 180, so 45 × 40 = 1,800.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Subtract the quotients: (36,000 ÷ 40) − (48,000 ÷ 80). What is the difference?",
+          "answer": "300",
+          "wrong": [
+            {
+              "option": "30",
+              "text": "That is one zero too few. 36,000 ÷ 40 = 900 and 48,000 ÷ 80 = 600; 900 − 600 = 300."
+            },
+            {
+              "option": "200",
+              "text": "That is 100 too little. 36,000 ÷ 40 = 900 and 48,000 ÷ 80 = 600; 900 − 600 = 300."
+            },
+            {
+              "option": "900",
+              "text": "That is only the first quotient. 36,000 ÷ 40 = 900 and 48,000 ÷ 80 = 600; 900 − 600 = 300."
+            }
+          ],
+          "right": "300. 36,000 ÷ 40 = 900 and 48,000 ÷ 80 = 600; 900 − 600 = 300.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

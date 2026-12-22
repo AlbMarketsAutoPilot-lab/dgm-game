@@ -1,0 +1,150 @@
+{
+  "id": "g5-5.7.2",
+  "number": "5.7.2",
+  "name": "Choose numbers with a particular quotient",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Numbers for a quotient",
+      "text": "To find two numbers with a given quotient, multiply: the smaller number times the quotient must give the greater one. For a quotient of 12, 11 times 12 is 132, so 132 and 11 work. Use an estimate or the last digits to leave out pairs quickly. With a remainder, multiply and then add it. To see if a quotient is between two tens, multiply the divisor by both tens. A greater dividend does not always give a greater quotient: look at the divisor too."
+    },
+    {
+      "heading": "Example",
+      "text": "137 divided by 11 is 12 R 5: 11 times 12, plus 5."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which pair of numbers gives the quotient 27 when you divide?",
+          "answer": "648 and 24",
+          "wrong": [
+            {
+              "option": "783 and 27",
+              "text": "783 ÷ 27 = 29. 24 × 27 = 648, so 648 ÷ 24 = 27."
+            },
+            {
+              "option": "924 and 33",
+              "text": "924 ÷ 33 = 28. 24 × 27 = 648, so 648 ÷ 24 = 27."
+            },
+            {
+              "option": "936 and 36",
+              "text": "936 ÷ 36 = 26. 24 × 27 = 648, so 648 ÷ 24 = 27."
+            }
+          ],
+          "right": "648 and 24. 24 × 27 = 648, so 648 ÷ 24 = 27."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number divided by 22 gives 44?",
+          "answer": "968",
+          "wrong": [
+            {
+              "option": "990",
+              "text": "990 ÷ 22 = 45. 22 × 44 = 968, so 968 ÷ 22 = 44."
+            },
+            {
+              "option": "946",
+              "text": "946 ÷ 22 = 43. 22 × 44 = 968, so 968 ÷ 22 = 44."
+            },
+            {
+              "option": "1,188",
+              "text": "1,188 ÷ 22 = 54. 22 × 44 = 968, so 968 ÷ 22 = 44."
+            }
+          ],
+          "right": "968. 22 × 44 = 968, so 968 ÷ 22 = 44.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Look at these numbers: 25, 19, 875, 703. Which two have a quotient of 35?",
+          "answer": "875 and 25",
+          "wrong": [
+            {
+              "option": "703 and 19",
+              "text": "703 ÷ 19 = 37. 25 × 35 = 875, so 875 ÷ 25 = 35."
+            },
+            {
+              "option": "703 and 25",
+              "text": "703 ÷ 25 = 28 R 3. 25 × 35 = 875, so 875 ÷ 25 = 35."
+            },
+            {
+              "option": "875 and 19",
+              "text": "875 ÷ 19 = 46 R 1. 25 × 35 = 875, so 875 ÷ 25 = 35."
+            }
+          ],
+          "right": "875 and 25. 25 × 35 = 875, so 875 ÷ 25 = 35."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which division has 19 R 43 as its answer?",
+          "answer": "955 ÷ 48",
+          "wrong": [
+            {
+              "option": "917 ÷ 48",
+              "text": "917 ÷ 48 = 19 R 5. 48 × 19 = 912, and 955 − 912 = 43, so 955 ÷ 48 = 19 R 43."
+            },
+            {
+              "option": "1,003 ÷ 48",
+              "text": "1,003 ÷ 48 = 20 R 43. 48 × 19 = 912, and 955 − 912 = 43, so 955 ÷ 48 = 19 R 43."
+            },
+            {
+              "option": "907 ÷ 48",
+              "text": "907 ÷ 48 = 18 R 43. 48 × 19 = 912, and 955 − 912 = 43, so 955 ÷ 48 = 19 R 43."
+            }
+          ],
+          "right": "955 ÷ 48. 48 × 19 = 912, and 955 − 912 = 43, so 955 ÷ 48 = 19 R 43."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The quotient is more than 70 and less than 80. Which division is it?",
+          "answer": "5,660 ÷ 74",
+          "wrong": [
+            {
+              "option": "2,000 ÷ 24",
+              "text": "2,000 ÷ 24 = 83 R 8. 74 × 70 = 5,180 and 74 × 80 = 5,920; 5,660 is between them."
+            },
+            {
+              "option": "964 ÷ 15",
+              "text": "964 ÷ 15 = 64 R 4. 74 × 70 = 5,180 and 74 × 80 = 5,920; 5,660 is between them."
+            },
+            {
+              "option": "6,673 ÷ 53",
+              "text": "6,673 ÷ 53 = 125 R 48. 74 × 70 = 5,180 and 74 × 80 = 5,920; 5,660 is between them."
+            }
+          ],
+          "right": "5,660 ÷ 74. 74 × 70 = 5,180 and 74 × 80 = 5,920; 5,660 is between them."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which division has the greatest quotient? Look at both numbers.",
+          "answer": "3,344 ÷ 44",
+          "wrong": [
+            {
+              "option": "3,560 ÷ 89",
+              "text": "3,560 ÷ 89 = 40. 3,344 ÷ 44 = 76, the greatest of the four."
+            },
+            {
+              "option": "1,403 ÷ 61",
+              "text": "1,403 ÷ 61 = 23. 3,344 ÷ 44 = 76, the greatest of the four."
+            },
+            {
+              "option": "798 ÷ 38",
+              "text": "798 ÷ 38 = 21. 3,344 ÷ 44 = 76, the greatest of the four."
+            }
+          ],
+          "right": "3,344 ÷ 44. 3,344 ÷ 44 = 76, the greatest of the four."
+        }
+      ]
+    }
+  ]
+}
