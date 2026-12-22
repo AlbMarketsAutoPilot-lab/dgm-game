@@ -1,0 +1,149 @@
+{
+  "id": "g5-6.1.2",
+  "number": "6.1.2",
+  "name": "Decimal division patterns over increasing place values",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Patterns in quotients",
+      "text": "Start with a fact you know: 16 divided by 2 is 8. If the dividend gets 10 times smaller, so does the quotient: 1.6 divided by 2 is 0.8. If the divisor gets 10 times as great, the quotient is divided by 10: 1.6 divided by 20 is 0.08. If both numbers get 10 times as great, the quotient stays the same. Going down a pattern, look at which number changes and how. Then move the point of the quotient one place for each step of 10."
+    },
+    {
+      "heading": "Example",
+      "text": "0.16 divided by 2 is 0.08, and 0.16 divided by 20 is 0.008."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "1,486 ÷ 10 = 148.6, 1,486 ÷ 100 = 14.86, 1,486 ÷ 1,000 = ___. What is the next quotient in the pattern?",
+          "answer": "1.486",
+          "wrong": [
+            {
+              "option": "14.86",
+              "text": "The divisor grew again, so the quotient gets smaller again. The divisor is 10 times as great each time, so the quotient is divided by 10: 14.86 ÷ 10 = 1.486."
+            },
+            {
+              "option": "148.6",
+              "text": "That goes back up the pattern: the quotients get smaller. The divisor is 10 times as great each time, so the quotient is divided by 10: 14.86 ÷ 10 = 1.486."
+            },
+            {
+              "option": "1.487",
+              "text": "That is 0.001 too much. The divisor is 10 times as great each time, so the quotient is divided by 10: 14.86 ÷ 10 = 1.486."
+            }
+          ],
+          "right": "1.486. The divisor is 10 times as great each time, so the quotient is divided by 10: 14.86 ÷ 10 = 1.486."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "12 ÷ 4 = 3. What is 0.12 ÷ 4?",
+          "answer": "0.03",
+          "wrong": [
+            {
+              "option": "0.003",
+              "text": "The decimal point is one place too far to the left. 0.12 is 12 hundredths, and 12 ÷ 4 = 3, so the quotient is 3 hundredths: 0.12 ÷ 4 = 0.03."
+            },
+            {
+              "option": "3",
+              "text": "That is 12 ÷ 4, but the dividend is smaller here. 0.12 is 12 hundredths, and 12 ÷ 4 = 3, so the quotient is 3 hundredths: 0.12 ÷ 4 = 0.03."
+            },
+            {
+              "option": "0.3",
+              "text": "The decimal point is one place too far to the right. 0.12 is 12 hundredths, and 12 ÷ 4 = 3, so the quotient is 3 hundredths: 0.12 ÷ 4 = 0.03."
+            }
+          ],
+          "right": "0.03. 0.12 is 12 hundredths, and 12 ÷ 4 = 3, so the quotient is 3 hundredths: 0.12 ÷ 4 = 0.03."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "256 ÷ 8 = 32, 25.6 ÷ 8 = 3.2, 2.56 ÷ 8 = ___. What number goes in the blank?",
+          "answer": "0.32",
+          "wrong": [
+            {
+              "option": "0.032",
+              "text": "The point moved one place too many. The dividend is divided by 10 each time and the divisor stays the same, so the quotient is divided by 10 too: 0.32."
+            },
+            {
+              "option": "0.31",
+              "text": "That is 0.01 too little. The dividend is divided by 10 each time and the divisor stays the same, so the quotient is divided by 10 too: 0.32."
+            },
+            {
+              "option": "3.2",
+              "text": "The dividend got smaller again, so the quotient does too. The dividend is divided by 10 each time and the divisor stays the same, so the quotient is divided by 10 too: 0.32."
+            }
+          ],
+          "right": "0.32. The dividend is divided by 10 each time and the divisor stays the same, so the quotient is divided by 10 too: 0.32."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "3.5 ÷ 5 = 0.7. What is 3.5 ÷ 500?",
+          "answer": "0.007",
+          "wrong": [
+            {
+              "option": "0.7",
+              "text": "The divisor is 500 now, not 5, so the quotient changes. The divisor is 100 times as great, so the quotient is divided by 100: 0.7 ÷ 100 = 0.007."
+            },
+            {
+              "option": "70",
+              "text": "A greater divisor makes a smaller quotient. The divisor is 100 times as great, so the quotient is divided by 100: 0.7 ÷ 100 = 0.007."
+            },
+            {
+              "option": "0.07",
+              "text": "The decimal point is one place too far to the right. The divisor is 100 times as great, so the quotient is divided by 100: 0.7 ÷ 100 = 0.007."
+            }
+          ],
+          "right": "0.007. The divisor is 100 times as great, so the quotient is divided by 100: 0.7 ÷ 100 = 0.007."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Look at 4.8 ÷ 6 and then 4.8 ÷ 60. What happens to the quotient?",
+          "answer": "It is divided by 10",
+          "wrong": [
+            {
+              "option": "It is divided by 100",
+              "text": "Find both quotients and compare them. 4.8 ÷ 6 = 0.8 and 4.8 ÷ 60 = 0.08."
+            },
+            {
+              "option": "It is multiplied by 100",
+              "text": "Find both quotients and compare them. 4.8 ÷ 6 = 0.8 and 4.8 ÷ 60 = 0.08."
+            },
+            {
+              "option": "It is multiplied by 10",
+              "text": "Find both quotients and compare them. 4.8 ÷ 6 = 0.8 and 4.8 ÷ 60 = 0.08."
+            }
+          ],
+          "right": "It is divided by 10. 4.8 ÷ 6 = 0.8 and 4.8 ÷ 60 = 0.08."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which quotient is the greatest?",
+          "answer": "56 ÷ 7",
+          "wrong": [
+            {
+              "option": "5.6 ÷ 7",
+              "text": "That is 0.8. It is 8, more than the other three quotients."
+            },
+            {
+              "option": "5.6 ÷ 70",
+              "text": "That is 0.08. It is 8, more than the other three quotients."
+            },
+            {
+              "option": "0.56 ÷ 70",
+              "text": "That is 0.008. It is 8, more than the other three quotients."
+            }
+          ],
+          "right": "56 ÷ 7. It is 8, more than the other three quotients."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "g5-6.1.4",
+  "number": "6.1.4",
+  "name": "Divide by powers of ten",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Divide by 10, 100 and 1,000",
+      "text": "Count the zeros of the divisor and move the decimal point that many places to the left: 1,204 divided by 100 is 12.04. Dividing by 100 is the same as finding one hundredth, so it is also the same as multiplying by 0.01. Two divisions, first by 10 and then by 100, move the point three places in all. To find the price of one thing, divide the price of the pack by how many are in it. To compare, find both prices, then subtract."
+    },
+    {
+      "heading": "Example",
+      "text": "100 pins for $1 are $0.01 each."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Divide 56.73 by 10. What is the quotient?",
+          "answer": "5.673",
+          "wrong": [
+            {
+              "option": "0.5673",
+              "text": "The point moved one place too many. 10 has 1 zero, so the point moves 1 place to the left: 5.673."
+            },
+            {
+              "option": "567.3",
+              "text": "The point moved the wrong way: that multiplies. 10 has 1 zero, so the point moves 1 place to the left: 5.673."
+            },
+            {
+              "option": "56.73",
+              "text": "The point moved one place too few. 10 has 1 zero, so the point moves 1 place to the left: 5.673."
+            }
+          ],
+          "right": "5.673. 10 has 1 zero, so the point moves 1 place to the left: 5.673."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A box of 100 balloons costs $95. What is the price of one balloon?",
+          "answer": "$0.95",
+          "wrong": [
+            {
+              "option": "$0.85",
+              "text": "That is $0.10 too little. $95 ÷ 100: the point moves 2 places to the left, $0.95."
+            },
+            {
+              "option": "$9.50",
+              "text": "The point moved one place too few. $95 ÷ 100: the point moves 2 places to the left, $0.95."
+            },
+            {
+              "option": "$95",
+              "text": "The point moved two places too few. $95 ÷ 100: the point moves 2 places to the left, $0.95."
+            }
+          ],
+          "right": "$0.95. $95 ÷ 100: the point moves 2 places to the left, $0.95."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana wrote 74.9 ÷ 1,000 = 0.00749. Which is true?",
+          "answer": "The point moved one place too many",
+          "wrong": [
+            {
+              "option": "The point moved the wrong way",
+              "text": "That mistake would give 74,900. 74.9 ÷ 1,000 = 0.0749: the point moves 3 places to the left."
+            },
+            {
+              "option": "The point moved one place too few",
+              "text": "That mistake would give 0.749. 74.9 ÷ 1,000 = 0.0749: the point moves 3 places to the left."
+            },
+            {
+              "option": "It is right",
+              "text": "It is not right. 74.9 ÷ 1,000 = 0.0749: the point moves 3 places to the left."
+            }
+          ],
+          "right": "The point moved one place too many. 74.9 ÷ 1,000 = 0.0749: the point moves 3 places to the left."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which is equal to 793 ÷ 10?",
+          "answer": "793 × 0.1",
+          "wrong": [
+            {
+              "option": "793 ÷ 0.1",
+              "text": "Dividing by 0.1 asks how many times 0.1 fits, so the answer is greater than 793. One tenth of 793 is 793 ÷ 10, and that is 793 × 0.1: 79.3."
+            },
+            {
+              "option": "793 × 10",
+              "text": "That makes 793 greater, not smaller. One tenth of 793 is 793 ÷ 10, and that is 793 × 0.1: 79.3."
+            },
+            {
+              "option": "793 × 0.01",
+              "text": "That is the same as dividing by 100. One tenth of 793 is 793 ÷ 10, and that is 793 × 0.1: 79.3."
+            }
+          ],
+          "right": "793 × 0.1. One tenth of 793 is 793 ÷ 10, and that is 793 × 0.1: 79.3."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Divide two times: 8,978 ÷ 100 ÷ 100. What is the result?",
+          "answer": "0.8978",
+          "wrong": [
+            {
+              "option": "0.08978",
+              "text": "The point moved one place too many. 8,978 ÷ 100 = 89.78, and 89.78 ÷ 100 = 0.8978: the point moves 4 places in all."
+            },
+            {
+              "option": "0.8977",
+              "text": "That is 0.0001 too little. 8,978 ÷ 100 = 89.78, and 89.78 ÷ 100 = 0.8978: the point moves 4 places in all."
+            },
+            {
+              "option": "89.78",
+              "text": "That leaves out the division by 100. 8,978 ÷ 100 = 89.78, and 89.78 ÷ 100 = 0.8978: the point moves 4 places in all."
+            }
+          ],
+          "right": "0.8978. 8,978 ÷ 100 = 89.78, and 89.78 ÷ 100 = 0.8978: the point moves 4 places in all."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A shop sells 100 paper cups for $83 and 1,000 stickers for $70. How much more is one paper cup than one sticker?",
+          "answer": "$0.76",
+          "wrong": [
+            {
+              "option": "$0.07",
+              "text": "That is the price of one sticker. One paper cup costs $83 ÷ 100 = $0.83, one sticker costs $70 ÷ 1,000 = $0.07, and $0.83 − $0.07 = $0.76."
+            },
+            {
+              "option": "$0.66",
+              "text": "That is $0.10 too little. One paper cup costs $83 ÷ 100 = $0.83, one sticker costs $70 ÷ 1,000 = $0.07, and $0.83 − $0.07 = $0.76."
+            },
+            {
+              "option": "$0.83",
+              "text": "That is the price of one paper cup. One paper cup costs $83 ÷ 100 = $0.83, one sticker costs $70 ÷ 1,000 = $0.07, and $0.83 − $0.07 = $0.76."
+            }
+          ],
+          "right": "$0.76. One paper cup costs $83 ÷ 100 = $0.83, one sticker costs $70 ÷ 1,000 = $0.07, and $0.83 − $0.07 = $0.76."
+        }
+      ]
+    }
+  ]
+}

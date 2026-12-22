@@ -819,3 +819,5 @@ export const CHAPTERS: GkChapter[] = [
   CH("4.8.1", "np"), CH("4.8.2", "mo"),
   CH("4.9.1", "mw"), CH("4.9.2", "ms"),
 ];
+// what the next decimal Topics use too (Topic 6)
+export { add, ban, cat, type Dn, type DC, dd, dq, F, fl, GOODS, M, md, mq, mul, nm, pl, sh, sub, W };

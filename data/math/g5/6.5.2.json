@@ -1,0 +1,149 @@
+{
+  "id": "g5-6.5.2",
+  "number": "6.5.2",
+  "name": "Divide by decimals without adding zeros",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Make the divisor whole",
+      "text": "Multiplying both numbers by 10 or by 100 does not change the quotient. So make the divisor a whole number first. For 2.53 divided by 1.1, multiply both by 10: 25.3 divided by 11 is 2.3. For 0.253 divided by 0.11, multiply both by 100: it is 25.3 divided by 11 again. Always change both numbers. If the divisor is less than 1, the quotient is greater than the dividend. If it is greater than 1, the quotient is less."
+    },
+    {
+      "heading": "Example",
+      "text": "Check: 1.1 times 2.3 is 2.53."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Divide 3.12 by 1.2. What is the quotient?",
+          "answer": "2.6",
+          "wrong": [
+            {
+              "option": "0.26",
+              "text": "The decimal point is one place too far to the left. Multiply both numbers by 10: 3.12 ÷ 1.2 is the same as 31.2 ÷ 12, which is 2.6."
+            },
+            {
+              "option": "2.5",
+              "text": "That is 0.1 too little. Multiply both numbers by 10: 3.12 ÷ 1.2 is the same as 31.2 ÷ 12, which is 2.6."
+            },
+            {
+              "option": "2.4",
+              "text": "That is 0.2 too little. Multiply both numbers by 10: 3.12 ÷ 1.2 is the same as 31.2 ÷ 12, which is 2.6."
+            }
+          ],
+          "right": "2.6. Multiply both numbers by 10: 3.12 ÷ 1.2 is the same as 31.2 ÷ 12, which is 2.6."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which division has the same quotient as 19.25 ÷ 3.5?",
+          "answer": "192.5 ÷ 35",
+          "wrong": [
+            {
+              "option": "19.25 ÷ 35",
+              "text": "Only the divisor was multiplied by 10. Multiply both numbers by 10: 192.5 ÷ 35. Both quotients are 5.5."
+            },
+            {
+              "option": "1,925 ÷ 35",
+              "text": "The dividend was multiplied by 100 and the divisor only by 10. Multiply both numbers by 10: 192.5 ÷ 35. Both quotients are 5.5."
+            },
+            {
+              "option": "192.5 ÷ 3.5",
+              "text": "Only the dividend was multiplied by 10. Multiply both numbers by 10: 192.5 ÷ 35. Both quotients are 5.5."
+            }
+          ],
+          "right": "192.5 ÷ 35. Multiply both numbers by 10: 192.5 ÷ 35. Both quotients are 5.5."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the missing number: ___ ÷ 1.8 = 7.1",
+          "answer": "12.78",
+          "wrong": [
+            {
+              "option": "1.278",
+              "text": "The decimal point is one place too far to the left. Multiply to find the dividend: 1.8 × 7.1 = 12.78."
+            },
+            {
+              "option": "127.8",
+              "text": "The decimal point is one place too far to the right. Multiply to find the dividend: 1.8 × 7.1 = 12.78."
+            },
+            {
+              "option": "12.79",
+              "text": "That is 0.01 too much. Multiply to find the dividend: 1.8 × 7.1 = 12.78."
+            }
+          ],
+          "right": "12.78. Multiply to find the dividend: 1.8 × 7.1 = 12.78."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which quotient is greater than 4.7? Look at the divisors.",
+          "answer": "4.7 ÷ 0.7",
+          "wrong": [
+            {
+              "option": "4.7 ÷ 1.1",
+              "text": "1.1 is greater than 1, so the quotient is less than 4.7. 0.7 is less than 1, so the quotient is greater than 4.7."
+            },
+            {
+              "option": "4.7 ÷ 1.3",
+              "text": "1.3 is greater than 1, so the quotient is less than 4.7. 0.7 is less than 1, so the quotient is greater than 4.7."
+            },
+            {
+              "option": "4.7 ÷ 1.4",
+              "text": "1.4 is greater than 1, so the quotient is less than 4.7. 0.7 is less than 1, so the quotient is greater than 4.7."
+            }
+          ],
+          "right": "4.7 ÷ 0.7. 0.7 is less than 1, so the quotient is greater than 4.7."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Make the divisor a whole number first: what is 4.002 ÷ 0.69?",
+          "answer": "5.8",
+          "wrong": [
+            {
+              "option": "58",
+              "text": "The decimal point is one place too far to the right. Multiply both numbers by 100: 4.002 ÷ 0.69 is the same as 400.2 ÷ 69, which is 5.8."
+            },
+            {
+              "option": "5.9",
+              "text": "That is 0.1 too much. Multiply both numbers by 100: 4.002 ÷ 0.69 is the same as 400.2 ÷ 69, which is 5.8."
+            },
+            {
+              "option": "6",
+              "text": "That is 0.2 too much. Multiply both numbers by 100: 4.002 ÷ 0.69 is the same as 400.2 ÷ 69, which is 5.8."
+            }
+          ],
+          "right": "5.8. Multiply both numbers by 100: 4.002 ÷ 0.69 is the same as 400.2 ÷ 69, which is 5.8."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "3,696 ÷ 42 = 88. What is 3.696 ÷ 0.42?",
+          "answer": "8.8",
+          "wrong": [
+            {
+              "option": "0.088",
+              "text": "Only the point of 3.696 was counted; the divisor changed too. Multiply both numbers by 100: 3.696 ÷ 0.42 is the same as 369.6 ÷ 42, which is 8.8. Check: 0.42 × 8.8 = 3.696."
+            },
+            {
+              "option": "0.00088",
+              "text": "The places were added, but the divisor's places work the other way. Multiply both numbers by 100: 3.696 ÷ 0.42 is the same as 369.6 ÷ 42, which is 8.8. Check: 0.42 × 8.8 = 3.696."
+            },
+            {
+              "option": "0.88",
+              "text": "The decimal point is one place too far to the left. Multiply both numbers by 100: 3.696 ÷ 0.42 is the same as 369.6 ÷ 42, which is 8.8. Check: 0.42 × 8.8 = 3.696."
+            }
+          ],
+          "right": "8.8. Multiply both numbers by 100: 3.696 ÷ 0.42 is the same as 369.6 ÷ 42, which is 8.8. Check: 0.42 × 8.8 = 3.696."
+        }
+      ]
+    }
+  ]
+}

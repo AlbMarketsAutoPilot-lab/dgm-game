@@ -1504,6 +1504,25 @@
   are all more than a quarter away from it. Counts, money, days, hours and minutes only: no Metric and US versions. No
   new picture kind (the division area model of Grade 4 with a two-digit side). Introductions write the operations in
   words; no whole number of 100 or more in an introduction is an answer.
+- **Grade 5 Topic 6 "Use Models and Strategies to Divide Decimals" (M9, 22 Dec 2026), 13 chapters, 6.1.1 to 6.6.1**
+  (owner's list, 6 lessons; the "Also consider" item 6.1.4 is a chapter; none created). One file, `src/math/g5/t06.ts`,
+  78 generators; the decimal helpers of Topic 4 (`[digits, places]`, exact) are now exported from `t04.ts`. `checkT6` in
+  `test/g5/check06.ts` works every answer out again from the question's divisions, blanks, patterns, mistakes, blocks,
+  estimates (its own search for the closest basic fact), stories and pictures. Grade 4 divides no decimal and Topic 5
+  has whole quotients with remainders, so it goes past both (Common Core 5.NBT.A.2, 5.NBT.B.7, on to thousandths):
+  dividing by 10ⁿ (how the point moves, an equal division with a smaller exponent, times 10ⁿ then divided by 10ᵐ, two
+  quotients added), patterns (the dividend, the divisor or both change), missing numbers, dividing by 100 as times 0.01,
+  the price of one in a pack, estimates (compatible numbers, between which whole numbers, less than 1, where the point
+  goes, a decimal divisor), area models read backward (a missing top, part or side, the dividend, how to split), blocks
+  (flats traded for rods, rods left traded for small cubes), whole numbers with a decimal quotient (the remainder is
+  divided too, not written after the point), two-digit divisors (a 0 in the tenths place, two equal divisions), decimal
+  divisors (both numbers in hundredths, both times 10 or 100, a quotient greater than the dividend) and word problems
+  (a decimal amount in each part, per hour, the cheaper shop, what is left shared). "Without adding zeros" (6.4.3,
+  6.5.2): the dividend already has every place the quotient needs; zeros are added in 6.4.2 only. 6.6.1 has length,
+  distance and liquid volume: Metric (meters, kilometers, liters) and US (feet, miles, quarts, gallons), each with its
+  own numbers; the rest is money, counts and hours. No new picture kind, so no screenshots. Introductions write the
+  operations in words; no decimal and no whole number of 100 or more in an introduction is an answer. The long check
+  takes a Lesson, not a chapter: `G5_TOPIC=6.1` (a chapter id there matches nothing and passes empty).
 - **Metric and US conversion of the older Topics: done (owner, 17 Dec 2026).** A search of every chapter for unit words
   and marks found that every Grade 2 and Grade 3 chapter with a measurement unit has its US version (Grade 2: 36 chapters,
   Grade 3: 45); Grade 4 was built with both (32). Kindergarten and Grade 1 use no standard units (cups of water, steps),
@@ -1512,7 +1531,7 @@
   recommendation, asked by the owner). `docs/prompts/MathMode_M9_G5.md` is the Grade 5 session card: token saving
   (one Topic per session, medium effort after Topic 1, reading by parts, tests split per Topic), better quality (more
   sentence forms, real contexts, more steps), the set-up around the sample chapter g5-1.1.3, and the prompt to paste.
-- **The next session:** Grade 5 Topic 6, from `docs/prompts/MathMode_M9_G5.md` (medium effort).
+- **The next session:** Grade 5 Topic 7, from `docs/prompts/MathMode_M9_G5.md` (medium effort).
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

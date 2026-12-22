@@ -1,0 +1,149 @@
+{
+  "id": "g5-6.4.2",
+  "number": "6.4.2",
+  "name": "Division with decimal quotients",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Keep dividing",
+      "text": "A remainder can be divided too. 13 divided by 10 is 1, and 3 is left. Write 3 as 30 tenths: 30 tenths divided by 10 is 3 tenths, so the quotient is 1.3. If something is still left, trade it for hundredths and go on, writing a zero in the dividend each time. A remainder is not simply written after the point: 5 divided by 4 is 1 with 1 left, but the quotient is 1.25. When the dividend is less than the divisor, the quotient is less than 1."
+    },
+    {
+      "heading": "Example",
+      "text": "11 divided by 44 is 0.25, because 44 times 0.25 is 11."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 165 ÷ 25? Write the quotient as a decimal.",
+          "answer": "6.6",
+          "wrong": [
+            {
+              "option": "66",
+              "text": "The decimal point is one place too far to the right. 165 is 1,650 tenths, and 1,650 ÷ 25 = 66, so the quotient is 66 tenths: 165 ÷ 25 = 6.6."
+            },
+            {
+              "option": "6.7",
+              "text": "That is 0.1 too much. 165 is 1,650 tenths, and 1,650 ÷ 25 = 66, so the quotient is 66 tenths: 165 ÷ 25 = 6.6."
+            },
+            {
+              "option": "6.8",
+              "text": "That is 0.2 too much. 165 is 1,650 tenths, and 1,650 ÷ 25 = 66, so the quotient is 66 tenths: 165 ÷ 25 = 6.6."
+            }
+          ],
+          "right": "6.6. 165 is 1,650 tenths, and 1,650 ÷ 25 = 66, so the quotient is 66 tenths: 165 ÷ 25 = 6.6."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "162 ÷ 25 is 6 with a remainder of 12. What is the quotient as a decimal?",
+          "answer": "6.48",
+          "wrong": [
+            {
+              "option": "6.12",
+              "text": "The remainder 12 was written after the point, but it must be divided by 25 too. Divide the remainder too: 12 ÷ 25 = 0.48, so the quotient is 6.48. Check: 25 × 6.48 = 162."
+            },
+            {
+              "option": "0.648",
+              "text": "The decimal point is one place too far to the left. Divide the remainder too: 12 ÷ 25 = 0.48, so the quotient is 6.48. Check: 25 × 6.48 = 162."
+            },
+            {
+              "option": "64.8",
+              "text": "The decimal point is one place too far to the right. Divide the remainder too: 12 ÷ 25 = 0.48, so the quotient is 6.48. Check: 25 × 6.48 = 162."
+            }
+          ],
+          "right": "6.48. Divide the remainder too: 12 ÷ 25 = 0.48, so the quotient is 6.48. Check: 25 × 6.48 = 162."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 18 ÷ 40? The dividend is less than the divisor.",
+          "answer": "0.45",
+          "wrong": [
+            {
+              "option": "4.5",
+              "text": "The decimal point is one place too far to the right. 18 is 1,800 hundredths, and 1,800 ÷ 40 = 45, so the quotient is 45 hundredths: 18 ÷ 40 = 0.45."
+            },
+            {
+              "option": "0.46",
+              "text": "That is 0.01 too much. 18 is 1,800 hundredths, and 1,800 ÷ 40 = 45, so the quotient is 45 hundredths: 18 ÷ 40 = 0.45."
+            },
+            {
+              "option": "0.47",
+              "text": "That is 0.02 too much. 18 is 1,800 hundredths, and 1,800 ÷ 40 = 45, so the quotient is 45 hundredths: 18 ÷ 40 = 0.45."
+            }
+          ],
+          "right": "0.45. 18 is 1,800 hundredths, and 1,800 ÷ 40 = 45, so the quotient is 45 hundredths: 18 ÷ 40 = 0.45."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which quotient is equal to 3.2?",
+          "answer": "112 ÷ 35",
+          "wrong": [
+            {
+              "option": "1,120 ÷ 35",
+              "text": "That is 32. 35 × 3.2 = 112, so 112 ÷ 35 = 3.2."
+            },
+            {
+              "option": "112 ÷ 350",
+              "text": "That is 0.32. 35 × 3.2 = 112, so 112 ÷ 35 = 3.2."
+            },
+            {
+              "option": "35 ÷ 112",
+              "text": "The dividend and the divisor are switched: that quotient is less than 1. 35 × 3.2 = 112, so 112 ÷ 35 = 3.2."
+            }
+          ],
+          "right": "112 ÷ 35. 35 × 3.2 = 112, so 112 ÷ 35 = 3.2."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Keep dividing until nothing is left: what is 116.32 ÷ 32?",
+          "answer": "3.635",
+          "wrong": [
+            {
+              "option": "3.63",
+              "text": "The division stopped too early: something is still left to divide. 116.32 is 116,320 thousandths, and 116,320 ÷ 32 = 3,635, so the quotient is 3,635 thousandths: 116.32 ÷ 32 = 3.635."
+            },
+            {
+              "option": "0.3635",
+              "text": "The decimal point is one place too far to the left. 116.32 is 116,320 thousandths, and 116,320 ÷ 32 = 3,635, so the quotient is 3,635 thousandths: 116.32 ÷ 32 = 3.635."
+            },
+            {
+              "option": "36.35",
+              "text": "The decimal point is one place too far to the right. 116.32 is 116,320 thousandths, and 116,320 ÷ 32 = 3,635, so the quotient is 3,635 thousandths: 116.32 ÷ 32 = 3.635."
+            }
+          ],
+          "right": "3.635. 116.32 is 116,320 thousandths, and 116,320 ÷ 32 = 3,635, so the quotient is 3,635 thousandths: 116.32 ÷ 32 = 3.635."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Find both quotients, then subtract: (145 ÷ 20) − (30 ÷ 40). What is the difference?",
+          "answer": "6.5",
+          "wrong": [
+            {
+              "option": "7.25",
+              "text": "That is only the first quotient. 145 ÷ 20 = 7.25 and 30 ÷ 40 = 0.75; 7.25 − 0.75 = 6.5."
+            },
+            {
+              "option": "8",
+              "text": "That adds the quotients. 145 ÷ 20 = 7.25 and 30 ÷ 40 = 0.75; 7.25 − 0.75 = 6.5."
+            },
+            {
+              "option": "65",
+              "text": "The decimal point is one place too far to the right. 145 ÷ 20 = 7.25 and 30 ÷ 40 = 0.75; 7.25 − 0.75 = 6.5."
+            }
+          ],
+          "right": "6.5. 145 ÷ 20 = 7.25 and 30 ÷ 40 = 0.75; 7.25 − 0.75 = 6.5."
+        }
+      ]
+    }
+  ]
+}
