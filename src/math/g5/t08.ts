@@ -15,22 +15,22 @@ import type { FBar, FGrid, FLine } from "../../render/art-frac";
 import { by, C, type Cand, cm, form, type Gen, I, noBan, nq, Q6, re, type TCand, tq, vq, who, X } from "./shared";
 
 let US = false;
-type R = [number, number];
-type RC = [R, string];
-const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
+export type R = [number, number];
+export type RC = [R, string];
+export const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
 const lcm = (a: number, b: number) => (a / gcd(a, b)) * b;
-const red = ([t, n]: R): R => { const g = gcd(Math.abs(t), n) || 1; return [t / g, n / g]; };
-const v = (r: R) => r[0] / r[1];
+export const red = ([t, n]: R): R => { const g = gcd(Math.abs(t), n) || 1; return [t / g, n / g]; };
+export const v = (r: R) => r[0] / r[1];
 const fr = (t: number, n: number) => `${cm(t)}/${cm(n)}`;
 /** as it is: 3/4, 5/4, 6 */
 const raw = ([t, n]: R) => (n === 1 ? cm(t) : fr(t, n));
 /** in simplest form: 6/4 → "1 1/2" */
-const S = (r: R) => { const [t, n] = red(r), w = Math.floor(t / n), p = t % n; return p ? (w ? `${cm(w)} ${fr(p, n)}` : fr(p, n)) : cm(w); };
-const K = (k: number): R => [k, 1];
+export const S = (r: R) => { const [t, n] = red(r), w = Math.floor(t / n), p = t % n; return p ? (w ? `${cm(w)} ${fr(p, n)}` : fr(p, n)) : cm(w); };
+export const K = (k: number): R => [k, 1];
 const mk = (w: number, [t, n]: R): R => [w * n + t, n];
-const mul = (...rs: R[]): R => rs.reduce((x, y): R => [x[0] * y[0], x[1] * y[1]], [1, 1]);
-const add = (a: R, b: R): R => [a[0] * b[1] + b[0] * a[1], a[1] * b[1]];
-const sub = (a: R, b: R): R => [a[0] * b[1] - b[0] * a[1], a[1] * b[1]];
+export const mul = (...rs: R[]): R => rs.reduce((x, y): R => [x[0] * y[0], x[1] * y[1]], [1, 1]);
+export const add = (a: R, b: R): R => [a[0] * b[1] + b[0] * a[1], a[1] * b[1]];
+export const sub = (a: R, b: R): R => [a[0] * b[1] - b[0] * a[1], a[1] * b[1]];
 const same = (a: R, b: R) => a[0] * b[1] === b[0] * a[1];
 const isK = (r: R) => r[1] === 1, isM = (r: R) => r[1] > 1 && r[0] > r[1], whole = (r: R) => r[0] % r[1] === 0;
 const wp = (r: R) => Math.floor(r[0] / r[1]), fp = (r: R): R => [r[0] % r[1], r[1]];
@@ -38,7 +38,7 @@ const ex = (rs: R[], f: (r: R) => string = S) => rs.map(f).join(` ${X} `);
 const chain = (st: string[]) => `${st.filter((x, i) => x !== st[i - 1]).join(" = ")}.`;
 /** the work: 1 1/2 × 2 2/3 = 3/2 × 8/3 = 24/6 = 4. */
 const how = (l: R[], f: (r: R) => string = S) => { const rs = l.map(red); return chain([ex(rs, f), ex(rs, raw), raw(mul(...rs)), S(mul(...rs))]); };
-const SF = (rnd: Rnd) => form(rnd, " Write the answer in simplest form.", " Give the answer in simplest form.");
+export const SF = (rnd: Rnd) => form(rnd, " Write the answer in simplest form.", " Give the answer in simplest form.");
 
 /** the slips of a product, the usual ones first */
 function slips(rnd: Rnd, rs: R[]): RC[] {
@@ -84,7 +84,7 @@ function slips(rnd: Rnd, rs: R[]): RC[] {
   return shuffled(rnd, out);
 }
 /** an answer that is a number: a whole number (the mistakes whole too) or a fraction in simplest form */
-function ans(level: Level, q: string, a: R, cands: RC[], why: string, extra: Partial<Question> = {}): Question {
+export function ans(level: Level, q: string, a: R, cands: RC[], why: string, extra: Partial<Question> = {}): Question {
   const cs = cands.filter(([r]) => r[0] > 0 && r[1] > 0 && !same(r, a) && red(r)[1] < 1000);
   if (whole(a)) return nq(level, q, a[0] / a[1], cs.filter(([r]) => whole(r)).map(([r, t]): Cand => [r[0] / r[1], t]), why, 1, extra);
   const d = red(a)[1], near = [1, -1, 2, -2, 3].map((k): TCand => [red(a)[0] + k > 0 ? S([red(a)[0] + k, d]) : "0", `That is ${S([Math.abs(k), d])} too ${k > 0 ? "much" : "little"}.`]);
@@ -94,7 +94,7 @@ type Opt = { pre?: string; first?: RC[]; f?: (r: R) => string; extra?: Partial<Q
 /** a question answered by one product */
 const calc = (rnd: Rnd, level: Level, q: string, rs: R[], o: Opt = {}) => ans(level, q, mul(...rs), [...(o.first ?? []), ...slips(rnd, rs)], (o.pre ?? "") + how(rs, o.f), o.extra);
 /** a whole-number answer with its own mistakes */
-const num = (level: Level, q: string, n: number, cands: Cand[], why: string, extra: Partial<Question> = {}) => nq(level, q, n, cands, why, 1, extra);
+export const num = (level: Level, q: string, n: number, cands: Cand[], why: string, extra: Partial<Question> = {}) => nq(level, q, n, cands, why, 1, extra);
 /** which multiplication? the mistakes whose value is right (`ok`) are left out */
 const xq = (level: Level, q: string, A: R[], cands: [R[], string][], ok: (r: R) => boolean, why: string, extra: Partial<Question> = {}, f: (r: R) => string = S) =>
   tq(level, q, ex(A, f), cands.filter(([rs]) => rs.every((r) => r[0] > 0 && r[1] > 0 && (f === raw || r[1] === 1 || r[0] % r[1])) && !ok(mul(...rs))).map(([rs, t]): TCand => [ex(rs, f), t]), why, extra);
@@ -102,29 +102,29 @@ const xq = (level: Level, q: string, A: R[], cands: [R[], string][], ok: (r: R) 
 const miss = (level: Level, q: string, a: R, cands: RC[], why: string, extra: Partial<Question> = {}) => ans(level, q, a, cands, why, extra);
 
 // ---- numbers ----
-const top = (rnd: Rnd, n: number, lo = 1) => re(() => { const t = int(rnd, lo, n - 1); return gcd(t, n) === 1 ? t : undefined; });
+export const top = (rnd: Rnd, n: number, lo = 1) => re(() => { const t = int(rnd, lo, n - 1); return gcd(t, n) === 1 ? t : undefined; });
 const N = [3, 4, 5, 6, 7, 8, 9, 10, 12];
 /** a fraction less than 1 in simplest form, its numerator from `lo` */
-const F = (rnd: Rnd, dens = N, lo = 1): R => { const n = pick(rnd, dens.filter((n) => n > lo)); return [top(rnd, n, lo), n]; };
+export const F = (rnd: Rnd, dens = N, lo = 1): R => { const n = pick(rnd, dens.filter((n) => n > lo)); return [top(rnd, n, lo), n]; };
 /** a mixed number */
-const M = (rnd: Rnd, lo: number, hi: number, dens = N): R => mk(int(rnd, lo, hi), F(rnd, dens));
+export const M = (rnd: Rnd, lo: number, hi: number, dens = N): R => mk(int(rnd, lo, hi), F(rnd, dens));
 /** several numbers that fit a test */
 const fit = <T extends R[]>(f: () => T, ok: (...r: T) => boolean): T => re(() => { const x = f(); return ok(...x) ? x : undefined; });
 const den = (r: R) => red(r)[1];
-const small = (lim: number) => (r: R) => !whole(r) && den(r) <= lim;
-const two = (rnd: Rnd): [string, string] => { const a = who(rnd); return [a, re(() => { const b = who(rnd); return b === a ? undefined : b; })]; };
+export const small = (lim: number) => (r: R) => !whole(r) && den(r) <= lim;
+export const two = (rnd: Rnd): [string, string] => { const a = who(rnd); return [a, re(() => { const b = who(rnd); return b === a ? undefined : b; })]; };
 const u = (m: string, us: string) => (US ? us : m);
 const nd = (k: number) => `${k}${k % 100 > 10 && k % 100 < 14 ? "th" : (["th", "st", "nd", "rd"][k % 10] ?? "th")}`;
 const FR: Record<number, string> = { 2: "halves", 3: "thirds", 4: "fourths", 5: "fifths", 6: "sixths", 7: "sevenths", 8: "eighths", 9: "ninths", 10: "tenths", 12: "twelfths" };
 
 // ---- pictures ----
-const line = (n: number, to: number, o: Partial<FLine> = {}): { pic: CountPic } => ({ pic: { kind: "fline", n, to, ...o } });
+export const line = (n: number, to: number, o: Partial<FLine> = {}): { pic: CountPic } => ({ pic: { kind: "fline", n, to, ...o } });
 /** t parts of 1/n on whole strips */
 const strips = (t: number, n: number): { pic: CountPic } => ({ pic: { kind: "fbar", bars: Array.from({ length: Math.ceil(t / n) }, (_, i): FBar => ({ n, k: Math.min(n, t - i * n) })) } });
 const rows = (k: number, a: number, n: number): { pic: CountPic } => ({ pic: { kind: "fbar", bars: Array.from({ length: k }, (): FBar => ({ n, k: a })) } });
 /** k groups of a parts on one strip, each group in its own color */
 const groups = (k: number, a: number, n: number): CountPic => ({ kind: "fbar", bars: [{ n, k: a, ...(k > 1 ? { k2: a } : {}), ...(k > 2 ? { k3: a } : {}) }] });
-const grid = (x: R, y: R, o: Partial<FGrid> = {}): { pic: CountPic } => ({ pic: { kind: "fgrid", a: x[0], n: x[1], b: y[0], m: y[1], ...o } });
+export const grid = (x: R, y: R, o: Partial<FGrid> = {}): { pic: CountPic } => ({ pic: { kind: "fgrid", a: x[0], n: x[1], b: y[0], m: y[1], ...o } });
 const arr = (r: number, c: number, on: number): { pic: CountPic } => ({ pic: { kind: "farr", rows: r, cols: c, on } });
 
 // ======================= 8.1.1 unit fractions by whole numbers, models =======================

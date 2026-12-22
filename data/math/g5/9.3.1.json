@@ -1,0 +1,189 @@
+{
+  "id": "g5-9.3.1",
+  "number": "9.3.1",
+  "name": "Divide whole numbers by unit fractions using models",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "How many parts fit?",
+      "text": "A whole number divided by a unit fraction asks how many of these parts fit in it. Think of a number line with hops of 1/11. From 0 to 1 there are 11 hops. From 0 to 3 there are 3 times 11 hops, so 33. That means 3 divided by 1/11 is 33. The answer is greater than 3, because the parts are smaller than 1. Strips work the same way: count the parts in one strip, then multiply by the number of strips. If you know all the hops, divide them by the wholes to find the hops in 1."
+    },
+    {
+      "heading": "Example",
+      "text": "2 divided by 1/13 is 26 hops."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The hops go from 0 to 3. Each hop is 1/2 long. What is 3 ÷ 1/2?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "That counts one part too few in each whole. Each whole has 2 parts of 1/2: 3 ÷ 1/2 = 3 × 2 = 6."
+            },
+            {
+              "option": "5",
+              "text": "That adds. Each whole has 2 parts of 1/2: 3 ÷ 1/2 = 3 × 2 = 6."
+            },
+            {
+              "option": "8",
+              "text": "That counts one whole too many. Each whole has 2 parts of 1/2: 3 ÷ 1/2 = 3 × 2 = 6."
+            }
+          ],
+          "right": "6. Each whole has 2 parts of 1/2: 3 ÷ 1/2 = 3 × 2 = 6.",
+          "shuffle": true,
+          "pic": {
+            "kind": "fline",
+            "n": 2,
+            "to": 3,
+            "hops": 6
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The hops start at 0. Which division sentence does the number line show?",
+          "answer": "3 ÷ 1/5 = 15",
+          "wrong": [
+            {
+              "option": "5 ÷ 1/3 = 15",
+              "text": "The model has 3 wholes with 5 parts each, not 5 wholes. The hops go to 3, each hop is 1/5 long, and there are 15 hops."
+            },
+            {
+              "option": "15 ÷ 1/5 = 3",
+              "text": "The model starts with 3 wholes, not with 15. The hops go to 3, each hop is 1/5 long, and there are 15 hops."
+            },
+            {
+              "option": "3 ÷ 5 = 15",
+              "text": "3 is divided by the part 1/5, not by 5. The hops go to 3, each hop is 1/5 long, and there are 15 hops."
+            }
+          ],
+          "right": "3 ÷ 1/5 = 15. The hops go to 3, each hop is 1/5 long, and there are 15 hops.",
+          "pic": {
+            "kind": "fline",
+            "n": 5,
+            "to": 3,
+            "hops": 15
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The hops go from 0 to 1. The line goes on in the same way. How many hops lead from 0 to 6?",
+          "answer": "42",
+          "wrong": [
+            {
+              "option": "35",
+              "text": "That leaves out one whole. Each whole has 7 parts of 1/7: 6 ÷ 1/7 = 6 × 7 = 42."
+            },
+            {
+              "option": "36",
+              "text": "That counts one part too few in each whole. Each whole has 7 parts of 1/7: 6 ÷ 1/7 = 6 × 7 = 42."
+            },
+            {
+              "option": "48",
+              "text": "That counts one part too many in each whole. Each whole has 7 parts of 1/7: 6 ÷ 1/7 = 6 × 7 = 42."
+            }
+          ],
+          "right": "42. Each whole has 7 parts of 1/7: 6 ÷ 1/7 = 6 × 7 = 42.",
+          "shuffle": true,
+          "pic": {
+            "kind": "fline",
+            "n": 7,
+            "to": 1,
+            "hops": 7
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Each strip is 1 whole. Which multiplication has the same answer as 2 ÷ 1/3?",
+          "answer": "2 × 3",
+          "wrong": [
+            {
+              "option": "1/2 × 3",
+              "text": "That is 1 1/2: there are 2 wholes, not 1/2. 2 strips with 3 parts each: 2 ÷ 1/3 = 2 × 3."
+            },
+            {
+              "option": "2 × 1/3",
+              "text": "That is 2/3, only a part of 2. 2 strips with 3 parts each: 2 ÷ 1/3 = 2 × 3."
+            },
+            {
+              "option": "2 × 2",
+              "text": "Each strip has 3 parts, not 2. 2 strips with 3 parts each: 2 ÷ 1/3 = 2 × 3."
+            }
+          ],
+          "right": "2 × 3. 2 strips with 3 parts each: 2 ÷ 1/3 = 2 × 3.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 3,
+                "k": 3
+              },
+              {
+                "n": 3,
+                "k": 3
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei moves a game piece in hops of 1/3. The picture shows the hops so far. How many more hops lead to 6?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "That is one hop too few. 6 ÷ 1/3 = 18 hops in all, and 18 − 14 = 4."
+            },
+            {
+              "option": "1",
+              "text": "That stops one whole before 6. 6 ÷ 1/3 = 18 hops in all, and 18 − 14 = 4."
+            },
+            {
+              "option": "18",
+              "text": "That is all the hops from 0 to 6. 6 ÷ 1/3 = 18 hops in all, and 18 − 14 = 4."
+            }
+          ],
+          "right": "4. 6 ÷ 1/3 = 18 hops in all, and 18 − 14 = 4.",
+          "shuffle": true,
+          "pic": {
+            "kind": "fline",
+            "n": 3,
+            "to": 6,
+            "hops": 14
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A line from 0 to 11 is cut into 77 equal parts. Which unit fraction is one part?",
+          "answer": "1/7",
+          "wrong": [
+            {
+              "option": "1/8",
+              "text": "11 ÷ 1/8 is 88. 77 ÷ 11 = 7 parts in each whole. Check: 11 ÷ 1/7 = 77."
+            },
+            {
+              "option": "1/77",
+              "text": "That would be 77 parts in 1 whole, but they are in 11 wholes. 77 ÷ 11 = 7 parts in each whole. Check: 11 ÷ 1/7 = 77."
+            },
+            {
+              "option": "1/11",
+              "text": "11 is the number of wholes, not of parts in a whole. 77 ÷ 11 = 7 parts in each whole. Check: 11 ÷ 1/7 = 77."
+            }
+          ],
+          "right": "1/7. 77 ÷ 11 = 7 parts in each whole. Check: 11 ÷ 1/7 = 77."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "id": "g5-9.6.1",
+  "number": "9.6.1",
+  "name": "Divide unit fractions and whole numbers using area models",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two kinds of division",
+      "text": "Look at what is divided. If whole squares are divided into small parts, you count parts: 3 divided by 1/22 is 66. If one column is divided, you look for the size of a part: 1/11 divided by 2 is 1/22 of the square. The first answer is greater than 1, the second is less than 1. The area of a rectangle also leads to a division: the area divided by one side gives the other side. An area of 2 and a side of 1/11 give a side of 22."
+    },
+    {
+      "heading": "Example",
+      "text": "1/13 divided by 3 is 1/39, and 3 divided by 1/13 is 39."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each big square is 1 whole. The blue part is divided into its small parts. Which expression gives the number of small parts?",
+          "answer": "2 ÷ 1/4",
+          "wrong": [
+            {
+              "option": "2 × 1/4",
+              "text": "That is 1/2, less than 2 wholes. The blue part is 2 wholes, and each small part is 1/4."
+            },
+            {
+              "option": "1/4 ÷ 2",
+              "text": "That divides 1/4 into 2 parts, but there are 2 wholes. The blue part is 2 wholes, and each small part is 1/4."
+            },
+            {
+              "option": "2 ÷ 4",
+              "text": "That divides 2 by 4, but one part is 1/4. The blue part is 2 wholes, and each small part is 1/4."
+            }
+          ],
+          "right": "2 ÷ 1/4. The blue part is 2 wholes, and each small part is 1/4.",
+          "pic": {
+            "kind": "fgrid",
+            "a": 4,
+            "n": 2,
+            "b": 2,
+            "m": 2
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each big square is 1 whole. Use the model. What is 3 ÷ 1/12?",
+          "answer": "36",
+          "wrong": [
+            {
+              "option": "1/36",
+              "text": "That is 1/12 ÷ 3: many parts fit into 3 wholes. Each whole has 12 parts of 1/12: 3 ÷ 1/12 = 3 × 12 = 36."
+            },
+            {
+              "option": "1/4",
+              "text": "That is 3 times 1/12, a multiplication. Each whole has 12 parts of 1/12: 3 ÷ 1/12 = 3 × 12 = 36."
+            },
+            {
+              "option": "4",
+              "text": "That is 12 ÷ 3. Each whole has 12 parts of 1/12: 3 ÷ 1/12 = 3 × 12 = 36."
+            }
+          ],
+          "right": "36. Each whole has 12 parts of 1/12: 3 ÷ 1/12 = 3 × 12 = 36.",
+          "pic": {
+            "kind": "fgrid",
+            "a": 12,
+            "n": 4,
+            "b": 3,
+            "m": 3
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A rectangle has an area of 8 square units. One side is 1/4 unit long. How many units long is the other side?",
+          "answer": "32",
+          "wrong": [
+            {
+              "option": "1/32",
+              "text": "That is 1/4 ÷ 8: many parts fit into 8 wholes. Divide the area by the side. Each whole has 4 parts of 1/4: 8 ÷ 1/4 = 8 × 4 = 32."
+            },
+            {
+              "option": "2",
+              "text": "That is 8 times 1/4, a multiplication. Divide the area by the side. Each whole has 4 parts of 1/4: 8 ÷ 1/4 = 8 × 4 = 32."
+            },
+            {
+              "option": "1/2",
+              "text": "That is 4 ÷ 8. Divide the area by the side. Each whole has 4 parts of 1/4: 8 ÷ 1/4 = 8 × 4 = 32."
+            }
+          ],
+          "right": "32. Divide the area by the side. Each whole has 4 parts of 1/4: 8 ÷ 1/4 = 8 × 4 = 32."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The big square is 1 whole. The model shows the blue part divided into its small parts. Which unit fraction is missing? ___ ÷ 2 = 1/12",
+          "answer": "1/6",
+          "wrong": [
+            {
+              "option": "5/6",
+              "text": "That is the white part. The blue part is one of 6 columns: 1/6 ÷ 2 = 1/12."
+            },
+            {
+              "option": "1/2",
+              "text": "The blue part has 2 small parts, but it is one of 6 columns. The blue part is one of 6 columns: 1/6 ÷ 2 = 1/12."
+            },
+            {
+              "option": "1/7",
+              "text": "The square has 6 columns, not 7. The blue part is one of 6 columns: 1/6 ÷ 2 = 1/12."
+            }
+          ],
+          "right": "1/6. The blue part is one of 6 columns: 1/6 ÷ 2 = 1/12.",
+          "pic": {
+            "kind": "fgrid",
+            "a": 1,
+            "n": 6,
+            "b": 2,
+            "m": 2
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The big square is 1 whole. First find the size of one small part, 1/6 ÷ 2. Then divide 8 by it. What do you get?",
+          "answer": "96",
+          "wrong": [
+            {
+              "option": "98",
+              "text": "That is one column too many. 1/6 ÷ 2 = 1/12, and 8 ÷ 1/12 = 8 × 12 = 96."
+            },
+            {
+              "option": "108",
+              "text": "That is one whole too many. 1/6 ÷ 2 = 1/12, and 8 ÷ 1/12 = 8 × 12 = 96."
+            },
+            {
+              "option": "97",
+              "text": "That is 1 too much. 1/6 ÷ 2 = 1/12, and 8 ÷ 1/12 = 8 × 12 = 96."
+            }
+          ],
+          "right": "96. 1/6 ÷ 2 = 1/12, and 8 ÷ 1/12 = 8 × 12 = 96.",
+          "shuffle": true,
+          "pic": {
+            "kind": "fgrid",
+            "a": 1,
+            "n": 6,
+            "b": 2,
+            "m": 2
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Each big square is 1 whole. All the small parts are shared equally by 3 children. How many small parts does each child get?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "3 × 5 is 15, too many. 2 ÷ 1/6 = 12 parts, and 12 ÷ 3 = 4."
+            },
+            {
+              "option": "12",
+              "text": "That is the number of all the parts. 2 ÷ 1/6 = 12 parts, and 12 ÷ 3 = 4."
+            },
+            {
+              "option": "9",
+              "text": "Divide by 3, do not subtract. 2 ÷ 1/6 = 12 parts, and 12 ÷ 3 = 4."
+            }
+          ],
+          "right": "4. 2 ÷ 1/6 = 12 parts, and 12 ÷ 3 = 4.",
+          "shuffle": true,
+          "pic": {
+            "kind": "fgrid",
+            "a": 6,
+            "n": 3,
+            "b": 2,
+            "m": 2
+          }
+        }
+      ]
+    }
+  ]
+}

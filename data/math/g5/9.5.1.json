@@ -1,0 +1,202 @@
+{
+  "id": "g5-9.5.1",
+  "number": "9.5.1",
+  "name": "Divide unit fractions by whole numbers using models",
+  "description": "Grade 5 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 5 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g5/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g5/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Cut a part into parts",
+      "text": "Cut a square into 11 columns; one column is 1/11. Now cut this column into 3 equal parts. How great is one of them? Cut all the other columns in the same way: the square has 11 times 3 parts, so 33. One part is 1/33 of the square, and 1/11 divided by 3 is 1/33. The answer is less than 1/11, because it is a part of a part. If you take 2 of these parts, you have 2/33. On a number line, divide the way from 0 to 1/11 into 3 equal hops."
+    },
+    {
+      "heading": "Example",
+      "text": "1/13 divided by 2 is 1/26."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The big square is 1 whole. The blue column is 1/5. It is cut into 3 equal parts. What is 1/5 ÷ 3?",
+          "answer": "1/15",
+          "wrong": [
+            {
+              "option": "3/5",
+              "text": "That is 1/5 times 3. 5 × 3 = 15 parts of this size make 1 whole, so 1/5 ÷ 3 = 1/15."
+            },
+            {
+              "option": "1/20",
+              "text": "That is 1/5 divided by 4. 5 × 3 = 15 parts of this size make 1 whole, so 1/5 ÷ 3 = 1/15."
+            },
+            {
+              "option": "1/3",
+              "text": "That is 1 divided by 3, not 1/5 divided by 3. 5 × 3 = 15 parts of this size make 1 whole, so 1/5 ÷ 3 = 1/15."
+            }
+          ],
+          "right": "1/15. 5 × 3 = 15 parts of this size make 1 whole, so 1/5 ÷ 3 = 1/15.",
+          "pic": {
+            "kind": "fgrid",
+            "a": 1,
+            "n": 5,
+            "b": 3,
+            "m": 3
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The big square is 1 whole. 4 friends share the blue column equally. Which expression gives one friend's part of the square?",
+          "answer": "1/5 ÷ 4",
+          "wrong": [
+            {
+              "option": "4 ÷ 5",
+              "text": "That shares 4 wholes by 5. The blue column is 1/5, and it is divided by 4."
+            },
+            {
+              "option": "4 ÷ 1/5",
+              "text": "That divides 4 wholes, not the part 1/5. The blue column is 1/5, and it is divided by 4."
+            },
+            {
+              "option": "1/5 × 4",
+              "text": "That is 4 times as much, not one of 4 equal parts. The blue column is 1/5, and it is divided by 4."
+            }
+          ],
+          "right": "1/5 ÷ 4. The blue column is 1/5, and it is divided by 4.",
+          "pic": {
+            "kind": "fgrid",
+            "a": 1,
+            "n": 5,
+            "b": 4,
+            "m": 4
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The strip is 1 whole. The blue part is cut into 3 equal pieces. How many pieces of this size make the whole strip?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "That counts only the white parts. The strip has 4 parts with 3 pieces each: 4 × 3 = 12. So 1/4 ÷ 3 = 1/12."
+            },
+            {
+              "option": "6",
+              "text": "The white parts must be cut into 3 pieces too. The strip has 4 parts with 3 pieces each: 4 × 3 = 12. So 1/4 ÷ 3 = 1/12."
+            },
+            {
+              "option": "16",
+              "text": "That cuts each part into 4 pieces. The strip has 4 parts with 3 pieces each: 4 × 3 = 12. So 1/4 ÷ 3 = 1/12."
+            }
+          ],
+          "right": "12. The strip has 4 parts with 3 pieces each: 4 × 3 = 12. So 1/4 ÷ 3 = 1/12.",
+          "shuffle": true,
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 4,
+                "k": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Point A is at 1/6. 3 equal hops lead from 0 to A. How long is one hop?",
+          "answer": "1/18",
+          "wrong": [
+            {
+              "option": "1/24",
+              "text": "That is 1/6 divided by 4. 6 × 3 = 18 parts of this size make 1 whole, so 1/6 ÷ 3 = 1/18."
+            },
+            {
+              "option": "1/2",
+              "text": "That is 1/6 times 3. 6 × 3 = 18 parts of this size make 1 whole, so 1/6 ÷ 3 = 1/18."
+            },
+            {
+              "option": "1/3",
+              "text": "That is 1 divided by 3, not 1/6 divided by 3. 6 × 3 = 18 parts of this size make 1 whole, so 1/6 ÷ 3 = 1/18."
+            }
+          ],
+          "right": "1/18. 6 × 3 = 18 parts of this size make 1 whole, so 1/6 ÷ 3 = 1/18.",
+          "pic": {
+            "kind": "fline",
+            "n": 18,
+            "to": 1,
+            "hops": 3,
+            "pts": [
+              [
+                3,
+                "A"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The strip is 1 whole. The blue part is cut into equal pieces, and each piece is 1/28 of the strip. How many pieces is the blue part cut into?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "1/7 ÷ 3 is 1/21. The blue part is 1/7. 28 ÷ 7 = 4, so 1/7 ÷ 4 = 1/28."
+            },
+            {
+              "option": "2",
+              "text": "That is 2 too little. The blue part is 1/7. 28 ÷ 7 = 4, so 1/7 ÷ 4 = 1/28."
+            },
+            {
+              "option": "7",
+              "text": "7 is the number of parts of the strip. The blue part is 1/7. 28 ÷ 7 = 4, so 1/7 ÷ 4 = 1/28."
+            }
+          ],
+          "right": "4. The blue part is 1/7. 28 ÷ 7 = 4, so 1/7 ÷ 4 = 1/28.",
+          "shuffle": true,
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 7,
+                "k": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The big square is 1 whole. The blue column is a garden bed with 3 equal parts. Peas grow in 2 of them. In which fraction of the square do peas grow? Give the answer in simplest form.",
+          "answer": "1/9",
+          "wrong": [
+            {
+              "option": "1/18",
+              "text": "Those are the parts that stay blue. One part is 1/6 ÷ 3 = 1/18. 2 parts are 2/18 = 1/9."
+            },
+            {
+              "option": "2/3",
+              "text": "That is the fraction of the blue column, not of the square. One part is 1/6 ÷ 3 = 1/18. 2 parts are 2/18 = 1/9."
+            },
+            {
+              "option": "2/9",
+              "text": "That adds the columns and the rows; multiply them. One part is 1/6 ÷ 3 = 1/18. 2 parts are 2/18 = 1/9."
+            }
+          ],
+          "right": "1/9. One part is 1/6 ÷ 3 = 1/18. 2 parts are 2/18 = 1/9.",
+          "pic": {
+            "kind": "fgrid",
+            "a": 1,
+            "n": 6,
+            "b": 3,
+            "m": 3
+          }
+        }
+      ]
+    }
+  ]
+}

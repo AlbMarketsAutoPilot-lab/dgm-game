@@ -6,12 +6,12 @@ import { expect } from "vitest";
 import type { Question } from "../../src/math/course";
 import { val } from "./check01";
 
-const V = (o: string) => { const v = val(o); expect(v, `a number: ${o}`).not.toBeNull(); return v!; };
-const opts = (q: Question) => q.wrong.map((w) => w.option);
-const close = (a: number, b: number) => Math.abs(a - b) < 1e-9;
+export const V = (o: string) => { const v = val(o); expect(v, `a number: ${o}`).not.toBeNull(); return v!; };
+export const opts = (q: Question) => q.wrong.map((w) => w.option);
+export const close = (a: number, b: number) => Math.abs(a - b) < 1e-9;
 const hcf = (a: number, b: number): number => (b ? hcf(b, a % b) : a);
 const N1 = "(?:\\d+ \\d+\\/\\d+|\\d+\\/\\d+|\\d+)", NUM = new RegExp(N1, "g");
-const nums = (s: string) => [...s.matchAll(NUM)].map((m) => V(m[0]));
+export const nums = (s: string) => [...s.matchAll(NUM)].map((m) => V(m[0]));
 /** an expression of whole numbers, fractions, mixed numbers, ×, +, − and parentheses */
 const ev = (e: string): number => {
   const s = e.replace(/(\d),(?=\d)/g, "$1").replace(NUM, (x) => `(${x.replace(" ", "+")})`).replace(/−/g, "-").replace(/×/g, "*").trim();
@@ -21,9 +21,9 @@ const ev = (e: string): number => {
 const T1 = `(?:\\(${N1} [+−] ${N1}\\)|${N1})`, EXPR = new RegExp(`${T1}(?: [×+−] ${T1})+`);
 const expr = (s: string) => { const m = EXPR.exec(s); expect(m, s).not.toBeNull(); return m![0]; };
 const T2 = `(?:___\\/\\d+|\\d+\\/___|___|${T1})`, SIDE = `${T2}(?: [×+−] ${T2})*`, EQ = new RegExp(`${SIDE} = ${SIDE}`, "g");
-function simple(o: string) { const m = /^(?:(\d+) )?(\d+)\/(\d+)$/.exec(o); if (m) { expect(hcf(Number(m[2]), Number(m[3])), `not in simplest form: ${o}`).toBe(1); if (m[1]) expect(Number(m[2]), o).toBeLessThan(Number(m[3])); } }
+export function simple(o: string) { const m = /^(?:(\d+) )?(\d+)\/(\d+)$/.exec(o); if (m) { expect(hcf(Number(m[2]), Number(m[3])), `not in simplest form: ${o}`).toBe(1); if (m[1]) expect(Number(m[2]), o).toBeLessThan(Number(m[3])); } }
 const SF = /(?:Give|Write) the answer in simplest form/;
-function one(q: Question, v: number): true {
+export function one(q: Question, v: number): true {
   expect(v, q.question).toBeGreaterThan(0);
   expect(close(V(q.answer), v), `${q.question}: ${q.answer} is not ${v}`).toBe(true);
   for (const o of opts(q)) { if (o !== "0" || !close(v, Math.round(v))) expect(V(o), `${q.question}: ${o}`).toBeGreaterThan(0); expect(close(V(o), v), `${q.question}: the mistake ${o} is right too`).toBe(false); }
@@ -31,7 +31,7 @@ function one(q: Question, v: number): true {
   if (SF.test(q.question)) for (const o of [q.answer, ...opts(q)]) { simple(o); const m = /^(\d+)\/(\d+)$/.exec(o); if (m) expect(Number(m[1]), o).toBeLessThan(Number(m[2])); }
   return true;
 }
-function pred(q: Question, f: (o: string) => boolean): true {
+export function pred(q: Question, f: (o: string) => boolean): true {
   expect(f(q.answer), `${q.question}: the answer ${q.answer}`).toBe(true);
   for (const o of opts(q)) expect(f(o), `${q.question}: the mistake ${o}`).toBe(false);
   return true;
