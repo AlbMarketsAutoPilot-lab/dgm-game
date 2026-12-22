@@ -304,3 +304,11 @@
 .qz-ask.snug:not(.pics) .qz-opts { gap: .375em; }
 .qz-ask.snug:not(.pics) .qz-opt { min-height: auto; padding-block: .2em; line-height: 1.15; }
 .qz-ask.snug.even.cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+
+.qz-ask.snug.most.cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+.qz-ask.snug.most:not(.pics) .qz-opt, .qz-ask.slim:not(.pics) .qz-opt { padding-inline: .3em; }
+/* no room for the picture on the smallest phones (fitPicture): less space around it, a smaller question (--qf) */
+.qz-ask.pic.near:not(.cols) { gap: .375em; }
+.qz-ask.pic.near .qz-qwrap { padding-bottom: .375em; }
+.qz-ask.pic.near .qz-qpic { margin-top: .375em; }
+.qz-ask.pic.near .qz-qtext { font-size: calc(var(--qf, 1) * 1em); }
