@@ -1717,7 +1717,18 @@
   1.6.2 and 1.7.1. No new picture kind, so no screenshots. The new check found one question with two right answers (a product that is
   exactly a whole number lies in two ranges); its numbers are now chosen without that case.
   `test/math-play.test.ts`: a person of 11 or older is now offered Grade 6 (1.1.1 to 1.1.4), no longer Grade 5.
-- **Next:** Grade 6 Topic 2, in a new session, from its card `docs/prompts/MathMode_M9_G6.md`. Both cut-off repairs are on main
+- **Grade 6 Topic 2 "Integers and Rational Numbers" (M9, 22 Dec 2026), 23 chapters, 2.1.1 to 2.6.2** (owner's list, 6 lessons; the
+  "Also consider" items are chapters; none created). `src/math/g6/t02.ts`, 139 question kinds; `checkT2` in `test/g6/check02.ts`
+  works every answer out again from the text and the picture. It goes past Grade 5 Topic 17 (Common Core 6.NS.C.5 to C.8, 6.G.A.3):
+  integers and opposites on both kinds of number lines, negative fractions and decimals compared and ordered, number sets, absolute
+  values with inequalities and stories, all four quadrants, reflections, distances on maps with a scale, directions, and
+  quadrilaterals with their area and perimeter from the coordinates. **Metric and US:** 2.2.3, 2.3.3, 2.5.1 and 2.6.2. Pictures: the new
+  kind `nest` (whole numbers inside integers inside rational numbers); `iline` can cut a whole into parts (`den`); `quad4` can have
+  a scale (`sc`), a figure (`loop`), a line below (`note`) and words as names, and its names at the top and bottom edge now stand inside
+  the grid (Grade 5's too). Seen at 390x844, 360x640 and 844x390. Repaired on the way: map questions with 3 to 5 lines on a phone
+  held sideways (the scale now stands in the picture), place names over each other, and questions whose wrong answers were
+  only the next numbers (real slips added).
+- **Next:** Grade 6 Topic 3, in a new session, from its card `docs/prompts/MathMode_M9_G6.md`. Both cut-off repairs are on main
   (pull request #82).
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

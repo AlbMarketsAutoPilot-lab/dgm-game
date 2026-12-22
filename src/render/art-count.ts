@@ -10,7 +10,7 @@ import { share, shares, type Share } from "./art-share";
 import { place, place2, placeSub } from "./art-place";
 import { bar, barCmp, col, io, nline, open } from "./art-g2";
 import { bars, freq, lplot, table } from "./art-data";
-import { type Plane, plane, type ILine, iline, type Para, para, type Prism, prism, type PStrip, pstrip, type Quad4, quad4, type RTab, rtab, type TDia, tdia, type Tree, tree } from "./art-vol";
+import { type Plane, plane, type ILine, iline, type Nest, nest, type Para, para, type Prism, prism, type PStrip, pstrip, type Quad4, quad4, type RTab, rtab, type TDia, tdia, type Tree, tree } from "./art-vol";
 import { area, type Fig, figs, mtable, type Rlab, rlab, sbars, strip, tally3 } from "./art-g3";
 import { dgrid, type DLine, dline, mgrid, farr, type FBar, fbar, type FGrid, fgrid, type FLine, fline, flines, flplot } from "./art-frac";
 import { type Beaker, beaker, dial } from "./art-meas3";
@@ -129,6 +129,7 @@ export type CountPic =
   | Prism
   | Plane
   | Tree
+  | Nest
   | ILine
   | Quad4
   | Para
@@ -876,6 +877,7 @@ export function countPic(p: CountPic): string {
     case "prism": return prism(p);
     case "plane": return plane(p);
     case "tree": return tree(p);
+    case "nest": return nest(p);
     case "iline": return iline(p);
     case "quad4": return quad4(p);
     case "para": return para(p);

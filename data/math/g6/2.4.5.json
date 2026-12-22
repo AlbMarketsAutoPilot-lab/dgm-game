@@ -1,0 +1,176 @@
+{
+  "id": "g6-2.4.5",
+  "number": "2.4.5",
+  "name": "Describe the coordinate plane",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Axes, origin, lines",
+      "text": "The x-axis is the horizontal number line, and the y-axis is the vertical one. They meet at the origin. On the x-axis every y-coordinate is 0, and on the y-axis every x-coordinate is 0. How far a point is from the x-axis is told by its y-coordinate; how far it is from the y-axis is told by its x-coordinate. A distance has no minus sign. Points with the same x-coordinate lie on one vertical line, and points with the same y-coordinate lie on one horizontal line."
+    },
+    {
+      "heading": "Example",
+      "text": "(100, −1/7) is 1/7 from the x-axis and 100 from the y-axis."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number line of the coordinate plane goes left and right?",
+          "answer": "The x-axis",
+          "wrong": [
+            {
+              "option": "The origin",
+              "text": "The origin is the one point (0, 0). It is horizontal, and every point on it has y = 0."
+            },
+            {
+              "option": "A quadrant",
+              "text": "A quadrant is one of the four parts between the axes. It is horizontal, and every point on it has y = 0."
+            },
+            {
+              "option": "The y-axis",
+              "text": "The y-axis is the vertical number line, where x is 0. It is horizontal, and every point on it has y = 0."
+            }
+          ],
+          "right": "The x-axis. It is horizontal, and every point on it has y = 0."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Two of the points are below the x-axis. Which two?",
+          "answer": "C and D",
+          "wrong": [
+            {
+              "option": "A and B",
+              "text": "Point A is at (−4, 3). Their y-coordinates are negative."
+            },
+            {
+              "option": "A and C",
+              "text": "Point A is at (−4, 3). Their y-coordinates are negative."
+            },
+            {
+              "option": "B and D",
+              "text": "Point B is at (5, 2). Their y-coordinates are negative."
+            }
+          ],
+          "right": "C and D. Their y-coordinates are negative.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [
+              [
+                -4,
+                3,
+                "A"
+              ],
+              [
+                5,
+                2,
+                "B"
+              ],
+              [
+                -4,
+                -3,
+                "C"
+              ],
+              [
+                2,
+                -2,
+                "D"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many units is the point (−8.4, −2 2/5) from the y-axis?",
+          "answer": "8.4",
+          "wrong": [
+            {
+              "option": "2 2/5",
+              "text": "That is the distance from the x-axis. To the y-axis you go left or right, and the x-coordinate says how far."
+            },
+            {
+              "option": "0",
+              "text": "Only points on the y-axis have the distance 0. To the y-axis you go left or right, and the x-coordinate says how far."
+            },
+            {
+              "option": "−8.4",
+              "text": "A distance is never negative. To the y-axis you go left or right, and the x-coordinate says how far."
+            }
+          ],
+          "right": "8.4. To the y-axis you go left or right, and the x-coordinate says how far."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which point is on the same horizontal line as (−12, 20)?",
+          "answer": "(−28, 20)",
+          "wrong": [
+            {
+              "option": "(20, −12)",
+              "text": "The two numbers are switched. All points on a horizontal line have the same y-coordinate, here 20."
+            },
+            {
+              "option": "(−12, −28)",
+              "text": "That point is on the same vertical line. All points on a horizontal line have the same y-coordinate, here 20."
+            },
+            {
+              "option": "(20, −28)",
+              "text": "Its y-coordinate is −28, not 20. All points on a horizontal line have the same y-coordinate, here 20."
+            }
+          ],
+          "right": "(−28, 20). All points on a horizontal line have the same y-coordinate, here 20."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A point in Quadrant IV is 1 units from the x-axis and 12.7 units from the y-axis. Which point is it?",
+          "answer": "(12.7, −1)",
+          "wrong": [
+            {
+              "option": "(1, −12.7)",
+              "text": "The distance from the y-axis is the first number. Go 12.7 right and 1 down."
+            },
+            {
+              "option": "(−12.7, 1)",
+              "text": "That point is in Quadrant II. Go 12.7 right and 1 down."
+            },
+            {
+              "option": "(−1, 12.7)",
+              "text": "The numbers are switched, and the quadrant is wrong. Go 12.7 right and 1 down."
+            }
+          ],
+          "right": "(12.7, −1). Go 12.7 right and 1 down."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Imagine all points whose y-coordinate is −3. What do you see?",
+          "answer": "A horizontal line below the x-axis",
+          "wrong": [
+            {
+              "option": "A horizontal line above the x-axis",
+              "text": "There, y is positive, and x can be any number. x can be any number, so the line goes across at −3."
+            },
+            {
+              "option": "A vertical line to the right of the y-axis",
+              "text": "There, x is positive, and y can be any number. x can be any number, so the line goes across at −3."
+            },
+            {
+              "option": "A vertical line to the left of the y-axis",
+              "text": "There, x is negative, and y can be any number. x can be any number, so the line goes across at −3."
+            }
+          ],
+          "right": "A horizontal line below the x-axis. x can be any number, so the line goes across at −3."
+        }
+      ]
+    }
+  ]
+}

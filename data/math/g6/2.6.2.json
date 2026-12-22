@@ -1,0 +1,451 @@
+{
+  "id": "g6-2.6.2",
+  "number": "2.6.2",
+  "name": "Area and perimeter of squares and rectangles on the coordinate plane",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Find the two sides first",
+      "text": "The sides of the rectangle are distances between corners. If two corners are on different sides of an axis, add their distances from it; on the same side, subtract. Look at the scale: a space can be more than 1 unit. For the perimeter add all four sides, or take 2 times the sum of length and width. For the area multiply length and width. If the area and one side are known, divide to find the other side. In a story, find the real lengths first, and then the price."
+    },
+    {
+      "heading": "Example",
+      "text": "With corners at −100 and 100 across, and 0 and 7 up, the area is 1,400."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many units is it around the figure? Mind the scale of the axes.",
+          "answer": "90",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "One space is 5 units. The sides are 25 and 20 units. 2 × (25 + 20) = 90."
+            },
+            {
+              "option": "500",
+              "text": "That is the area. The sides are 25 and 20 units. 2 × (25 + 20) = 90."
+            },
+            {
+              "option": "100",
+              "text": "One side is a space too long. The sides are 25 and 20 units. 2 × (25 + 20) = 90."
+            }
+          ],
+          "right": "90. The sides are 25 and 20 units. 2 × (25 + 20) = 90.",
+          "shuffle": true,
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "sc": 5,
+            "loop": [
+              [
+                -3,
+                -3
+              ],
+              [
+                2,
+                -3
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                -3,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many square units does the figure cover? Mind the scale of the axes.",
+          "answer": "1,800",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "One space is 10 units long, so count the units, not the squares. The sides are 60 and 30 units. 60 × 30 = 1,800."
+            },
+            {
+              "option": "180",
+              "text": "Both sides must be multiplied by 10. The sides are 60 and 30 units. 60 × 30 = 1,800."
+            },
+            {
+              "option": "2,100",
+              "text": "One side is a space too long. The sides are 60 and 30 units. 60 × 30 = 1,800."
+            }
+          ],
+          "right": "1,800. The sides are 60 and 30 units. 60 × 30 = 1,800.",
+          "shuffle": true,
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "sc": 10,
+            "loop": [
+              [
+                -1,
+                -2
+              ],
+              [
+                5,
+                -2
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                -1,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The corners of a garden plan are (11, 10), (−14, 10), (−14, −8) and (11, −8). How many square units is its area?",
+          "answer": "450",
+          "wrong": [
+            {
+              "option": "468",
+              "text": "Count the steps from corner to corner, not the marks. The sides are 14 + 11 = 25 and 8 + 10 = 18 units."
+            },
+            {
+              "option": "475",
+              "text": "Count the steps from corner to corner, not the marks. The sides are 14 + 11 = 25 and 8 + 10 = 18 units."
+            },
+            {
+              "option": "494",
+              "text": "Count the steps from corner to corner, not the marks. The sides are 14 + 11 = 25 and 8 + 10 = 18 units."
+            }
+          ],
+          "right": "450. The sides are 14 + 11 = 25 and 8 + 10 = 18 units.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A rectangle with sides along grid lines has the opposite corners (−1.5, 8) and (9.5, −1.5). Find its perimeter in units.",
+          "answer": "41",
+          "wrong": [
+            {
+              "option": "35",
+              "text": "Above and below the x-axis, add the two distances. The sides are 11 and 9.5 units long."
+            },
+            {
+              "option": "43",
+              "text": "One side is 1 unit too long. The sides are 11 and 9.5 units long."
+            },
+            {
+              "option": "20.5",
+              "text": "That adds only two of the sides. The sides are 11 and 9.5 units long."
+            }
+          ],
+          "right": "41. The sides are 11 and 9.5 units long."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The top side of a rectangle goes from (−1, 3) to (8, 3), and the rectangle has an area of 153 square units. Which y-coordinate do the lower corners have?",
+          "answer": "−14",
+          "wrong": [
+            {
+              "option": "14",
+              "text": "The sign is wrong. The top side is 9 units, so the other side is 17 units. 17 down from 3 is −14."
+            },
+            {
+              "option": "−6",
+              "text": "9 units is the length of the top side. The top side is 9 units, so the other side is 17 units. 17 down from 3 is −14."
+            },
+            {
+              "option": "−17",
+              "text": "Go down from 3, not from 0. The top side is 9 units, so the other side is 17 units. 17 down from 3 is −14."
+            }
+          ],
+          "right": "−14. The top side is 9 units, so the other side is 17 units. 17 down from 3 is −14."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Stone costs $8 for each square meter. How many dollars is it for this whole patio?",
+          "answer": "2,592",
+          "wrong": [
+            {
+              "option": "288",
+              "text": "Each space is 3 meters, not 1. The sides are 18 and 18 meters, and the area is 324. 324 × 8 = 2,592."
+            },
+            {
+              "option": "864",
+              "text": "Both sides are in spaces of 3 meters. The sides are 18 and 18 meters, and the area is 324. 324 × 8 = 2,592."
+            },
+            {
+              "option": "3,024",
+              "text": "One side is a space too long. The sides are 18 and 18 meters, and the area is 324. 324 × 8 = 2,592."
+            }
+          ],
+          "right": "2,592. The sides are 18 and 18 meters, and the area is 324. 324 × 8 = 2,592.",
+          "shuffle": true,
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "loop": [
+              [
+                -3,
+                -3
+              ],
+              [
+                3,
+                -3
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                -3,
+                3
+              ]
+            ],
+            "note": "1 space = 3 meters"
+          }
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Find the two sides first",
+        "text": "The sides of the rectangle are distances between corners. If two corners are on different sides of an axis, add their distances from it; on the same side, subtract. Look at the scale: a space can be more than 1 unit. For the perimeter add all four sides, or take 2 times the sum of length and width. For the area multiply length and width. If the area and one side are known, divide to find the other side. In a story, find the real lengths first, and then the price."
+      },
+      {
+        "heading": "Example",
+        "text": "With corners at −100 and 100 across, and 0 and 7 up, the area is 1,400."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "How many units is it around the figure? Mind the scale of the axes.",
+            "answer": "84",
+            "wrong": [
+              {
+                "option": "28",
+                "text": "One space is 3 units. The sides are 24 and 18 units. 2 × (24 + 18) = 84."
+              },
+              {
+                "option": "42",
+                "text": "That is only two of the four sides. The sides are 24 and 18 units. 2 × (24 + 18) = 84."
+              },
+              {
+                "option": "66",
+                "text": "One side is missing. The sides are 24 and 18 units. 2 × (24 + 18) = 84."
+              }
+            ],
+            "right": "84. The sides are 24 and 18 units. 2 × (24 + 18) = 84.",
+            "shuffle": true,
+            "pic": {
+              "kind": "quad4",
+              "x": 5,
+              "y": 3,
+              "pts": [],
+              "sc": 3,
+              "loop": [
+                [
+                  -5,
+                  -3
+                ],
+                [
+                  3,
+                  -3
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  -5,
+                  3
+                ]
+              ]
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Read the scale of the axes. What is the area of the figure, in square units?",
+            "answer": "144",
+            "wrong": [
+              {
+                "option": "160",
+                "text": "One side is a space too long. The sides are 18 and 8 units. 18 × 8 = 144."
+              },
+              {
+                "option": "180",
+                "text": "One side is a space too long. The sides are 18 and 8 units. 18 × 8 = 144."
+              },
+              {
+                "option": "200",
+                "text": "Both sides are a space too long. The sides are 18 and 8 units. 18 × 8 = 144."
+              }
+            ],
+            "right": "144. The sides are 18 and 8 units. 18 × 8 = 144.",
+            "shuffle": true,
+            "pic": {
+              "kind": "quad4",
+              "x": 5,
+              "y": 3,
+              "pts": [],
+              "sc": 2,
+              "loop": [
+                [
+                  -4,
+                  -3
+                ],
+                [
+                  5,
+                  -3
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  -4,
+                  1
+                ]
+              ]
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A figure has the corners (2, −4), (2, 14), (−4, 14) and (−4, −4). What is its perimeter in units?",
+            "answer": "48",
+            "wrong": [
+              {
+                "option": "40",
+                "text": "Left and right of the y-axis, add the two distances. The sides are 4 + 2 = 6 and 4 + 14 = 18 units."
+              },
+              {
+                "option": "108",
+                "text": "That is the area. The sides are 4 + 2 = 6 and 4 + 14 = 18 units."
+              },
+              {
+                "option": "50",
+                "text": "Count the steps from corner to corner, not the marks. The sides are 4 + 2 = 6 and 4 + 14 = 18 units."
+              }
+            ],
+            "right": "48. The sides are 4 + 2 = 6 and 4 + 14 = 18 units.",
+            "shuffle": true
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A rectangle with sides along grid lines has the opposite corners (−4, 8.5) and (6.5, −3.5). Find its perimeter in units.",
+            "answer": "45",
+            "wrong": [
+              {
+                "option": "47",
+                "text": "One side is 1 unit too long. The sides are 10.5 and 12 units long."
+              },
+              {
+                "option": "126",
+                "text": "That is the area. The sides are 10.5 and 12 units long."
+              },
+              {
+                "option": "31",
+                "text": "Above and below the x-axis, add the two distances. The sides are 10.5 and 12 units long."
+              }
+            ],
+            "right": "45. The sides are 10.5 and 12 units long."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The top side of a rectangle goes from (−7, 10) to (8, 10), and the rectangle has a perimeter of 64 units. Which y-coordinate do the lower corners have?",
+            "answer": "−7",
+            "wrong": [
+              {
+                "option": "27",
+                "text": "The lower corners are below the top side. The top side is 15 units, so the other side is 17 units. 17 down from 10 is −7."
+              },
+              {
+                "option": "−5",
+                "text": "15 units is the length of the top side. The top side is 15 units, so the other side is 17 units. 17 down from 10 is −7."
+              },
+              {
+                "option": "7",
+                "text": "The sign is wrong. The top side is 15 units, so the other side is 17 units. 17 down from 10 is −7."
+              }
+            ],
+            "right": "−7. The top side is 15 units, so the other side is 17 units. 17 down from 10 is −7."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "How many dollars does a fence around this garden cost, at $7 for each yard?",
+            "answer": "1,344",
+            "wrong": [
+              {
+                "option": "224",
+                "text": "Each space is 6 yards, not 1. The sides are 60 and 36 yards, and the way around is 192. 192 × 7 = 1,344."
+              },
+              {
+                "option": "672",
+                "text": "The fence goes around all four sides. The sides are 60 and 36 yards, and the way around is 192. 192 × 7 = 1,344."
+              },
+              {
+                "option": "192",
+                "text": "That is the length of the fence, not its price. The sides are 60 and 36 yards, and the way around is 192. 192 × 7 = 1,344."
+              }
+            ],
+            "right": "1,344. The sides are 60 and 36 yards, and the way around is 192. 192 × 7 = 1,344.",
+            "shuffle": true,
+            "pic": {
+              "kind": "quad4",
+              "x": 5,
+              "y": 3,
+              "pts": [],
+              "loop": [
+                [
+                  -5,
+                  -3
+                ],
+                [
+                  5,
+                  -3
+                ],
+                [
+                  5,
+                  3
+                ],
+                [
+                  -5,
+                  3
+                ]
+              ],
+              "note": "1 space = 6 yards"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

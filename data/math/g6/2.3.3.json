@@ -1,0 +1,301 @@
+{
+  "id": "g6-2.3.3",
+  "number": "2.3.3",
+  "name": "Absolute value and integers: word problems",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Distances in stories",
+      "text": "A depth, a debt and a distance are told without a minus sign: they are absolute values. A diver at −200 is 200 below the surface. If two places are on different sides of 0, add their absolute values to find how far apart they are. If both are on the same side, subtract. A whole way there and back is the sum of all the absolute values, not the place where you stop. The largest debt belongs to the least balance. And the best result can be the one with the least absolute value, if 0 means exactly right."
+    },
+    {
+      "heading": "Example",
+      "text": "From −1,000 up to 0 and then to 1: 1,001 in all."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A mine begins at 0 and ends at −35 meters. How many meters long is the way up from its end to the top?",
+          "answer": "35",
+          "wrong": [
+            {
+              "option": "70",
+              "text": "That goes past 0 to the opposite number. |−35| = 35."
+            },
+            {
+              "option": "45",
+              "text": "That is 10 too far. |−35| = 35."
+            },
+            {
+              "option": "135",
+              "text": "That is 100 too far. |−35| = 35."
+            }
+          ],
+          "right": "35. |−35| = 35.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Below 0, an account shows a debt. Four accounts show Ana −$27, Mei $65, Kai −$50, Lea −$22. Who has the largest debt?",
+          "answer": "Kai",
+          "wrong": [
+            {
+              "option": "Mei",
+              "text": "Mei has money and no debt. Only negative numbers are debts, and the greatest absolute value of them is 50."
+            },
+            {
+              "option": "Lea",
+              "text": "A debt of $22 is smaller. Only negative numbers are debts, and the greatest absolute value of them is 50."
+            },
+            {
+              "option": "Ana",
+              "text": "A debt of $27 is smaller. Only negative numbers are debts, and the greatest absolute value of them is 50."
+            }
+          ],
+          "right": "Kai. Only negative numbers are debts, and the greatest absolute value of them is 50."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A bird flies at 36 meters, and a fish swims straight below it at −60 meters. How many meters apart are they?",
+          "answer": "96",
+          "wrong": [
+            {
+              "option": "24",
+              "text": "0 lies between them, so add the two distances. |−60| + |36| = 60 + 36 = 96."
+            },
+            {
+              "option": "132",
+              "text": "The part above 0 counts once. |−60| + |36| = 60 + 36 = 96."
+            },
+            {
+              "option": "97",
+              "text": "That is 1 too much. |−60| + |36| = 60 + 36 = 96."
+            }
+          ],
+          "right": "96. |−60| + |36| = 60 + 36 = 96.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A cave has two rooms, at −11 meters and at −38 meters. How many meters is it from the upper room down to the lower one?",
+          "answer": "27",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "That is only the way to the upper place. |−38| − |−11| = 38 − 11 = 27."
+            },
+            {
+              "option": "17",
+              "text": "That is 10 too little. |−38| − |−11| = 38 − 11 = 27."
+            },
+            {
+              "option": "7",
+              "text": "That is 20 too little. |−38| − |−11| = 38 − 11 = 27."
+            }
+          ],
+          "right": "27. |−38| − |−11| = 38 − 11 = 27.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A drone changes its height three times: −29, +15 and −21 meters. How many meters does it move in all, up and down together?",
+          "answer": "65",
+          "wrong": [
+            {
+              "option": "75",
+              "text": "That is 10 too much. Add the ones first. Add the absolute values: 29 + 15 + 21 = 65."
+            },
+            {
+              "option": "85",
+              "text": "That is 20 too much. Add the ones first. Add the absolute values: 29 + 15 + 21 = 65."
+            },
+            {
+              "option": "66",
+              "text": "That is 1 too much. Add the absolute values: 29 + 15 + 21 = 65."
+            }
+          ],
+          "right": "65. Add the absolute values: 29 + 15 + 21 = 65.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A machine fills sacks. Compared with the right weight, four sacks have +26, +27, −11 and −3 grams. Which one is farthest from the right weight?",
+          "answer": "The sack with +27",
+          "wrong": [
+            {
+              "option": "The sack with −11",
+              "text": "Its weight is 11 away from the right one. |27| = 27 is the greatest of the four absolute values."
+            },
+            {
+              "option": "The sack with −3",
+              "text": "Its weight is 3 away from the right one. |27| = 27 is the greatest of the four absolute values."
+            },
+            {
+              "option": "The sack with +26",
+              "text": "Its weight is 26 away from the right one. |27| = 27 is the greatest of the four absolute values."
+            }
+          ],
+          "right": "The sack with +27. |27| = 27 is the greatest of the four absolute values."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Distances in stories",
+        "text": "A depth, a debt and a distance are told without a minus sign: they are absolute values. A diver at −200 is 200 below the surface. If two places are on different sides of 0, add their absolute values to find how far apart they are. If both are on the same side, subtract. A whole way there and back is the sum of all the absolute values, not the place where you stop. The largest debt belongs to the least balance. And the best result can be the one with the least absolute value, if 0 means exactly right."
+      },
+      {
+        "heading": "Example",
+        "text": "From −1,000 up to 0 and then to 1: 1,001 in all."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A mine begins at 0 and ends at −924 feet. How many feet long is the way up from its end to the top?",
+            "answer": "924",
+            "wrong": [
+              {
+                "option": "914",
+                "text": "That is 10 too little. |−924| = 924."
+              },
+              {
+                "option": "1,848",
+                "text": "That goes past 0 to the opposite number. |−924| = 924."
+              },
+              {
+                "option": "934",
+                "text": "That is 10 too far. |−924| = 924."
+              }
+            ],
+            "right": "924. |−924| = 924.",
+            "shuffle": true
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Below 0, an account shows a debt. Four accounts show Mei $71, Lea −$43, Kai −$54, Ana −$32. Who has the largest debt?",
+            "answer": "Kai",
+            "wrong": [
+              {
+                "option": "Ana",
+                "text": "A debt of $32 is smaller. Only negative numbers are debts, and the greatest absolute value of them is 54."
+              },
+              {
+                "option": "Lea",
+                "text": "A debt of $43 is smaller. Only negative numbers are debts, and the greatest absolute value of them is 54."
+              },
+              {
+                "option": "Mei",
+                "text": "Mei has money and no debt. Only negative numbers are debts, and the greatest absolute value of them is 54."
+              }
+            ],
+            "right": "Kai. Only negative numbers are debts, and the greatest absolute value of them is 54."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A crane lifts a box from −174 feet to 65 feet. How many feet does the box go up?",
+            "answer": "239",
+            "wrong": [
+              {
+                "option": "304",
+                "text": "The part above 0 counts once. |−174| + |65| = 174 + 65 = 239."
+              },
+              {
+                "option": "240",
+                "text": "That is 1 too much. |−174| + |65| = 174 + 65 = 239."
+              },
+              {
+                "option": "241",
+                "text": "That is 2 too much. |−174| + |65| = 174 + 65 = 239."
+              }
+            ],
+            "right": "239. |−174| + |65| = 174 + 65 = 239.",
+            "shuffle": true
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A diver is at −79 feet, and a wreck lies at −119 feet. How many feet deeper is the wreck?",
+            "answer": "40",
+            "wrong": [
+              {
+                "option": "30",
+                "text": "That is 10 too little. |−119| − |−79| = 119 − 79 = 40."
+              },
+              {
+                "option": "198",
+                "text": "Both are on the same side of 0, so do not add. |−119| − |−79| = 119 − 79 = 40."
+              },
+              {
+                "option": "119",
+                "text": "That is counted from the surface. |−119| − |−79| = 119 − 79 = 40."
+              }
+            ],
+            "right": "40. |−119| − |−79| = 119 − 79 = 40.",
+            "shuffle": true
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A drone changes its height three times: −76, +17 and −69 feet. How many feet does it move in all, up and down together?",
+            "answer": "162",
+            "wrong": [
+              {
+                "option": "172",
+                "text": "That is 10 too much. Add the ones first. Add the absolute values: 76 + 17 + 69 = 162."
+              },
+              {
+                "option": "182",
+                "text": "That is 20 too much. Add the ones first. Add the absolute values: 76 + 17 + 69 = 162."
+              },
+              {
+                "option": "163",
+                "text": "That is 1 too much. Add the absolute values: 76 + 17 + 69 = 162."
+              }
+            ],
+            "right": "162. Add the absolute values: 76 + 17 + 69 = 162.",
+            "shuffle": true
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A machine fills sacks. Compared with the right weight, four sacks have +2, −11, +23 and −17 ounces. Which one is nearest to the right weight?",
+            "answer": "The sack with +2",
+            "wrong": [
+              {
+                "option": "The sack with −11",
+                "text": "Its weight is 11 away from the right one. |2| = 2 is the least of the four absolute values."
+              },
+              {
+                "option": "The sack with +23",
+                "text": "Its weight is 23 away from the right one. |2| = 2 is the least of the four absolute values."
+              },
+              {
+                "option": "The sack with −17",
+                "text": "Its weight is 17 away from the right one. |2| = 2 is the least of the four absolute values."
+              }
+            ],
+            "right": "The sack with +2. |2| = 2 is the least of the four absolute values."
+          }
+        ]
+      }
+    ]
+  }
+}

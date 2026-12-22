@@ -1,0 +1,303 @@
+{
+  "id": "g6-2.4.1",
+  "number": "2.4.1",
+  "name": "Objects on a coordinate plane",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "A map with numbers",
+      "text": "A coordinate plane is like a map. The first number of an ordered pair tells how far to go left or right from the origin; the second one tells how far to go down or up. Negative means left or down. First look at the axes: one space can be more or less than 1. To describe the way from one place to another, count the spaces across and then the spaces up or down. If another place becomes the new origin, only the ways from this place count, and every ordered pair on the map changes."
+    },
+    {
+      "heading": "Example",
+      "text": "On a map with spaces of 100, two spaces left and one up is (−200, 100)."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which place is at (−80, 20)?",
+          "answer": "Farm",
+          "wrong": [
+            {
+              "option": "Cafe",
+              "text": "It is at (80, −20). Go 80 units left and 20 up from (0, 0)."
+            },
+            {
+              "option": "Pool",
+              "text": "It is at (80, 20). Go 80 units left and 20 up from (0, 0)."
+            },
+            {
+              "option": "Zoo",
+              "text": "It is at (−80, −20). Go 80 units left and 20 up from (0, 0)."
+            }
+          ],
+          "right": "Farm. Go 80 units left and 20 up from (0, 0).",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [
+              [
+                4,
+                -1,
+                "Cafe"
+              ],
+              [
+                -4,
+                -1,
+                "Zoo"
+              ],
+              [
+                -4,
+                1,
+                "Farm"
+              ],
+              [
+                4,
+                1,
+                "Pool"
+              ]
+            ],
+            "sc": 20
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What are the coordinates of the cafe?",
+          "answer": "(−1, −0.5)",
+          "wrong": [
+            {
+              "option": "(−2, −1)",
+              "text": "One space is 0.5, not 1. One space is 0.5. Go 2 spaces left and 1 down."
+            },
+            {
+              "option": "(−1, 0.5)",
+              "text": "The second number goes up or down. One space is 0.5. Go 2 spaces left and 1 down."
+            },
+            {
+              "option": "(1, −0.5)",
+              "text": "The first number goes left or right. One space is 0.5. Go 2 spaces left and 1 down."
+            }
+          ],
+          "right": "(−1, −0.5). One space is 0.5. Go 2 spaces left and 1 down.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [
+              [
+                -2,
+                -1,
+                "Cafe"
+              ],
+              [
+                1,
+                2,
+                "Zoo"
+              ],
+              [
+                1,
+                -3,
+                "Pool"
+              ]
+            ],
+            "sc": 0.5
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Start at the shop. Go 2 units left and 2 units down. Where are you?",
+          "answer": "Park",
+          "wrong": [
+            {
+              "option": "Farm",
+              "text": "It is at (−3, 2). From (3, 1) you come to (1, −1)."
+            },
+            {
+              "option": "Zoo",
+              "text": "It is at (−5, −2). From (3, 1) you come to (1, −1)."
+            },
+            {
+              "option": "Lake",
+              "text": "It is at (2, −3). From (3, 1) you come to (1, −1)."
+            }
+          ],
+          "right": "Park. From (3, 1) you come to (1, −1).",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [
+              [
+                3,
+                1,
+                "Shop"
+              ],
+              [
+                1,
+                -1,
+                "Park"
+              ],
+              [
+                -5,
+                -2,
+                "Zoo"
+              ],
+              [
+                2,
+                -3,
+                "Lake"
+              ],
+              [
+                -3,
+                2,
+                "Farm"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "For which two places is the first coordinate the same?",
+          "answer": "Shop and Pool",
+          "wrong": [
+            {
+              "option": "Pool and Park",
+              "text": "They are at (−3, 2) and (−2, −3). They are at (−3, −1) and (−3, 2), on one vertical line."
+            },
+            {
+              "option": "Shop and Farm",
+              "text": "They are at (−3, −1) and (2, 3). They are at (−3, −1) and (−3, 2), on one vertical line."
+            },
+            {
+              "option": "Farm and Park",
+              "text": "They are at (2, 3) and (−2, −3). They are at (−3, −1) and (−3, 2), on one vertical line."
+            }
+          ],
+          "right": "Shop and Pool. They are at (−3, −1) and (−3, 2), on one vertical line.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [
+              [
+                -3,
+                -1,
+                "Shop"
+              ],
+              [
+                2,
+                3,
+                "Farm"
+              ],
+              [
+                -3,
+                2,
+                "Pool"
+              ],
+              [
+                -2,
+                -3,
+                "Park"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How do you get from the zoo to the farm?",
+          "answer": "10 left, 4 down",
+          "wrong": [
+            {
+              "option": "10 left, 4 up",
+              "text": "The second direction is wrong. Go from (5, 1) to (−5, −3)."
+            },
+            {
+              "option": "10 right, 4 down",
+              "text": "The first direction is wrong. Go from (5, 1) to (−5, −3)."
+            },
+            {
+              "option": "4 left, 10 down",
+              "text": "The two distances are switched. Go from (5, 1) to (−5, −3)."
+            }
+          ],
+          "right": "10 left, 4 down. Go from (5, 1) to (−5, −3).",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [
+              [
+                5,
+                1,
+                "Zoo"
+              ],
+              [
+                -5,
+                -3,
+                "Farm"
+              ],
+              [
+                -3,
+                3,
+                "Shop"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A new map has its origin (0, 0) at the pool. Where is the park on the new map?",
+          "answer": "(2, −4)",
+          "wrong": [
+            {
+              "option": "(−2, 4)",
+              "text": "That is the pool, seen from the park. From the pool it is 2 right and 4 down."
+            },
+            {
+              "option": "(−4, 0)",
+              "text": "Count the way from the new origin. From the pool it is 2 right and 4 down."
+            },
+            {
+              "option": "(−4, 2)",
+              "text": "The two numbers are switched. From the pool it is 2 right and 4 down."
+            }
+          ],
+          "right": "(2, −4). From the pool it is 2 right and 4 down.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [
+              [
+                -3,
+                2,
+                "Pool"
+              ],
+              [
+                -1,
+                -2,
+                "Park"
+              ],
+              [
+                2,
+                2,
+                "Shop"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
