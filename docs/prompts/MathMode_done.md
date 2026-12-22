@@ -1643,8 +1643,8 @@
   at 390x844, 360x640 and 844x390.
   Lesson 14-4 is complete with only 14.4.1 (owner, 22 Dec 2026).
 - **Grade 5 Topic 15 "Algebra: Analyze Patterns and Relationships" (M9, 22 Dec 2026), 7 chapters, 15.1.1 to 15.4.2**
-  (owner's list, 4 lessons; the "Also consider" items 15.3.2 and 15.4.2 are chapters; none created; the owner's picture
-  ends just below 15.4.2). One file, `src/math/g5/t15.ts`; `test/g5/check15.ts` works every answer out again from the
+  (owner's list, 4 lessons; the "Also consider" items 15.3.2 and 15.4.2 are chapters; none created; Lesson 15-4
+  is complete with only 15.4.1 and 15.4.2: owner, 22 Dec 2026). One file, `src/math/g5/t15.ts`; `test/g5/check15.ts` works every answer out again from the
   rules, tables, and graphs. Grade 4 has patterns and tables with one operation, Topic 14 rules such as y = 3 × x + 2 and
   what one line tells; here (Common Core 5.OA.B.3): patterns with two-step rules, decimals, and fractions (next, missing,
   the first number backward, which rule, the first number past 1,000); tables for x − 24, x ÷ 3 + 4, 5 × (x + 6), forward
