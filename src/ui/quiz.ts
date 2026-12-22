@@ -280,11 +280,19 @@ export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { rnd
       if (!body || !text) return;
       // a question with a picture (M9): the picture scales into the room left; side by side on screens wider than tall
       if (body.classList.contains("pic")) return fitPicture(body);
-      body.classList.remove("long", "cols");
+      body.classList.remove("long", "cols", "snug", "even");
+      body.style.removeProperty("--af");
       body.style.removeProperty("--qf");
       if (body.scrollHeight <= body.clientHeight + 1) return;
       body.classList.add("long");
       if (body.clientWidth > body.clientHeight * 1.2) body.classList.add("cols");
+      fitAnswers(body);
+      // upright, long answers leave the question its room: all of it, or at least a third of the screen's height
+      if (!body.classList.contains("cols")) for (const f of [1, 0.92, 0.85, 0.78, 0.72]) {
+        if (text.clientHeight + 1 >= Math.min(text.scrollHeight, body.clientHeight / 3)) break;
+        body.classList.add("snug");
+        body.style.setProperty("--af", String(f));
+      }
       for (const f of [0.92, 0.85, 0.78, 0.72]) {
         if (text.scrollHeight <= text.clientHeight + 1) break;
         body.style.setProperty("--qf", String(f));
@@ -292,6 +300,26 @@ export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { rnd
       const fade = () => text.classList.toggle("more", text.scrollTop + text.clientHeight < text.scrollHeight - 2);
       text.onscroll = fade;
       fade();
+    }
+
+    /** Long answers (owner, 22 Dec 2026): never cut. When the four do not fit, their buttons get as high as their text needs,
+     * then (side by side) half of the width, and only then smaller letters, just as much as needed. */
+    function fitAnswers(body: HTMLElement): void {
+      const opts = body.querySelector<HTMLElement>(".qz-opts"), all = [...body.querySelectorAll<HTMLElement>(".qz-opt")];
+      body.classList.remove("snug", "even");
+      body.style.removeProperty("--af");
+      if (!opts || !all.length) return;
+      const cut = () => {
+        const b = body.getBoundingClientRect(), pad = parseFloat(getComputedStyle(body).paddingTop) || 0;
+        return all.some((o) => { const q = o.getBoundingClientRect(); return o.scrollHeight > o.clientHeight + 1 || o.scrollWidth > o.clientWidth + 1 || q.bottom > b.bottom - pad + 1 || q.top < b.top + pad - 1; });
+      };
+      if (!cut()) return;
+      body.classList.add("snug");
+      if (cut() && body.classList.contains("cols")) body.classList.add("even");
+      for (const f of [0.92, 0.85, 0.78, 0.72, 0.66, 0.6]) {
+        if (!cut()) break;
+        body.style.setProperty("--af", String(f));
+      }
     }
 
     /** A question with a picture (M9): side by side on screens wider than tall; the picture as large as the room left by
@@ -324,13 +352,20 @@ export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { rnd
         return;
       }
       body.style.setProperty("--pich", "0px");
+      fitAnswers(body);
       const cs = getComputedStyle(body), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
-      const room = body.clientHeight - pad - (cols ? 0 : opts.offsetHeight + parseFloat(cs.rowGap || "0"));
+      const room = () => body.clientHeight - pad - (cols ? 0 : opts.offsetHeight + parseFloat(cs.rowGap || "0"));
       // the question's own room: its text, the space below it, the picture's margin
       const h2 = wrap.querySelector<HTMLElement>(".qz-q"), pic = wrap.querySelector<HTMLElement>(".qz-qpic"), text = wrap.querySelector<HTMLElement>(".qz-qtext");
       const px = (el: Element | null, prop: "paddingTop" | "paddingBottom" | "marginTop") => (el ? parseFloat(getComputedStyle(el)[prop]) || 0 : 0);
       const fixed = (h2?.offsetHeight ?? 0) + px(pic, "marginTop") + px(wrap, "paddingBottom") + px(text, "paddingTop");
-      body.style.setProperty("--pich", `${Math.max(60, room - fixed - 4)}px`);
+      // upright, long answers leave the picture its room (at least a fifth of the height), so it never covers them
+      if (!cols) for (const f of [1, 0.92, 0.85, 0.78, 0.72]) {
+        if (room() - fixed - 4 >= body.clientHeight * 0.2) break;
+        body.classList.add("snug");
+        body.style.setProperty("--af", String(f));
+      }
+      body.style.setProperty("--pich", `${Math.max(60, room() - fixed - 4)}px`);
     }
 
     /** "Right!": as on the board, the question's lantern turns into the game's green ▲, floating gently (owner, 29 Nov 2026). */
