@@ -41,7 +41,7 @@ export const NICK_MAX = 12;
 export interface MathPerson {
   /** As the person wrote it (spaces tidied). */
   nick: string;
-  /** 5–13, or 14 for "14 or older" (owner, 29 Nov 2026: 14 and older start like grown-ups). */
+  /** 5–13, or 14 for "14 or older" (owner, 23 Dec 2026: they start with Grade 8, like 13). */
   age: number;
   /** Each chapter done in a game: its 6 questions in the chapter's order, "1" right, "0" wrong ("101101"). */
   done: Record<string, string>;
@@ -150,10 +150,10 @@ export function findPerson(nick: string): MathPerson | null {
 /** The grades in course order (data/math/course.json uses these ids). */
 export const GRADES = ["gk", "g1", "g2", "g3", "g4", "g5", "g6", "g7", "g8", "alg1"];
 
-/** The grades a person goes through, from the one for their age (5 = Kindergarten … 13 = Grade 8; 14 and older, like
- * grown-ups: Grades 6–8, then Algebra 1). */
+/** The grades a person goes through, from the one for their age (5 = Kindergarten … 13 and older = Grade 8, then
+ * Algebra 1; owner, 23 Dec 2026). */
 export function courseFor(age: number): string[] {
-  return GRADES.slice(age >= 14 ? GRADES.indexOf("g6") : Math.min(8, Math.max(0, age - 5)));
+  return GRADES.slice(Math.min(GRADES.indexOf("g8"), Math.max(0, age - 5)));
 }
 
 /** The block of a word or idea chapter to give now (1–5). */

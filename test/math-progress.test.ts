@@ -47,8 +47,8 @@ describe("the course from the age", () => {
     expect(courseFor(5)[0]).toBe("gk");
     expect(courseFor(13)).toEqual(["g8", "alg1"]);
   });
-  it("14 and older start like grown-ups: Grades 6–8, then Algebra 1", () => {
-    expect(courseFor(14)).toEqual(["g6", "g7", "g8", "alg1"]);
+  it("14 and older start with Grade 8, like 13, then Algebra 1 (owner, 23 Dec 2026)", () => {
+    expect(courseFor(14)).toEqual(["g8", "alg1"]);
   });
 });
 

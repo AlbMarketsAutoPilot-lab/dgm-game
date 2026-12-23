@@ -278,7 +278,7 @@ rule off for screenshots, `?long` / `?long=2` put in a long TEST ONLY question).
   tapping "Use Bonus card" makes him say it works only with Math mode active and invite to activate; refused → roll for
   a 6.
 - Screen A, B (age), C (nickname), D (welcome), E (nickname each game): texts as approved; ages 14–17 start like
-  grown-ups (Grades 6–8, then Algebra 1).
+  grown-ups (Grade 8, then Algebra 1; owner, 23 Dec 2026).
 - **Screen A (approved, word for word):** asked once on the device, after "How to play" and before the start screen,
   in Mr. Lin's panel with the Bonus card picture. Title "Math mode"; "Before the journey begins, traveler: would you
   like to activate Math mode in the game? A short math quiz gives you the chance of bonuses in the game: to use and
@@ -417,8 +417,8 @@ Quizzes, a game within the game.
 - **One store for the game and Math Quizzes:** a nickname made in either is the same nickname; a chapter done in Math
   Quizzes is done in games too (games offer the next chapters, never it again). Making a nickname in Math Quizzes does not
   switch Math mode on in the game (the game still invites at "Use Bonus card").
-- **The age chooses the grade** (owner: grades are American, so people never pick one): 5 = Kindergarten … 13 = Grade 8;
-  14 and older start at Grade 6. A nickname's grade is the first grade of its course not all done (or with no chapters
+- **The age chooses the grade** (owner: grades are American, so people never pick one): 5 = Kindergarten … 13 and
+  older = Grade 8, then Algebra 1 (owner, 23 Dec 2026). A nickname's grade is the first grade of its course not all done (or with no chapters
   yet); games serve that grade's chapters and never go back.
 - **Open chapters (Quizzes page):** the next 4 chapters not done of the nickname's course (the same ones games offer),
   every chapter already done (to improve it), and every chapter of a grade below the one the age starts at. Every other

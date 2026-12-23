@@ -28,7 +28,8 @@ nearest Topic alone (table below).
 ## Where things stand
 
 - Kindergarten to Grade 6 are on main and live. A push to main deploys the web game. Grade 7 is age 12; until its chapters are on
-  main, players of 12 get the sample lesson; players of 14 and older start with Grade 6, then go on to Grade 7.
+  main, players of 12 get the sample lesson; players of 13 and older start with Grade 8, then
+  Algebra 1 (the sample lesson until Grade 8 has chapters).
 - Work on `claude/math-M9` (fetch; if behind main, `git merge --ff-only origin/main`); push only there. No pull request
   and no merge unless the owner asks.
 - US English. Every chapter with a measurement unit has Metric and US (`us: { intro, quiz }`, each with its own numbers).
