@@ -77,13 +77,19 @@ so leave out everything about `g5-1.1.3`.
 6. **Tests:** `test/g6/checkNN.ts` and the count line.
 7. **Files:** `node tools/math/make-gk.mjs` (`git status`: no older chapter file changes), then delete `node_modules/.vitest-cache`
    and `node_modules/.vite/vitest`.
-8. **Long check** by Lesson, 4 at a time: `G6_TOPIC=N.L RULES_LOG=<scratchpad>/rules.log npx vitest run test/math-g6.test.ts`; the
-   rules log stays empty. Then `npx tsx tools/math/dev/probe.ts 1500 g6-N.` ends "done 0 chapters with notes".
-9. **Screenshots** only for a new picture kind: build `quiz.html` alone with vite and preview it on port 5179, a copy of
+8. **Quick checks first**, so that the long check runs once, on finished code. Repair what they find, then make-gk again:
+   - the place of the right number: `npx vitest run test/math-place.test.ts -t "Grade 6"` (20% to 30% in each place);
+   - the length of questions with a picture: about 58 letters at most (2 lines on a phone);
+   - the new check file over a few hundred quizzes of each chapter: `G6_RUNS=200 G6_TOPIC=N npx vitest run test/math-g6.test.ts`.
+9. **Screenshots** for a new picture kind, or a kind used as an answer for the first time: build `quiz.html` alone with vite and preview it on port 5179, a copy of
    `tools/math/dev/shots.cjs` in the scratchpad launched with `executablePath: "/opt/pw-browsers/chromium"`, at 390x844, 360x640
    and 844x390; look at them.
-10. **Full suite once** (`npx vitest run` with `G6_TOPIC` set to one Lesson, as the rest is checked; about 4 minutes) and `npm run build`.
-11. **Record** in `MathMode_done.md`, one commit `Math mode M9: Grade 6 Topic N "<name>" (K chapters)` with the attribution
+10. **Long check**, only when 5 to 9 are clean: all Lessons in 4 groups side by side, each group one run (the comparison with Grades
+   4 and 5 takes over a minute and is built once for each run): `G6_TOPIC=N.1,N.5,N.9 RULES_LOG=<scratchpad>/rules.log npx vitest
+   run test/math-g6.test.ts`; the rules log stays empty. Then `npx tsx tools/math/dev/probe.ts 1500 g6-N.` ends "done 0 chapters
+   with notes". After a later change to the questions, the Lessons it touches run again.
+11. **Full suite once** (`npx vitest run` with `G6_TOPIC` set to one Lesson, as the rest is checked; about 4 minutes) and `npm run build`.
+12. **Record** in `MathMode_done.md`, one commit `Math mode M9: Grade 6 Topic N "<name>" (K chapters)` with the attribution
     lines, push, one memory line, a short report, wait.
 
 ## Pitfalls
@@ -91,7 +97,7 @@ so leave out everything about `g5-1.1.3`.
 - An introduction's sums and **bold** results may not appear in a question or answer: use numbers past the generators' range.
 - A retry that can never succeed hangs the tests. Two wrong options can become the same text, or be right by chance:
   filter them by value. Number answers under 4 can make 0 an option.
-- `G6_TOPIC` takes a Topic or Lesson (6 or 6.1); a chapter (6.1.1) matches nothing and passes empty.
+- `G6_TOPIC` takes Topics or Lessons (6, 6.1 or 6.1,6.2); a chapter (6.1.1) matches nothing and stops with an error.
 - Units stay beside their numbers with no-break spaces. Plurals and "is/are" with 1.
 - Screenshots show the chapter files, not the code: make-gk first.
 - A new container: `npm ci` if `node_modules` is missing, then `npx tsx` once alone before running it side by side.

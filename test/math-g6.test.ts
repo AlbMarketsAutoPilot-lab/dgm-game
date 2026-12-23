@@ -32,11 +32,15 @@ function checkG6(q: Question, id: string): boolean {
   return false;
 }
 
-/** The heavy check runs on the newest Grade 6 Topic only; G6_TOPIC=<n> another, MATH_ALL=1 every chapter. */
+/** The heavy check runs on the newest Grade 6 Topic only; G6_TOPIC=<n> another, or several Topics or
+ * Lessons at once ("5.1,5.2": the comparison with Grades 4 and 5, over a minute, is built once), MATH_ALL=1 every chapter. */
 const NEWEST = String(Math.max(...G6.map((c) => Number(c.id.slice(3).split(".")[0]))));
 const TOPIC = process.env.MATH_ALL ? "" : (process.env.G6_TOPIC ?? NEWEST);
 // a chapter with Metric and US units is checked in both systems: its US version as "<id>/us"
-const CHECKED = G6.filter((c) => c.id.startsWith(`g6-${TOPIC}${TOPIC ? "." : ""}`))
+const PARTS = TOPIC.split(",").map((t) => `g6-${t.trim()}${t.trim() ? "." : ""}`);
+// a part that matches no chapter would pass without checking anything
+for (const p of PARTS) if (!G6.some((c) => c.id.startsWith(p))) throw new Error(`G6_TOPIC: no chapter starts with ${p}`);
+const CHECKED = G6.filter((c) => PARTS.some((p) => c.id.startsWith(p)))
   .flatMap((c) => (c.us ? [c, { ...c, id: `${c.id}/us`, intro: c.us.intro, quiz: c.us.quiz }] : [c]));
 /** The units of each system: a question (with its options, corrections and picture) uses one system only. */
 const METRIC_U = /\b(\d+ (mm|cm|m|km|mL|L|g|kg)|(square |sq )?(millimeters?|centimeters?|meters?|kilometers?|milliliters?|liters?|grams?|kilograms?))\b/;
