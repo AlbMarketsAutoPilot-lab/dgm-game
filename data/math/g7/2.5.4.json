@@ -1,0 +1,818 @@
+{
+  "id": "g7-2.5.4",
+  "number": "2.5.4",
+  "name": "Interpret graphs of proportional relationships",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "What a point tells",
+      "text": "Every point of a graph tells a story: the first number is on the axis across, the second on the axis up. The point (0, 0) is the start. The point (1, k) shows the unit rate, because it tells how much belongs to 1. Of two lines, the steeper one has the greater unit rate. To go past the picture, use the unit rate."
+    },
+    {
+      "heading": "Example",
+      "text": "A graph of words typed goes through (30, 2,190). 2,190 ÷ 30 = 73, so the point (1, 73) is on it: **73 words per minute**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The graph shows a pump. What does (2, 30) tell you?",
+          "answer": "30 liters in 2 minutes",
+          "wrong": [
+            {
+              "option": "30 liters in 1 minute",
+              "text": "The 30 liters take 2 minutes, not 1. The first number is the time, the second one is the amount."
+            },
+            {
+              "option": "30 liters in 3 minutes",
+              "text": "At 3 minutes, the line is higher. The first number is the time, the second one is the amount."
+            },
+            {
+              "option": "2 liters in 30 minutes",
+              "text": "The numbers are switched: the time goes across, so it comes first. The first number is the time, the second one is the amount."
+            }
+          ],
+          "right": "30 liters in 2 minutes. The first number is the time, the second one is the amount.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sy": 15,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    15
+                  ],
+                  [
+                    2,
+                    30
+                  ],
+                  [
+                    3,
+                    45
+                  ],
+                  [
+                    4,
+                    60
+                  ],
+                  [
+                    5,
+                    75
+                  ],
+                  [
+                    6,
+                    90
+                  ]
+                ]
+              }
+            ],
+            "xl": "min",
+            "yl": "L"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The graph shows a bike ride. Which point shows the unit rate?",
+          "answer": "(1, 7)",
+          "wrong": [
+            {
+              "option": "(1, 14)",
+              "text": "This point is above the line. 7 ÷ 1 = 7, so in 1 hour it is 7 kilometers."
+            },
+            {
+              "option": "(0, 0)",
+              "text": "This point is the start. 7 ÷ 1 = 7, so in 1 hour it is 7 kilometers."
+            },
+            {
+              "option": "(1, 1)",
+              "text": "In 1 hour, it is 7, not 1. 7 ÷ 1 = 7, so in 1 hour it is 7 kilometers."
+            }
+          ],
+          "right": "(1, 7). 7 ÷ 1 = 7, so in 1 hour it is 7 kilometers.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sy": 7,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    7
+                  ],
+                  [
+                    2,
+                    14
+                  ],
+                  [
+                    3,
+                    21
+                  ],
+                  [
+                    4,
+                    28
+                  ],
+                  [
+                    5,
+                    35
+                  ],
+                  [
+                    6,
+                    42
+                  ]
+                ]
+              }
+            ],
+            "xl": "h",
+            "yl": "km"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The graph shows a drill. Find k in meters per hour.",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "Read the numbers on the axes, do not only count spaces. The line goes through (1, 4): 4 ÷ 1 = 4."
+            },
+            {
+              "option": "2",
+              "text": "That is for half an hour. The line goes through (1, 4): 4 ÷ 1 = 4."
+            },
+            {
+              "option": "3",
+              "text": "That is 1 too little. The line goes through (1, 4): 4 ÷ 1 = 4."
+            }
+          ],
+          "right": "4. The line goes through (1, 4): 4 ÷ 1 = 4.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sy": 4,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    2,
+                    8
+                  ],
+                  [
+                    3,
+                    12
+                  ],
+                  [
+                    4,
+                    16
+                  ],
+                  [
+                    5,
+                    20
+                  ],
+                  [
+                    6,
+                    24
+                  ]
+                ]
+              }
+            ],
+            "xl": "h",
+            "yl": "m"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many more kilometers per hour does line B show?",
+          "answer": "40",
+          "wrong": [
+            {
+              "option": "80",
+              "text": "That is the difference after 2 hours. B: 120 ÷ 2 = 60. The other: 40 ÷ 2 = 20. 60 − 20 = 40."
+            },
+            {
+              "option": "60",
+              "text": "That is B alone. B: 120 ÷ 2 = 60. The other: 40 ÷ 2 = 20. 60 − 20 = 40."
+            },
+            {
+              "option": "41",
+              "text": "That is 1 too much. B: 120 ÷ 2 = 60. The other: 40 ÷ 2 = 20. 60 − 20 = 40."
+            }
+          ],
+          "right": "40. B: 120 ÷ 2 = 60. The other: 40 ÷ 2 = 20. 60 − 20 = 40.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sx": 2,
+            "sy": 40,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    40
+                  ],
+                  [
+                    4,
+                    80
+                  ],
+                  [
+                    6,
+                    120
+                  ],
+                  [
+                    8,
+                    160
+                  ],
+                  [
+                    10,
+                    200
+                  ],
+                  [
+                    12,
+                    240
+                  ]
+                ],
+                "n": "A"
+              },
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    120
+                  ],
+                  [
+                    4,
+                    240
+                  ]
+                ],
+                "n": "B"
+              }
+            ],
+            "xl": "h",
+            "yl": "km"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "After how many minutes is it 195 liters?",
+          "answer": "6.5",
+          "wrong": [
+            {
+              "option": "5.5",
+              "text": "In 5.5 minutes, it is 165. In 1 minute, it is 30 ÷ 1 = 30. 195 ÷ 30 = 6.5."
+            },
+            {
+              "option": "6.4",
+              "text": "That is 0.1 too little. In 1 minute, it is 30 ÷ 1 = 30. 195 ÷ 30 = 6.5."
+            },
+            {
+              "option": "7",
+              "text": "In 7 minutes, it is 210. In 1 minute, it is 30 ÷ 1 = 30. 195 ÷ 30 = 6.5."
+            }
+          ],
+          "right": "6.5. In 1 minute, it is 30 ÷ 1 = 30. 195 ÷ 30 = 6.5.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sy": 30,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    30
+                  ],
+                  [
+                    2,
+                    60
+                  ],
+                  [
+                    3,
+                    90
+                  ],
+                  [
+                    4,
+                    120
+                  ],
+                  [
+                    5,
+                    150
+                  ],
+                  [
+                    6,
+                    180
+                  ]
+                ]
+              }
+            ],
+            "xl": "min",
+            "yl": "L"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many hours later than A does B reach 48 meters?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "That is 1 too little. A: 48 ÷ 12 = 4. B: 48 ÷ 6 = 8. 8 − 4 = 4."
+            },
+            {
+              "option": "8",
+              "text": "That is twice the difference. A: 48 ÷ 12 = 4. B: 48 ÷ 6 = 8. 8 − 4 = 4."
+            },
+            {
+              "option": "4.5",
+              "text": "Check the two times. A: 48 ÷ 12 = 4. B: 48 ÷ 6 = 8. 8 − 4 = 4."
+            }
+          ],
+          "right": "4. A: 48 ÷ 12 = 4. B: 48 ÷ 6 = 8. 8 − 4 = 4.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sy": 4,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    12
+                  ],
+                  [
+                    2,
+                    24
+                  ]
+                ],
+                "n": "A"
+              },
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    12
+                  ],
+                  [
+                    4,
+                    24
+                  ]
+                ],
+                "n": "B"
+              }
+            ],
+            "xl": "h",
+            "yl": "m"
+          }
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "What a point tells",
+        "text": "Every point of a graph tells a story: the first number is on the axis across, the second on the axis up. The point (0, 0) is the start. The point (1, k) shows the unit rate, because it tells how much belongs to 1. Of two lines, the steeper one has the greater unit rate. To go past the picture, use the unit rate."
+      },
+      {
+        "heading": "Example",
+        "text": "A graph of words typed goes through (30, 2,190). 2,190 ÷ 30 = 73, so the point (1, 73) is on it: **73 words per minute**."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The graph shows a drill. What does (3, 30) tell you?",
+            "answer": "30 yards in 3 hours",
+            "wrong": [
+              {
+                "option": "3 yards in 30 hours",
+                "text": "The numbers are switched: the time goes across, so it comes first. The first number is the time, the second one is the amount."
+              },
+              {
+                "option": "30 yards in 1 hour",
+                "text": "The 30 yards take 3 hours, not 1. The first number is the time, the second one is the amount."
+              },
+              {
+                "option": "35 yards in 3 hours",
+                "text": "At 3 hours, the line is lower. The first number is the time, the second one is the amount."
+              }
+            ],
+            "right": "30 yards in 3 hours. The first number is the time, the second one is the amount.",
+            "pic": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sy": 5,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      10
+                    ],
+                    [
+                      2,
+                      20
+                    ],
+                    [
+                      3,
+                      30
+                    ]
+                  ]
+                }
+              ],
+              "xl": "h",
+              "yl": "yd"
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The graph shows a drill. Which point is for 1 hour?",
+            "answer": "(1, 7.5)",
+            "wrong": [
+              {
+                "option": "(1, 12.5)",
+                "text": "This point is above the line. 15 ÷ 2 = 7.5, so in 1 hour it is 7.5 yards."
+              },
+              {
+                "option": "(7.5, 1)",
+                "text": "The time goes across, so 1 hour is the first number. 15 ÷ 2 = 7.5, so in 1 hour it is 7.5 yards."
+              },
+              {
+                "option": "(0, 0)",
+                "text": "This point is the start. 15 ÷ 2 = 7.5, so in 1 hour it is 7.5 yards."
+              }
+            ],
+            "right": "(1, 7.5). 15 ÷ 2 = 7.5, so in 1 hour it is 7.5 yards.",
+            "pic": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sy": 5,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      2,
+                      15
+                    ],
+                    [
+                      4,
+                      30
+                    ]
+                  ]
+                }
+              ],
+              "xl": "h",
+              "yl": "yd"
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The graph shows a bus trip. Find k in miles per hour.",
+            "answer": "30",
+            "wrong": [
+              {
+                "option": "15",
+                "text": "That is for half an hour. The line goes through (1, 30): 30 ÷ 1 = 30."
+              },
+              {
+                "option": "60",
+                "text": "That is one space too high. The line goes through (1, 30): 30 ÷ 1 = 30."
+              },
+              {
+                "option": "180",
+                "text": "That is for 6 hours. The line goes through (1, 30): 30 ÷ 1 = 30."
+              }
+            ],
+            "right": "30. The line goes through (1, 30): 30 ÷ 1 = 30.",
+            "pic": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sy": 30,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      30
+                    ],
+                    [
+                      2,
+                      60
+                    ],
+                    [
+                      3,
+                      90
+                    ],
+                    [
+                      4,
+                      120
+                    ],
+                    [
+                      5,
+                      150
+                    ],
+                    [
+                      6,
+                      180
+                    ]
+                  ]
+                }
+              ],
+              "xl": "h",
+              "yl": "mi"
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "How many more miles per hour does line A show?",
+            "answer": "5",
+            "wrong": [
+              {
+                "option": "2.5",
+                "text": "That is half the difference. A: 15 ÷ 2 = 7.5. The other: 5 ÷ 2 = 2.5. 7.5 − 2.5 = 5."
+              },
+              {
+                "option": "4",
+                "text": "That is 1 too little. A: 15 ÷ 2 = 7.5. The other: 5 ÷ 2 = 2.5. 7.5 − 2.5 = 5."
+              },
+              {
+                "option": "10",
+                "text": "That is the difference after 2 hours. A: 15 ÷ 2 = 7.5. The other: 5 ÷ 2 = 2.5. 7.5 − 2.5 = 5."
+              }
+            ],
+            "right": "5. A: 15 ÷ 2 = 7.5. The other: 5 ÷ 2 = 2.5. 7.5 − 2.5 = 5.",
+            "pic": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sy": 5,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      2,
+                      15
+                    ],
+                    [
+                      4,
+                      30
+                    ]
+                  ],
+                  "n": "A"
+                },
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      2,
+                      5
+                    ],
+                    [
+                      4,
+                      10
+                    ],
+                    [
+                      6,
+                      15
+                    ]
+                  ],
+                  "n": "B"
+                }
+              ],
+              "xl": "h",
+              "yl": "mi"
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "After how many hours is it 87 miles?",
+            "answer": "14.5",
+            "wrong": [
+              {
+                "option": "13.5",
+                "text": "In 13.5 hours, it is 81. In 1 hour, it is 6 ÷ 1 = 6. 87 ÷ 6 = 14.5."
+              },
+              {
+                "option": "15",
+                "text": "In 15 hours, it is 90. In 1 hour, it is 6 ÷ 1 = 6. 87 ÷ 6 = 14.5."
+              },
+              {
+                "option": "29",
+                "text": "That is twice the time. In 1 hour, it is 6 ÷ 1 = 6. 87 ÷ 6 = 14.5."
+              }
+            ],
+            "right": "14.5. In 1 hour, it is 6 ÷ 1 = 6. 87 ÷ 6 = 14.5.",
+            "pic": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sy": 6,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      6
+                    ],
+                    [
+                      2,
+                      12
+                    ],
+                    [
+                      3,
+                      18
+                    ],
+                    [
+                      4,
+                      24
+                    ],
+                    [
+                      5,
+                      30
+                    ],
+                    [
+                      6,
+                      36
+                    ]
+                  ]
+                }
+              ],
+              "xl": "h",
+              "yl": "mi"
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "How many hours earlier than B does A reach 375 miles?",
+            "answer": "7.5",
+            "wrong": [
+              {
+                "option": "7.4",
+                "text": "That is 0.1 too little. A: 375 ÷ 50 = 7.5. B: 375 ÷ 25 = 15. 15 − 7.5 = 7.5."
+              },
+              {
+                "option": "8.5",
+                "text": "Check the two times. A: 375 ÷ 50 = 7.5. B: 375 ÷ 25 = 15. 15 − 7.5 = 7.5."
+              },
+              {
+                "option": "15",
+                "text": "That is the time of B. A: 375 ÷ 50 = 7.5. B: 375 ÷ 25 = 15. 15 − 7.5 = 7.5."
+              }
+            ],
+            "right": "7.5. A: 375 ÷ 50 = 7.5. B: 375 ÷ 25 = 15. 15 − 7.5 = 7.5.",
+            "pic": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sy": 25,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      50
+                    ],
+                    [
+                      2,
+                      100
+                    ],
+                    [
+                      3,
+                      150
+                    ]
+                  ],
+                  "n": "A"
+                },
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      25
+                    ],
+                    [
+                      2,
+                      50
+                    ],
+                    [
+                      3,
+                      75
+                    ],
+                    [
+                      4,
+                      100
+                    ],
+                    [
+                      5,
+                      125
+                    ],
+                    [
+                      6,
+                      150
+                    ]
+                  ],
+                  "n": "B"
+                }
+              ],
+              "xl": "h",
+              "yl": "mi"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -254,10 +254,11 @@ export function pstrip(p: PStrip): string {
   if (low) s += put(x0, y + bh + 28, "0") + put(x0 + L, y + bh + 28, p.whole!) + (p.part === undefined ? "" : put(X, y + bh + 28, p.part));
   return card17(W, H, `A strip of ${p.n} equal parts, ${p.k} of them blue, from 0% to 100%, ${p.pct} at the end of the blue part${low ? `; the whole strip is ${p.whole}${p.part === undefined ? "" : `, the blue part ${p.part}`}` : ""}.`, s);
 }
-// A ratio table: a row for each quantity, its name first; "?" is a red question mark. `xy`: a table of two variables.
-export type RTab = { kind: "rtab"; heads: string[]; rows: (number | "?")[][]; xy?: true };
+// A ratio table: a row for each quantity, its name first; "?" is a red question mark. `xy`: a table of two variables. A cell is a
+// number or a text such as "3/4"; long texts make the columns wider.
+export type RTab = { kind: "rtab"; heads: string[]; rows: (number | string)[][]; xy?: true };
 export function rtab(p: RTab): string {
-  const FS = 23, hw = Math.max(...p.heads.map((t) => t.length)) * FS * 0.54 + 22, cw = 62, rh = 40, n = p.rows[0].length, W = hw + n * cw + 20, H = p.rows.length * rh + 20;
+  const FS = 23, hw = Math.max(...p.heads.map((t) => t.length)) * FS * 0.54 + 22, cw = Math.max(62, ...p.rows.flat().map((v) => String(v).length * 12 + 16)), rh = 40, n = p.rows[0].length, W = hw + n * cw + 20, H = p.rows.length * rh + 20;
   let s = "";
   p.rows.forEach((r, i) => {
     const y = 10 + i * rh;

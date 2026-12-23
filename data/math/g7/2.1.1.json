@@ -1,0 +1,293 @@
+{
+  "id": "g7-2.1.1",
+  "number": "2.1.1",
+  "name": "Unit rates",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "What is a unit rate?",
+      "text": "A unit rate tells how much belongs to 1: to 1 hour, 1 minute or 1 second. Divide by the time to get the amount for 1. Every rate has two unit rates, one for each direction. Minutes become parts of an hour by dividing by 60. When something is gained and lost at the same time, subtract the two unit rates."
+    },
+    {
+      "heading": "Example",
+      "text": "A machine packs 903 bags in 7 minutes. 903 ÷ 7 = 129, so the unit rate is **129 bags per minute**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "In 1 hour 45 minutes, a truck goes 112 kilometers. How many kilometers is that per hour?",
+          "answer": "64",
+          "wrong": [
+            {
+              "option": "32",
+              "text": "That is the distance in half an hour. 1 hour 45 minutes are 1.75 hours, and 112 ÷ 1.75 = 64."
+            },
+            {
+              "option": "56",
+              "text": "The time is 1.75 hours, not 2. 1 hour 45 minutes are 1.75 hours, and 112 ÷ 1.75 = 64."
+            },
+            {
+              "option": "60",
+              "text": "Check: 60 × 1.75 = 105. 1 hour 45 minutes are 1.75 hours, and 112 ÷ 1.75 = 64."
+            }
+          ],
+          "right": "64. 1 hour 45 minutes are 1.75 hours, and 112 ÷ 1.75 = 64."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A tap fills 100 liters in 32 seconds. Which two unit rates belong to this?",
+          "answer": "3.125 liters per second, 0.32 seconds per liter",
+          "wrong": [
+            {
+              "option": "3.125 liters per second, 3.125 seconds per liter",
+              "text": "The second rate turns the division around. 100 ÷ 32 = 3.125 and 32 ÷ 100 = 0.32."
+            },
+            {
+              "option": "0.32 liters per second, 0.32 seconds per liter",
+              "text": "For 1 second, divide the liters by the seconds. 100 ÷ 32 = 3.125 and 32 ÷ 100 = 0.32."
+            },
+            {
+              "option": "0.32 liters per second, 3.125 seconds per liter",
+              "text": "The two rates are switched. 100 ÷ 32 = 3.125 and 32 ÷ 100 = 0.32."
+            }
+          ],
+          "right": "3.125 liters per second, 0.32 seconds per liter. 100 ÷ 32 = 3.125 and 32 ÷ 100 = 0.32."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "At 9:00 a water gauge shows 732 liters. At 9:08 it shows 836. How many liters is that per minute?",
+          "answer": "13",
+          "wrong": [
+            {
+              "option": "6.5",
+              "text": "That is for half a minute. 836 − 732 = 104 liters in 8 minutes, and 104 ÷ 8 = 13."
+            },
+            {
+              "option": "104",
+              "text": "That is for 8 minutes. 836 − 732 = 104 liters in 8 minutes, and 104 ÷ 8 = 13."
+            },
+            {
+              "option": "104.5",
+              "text": "Subtract the 732 from before first. 836 − 732 = 104 liters in 8 minutes, and 104 ÷ 8 = 13."
+            }
+          ],
+          "right": "13. 836 − 732 = 104 liters in 8 minutes, and 104 ÷ 8 = 13."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A camera takes 20 pictures in 15 seconds. At this rate, how many pictures are there in 4.5 minutes?",
+          "answer": "360",
+          "wrong": [
+            {
+              "option": "80",
+              "text": "That is for 1 minute. A minute is 4 times as long: 20 × 4 = 80. For 4.5 minutes, 80 × 4.5 = 360."
+            },
+            {
+              "option": "90",
+              "text": "The 20 pictures are for 15 seconds, not for a minute. A minute is 4 times as long: 20 × 4 = 80. For 4.5 minutes, 80 × 4.5 = 360."
+            },
+            {
+              "option": "320",
+              "text": "The half minute is missing. A minute is 4 times as long: 20 × 4 = 80. For 4.5 minutes, 80 × 4.5 = 360."
+            }
+          ],
+          "right": "360. A minute is 4 times as long: 20 × 4 = 80. For 4.5 minutes, 80 × 4.5 = 360."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A machine fills 30 boxes in 5 minutes. Then it is repaired and needs 4 seconds less per box. How many boxes per minute does it fill now?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "That is the time for one box, in seconds. Before: 300 ÷ 30 = 10 seconds per box. Now: 10 − 4 = 6 seconds, and 60 ÷ 6 = 10."
+            },
+            {
+              "option": "50",
+              "text": "That is for 5 minutes. Before: 300 ÷ 30 = 10 seconds per box. Now: 10 − 4 = 6 seconds, and 60 ÷ 6 = 10."
+            },
+            {
+              "option": "11",
+              "text": "That is 1 too much. Before: 300 ÷ 30 = 10 seconds per box. Now: 10 − 4 = 6 seconds, and 60 ÷ 6 = 10."
+            }
+          ],
+          "right": "10. Before: 300 ÷ 30 = 10 seconds per box. Now: 10 − 4 = 6 seconds, and 60 ÷ 6 = 10."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A tap fills 144 liters in 8 minutes. A leak loses 45 liters in 10 minutes. How many minutes does it take until an empty tank holds 405 liters?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "25",
+              "text": "After 25 minutes there are 337.5 liters. Every minute 18 liters come in and 4.5 run out, so 18 − 4.5 = 13.5 stay. 405 ÷ 13.5 = 30."
+            },
+            {
+              "option": "28",
+              "text": "After 28 minutes there are 378 liters. Every minute 18 liters come in and 4.5 run out, so 18 − 4.5 = 13.5 stay. 405 ÷ 13.5 = 30."
+            },
+            {
+              "option": "18",
+              "text": "The leak takes water away, so subtract its rate. Every minute 18 liters come in and 4.5 run out, so 18 − 4.5 = 13.5 stay. 405 ÷ 13.5 = 30."
+            }
+          ],
+          "right": "30. Every minute 18 liters come in and 4.5 run out, so 18 − 4.5 = 13.5 stay. 405 ÷ 13.5 = 30."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "What is a unit rate?",
+        "text": "A unit rate tells how much belongs to 1: to 1 hour, 1 minute or 1 second. Divide by the time to get the amount for 1. Every rate has two unit rates, one for each direction. Minutes become parts of an hour by dividing by 60. When something is gained and lost at the same time, subtract the two unit rates."
+      },
+      {
+        "heading": "Example",
+        "text": "A machine packs 903 bags in 7 minutes. 903 ÷ 7 = 129, so the unit rate is **129 bags per minute**."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A train goes 187 miles in 2 hours 45 minutes. What is its unit rate in miles per hour?",
+            "answer": "68",
+            "wrong": [
+              {
+                "option": "64",
+                "text": "Check: 64 × 2.75 = 176. 2 hours 45 minutes are 2.75 hours, and 187 ÷ 2.75 = 68."
+              },
+              {
+                "option": "93.5",
+                "text": "The 45 minutes are missing. 2 hours 45 minutes are 2.75 hours, and 187 ÷ 2.75 = 68."
+              },
+              {
+                "option": "72",
+                "text": "Check: 72 × 2.75 = 198. 2 hours 45 minutes are 2.75 hours, and 187 ÷ 2.75 = 68."
+              }
+            ],
+            "right": "68. 2 hours 45 minutes are 2.75 hours, and 187 ÷ 2.75 = 68."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A robot walks 60 yards in 12 seconds. What are its two unit rates?",
+            "answer": "5 yards per second, 0.2 seconds per yard",
+            "wrong": [
+              {
+                "option": "0.2 yards per second, 0.2 seconds per yard",
+                "text": "For 1 second, divide the yards by the seconds. 60 ÷ 12 = 5 and 12 ÷ 60 = 0.2."
+              },
+              {
+                "option": "5 yards per second, 5 seconds per yard",
+                "text": "The second rate turns the division around. 60 ÷ 12 = 5 and 12 ÷ 60 = 0.2."
+              },
+              {
+                "option": "0.2 yards per second, 5 seconds per yard",
+                "text": "The two rates are switched. 60 ÷ 12 = 5 and 12 ÷ 60 = 0.2."
+              }
+            ],
+            "right": "5 yards per second, 0.2 seconds per yard. 60 ÷ 12 = 5 and 12 ÷ 60 = 0.2."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "At 8:00 a water gauge shows 430 gallons. At 8:06 it shows 592. How many gallons is that per minute?",
+            "answer": "27",
+            "wrong": [
+              {
+                "option": "54",
+                "text": "That is for 2 minutes. 592 − 430 = 162 gallons in 6 minutes, and 162 ÷ 6 = 27."
+              },
+              {
+                "option": "162",
+                "text": "That is for 6 minutes. 592 − 430 = 162 gallons in 6 minutes, and 162 ÷ 6 = 27."
+              },
+              {
+                "option": "28",
+                "text": "That is 1 too much. 592 − 430 = 162 gallons in 6 minutes, and 162 ÷ 6 = 27."
+              }
+            ],
+            "right": "27. 592 − 430 = 162 gallons in 6 minutes, and 162 ÷ 6 = 27."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A camera takes 24 pictures in 20 seconds. At this rate, how many pictures are there in 1.5 minutes?",
+            "answer": "108",
+            "wrong": [
+              {
+                "option": "72",
+                "text": "The half minute is missing. A minute is 3 times as long: 24 × 3 = 72. For 1.5 minutes, 72 × 1.5 = 108."
+              },
+              {
+                "option": "36",
+                "text": "The 24 pictures are for 20 seconds, not for a minute. A minute is 3 times as long: 24 × 3 = 72. For 1.5 minutes, 72 × 1.5 = 108."
+              },
+              {
+                "option": "98",
+                "text": "That is 10 too little. A minute is 3 times as long: 24 × 3 = 72. For 1.5 minutes, 72 × 1.5 = 108."
+              }
+            ],
+            "right": "108. A minute is 3 times as long: 24 × 3 = 72. For 1.5 minutes, 72 × 1.5 = 108."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A machine fills 96 jars in 8 minutes. A new one needs 1 second less per jar. How many jars per minute does the new one fill?",
+            "answer": "15",
+            "wrong": [
+              {
+                "option": "120",
+                "text": "That is for 8 minutes. Before: 480 ÷ 96 = 5 seconds per jar. Now: 5 − 1 = 4 seconds, and 60 ÷ 4 = 15."
+              },
+              {
+                "option": "16",
+                "text": "That is 1 too much. Before: 480 ÷ 96 = 5 seconds per jar. Now: 5 − 1 = 4 seconds, and 60 ÷ 4 = 15."
+              },
+              {
+                "option": "12",
+                "text": "That is before: 96 ÷ 8. Before: 480 ÷ 96 = 5 seconds per jar. Now: 5 − 1 = 4 seconds, and 60 ÷ 4 = 15."
+              }
+            ],
+            "right": "15. Before: 480 ÷ 96 = 5 seconds per jar. Now: 5 − 1 = 4 seconds, and 60 ÷ 4 = 15."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A tap fills 119 gallons in 7 minutes. A leak loses 28 gallons in 8 minutes. How many minutes does it take until an empty tank holds 324 gallons?",
+            "answer": "24",
+            "wrong": [
+              {
+                "option": "26",
+                "text": "After 26 minutes there are 351 gallons. Every minute 17 gallons come in and 3.5 run out, so 17 − 3.5 = 13.5 stay. 324 ÷ 13.5 = 24."
+              },
+              {
+                "option": "29",
+                "text": "After 29 minutes there are 391.5 gallons. Every minute 17 gallons come in and 3.5 run out, so 17 − 3.5 = 13.5 stay. 324 ÷ 13.5 = 24."
+              },
+              {
+                "option": "25",
+                "text": "That is 1 too much. Every minute 17 gallons come in and 3.5 run out, so 17 − 3.5 = 13.5 stay. 324 ÷ 13.5 = 24."
+              }
+            ],
+            "right": "24. Every minute 17 gallons come in and 3.5 run out, so 17 − 3.5 = 13.5 stay. 324 ÷ 13.5 = 24."
+          }
+        ]
+      }
+    ]
+  }
+}

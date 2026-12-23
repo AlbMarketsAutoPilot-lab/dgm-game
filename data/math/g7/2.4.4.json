@@ -1,0 +1,339 @@
+{
+  "id": "g7-2.4.4",
+  "number": "2.4.4",
+  "name": "Write equations for proportional relationships from tables",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "From a table to an equation",
+      "text": "If a table is proportional, its equation is y = kx. Find k = y ÷ x from one column and check it with another one. Then write the equation with the letters of the story: the amount that depends on the other one stands alone. With the equation you can find every other pair: multiply x by k, or divide y by k."
+    },
+    {
+      "heading": "Example",
+      "text": "h = 30 hours cost d = 1,890 dollars. 1,890 ÷ 30 = 63, so the equation is **d = 63h**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which equation belongs to this table?",
+          "answer": "y = 10.4x",
+          "wrong": [
+            {
+              "option": "y = 11.4x",
+              "text": "For x = 5, that gives 57. 20.8 ÷ 2 = 10.4, so y is always 10.4 times x."
+            },
+            {
+              "option": "y = x + 47",
+              "text": "That fits only x = 5. A proportional relationship multiplies. 20.8 ÷ 2 = 10.4, so y is always 10.4 times x."
+            },
+            {
+              "option": "y = 5/52 x",
+              "text": "That is x divided by y. k is y divided by x. 20.8 ÷ 2 = 10.4, so y is always 10.4 times x."
+            }
+          ],
+          "right": "y = 10.4x. 20.8 ÷ 2 = 10.4, so y is always 10.4 times x.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                2,
+                5,
+                7,
+                8
+              ],
+              [
+                20.8,
+                52,
+                72.8,
+                83.2
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which equation gives the dollars d for h hours?",
+          "answer": "d = 9.5h",
+          "wrong": [
+            {
+              "option": "h = 9.5d",
+              "text": "The two letters are switched: test it with 8 hours. 38 ÷ 4 = 9.5, so d is always 9.5 times h."
+            },
+            {
+              "option": "d = h + 68",
+              "text": "That fits only one column. The hours are multiplied. 38 ÷ 4 = 9.5, so d is always 9.5 times h."
+            },
+            {
+              "option": "d = 10.5h",
+              "text": "That is 1 too much for each of the hours. 38 ÷ 4 = 9.5, so d is always 9.5 times h."
+            }
+          ],
+          "right": "d = 9.5h. 38 ÷ 4 = 9.5, so d is always 9.5 times h.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "Hours",
+              "Dollars"
+            ],
+            "rows": [
+              [
+                4,
+                8,
+                15,
+                16
+              ],
+              [
+                38,
+                76,
+                142.5,
+                152
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The constant is a fraction. Which equation is it?",
+          "answer": "y = 2/5 x",
+          "wrong": [
+            {
+              "option": "y = x − 6",
+              "text": "That fits only x = 10. A proportional relationship multiplies. 4/10 = 2/5, so y is 2/5 of x."
+            },
+            {
+              "option": "y = 2 1/2 x",
+              "text": "That is x divided by y. k is y divided by x. 4/10 = 2/5, so y is 2/5 of x."
+            },
+            {
+              "option": "y = 1 2/5 x",
+              "text": "For x = 10, that gives 14. 4/10 = 2/5, so y is 2/5 of x."
+            }
+          ],
+          "right": "y = 2/5 x. 4/10 = 2/5, so y is 2/5 of x.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                10,
+                15,
+                30,
+                45
+              ],
+              [
+                4,
+                6,
+                12,
+                18
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which table belongs to y = 7x?",
+          "answer": "x: 2, 6, 11; y: 14, 42, 77",
+          "wrong": [
+            {
+              "option": "x: 14, 42, 77; y: 2, 6, 11",
+              "text": "The rows of x and y are switched. 2 × 7 = 14, and the other columns fit, too."
+            },
+            {
+              "option": "x: 2, 6, 11; y: 14, 42, 84",
+              "text": "For x = 11, y must be 77. 2 × 7 = 14, and the other columns fit, too."
+            },
+            {
+              "option": "x: 2, 6, 11; y: 14, 18, 23",
+              "text": "Only x = 2 fits. The others add the same number. 2 × 7 = 14, and the other columns fit, too."
+            }
+          ],
+          "right": "x: 2, 6, 11; y: 14, 42, 77. 2 × 7 = 14, and the other columns fit, too.",
+          "optionPics": {
+            "x: 2, 6, 11; y: 14, 42, 77": {
+              "kind": "rtab",
+              "heads": [
+                "x",
+                "y"
+              ],
+              "rows": [
+                [
+                  2,
+                  6,
+                  11
+                ],
+                [
+                  14,
+                  42,
+                  77
+                ]
+              ],
+              "xy": true
+            },
+            "x: 14, 42, 77; y: 2, 6, 11": {
+              "kind": "rtab",
+              "heads": [
+                "x",
+                "y"
+              ],
+              "rows": [
+                [
+                  14,
+                  42,
+                  77
+                ],
+                [
+                  2,
+                  6,
+                  11
+                ]
+              ],
+              "xy": true
+            },
+            "x: 2, 6, 11; y: 14, 42, 84": {
+              "kind": "rtab",
+              "heads": [
+                "x",
+                "y"
+              ],
+              "rows": [
+                [
+                  2,
+                  6,
+                  11
+                ],
+                [
+                  14,
+                  42,
+                  84
+                ]
+              ],
+              "xy": true
+            },
+            "x: 2, 6, 11; y: 14, 18, 23": {
+              "kind": "rtab",
+              "heads": [
+                "x",
+                "y"
+              ],
+              "rows": [
+                [
+                  2,
+                  6,
+                  11
+                ],
+                [
+                  14,
+                  18,
+                  23
+                ]
+              ],
+              "xy": true
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "x and y are fractions here. Which equation fits?",
+          "answer": "y = 1 1/5 x",
+          "wrong": [
+            {
+              "option": "y = 3/10 x",
+              "text": "Divide y by x, do not multiply. 3/5 ÷ 1/2 = 1 1/5."
+            },
+            {
+              "option": "y = 2 1/5 x",
+              "text": "That is x too much. 3/5 ÷ 1/2 = 1 1/5."
+            },
+            {
+              "option": "y = x + 1/10",
+              "text": "That fits only one column. A proportional relationship multiplies. 3/5 ÷ 1/2 = 1 1/5."
+            }
+          ],
+          "right": "y = 1 1/5 x. 3/5 ÷ 1/2 = 1 1/5.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                "1/2",
+                "1 3/4",
+                "2"
+              ],
+              [
+                "3/5",
+                "2 1/10",
+                "2 2/5"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The table goes on. Which x belongs to y = 120?",
+          "answer": "80",
+          "wrong": [
+            {
+              "option": "78",
+              "text": "Here x = 78 gives 117. 7.5 ÷ 5 = 1.5, so y = 1.5x. 120 ÷ 1.5 = 80."
+            },
+            {
+              "option": "70",
+              "text": "That is 10 too little. 7.5 ÷ 5 = 1.5, so y = 1.5x. 120 ÷ 1.5 = 80."
+            },
+            {
+              "option": "82",
+              "text": "Here x = 82 gives 123. 7.5 ÷ 5 = 1.5, so y = 1.5x. 120 ÷ 1.5 = 80."
+            }
+          ],
+          "right": "80. 7.5 ÷ 5 = 1.5, so y = 1.5x. 120 ÷ 1.5 = 80.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                5,
+                7,
+                9,
+                10
+              ],
+              [
+                7.5,
+                10.5,
+                13.5,
+                15
+              ]
+            ],
+            "xy": true
+          }
+        }
+      ]
+    }
+  ]
+}

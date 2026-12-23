@@ -228,7 +228,7 @@ export function checkT4(q0: Question, id: string): boolean | null {
   /** pairs of a table as values for its two letters */
   const rows = () => { if (pic?.kind !== "rtab") throw new Error("a table"); const [a, b] = pic.rows; return { x: pic.heads[0], y: pic.heads[1], xs: a, ys: b }; };
   if (ch === "4.9.1") {
-    const t = rows(), e = eqs.find((x) => letters(x).length === 2)!, ok = t.xs.map((x, j) => (x === "?" || t.ys[j] === "?" ? null : holds(e, { [t.x]: x, [t.y]: t.ys[j] as number })));
+    const t = rows(), e = eqs.find((x) => letters(x).length === 2)!, ok = t.xs.map((x, j) => (x === "?" || t.ys[j] === "?" ? null : holds(e, { [t.x]: x as number, [t.y]: t.ys[j] as number })));
     if (/wrong|does not fit/.test(s)) { expect(ok.filter((x) => !x).length).toBe(1); return val(t.ys[ok.indexOf(false)] as number); }
     expect(ok.filter((x) => x === null).length === 1 && ok.every((x) => x !== false), s).toBe(true); const j = ok.indexOf(null); return pred((o) => holds(e, { [t.x]: t.xs[j] === "?" ? num(o) : (t.xs[j] as number), [t.y]: t.ys[j] === "?" ? num(o) : (t.ys[j] as number) }));
   }

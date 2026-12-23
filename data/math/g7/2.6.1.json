@@ -1,0 +1,293 @@
+{
+  "id": "g7-2.6.1",
+  "number": "2.6.1",
+  "name": "Write and solve equations for proportional relationships",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Write it, then solve it",
+      "text": "Write the relationship as y = kx. Find k from the pair you know: k = y ÷ x. To find y, multiply x by k. To find x, divide y by k. Say what each letter stands for, so that you do not switch them. If something is used up, work with the amount that is gone."
+    },
+    {
+      "heading": "Example",
+      "text": "A press prints 1,850 pages in 50 minutes: k = 1,850 ÷ 50 = 37, so y = 37x. For 3,330 pages, x = 3,330 ÷ 37 = **90 minutes**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "7 kilograms of cheese cost $25.20. c is the cost of n kilograms in dollars. Which equation is right?",
+          "answer": "c = 3.60n",
+          "wrong": [
+            {
+              "option": "c = 4.60n",
+              "text": "Check: $25.20 ÷ 7 is less. $25.20 ÷ 7 = $3.60 for 1 kilogram."
+            },
+            {
+              "option": "n = 3.60c",
+              "text": "The two letters are switched. $25.20 ÷ 7 = $3.60 for 1 kilogram."
+            },
+            {
+              "option": "c = 25.20n",
+              "text": "The $25.20 are for 7 kilograms, not for 1. $25.20 ÷ 7 = $3.60 for 1 kilogram."
+            }
+          ],
+          "right": "c = 3.60n. $25.20 ÷ 7 = $3.60 for 1 kilogram."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The equation d = 79m gives the liters d of a pump for m minutes. For how many minutes is d = 711?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "8 × 79 = 632. 79m = 711, so m = 711 ÷ 79 = 9."
+            },
+            {
+              "option": "7",
+              "text": "That is 2 too little. 79m = 711, so m = 711 ÷ 79 = 9."
+            },
+            {
+              "option": "9.5",
+              "text": "9.5 × 79 = 750.5. 79m = 711, so m = 711 ÷ 79 = 9."
+            }
+          ],
+          "right": "9. 79m = 711, so m = 711 ÷ 79 = 9."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei earns $82 in 4 hours. The pay p is proportional to the hours h. Use an equation: for how many hours does Mei get $799.50?",
+          "answer": "39",
+          "wrong": [
+            {
+              "option": "9.75",
+              "text": "That is how many times 4 hours it is. k = $82 ÷ 4 = $20.50, so p = 20.50h. $799.50 ÷ $20.50 = 39."
+            },
+            {
+              "option": "37",
+              "text": "37 hours give $758.50. k = $82 ÷ 4 = $20.50, so p = 20.50h. $799.50 ÷ $20.50 = 39."
+            },
+            {
+              "option": "43",
+              "text": "That is 4 hours too many. k = $82 ÷ 4 = $20.50, so p = 20.50h. $799.50 ÷ $20.50 = 39."
+            }
+          ],
+          "right": "39. k = $82 ÷ 4 = $20.50, so p = 20.50h. $799.50 ÷ $20.50 = 39."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A river flows 3 1/3 kilometers in 1/2 hour. y = kx gives the kilometers y for x hours. What is k?",
+          "answer": "6 2/3",
+          "wrong": [
+            {
+              "option": "2/3",
+              "text": "The whole number 3 was left out. k is y divided by x: 3 1/3 ÷ 1/2 = 10/3 × 2 = 20/3 = 6 2/3."
+            },
+            {
+              "option": "7",
+              "text": "That is 1/3 too much. k is y divided by x: 3 1/3 ÷ 1/2 = 10/3 × 2 = 20/3 = 6 2/3."
+            },
+            {
+              "option": "3/5",
+              "text": "That turns both numbers around. k is y divided by x: 3 1/3 ÷ 1/2 = 10/3 × 2 = 20/3 = 6 2/3."
+            }
+          ],
+          "right": "6 2/3. k is y divided by x: 3 1/3 ÷ 1/2 = 10/3 × 2 = 20/3 = 6 2/3."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "n kilograms of carrots cost c = 6n dollars, and n kilograms of peppers cost c = 2.60n dollars. Ana buys 6.5 kilograms of carrots and pays the same for peppers. How many kilograms of peppers is that?",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "9.9",
+              "text": "Divide the cost by the second price, do not add and subtract. The carrots cost 6.5 × $6 = $39. 2.60n = 39, so n = 15."
+            },
+            {
+              "option": "6.5",
+              "text": "The two prices per weight are not equal. The carrots cost 6.5 × $6 = $39. 2.60n = 39, so n = 15."
+            },
+            {
+              "option": "14",
+              "text": "That is 1 too little. The carrots cost 6.5 × $6 = $39. 2.60n = 39, so n = 15."
+            }
+          ],
+          "right": "15. The carrots cost 6.5 × $6 = $39. 2.60n = 39, so n = 15."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A tank holds 490 liters. It loses 20 liters in 8 minutes, always at the same rate. For how many minutes has it been leaking when 400 liters are left?",
+          "answer": "36",
+          "wrong": [
+            {
+              "option": "28",
+              "text": "Then 420 liters are left. It has lost 490 − 400 = 90 liters. y = 2.5x gives the loss after x minutes, and 90 ÷ 2.5 = 36."
+            },
+            {
+              "option": "160",
+              "text": "Divide what is lost, not what is left. It has lost 490 − 400 = 90 liters. y = 2.5x gives the loss after x minutes, and 90 ÷ 2.5 = 36."
+            },
+            {
+              "option": "196",
+              "text": "Then the tank is empty. It has lost 490 − 400 = 90 liters. y = 2.5x gives the loss after x minutes, and 90 ÷ 2.5 = 36."
+            }
+          ],
+          "right": "36. It has lost 490 − 400 = 90 liters. y = 2.5x gives the loss after x minutes, and 90 ÷ 2.5 = 36."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Write it, then solve it",
+        "text": "Write the relationship as y = kx. Find k from the pair you know: k = y ÷ x. To find y, multiply x by k. To find x, divide y by k. Say what each letter stands for, so that you do not switch them. If something is used up, work with the amount that is gone."
+      },
+      {
+        "heading": "Example",
+        "text": "A press prints 1,850 pages in 50 minutes: k = 1,850 ÷ 50 = 37, so y = 37x. For 3,330 pages, x = 3,330 ÷ 37 = **90 minutes**."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "7 pounds of cashews cost $64.40. Which equation gives the cost c of n pounds, in dollars?",
+            "answer": "c = 9.20n",
+            "wrong": [
+              {
+                "option": "c = 64.40n",
+                "text": "The $64.40 are for 7 pounds, not for 1. $64.40 ÷ 7 = $9.20 for 1 pound."
+              },
+              {
+                "option": "n = 9.20c",
+                "text": "The two letters are switched. $64.40 ÷ 7 = $9.20 for 1 pound."
+              },
+              {
+                "option": "c = n + 57.40",
+                "text": "That fits only 7 pounds. The price multiplies. $64.40 ÷ 7 = $9.20 for 1 pound."
+              }
+            ],
+            "right": "c = 9.20n. $64.40 ÷ 7 = $9.20 for 1 pound."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "For a train, d = 60t: d are the miles, t the hours. After how many hours are there 540 miles?",
+            "answer": "9",
+            "wrong": [
+              {
+                "option": "8",
+                "text": "8 × 60 = 480. 60t = 540, so t = 540 ÷ 60 = 9."
+              },
+              {
+                "option": "7",
+                "text": "That is 2 too little. 60t = 540, so t = 540 ÷ 60 = 9."
+              },
+              {
+                "option": "18",
+                "text": "That is twice the time. 60t = 540, so t = 540 ÷ 60 = 9."
+              }
+            ],
+            "right": "9. 60t = 540, so t = 540 ÷ 60 = 9."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Tao earns $116 in 4 hours. The pay p is proportional to the hours h. Use an equation: for how many hours does Tao get $986?",
+            "answer": "34",
+            "wrong": [
+              {
+                "option": "38",
+                "text": "That is 4 hours too many. k = $116 ÷ 4 = $29, so p = 29h. $986 ÷ $29 = 34."
+              },
+              {
+                "option": "36",
+                "text": "36 hours give $1,044. k = $116 ÷ 4 = $29, so p = 29h. $986 ÷ $29 = 34."
+              },
+              {
+                "option": "246.5",
+                "text": "Divide by the pay for 1 hour, that is $29. k = $116 ÷ 4 = $29, so p = 29h. $986 ÷ $29 = 34."
+              }
+            ],
+            "right": "34. k = $116 ÷ 4 = $29, so p = 29h. $986 ÷ $29 = 34."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A hose gives 3/4 gallon in 1/2 minute. y = kx gives the gallons y for x minutes. What is k?",
+            "answer": "1 1/2",
+            "wrong": [
+              {
+                "option": "2/3",
+                "text": "That is minutes per gallon. k is y divided by x: 3/4 ÷ 1/2 = 3/4 × 2 = 6/4 = 1 1/2."
+              },
+              {
+                "option": "3/8",
+                "text": "That multiplies by 1/2, not by its reciprocal. k is y divided by x: 3/4 ÷ 1/2 = 3/4 × 2 = 6/4 = 1 1/2."
+              },
+              {
+                "option": "2 2/3",
+                "text": "That turns both numbers around. k is y divided by x: 3/4 ÷ 1/2 = 3/4 × 2 = 6/4 = 1 1/2."
+              }
+            ],
+            "right": "1 1/2. k is y divided by x: 3/4 ÷ 1/2 = 3/4 × 2 = 6/4 = 1 1/2."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "n pounds of carrots cost c = 6n dollars, and n pounds of peppers cost c = 4n dollars. Lea buys 11 pounds of carrots and pays the same for peppers. How many pounds of peppers is that?",
+            "answer": "16.5",
+            "wrong": [
+              {
+                "option": "13",
+                "text": "Divide the cost by the second price, do not add and subtract. The carrots cost 11 × $6 = $66. 4n = 66, so n = 16.5."
+              },
+              {
+                "option": "11",
+                "text": "The two prices per weight are not equal. The carrots cost 11 × $6 = $66. 4n = 66, so n = 16.5."
+              },
+              {
+                "option": "16.4",
+                "text": "That is 0.1 too little. The carrots cost 11 × $6 = $66. 4n = 66, so n = 16.5."
+              }
+            ],
+            "right": "16.5. The carrots cost 11 × $6 = $66. 4n = 66, so n = 16.5."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A tank holds 520 gallons. It loses 52 gallons in 8 minutes, always at the same rate. For how many minutes has it been leaking when 429 gallons are left?",
+            "answer": "14",
+            "wrong": [
+              {
+                "option": "66",
+                "text": "Divide what is lost, not what is left. It has lost 520 − 429 = 91 gallons. y = 6.5x gives the loss after x minutes, and 91 ÷ 6.5 = 14."
+              },
+              {
+                "option": "80",
+                "text": "Then the tank is empty. It has lost 520 − 429 = 91 gallons. y = 6.5x gives the loss after x minutes, and 91 ÷ 6.5 = 14."
+              },
+              {
+                "option": "22",
+                "text": "Then 377 gallons are left. It has lost 520 − 429 = 91 gallons. y = 6.5x gives the loss after x minutes, and 91 ÷ 6.5 = 14."
+              }
+            ],
+            "right": "14. It has lost 520 − 429 = 91 gallons. y = 6.5x gives the loss after x minutes, and 91 ÷ 6.5 = 14."
+          }
+        ]
+      }
+    ]
+  }
+}

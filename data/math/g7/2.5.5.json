@@ -1,0 +1,615 @@
+{
+  "id": "g7-2.5.5",
+  "number": "2.5.5",
+  "name": "Graph a proportional relationship: word problems",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "From a story to a graph",
+      "text": "First decide what goes across and what goes up. The line starts at (0, 0), because nothing in means nothing out. One more point is enough for the line: take the pair of the story. Then the line shows all the other pairs, too. The height above 1 is the unit rate, and a greater unit rate makes a steeper line."
+    },
+    {
+      "heading": "Example",
+      "text": "30 tickets cost $870. The line goes through (0, 0) and (30, 870). Above 1 it is at 870 ÷ 30 = 29: **$29 per ticket**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "2 bags weigh 3 kilograms. Which graph fits?",
+          "answer": "Graph through (0, 0), (2, 3), (4, 6)",
+          "wrong": [
+            {
+              "option": "Graph through (0, 0), (1, 6), (2, 12)",
+              "text": "This line goes through (1, 6). Look for (2, 3). The line goes through (0, 0) and (2, 3)."
+            },
+            {
+              "option": "Graph through (0, 0), (2, 9), (4, 18)",
+              "text": "This line goes through (2, 9). Look for (2, 3). The line goes through (0, 0) and (2, 3)."
+            },
+            {
+              "option": "Graph through (0, 3), (2, 6), (4, 9)",
+              "text": "For 0 bags there are 0 kilograms, so the line starts at 0. The line goes through (0, 0) and (2, 3)."
+            }
+          ],
+          "right": "Graph through (0, 0), (2, 3), (4, 6). The line goes through (0, 0) and (2, 3).",
+          "optionPics": {
+            "Graph through (0, 0), (2, 3), (4, 6)": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sy": 3,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      2,
+                      3
+                    ],
+                    [
+                      4,
+                      6
+                    ],
+                    [
+                      6,
+                      9
+                    ]
+                  ]
+                }
+              ],
+              "xl": "bags",
+              "yl": "kg"
+            },
+            "Graph through (0, 0), (1, 6), (2, 12)": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sy": 3,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      6
+                    ],
+                    [
+                      2,
+                      12
+                    ],
+                    [
+                      3,
+                      18
+                    ]
+                  ]
+                }
+              ],
+              "xl": "bags",
+              "yl": "kg"
+            },
+            "Graph through (0, 0), (2, 9), (4, 18)": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sy": 3,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      2,
+                      9
+                    ],
+                    [
+                      4,
+                      18
+                    ]
+                  ]
+                }
+              ],
+              "xl": "bags",
+              "yl": "kg"
+            },
+            "Graph through (0, 3), (2, 6), (4, 9)": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sy": 3,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      3
+                    ],
+                    [
+                      2,
+                      6
+                    ],
+                    [
+                      4,
+                      9
+                    ],
+                    [
+                      6,
+                      12
+                    ]
+                  ]
+                }
+              ],
+              "xl": "bags",
+              "yl": "kg"
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A tap fills 18 liters in 3 minutes. You graph the minutes across and the liters up. Which of these points do you plot?",
+          "answer": "(13, 78)",
+          "wrong": [
+            {
+              "option": "(13, 69)",
+              "text": "For 13 minutes, that is 9 liters too little. 18 × 13 ÷ 3 = 78."
+            },
+            {
+              "option": "(78, 13)",
+              "text": "The minutes go across, so they come first. 18 × 13 ÷ 3 = 78."
+            },
+            {
+              "option": "(13, 28)",
+              "text": "That adds the same number to both. 18 × 13 ÷ 3 = 78."
+            }
+          ],
+          "right": "(13, 78). 18 × 13 ÷ 3 = 78."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A tap fills 12.8 liters in 4 minutes. You graph it, with the minutes across. How high is the line above 1, in liters?",
+          "answer": "3.2",
+          "wrong": [
+            {
+              "option": "3.1",
+              "text": "That is 0.1 too little. The point above 1 shows the unit rate: 12.8 ÷ 4 = 3.2."
+            },
+            {
+              "option": "12.8",
+              "text": "That is above 4, not above 1. The point above 1 shows the unit rate: 12.8 ÷ 4 = 3.2."
+            },
+            {
+              "option": "6.4",
+              "text": "That is above 2. The point above 1 shows the unit rate: 12.8 ÷ 4 = 3.2."
+            }
+          ],
+          "right": "3.2. The point above 1 shows the unit rate: 12.8 ÷ 4 = 3.2."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A tap fills 12 liters in 2 minutes. Which mistake is here?",
+          "answer": "Nothing: it is right",
+          "wrong": [
+            {
+              "option": "It must be steeper",
+              "text": "Look where the line is above 2, and how it goes up. The line goes through (0, 0) and (2, 12)."
+            },
+            {
+              "option": "It must be less steep",
+              "text": "Look where the line is above 2, and how it goes up. The line goes through (0, 0) and (2, 12)."
+            },
+            {
+              "option": "It must start at (0, 0)",
+              "text": "The line does start at (0, 0). The line goes through (0, 0) and (2, 12)."
+            }
+          ],
+          "right": "Nothing: it is right. The line goes through (0, 0) and (2, 12).",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sx": 2,
+            "sy": 6,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    12
+                  ],
+                  [
+                    4,
+                    24
+                  ],
+                  [
+                    6,
+                    36
+                  ]
+                ]
+              }
+            ],
+            "xl": "min",
+            "yl": "L"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A robot goes 11 meters in 5 seconds. The graph shall go from 0 to 26 seconds. How many meters must the other axis reach?",
+          "answer": "57.2",
+          "wrong": [
+            {
+              "option": "46.2",
+              "text": "That is 11 meters too little. 11 ÷ 5 × 26 = 57.2."
+            },
+            {
+              "option": "32",
+              "text": "That adds the same number to both. 11 ÷ 5 × 26 = 57.2."
+            },
+            {
+              "option": "68.2",
+              "text": "That is 11 meters too much. 11 ÷ 5 × 26 = 57.2."
+            }
+          ],
+          "right": "57.2. 11 ÷ 5 × 26 = 57.2."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "You draw one line for each tap, with the minutes across. Which one is the steepest?",
+          "answer": "Tap B: 10 liters in 2 minutes",
+          "wrong": [
+            {
+              "option": "Tap A: 21 liters in 6 minutes",
+              "text": "Its line goes through (1, 3.5). Its line goes through (1, 5), higher than all the others."
+            },
+            {
+              "option": "Tap D: 45 liters in 10 minutes",
+              "text": "Its line goes through (1, 4.5). Its line goes through (1, 5), higher than all the others."
+            },
+            {
+              "option": "Tap C: 15 liters in 4 minutes",
+              "text": "Its line goes through (1, 3.75). Its line goes through (1, 5), higher than all the others."
+            }
+          ],
+          "right": "Tap B: 10 liters in 2 minutes. Its line goes through (1, 5), higher than all the others."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "From a story to a graph",
+        "text": "First decide what goes across and what goes up. The line starts at (0, 0), because nothing in means nothing out. One more point is enough for the line: take the pair of the story. Then the line shows all the other pairs, too. The height above 1 is the unit rate, and a greater unit rate makes a steeper line."
+      },
+      {
+        "heading": "Example",
+        "text": "30 tickets cost $870. The line goes through (0, 0) and (30, 870). Above 1 it is at 870 ÷ 30 = 29: **$29 per ticket**."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A robot goes 12 yards in 4 seconds. Which graph fits?",
+            "answer": "Graph through (0, 0), (4, 12), (8, 24)",
+            "wrong": [
+              {
+                "option": "Graph through (0, 0), (6, 8), (12, 16)",
+                "text": "This line goes through (6, 8). Look for (4, 12). The line goes through (0, 0) and (4, 12)."
+              },
+              {
+                "option": "Graph through (0, 0), (4, 4), (8, 8)",
+                "text": "This line goes through (4, 4). Look for (4, 12). The line goes through (0, 0) and (4, 12)."
+              },
+              {
+                "option": "Graph through (0, 0), (2, 4), (4, 8)",
+                "text": "This line goes through (2, 4). Look for (4, 12). The line goes through (0, 0) and (4, 12)."
+              }
+            ],
+            "right": "Graph through (0, 0), (4, 12), (8, 24). The line goes through (0, 0) and (4, 12).",
+            "optionPics": {
+              "Graph through (0, 0), (4, 12), (8, 24)": {
+                "kind": "plane",
+                "x": 6,
+                "y": 6,
+                "sx": 2,
+                "sy": 4,
+                "lns": [
+                  {
+                    "p": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        4,
+                        12
+                      ],
+                      [
+                        8,
+                        24
+                      ]
+                    ]
+                  }
+                ],
+                "xl": "s",
+                "yl": "yd"
+              },
+              "Graph through (0, 0), (6, 8), (12, 16)": {
+                "kind": "plane",
+                "x": 6,
+                "y": 6,
+                "sx": 2,
+                "sy": 4,
+                "lns": [
+                  {
+                    "p": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        6,
+                        8
+                      ],
+                      [
+                        12,
+                        16
+                      ]
+                    ]
+                  }
+                ],
+                "xl": "s",
+                "yl": "yd"
+              },
+              "Graph through (0, 0), (4, 4), (8, 8)": {
+                "kind": "plane",
+                "x": 6,
+                "y": 6,
+                "sx": 2,
+                "sy": 4,
+                "lns": [
+                  {
+                    "p": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        4,
+                        4
+                      ],
+                      [
+                        8,
+                        8
+                      ],
+                      [
+                        12,
+                        12
+                      ]
+                    ]
+                  }
+                ],
+                "xl": "s",
+                "yl": "yd"
+              },
+              "Graph through (0, 0), (2, 4), (4, 8)": {
+                "kind": "plane",
+                "x": 6,
+                "y": 6,
+                "sx": 2,
+                "sy": 4,
+                "lns": [
+                  {
+                    "p": [
+                      [
+                        0,
+                        0
+                      ],
+                      [
+                        2,
+                        4
+                      ],
+                      [
+                        4,
+                        8
+                      ],
+                      [
+                        6,
+                        12
+                      ],
+                      [
+                        8,
+                        16
+                      ],
+                      [
+                        10,
+                        20
+                      ],
+                      [
+                        12,
+                        24
+                      ]
+                    ]
+                  }
+                ],
+                "xl": "s",
+                "yl": "yd"
+              }
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A robot goes 6 yards in 2 seconds. You graph the seconds across and the yards up. Which point is on the line?",
+            "answer": "(5, 15)",
+            "wrong": [
+              {
+                "option": "(5, 9)",
+                "text": "That adds the same number to both. 6 × 5 ÷ 2 = 15."
+              },
+              {
+                "option": "(5, 17)",
+                "text": "For 5 seconds, that is 2 yards too much. 6 × 5 ÷ 2 = 15."
+              },
+              {
+                "option": "(15, 5)",
+                "text": "The seconds go across, so they come first. 6 × 5 ÷ 2 = 15."
+              }
+            ],
+            "right": "(5, 15). 6 × 5 ÷ 2 = 15."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A tap fills 54 gallons in 10 minutes. You graph it, with the minutes across. How high is the line above 1, in gallons?",
+            "answer": "5.4",
+            "wrong": [
+              {
+                "option": "6.4",
+                "text": "10 × 6.4 = 64. The point above 1 shows the unit rate: 54 ÷ 10 = 5.4."
+              },
+              {
+                "option": "10.8",
+                "text": "That is above 2. The point above 1 shows the unit rate: 54 ÷ 10 = 5.4."
+              },
+              {
+                "option": "54",
+                "text": "That is above 10, not above 1. The point above 1 shows the unit rate: 54 ÷ 10 = 5.4."
+              }
+            ],
+            "right": "5.4. The point above 1 shows the unit rate: 54 ÷ 10 = 5.4."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A tap fills 7 gallons in 2 minutes. Which mistake is here?",
+            "answer": "Nothing: it is right",
+            "wrong": [
+              {
+                "option": "It must be less steep",
+                "text": "Look where the line is above 2, and how it goes up. The line goes through (0, 0) and (2, 7)."
+              },
+              {
+                "option": "It must be steeper",
+                "text": "Look where the line is above 2, and how it goes up. The line goes through (0, 0) and (2, 7)."
+              },
+              {
+                "option": "It must start at (0, 0)",
+                "text": "The line does start at (0, 0). The line goes through (0, 0) and (2, 7)."
+              }
+            ],
+            "right": "Nothing: it is right. The line goes through (0, 0) and (2, 7).",
+            "pic": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sx": 2,
+              "sy": 7,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      2,
+                      7
+                    ],
+                    [
+                      4,
+                      14
+                    ],
+                    [
+                      6,
+                      21
+                    ],
+                    [
+                      8,
+                      28
+                    ],
+                    [
+                      10,
+                      35
+                    ],
+                    [
+                      12,
+                      42
+                    ]
+                  ]
+                }
+              ],
+              "xl": "min",
+              "yl": "gal"
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A robot goes 19 yards in 6 seconds. The graph shall go from 0 to 21 seconds. How many yards must the other axis reach?",
+            "answer": "66.5",
+            "wrong": [
+              {
+                "option": "34",
+                "text": "That adds the same number to both. 19 ÷ 6 × 21 = 66.5."
+              },
+              {
+                "option": "47.5",
+                "text": "That is 19 yards too little. 19 ÷ 6 × 21 = 66.5."
+              },
+              {
+                "option": "85.5",
+                "text": "That is 19 yards too much. 19 ÷ 6 × 21 = 66.5."
+              }
+            ],
+            "right": "66.5. 19 ÷ 6 × 21 = 66.5."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Four robots are graphed, the seconds across. Which line is the least steep?",
+            "answer": "Robot C: 26 yards in 8 seconds",
+            "wrong": [
+              {
+                "option": "Robot B: 21 yards in 5 seconds",
+                "text": "Its line goes through (1, 4.2). Its line goes through (1, 3.25), lower than all the others."
+              },
+              {
+                "option": "Robot D: 10 yards in 2 seconds",
+                "text": "Its line goes through (1, 5). Its line goes through (1, 3.25), lower than all the others."
+              },
+              {
+                "option": "Robot A: 14 yards in 4 seconds",
+                "text": "Its line goes through (1, 3.5). Its line goes through (1, 3.25), lower than all the others."
+              }
+            ],
+            "right": "Robot C: 26 yards in 8 seconds. Its line goes through (1, 3.25), lower than all the others."
+          }
+        ]
+      }
+    ]
+  }
+}

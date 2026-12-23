@@ -7,5 +7,6 @@
 // numbers. One file per Topic: src/math/g7/tNN.ts; what several Topics use is in g7/shared.ts.
 import type { GkChapter } from "./gk";
 import { CHAPTERS as T1 } from "./g7/t01";
+import { CHAPTERS as T2 } from "./g7/t02";
 
-export const G7: GkChapter[] = [...T1];
+export const G7: GkChapter[] = [...T1, ...T2];

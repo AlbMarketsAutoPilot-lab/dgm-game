@@ -1830,7 +1830,13 @@
   Algebra 1 both open from the start (`adult`), and games offer them the next 2 chapters of each (`offerFor`), with the
   grade on each chapter card; the Records page shows "Grade 8 and Algebra 1" under their nickname (`gradeLine`). Until these
   grades have chapters, 13 and older get the sample lesson, and every chapter up to Grade 7 is open to them on the Quizzes page.
-- **Next:** Grade 7 Topic 2, in a new session (medium effort), from its card `docs/prompts/MathMode_M9_G7.md`, which ends with the
+- **Grade 7 Topic 2 "Analyze and Use Proportional Relationships" (M9, 23 Dec 2026), 19 chapters, 2.1.1 to 2.6.1**
+  `src/math/g7/t02.ts`, 114 question makers (Common Core 7.RP.A.1 to A.3): unit rates and unit prices, also with fractions, rates to
+  compare, equivalent ratios, proportions to test and to solve, the constant of proportionality from equations, tables and graphs,
+  equations from tables, graphs and stories, what a point such as (1, k) means. `test/g7/check02.ts` works out every answer
+  again. **Metric and US:** 2.1.1 to 2.2.1, 2.3.3, 2.3.4, 2.5.4, 2.5.5 and 2.6.1. Pictures: no new kind; `rtab` cells can now hold text such
+  as "3/4" (`src/render/art-vol.ts`), `plane` for the graphs, both also as answers; seen at 390x844, 360x640 and 844x390.
+- **Next:** Grade 7 Topic 3, in a new session (medium effort), from its card `docs/prompts/MathMode_M9_G7.md`, which ends with the
   prompts to paste.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.
