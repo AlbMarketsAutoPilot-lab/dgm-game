@@ -99,7 +99,9 @@
   ever served chapters out of their order.**
 - **Choosing:** each quiz first shows **4 chapters**: the next 4 not yet done, in course order. A chapter done in a game
   is never offered again in games (it can be practiced from the Records). Example, first quiz: 1.1.1–1.1.4; after doing
-  1.1.2 the next quiz offers 1.1.1, 1.1.3, 1.1.4 and 1.2.1.
+  1.1.2 the next quiz offers 1.1.1, 1.1.3, 1.1.4 and 1.2.1. **14 and older** (owner, 23 Dec 2026): the next 2 of Grade 8
+  and the next 2 of Algebra 1; when one has fewer than 2 left, the other fills up the 4. Their chapter cards also name the grade
+  ("Grade 8 · Lesson 1.1 · …"), as both grades have a 1.1.1.
 - **A chapter has 6 questions:** 2 easy (1 point each), 2 medium (3 points each), 2 hard (6 points each); 20 points in
   all. The person picks them in any order. Each has **4 answer buttons**.
 - **Introduction** before the questions: the concept in brief and an example (useful to parents who forgot).
@@ -277,8 +279,8 @@ rule off for screenshots, `?long` / `?long=2` put in a long TEST ONLY question).
 - **After deactivating,** screen A is never shown again (it would irritate players). Mr. Lin invites only in the game:
   tapping "Use Bonus card" makes him say it works only with Math mode active and invite to activate; refused → roll for
   a 6.
-- Screen A, B (age), C (nickname), D (welcome), E (nickname each game): texts as approved; ages 14–17 start like
-  grown-ups (Grades 6–8, then Algebra 1).
+- Screen A, B (age), C (nickname), D (welcome), E (nickname each game): texts as approved; ages 14–17 are like
+  grown-ups (Grade 8 and Algebra 1, both open from the start; owner, 23 Dec 2026).
 - **Screen A (approved, word for word):** asked once on the device, after "How to play" and before the start screen,
   in Mr. Lin's panel with the Bonus card picture. Title "Math mode"; "Before the journey begins, traveler: would you
   like to activate Math mode in the game? A short math quiz gives you the chance of bonuses in the game: to use and
@@ -417,11 +419,13 @@ Quizzes, a game within the game.
 - **One store for the game and Math Quizzes:** a nickname made in either is the same nickname; a chapter done in Math
   Quizzes is done in games too (games offer the next chapters, never it again). Making a nickname in Math Quizzes does not
   switch Math mode on in the game (the game still invites at "Use Bonus card").
-- **The age chooses the grade** (owner: grades are American, so people never pick one): 5 = Kindergarten … 13 = Grade 8;
-  14 and older start at Grade 6. A nickname's grade is the first grade of its course not all done (or with no chapters
+- **The age chooses the grade** (owner: grades are American, so people never pick one): 5 = Kindergarten … 13 = Grade 8.
+  From there everyone goes up grade by grade, so every age can reach Algebra 1. **14 and older** (14 to 100; owner, 23 Dec
+  2026) follow no school grade: Grade 8 and Algebra 1 are both open from the start, and the Records page shows
+  "Grade 8 and Algebra 1" under their nickname. A nickname's grade is the first grade of its course not all done (or with no chapters
   yet); games serve that grade's chapters and never go back.
 - **Open chapters (Quizzes page):** the next 4 chapters not done of the nickname's course (the same ones games offer),
-  every chapter already done (to improve it), and every chapter of a grade below the one the age starts at. Every other
+  every chapter already done (to improve it), and every chapter of a grade below the one the age starts at; for 14 and older, every chapter. Every other
   chapter is locked.
 - **Every finished quiz counts** (points, lanterns, Gifts). **A chapter keeps its best result** (owner): a retry can raise
   it up to 20 points, never add more; a tie keeps the earlier one. A quiz stopped before its 6th answer keeps nothing.

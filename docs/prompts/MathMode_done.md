@@ -1809,8 +1809,102 @@
   about 35 minutes: `MATH_ALL=1` for Kindergarten to Grade 4, one file each, and for the other files; Grade 5 by `G5_TOPIC` 1 to
   17, Grade 6 by `G6_TOPIC` 1 to 7, and Topic 8 by its own long check just before. Browser checks: 35 of 35 passed, with no change.
   Merged to main at the owner's request.
-- **Next:** Grade 7 Topic 1, in a new session (high effort; medium for the later Topics), from its card
-  `docs/prompts/MathMode_M9_G7.md`, which ends with the prompts to paste.
+- **Grade 7 set up, and Grade 7 Topic 1 "Integers and Rational Numbers" (M9, 23 Dec 2026), 39 chapters, 1.1.1 to 1.10.4**
+  (owner's list, 10 lessons; the "Also consider" items are chapters; none created). Set-up as for Grade 6: `src/math/g7.ts` (`G7`),
+  `src/math/g7/shared.ts`, `g7` in `CODE` of `src/math/course.ts`, Grade 7 in `data/math/course.json`, make-gk, `tools/math/dev/all.ts`,
+  the probe's number limit, `test/math-place.test.ts` (it reads negative integers for Grade 7), the count line in
+  `test/math-quiz.test.ts`, and `test/math-g7.test.ts` (`G7_TOPIC`, `G7_RUNS`, `RULES_LOG`; no repeats of Grades 6 and 5) with
+  `checkT1` in `test/g7/check01.ts`. `makers` of Grade 6 now takes the chapter maker `C`, so the switch between Metric and US stays in one
+  file. **New in Grade 7's shared file:** numbers with a sign as exact fractions (`R`), written as integer, decimal, fraction or dollars
+  (`sg`, `pn`: a negative number after an operation in parentheses; `xp`, `val`); `sq`, a question answered by such a number, with the sign
+  slip always among the mistakes and the right number equally often in each of the 4 places; the slips (`aS sS mS qS`) and the
+  worked rules (`aW sW mW qW`) of + − × ÷. `src/math/g7/t01.ts`, 234 question makers, most with two sentence forms (Common Core
+  7.NS.A.1 to A.3): opposites and charges that make 0, distances as |a − b|, + − × ÷ of integers, decimals, fractions and mixed numbers
+  with signs, missing numbers and missing signs, rules for signs with letters, terminating and repeating decimals and numbers that are not
+  rational, a finished calculation to judge, complex fractions, and word problems with several steps. **Metric and US:** 1.1.2, 1.4.3
+  and 1.10.1 to 1.10.4. Pictures: `iline` can carry arrows (`jp`: sums, differences and equal jumps; a turn goes one row
+  higher); seen at 390x844, 360x640 and 844x390. Repaired on the way: a minus sign alone at the end of a line before "(" or "|"
+  (`src/ui/quiz.ts`, for every grade), too few right numbers in the greatest place, results of introductions that were also answers.
+  Who is offered Grade 7 (`courseFor`, `test/math-play.test.ts`): players of 12, from 1.1.1. **Ages** (owner,
+  23 Dec 2026): 13 starts with Grade 8 and goes up like every age; 14 and older (before: from Grade 6) have Grade 8 and
+  Algebra 1 both open from the start (`adult`), and games offer them the next 2 chapters of each (`offerFor`), with the
+  grade on each chapter card; the Records page shows "Grade 8 and Algebra 1" under their nickname (`gradeLine`). Until these
+  grades have chapters, 13 and older get the sample lesson, and every chapter up to Grade 7 is open to them on the Quizzes page.
+- **Grade 7 Topic 2 "Analyze and Use Proportional Relationships" (M9, 23 Dec 2026), 19 chapters, 2.1.1 to 2.6.1**
+  `src/math/g7/t02.ts`, 114 question makers (Common Core 7.RP.A.1 to A.3): unit rates and unit prices, also with fractions, rates to
+  compare, equivalent ratios, proportions to test and to solve, the constant of proportionality from equations, tables and graphs,
+  equations from tables, graphs and stories, what a point such as (1, k) means. `test/g7/check02.ts` works out every answer
+  again. **Metric and US:** 2.1.1 to 2.2.1, 2.3.3, 2.3.4, 2.5.4, 2.5.5 and 2.6.1. Pictures: no new kind; `rtab` cells can now hold text such
+  as "3/4" (`src/render/art-vol.ts`), `plane` for the graphs, both also as answers; seen at 390x844, 360x640 and 844x390.
+- **Grade 7 Topic 3 "Analyze and Solve Percent Problems" (M9, 23 Dec 2026), 18 chapters, 3.1.1 to 3.6.1** (owner's list, 6
+  lessons; the "Also consider" items are chapters; none created). `src/math/g7/t03.ts`, 109 question makers (Common Core 7.RP.A.3,
+  7.EE.A.2, 7.EE.B.3): percents such as 6 1/4% and 0.6%, percents of two groups together, percent equations and proportions with x in
+  every place, coupons compared, estimates also of the percent and of the whole, tips, tax, commission above a limit, percent of
+  change (also twice, and back again), percent error, amounts before a change, markup and then markdown, one discount for two,
+  original prices behind a tax, simple interest with the rate, the time or the first amount unknown. `test/g7/check03.ts` works out
+  every answer again; an estimate must be near the exact value and every other option clearly farther. **Metric and US:** 3.4.3;
+  the other stories use money and counted things. Pictures: no new kind, `pstrip` and `tdia` in 3.1.3. The small helpers of
+  `t02.ts` (`nd`, `nm`, `pickQ`, `retry`, `names`, `some`, `at`, `Q6`) are exported now.
+- **Grade 7 Topic 4 "Generate Equivalent Expressions" (M9, 23 Dec 2026), 17 chapters, 4.1.1 to 4.8.1** (owner's list, 8
+  lessons; the "Also consider" items are chapters; none created). `src/math/g7/t04.ts`, 103 question makers (Common Core 7.EE.A.1,
+  7.EE.A.2): values for negative letters, also with two letters and backwards; expressions for stories with fixed amounts, percents and
+  balances below 0; equivalent or not, and why one equal value is not enough; the properties with negative numbers, and what is not a
+  property; algebra tiles with zero pairs; like terms with decimals and fractions; negative, decimal and fraction factors, expanded and
+  factored out; which expressions are factors; sums and differences, also with a missing expression; two ways to write one amount
+  (p + 0.08p = 1.08p). A linear expression is a list of terms there (`cmb`, `mulT`, `prod`), and `eqv` leaves out every wrong option
+  that is equivalent to the answer. `test/g7/check04.ts` has its own reader of expressions and works out every answer and every "=" of
+  a correction again. No measurement units. Pictures: no new kind; `xbar` shows algebra tiles (red "−x" and "−1"), `amod` takes signs,
+  decimals and fractions; seen at 390x844, 360x640 and 844x390. Repaired on the way: near numbers used as wrong options where they
+  could also be right (`pickN` takes real mistakes only), and common factors that Grade 6 asks with the same numbers.
+- **Grade 7 Topic 5 "Solve Problems Using Equations and Inequalities" (M9, 23 Dec 2026), 22 chapters, 5.1.1 to 5.7.2** (owner's
+  list, 7 lessons; the "Also consider" items are chapters; none created). `src/math/g7/t05.ts`, about 140 question makers (Common Core
+  7.EE.B.3, 7.EE.B.4a, 7.EE.B.4b): two-step equations px + q = r and p(x + q) = r with numbers with a sign, decimals and fractions,
+  from stories (14 kinds, also below 0) and from words, with algebra tiles, with a gap or a mistake in the steps; inequalities with one,
+  two and more steps, where a negative factor turns the sign around; their graphs, also halves, thirds and quarters; stories with "at
+  least" and "at most", rounded up or down. The letter stays on one side (both sides: Grade 8). An equation or inequality is built from
+  its solution (`line`, `quo`, `par`, `pdq`, `like`, `mult`), so text, slips and correction come from the same numbers; `iQ`, `gQ`,
+  `pQ`, `eQ`, `nQ`, `intQ`, `wQ` and `gapQ` turn each into a question; `solve` reads a text back and leaves out every wrong equation with
+  the right solution. `test/g7/check05.ts` solves every equation and inequality on its own, reads stories, words, tiles and graphs, and
+  checks each line of a correction to have the same solutions. No measurement units. Pictures: no new kind (`xbar` with the rows "Left"
+  and "Right", `ray`); seen at 390x844, 360x640 and 844x390. Repaired on the way: a missing divisor that could be 0, sign slips that were
+  no integers (numbers now chosen so that they are), reciprocals written as mixed numbers, and picture questions of 3 lines.
+- **Grade 7 Topic 6 "Use Sampling to Draw Inferences About Populations" (M9, 23 Dec 2026), 9 chapters, 6.1.1 to 6.4.1** (owner's
+  list, 4 lessons; the "Also consider" item is chapter 6.2.5; none created). `src/math/g7/t06.ts`, 58 question makers (Common Core
+  7.SP.A.1, 7.SP.A.2, 7.SP.B.3, 7.SP.B.4): population and sample, what a sample can say for sure; random, representative and biased
+  samples, and to which side a biased one leads; estimates from a sample, a table and several samples, also of different sizes; measures
+  read from bars, dot plots and tables, with a missing bar; box plots as samples of a population; animals marked and caught again; two
+  populations compared by center and spread, the difference measured in interquartile ranges and in mean absolute deviations (MAD). The
+  measures and box plots of Grade 6 Topic 8 are used again (exported at the end of `g6/t08.ts`). `test/g7/check06.ts` works every answer
+  out on its own; plans for samples are judged by whom they ask. **Metric and US:** 6.2.3, 6.3.1 and 6.4.1. Pictures: no new kind;
+  `dplot` has `two`, a second plot B under A over the same numbers; seen at 390x844, 360x640 and 844x390. Repaired on the way: a
+  condition that could never be met (it hung 6.3.1), double dot plots too small on a phone held sideways, a sentence of Grade 6.
+- **Grade 7 Topic 7 "Probability" (M9, 23 Dec 2026), 11 chapters, 7.1.1 to 7.7.1** (owner's list, 7 lessons; the "Also consider"
+  item is chapter 7.4.2; none created). `src/math/g7/t07.ts`, 71 question makers (Common Core 7.SP.C.5 to 7.SP.C.8; no lower grade
+  asks probability): a probability from 0 to 1, likely and unlikely, the event that does not happen; simple events with bags,
+  spinners, cards and letters, with unknown counts; predictions for many tries, prizes and money; experimental against theoretical
+  probability, two series put together; models and tables from data, which spinner gave the results, is a number cube fair; sample
+  spaces, equally likely or not; outcomes of compound events counted by multiplying, with and without repeats; trees, tables of sums
+  and products, two number cubes; probabilities with both orders and "at least once"; simulations with coins, cubes, spinners, cards
+  and random digits. `test/g7/check07.ts` lists the outcomes one by one and judges a simulation by its own numbers. **Metric and
+  US:** none, as no chapter has a measurement unit. **Pictures:** `spin` (one or two spinners, `sm` as an answer), `otree` (tree
+  diagram) and `ogrid` (table of sums or products) in the new `src/render/art-prob.ts`; seen at 390x844, 360x640 and 844x390.
+  Repaired on the way: numbers on spinners too small, a probability model too wide for a phone (now a column).
+- **Grade 7 Topic 8 "Solve Problems Involving Geometry" (M9, 23 Dec 2026), 19 chapters, 8.1.1 to 8.9.3** (owner's list, 9
+  lessons; the "Also consider" item is chapter 8.6.4; none created). `src/math/g7/t08.ts` (Common Core 7.G.A.1 to 7.G.B.6): scale
+  drawings both ways, a second drawing, areas and scale factors; figures from conditions (one, many or none), parallelograms on a
+  grid; which three lengths make a triangle, how long the third side can be; complementary, supplementary, vertical and adjacent
+  angles, their measures and equations with x; parts of a circle, circumference and area with 3.14, 22/7 or an exact π, rings, half
+  and quarter circles, area from the circumference; cross sections; figures with triangles; surface area and volume of prisms and
+  pyramids, water, holes, roofs and open boxes. `test/g7/check08.ts` measures figures and angles from the pictures and solves the
+  equations again. **Metric and US:** the 12 chapters with a unit have both. **Pictures:** `circ`, `parts`, `rays` and `slice` in the new
+  `src/render/art-round.ts`; seen at 390x844, 360x640 and 844x390. Repaired on the way: right angles that were not marked, letters
+  and lengths inside a circle too close together, rounded sums written as exact.
+- **Grade 7 end-of-grade checks (owner, 23 Dec 2026: Topic 8 was the last one):** Grade 7 is complete (Topics 1-8, 154 chapters).
+  Unit tests on every chapter of every grade passed, rules log empty. They ran in 37 parts, 4 at a time, in 49 minutes:
+  `MATH_ALL=1` for Kindergarten to Grade 4, Grades 5, 6 and 7 by Topic; Grade 7 Topic 8 by its own long check and the other files by
+  the full suite just before. Browser checks: 35 of 35 passed, with no change. Merged to main at the owner's request.
+- **Next:** Grade 8 Topic 1, in a new session (high effort), from its card `docs/prompts/MathMode_M9_G8.md`, which ends with the
+  prompts to paste.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

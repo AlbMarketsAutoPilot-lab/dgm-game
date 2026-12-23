@@ -1,0 +1,149 @@
+{
+  "id": "g7-1.2.2",
+  "number": "1.2.2",
+  "name": "Identify rational numbers",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Can it be a fraction?",
+      "text": "A rational number can be written as a fraction of two integers. Integers are rational, and so are all decimals that end: read the digits as tenths or hundredths. A decimal that goes on forever is rational only if the same group of digits repeats. You get it when you divide the numerator by the denominator. Decimals that never end and never repeat, such as π, are not rational. A fraction repeats if its denominator, in simplest form, has a prime factor other than 2 and 5."
+    },
+    {
+      "heading": "Example",
+      "text": "8/27 = 0.296296…: the digits 296 repeat, and 27 has the prime factor 3. But 0.90900900090000… has no group that repeats, so it is **not rational**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which of these numbers is rational?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "−2.212112111…",
+              "text": "Its digits never end, and no group of digits repeats again and again. It is an integer, and it is 8/1."
+            },
+            {
+              "option": "−2.696996999…",
+              "text": "Its digits never end, and no group of digits repeats again and again. It is an integer, and it is 8/1."
+            },
+            {
+              "option": "π",
+              "text": "The decimal of π never ends and never repeats. It is an integer, and it is 8/1."
+            }
+          ],
+          "right": "8. It is an integer, and it is 8/1."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which of these numbers can NOT be written as a fraction of two integers?",
+          "answer": "5.919119111…",
+          "wrong": [
+            {
+              "option": "5.06",
+              "text": "It ends, and it is 506/100. Its digits never end, and no group of digits repeats again and again."
+            },
+            {
+              "option": "0.4848…",
+              "text": "It repeats 48, and it is 16/33. Its digits never end, and no group of digits repeats again and again."
+            },
+            {
+              "option": "−4",
+              "text": "It is an integer, and it is −4/1. Its digits never end, and no group of digits repeats again and again."
+            }
+          ],
+          "right": "5.919119111…. Its digits never end, and no group of digits repeats again and again."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Write −8.2 as a fraction of two integers.",
+          "answer": "−41/5",
+          "wrong": [
+            {
+              "option": "41/5",
+              "text": "The number is right, but its sign is wrong. −8.2 = −82/10 = −41/5."
+            },
+            {
+              "option": "−41/50",
+              "text": "The digit after the point stands for tenths, not hundredths. −8.2 = −82/10 = −41/5."
+            },
+            {
+              "option": "−4/1",
+              "text": "8.2 means 82 tenths. Its digits are not the numerator and the denominator. −8.2 = −82/10 = −41/5."
+            }
+          ],
+          "right": "−41/5. −8.2 = −82/10 = −41/5."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which decimal is equal to −1/11?",
+          "answer": "−0.0909…",
+          "wrong": [
+            {
+              "option": "−0.09",
+              "text": "The division never ends: the remainders come back again and again. 1 ÷ 11 = 0.0909…, and 09 repeats."
+            },
+            {
+              "option": "−0.9090…",
+              "text": "The digits come in the other order. 1 ÷ 11 = 0.0909…, and 09 repeats."
+            },
+            {
+              "option": "−0.0099…",
+              "text": "The digits 09 repeat together. 1 ÷ 11 = 0.0909…, and 09 repeats."
+            }
+          ],
+          "right": "−0.0909…. 1 ÷ 11 = 0.0909…, and 09 repeats."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Three of these fractions have a terminating decimal. Which one has a repeating decimal?",
+          "answer": "11/12",
+          "wrong": [
+            {
+              "option": "9/12",
+              "text": "In simplest form it is 3/4, so its decimal ends. 11/12 is in simplest form, and 12 has the prime factor 3."
+            },
+            {
+              "option": "11/16",
+              "text": "It ends: 11/16 = 0.6875. 11/12 is in simplest form, and 12 has the prime factor 3."
+            },
+            {
+              "option": "7/25",
+              "text": "It ends: 7/25 = 0.28. 11/12 is in simplest form, and 12 has the prime factor 3."
+            }
+          ],
+          "right": "11/12. 11/12 is in simplest form, and 12 has the prime factor 3."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Why is 0.5454… a rational number?",
+          "answer": "It is equal to 6/11",
+          "wrong": [
+            {
+              "option": "It is equal to 54/100",
+              "text": "54/100 is 0.54, and that ends after two digits. 6 ÷ 11 = 0.5454…, so it is a fraction of two integers."
+            },
+            {
+              "option": "Its digits end after the 54",
+              "text": "The three dots say that the digits go on forever. 6 ÷ 11 = 0.5454…, so it is a fraction of two integers."
+            },
+            {
+              "option": "It is less than 1",
+              "text": "Numbers less than 1, such as 0.505005000…, can also be irrational. 6 ÷ 11 = 0.5454…, so it is a fraction of two integers."
+            }
+          ],
+          "right": "It is equal to 6/11. 6 ÷ 11 = 0.5454…, so it is a fraction of two integers."
+        }
+      ]
+    }
+  ]
+}

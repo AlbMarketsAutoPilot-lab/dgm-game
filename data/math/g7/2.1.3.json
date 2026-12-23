@@ -1,0 +1,293 @@
+{
+  "id": "g7-2.1.3",
+  "number": "2.1.3",
+  "name": "Compare rates: word problems",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Compare rates",
+      "text": "Two rates can only be compared when both belong to the same 1: 1 hour, 1 minute or 1 unit of area. So find both unit rates first, and mind the direction: seconds for one piece are not pieces per second. For a difference, subtract the unit rates. For a fixed price at the start, ask how many pieces make up for it."
+    },
+    {
+      "heading": "Example",
+      "text": "Printer A makes 410 pages in 5 minutes, and printer B makes 602 in 7. A: 410 ÷ 5 = 82. B: 602 ÷ 7 = 86. So **B is faster**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Four people ride a bike. Who has the lowest speed?",
+          "answer": "Tao: 20 kilometers in 1 hour 15 minutes",
+          "wrong": [
+            {
+              "option": "Sam: 75 kilometers in 2 hours 30 minutes",
+              "text": "That is 30 kilometers per hour. 20 ÷ 1.25 = 16 kilometers per hour."
+            },
+            {
+              "option": "Kai: 9.5 kilometers in 15 minutes",
+              "text": "That is 38 kilometers per hour. 20 ÷ 1.25 = 16 kilometers per hour."
+            },
+            {
+              "option": "Mei: 74 kilometers in 2 hours",
+              "text": "That is 37 kilometers per hour. 20 ÷ 1.25 = 16 kilometers per hour."
+            }
+          ],
+          "right": "Tao: 20 kilometers in 1 hour 15 minutes. 20 ÷ 1.25 = 16 kilometers per hour."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Car A goes 546 kilometers on 26 liters. Car B goes 325 kilometers on 25 liters. How many more kilometers per liter does car A go?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "That is 1 too little. Car A: 546 ÷ 26 = 21. Car B: 325 ÷ 25 = 13. 21 − 13 = 8."
+            },
+            {
+              "option": "13",
+              "text": "That is car B alone. Car A: 546 ÷ 26 = 21. Car B: 325 ÷ 25 = 13. 21 − 13 = 8."
+            },
+            {
+              "option": "21",
+              "text": "That is car A alone. Car A: 546 ÷ 26 = 21. Car B: 325 ÷ 25 = 13. 21 − 13 = 8."
+            }
+          ],
+          "right": "8. Car A: 546 ÷ 26 = 21. Car B: 325 ÷ 25 = 13. 21 − 13 = 8."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Machine A makes 162 buttons in 9 minutes. Machine B needs 2 seconds for each one. Which one makes more in the same time?",
+          "answer": "Machine B, by 12 per minute",
+          "wrong": [
+            {
+              "option": "Machine A, by 12 per minute",
+              "text": "The difference is right, but it is the other machine. A: 162 ÷ 9 = 18 per minute. B: 60 ÷ 2 = 30 per minute."
+            },
+            {
+              "option": "Machine A, by 16 per minute",
+              "text": "The 2 seconds are a time: B makes 60 ÷ 2 = 30 per minute. A: 162 ÷ 9 = 18 per minute. B: 60 ÷ 2 = 30 per minute."
+            },
+            {
+              "option": "Machine B, by 16 per minute",
+              "text": "The 2 seconds are a time: B makes 60 ÷ 2 = 30 per minute. A: 162 ÷ 9 = 18 per minute. B: 60 ÷ 2 = 30 per minute."
+            }
+          ],
+          "right": "Machine B, by 12 per minute. A: 162 ÷ 9 = 18 per minute. B: 60 ÷ 2 = 30 per minute."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "In which town do people have the most space, with the fewest people per square kilometer?",
+          "answer": "Lakeside: 6,240 people, 12 square kilometers",
+          "wrong": [
+            {
+              "option": "Oakton: 26,520 people, 34 square kilometers",
+              "text": "That is 780 people per square kilometer. 6,240 ÷ 12 = 520 people per square kilometer."
+            },
+            {
+              "option": "Hillview: 13,570 people, 23 square kilometers",
+              "text": "That is 590 people per square kilometer. 6,240 ÷ 12 = 520 people per square kilometer."
+            },
+            {
+              "option": "Rivertown: 4,830 people, 7 square kilometers",
+              "text": "That is 690 people per square kilometer. 6,240 ÷ 12 = 520 people per square kilometer."
+            }
+          ],
+          "right": "Lakeside: 6,240 people, 12 square kilometers. 6,240 ÷ 12 = 520 people per square kilometer."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Scooter plan A costs $0.34 per minute. Plan B costs $38 once and $0.15 per minute. For how many minutes do both cost the same?",
+          "answer": "200",
+          "wrong": [
+            {
+              "option": "100",
+              "text": "That is half as many. Every minute costs $0.34 − $0.15 = $0.19 more with A. $38 ÷ $0.19 = 200."
+            },
+            {
+              "option": "190",
+              "text": "That is 10 too little. Every minute costs $0.34 − $0.15 = $0.19 more with A. $38 ÷ $0.19 = 200."
+            },
+            {
+              "option": "400",
+              "text": "That is twice as many. Every minute costs $0.34 − $0.15 = $0.19 more with A. $38 ÷ $0.19 = 200."
+            }
+          ],
+          "right": "200. Every minute costs $0.34 − $0.15 = $0.19 more with A. $38 ÷ $0.19 = 200."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea walks 4 kilometers in 56 minutes, and Tao needs 64 minutes. They start together. How many kilometers is Tao behind when Lea has walked 16 kilometers?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "0.5",
+              "text": "That is the distance after 4 kilometers, not after 16. Lea needs 4 × 56 = 224 minutes. In this time Tao walks 224 ÷ 64 × 4 = 14, and 16 − 14 = 2."
+            },
+            {
+              "option": "1",
+              "text": "That is 1 too little. Lea needs 4 × 56 = 224 minutes. In this time Tao walks 224 ÷ 64 × 4 = 14, and 16 − 14 = 2."
+            },
+            {
+              "option": "2.5",
+              "text": "Find how far Tao gets in 224 minutes. Lea needs 4 × 56 = 224 minutes. In this time Tao walks 224 ÷ 64 × 4 = 14, and 16 − 14 = 2."
+            }
+          ],
+          "right": "2. Lea needs 4 × 56 = 224 minutes. In this time Tao walks 224 ÷ 64 × 4 = 14, and 16 − 14 = 2."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Compare rates",
+        "text": "Two rates can only be compared when both belong to the same 1: 1 hour, 1 minute or 1 unit of area. So find both unit rates first, and mind the direction: seconds for one piece are not pieces per second. For a difference, subtract the unit rates. For a fixed price at the start, ask how many pieces make up for it."
+      },
+      {
+        "heading": "Example",
+        "text": "Printer A makes 410 pages in 5 minutes, and printer B makes 602 in 7. A: 410 ÷ 5 = 82. B: 602 ÷ 7 = 86. So **B is faster**."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Find the speeds per hour. Who rides the fastest?",
+            "answer": "Lea: 30 miles in 1 hour 15 minutes",
+            "wrong": [
+              {
+                "option": "Sam: 42.5 miles in 2 hours 30 minutes",
+                "text": "That is 17 miles per hour. 30 ÷ 1.25 = 24 miles per hour."
+              },
+              {
+                "option": "Ana: 11.5 miles in 30 minutes",
+                "text": "That is 23 miles per hour. 30 ÷ 1.25 = 24 miles per hour."
+              },
+              {
+                "option": "Tao: 5 miles in 15 minutes",
+                "text": "That is 20 miles per hour. 30 ÷ 1.25 = 24 miles per hour."
+              }
+            ],
+            "right": "Lea: 30 miles in 1 hour 15 minutes. 30 ÷ 1.25 = 24 miles per hour."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Car A goes 648 miles on 18 gallons. Car B goes 680 miles on 20 gallons. How many more miles per gallon does car A go?",
+            "answer": "2",
+            "wrong": [
+              {
+                "option": "1",
+                "text": "That is 1 too little. Car A: 648 ÷ 18 = 36. Car B: 680 ÷ 20 = 34. 36 − 34 = 2."
+              },
+              {
+                "option": "4",
+                "text": "That is twice the difference. Car A: 648 ÷ 18 = 36. Car B: 680 ÷ 20 = 34. 36 − 34 = 2."
+              },
+              {
+                "option": "36",
+                "text": "That is car A alone. Car A: 648 ÷ 18 = 36. Car B: 680 ÷ 20 = 34. 36 − 34 = 2."
+              }
+            ],
+            "right": "2. Car A: 648 ÷ 18 = 36. Car B: 680 ÷ 20 = 34. 36 − 34 = 2."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Machine A makes 64 caps in 8 minutes. Machine B needs 3 seconds for each one. Which machine is faster?",
+            "answer": "Machine B, by 12 per minute",
+            "wrong": [
+              {
+                "option": "Machine A, by 5 per minute",
+                "text": "The 3 seconds are a time: B makes 60 ÷ 3 = 20 per minute. A: 64 ÷ 8 = 8 per minute. B: 60 ÷ 3 = 20 per minute."
+              },
+              {
+                "option": "Machine A, by 12 per minute",
+                "text": "The difference is right, but it is the other machine. A: 64 ÷ 8 = 8 per minute. B: 60 ÷ 3 = 20 per minute."
+              },
+              {
+                "option": "Machine B, by 5 per minute",
+                "text": "The 3 seconds are a time: B makes 60 ÷ 3 = 20 per minute. A: 64 ÷ 8 = 8 per minute. B: 60 ÷ 3 = 20 per minute."
+              }
+            ],
+            "right": "Machine B, by 12 per minute. A: 64 ÷ 8 = 8 per minute. B: 60 ÷ 3 = 20 per minute."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "In which town do people have the most space, with the fewest people per square mile?",
+            "answer": "Rivertown: 9,200 people, 20 square miles",
+            "wrong": [
+              {
+                "option": "Hillview: 5,000 people, 10 square miles",
+                "text": "That is 500 people per square mile. 9,200 ÷ 20 = 460 people per square mile."
+              },
+              {
+                "option": "Oakton: 8,760 people, 12 square miles",
+                "text": "That is 730 people per square mile. 9,200 ÷ 20 = 460 people per square mile."
+              },
+              {
+                "option": "Lakeside: 8,680 people, 14 square miles",
+                "text": "That is 620 people per square mile. 9,200 ÷ 20 = 460 people per square mile."
+              }
+            ],
+            "right": "Rivertown: 9,200 people, 20 square miles. 9,200 ÷ 20 = 460 people per square mile."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Printing plan A costs $0.27 per page. Plan B costs $30 once and $0.15 per page. For how many pages do both cost the same?",
+            "answer": "250",
+            "wrong": [
+              {
+                "option": "125",
+                "text": "That is half as many. Every page costs $0.27 − $0.15 = $0.12 more with A. $30 ÷ $0.12 = 250."
+              },
+              {
+                "option": "200",
+                "text": "A is not free: only the difference per page counts. Every page costs $0.27 − $0.15 = $0.12 more with A. $30 ÷ $0.12 = 250."
+              },
+              {
+                "option": "500",
+                "text": "That is twice as many. Every page costs $0.27 − $0.15 = $0.12 more with A. $30 ÷ $0.12 = 250."
+              }
+            ],
+            "right": "250. Every page costs $0.27 − $0.15 = $0.12 more with A. $30 ÷ $0.12 = 250."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Kai walks 4 miles in 44 minutes, and Mei needs 48 minutes. They start together. Kai has now walked 24 miles. How many miles is Mei behind?",
+            "answer": "2",
+            "wrong": [
+              {
+                "option": "1",
+                "text": "That is the difference in minutes for 1 mile. Kai needs 6 × 44 = 264 minutes. In this time Mei walks 264 ÷ 48 × 4 = 22, and 24 − 22 = 2."
+              },
+              {
+                "option": "3",
+                "text": "Find how far Mei gets in 264 minutes. Kai needs 6 × 44 = 264 minutes. In this time Mei walks 264 ÷ 48 × 4 = 22, and 24 − 22 = 2."
+              },
+              {
+                "option": "2.5",
+                "text": "Find how far Mei gets in 264 minutes. Kai needs 6 × 44 = 264 minutes. In this time Mei walks 264 ÷ 48 × 4 = 22, and 24 − 22 = 2."
+              }
+            ],
+            "right": "2. Kai needs 6 × 44 = 264 minutes. In this time Mei walks 264 ÷ 48 × 4 = 22, and 24 − 22 = 2."
+          }
+        ]
+      }
+    ]
+  }
+}

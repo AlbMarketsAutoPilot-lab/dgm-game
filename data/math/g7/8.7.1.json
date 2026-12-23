@@ -1,0 +1,159 @@
+{
+  "id": "g7-8.7.1",
+  "number": "8.7.1",
+  "name": "Cross sections of three-dimensional figures",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "What does the cut look like?",
+      "text": "If you cut a solid with one straight cut, you see a flat shape: the cross section. Parallel to the base, a prism or a cylinder shows its base again, in the same size. A pyramid or a cone shows its base, but smaller, the nearer to the tip the smaller. Straight down through the tip, a pyramid or a cone shows a triangle. Every cut through a sphere is a circle. A cut has one side for each flat face it goes through, so a solid with 6 faces has cuts with 6 sides at most."
+    },
+    {
+      "heading": "Example",
+      "text": "Halfway up a pyramid whose base has sides of 1,800 units, the cut has sides of **900** units."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The solid is cut. Which shape do you see at the cut?",
+          "answer": "Triangle",
+          "wrong": [
+            {
+              "option": "Oval",
+              "text": "This solid has only flat faces, so the cut has straight sides. A cut parallel to the base of a triangular prism is a triangle like the base."
+            },
+            {
+              "option": "Trapezoid",
+              "text": "Count the sides of the cut: one for each face it goes through. A cut parallel to the base of a triangular prism is a triangle like the base."
+            },
+            {
+              "option": "Rectangle",
+              "text": "Count the sides of the cut: one for each face it goes through. A cut parallel to the base of a triangular prism is a triangle like the base."
+            }
+          ],
+          "right": "Triangle. A cut parallel to the base of a triangular prism is a triangle like the base.",
+          "pic": {
+            "kind": "slice",
+            "s": "tri",
+            "cut": "flat"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shape do you get if you cut a cube parallel to its base?",
+          "answer": "Square",
+          "wrong": [
+            {
+              "option": "Pentagon",
+              "text": "Count the sides of the cut: one for each face it goes through. A cut parallel to a face of a cube is a square like the face."
+            },
+            {
+              "option": "Oval",
+              "text": "This solid has only flat faces, so the cut has straight sides. A cut parallel to a face of a cube is a square like the face."
+            },
+            {
+              "option": "Circle",
+              "text": "This solid has only flat faces, so the cut has straight sides. A cut parallel to a face of a cube is a square like the face."
+            }
+          ],
+          "right": "Square. A cut parallel to a face of a cube is a square like the face."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Name the shape of the orange cut.",
+          "answer": "Oval",
+          "wrong": [
+            {
+              "option": "Triangle",
+              "text": "The cut has no straight side. A tilted cut makes the circle longer in one direction."
+            },
+            {
+              "option": "Hexagon",
+              "text": "The cut has no straight side. A tilted cut makes the circle longer in one direction."
+            },
+            {
+              "option": "Trapezoid",
+              "text": "The cut has no straight side. A tilted cut makes the circle longer in one direction."
+            }
+          ],
+          "right": "Oval. A tilted cut makes the circle longer in one direction.",
+          "pic": {
+            "kind": "slice",
+            "s": "cyl",
+            "cut": "slant"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "You cut a rectangular prism parallel to its left side. It is 9 units long, 6 units wide, and 4 units high. How many square units is the cross section?",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "36",
+              "text": "That is a cut parallel to the front. The cut has the size of the left side: 6 × 4 = 24."
+            },
+            {
+              "option": "216",
+              "text": "That is the volume of the box. The cut has the size of the left side: 6 × 4 = 24."
+            },
+            {
+              "option": "54",
+              "text": "That is a cut parallel to the base. The cut has the size of the left side: 6 × 4 = 24."
+            }
+          ],
+          "right": "24. The cut has the size of the left side: 6 × 4 = 24."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Cuts parallel to the base are triangles that get smaller toward the top. Which solid is it?",
+          "answer": "Triangular pyramid",
+          "wrong": [
+            {
+              "option": "Cone",
+              "text": "This fits another solid: cuts parallel to the base are circles that get smaller toward the top. The sides of a pyramid meet at the tip."
+            },
+            {
+              "option": "Square pyramid",
+              "text": "This fits another solid: cuts parallel to the base are squares that get smaller toward the top. The sides of a pyramid meet at the tip."
+            },
+            {
+              "option": "Sphere",
+              "text": "This fits another solid: every cut is a circle. The sides of a pyramid meet at the tip."
+            }
+          ],
+          "right": "Triangular pyramid. The sides of a pyramid meet at the tip."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A cylinder is cut with one straight cut. Which shape is impossible?",
+          "answer": "Hexagon",
+          "wrong": [
+            {
+              "option": "Rectangle",
+              "text": "There is a cut that has this shape. A cylinder has no tip and no corners."
+            },
+            {
+              "option": "Oval",
+              "text": "There is a cut that has this shape. A cylinder has no tip and no corners."
+            },
+            {
+              "option": "Circle",
+              "text": "There is a cut that has this shape. A cylinder has no tip and no corners."
+            }
+          ],
+          "right": "Hexagon. A cylinder has no tip and no corners."
+        }
+      ]
+    }
+  ]
+}

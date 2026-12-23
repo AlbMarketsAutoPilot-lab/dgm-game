@@ -28,7 +28,8 @@ nearest Topic alone (table below).
 ## Where things stand
 
 - Kindergarten to Grade 6 are on main and live. A push to main deploys the web game. Grade 7 is age 12; until its chapters are on
-  main, players of 12 and older get the Grade 6 stand-in.
+  main, players of 12 get the sample lesson; players of 13 start with Grade 8; players of 14 and
+  older have Grade 8 and Algebra 1 both open (the sample lesson until these have chapters).
 - Work on `claude/math-M9` (fetch; if behind main, `git merge --ff-only origin/main`); push only there. No pull request
   and no merge unless the owner asks.
 - US English. Every chapter with a measurement unit has Metric and US (`us: { intro, quiz }`, each with its own numbers).
@@ -61,13 +62,28 @@ nearest Topic alone (table below).
   `ray` inequality on a number line, `bal` balance, `ebar` bars of an equation, `amod` and `xbar` models with letters.
   In `art-area.ts` (Grade 6 Topic 7): `afig` figures and nets drawn to scale with lengths, `solid6` prisms and pyramids.
   In `art-stat.ts` (Grade 6 Topic 8): `dplot` dot plot, `bplot` box plots, `hist` histogram (`sm: true` when the picture is an answer).
-- **A new kind only when a chapter needs it** (for example circles, crossing lines with angles, spinners, tree diagrams of outcomes): one kind
+  `iline` carries arrows with `jp` (sums, differences and equal jumps; Grade 7 Topic 1).
+  `xbar` also shows algebra tiles ("x", "1", red "−x", "−1"), and `amod` signs, decimals and fractions (Grade 7 Topic 4; the
+  lists of terms `cmb`, `mulT`, `prod`, `eqv` for linear expressions are in `t04.ts`).
+  `xbar` with the rows "Left" and "Right" shows an equation with tiles; `ray` also halves, thirds and quarters (Grade 7 Topic 5;
+  equations and inequalities with their steps, `line`, `par`, `quo` and `solve`, are in `t05.ts`).
+  `dplot` with `two` shows two dot plots, A and B, over the same numbers (Grade 7 Topic 6; box plots and plans for samples are in
+  `t06.ts`, and the measures of a list are exported by `g6/t08.ts`).
+  In `art-prob.ts` (Grade 7 Topic 7): `spin` one or two spinners (`sm: true` as an answer), `otree` tree diagram, `ogrid` table of sums
+  or products; probabilities as fractions with every option under 1 are `pf` in `t07.ts`.
+  In `art-round.ts` (Grade 7 Topic 8): `circ` circles with lengths (half, quarter, ring, in a square, window, cone), `parts` a circle
+  with named points and segments, `rays` angles at one point (mark every right angle with `rt`), `slice` solids with a cut;
+  answers with ° and π are `dg` and `pi` in `t08.ts`.
+- **A new kind only when a chapter needs it**: one kind
   with options, not several alike; the look of the others; numbers readable at 844x390 (grids at most 6 spaces high,
   `quad4` 5 across and 3 up); texts in a picture question at most two lines on a phone.
 - Answers of any length now fit the screen, but short ones keep the picture large: 13 letters at most for two columns.
 - A picture that is an answer is small on a phone: give the kind a narrow, high form (`sm` in `art-stat.ts`) before the screenshots.
 
 ## Setting up Grade 7 (once, with Topic 1)
+
+**Done with Topic 1 (23 Dec 2026).** For numbers with a sign use `sq`, `sg`, `pn`, `xp`, `val`, the slips `aS sS mS qS` and the rules
+`aW sW mW qW` of `src/math/g7/shared.ts`; `ev` in `test/g7/check01.ts` works out any expression from its text.
 
 Do as Grade 6 Topic 1 did, with g7. The model is its commit (print it without the chapters):
 `git show cf166b8 -- src/math/course.ts tools test/math-place.test.ts test/math-quiz.test.ts test/math-play.test.ts | cut -c1-260`, and `src/math/g6.ts`.
@@ -81,7 +97,7 @@ Do as Grade 6 Topic 1 did, with g7. The model is its commit (print it without th
 4. `test/math-g7.test.ts` from `test/math-g6.test.ts` (`G7_TOPIC`, `G7_RUNS`, `repeatsBelow` against Grades 6 and 5), and one
    `test/g7/checkNN.ts` per Topic that works every answer out again.
 5. `GRADES` and the grade names already hold g7. Run `test/math-play`, `math-progress` and `math-records`: the stand-in changes
-   (players of 12 and older are then offered Grade 7, no longer Grade 6).
+   (players of 12 are then offered Grade 7).
 
 ## Building a Topic
 

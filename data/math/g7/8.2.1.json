@@ -1,0 +1,303 @@
+{
+  "id": "g7-8.2.1",
+  "number": "8.2.1",
+  "name": "Draw quadrilaterals",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "One figure, many, or none",
+      "text": "Conditions tell you what a figure must have: equal sides, parallel sides, right angles, or given lengths. Test each condition on your drawing. Some conditions fit only one figure, some leave a choice, so that you can draw many, and some do not go together at all. In a parallelogram opposite sides are parallel and equal, opposite angles are equal, and two neighboring angles make 180°. The four angles of a quadrilateral make 360°. The longest side must be shorter than the other three together."
+    },
+    {
+      "heading": "Example",
+      "text": "Sides of 50, 60, 70, and 200 units: 50 + 60 + 70 = 180, which is less than 200. **No quadrilateral** fits."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "You draw a figure with no parallel sides. Which one fits?",
+          "answer": "Quadrilateral with one right angle",
+          "wrong": [
+            {
+              "option": "Trapezoid",
+              "text": "This one has one pair of parallel sides and no right angle. No side has a partner that goes in the same direction."
+            },
+            {
+              "option": "Trapezoid with right angles",
+              "text": "This one has one pair of parallel sides and 2 right angles. No side has a partner that goes in the same direction."
+            },
+            {
+              "option": "Rhombus",
+              "text": "This one has two pairs of parallel sides and no right angle, and its sides are all equal. No side has a partner that goes in the same direction."
+            }
+          ],
+          "right": "Quadrilateral with one right angle. No side has a partner that goes in the same direction.",
+          "optionPics": {
+            "Quadrilateral with one right angle": {
+              "kind": "afig",
+              "polys": [
+                [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      5,
+                      0
+                    ],
+                    [
+                      3,
+                      3
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ],
+                  0
+                ]
+              ],
+              "grid": true
+            },
+            "Trapezoid": {
+              "kind": "afig",
+              "polys": [
+                [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      3,
+                      2
+                    ],
+                    [
+                      1,
+                      2
+                    ]
+                  ],
+                  0
+                ]
+              ],
+              "grid": true
+            },
+            "Trapezoid with right angles": {
+              "kind": "afig",
+              "polys": [
+                [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      2,
+                      4
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ],
+                  0
+                ]
+              ],
+              "grid": true
+            },
+            "Rhombus": {
+              "kind": "afig",
+              "polys": [
+                [
+                  [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      2,
+                      2
+                    ],
+                    [
+                      1,
+                      4
+                    ],
+                    [
+                      0,
+                      2
+                    ]
+                  ],
+                  0
+                ]
+              ],
+              "grid": true
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "One corner of a rhombus has 129°. Which angles do the next three corners have, in order?",
+          "answer": "51°, 129°, 51°",
+          "wrong": [
+            {
+              "option": "51°, 51°, 129°",
+              "text": "The angle opposite to 129° is 129°. Two angles side by side make 180°, and 180 − 129 = 51. Opposite angles are equal."
+            },
+            {
+              "option": "129°, 51°, 129°",
+              "text": "The angle next to 129° is 51°, not 129°. Two angles side by side make 180°, and 180 − 129 = 51. Opposite angles are equal."
+            },
+            {
+              "option": "129°, 51°, 51°",
+              "text": "Next to 129° there are two angles of 51°. Two angles side by side make 180°, and 180 − 129 = 51. Opposite angles are equal."
+            }
+          ],
+          "right": "51°, 129°, 51°. Two angles side by side make 180°, and 180 − 129 = 51. Opposite angles are equal."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Draw the parallelogram ABCD. Where is point D?",
+          "answer": "(−3, −1)",
+          "wrong": [
+            {
+              "option": "(−1, 3)",
+              "text": "There AB and CD are parallel, but the corners do not go around in the order A, B, C, D. Go from B to A, and take the same steps from C. Then AB and DC are parallel, and so are BC and AD."
+            },
+            {
+              "option": "(−3, −2)",
+              "text": "That is one space too low, so the sides are not parallel. Go from B to A, and take the same steps from C. Then AB and DC are parallel, and so are BC and AD."
+            },
+            {
+              "option": "(−2, −1)",
+              "text": "That is one space too far to the right, so the sides are not parallel. Go from B to A, and take the same steps from C. Then AB and DC are parallel, and so are BC and AD."
+            }
+          ],
+          "right": "(−3, −1). Go from B to A, and take the same steps from C. Then AB and DC are parallel, and so are BC and AD.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [
+              [
+                1,
+                -1,
+                "A"
+              ],
+              [
+                2,
+                1,
+                "B"
+              ],
+              [
+                -2,
+                1,
+                "C"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many different rhombuses can you draw with sides of 4 units?",
+          "answer": "More than two",
+          "wrong": [
+            {
+              "option": "None",
+              "text": "The conditions leave something open, so you can go on finding others. The sides are fixed, but you can choose the angles."
+            },
+            {
+              "option": "Exactly one",
+              "text": "The conditions leave something open, so you can go on finding others. The sides are fixed, but you can choose the angles."
+            },
+            {
+              "option": "Exactly two",
+              "text": "The conditions leave something open, so you can go on finding others. The sides are fixed, but you can choose the angles."
+            }
+          ],
+          "right": "More than two. The sides are fixed, but you can choose the angles."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "You want to draw a quadrilateral with four given sides, in units. With which sides is it NOT possible?",
+          "answer": "8, 2, 18, 8",
+          "wrong": [
+            {
+              "option": "31, 10, 9, 14",
+              "text": "This works: the longest side is 31, and the other three together are 33. The longest side is 18, but the other three together are only 2 + 8 + 8 = 18. They lie flat on it."
+            },
+            {
+              "option": "9, 5, 6, 2",
+              "text": "This works: the longest side is 9, and the other three together are 13. The longest side is 18, but the other three together are only 2 + 8 + 8 = 18. They lie flat on it."
+            },
+            {
+              "option": "10, 13, 7, 24",
+              "text": "This works: the longest side is 24, and the other three together are 30. The longest side is 18, but the other three together are only 2 + 8 + 8 = 18. They lie flat on it."
+            }
+          ],
+          "right": "8, 2, 18, 8. The longest side is 18, but the other three together are only 2 + 8 + 8 = 18. They lie flat on it."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A, B, C are corners of a parallelogram. Which cannot be the 4th?",
+          "answer": "(−11, −1)",
+          "wrong": [
+            {
+              "option": "(1, −1)",
+              "text": "This works: then A and C are the neighbors of the new corner, and B is opposite. There are three points that work: (1, −1), (7, −1), (−11, 5)."
+            },
+            {
+              "option": "(7, −1)",
+              "text": "This works: then B and C are the neighbors of the new corner, and A is opposite. There are three points that work: (1, −1), (7, −1), (−11, 5)."
+            },
+            {
+              "option": "(−11, 5)",
+              "text": "This works: then A and B are the neighbors of the new corner, and C is opposite. There are three points that work: (1, −1), (7, −1), (−11, 5)."
+            }
+          ],
+          "right": "(−11, −1). There are three points that work: (1, −1), (7, −1), (−11, 5).",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [
+              [
+                -5,
+                2,
+                "A"
+              ],
+              [
+                -2,
+                2,
+                "B"
+              ],
+              [
+                4,
+                -1,
+                "C"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

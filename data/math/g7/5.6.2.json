@@ -1,0 +1,282 @@
+{
+  "id": "g7-5.6.2",
+  "number": "5.6.2",
+  "name": "Graph solutions to two-step inequalities",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "From two steps to a graph",
+      "text": "Solve the inequality first: clear the number that stands alone, and then the number at the letter. If you multiply or divide by a negative number, turn the sign around. Draw the graph from the last line. An open circle leaves the number out, a closed one takes it in. The arrow shows the side of the solutions. At the circle both sides are equal, so you can use this number to check your work, or to find a number that is missing."
+    },
+    {
+      "heading": "Example",
+      "text": "−20x − 50 > 350: −20x > 400, so **x < −20**. Open circle at −20, arrow to the left."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Solve 9y − 18 < 45. Which graph is right?",
+          "answer": "Open circle at 7, arrow to the left",
+          "wrong": [
+            {
+              "option": "Closed circle at 7, arrow to the left",
+              "text": "The sign is <, so 7 is not a solution. Add 18 to both sides: 9y < 63. Then divide by 9: y < 7. The circle is open."
+            },
+            {
+              "option": "Open circle at 7, arrow to the right",
+              "text": "The sign turns only if you multiply or divide by a negative number. Add 18 to both sides: 9y < 63. Then divide by 9: y < 7. The circle is open."
+            },
+            {
+              "option": "Closed circle at 7, arrow to the right",
+              "text": "The sign turns only if you multiply or divide by a negative number. Add 18 to both sides: 9y < 63. Then divide by 9: y < 7. The circle is open."
+            }
+          ],
+          "right": "Open circle at 7, arrow to the left. Add 18 to both sides: 9y < 63. Then divide by 9: y < 7. The circle is open.",
+          "optionPics": {
+            "Open circle at 7, arrow to the left": {
+              "kind": "ray",
+              "lo": 3,
+              "hi": 9,
+              "at": 7,
+              "open": true,
+              "dir": -1
+            },
+            "Open circle at 7, arrow to the right": {
+              "kind": "ray",
+              "lo": 3,
+              "hi": 9,
+              "at": 7,
+              "open": true,
+              "dir": 1
+            },
+            "Closed circle at 7, arrow to the left": {
+              "kind": "ray",
+              "lo": 3,
+              "hi": 9,
+              "at": 7,
+              "open": false,
+              "dir": -1
+            },
+            "Closed circle at 7, arrow to the right": {
+              "kind": "ray",
+              "lo": 3,
+              "hi": 9,
+              "at": 7,
+              "open": false,
+              "dir": 1
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which graph shows the solutions of −8n + 2 < 58?",
+          "answer": "Open circle at −7, arrow to the right",
+          "wrong": [
+            {
+              "option": "Open circle at 7, arrow to the left",
+              "text": "The number has the wrong sign. Work out the last step again. Subtract 2 from both sides: −8n < 56. Then divide by −8 and turn the sign around: n > −7. The circle is open."
+            },
+            {
+              "option": "Open circle at 7, arrow to the right",
+              "text": "The number has the wrong sign. Work out the last step again. Subtract 2 from both sides: −8n < 56. Then divide by −8 and turn the sign around: n > −7. The circle is open."
+            },
+            {
+              "option": "Open circle at −7, arrow to the left",
+              "text": "You divide or multiply by a negative number, so the sign turns around. Subtract 2 from both sides: −8n < 56. Then divide by −8 and turn the sign around: n > −7. The circle is open."
+            }
+          ],
+          "right": "Open circle at −7, arrow to the right. Subtract 2 from both sides: −8n < 56. Then divide by −8 and turn the sign around: n > −7. The circle is open.",
+          "optionPics": {
+            "Open circle at −7, arrow to the right": {
+              "kind": "ray",
+              "lo": -11,
+              "hi": -5,
+              "lab": 2,
+              "at": -7,
+              "open": true,
+              "dir": 1
+            },
+            "Open circle at −7, arrow to the left": {
+              "kind": "ray",
+              "lo": -11,
+              "hi": -5,
+              "lab": 2,
+              "at": -7,
+              "open": true,
+              "dir": -1
+            },
+            "Open circle at 7, arrow to the right": {
+              "kind": "ray",
+              "lo": 3,
+              "hi": 9,
+              "at": 7,
+              "open": true,
+              "dir": 1
+            },
+            "Open circle at 7, arrow to the left": {
+              "kind": "ray",
+              "lo": 3,
+              "hi": 9,
+              "at": 7,
+              "open": true,
+              "dir": -1
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "This graph shows the solutions. Of which inequality?",
+          "answer": "−3n − 3 < 9",
+          "wrong": [
+            {
+              "option": "−3n − 3 < −15",
+              "text": "Its solutions are n > 4. Add 3 to both sides: −3n < 12. Then divide by −3 and turn the sign around: n > −4. The circle at −4 is open, and the arrow goes to the right."
+            },
+            {
+              "option": "−3n − 3 > 9",
+              "text": "Its solutions are n < −4. Add 3 to both sides: −3n < 12. Then divide by −3 and turn the sign around: n > −4. The circle at −4 is open, and the arrow goes to the right."
+            },
+            {
+              "option": "−3n − 3 > −15",
+              "text": "Its solutions are n < 4. Add 3 to both sides: −3n < 12. Then divide by −3 and turn the sign around: n > −4. The circle at −4 is open, and the arrow goes to the right."
+            }
+          ],
+          "right": "−3n − 3 < 9. Add 3 to both sides: −3n < 12. Then divide by −3 and turn the sign around: n > −4. The circle at −4 is open, and the arrow goes to the right.",
+          "pic": {
+            "kind": "ray",
+            "lo": -7,
+            "hi": -1,
+            "at": -4,
+            "open": true,
+            "dir": 1
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana graphs −7n + 7 > −21. What is wrong?",
+          "answer": "The circle must be at 4",
+          "wrong": [
+            {
+              "option": "Nothing: the graph is right",
+              "text": "Solve it, and then compare the circle and the arrow. Subtract 7 from both sides: −7n > −28. Then divide by −7 and turn the sign around: n < 4."
+            },
+            {
+              "option": "The circle must be closed",
+              "text": "The circle fits the sign already. Subtract 7 from both sides: −7n > −28. Then divide by −7 and turn the sign around: n < 4."
+            },
+            {
+              "option": "The arrow must go to the right",
+              "text": "The solutions are n < 4, so the arrow is right. Subtract 7 from both sides: −7n > −28. Then divide by −7 and turn the sign around: n < 4."
+            }
+          ],
+          "right": "The circle must be at 4. Subtract 7 from both sides: −7n > −28. Then divide by −7 and turn the sign around: n < 4.",
+          "pic": {
+            "kind": "ray",
+            "lo": -30,
+            "hi": -24,
+            "lab": 2,
+            "at": -28,
+            "open": true,
+            "dir": -1
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Solve 2m + 14 ≥ 5. Which graph is right?",
+          "answer": "Closed circle at −4 1/2, arrow to the right",
+          "wrong": [
+            {
+              "option": "Open circle at −4 1/2, arrow to the right",
+              "text": "The sign is ≥, so −4 1/2 is a solution, too. Subtract 14 from both sides: 2m ≥ −9. Then divide by 2: m ≥ −4 1/2. The circle is closed."
+            },
+            {
+              "option": "Closed circle at −4 1/2, arrow to the left",
+              "text": "The sign turns only if you multiply or divide by a negative number. Subtract 14 from both sides: 2m ≥ −9. Then divide by 2: m ≥ −4 1/2. The circle is closed."
+            },
+            {
+              "option": "Open circle at −4 1/2, arrow to the left",
+              "text": "The sign turns only if you multiply or divide by a negative number. Subtract 14 from both sides: 2m ≥ −9. Then divide by 2: m ≥ −4 1/2. The circle is closed."
+            }
+          ],
+          "right": "Closed circle at −4 1/2, arrow to the right. Subtract 14 from both sides: 2m ≥ −9. Then divide by 2: m ≥ −4 1/2. The circle is closed.",
+          "optionPics": {
+            "Closed circle at −4 1/2, arrow to the right": {
+              "kind": "ray",
+              "lo": -12,
+              "hi": -4,
+              "den": 2,
+              "at": -9,
+              "open": false,
+              "dir": 1
+            },
+            "Closed circle at −4 1/2, arrow to the left": {
+              "kind": "ray",
+              "lo": -12,
+              "hi": -4,
+              "den": 2,
+              "at": -9,
+              "open": false,
+              "dir": -1
+            },
+            "Open circle at −4 1/2, arrow to the right": {
+              "kind": "ray",
+              "lo": -12,
+              "hi": -4,
+              "den": 2,
+              "at": -9,
+              "open": true,
+              "dir": 1
+            },
+            "Open circle at −4 1/2, arrow to the left": {
+              "kind": "ray",
+              "lo": -12,
+              "hi": -4,
+              "den": 2,
+              "at": -9,
+              "open": true,
+              "dir": -1
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The graph shows −6y + ___ ≥ −45. Which number is missing?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "−3",
+              "text": "The number is right, but its sign is wrong. For y = 8 both sides are equal, and −6y is −48. −45 − (−48) = 3."
+            },
+            {
+              "option": "−53",
+              "text": "The letter is multiplied by −6 first. For y = 8 both sides are equal, and −6y is −48. −45 − (−48) = 3."
+            },
+            {
+              "option": "−45",
+              "text": "The number in front of the gap counts, too. For y = 8 both sides are equal, and −6y is −48. −45 − (−48) = 3."
+            }
+          ],
+          "right": "3. For y = 8 both sides are equal, and −6y is −48. −45 − (−48) = 3.",
+          "pic": {
+            "kind": "ray",
+            "lo": 6,
+            "hi": 12,
+            "at": 8,
+            "open": false,
+            "dir": -1
+          }
+        }
+      ]
+    }
+  ]
+}

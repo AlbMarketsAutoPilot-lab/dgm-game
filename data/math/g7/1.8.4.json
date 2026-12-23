@@ -1,0 +1,149 @@
+{
+  "id": "g7-1.8.4",
+  "number": "1.8.4",
+  "name": "Complete multiplication and division equations with integers",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Turn the equation around",
+      "text": "A missing factor is product ÷ known factor. A missing dividend is quotient × divisor. A missing divisor is dividend ÷ quotient. Find the sign with the rule: same signs make a positive result, different signs a negative one. If both sides have a calculation, first work out the side without a blank. With blanks for × and ÷, go from left to right and compare the results. Then check your answer in the equation."
+    },
+    {
+      "heading": "Example",
+      "text": "−20 × ___ = 18,000: the blank is 18,000 ÷ (−20) = **−900**. Check: −20 × (−900) = 18,000."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number makes 5 × ___ = −120 true?",
+          "answer": "−24",
+          "wrong": [
+            {
+              "option": "24",
+              "text": "The number is right, but its sign is wrong. Check: 5 × (−24) = −120."
+            },
+            {
+              "option": "−23",
+              "text": "Check: −23 × 5 = −115. Check: 5 × (−24) = −120."
+            },
+            {
+              "option": "−22",
+              "text": "That is 2 too much. Check: 5 × (−24) = −120."
+            }
+          ],
+          "right": "−24. Check: 5 × (−24) = −120."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number makes ___ ÷ (−11) = −14 true?",
+          "answer": "154",
+          "wrong": [
+            {
+              "option": "−154",
+              "text": "The number is right, but its sign is wrong. Check: 154 ÷ (−11) = −14."
+            },
+            {
+              "option": "−25",
+              "text": "Multiply the quotient by the divisor, do not add them. Check: 154 ÷ (−11) = −14."
+            },
+            {
+              "option": "143",
+              "text": "Check: 143 ÷ (−11) = −13. Check: 154 ÷ (−11) = −14."
+            }
+          ],
+          "right": "154. Check: 154 ÷ (−11) = −14."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number is missing in 180 ÷ ___ = −12?",
+          "answer": "−15",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "The number is right, but its sign is wrong. Check: 180 ÷ (−15) = −12."
+            },
+            {
+              "option": "−16",
+              "text": "Check it: −16 × (−12) = 192. Check: 180 ÷ (−15) = −12."
+            },
+            {
+              "option": "−17",
+              "text": "That is 2 too little. Check: 180 ÷ (−15) = −12."
+            }
+          ],
+          "right": "−15. Check: 180 ÷ (−15) = −12."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number is missing in 15 × ___ = −180 ÷ 3?",
+          "answer": "−4",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "The number is right, but its sign is wrong. The right side is −60, and 15 × (−4) = −60."
+            },
+            {
+              "option": "−3",
+              "text": "Check: 15 × (−3) = −45. The right side is −60, and 15 × (−4) = −60."
+            },
+            {
+              "option": "−2",
+              "text": "That is 2 too much. The right side is −60, and 15 × (−4) = −60."
+            }
+          ],
+          "right": "−4. The right side is −60, and 15 × (−4) = −60."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number makes ___ × (−9) = 39 × (−3) true?",
+          "answer": "13",
+          "wrong": [
+            {
+              "option": "−13",
+              "text": "The number is right, but its sign is wrong. The right side is −117, and 13 × (−9) = −117."
+            },
+            {
+              "option": "−117",
+              "text": "That is the value of the right side, not the missing factor. The right side is −117, and 13 × (−9) = −117."
+            },
+            {
+              "option": "39",
+              "text": "Both sides must have the same value, not the same factor. The right side is −117, and 13 × (−9) = −117."
+            }
+          ],
+          "right": "13. The right side is −117, and 13 × (−9) = −117."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "−144 □ 8 □ (−9) = 128. Which signs make this true, from left to right?",
+          "answer": "× and ÷",
+          "wrong": [
+            {
+              "option": "÷ and ×",
+              "text": "With these signs the result is 162. First −144 × 8 = −1,152, then −1,152 ÷ (−9) = 128."
+            },
+            {
+              "option": "× and ×",
+              "text": "With these signs the result is 10,368. First −144 × 8 = −1,152, then −1,152 ÷ (−9) = 128."
+            },
+            {
+              "option": "÷ and ÷",
+              "text": "With these signs the result is 2. First −144 × 8 = −1,152, then −1,152 ÷ (−9) = 128."
+            }
+          ],
+          "right": "× and ÷. First −144 × 8 = −1,152, then −1,152 ÷ (−9) = 128."
+        }
+      ]
+    }
+  ]
+}

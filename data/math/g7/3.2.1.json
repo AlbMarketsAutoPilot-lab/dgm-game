@@ -1,0 +1,149 @@
+{
+  "id": "g7-3.2.1",
+  "number": "3.2.1",
+  "name": "Solve percent equations",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Part, percent, whole",
+      "text": "Every percent sentence has a part, a whole and a percent. You can write it as an equation: the part is the percent, as a decimal, times the whole. Or as a proportion: the part over the whole equals the percent over 100. To find the part, multiply. To find the whole, divide the part by the decimal. To find the percent, divide the part by the whole and multiply by 100. If there is a percent on both sides, work out the side without x first."
+    },
+    {
+      "heading": "Example",
+      "text": "28% of x is 1,050. 1,050 ÷ 0.28 = 3,750, so **x = 3,750**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Solve the proportion 1,190/x = 175/100.",
+          "answer": "680",
+          "wrong": [
+            {
+              "option": "68",
+              "text": "The decimal point is one place too far to the left. x × 175 = 1,190 × 100, so x is 119,000 ÷ 175 = 680."
+            },
+            {
+              "option": "675",
+              "text": "That is 5 too little. Check the cross products. x × 175 = 1,190 × 100, so x is 119,000 ÷ 175 = 680."
+            },
+            {
+              "option": "670",
+              "text": "That is 10 too little. x × 175 = 1,190 × 100, so x is 119,000 ÷ 175 = 680."
+            }
+          ],
+          "right": "680. x × 175 = 1,190 × 100, so x is 119,000 ÷ 175 = 680."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "69% of x is 572.7. What is x?",
+          "answer": "830",
+          "wrong": [
+            {
+              "option": "8,300",
+              "text": "The decimal point is one place too far to the right. 69% of the whole is 572.7. 572.7 ÷ 0.69 = 830."
+            },
+            {
+              "option": "1,402.7",
+              "text": "The part is already in the whole. 69% of the whole is 572.7. 572.7 ÷ 0.69 = 830."
+            },
+            {
+              "option": "840",
+              "text": "That is 10 too much. 69% of the whole is 572.7. 572.7 ÷ 0.69 = 830."
+            }
+          ],
+          "right": "830. 69% of the whole is 572.7. 572.7 ÷ 0.69 = 830."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Solve the equation: x% of 80 = 150.",
+          "answer": "187.5",
+          "wrong": [
+            {
+              "option": "1.875",
+              "text": "1.875 is the decimal. x is the number in front of the percent sign. 150 ÷ 80 = 1.875, and that is 187.5%. So x is 187.5."
+            },
+            {
+              "option": "18.75",
+              "text": "The decimal point is one place too far to the left. 150 ÷ 80 = 1.875, and that is 187.5%. So x is 187.5."
+            },
+            {
+              "option": "150",
+              "text": "That is the part, not the percent. 150 ÷ 80 = 1.875, and that is 187.5%. So x is 187.5."
+            }
+          ],
+          "right": "187.5. 150 ÷ 80 = 1.875, and that is 187.5%. So x is 187.5."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which proportion fits this: x is 120% of 600?",
+          "answer": "x/600 = 120/100",
+          "wrong": [
+            {
+              "option": "120/x = 600/100",
+              "text": "The percent and 100 belong to the same ratio. x is the part and 600 is the whole, just as 120 is the part of 100."
+            },
+            {
+              "option": "120/600 = x/100",
+              "text": "The percent and 100 belong to the same ratio. x is the part and 600 is the whole, just as 120 is the part of 100."
+            },
+            {
+              "option": "600/x = 120/100",
+              "text": "The part must be above the whole, as the percent is above 100. x is the part and 600 is the whole, just as 120 is the part of 100."
+            }
+          ],
+          "right": "x/600 = 120/100. x is the part and 600 is the whole, just as 120 is the part of 100."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "25% of x is 55. What is 80% of x?",
+          "answer": "176",
+          "wrong": [
+            {
+              "option": "44",
+              "text": "That is 80% of 55, not of x. x is 55 ÷ 0.25 = 220, and 80% of 220 = 0.8 × 220 = 176."
+            },
+            {
+              "option": "121",
+              "text": "That is the difference of 25% and 80% of x. x is 55 ÷ 0.25 = 220, and 80% of 220 = 0.8 × 220 = 176."
+            },
+            {
+              "option": "110",
+              "text": "Percents cannot be added to a number. x is 55 ÷ 0.25 = 220, and 80% of 220 = 0.8 × 220 = 176."
+            }
+          ],
+          "right": "176. x is 55 ÷ 0.25 = 220, and 80% of 220 = 0.8 × 220 = 176."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Solve the equation: 15% of x = 24% of 200.",
+          "answer": "320",
+          "wrong": [
+            {
+              "option": "330",
+              "text": "Check: 15% of 330 is 49.5. 24% of 200 = 0.24 × 200 = 48. So 15% of x is 48, and 48 ÷ 0.15 = 320."
+            },
+            {
+              "option": "340",
+              "text": "That is 20 too much. 24% of 200 = 0.24 × 200 = 48. So 15% of x is 48, and 48 ÷ 0.15 = 320."
+            },
+            {
+              "option": "7.2",
+              "text": "Divide by 0.15, do not multiply by it. 24% of 200 = 0.24 × 200 = 48. So 15% of x is 48, and 48 ÷ 0.15 = 320."
+            }
+          ],
+          "right": "320. 24% of 200 = 0.24 × 200 = 48. So 15% of x is 48, and 48 ÷ 0.15 = 320."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,450 @@
+{
+  "id": "g7-2.5.3",
+  "number": "2.5.3",
+  "name": "Write equations for proportional relationships from graphs",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "From a graph to an equation",
+      "text": "A straight line through (0, 0) has the equation y = kx. Choose a point where the line meets the grid exactly, and read both numbers on the axes. Divide y by x to get k. Do not just count spaces, because one space can stand for 5 or 10. A steeper line has a greater k."
+    },
+    {
+      "heading": "Example",
+      "text": "The line goes through (0, 0) and (30, 1,110). 1,110 ÷ 30 = 37, so the equation is **y = 37x**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which equation does this line have?",
+          "answer": "y = 15x",
+          "wrong": [
+            {
+              "option": "y = 16x",
+              "text": "Test it with the point (4, 60): it gives too much. The line goes through (0, 0) and (4, 60), so k = 60 ÷ 4 = 15."
+            },
+            {
+              "option": "y = x + 56",
+              "text": "That fits only the point (4, 60). The line goes through (0, 0). The line goes through (0, 0) and (4, 60), so k = 60 ÷ 4 = 15."
+            },
+            {
+              "option": "y = 3x",
+              "text": "Read the numbers on the axes, do not only count spaces. The line goes through (0, 0) and (4, 60), so k = 60 ÷ 4 = 15."
+            }
+          ],
+          "right": "y = 15x. The line goes through (0, 0) and (4, 60), so k = 60 ÷ 4 = 15.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sx": 4,
+            "sy": 20,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    4,
+                    60
+                  ],
+                  [
+                    8,
+                    120
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "h are the hours, d the dollars. Which equation fits?",
+          "answer": "d = 3h",
+          "wrong": [
+            {
+              "option": "h = 3d",
+              "text": "The two letters are switched. The line goes through (0, 0) and (2, 6), so k = 6 ÷ 2 = 3."
+            },
+            {
+              "option": "d = 4h",
+              "text": "Test it with the point (2, 6): it gives too much. The line goes through (0, 0) and (2, 6), so k = 6 ÷ 2 = 3."
+            },
+            {
+              "option": "d = 1/3 h",
+              "text": "That is the hours divided by the dollars, not the other way around. The line goes through (0, 0) and (2, 6), so k = 6 ÷ 2 = 3."
+            }
+          ],
+          "right": "d = 3h. The line goes through (0, 0) and (2, 6), so k = 6 ÷ 2 = 3.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sy": 6,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    6
+                  ],
+                  [
+                    4,
+                    12
+                  ],
+                  [
+                    6,
+                    18
+                  ]
+                ]
+              }
+            ],
+            "xl": "h",
+            "yl": "d"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which equation with a fraction does this line have?",
+          "answer": "y = 3/10 x",
+          "wrong": [
+            {
+              "option": "y = 1 3/10 x",
+              "text": "Test it with a point of the line: it gives too much. The line goes through (0, 0) and (10, 3), so k = 3 ÷ 10 = 0.3."
+            },
+            {
+              "option": "y = x − 7",
+              "text": "That fits only the point (10, 3). The line goes through (0, 0). The line goes through (0, 0) and (10, 3), so k = 3 ÷ 10 = 0.3."
+            },
+            {
+              "option": "y = 2/5 x",
+              "text": "Test it with a point of the line: it gives too much. The line goes through (0, 0) and (10, 3), so k = 3 ÷ 10 = 0.3."
+            }
+          ],
+          "right": "y = 3/10 x. The line goes through (0, 0) and (10, 3), so k = 3 ÷ 10 = 0.3.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sx": 10,
+            "sy": 3,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    10,
+                    3
+                  ],
+                  [
+                    20,
+                    6
+                  ],
+                  [
+                    30,
+                    9
+                  ],
+                  [
+                    40,
+                    12
+                  ],
+                  [
+                    50,
+                    15
+                  ],
+                  [
+                    60,
+                    18
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "You draw the line of y = 20x. Which graph is right?",
+          "answer": "Graph through (0, 0), (1, 20), (2, 40)",
+          "wrong": [
+            {
+              "option": "Graph through (0, 0), (3, 20), (6, 40)",
+              "text": "This line goes through (3, 20), but the equation does not. 1 × 20 = 20, so the line goes through (1, 20)."
+            },
+            {
+              "option": "Graph through (0, 0), (2, 10), (4, 20)",
+              "text": "This line goes through (2, 10), but the equation does not. 1 × 20 = 20, so the line goes through (1, 20)."
+            },
+            {
+              "option": "Graph through (0, 0), (1, 10), (2, 20)",
+              "text": "This line goes through (1, 10), but the equation does not. 1 × 20 = 20, so the line goes through (1, 20)."
+            }
+          ],
+          "right": "Graph through (0, 0), (1, 20), (2, 40). 1 × 20 = 20, so the line goes through (1, 20).",
+          "optionPics": {
+            "Graph through (0, 0), (1, 20), (2, 40)": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sy": 10,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      20
+                    ],
+                    [
+                      2,
+                      40
+                    ],
+                    [
+                      3,
+                      60
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Graph through (0, 0), (3, 20), (6, 40)": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sy": 10,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      3,
+                      20
+                    ],
+                    [
+                      6,
+                      40
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Graph through (0, 0), (2, 10), (4, 20)": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sy": 10,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      2,
+                      10
+                    ],
+                    [
+                      4,
+                      20
+                    ],
+                    [
+                      6,
+                      30
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Graph through (0, 0), (1, 10), (2, 20)": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sy": 10,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      10
+                    ],
+                    [
+                      2,
+                      20
+                    ],
+                    [
+                      3,
+                      30
+                    ],
+                    [
+                      4,
+                      40
+                    ],
+                    [
+                      5,
+                      50
+                    ],
+                    [
+                      6,
+                      60
+                    ]
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Two lines, two constants. Which equation has line B?",
+          "answer": "y = 0.3x",
+          "wrong": [
+            {
+              "option": "y = x − 7",
+              "text": "That fits only the point (10, 3). The line goes through (0, 0). The line goes through (0, 0) and (10, 3), so k = 3 ÷ 10 = 0.3."
+            },
+            {
+              "option": "y = 3 1/3 x",
+              "text": "That is x divided by y. k is y divided by x. The line goes through (0, 0) and (10, 3), so k = 3 ÷ 10 = 0.3."
+            },
+            {
+              "option": "y = 1.3x",
+              "text": "Test it with the point (10, 3): it gives too much. The line goes through (0, 0) and (10, 3), so k = 3 ÷ 10 = 0.3."
+            }
+          ],
+          "right": "y = 0.3x. The line goes through (0, 0) and (10, 3), so k = 3 ÷ 10 = 0.3.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sx": 10,
+            "sy": 3,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    10,
+                    9
+                  ],
+                  [
+                    20,
+                    18
+                  ]
+                ],
+                "n": "A"
+              },
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    10,
+                    3
+                  ],
+                  [
+                    20,
+                    6
+                  ],
+                  [
+                    30,
+                    9
+                  ],
+                  [
+                    40,
+                    12
+                  ],
+                  [
+                    50,
+                    15
+                  ],
+                  [
+                    60,
+                    18
+                  ]
+                ],
+                "n": "B"
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Another line is half as steep. What is its equation?",
+          "answer": "y = 15x",
+          "wrong": [
+            {
+              "option": "y = 30.5x",
+              "text": "Multiply the constant 30, do not add to it. Here k = 60 ÷ 2 = 30, and the other line has k = 15."
+            },
+            {
+              "option": "y = 30x",
+              "text": "That is the line of the graph. Here k = 60 ÷ 2 = 30, and the other line has k = 15."
+            },
+            {
+              "option": "y = 30x + 0.5",
+              "text": "Every proportional line goes through (0, 0), so nothing is added to it. Here k = 60 ÷ 2 = 30, and the other line has k = 15."
+            }
+          ],
+          "right": "y = 15x. Here k = 60 ÷ 2 = 30, and the other line has k = 15.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sy": 20,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    60
+                  ],
+                  [
+                    4,
+                    120
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "g7-5.5.4",
+  "number": "5.5.4",
+  "name": "Solve one-step inequalities",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "One step, four kinds",
+      "text": "Look at what happens to the letter and undo it on both sides: subtract what is added, add what is subtracted, divide by a factor, multiply by a divisor. For a fraction as a factor, multiply by the reciprocal. Only multiplying or dividing by a negative number turns the sign around. If you look for a missing factor, the sign tells you something: if it turned around, the factor is negative. Test one solution in the first inequality."
+    },
+    {
+      "heading": "Example",
+      "text": "x ÷ (−20) ≥ 30: multiply by −20 and turn the sign around, so **x ≤ −600**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which numbers m make m − 18 > −50 true?",
+          "answer": "m > −32",
+          "wrong": [
+            {
+              "option": "m < −68",
+              "text": "The first step is to add 18 to both sides. Add 18 to both sides: m > −32."
+            },
+            {
+              "option": "m > −68",
+              "text": "The first step is to add 18 to both sides. Add 18 to both sides: m > −32."
+            },
+            {
+              "option": "m < −32",
+              "text": "The sign turns only for a negative factor, not because the other side is negative. Add 18 to both sides: m > −32."
+            }
+          ],
+          "right": "m > −32. Add 18 to both sides: m > −32."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What are the solutions of −2k > 4?",
+          "answer": "k < −2",
+          "wrong": [
+            {
+              "option": "k < 6",
+              "text": "−2k means −2 times k, so subtracting −2 does not help. Divide by −2 and turn the sign around: k < −2."
+            },
+            {
+              "option": "k > −2",
+              "text": "You divide or multiply by a negative number, so the sign turns around. Divide by −2 and turn the sign around: k < −2."
+            },
+            {
+              "option": "k > 6",
+              "text": "−2k means −2 times k, so subtracting −2 does not help. Divide by −2 and turn the sign around: k < −2."
+            }
+          ],
+          "right": "k < −2. Divide by −2 and turn the sign around: k < −2."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which numbers x make x ÷ (−5) ≥ 7 true?",
+          "answer": "x ≤ −35",
+          "wrong": [
+            {
+              "option": "x ≥ 2",
+              "text": "To undo “÷ (−5)”, multiply. Do not add. Multiply by −5 and turn the sign around: x ≤ −35."
+            },
+            {
+              "option": "x ≤ 2",
+              "text": "To undo “÷ (−5)”, multiply. Do not add. Multiply by −5 and turn the sign around: x ≤ −35."
+            },
+            {
+              "option": "x ≥ −35",
+              "text": "You divide or multiply by a negative number, so the sign turns around. Multiply by −5 and turn the sign around: x ≤ −35."
+            }
+          ],
+          "right": "x ≤ −35. Multiply by −5 and turn the sign around: x ≤ −35."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The solutions are x ≥ 25. Which inequality is it?",
+          "answer": "x + 14 ≥ 39",
+          "wrong": [
+            {
+              "option": "x + 14 ≤ −11",
+              "text": "Its solutions are x ≤ −25. Subtract 14 from both sides: x ≥ 25."
+            },
+            {
+              "option": "x + 14 > 39",
+              "text": "Its solutions are x > 25. Subtract 14 from both sides: x ≥ 25."
+            },
+            {
+              "option": "x + 14 ≤ 39",
+              "text": "Its solutions are x ≤ 25. Subtract 14 from both sides: x ≥ 25."
+            }
+          ],
+          "right": "x + 14 ≥ 39. Subtract 14 from both sides: x ≥ 25."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Solve 21 > −2.1x. Which solutions are right?",
+          "answer": "x > −10",
+          "wrong": [
+            {
+              "option": "x > −44.1",
+              "text": "Divide by −2.1, do not multiply. Read it from the letter: −2.1x < 21. Divide by −2.1 and turn the sign around: x > −10."
+            },
+            {
+              "option": "x < −44.1",
+              "text": "Divide by −2.1, do not multiply. Read it from the letter: −2.1x < 21. Divide by −2.1 and turn the sign around: x > −10."
+            },
+            {
+              "option": "x < −10",
+              "text": "You divide or multiply by a negative number, so the sign turns around. Read it from the letter: −2.1x < 21. Divide by −2.1 and turn the sign around: x > −10."
+            }
+          ],
+          "right": "x > −10. Read it from the letter: −2.1x < 21. Divide by −2.1 and turn the sign around: x > −10."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "x ÷ ___ < 8 has the solutions x > −56. Find the missing number.",
+          "answer": "−7",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "The sign turned around, so the number is negative. −56 ÷ 8 = −7. The sign turned around, and that fits a negative number."
+            },
+            {
+              "option": "−64",
+              "text": "Look for a factor, not for a difference. −56 ÷ 8 = −7. The sign turned around, and that fits a negative number."
+            },
+            {
+              "option": "8",
+              "text": "That number is in the inequality already. −56 ÷ 8 = −7. The sign turned around, and that fits a negative number."
+            }
+          ],
+          "right": "−7. −56 ÷ 8 = −7. The sign turned around, and that fits a negative number."
+        }
+      ]
+    }
+  ]
+}

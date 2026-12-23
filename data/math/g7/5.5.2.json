@@ -1,0 +1,310 @@
+{
+  "id": "g7-5.5.2",
+  "number": "5.5.2",
+  "name": "Solve and graph one-step multiplication and division inequalities",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Turn the sign, then draw",
+      "text": "Get the letter alone by multiplying or dividing both sides. If you multiply or divide by a negative number, turn the sign around. Only then draw the graph, from the last line and not from the first one. An open circle leaves the number out, a closed one takes it in. The arrow goes to the right for greater numbers and to the left for lesser ones. Test a number under the arrow in the first inequality: it must make it true."
+    },
+    {
+      "heading": "Example",
+      "text": "−5x ≤ 100: divide by −5, so **x ≥ −20**. Closed circle at −20, arrow to the right."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Solve 12t ≥ −84. Which graph is right?",
+          "answer": "Closed circle at −7, arrow to the right",
+          "wrong": [
+            {
+              "option": "Closed circle at 7, arrow to the right",
+              "text": "The number has the wrong sign. Work out the last step again. Divide by 12: t ≥ −7. The circle is closed."
+            },
+            {
+              "option": "Closed circle at −7, arrow to the left",
+              "text": "The sign turns only for a negative factor, not because the other side is negative. Divide by 12: t ≥ −7. The circle is closed."
+            },
+            {
+              "option": "Closed circle at 7, arrow to the left",
+              "text": "The number has the wrong sign. Work out the last step again. Divide by 12: t ≥ −7. The circle is closed."
+            }
+          ],
+          "right": "Closed circle at −7, arrow to the right. Divide by 12: t ≥ −7. The circle is closed.",
+          "optionPics": {
+            "Closed circle at −7, arrow to the right": {
+              "kind": "ray",
+              "lo": -10,
+              "hi": -4,
+              "lab": 2,
+              "at": -7,
+              "open": false,
+              "dir": 1
+            },
+            "Closed circle at −7, arrow to the left": {
+              "kind": "ray",
+              "lo": -10,
+              "hi": -4,
+              "lab": 2,
+              "at": -7,
+              "open": false,
+              "dir": -1
+            },
+            "Closed circle at 7, arrow to the right": {
+              "kind": "ray",
+              "lo": 4,
+              "hi": 10,
+              "at": 7,
+              "open": false,
+              "dir": 1
+            },
+            "Closed circle at 7, arrow to the left": {
+              "kind": "ray",
+              "lo": 4,
+              "hi": 10,
+              "at": 7,
+              "open": false,
+              "dir": -1
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Solve −11t < −99. Which graph is right?",
+          "answer": "Open circle at 9, arrow to the right",
+          "wrong": [
+            {
+              "option": "Open circle at −9, arrow to the left",
+              "text": "The number has the wrong sign. Work out the last step again. Divide by −11 and turn the sign around: t > 9. The circle is open."
+            },
+            {
+              "option": "Open circle at −9, arrow to the right",
+              "text": "The number has the wrong sign. Work out the last step again. Divide by −11 and turn the sign around: t > 9. The circle is open."
+            },
+            {
+              "option": "Open circle at 9, arrow to the left",
+              "text": "You divide or multiply by a negative number, so the sign turns around. Divide by −11 and turn the sign around: t > 9. The circle is open."
+            }
+          ],
+          "right": "Open circle at 9, arrow to the right. Divide by −11 and turn the sign around: t > 9. The circle is open.",
+          "optionPics": {
+            "Open circle at 9, arrow to the right": {
+              "kind": "ray",
+              "lo": 5,
+              "hi": 11,
+              "at": 9,
+              "open": true,
+              "dir": 1
+            },
+            "Open circle at 9, arrow to the left": {
+              "kind": "ray",
+              "lo": 5,
+              "hi": 11,
+              "at": 9,
+              "open": true,
+              "dir": -1
+            },
+            "Open circle at −9, arrow to the right": {
+              "kind": "ray",
+              "lo": -13,
+              "hi": -7,
+              "lab": 2,
+              "at": -9,
+              "open": true,
+              "dir": 1
+            },
+            "Open circle at −9, arrow to the left": {
+              "kind": "ray",
+              "lo": -13,
+              "hi": -7,
+              "lab": 2,
+              "at": -9,
+              "open": true,
+              "dir": -1
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which inequality has this graph?",
+          "answer": "−11n > 33",
+          "wrong": [
+            {
+              "option": "−11n < 33",
+              "text": "Its solutions are n > −3. Divide by −11 and turn the sign around: n < −3. The circle at −3 is open, and the arrow goes to the left."
+            },
+            {
+              "option": "−11n ≥ 33",
+              "text": "Its solutions are n ≤ −3. Divide by −11 and turn the sign around: n < −3. The circle at −3 is open, and the arrow goes to the left."
+            },
+            {
+              "option": "−11n ≤ 33",
+              "text": "Its solutions are n ≥ −3. Divide by −11 and turn the sign around: n < −3. The circle at −3 is open, and the arrow goes to the left."
+            }
+          ],
+          "right": "−11n > 33. Divide by −11 and turn the sign around: n < −3. The circle at −3 is open, and the arrow goes to the left.",
+          "pic": {
+            "kind": "ray",
+            "lo": -7,
+            "hi": -1,
+            "at": -3,
+            "open": true,
+            "dir": -1
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Solve 1 < m ÷ (−4). Which graph is right?",
+          "answer": "Open circle at −4, arrow to the left",
+          "wrong": [
+            {
+              "option": "Closed circle at −4, arrow to the right",
+              "text": "You divide or multiply by a negative number, so the sign turns around. Read it from the letter: m ÷ (−4) > 1. Multiply by −4 and turn the sign around: m < −4. The circle is open."
+            },
+            {
+              "option": "Closed circle at −4, arrow to the left",
+              "text": "The sign is >, so −4 is not a solution. Read it from the letter: m ÷ (−4) > 1. Multiply by −4 and turn the sign around: m < −4. The circle is open."
+            },
+            {
+              "option": "Open circle at −4, arrow to the right",
+              "text": "You divide or multiply by a negative number, so the sign turns around. Read it from the letter: m ÷ (−4) > 1. Multiply by −4 and turn the sign around: m < −4. The circle is open."
+            }
+          ],
+          "right": "Open circle at −4, arrow to the left. Read it from the letter: m ÷ (−4) > 1. Multiply by −4 and turn the sign around: m < −4. The circle is open.",
+          "optionPics": {
+            "Open circle at −4, arrow to the left": {
+              "kind": "ray",
+              "lo": -6,
+              "hi": 0,
+              "at": -4,
+              "open": true,
+              "dir": -1
+            },
+            "Open circle at −4, arrow to the right": {
+              "kind": "ray",
+              "lo": -6,
+              "hi": 0,
+              "at": -4,
+              "open": true,
+              "dir": 1
+            },
+            "Closed circle at −4, arrow to the left": {
+              "kind": "ray",
+              "lo": -6,
+              "hi": 0,
+              "at": -4,
+              "open": false,
+              "dir": -1
+            },
+            "Closed circle at −4, arrow to the right": {
+              "kind": "ray",
+              "lo": -6,
+              "hi": 0,
+              "at": -4,
+              "open": false,
+              "dir": 1
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana graphs −9m > −36. What is wrong?",
+          "answer": "The circle must be at 4",
+          "wrong": [
+            {
+              "option": "The arrow must go to the right",
+              "text": "The solutions are m < 4, so the arrow is right. Divide by −9 and turn the sign around: m < 4."
+            },
+            {
+              "option": "Nothing: the graph is right",
+              "text": "Solve it, and then compare the circle and the arrow. Divide by −9 and turn the sign around: m < 4."
+            },
+            {
+              "option": "The circle must be closed",
+              "text": "The circle fits the sign already. Divide by −9 and turn the sign around: m < 4."
+            }
+          ],
+          "right": "The circle must be at 4. Divide by −9 and turn the sign around: m < 4.",
+          "pic": {
+            "kind": "ray",
+            "lo": -29,
+            "hi": -23,
+            "lab": 2,
+            "at": -27,
+            "open": true,
+            "dir": -1
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which graph shows the solutions of −3x > 8?",
+          "answer": "Open circle at −2 2/3, arrow to the left",
+          "wrong": [
+            {
+              "option": "Open circle at 11, arrow to the left",
+              "text": "−3x means −3 times x, so subtracting −3 does not help. Divide by −3 and turn the sign around: x < −2 2/3. The circle is open."
+            },
+            {
+              "option": "Open circle at −2 2/3, arrow to the right",
+              "text": "You divide or multiply by a negative number, so the sign turns around. Divide by −3 and turn the sign around: x < −2 2/3. The circle is open."
+            },
+            {
+              "option": "Open circle at 11, arrow to the right",
+              "text": "−3x means −3 times x, so subtracting −3 does not help. Divide by −3 and turn the sign around: x < −2 2/3. The circle is open."
+            }
+          ],
+          "right": "Open circle at −2 2/3, arrow to the left. Divide by −3 and turn the sign around: x < −2 2/3. The circle is open.",
+          "optionPics": {
+            "Open circle at −2 2/3, arrow to the left": {
+              "kind": "ray",
+              "lo": -11,
+              "hi": -3,
+              "den": 3,
+              "at": -8,
+              "open": true,
+              "dir": -1
+            },
+            "Open circle at −2 2/3, arrow to the right": {
+              "kind": "ray",
+              "lo": -11,
+              "hi": -3,
+              "den": 3,
+              "at": -8,
+              "open": true,
+              "dir": 1
+            },
+            "Open circle at 11, arrow to the left": {
+              "kind": "ray",
+              "lo": 30,
+              "hi": 38,
+              "den": 3,
+              "at": 33,
+              "open": true,
+              "dir": -1
+            },
+            "Open circle at 11, arrow to the right": {
+              "kind": "ray",
+              "lo": 30,
+              "hi": 38,
+              "den": 3,
+              "at": 33,
+              "open": true,
+              "dir": 1
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

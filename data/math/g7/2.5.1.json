@@ -1,0 +1,484 @@
+{
+  "id": "g7-2.5.1",
+  "number": "2.5.1",
+  "name": "Identify graphs of proportional relationships",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "How it looks",
+      "text": "The graph of a proportional relationship is a straight line through the point (0, 0). Both must be true. A straight line that starts higher is not proportional, because then x = 0 does not give y = 0. A curve is not proportional, because its quotients y ÷ x change. All the points of a proportional graph have the same quotient y ÷ x."
+    },
+    {
+      "heading": "Example",
+      "text": "(30, 990) and (40, 1,320) are on a straight line with (0, 0): 990 ÷ 30 = 33, and 1,320 ÷ 40 = 33. **It is proportional**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which graph shows a proportional relationship?",
+          "answer": "Graph through (0, 0), (1, 20), (2, 40)",
+          "wrong": [
+            {
+              "option": "Graph through (1, 0), (3, 30), (5, 60)",
+              "text": "It starts at (1, 0), not at (0, 0). It is a straight line through (0, 0)."
+            },
+            {
+              "option": "Graph through (0, 10), (2, 20), (4, 30)",
+              "text": "It starts at (0, 10), not at (0, 0). It is a straight line through (0, 0)."
+            },
+            {
+              "option": "Graph through (0, 0), (1, 30), (2, 50)",
+              "text": "It starts at (0, 0), but it is not a straight line. It is a straight line through (0, 0)."
+            }
+          ],
+          "right": "Graph through (0, 0), (1, 20), (2, 40). It is a straight line through (0, 0).",
+          "optionPics": {
+            "Graph through (0, 0), (1, 20), (2, 40)": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sy": 10,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      20
+                    ],
+                    [
+                      2,
+                      40
+                    ],
+                    [
+                      3,
+                      60
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Graph through (1, 0), (3, 30), (5, 60)": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sy": 10,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      3,
+                      30
+                    ],
+                    [
+                      5,
+                      60
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Graph through (0, 10), (2, 20), (4, 30)": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sy": 10,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      10
+                    ],
+                    [
+                      2,
+                      20
+                    ],
+                    [
+                      4,
+                      30
+                    ],
+                    [
+                      6,
+                      40
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Graph through (0, 0), (1, 30), (2, 50)": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sy": 10,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      30
+                    ],
+                    [
+                      2,
+                      50
+                    ],
+                    [
+                      4,
+                      60
+                    ]
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Is this relationship proportional? Which reason is right?",
+          "answer": "No: it misses (0, 0)",
+          "wrong": [
+            {
+              "option": "Yes: straight through (0, 0)",
+              "text": "Check both: the line and the point (0, 0). It is a straight line, but it starts at (0, 10)."
+            },
+            {
+              "option": "Yes: y always grows",
+              "text": "That is not enough: it must be a straight line through (0, 0). It is a straight line, but it starts at (0, 10)."
+            },
+            {
+              "option": "No: it is not straight",
+              "text": "All the points are on one straight line. It is a straight line, but it starts at (0, 10)."
+            }
+          ],
+          "right": "No: it misses (0, 0). It is a straight line, but it starts at (0, 10).",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sy": 10,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    10
+                  ],
+                  [
+                    3,
+                    30
+                  ],
+                  [
+                    6,
+                    50
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Three graphs show y = kx. Which one does not?",
+          "answer": "Graph through (0, 0), (2, 2), (4, 6)",
+          "wrong": [
+            {
+              "option": "Graph through (0, 0), (1, 2), (2, 4)",
+              "text": "This is a straight line through (0, 0). It is not a straight line."
+            },
+            {
+              "option": "Graph through (0, 0), (2, 6), (4, 12)",
+              "text": "This is a straight line through (0, 0). It is not a straight line."
+            },
+            {
+              "option": "Graph through (0, 0), (2, 2), (4, 4)",
+              "text": "This is a straight line through (0, 0). It is not a straight line."
+            }
+          ],
+          "right": "Graph through (0, 0), (2, 2), (4, 6). It is not a straight line.",
+          "optionPics": {
+            "Graph through (0, 0), (2, 2), (4, 6)": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sy": 2,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      2,
+                      2
+                    ],
+                    [
+                      4,
+                      6
+                    ],
+                    [
+                      5,
+                      12
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Graph through (0, 0), (1, 2), (2, 4)": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sy": 2,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      2
+                    ],
+                    [
+                      2,
+                      4
+                    ],
+                    [
+                      3,
+                      6
+                    ],
+                    [
+                      4,
+                      8
+                    ],
+                    [
+                      5,
+                      10
+                    ],
+                    [
+                      6,
+                      12
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Graph through (0, 0), (2, 6), (4, 12)": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sy": 2,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      2,
+                      6
+                    ],
+                    [
+                      4,
+                      12
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Graph through (0, 0), (2, 2), (4, 4)": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sy": 2,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      2,
+                      2
+                    ],
+                    [
+                      4,
+                      4
+                    ],
+                    [
+                      6,
+                      6
+                    ]
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which line shows a proportional relationship?",
+          "answer": "Only line B",
+          "wrong": [
+            {
+              "option": "Neither line",
+              "text": "Check for each line whether it goes through (0, 0). Line A starts at (0, 2), and line B starts at (0, 0)."
+            },
+            {
+              "option": "Both lines",
+              "text": "Check for each line whether it goes through (0, 0). Line A starts at (0, 2), and line B starts at (0, 0)."
+            },
+            {
+              "option": "Only line A",
+              "text": "Check for each line whether it goes through (0, 0). Line A starts at (0, 2), and line B starts at (0, 0)."
+            }
+          ],
+          "right": "Only line B. Line A starts at (0, 2), and line B starts at (0, 0).",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sy": 2,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    2,
+                    6
+                  ],
+                  [
+                    3,
+                    8
+                  ],
+                  [
+                    4,
+                    10
+                  ],
+                  [
+                    5,
+                    12
+                  ]
+                ],
+                "n": "A"
+              },
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    6,
+                    6
+                  ]
+                ],
+                "n": "B"
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The graph of a proportional relationship goes through (24, 50.4). Which point is on it, too?",
+          "answer": "(17, 35.7)",
+          "wrong": [
+            {
+              "option": "(17, 37.8)",
+              "text": "For x = 17, that is 2.1 too much. 50.4 ÷ 24 = 2.1, and 17 × 2.1 = 35.7."
+            },
+            {
+              "option": "(17, 33.6)",
+              "text": "For x = 17, that is 2.1 too little. 50.4 ÷ 24 = 2.1, and 17 × 2.1 = 35.7."
+            },
+            {
+              "option": "(35.7, 17)",
+              "text": "The two numbers are switched. 50.4 ÷ 24 = 2.1, and 17 × 2.1 = 35.7."
+            }
+          ],
+          "right": "(17, 35.7). 50.4 ÷ 24 = 2.1, and 17 × 2.1 = 35.7."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How far down must the line move to be proportional?",
+          "answer": "25",
+          "wrong": [
+            {
+              "option": "12.5",
+              "text": "That is half a space. Go back along the line to x = 0: there y is 25, but it must be 0."
+            },
+            {
+              "option": "1",
+              "text": "Read the numbers on the axis, do not only count spaces. Go back along the line to x = 0: there y is 25, but it must be 0."
+            },
+            {
+              "option": "75",
+              "text": "That is y for x = 5. Go back to x = 0. Go back along the line to x = 0: there y is 25, but it must be 0."
+            }
+          ],
+          "right": "25. Go back along the line to x = 0: there y is 25, but it must be 0.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sx": 5,
+            "sy": 25,
+            "lns": [
+              {
+                "p": [
+                  [
+                    5,
+                    75
+                  ],
+                  [
+                    10,
+                    125
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

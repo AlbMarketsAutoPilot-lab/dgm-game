@@ -1,0 +1,149 @@
+{
+  "id": "g7-3.5.2",
+  "number": "3.5.2",
+  "name": "Find the percent: tax, discount, and more",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Which percent is it?",
+      "text": "To find a percent, you need two amounts: the part and what it is compared with. Tax, tip and markup are compared with the price or cost before they were added, a discount with the full price. Subtract first to find the tax, the tip or the discount in dollars. Then divide by the first price and write the decimal as a percent. For two discounts, multiply what you still pay each time. What is missing to 100% is the one discount that does the same."
+    },
+    {
+      "heading": "Example",
+      "text": "A sofa costs $800, or $826 with tax. The tax is $26. 26 ÷ 800 = 0.0325, so it is **3.25%**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A backpack costs $360. The total with sales tax is $394.20. What is the tax rate?",
+          "answer": "9.5%",
+          "wrong": [
+            {
+              "option": "8.5%",
+              "text": "That is 1% too little. The tax is $394.20 − $360 = $34.20. $34.20 ÷ $360 = 0.095 = 9.5%."
+            },
+            {
+              "option": "4.5%",
+              "text": "That is 5% too little. The tax is $394.20 − $360 = $34.20. $34.20 ÷ $360 = 0.095 = 9.5%."
+            },
+            {
+              "option": "0.95%",
+              "text": "The decimal point is one place too far to the left. The tax is $394.20 − $360 = $34.20. $34.20 ÷ $360 = 0.095 = 9.5%."
+            }
+          ],
+          "right": "9.5%. The tax is $394.20 − $360 = $34.20. $34.20 ÷ $360 = 0.095 = 9.5%."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The price of a lamp goes from $370 down to $251.60. What percent is the markdown?",
+          "answer": "32%",
+          "wrong": [
+            {
+              "option": "31%",
+              "text": "That is 1% too little. The discount is $370 − $251.60 = $118.40. $118.40 ÷ $370 = 0.32 = 32%."
+            },
+            {
+              "option": "68%",
+              "text": "That is what you still pay. The discount is $370 − $251.60 = $118.40. $118.40 ÷ $370 = 0.32 = 32%."
+            },
+            {
+              "option": "34%",
+              "text": "That is 2% too much. The discount is $370 − $251.60 = $118.40. $118.40 ÷ $370 = 0.32 = 32%."
+            }
+          ],
+          "right": "32%. The discount is $370 − $251.60 = $118.40. $118.40 ÷ $370 = 0.32 = 32%."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A haircut costs $148, and Ana pays $177.60 with the tip. What percent is the tip?",
+          "answer": "20%",
+          "wrong": [
+            {
+              "option": "19%",
+              "text": "That is 1% too little. The tip is $177.60 − $148 = $29.60. $29.60 ÷ $148 = 0.2 = 20%."
+            },
+            {
+              "option": "15%",
+              "text": "That is 5% too little. The tip is $177.60 − $148 = $29.60. $29.60 ÷ $148 = 0.2 = 20%."
+            },
+            {
+              "option": "2%",
+              "text": "The decimal point is one place too far to the left. The tip is $177.60 − $148 = $29.60. $29.60 ÷ $148 = 0.2 = 20%."
+            }
+          ],
+          "right": "20%. The tip is $177.60 − $148 = $29.60. $29.60 ÷ $148 = 0.2 = 20%."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "One jersey costs $56. A group pays only $159.60 for 3 jerseys. What percent does the group save?",
+          "answer": "5%",
+          "wrong": [
+            {
+              "option": "10%",
+              "text": "That is 5% too much. The full price is 3 × $56 = $168, and $168 − $159.60 = $8.40. $8.40 ÷ $168 = 0.05 = 5%."
+            },
+            {
+              "option": "8.4%",
+              "text": "Those are dollars, not percents. The full price is 3 × $56 = $168, and $168 − $159.60 = $8.40. $8.40 ÷ $168 = 0.05 = 5%."
+            },
+            {
+              "option": "95%",
+              "text": "That is what the group pays. The full price is 3 × $56 = $168, and $168 − $159.60 = $8.40. $8.40 ÷ $168 = 0.05 = 5%."
+            }
+          ],
+          "right": "5%. The full price is 3 × $56 = $168, and $168 − $159.60 = $8.40. $8.40 ÷ $168 = 0.05 = 5%."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A tent is 35% off. Then another 10% is taken off the sale price. Which single discount is the same?",
+          "answer": "41.5%",
+          "wrong": [
+            {
+              "option": "40.5%",
+              "text": "That is 1% too little. You pay 65% and then 90% of that: 0.65 × 0.9 = 0.585, or 58.5%. The discount is 100% − 58.5% = 41.5%."
+            },
+            {
+              "option": "3.5%",
+              "text": "That is 10% of 35%. You pay 65% and then 90% of that: 0.65 × 0.9 = 0.585, or 58.5%. The discount is 100% − 58.5% = 41.5%."
+            },
+            {
+              "option": "4.15%",
+              "text": "The decimal point is one place too far to the left. You pay 65% and then 90% of that: 0.65 × 0.9 = 0.585, or 58.5%. The discount is 100% − 58.5% = 41.5%."
+            }
+          ],
+          "right": "41.5%. You pay 65% and then 90% of that: 0.65 × 0.9 = 0.585, or 58.5%. The discount is 100% − 58.5% = 41.5%."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A guitar for $100 is 35% off. With sales tax on the sale price, you pay $68.25. What percent is the tax?",
+          "answer": "5%",
+          "wrong": [
+            {
+              "option": "10%",
+              "text": "That is twice the tax. The sale price is 65% of $100 = 0.65 × $100 = $65. The tax is $68.25 − $65 = $3.25, and $3.25 ÷ $65 = 0.05 = 5%."
+            },
+            {
+              "option": "7%",
+              "text": "That is 2% too much. The sale price is 65% of $100 = 0.65 × $100 = $65. The tax is $68.25 − $65 = $3.25, and $3.25 ÷ $65 = 0.05 = 5%."
+            },
+            {
+              "option": "31.75%",
+              "text": "That compares the total with the regular price. The sale price is 65% of $100 = 0.65 × $100 = $65. The tax is $68.25 − $65 = $3.25, and $3.25 ÷ $65 = 0.05 = 5%."
+            }
+          ],
+          "right": "5%. The sale price is 65% of $100 = 0.65 × $100 = $65. The tax is $68.25 − $65 = $3.25, and $3.25 ÷ $65 = 0.05 = 5%."
+        }
+      ]
+    }
+  ]
+}

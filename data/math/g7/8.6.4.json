@@ -1,0 +1,379 @@
+{
+  "id": "g7-8.6.4",
+  "number": "8.6.4",
+  "name": "Area of semicircles and quarter circles",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "A part of the circle",
+      "text": "A half circle has half of the area of the whole circle, and a quarter circle has one fourth of it. Find the whole circle first: π times the radius times the radius. Then divide by 2 or by 4. Look at the picture: the straight side of a half circle is the diameter, but the straight sides of a quarter circle are radii. For figures with several parts, add the parts. If a part is cut out, subtract it. To go back, first find the area of the whole circle."
+    },
+    {
+      "heading": "Example",
+      "text": "Half circle with radius 100 units: 31,400 ÷ 2 = **15,700** square units."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the area, in square meters? Use 3.14 for π.",
+          "answer": "265.33",
+          "wrong": [
+            {
+              "option": "40.82",
+              "text": "That is half of the circumference. The whole circle is 3.14 × 13 × 13 = 530.66. Half of it is 530.66 ÷ 2 = 265.33."
+            },
+            {
+              "option": "66.82",
+              "text": "That is the perimeter. The whole circle is 3.14 × 13 × 13 = 530.66. Half of it is 530.66 ÷ 2 = 265.33."
+            },
+            {
+              "option": "84.5",
+              "text": "The factor π is missing. The whole circle is 3.14 × 13 × 13 = 530.66. Half of it is 530.66 ÷ 2 = 265.33."
+            }
+          ],
+          "right": "265.33. The whole circle is 3.14 × 13 × 13 = 530.66. Half of it is 530.66 ÷ 2 = 265.33.",
+          "pic": {
+            "kind": "circ",
+            "s": "half",
+            "q": [
+              13
+            ],
+            "t": [
+              "13 m"
+            ],
+            "by": "r"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A quarter circle: area in square meters? Use 3.14 for π.",
+          "answer": "50.24",
+          "wrong": [
+            {
+              "option": "150.72",
+              "text": "That is the part that is missing in the circle. The whole circle is 3.14 × 8 × 8 = 200.96. A quarter of it is 200.96 ÷ 4 = 50.24."
+            },
+            {
+              "option": "64",
+              "text": "That is the square around it. The whole circle is 3.14 × 8 × 8 = 200.96. A quarter of it is 200.96 ÷ 4 = 50.24."
+            },
+            {
+              "option": "100.48",
+              "text": "That is half of the circle. The whole circle is 3.14 × 8 × 8 = 200.96. A quarter of it is 200.96 ÷ 4 = 50.24."
+            }
+          ],
+          "right": "50.24. The whole circle is 3.14 × 8 × 8 = 200.96. A quarter of it is 200.96 ÷ 4 = 50.24.",
+          "pic": {
+            "kind": "circ",
+            "s": "quarter",
+            "q": [
+              8
+            ],
+            "t": [
+              "8 m"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A half circle has a radius of 21 centimeters. What is its exact area, in square centimeters?",
+          "answer": "220.5π",
+          "wrong": [
+            {
+              "option": "21π",
+              "text": "That belongs to the curved edge. 21 × 21 = 441, and 441 ÷ 2 = 220.5, so the area is 220.5π."
+            },
+            {
+              "option": "882π",
+              "text": "Square the radius, not the diameter. 21 × 21 = 441, and 441 ÷ 2 = 220.5, so the area is 220.5π."
+            },
+            {
+              "option": "241.5π",
+              "text": "Check: the radius times itself, and then divide. 21 × 21 = 441, and 441 ÷ 2 = 220.5, so the area is 220.5π."
+            }
+          ],
+          "right": "220.5π. 21 × 21 = 441, and 441 ÷ 2 = 220.5, so the area is 220.5π."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many square centimeters is this window? Use 3.14 for π.",
+          "answer": "2,028",
+          "wrong": [
+            {
+              "option": "772",
+              "text": "Add the two parts, do not subtract. Rectangle: 40 × 35 = 1,400. The radius is 40 ÷ 2 = 20, so the half circle is 3.14 × 20 × 20 ÷ 2 = 628. 1,400 + 628 = 2,028."
+            },
+            {
+              "option": "1,462.8",
+              "text": "That adds the curved edge, not the area of the half circle. Rectangle: 40 × 35 = 1,400. The radius is 40 ÷ 2 = 20, so the half circle is 3.14 × 20 × 20 ÷ 2 = 628. 1,400 + 628 = 2,028."
+            },
+            {
+              "option": "628",
+              "text": "That is only the half circle. Rectangle: 40 × 35 = 1,400. The radius is 40 ÷ 2 = 20, so the half circle is 3.14 × 20 × 20 ÷ 2 = 628. 1,400 + 628 = 2,028."
+            }
+          ],
+          "right": "2,028. Rectangle: 40 × 35 = 1,400. The radius is 40 ÷ 2 = 20, so the half circle is 3.14 × 20 × 20 ÷ 2 = 628. 1,400 + 628 = 2,028.",
+          "pic": {
+            "kind": "circ",
+            "s": "window",
+            "q": [
+              40,
+              35
+            ],
+            "t": [
+              "40 cm",
+              "35 cm"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many square meters is the blue part? Use 3.14 for π.",
+          "answer": "104.06",
+          "wrong": [
+            {
+              "option": "104.05",
+              "text": "That is 0.01 too little. Square: 22 × 22 = 484. Quarter circle: 3.14 × 22 × 22 ÷ 4 = 379.94. 484 − 379.94 = 104.06."
+            },
+            {
+              "option": "863.94",
+              "text": "Subtract the white part, do not add it. Square: 22 × 22 = 484. Quarter circle: 3.14 × 22 × 22 ÷ 4 = 379.94. 484 − 379.94 = 104.06."
+            },
+            {
+              "option": "1,035.76",
+              "text": "Take only a quarter of the circle. Square: 22 × 22 = 484. Quarter circle: 3.14 × 22 × 22 ÷ 4 = 379.94. 484 − 379.94 = 104.06."
+            }
+          ],
+          "right": "104.06. Square: 22 × 22 = 484. Quarter circle: 3.14 × 22 × 22 ÷ 4 = 379.94. 484 − 379.94 = 104.06.",
+          "pic": {
+            "kind": "circ",
+            "s": "qinsq",
+            "q": [
+              22
+            ],
+            "t": [
+              "22 m"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The area of a quarter circle is 254.34 square meters. What is its radius, in meters? Use 3.14 for π.",
+          "answer": "18",
+          "wrong": [
+            {
+              "option": "17",
+              "text": "Check: the radius times itself does not fit. The whole circle is 4 × 254.34 = 1,017.36. 1,017.36 ÷ 3.14 = 324, and 18 × 18 = 324, so the radius is 18."
+            },
+            {
+              "option": "16",
+              "text": "That is 2 too little. The whole circle is 4 × 254.34 = 1,017.36. 1,017.36 ÷ 3.14 = 324, and 18 × 18 = 324, so the radius is 18."
+            },
+            {
+              "option": "21",
+              "text": "Check: the radius times itself does not fit. The whole circle is 4 × 254.34 = 1,017.36. 1,017.36 ÷ 3.14 = 324, and 18 × 18 = 324, so the radius is 18."
+            }
+          ],
+          "right": "18. The whole circle is 4 × 254.34 = 1,017.36. 1,017.36 ÷ 3.14 = 324, and 18 × 18 = 324, so the radius is 18."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "A part of the circle",
+        "text": "A half circle has half of the area of the whole circle, and a quarter circle has one fourth of it. Find the whole circle first: π times the radius times the radius. Then divide by 2 or by 4. Look at the picture: the straight side of a half circle is the diameter, but the straight sides of a quarter circle are radii. For figures with several parts, add the parts. If a part is cut out, subtract it. To go back, first find the area of the whole circle."
+      },
+      {
+        "heading": "Example",
+        "text": "Half circle with radius 100 units: 31,400 ÷ 2 = **15,700** square units."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "What is the area, in square inches? Use 3.14 for π.",
+            "answer": "692.37",
+            "wrong": [
+              {
+                "option": "220.5",
+                "text": "The factor π is missing. The whole circle is 3.14 × 21 × 21 = 1,384.74. Half of it is 1,384.74 ÷ 2 = 692.37."
+              },
+              {
+                "option": "1,038.555",
+                "text": "Take exactly half of the circle. The whole circle is 3.14 × 21 × 21 = 1,384.74. Half of it is 1,384.74 ÷ 2 = 692.37."
+              },
+              {
+                "option": "2,769.48",
+                "text": "Take half of the circle, do not double it. The whole circle is 3.14 × 21 × 21 = 1,384.74. Half of it is 1,384.74 ÷ 2 = 692.37."
+              }
+            ],
+            "right": "692.37. The whole circle is 3.14 × 21 × 21 = 1,384.74. Half of it is 1,384.74 ÷ 2 = 692.37.",
+            "pic": {
+              "kind": "circ",
+              "s": "half",
+              "q": [
+                21
+              ],
+              "t": [
+                "21 in."
+              ],
+              "by": "r"
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A quarter circle: area in square inches? Use 3.14 for π.",
+            "answer": "1,017.36",
+            "wrong": [
+              {
+                "option": "56.52",
+                "text": "That is a quarter of the circumference. The whole circle is 3.14 × 36 × 36 = 4,069.44. A quarter of it is 4,069.44 ÷ 4 = 1,017.36."
+              },
+              {
+                "option": "1,296",
+                "text": "That is the square around it. The whole circle is 3.14 × 36 × 36 = 4,069.44. A quarter of it is 4,069.44 ÷ 4 = 1,017.36."
+              },
+              {
+                "option": "2,034.72",
+                "text": "That is half of the circle. The whole circle is 3.14 × 36 × 36 = 4,069.44. A quarter of it is 4,069.44 ÷ 4 = 1,017.36."
+              }
+            ],
+            "right": "1,017.36. The whole circle is 3.14 × 36 × 36 = 4,069.44. A quarter of it is 4,069.44 ÷ 4 = 1,017.36.",
+            "pic": {
+              "kind": "circ",
+              "s": "quarter",
+              "q": [
+                36
+              ],
+              "t": [
+                "36 in."
+              ]
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The diameter of a half circle is 24 inches. Write its area in square inches with π.",
+            "answer": "72π",
+            "wrong": [
+              {
+                "option": "12π",
+                "text": "That belongs to the curved edge. The radius is 24 ÷ 2 = 12. 12 × 12 = 144, and 144 ÷ 2 = 72, so the area is 72π."
+              },
+              {
+                "option": "36π",
+                "text": "That is a quarter circle. The radius is 24 ÷ 2 = 12. 12 × 12 = 144, and 144 ÷ 2 = 72, so the area is 72π."
+              },
+              {
+                "option": "62π",
+                "text": "That is 10 too little. The radius is 24 ÷ 2 = 12. 12 × 12 = 144, and 144 ÷ 2 = 72, so the area is 72π."
+              }
+            ],
+            "right": "72π. The radius is 24 ÷ 2 = 12. 12 × 12 = 144, and 144 ÷ 2 = 72, so the area is 72π."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "What is the whole area, in square feet? Use 3.14 for π.",
+            "answer": "1,403.25",
+            "wrong": [
+              {
+                "option": "1,050",
+                "text": "The half circle is missing. Rectangle: 30 × 35 = 1,050. The radius is 30 ÷ 2 = 15, so the half circle is 3.14 × 15 × 15 ÷ 2 = 353.25. 1,050 + 353.25 = 1,403.25."
+              },
+              {
+                "option": "353.25",
+                "text": "That is only the half circle. Rectangle: 30 × 35 = 1,050. The radius is 30 ÷ 2 = 15, so the half circle is 3.14 × 15 × 15 ÷ 2 = 353.25. 1,050 + 353.25 = 1,403.25."
+              },
+              {
+                "option": "1,500",
+                "text": "The top is a half circle, not a rectangle. Rectangle: 30 × 35 = 1,050. The radius is 30 ÷ 2 = 15, so the half circle is 3.14 × 15 × 15 ÷ 2 = 353.25. 1,050 + 353.25 = 1,403.25."
+              }
+            ],
+            "right": "1,403.25. Rectangle: 30 × 35 = 1,050. The radius is 30 ÷ 2 = 15, so the half circle is 3.14 × 15 × 15 ÷ 2 = 353.25. 1,050 + 353.25 = 1,403.25.",
+            "pic": {
+              "kind": "circ",
+              "s": "window",
+              "q": [
+                30,
+                35
+              ],
+              "t": [
+                "30 ft",
+                "35 ft"
+              ]
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "How many square feet is the blue part? Use 3.14 for π.",
+            "answer": "220.16",
+            "wrong": [
+              {
+                "option": "220.15",
+                "text": "That is 0.01 too little. Square: 32 × 32 = 1,024. Quarter circle: 3.14 × 32 × 32 ÷ 4 = 803.84. 1,024 − 803.84 = 220.16."
+              },
+              {
+                "option": "973.76",
+                "text": "Multiply the radius by itself. Square: 32 × 32 = 1,024. Quarter circle: 3.14 × 32 × 32 ÷ 4 = 803.84. 1,024 − 803.84 = 220.16."
+              },
+              {
+                "option": "1,827.84",
+                "text": "Subtract the white part, do not add it. Square: 32 × 32 = 1,024. Quarter circle: 3.14 × 32 × 32 ÷ 4 = 803.84. 1,024 − 803.84 = 220.16."
+              }
+            ],
+            "right": "220.16. Square: 32 × 32 = 1,024. Quarter circle: 3.14 × 32 × 32 ÷ 4 = 803.84. 1,024 − 803.84 = 220.16.",
+            "pic": {
+              "kind": "circ",
+              "s": "qinsq",
+              "q": [
+                32
+              ],
+              "t": [
+                "32 ft"
+              ]
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The area of a half circle is 692.37 square inches. What is its radius, in inches? Use 3.14 for π.",
+            "answer": "21",
+            "wrong": [
+              {
+                "option": "20",
+                "text": "Check: the radius times itself does not fit. The whole circle is 2 × 692.37 = 1,384.74. 1,384.74 ÷ 3.14 = 441, and 21 × 21 = 441, so the radius is 21."
+              },
+              {
+                "option": "19",
+                "text": "That is 2 too little. The whole circle is 2 × 692.37 = 1,384.74. 1,384.74 ÷ 3.14 = 441, and 21 × 21 = 441, so the radius is 21."
+              },
+              {
+                "option": "24",
+                "text": "Check: the radius times itself does not fit. The whole circle is 2 × 692.37 = 1,384.74. 1,384.74 ÷ 3.14 = 441, and 21 × 21 = 441, so the radius is 21."
+              }
+            ],
+            "right": "21. The whole circle is 2 × 692.37 = 1,384.74. 1,384.74 ÷ 3.14 = 441, and 21 × 21 = 441, so the radius is 21."
+          }
+        ]
+      }
+    ]
+  }
+}

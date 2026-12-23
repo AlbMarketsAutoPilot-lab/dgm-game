@@ -1,0 +1,149 @@
+{
+  "id": "g7-5.3.1",
+  "number": "5.3.1",
+  "name": "Solve two-step equations with parentheses",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Open the parentheses last",
+      "text": "If a factor stands in front of parentheses, undo the factor first: divide both sides by it. Then the parentheses are alone, and you clear the number inside. If the parentheses are divided by a number, multiply both sides by it first. You can also expand: multiply both terms by the factor, and solve the equation with two steps. Both ways give the same solution. Watch the sign if the factor is negative, and check your solution in the first equation."
+    },
+    {
+      "heading": "Example",
+      "text": "−20(x − 35) = 400: divide by −20, so x − 35 = −20. Add 35: **x = 15**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Solve 5(n − 7) = 40. What is n?",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "−15",
+              "text": "The number is right, but its sign is wrong. Divide by 5: n − 7 = 8. Then add 7 to both sides: n = 15."
+            },
+            {
+              "option": "8",
+              "text": "That is n − 7, not n alone. Divide by 5: n − 7 = 8. Then add 7 to both sides: n = 15."
+            },
+            {
+              "option": "42",
+              "text": "The factor 5 is not undone by subtracting. Divide by 5. Divide by 5: n − 7 = 8. Then add 7 to both sides: n = 15."
+            }
+          ],
+          "right": "15. Divide by 5: n − 7 = 8. Then add 7 to both sides: n = 15."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the solution of −2(x + 3) = 24?",
+          "answer": "−15",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "The number is right, but its sign is wrong. Divide by −2: x + 3 = −12. Then subtract 3 from both sides: x = −15."
+            },
+            {
+              "option": "23",
+              "text": "The factor −2 is not undone by subtracting. Divide by −2. Divide by −2: x + 3 = −12. Then subtract 3 from both sides: x = −15."
+            },
+            {
+              "option": "−9",
+              "text": "After the first step x + 3 is −12. Then subtract 3 from both sides. Divide by −2: x + 3 = −12. Then subtract 3 from both sides: x = −15."
+            }
+          ],
+          "right": "−15. Divide by −2: x + 3 = −12. Then subtract 3 from both sides: x = −15."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Solve (m − 14) ÷ 4 = 10. What is m?",
+          "answer": "54",
+          "wrong": [
+            {
+              "option": "−54",
+              "text": "The number is right, but its sign is wrong. Multiply by 4: m − 14 = 40. Then add 14 to both sides: m = 54."
+            },
+            {
+              "option": "26",
+              "text": "After the first step m − 14 is 40. Then add 14 to both sides. Multiply by 4: m − 14 = 40. Then add 14 to both sides: m = 54."
+            },
+            {
+              "option": "40",
+              "text": "That is m − 14, not m alone. Multiply by 4: m − 14 = 40. Then add 14 to both sides: m = 54."
+            }
+          ],
+          "right": "54. Multiply by 4: m − 14 = 40. Then add 14 to both sides: m = 54."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the solution of 1.8 = 0.2(y + 11)?",
+          "answer": "−2",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "The number is right, but its sign is wrong. Divide by 0.2: y + 11 = 9. Then subtract 11 from both sides: y = −2."
+            },
+            {
+              "option": "9",
+              "text": "That is y + 11, not y alone. Divide by 0.2: y + 11 = 9. Then subtract 11 from both sides: y = −2."
+            },
+            {
+              "option": "20",
+              "text": "After the first step y + 11 is 9. Then subtract 11 from both sides. Divide by 0.2: y + 11 = 9. Then subtract 11 from both sides: y = −2."
+            }
+          ],
+          "right": "−2. Divide by 0.2: y + 11 = 9. Then subtract 11 from both sides: y = −2."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "x = 2 is the solution of −8(x + k) = 32. Which number is k?",
+          "answer": "−6",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "The number is right, but its sign is wrong. 32 ÷ (−8) = −4, and −4 − 2 = −6."
+            },
+            {
+              "option": "−7",
+              "text": "That is 1 too little. 32 ÷ (−8) = −4, and −4 − 2 = −6."
+            },
+            {
+              "option": "48",
+              "text": "−8 × k is that number. Divide it by −8, too. 32 ÷ (−8) = −4, and −4 − 2 = −6."
+            }
+          ],
+          "right": "−6. 32 ÷ (−8) = −4, and −4 − 2 = −6."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which equation has the same solution as −5(x − 8) = −20?",
+          "answer": "−5x + 40 = −20",
+          "wrong": [
+            {
+              "option": "x + 40 = −20",
+              "text": "Here x is multiplied by −5, too. Multiply both terms by −5: −5 × (−8) = 40."
+            },
+            {
+              "option": "−5x + 40 = 4",
+              "text": "The right side stays the same if you expand the left side. Multiply both terms by −5: −5 × (−8) = 40."
+            },
+            {
+              "option": "−5x − 40 = −20",
+              "text": "−5 × (−8) is 40. Multiply both terms by −5: −5 × (−8) = 40."
+            }
+          ],
+          "right": "−5x + 40 = −20. Multiply both terms by −5: −5 × (−8) = 40."
+        }
+      ]
+    }
+  ]
+}

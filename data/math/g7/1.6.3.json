@@ -1,0 +1,149 @@
+{
+  "id": "g7-1.6.3",
+  "number": "1.6.3",
+  "name": "Multiply integers",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Size and sign",
+      "text": "First find the sign: an even count of negative factors gives a positive product, an odd count a negative one. Then multiply the absolute values. With three factors, go step by step. A power is a product of equal factors: (−a)² is positive, but −a² is the opposite of a². To find a missing factor, divide the product by the known one. Parentheses with a sum or a difference come first."
+    },
+    {
+      "heading": "Example",
+      "text": "(−30)² = −30 × (−30) = **900**, but −30² = −900. And −20 × (15 − 40) = −20 × (−25) = **500**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find −68 × 9.",
+          "answer": "−612",
+          "wrong": [
+            {
+              "option": "612",
+              "text": "An odd count of negative factors makes the product negative. One negative number makes the product negative: 68 × 9 = 612, so the product is −612."
+            },
+            {
+              "option": "−621",
+              "text": "That is 9 too far from 0. One negative number makes the product negative: 68 × 9 = 612, so the product is −612."
+            },
+            {
+              "option": "−613",
+              "text": "That is 1 too little. One negative number makes the product negative: 68 × 9 = 612, so the product is −612."
+            }
+          ],
+          "right": "−612. One negative number makes the product negative: 68 × 9 = 612, so the product is −612."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Work out −10 × (−45).",
+          "answer": "450",
+          "wrong": [
+            {
+              "option": "−450",
+              "text": "An even count of negative factors makes the product positive. Two negative numbers make the product positive: 10 × 45 = 450."
+            },
+            {
+              "option": "495",
+              "text": "That is 45 too far from 0. Two negative numbers make the product positive: 10 × 45 = 450."
+            },
+            {
+              "option": "451",
+              "text": "That is 1 too much. Two negative numbers make the product positive: 10 × 45 = 450."
+            }
+          ],
+          "right": "450. Two negative numbers make the product positive: 10 × 45 = 450."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is −7 × (−11) × (−8)?",
+          "answer": "−616",
+          "wrong": [
+            {
+              "option": "616",
+              "text": "An odd count of negative factors makes the product negative. First −7 × (−11) = 77, then 77 × (−8) = −616."
+            },
+            {
+              "option": "−704",
+              "text": "That is 88 too far from 0. First −7 × (−11) = 77, then 77 × (−8) = −616."
+            },
+            {
+              "option": "−617",
+              "text": "That is 1 too little. First −7 × (−11) = 77, then 77 × (−8) = −616."
+            }
+          ],
+          "right": "−616. First −7 × (−11) = 77, then 77 × (−8) = −616."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "−7 × n = −203. What is n?",
+          "answer": "29",
+          "wrong": [
+            {
+              "option": "−29",
+              "text": "Check the signs: put the number into the equation. Check: −7 × 29 = −203."
+            },
+            {
+              "option": "30",
+              "text": "Check: −7 × 30 = −210. Check: −7 × 29 = −203."
+            },
+            {
+              "option": "31",
+              "text": "That is 2 too much. Check: −7 × 29 = −203."
+            }
+          ],
+          "right": "29. Check: −7 × 29 = −203."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is (−4)³?",
+          "answer": "−64",
+          "wrong": [
+            {
+              "option": "64",
+              "text": "The exponent 3 is odd: an odd count of negative factors is negative. −4 × (−4) × (−4) = −64."
+            },
+            {
+              "option": "−65",
+              "text": "That is 1 too little. −4 × (−4) × (−4) = −64."
+            },
+            {
+              "option": "12",
+              "text": "An exponent counts equal factors; it is not a factor. −4 × (−4) × (−4) = −64."
+            }
+          ],
+          "right": "−64. −4 × (−4) × (−4) = −64."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is −16 × (−14 + (−12))?",
+          "answer": "416",
+          "wrong": [
+            {
+              "option": "−416",
+              "text": "The number is right, but its sign is wrong. −14 + (−12) = −26, and −16 × (−26) = 416."
+            },
+            {
+              "option": "32",
+              "text": "Add −12, do not subtract it. −14 + (−12) = −26, and −16 × (−26) = 416."
+            },
+            {
+              "option": "−42",
+              "text": "Multiply by −16, do not add it. −14 + (−12) = −26, and −16 × (−26) = 416."
+            }
+          ],
+          "right": "416. −14 + (−12) = −26, and −16 × (−26) = 416."
+        }
+      ]
+    }
+  ]
+}

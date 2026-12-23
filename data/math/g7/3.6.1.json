@@ -1,0 +1,149 @@
+{
+  "id": "g7-3.6.1",
+  "number": "3.6.1",
+  "name": "Simple interest",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Money for time",
+      "text": "Who lends money gets interest; who borrows it pays interest. Simple interest is a percent of the first amount, the same for every year. Interest = amount × rate × time, with the rate as a decimal and the time in years. Months are a part of a year: divide them by 12. The account holds the first amount and the interest. To find the rate or the time, work out the interest for one year first. To go back to the first amount, divide by 1 plus the percent for all the years."
+    },
+    {
+      "heading": "Example",
+      "text": "$9,700 at 4.3% for 12 years: one year gives $417.10, and 12 × $417.10 = **$5,005.20**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Tao saves $4,400 at 2% simple interest per year. How much interest is that in 4 years?",
+          "answer": "$352",
+          "wrong": [
+            {
+              "option": "$4,752",
+              "text": "That is the whole account, not only the interest. One year: 2% of $4,400 = 0.02 × $4,400 = $88. In 4 years: 4 × $88 = $352."
+            },
+            {
+              "option": "$3,520",
+              "text": "The decimal point is one place too far to the right. One year: 2% of $4,400 = 0.02 × $4,400 = $88. In 4 years: 4 × $88 = $352."
+            },
+            {
+              "option": "$362.70",
+              "text": "Simple interest is always taken from the first $4,400. One year: 2% of $4,400 = 0.02 × $4,400 = $88. In 4 years: 4 × $88 = $352."
+            }
+          ],
+          "right": "$352. One year: 2% of $4,400 = 0.02 × $4,400 = $88. In 4 years: 4 × $88 = $352."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Tao puts $3,300 into an account with 2% simple interest per year. How much is in it after 8 years?",
+          "answer": "$3,828",
+          "wrong": [
+            {
+              "option": "$3,894",
+              "text": "That is one year too many. The interest is $3,300 × 0.02 × 8 = $528. $3,300 + $528 = $3,828."
+            },
+            {
+              "option": "$3,866.48",
+              "text": "Simple interest is always taken from the first $3,300. The interest is $3,300 × 0.02 × 8 = $528. $3,300 + $528 = $3,828."
+            },
+            {
+              "option": "$8,580",
+              "text": "The interest is $528, not $5,280. The interest is $3,300 × 0.02 × 8 = $528. $3,300 + $528 = $3,828."
+            }
+          ],
+          "right": "$3,828. The interest is $3,300 × 0.02 × 8 = $528. $3,300 + $528 = $3,828."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Lea borrows $350 for 4 months at 3% simple interest per year. How many dollars of interest is that?",
+          "answer": "$3.50",
+          "wrong": [
+            {
+              "option": "$3.40",
+              "text": "That is $0.10 too little. One year: 3% of $350 = 0.03 × $350 = $10.50. 4 months are 1/3 of a year, and 1/3 × $10.50 = $3.50."
+            },
+            {
+              "option": "$42",
+              "text": "The 3% is for a year, not for a month. One year: 3% of $350 = 0.03 × $350 = $10.50. 4 months are 1/3 of a year, and 1/3 × $10.50 = $3.50."
+            },
+            {
+              "option": "$10.50",
+              "text": "That is the interest for 1 whole year. One year: 3% of $350 = 0.03 × $350 = $10.50. 4 months are 1/3 of a year, and 1/3 × $10.50 = $3.50."
+            }
+          ],
+          "right": "$3.50. One year: 3% of $350 = 0.03 × $350 = $10.50. 4 months are 1/3 of a year, and 1/3 × $10.50 = $3.50."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "In 7 years, an account with $550 earns $134.75 of simple interest. What percent is that per year?",
+          "answer": "3.5%",
+          "wrong": [
+            {
+              "option": "24.5%",
+              "text": "That is the percent for all 7 years together. One year: $134.75 ÷ 7 = $19.25. $19.25 ÷ $550 = 0.035 = 3.5%."
+            },
+            {
+              "option": "4%",
+              "text": "That is 0.5% too much. One year: $134.75 ÷ 7 = $19.25. $19.25 ÷ $550 = 0.035 = 3.5%."
+            },
+            {
+              "option": "4.5%",
+              "text": "That is 1% too much. One year: $134.75 ÷ 7 = $19.25. $19.25 ÷ $550 = 0.035 = 3.5%."
+            }
+          ],
+          "right": "3.5%. One year: $134.75 ÷ 7 = $19.25. $19.25 ÷ $550 = 0.035 = 3.5%."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "At 2.5% simple interest per year, $500 has grown to $600. How many years did it take?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "After 7 years it is $587.50. The interest is $600 − $500 = $100, and one year gives 2.5% of $500 = 0.025 × $500 = $12.50. $100 ÷ $12.50 = 8."
+            },
+            {
+              "option": "6",
+              "text": "After 6 years it is $575. The interest is $600 − $500 = $100, and one year gives 2.5% of $500 = 0.025 × $500 = $12.50. $100 ÷ $12.50 = 8."
+            },
+            {
+              "option": "10",
+              "text": "After 10 years it is $625. The interest is $600 − $500 = $100, and one year gives 2.5% of $500 = 0.025 × $500 = $12.50. $100 ÷ $12.50 = 8."
+            }
+          ],
+          "right": "8. The interest is $600 − $500 = $100, and one year gives 2.5% of $500 = 0.025 × $500 = $12.50. $100 ÷ $12.50 = 8."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "You borrow $3,500. Loan A: 2.5% simple interest per year for 2 years. Loan B: 1.5% for 6 years. Which loan is cheaper, and how much cheaper?",
+          "answer": "Loan A, by $140",
+          "wrong": [
+            {
+              "option": "Loan A, by $175",
+              "text": "That is all the interest of the cheaper loan, not the difference. Loan A: $3,500 × 0.025 × 2 = $175. Loan B: $3,500 × 0.015 × 6 = $315. The difference is $140."
+            },
+            {
+              "option": "Loan A, by $1,400",
+              "text": "The decimal point is one place too far to the right. Loan A: $3,500 × 0.025 × 2 = $175. Loan B: $3,500 × 0.015 × 6 = $315. The difference is $140."
+            },
+            {
+              "option": "Loan A, by $35",
+              "text": "That compares only 1 year of each loan. Loan A: $3,500 × 0.025 × 2 = $175. Loan B: $3,500 × 0.015 × 6 = $315. The difference is $140."
+            }
+          ],
+          "right": "Loan A, by $140. Loan A: $3,500 × 0.025 × 2 = $175. Loan B: $3,500 × 0.015 × 6 = $315. The difference is $140."
+        }
+      ]
+    }
+  ]
+}

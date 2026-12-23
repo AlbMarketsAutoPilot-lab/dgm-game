@@ -1,0 +1,198 @@
+{
+  "id": "g7-1.2.3",
+  "number": "1.2.3",
+  "name": "Classify rational numbers using a diagram",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The smallest box",
+      "text": "The diagram has three boxes, one inside the other. Whole numbers are 0, 1, 2, 3 and so on. The integers are the whole numbers and their opposites. The rational numbers are all fractions of integers, so they also hold the other two groups. First work out the number: do the division, the absolute value and the signs. Then look for the smallest box. For a rule about all results, one example that does not fit is enough to say no."
+    },
+    {
+      "heading": "Example",
+      "text": "−996/3 is −332: an integer, but not a whole number. −995/3 is not an integer, so it is in the outer box only. |−332| is 332, a whole number."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the smallest box for −(−74)?",
+          "answer": "Whole numbers",
+          "wrong": [
+            {
+              "option": "None of the boxes",
+              "text": "It is a fraction of two integers, so it is in the outer box. −(−74) = 74, and that is a whole number."
+            },
+            {
+              "option": "Rational numbers",
+              "text": "It is in this box, but a smaller box fits, too. −(−74) = 74, and that is a whole number."
+            },
+            {
+              "option": "Integers",
+              "text": "It is in this box, but a smaller box fits, too. −(−74) = 74, and that is a whole number."
+            }
+          ],
+          "right": "Whole numbers. −(−74) = 74, and that is a whole number.",
+          "pic": {
+            "kind": "nest",
+            "names": [
+              "Rational numbers",
+              "Integers",
+              "Whole numbers"
+            ],
+            "items": []
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number is rational, but not an integer?",
+          "answer": "−6/54",
+          "wrong": [
+            {
+              "option": "−|−6|",
+              "text": "It is equal to −6, and that is a negative integer. It is equal to −1/9, and that is not an integer."
+            },
+            {
+              "option": "54/6",
+              "text": "It is equal to 9, and that is a whole number. It is equal to −1/9, and that is not an integer."
+            },
+            {
+              "option": "−54/6",
+              "text": "It is equal to −9, and that is a negative integer. It is equal to −1/9, and that is not an integer."
+            }
+          ],
+          "right": "−6/54. It is equal to −1/9, and that is not an integer.",
+          "pic": {
+            "kind": "nest",
+            "names": [
+              "Rational numbers",
+              "Integers",
+              "Whole numbers"
+            ],
+            "items": []
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A number is at the question mark. What is true?",
+          "answer": "It is not an integer",
+          "wrong": [
+            {
+              "option": "It is not rational",
+              "text": "All numbers in the diagram are rational. Numbers in the outer box only, such as −7/2 and 0.3, are not integers."
+            },
+            {
+              "option": "It is 0 or a positive integer",
+              "text": "Such numbers belong in another part of the diagram. Numbers in the outer box only, such as −7/2 and 0.3, are not integers."
+            },
+            {
+              "option": "It is a negative integer",
+              "text": "Such numbers belong in another part of the diagram. Numbers in the outer box only, such as −7/2 and 0.3, are not integers."
+            }
+          ],
+          "right": "It is not an integer. Numbers in the outer box only, such as −7/2 and 0.3, are not integers.",
+          "pic": {
+            "kind": "nest",
+            "names": [
+              "Rational numbers",
+              "Integers",
+              "Whole numbers"
+            ],
+            "items": [
+              [
+                "?",
+                0
+              ],
+              [
+                "−32",
+                1
+              ],
+              [
+                "35",
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Write one number in each box, inside first. Which fit?",
+          "answer": "63, −9, 6/7",
+          "wrong": [
+            {
+              "option": "63, 6/7, −9",
+              "text": "6/7 is not an integer, so it cannot be in the middle box. 63 is a whole number, −9 is an integer, and 6/7 is only rational."
+            },
+            {
+              "option": "6/7, −9, 63",
+              "text": "6/7 is not a whole number, so it cannot be in the inner box. 63 is a whole number, −9 is an integer, and 6/7 is only rational."
+            },
+            {
+              "option": "−9, 63, 6/7",
+              "text": "−9 is not a whole number, so it cannot be in the inner box. 63 is a whole number, −9 is an integer, and 6/7 is only rational."
+            }
+          ],
+          "right": "63, −9, 6/7. 63 is a whole number, −9 is an integer, and 6/7 is only rational.",
+          "pic": {
+            "kind": "nest",
+            "names": [
+              "Rational numbers",
+              "Integers",
+              "Whole numbers"
+            ],
+            "items": []
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many of these numbers are integers, but not whole numbers: −13, 19, 12/6, 0, −|7|, −(−3)?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "That counts the whole numbers, too. These are −13, −|7|."
+            },
+            {
+              "option": "3",
+              "text": "That is 1 too much. These are −13, −|7|."
+            },
+            {
+              "option": "1",
+              "text": "Work out the fractions and the signs first. These are −13, −|7|."
+            }
+          ],
+          "right": "2. These are −13, −|7|."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "You multiply an integer by a fraction. What is the smallest group that has every possible result?",
+          "answer": "Rational numbers",
+          "wrong": [
+            {
+              "option": "None of these three",
+              "text": "Every result is a rational number at least. Every result is in the group rational numbers, and a smaller group is not enough: −3 × 1/8 = −3/8 is not an integer."
+            },
+            {
+              "option": "Whole numbers",
+              "text": "That is not enough: −3 × 1/8 = −3/8 is not an integer. Every result is in the group rational numbers, and a smaller group is not enough: −3 × 1/8 = −3/8 is not an integer."
+            },
+            {
+              "option": "Integers",
+              "text": "That is not enough: −3 × 1/8 = −3/8 is not an integer. Every result is in the group rational numbers, and a smaller group is not enough: −3 × 1/8 = −3/8 is not an integer."
+            }
+          ],
+          "right": "Rational numbers. Every result is in the group rational numbers, and a smaller group is not enough: −3 × 1/8 = −3/8 is not an integer."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "id": "g7-1.1.4",
+  "number": "1.1.4",
+  "name": "Integers on number lines",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "From spaces to units",
+      "text": "Sometimes only one integer on a number line is known. Count the spaces from 0 to it and divide: then you know how many units one space has. Now count the spaces to the other point, and multiply. Go to the left for negative integers. Between two points on different sides of 0, add the distances from 0. For the point halfway, take half of the distance and count it from the left point. A distance from a point can go to the left or to the right."
+    },
+    {
+      "heading": "Example",
+      "text": "5 spaces lead from 0 to 1,000, so one space is **200** units. A point 3 spaces to the left of 0 is at −600. From −600 to 1,000 it is 1,600."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "B is the integer 72. Which integer is A?",
+          "answer": "−90",
+          "wrong": [
+            {
+              "option": "90",
+              "text": "Look on which side of 0 point A is. B is 4 spaces from 0, so one space is 72 ÷ 4 = 18. A is 5 spaces from 0."
+            },
+            {
+              "option": "−18",
+              "text": "Count from 0, not from B. B is 4 spaces from 0, so one space is 72 ÷ 4 = 18. A is 5 spaces from 0."
+            },
+            {
+              "option": "−5",
+              "text": "One space is 18, not 1. B is 4 spaces from 0, so one space is 72 ÷ 4 = 18. A is 5 spaces from 0."
+            }
+          ],
+          "right": "−90. B is 4 spaces from 0, so one space is 72 ÷ 4 = 18. A is 5 spaces from 0.",
+          "pic": {
+            "kind": "iline",
+            "lo": -108,
+            "hi": 108,
+            "st": 18,
+            "lab": 99,
+            "pts": [
+              [
+                -90,
+                "A"
+              ],
+              [
+                72,
+                "B"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "One space is 15 units. How many units apart are A and B?",
+          "answer": "105",
+          "wrong": [
+            {
+              "option": "120",
+              "text": "Count the spaces, not the marks. There are 7 spaces, and 7 × 15 = 105."
+            },
+            {
+              "option": "106",
+              "text": "That is 1 too much. There are 7 spaces, and 7 × 15 = 105."
+            },
+            {
+              "option": "90",
+              "text": "One space is missing. There are 7 spaces, and 7 × 15 = 105."
+            }
+          ],
+          "right": "105. There are 7 spaces, and 7 × 15 = 105.",
+          "pic": {
+            "kind": "iline",
+            "lo": -90,
+            "hi": 90,
+            "st": 15,
+            "lab": 99,
+            "pts": [
+              [
+                -15,
+                "B"
+              ],
+              [
+                90,
+                "A"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which integer is halfway between −41 and 17?",
+          "answer": "−12",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "Check on which side of 0 the middle is. They are 58 apart, and half of it is 29. −41 + 29 = −12."
+            },
+            {
+              "option": "−24",
+              "text": "That is the sum. Take half of it. They are 58 apart, and half of it is 29. −41 + 29 = −12."
+            },
+            {
+              "option": "29",
+              "text": "That is half of the distance. Count it on from the left number. They are 58 apart, and half of it is 29. −41 + 29 = −12."
+            }
+          ],
+          "right": "−12. They are 58 apart, and half of it is 29. −41 + 29 = −12."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The distance from 21 to an integer is 105 units. Which integers can it be?",
+          "answer": "−84 or 126",
+          "wrong": [
+            {
+              "option": "−105 or 105",
+              "text": "These are 105 units from 0, not from 21. Go 105 to the left and 105 to the right of 21."
+            },
+            {
+              "option": "−126 or 84",
+              "text": "These are 105 units from −21. Go 105 to the left and 105 to the right of 21."
+            },
+            {
+              "option": "−126 or 126",
+              "text": "Only 126 is 105 units away from 21. Go 105 to the left and 105 to the right of 21."
+            }
+          ],
+          "right": "−84 or 126. Go 105 to the left and 105 to the right of 21."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The distance from −194 to −140 on a number line has 6 equal parts. Where are you after 3 parts?",
+          "answer": "−167",
+          "wrong": [
+            {
+              "option": "167",
+              "text": "The number is right, but its sign is wrong. The distance is 54, so one part is 9. −194 + 27 = −167."
+            },
+            {
+              "option": "−158",
+              "text": "That is one part too far. The distance is 54, so one part is 9. −194 + 27 = −167."
+            },
+            {
+              "option": "27",
+              "text": "Count on from −194, not from 0. The distance is 54, so one part is 9. −194 + 27 = −167."
+            }
+          ],
+          "right": "−167. The distance is 54, so one part is 9. −194 + 27 = −167."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Point A is to the right of 0, and point B is on the other side. A is 5 times as far from 0 as B. From A to B it is 180 units. Which integer is A?",
+          "answer": "150",
+          "wrong": [
+            {
+              "option": "−150",
+              "text": "The number is right, but its sign is wrong. The distance has 5 + 1 = 6 equal parts of 30, and A is 5 parts from 0."
+            },
+            {
+              "option": "30",
+              "text": "That is how far B is from 0. The distance has 5 + 1 = 6 equal parts of 30, and A is 5 parts from 0."
+            },
+            {
+              "option": "−30",
+              "text": "That is point B. The distance has 5 + 1 = 6 equal parts of 30, and A is 5 parts from 0."
+            }
+          ],
+          "right": "150. The distance has 5 + 1 = 6 equal parts of 30, and A is 5 parts from 0."
+        }
+      ]
+    }
+  ]
+}

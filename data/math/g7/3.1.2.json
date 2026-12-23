@@ -1,0 +1,149 @@
+{
+  "id": "g7-3.1.2",
+  "number": "3.1.2",
+  "name": "Percents of numbers: word problems",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "What is 100% here?",
+      "text": "In every step of a story, ask first: 100% of what? A second percent may be taken from the rest, or from the amount before, and not from everything. The part that is left is 100% minus the percent that is gone. If two groups have different sizes, never take the middle of their percents: find both amounts, add them, and compare the sum with all of them together. If a goal is a percent of everything, find the whole goal first and subtract what is there already."
+    },
+    {
+      "heading": "Example",
+      "text": "70% of 7,000 fans come by train and 90% of the others by car. The others are 2,100. 10% of 2,100 come on foot: **210 fans**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A printer makes 4,500 posters. 72.8% of them have no mistakes. How many posters have mistakes?",
+          "answer": "1,224",
+          "wrong": [
+            {
+              "option": "12,240",
+              "text": "The decimal point is one place too far to the right. The rest is 100% − 72.8% = 27.2%. 27.2% of 4,500 = 0.272 × 4,500 = 1,224."
+            },
+            {
+              "option": "1,234",
+              "text": "That is 10 too much. The rest is 100% − 72.8% = 27.2%. 27.2% of 4,500 = 0.272 × 4,500 = 1,224."
+            },
+            {
+              "option": "3,276",
+              "text": "That is the 72.8% that have no mistakes. The rest is 100% − 72.8% = 27.2%. 27.2% of 4,500 = 0.272 × 4,500 = 1,224."
+            }
+          ],
+          "right": "1,224. The rest is 100% − 72.8% = 27.2%. 27.2% of 4,500 = 0.272 × 4,500 = 1,224."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Last month a blog had 1,500 readers. This month the number is 174% of that. By how many readers did the number grow?",
+          "answer": "1,110",
+          "wrong": [
+            {
+              "option": "74",
+              "text": "That is a percent, not a number of readers. 100% is the old number, so 74% is new. 74% of 1,500 = 0.74 × 1,500 = 1,110."
+            },
+            {
+              "option": "1,100",
+              "text": "That is 10 too little. 100% is the old number, so 74% is new. 74% of 1,500 = 0.74 × 1,500 = 1,110."
+            },
+            {
+              "option": "1,500",
+              "text": "That is the old number. 100% is the old number, so 74% is new. 74% of 1,500 = 0.74 × 1,500 = 1,110."
+            }
+          ],
+          "right": "1,110. 100% is the old number, so 74% is new. 74% of 1,500 = 0.74 × 1,500 = 1,110."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A town has 7,000 voters. 50% of them vote early, and 35% of the others vote on Sunday. How many do not vote?",
+          "answer": "2,275",
+          "wrong": [
+            {
+              "option": "1,225",
+              "text": "Those are the ones that vote on Sunday. The others are 50% of 7,000, or 3,500. Of these, 65% stay: 0.65 × 3,500 = 2,275."
+            },
+            {
+              "option": "1,050",
+              "text": "The 35% is taken from the others, not from all 7,000. The others are 50% of 7,000, or 3,500. Of these, 65% stay: 0.65 × 3,500 = 2,275."
+            },
+            {
+              "option": "2,265",
+              "text": "That is 10 too little. The others are 50% of 7,000, or 3,500. Of these, 65% stay: 0.65 × 3,500 = 2,275."
+            }
+          ],
+          "right": "2,275. The others are 50% of 7,000, or 3,500. Of these, 65% stay: 0.65 × 3,500 = 2,275."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A sports club wants to collect $15,000. In May it gets 15% of this, and in June 60% of the May amount. How much is still missing?",
+          "answer": "$11,400",
+          "wrong": [
+            {
+              "option": "$3,600",
+              "text": "That is what it has already. May: 15% of $15,000 = 0.15 × $15,000 = $2,250. June: 60% of $2,250 = 0.6 × $2,250 = $1,350. $15,000 − $2,250 − $1,350 = $11,400."
+            },
+            {
+              "option": "$1,350",
+              "text": "That is only the June amount. May: 15% of $15,000 = 0.15 × $15,000 = $2,250. June: 60% of $2,250 = 0.6 × $2,250 = $1,350. $15,000 − $2,250 − $1,350 = $11,400."
+            },
+            {
+              "option": "$10,500",
+              "text": "June is not the same as May. May: 15% of $15,000 = 0.15 × $15,000 = $2,250. June: 60% of $2,250 = 0.6 × $2,250 = $1,350. $15,000 − $2,250 − $1,350 = $11,400."
+            }
+          ],
+          "right": "$11,400. May: 15% of $15,000 = 0.15 × $15,000 = $2,250. June: 60% of $2,250 = 0.6 × $2,250 = $1,350. $15,000 − $2,250 − $1,350 = $11,400."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Grade 7 has 360 students and grade 8 has 240. 75% of grade 7 and 40% of grade 8 come by bus. What percent of both grades together is that?",
+          "answer": "61%",
+          "wrong": [
+            {
+              "option": "39%",
+              "text": "That is the percent of all the others. 75% of 360 = 0.75 × 360 = 270, and 40% of 240 = 0.4 × 240 = 96. 366 of 600 students: 366 ÷ 600 = 0.61 = 61%."
+            },
+            {
+              "option": "45%",
+              "text": "That counts only grade 7. 75% of 360 = 0.75 × 360 = 270, and 40% of 240 = 0.4 × 240 = 96. 366 of 600 students: 366 ÷ 600 = 0.61 = 61%."
+            },
+            {
+              "option": "115%",
+              "text": "Percents of different wholes cannot be added. 75% of 360 = 0.75 × 360 = 270, and 40% of 240 = 0.4 × 240 = 96. 366 of 600 students: 366 ÷ 600 = 0.61 = 61%."
+            }
+          ],
+          "right": "61%. 75% of 360 = 0.75 × 360 = 270, and 40% of 240 = 0.4 × 240 = 96. 366 of 600 students: 366 ÷ 600 = 0.61 = 61%."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A team has won 40% of its first 20 games. How many of the next 20 games must it win to have won 35% of all 40 games?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "That is 2 too few. 35% of 40 = 0.35 × 40 = 14. It has won 40% of 20 = 0.4 × 20 = 8 already. 14 − 8 = 6."
+            },
+            {
+              "option": "5",
+              "text": "That is 1 too little. 35% of 40 = 0.35 × 40 = 14. It has won 40% of 20 = 0.4 × 20 = 8 already. 14 − 8 = 6."
+            },
+            {
+              "option": "8",
+              "text": "That is 2 too many. 35% of 40 = 0.35 × 40 = 14. It has won 40% of 20 = 0.4 × 20 = 8 already. 14 − 8 = 6."
+            }
+          ],
+          "right": "6. 35% of 40 = 0.35 × 40 = 14. It has won 40% of 20 = 0.4 × 20 = 8 already. 14 − 8 = 6."
+        }
+      ]
+    }
+  ]
+}

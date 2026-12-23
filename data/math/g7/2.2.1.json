@@ -1,0 +1,293 @@
+{
+  "id": "g7-2.2.1",
+  "number": "2.2.1",
+  "name": "Calculate unit rates with fractions",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Rates with fractions",
+      "text": "A unit rate is a division, also with fractions. For the amount per hour, divide the amount by the time. To divide by a fraction, multiply by its reciprocal. Turn mixed numbers into fractions first. Watch what 1 stands for: the amount per hour and the hours per unit are not the same."
+    },
+    {
+      "heading": "Example",
+      "text": "A drone flies 10/11 of a lap in 1/22 hour. 10/11 ÷ 1/22 = 10/11 × 22 = 20, so it flies **20 laps per hour**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A turtle walks 2/3 meter in 4/5 minute. What is the unit rate in meters per minute?",
+          "answer": "5/6",
+          "wrong": [
+            {
+              "option": "8/15",
+              "text": "That multiplies by 4/5, not by its reciprocal. Divide the meters by the time: 2/3 ÷ 4/5 = 2/3 × 5/4 = 10/12 = 5/6."
+            },
+            {
+              "option": "1 7/8",
+              "text": "That turns both numbers around. Divide the meters by the time: 2/3 ÷ 4/5 = 2/3 × 5/4 = 10/12 = 5/6."
+            },
+            {
+              "option": "1 1/5",
+              "text": "That turns the first number around, not the second. Divide the meters by the time: 2/3 ÷ 4/5 = 2/3 × 5/4 = 10/12 = 5/6."
+            }
+          ],
+          "right": "5/6. Divide the meters by the time: 2/3 ÷ 4/5 = 2/3 × 5/4 = 10/12 = 5/6."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A snail crawls 1 1/2 meters in 1/8 hour. How do you calculate the hours per meter?",
+          "answer": "1/8 ÷ 1 1/2",
+          "wrong": [
+            {
+              "option": "1/8 − 1 1/2",
+              "text": "A rate compares by dividing, not by subtracting. For hours per meter, divide the hours by the meters."
+            },
+            {
+              "option": "1 1/2 ÷ 1/8",
+              "text": "That gives the meters per hour. For hours per meter, divide the hours by the meters."
+            },
+            {
+              "option": "1/8 × 1 1/2",
+              "text": "A unit rate comes from a division. For hours per meter, divide the hours by the meters."
+            }
+          ],
+          "right": "1/8 ÷ 1 1/2. For hours per meter, divide the hours by the meters."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "3/4 liter of paint is enough for 1/6 of a wall. How many liters are needed for all of it?",
+          "answer": "4 1/2",
+          "wrong": [
+            {
+              "option": "1/8",
+              "text": "That multiplies by 1/6, not by its reciprocal. For the whole, divide by 1/6: 3/4 ÷ 1/6 = 3/4 × 6 = 18/4 = 4 1/2."
+            },
+            {
+              "option": "2/9",
+              "text": "That turns the first number around, not the second. For the whole, divide by 1/6: 3/4 ÷ 1/6 = 3/4 × 6 = 18/4 = 4 1/2."
+            },
+            {
+              "option": "8",
+              "text": "That turns both numbers around. For the whole, divide by 1/6: 3/4 ÷ 1/6 = 3/4 × 6 = 18/4 = 4 1/2."
+            }
+          ],
+          "right": "4 1/2. For the whole, divide by 1/6: 3/4 ÷ 1/6 = 3/4 × 6 = 18/4 = 4 1/2."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A swimmer goes 3/8 kilometer in 10 minutes. How many kilometers is that in one hour?",
+          "answer": "2 1/4",
+          "wrong": [
+            {
+              "option": "1/16",
+              "text": "10 minutes are 1/6 hour. Divide by it, do not multiply. 10 minutes are 1/6 hour. 3/8 ÷ 1/6 = 3/8 × 6 = 18/8 = 2 1/4."
+            },
+            {
+              "option": "1 1/8",
+              "text": "That is the distance in half an hour. 10 minutes are 1/6 hour. 3/8 ÷ 1/6 = 3/8 × 6 = 18/8 = 2 1/4."
+            },
+            {
+              "option": "2",
+              "text": "That is 1/4 too little. 10 minutes are 1/6 hour. 3/8 ÷ 1/6 = 3/8 × 6 = 18/8 = 2 1/4."
+            }
+          ],
+          "right": "2 1/4. 10 minutes are 1/6 hour. 3/8 ÷ 1/6 = 3/8 × 6 = 18/8 = 2 1/4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "With 1 1/2 liters of paint you finish 3/4 of a mural. Which part of it do you finish with 1 liter?",
+          "answer": "1/2",
+          "wrong": [
+            {
+              "option": "2 1/4",
+              "text": "That turns only the fraction part of 1 1/2 around. Divide the part by the liters: 3/4 ÷ 1 1/2 = 3/4 × 2/3 = 6/12 = 1/2."
+            },
+            {
+              "option": "1 1/8",
+              "text": "That multiplies by 1 1/2, not by its reciprocal. Divide the part by the liters: 3/4 ÷ 1 1/2 = 3/4 × 2/3 = 6/12 = 1/2."
+            },
+            {
+              "option": "8/9",
+              "text": "That turns both numbers around. Divide the part by the liters: 3/4 ÷ 1 1/2 = 3/4 × 2/3 = 6/12 = 1/2."
+            }
+          ],
+          "right": "1/2. Divide the part by the liters: 3/4 ÷ 1 1/2 = 3/4 × 2/3 = 6/12 = 1/2."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao runs 1 1/2 kilometers in 2/3 hour. Ana runs 1 3/4 kilometers in 1/4 hour. By how many kilometers per hour does Ana run faster?",
+          "answer": "4 3/4",
+          "wrong": [
+            {
+              "option": "2 1/4",
+              "text": "That is the speed of Tao alone. Ana: 1 3/4 ÷ 1/4 = 7. Tao: 1 1/2 ÷ 2/3 = 2 1/4. 7 − 2 1/4 = 4 3/4."
+            },
+            {
+              "option": "1/4",
+              "text": "Find each speed per hour first. Ana: 1 3/4 ÷ 1/4 = 7. Tao: 1 1/2 ÷ 2/3 = 2 1/4. 7 − 2 1/4 = 4 3/4."
+            },
+            {
+              "option": "9 1/4",
+              "text": "Subtract the two speeds, do not add them. Ana: 1 3/4 ÷ 1/4 = 7. Tao: 1 1/2 ÷ 2/3 = 2 1/4. 7 − 2 1/4 = 4 3/4."
+            }
+          ],
+          "right": "4 3/4. Ana: 1 3/4 ÷ 1/4 = 7. Tao: 1 1/2 ÷ 2/3 = 2 1/4. 7 − 2 1/4 = 4 3/4."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Rates with fractions",
+        "text": "A unit rate is a division, also with fractions. For the amount per hour, divide the amount by the time. To divide by a fraction, multiply by its reciprocal. Turn mixed numbers into fractions first. Watch what 1 stands for: the amount per hour and the hours per unit are not the same."
+      },
+      {
+        "heading": "Example",
+        "text": "A drone flies 10/11 of a lap in 1/22 hour. 10/11 ÷ 1/22 = 10/11 × 22 = 20, so it flies **20 laps per hour**."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A tap fills 1/6 gallon in 1/3 minute. How many gallons is that per minute?",
+            "answer": "1/2",
+            "wrong": [
+              {
+                "option": "1/18",
+                "text": "That multiplies by 1/3, not by its reciprocal. Divide the gallons by the time: 1/6 ÷ 1/3 = 1/6 × 3 = 3/6 = 1/2."
+              },
+              {
+                "option": "18",
+                "text": "That turns both numbers around. Divide the gallons by the time: 1/6 ÷ 1/3 = 1/6 × 3 = 3/6 = 1/2."
+              },
+              {
+                "option": "2",
+                "text": "That turns the first number around, not the second. Divide the gallons by the time: 1/6 ÷ 1/3 = 1/6 × 3 = 3/6 = 1/2."
+              }
+            ],
+            "right": "1/2. Divide the gallons by the time: 1/6 ÷ 1/3 = 1/6 × 3 = 3/6 = 1/2."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A machine digs 2/3 yard in 1/4 hour. How do you calculate the yards per hour?",
+            "answer": "2/3 ÷ 1/4",
+            "wrong": [
+              {
+                "option": "2/3 − 1/4",
+                "text": "A rate compares by dividing, not by subtracting. For yards per hour, divide the yards by the hours."
+              },
+              {
+                "option": "1/4 ÷ 2/3",
+                "text": "That gives the hours per yard. For yards per hour, divide the yards by the hours."
+              },
+              {
+                "option": "2/3 × 1/4",
+                "text": "A unit rate comes from a division. For yards per hour, divide the yards by the hours."
+              }
+            ],
+            "right": "2/3 ÷ 1/4. For yards per hour, divide the yards by the hours."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "1/2 gallon of water is enough for 5/6 of a tank. How many gallons are needed for all of it?",
+            "answer": "3/5",
+            "wrong": [
+              {
+                "option": "5/12",
+                "text": "That multiplies by 5/6, not by its reciprocal. For the whole, divide by 5/6: 1/2 ÷ 5/6 = 1/2 × 6/5 = 6/10 = 3/5."
+              },
+              {
+                "option": "2/5",
+                "text": "That is 1/5 too little. For the whole, divide by 5/6: 1/2 ÷ 5/6 = 1/2 × 6/5 = 6/10 = 3/5."
+              },
+              {
+                "option": "1/5",
+                "text": "That is 2/5 too little. For the whole, divide by 5/6: 1/2 ÷ 5/6 = 1/2 × 6/5 = 6/10 = 3/5."
+              }
+            ],
+            "right": "3/5. For the whole, divide by 5/6: 1/2 ÷ 5/6 = 1/2 × 6/5 = 6/10 = 3/5."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A walker goes 1/2 mile in 10 minutes. How many miles is that in one hour?",
+            "answer": "3",
+            "wrong": [
+              {
+                "option": "1/12",
+                "text": "10 minutes are 1/6 hour. Divide by it, do not multiply. 10 minutes are 1/6 hour. 1/2 ÷ 1/6 = 1/2 × 6 = 6/2 = 3."
+              },
+              {
+                "option": "6",
+                "text": "That is the distance in 2 hours. 10 minutes are 1/6 hour. 1/2 ÷ 1/6 = 1/2 × 6 = 6/2 = 3."
+              },
+              {
+                "option": "30",
+                "text": "The 1/2 miles take 10 minutes, not 1 minute. 10 minutes are 1/6 hour. 1/2 ÷ 1/6 = 1/2 × 6 = 6/2 = 3."
+              }
+            ],
+            "right": "3. 10 minutes are 1/6 hour. 1/2 ÷ 1/6 = 1/2 × 6 = 6/2 = 3."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "With 3 3/4 gallons of paint you finish 5/6 of a mural. Which part of it do you finish with 1 gallon?",
+            "answer": "2/9",
+            "wrong": [
+              {
+                "option": "1/9",
+                "text": "That is 1/9 too little. Divide the part by the gallons: 5/6 ÷ 3 3/4 = 5/6 × 4/15 = 20/90 = 2/9."
+              },
+              {
+                "option": "3 1/8",
+                "text": "That multiplies by 3 3/4, not by its reciprocal. Divide the part by the gallons: 5/6 ÷ 3 3/4 = 5/6 × 4/15 = 20/90 = 2/9."
+              },
+              {
+                "option": "4 1/2",
+                "text": "That turns the first number around, not the second. Divide the part by the gallons: 5/6 ÷ 3 3/4 = 5/6 × 4/15 = 20/90 = 2/9."
+              }
+            ],
+            "right": "2/9. Divide the part by the gallons: 5/6 ÷ 3 3/4 = 5/6 × 4/15 = 20/90 = 2/9."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Ana runs 4 1/2 miles in 2/5 hour. Kai runs 1 2/3 miles in 1/6 hour. How many miles per hour is Ana faster?",
+            "answer": "1 1/4",
+            "wrong": [
+              {
+                "option": "1",
+                "text": "That is 1/4 too little. Ana: 4 1/2 ÷ 2/5 = 11 1/4. Kai: 1 2/3 ÷ 1/6 = 10. 11 1/4 − 10 = 1 1/4."
+              },
+              {
+                "option": "11 1/4",
+                "text": "That is the speed of Ana alone. Ana: 4 1/2 ÷ 2/5 = 11 1/4. Kai: 1 2/3 ÷ 1/6 = 10. 11 1/4 − 10 = 1 1/4."
+              },
+              {
+                "option": "10",
+                "text": "That is the speed of Kai alone. Ana: 4 1/2 ÷ 2/5 = 11 1/4. Kai: 1 2/3 ÷ 1/6 = 10. 11 1/4 − 10 = 1 1/4."
+              }
+            ],
+            "right": "1 1/4. Ana: 4 1/2 ÷ 2/5 = 11 1/4. Kai: 1 2/3 ÷ 1/6 = 10. 11 1/4 − 10 = 1 1/4."
+          }
+        ]
+      }
+    ]
+  }
+}

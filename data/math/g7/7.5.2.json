@@ -1,0 +1,179 @@
+{
+  "id": "g7-7.5.2",
+  "number": "7.5.2",
+  "name": "Sample spaces for compound events",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Lists, trees, and tables",
+      "text": "An outcome of a compound event has a part from each event, such as H4 for heads and a 4. To find the whole sample space, go in order: take the first part, put every second part with it, then take the next one. A tree diagram shows this as paths, and a table as cells. In a table of sums the same number can stand in several cells, and each cell is one outcome. A red 2 with a blue 5 is not the same as a red 5 with a blue 2. If the order does not matter, as in a team of two, count each pair only once."
+    },
+    {
+      "heading": "Example",
+      "text": "Of 20 players, 2 are picked. 20 × 19 = 380 counts each pair twice, so there are 380 ÷ 2 = **190** pairs."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "First you get A or D, then 1 or 2. Which list is the whole sample space?",
+          "answer": "A1, A2, D1, D2",
+          "wrong": [
+            {
+              "option": "A1, D2",
+              "text": "Every one of A and D goes with every one of 1 and 2. 2 × 2 = 4 outcomes: each first part with each second part."
+            },
+            {
+              "option": "A, D, 1, 2",
+              "text": "An outcome has two parts: one from the first event and one from the second. 2 × 2 = 4 outcomes: each first part with each second part."
+            },
+            {
+              "option": "A1, A2",
+              "text": "Those are only the outcomes with A. 2 × 2 = 4 outcomes: each first part with each second part."
+            }
+          ],
+          "right": "A1, A2, D1, D2. 2 × 2 = 4 outcomes: each first part with each second part."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which outcome belongs at the question mark?",
+          "answer": "LY",
+          "wrong": [
+            {
+              "option": "YL",
+              "text": "The first event comes first in the outcome. The path goes over L to Y."
+            },
+            {
+              "option": "PW",
+              "text": "This path goes over L to Y. The path goes over L to Y."
+            },
+            {
+              "option": "LW",
+              "text": "This path ends at Y. The path goes over L to Y."
+            }
+          ],
+          "right": "LY. The path goes over L to Y.",
+          "pic": {
+            "kind": "otree",
+            "a": [
+              "L",
+              "P"
+            ],
+            "b": [
+              "W",
+              "X",
+              "Y"
+            ],
+            "outs": true,
+            "miss": 2
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many of the outcomes have a sum that is a multiple of 3?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "Those are all the outcomes. Go through all 15 white cells and count: 7 fit."
+            },
+            {
+              "option": "8",
+              "text": "Count the white cells again. Go through all 15 white cells and count: 7 fit."
+            },
+            {
+              "option": "9",
+              "text": "Count the white cells again. Go through all 15 white cells and count: 7 fit."
+            }
+          ],
+          "right": "7. Go through all 15 white cells and count: 7 fit.",
+          "pic": {
+            "kind": "ogrid",
+            "op": "+",
+            "a": [
+              2,
+              5,
+              12
+            ],
+            "b": [
+              1,
+              4,
+              7,
+              9,
+              11
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A red and a blue number cube are rolled. In how many outcomes is it true that the numbers differ by 2?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "The red and the blue number can be switched. That is another outcome. Red first, then blue: (1, 3), (2, 4), (3, 1), (3, 5), (4, 2), (4, 6), (5, 3), (6, 4)."
+            },
+            {
+              "option": "10",
+              "text": "Write all pairs in order. There are 8. Red first, then blue: (1, 3), (2, 4), (3, 1), (3, 5), (4, 2), (4, 6), (5, 3), (6, 4)."
+            },
+            {
+              "option": "28",
+              "text": "Those are the other outcomes. Red first, then blue: (1, 3), (2, 4), (3, 1), (3, 5), (4, 2), (4, 6), (5, 3), (6, 4)."
+            }
+          ],
+          "right": "8. Red first, then blue: (1, 3), (2, 4), (3, 1), (3, 5), (4, 2), (4, 6), (5, 3), (6, 4)."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Two number cubes are rolled. Which event has the fewest outcomes?",
+          "answer": "The sum is 11",
+          "wrong": [
+            {
+              "option": "The sum is less than 6",
+              "text": "This event has 10 of the 36 outcomes. This event has 2 of the 36 outcomes."
+            },
+            {
+              "option": "Both numbers are greater than 4",
+              "text": "This event has 4 of the 36 outcomes. This event has 2 of the 36 outcomes."
+            },
+            {
+              "option": "The sum is greater than 10",
+              "text": "This event has 3 of the 36 outcomes. This event has 2 of the 36 outcomes."
+            }
+          ],
+          "right": "The sum is 11. This event has 2 of the 36 outcomes."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "8 friends meet, and each one shakes hands with every other one. How many handshakes are there?",
+          "answer": "28",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "That is for only one of them. 8 × 7 = 56 counts every pair twice, and 56 ÷ 2 = 28."
+            },
+            {
+              "option": "4",
+              "text": "Each of the 8 goes with every other one, not with only one. 8 × 7 = 56 counts every pair twice, and 56 ÷ 2 = 28."
+            },
+            {
+              "option": "16",
+              "text": "Do not multiply by 2. Each of the 8 goes with 7 others. 8 × 7 = 56 counts every pair twice, and 56 ÷ 2 = 28."
+            }
+          ],
+          "right": "28. 8 × 7 = 56 counts every pair twice, and 56 ÷ 2 = 28."
+        }
+      ]
+    }
+  ]
+}

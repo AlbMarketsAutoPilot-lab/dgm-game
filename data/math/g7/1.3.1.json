@@ -1,0 +1,237 @@
+{
+  "id": "g7-1.3.1",
+  "number": "1.3.1",
+  "name": "Add integers using number lines",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Arrows for a sum",
+      "text": "Every number of a sum is an arrow. The first arrow starts at 0. The next one starts where the last one ended. A positive number goes to the right, and a negative number goes to the left. The sum is the place where the last arrow ends. The length of an arrow is the absolute value of its number. To find a missing number, look which way you go from the first point to the second and how far. Always check how many units a mark has."
+    },
+    {
+      "heading": "Example",
+      "text": "400 + (−700): go 400 to the right, then 700 to the left. You stop at **−300**. From 400 to −300 it is 700 to the left, so −700 was added."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which sum belongs to the two arrows?",
+          "answer": "−5 + 4",
+          "wrong": [
+            {
+              "option": "−5 + (−1)",
+              "text": "−1 is where the second arrow ends, not how long it is. The first arrow goes from 0 to −5, the second one 4 units to the right."
+            },
+            {
+              "option": "5 + (−4)",
+              "text": "Both arrows go the other way. The first arrow goes from 0 to −5, the second one 4 units to the right."
+            },
+            {
+              "option": "−5 + (−4)",
+              "text": "The second arrow goes to the right, so the second number is positive. The first arrow goes from 0 to −5, the second one 4 units to the right."
+            }
+          ],
+          "right": "−5 + 4. The first arrow goes from 0 to −5, the second one 4 units to the right.",
+          "pic": {
+            "kind": "iline",
+            "lo": -6,
+            "hi": 1,
+            "st": 1,
+            "lab": 2,
+            "pts": [],
+            "jp": [
+              [
+                0,
+                -5
+              ],
+              [
+                -5,
+                -1
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Start at 87 on the number line. Which move adds −95?",
+          "answer": "95 units to the left",
+          "wrong": [
+            {
+              "option": "87 units to the left",
+              "text": "That move ends at 0. 87 is the start. Adding −95 goes 95 units to the left."
+            },
+            {
+              "option": "95 units to the right",
+              "text": "Adding a negative number goes to the left. Adding −95 goes 95 units to the left."
+            },
+            {
+              "option": "87 units to the right",
+              "text": "87 is the start, not the move. Adding −95 goes 95 units to the left."
+            }
+          ],
+          "right": "95 units to the left. Adding −95 goes 95 units to the left."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Each mark is 3. Which sum do the arrows reach?",
+          "answer": "−6",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "The number is right, but its sign is wrong. −18 + 12 = −6."
+            },
+            {
+              "option": "−18",
+              "text": "That is where the first arrow ends. −18 + 12 = −6."
+            },
+            {
+              "option": "−7",
+              "text": "That is 1 too little. −18 + 12 = −6."
+            }
+          ],
+          "right": "−6. −18 + 12 = −6.",
+          "pic": {
+            "kind": "iline",
+            "lo": -21,
+            "hi": 3,
+            "st": 3,
+            "lab": 99,
+            "pts": [],
+            "jp": [
+              [
+                0,
+                -18
+              ],
+              [
+                -18,
+                -6
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A is the first number. Add −72. Where do you stop?",
+          "answer": "−88",
+          "wrong": [
+            {
+              "option": "88",
+              "text": "The number is right, but its sign is wrong. Both numbers are negative: 16 + 72 = 88, so the sum is −88."
+            },
+            {
+              "option": "−72",
+              "text": "Start at A, not at 0. Both numbers are negative: 16 + 72 = 88, so the sum is −88."
+            },
+            {
+              "option": "56",
+              "text": "Adding −72 goes to the left. Both numbers are negative: 16 + 72 = 88, so the sum is −88."
+            }
+          ],
+          "right": "−88. Both numbers are negative: 16 + 72 = 88, so the sum is −88.",
+          "pic": {
+            "kind": "iline",
+            "lo": -48,
+            "hi": 48,
+            "st": 8,
+            "lab": 2,
+            "pts": [
+              [
+                -16,
+                "A"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Start at A. Which number do you add to get to B?",
+          "answer": "27",
+          "wrong": [
+            {
+              "option": "−27",
+              "text": "From A to B you go to the right. −36 + 27 = −9."
+            },
+            {
+              "option": "3",
+              "text": "Each mark is 9, not 1. −36 + 27 = −9."
+            },
+            {
+              "option": "−45",
+              "text": "Do not add the two numbers: find the distance from A to B. −36 + 27 = −9."
+            }
+          ],
+          "right": "27. −36 + 27 = −9.",
+          "pic": {
+            "kind": "iline",
+            "lo": -54,
+            "hi": 54,
+            "st": 9,
+            "lab": 2,
+            "pts": [
+              [
+                -36,
+                "A"
+              ],
+              [
+                -9,
+                "B"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which addition belongs to the three arrows?",
+          "answer": "6 + (−4) + 7",
+          "wrong": [
+            {
+              "option": "6 + 4 + 7",
+              "text": "The second arrow goes to the left. The arrows are 6 units right, 4 units left and 7 units right."
+            },
+            {
+              "option": "−6 + (−4) + 7",
+              "text": "The first arrow goes to the right. The arrows are 6 units right, 4 units left and 7 units right."
+            },
+            {
+              "option": "6 + (−4) + (−7)",
+              "text": "The third arrow goes to the right. The arrows are 6 units right, 4 units left and 7 units right."
+            }
+          ],
+          "right": "6 + (−4) + 7. The arrows are 6 units right, 4 units left and 7 units right.",
+          "pic": {
+            "kind": "iline",
+            "lo": -1,
+            "hi": 10,
+            "st": 1,
+            "lab": 2,
+            "pts": [],
+            "jp": [
+              [
+                0,
+                6
+              ],
+              [
+                6,
+                2
+              ],
+              [
+                2,
+                9
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

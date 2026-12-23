@@ -8,21 +8,22 @@ import { C, INK, S, S2 } from "./art-kit";
 type XY = [number, number];
 export type Dim = { a: XY; b: XY; t: string; at: "n" | "e" | "s" | "w"; dash?: true; off?: number };
 export type AFig = { kind: "afig"; polys: [XY[], 0 | 1 | 2][]; dims?: Dim[]; cuts?: [XY, XY][]; rt?: [XY, XY, XY][]; txt?: [number, number, string][]; grid?: true; net?: true };
-const f1 = (n: number) => String(Math.round(n * 10) / 10), FILL = ["#a4cbec", "#f2b06a", "#fffaf0"], FS = 21;
+export const f1 = (n: number) => String(Math.round(n * 10) / 10);
+const FILL = ["#a4cbec", "#f2b06a", "#fffaf0"], FS = 21;
 const text = (x: number, y: number, t: string, a: string, fill = INK) => `<text x="${f1(x)}" y="${f1(y)}" text-anchor="${a}" font-size="${FS}" font-weight="700" fill="${fill}" stroke="#fffaf0" stroke-width="4" paint-order="stroke" stroke-linejoin="round">${t}</text>`;
 const wide = (t: string) => (t === "?" ? 28 : t.length * FS * 0.54);
 /** a text, or the red box with a question mark */
-const mark = (x: number, y: number, t: string, a: "start" | "middle" | "end") => {
+export const mark = (x: number, y: number, t: string, a: "start" | "middle" | "end") => {
   if (t !== "?") return text(x, y, t, a);
   const c = a === "start" ? x + 14 : a === "end" ? x - 14 : x;
   return `<rect x="${f1(c - 14)}" y="${f1(y - 21)}" width="28" height="28" rx="5" fill="#ffffff" stroke="${C.red}" stroke-width="2.4"/><text x="${f1(c)}" y="${f1(y)}" text-anchor="middle" font-size="${FS}" font-weight="700" fill="${C.red}">?</text>`;
 };
-const card = (b: [number, number, number, number], say: string, s: string) => {
+export const card = (b: [number, number, number, number], say: string, s: string) => {
   const [x, y, X, Y] = [b[0] - 13, b[1] - 12, b[2] + 13, b[3] + 12], W = X - x, H = Y - y;
   return `<svg class="art qz-count" viewBox="${f1(x - 2)} ${f1(y - 2)} ${f1(W + 6)} ${f1(H + 9)}" role="img" aria-label="${say}"><rect class="bgc" x="${f1(x + 2)}" y="${f1(y + 5)}" width="${f1(W)}" height="${f1(H)}" rx="10" fill="#2b124826"/><rect class="bgc" x="${f1(x)}" y="${f1(y)}" width="${f1(W)}" height="${f1(H)}" rx="10" fill="#fffaf0" ${S}/>${s}</svg>`;
 };
 /** where a label stands beside the line p q, and the room it takes: [x, y, anchor, box] */
-function place(p: XY, q: XY, t: string, at: Dim["at"]): [number, number, "start" | "middle" | "end", [number, number, number, number]] {
+export function place(p: XY, q: XY, t: string, at: Dim["at"]): [number, number, "start" | "middle" | "end", [number, number, number, number]] {
   const mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, dx = Math.abs(p[0] - q[0]), dy = Math.abs(p[1] - q[1]), w = wide(t), flat = dy < 1;
   if (at === "n" || at === "s") { const more = dx > 1 ? Math.min(18, (dy / dx) * (w / 2)) : 0, y = at === "n" ? my - 8 - more : my + 23 + more; return [mx, y, "middle", [mx - w / 2, y - 18, mx + w / 2, y + 5]]; }
   const more = flat ? dx / 2 : dy > 1 ? Math.min(14, (dx / dy) * 8) : 0, x = at === "e" ? mx + 9 + more : mx - 9 - more;

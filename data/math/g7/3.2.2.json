@@ -1,0 +1,149 @@
+{
+  "id": "g7-3.2.2",
+  "number": "3.2.2",
+  "name": "Which is the better coupon?",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Compare in dollars",
+      "text": "A coupon with a percent and a coupon with dollars can only be compared for a price. Change the percent into dollars for this price, and then compare what you save. The higher the price, the better the coupon with the percent. Look closely: does it count for all things or only for one? Is there a limit? If a second percent is taken from the lower price, it saves less than it seems, and the two percents cannot simply be added."
+    },
+    {
+      "heading": "Example",
+      "text": "A bike costs $900. 15% off saves $135. $120 off saves $120. **The first coupon is better by $15.**"
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A suitcase costs $176. Coupon A: 40% off. Coupon B: $66 off. Which coupon saves more, and how much more?",
+          "answer": "Coupon A, by $4.40",
+          "wrong": [
+            {
+              "option": "Coupon A, by $66",
+              "text": "That is what the other coupon saves. Coupon A saves 40% of $176 = 0.4 × $176 = $70.40, and Coupon B saves $66. The difference is $4.40."
+            },
+            {
+              "option": "Coupon B, by $4.40",
+              "text": "The difference is right, but it is the other one. Coupon A saves 40% of $176 = 0.4 × $176 = $70.40, and Coupon B saves $66. The difference is $4.40."
+            },
+            {
+              "option": "Coupon B, by $66",
+              "text": "That is what the other coupon saves. Coupon A saves 40% of $176 = 0.4 × $176 = $70.40, and Coupon B saves $66. The difference is $4.40."
+            }
+          ],
+          "right": "Coupon A, by $4.40. Coupon A saves 40% of $176 = 0.4 × $176 = $70.40, and Coupon B saves $66. The difference is $4.40."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A guitar costs $75. With which coupon do you pay the least?",
+          "answer": "2/5 off",
+          "wrong": [
+            {
+              "option": "Pay only 75%",
+              "text": "This coupon takes $18.75 off, and the best one takes $30 off. It takes $30 off the price. The others take off $18.75, $16, $15."
+            },
+            {
+              "option": "20% off",
+              "text": "This coupon takes $15 off, and the best one takes $30 off. It takes $30 off the price. The others take off $18.75, $16, $15."
+            },
+            {
+              "option": "$16 off",
+              "text": "This coupon takes $16 off, and the best one takes $30 off. It takes $30 off the price. The others take off $18.75, $16, $15."
+            }
+          ],
+          "right": "2/5 off. It takes $30 off the price. The others take off $18.75, $16, $15."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Coupon A: 20% off. Coupon B: $12 off. For which price are the two coupons equal?",
+          "answer": "$60",
+          "wrong": [
+            {
+              "option": "$15",
+              "text": "$12 is the 20% that you save, not the 80% that you pay. 20% of the price must be $12. $12 ÷ 0.2 = $60."
+            },
+            {
+              "option": "$32",
+              "text": "20% is not $20. 20% of the price must be $12. $12 ÷ 0.2 = $60."
+            },
+            {
+              "option": "$48",
+              "text": "That is the price after the discount. 20% of the price must be $12. $12 ÷ 0.2 = $60."
+            }
+          ],
+          "right": "$60. 20% of the price must be $12. $12 ÷ 0.2 = $60."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "You buy 3 caps for $35 each. Coupon A: the third cap is 70% off. Coupon B: 20% off all three. Which coupon saves more, and how much more?",
+          "answer": "Coupon A, by $3.50",
+          "wrong": [
+            {
+              "option": "Coupon B, by $17.50",
+              "text": "Coupon B takes 20% off three caps, not off only one. Coupon A: 70% of $35 = 0.7 × $35 = $24.50. Coupon B: 20% of $105 = 0.2 × $105 = $21. The difference is $3.50."
+            },
+            {
+              "option": "Coupon B, by $52.50",
+              "text": "Coupon A takes 70% off only one cap. Coupon A: 70% of $35 = 0.7 × $35 = $24.50. Coupon B: 20% of $105 = 0.2 × $105 = $21. The difference is $3.50."
+            },
+            {
+              "option": "Coupon A, by $24.50",
+              "text": "That is all it saves, not the difference. Coupon A: 70% of $35 = 0.7 × $35 = $24.50. Coupon B: 20% of $105 = 0.2 × $105 = $21. The difference is $3.50."
+            }
+          ],
+          "right": "Coupon A, by $3.50. Coupon A: 70% of $35 = 0.7 × $35 = $24.50. Coupon B: 20% of $105 = 0.2 × $105 = $21. The difference is $3.50."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A backpack costs $75. Coupon A: 45% off. Coupon B: 40% off, then 5% off the lower price. Which coupon is better, and by how much?",
+          "answer": "Coupon A, by $1.50",
+          "wrong": [
+            {
+              "option": "Coupon B, by $3.75",
+              "text": "Coupon B takes another 5% off after the first 40%. Coupon A saves $33.75. Coupon B saves $30 first, then 5% of $45 = 0.05 × $45 = $2.25: $32.25 in all. The difference is $1.50."
+            },
+            {
+              "option": "Coupon A, by $30",
+              "text": "Coupon B has two steps, and both count. Coupon A saves $33.75. Coupon B saves $30 first, then 5% of $45 = 0.05 × $45 = $2.25: $32.25 in all. The difference is $1.50."
+            },
+            {
+              "option": "Coupon A, by $33.75",
+              "text": "That is all it saves, not the difference. Coupon A saves $33.75. Coupon B saves $30 first, then 5% of $45 = 0.05 × $45 = $2.25: $32.25 in all. The difference is $1.50."
+            }
+          ],
+          "right": "Coupon A, by $1.50. Coupon A saves $33.75. Coupon B saves $30 first, then 5% of $45 = 0.05 × $45 = $2.25: $32.25 in all. The difference is $1.50."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Coupon A: 32% off, but never more than $36. Coupon B: 12% off. For which price is Coupon A better?",
+          "answer": "$180",
+          "wrong": [
+            {
+              "option": "$360",
+              "text": "At $360, Coupon A saves $36 and Coupon B saves $43.20. At $180, Coupon A saves $36 and Coupon B saves $21.60."
+            },
+            {
+              "option": "$450",
+              "text": "At $450, Coupon A saves $36 and Coupon B saves $54. At $180, Coupon A saves $36 and Coupon B saves $21.60."
+            },
+            {
+              "option": "$510",
+              "text": "At $510, Coupon A saves $36 and Coupon B saves $61.20. At $180, Coupon A saves $36 and Coupon B saves $21.60."
+            }
+          ],
+          "right": "$180. At $180, Coupon A saves $36 and Coupon B saves $21.60."
+        }
+      ]
+    }
+  ]
+}

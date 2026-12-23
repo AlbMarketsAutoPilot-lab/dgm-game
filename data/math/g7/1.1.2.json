@@ -1,0 +1,293 @@
+{
+  "id": "g7-1.1.2",
+  "number": "1.1.2",
+  "name": "Quantities that combine to zero: word problems",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Undo a change",
+      "text": "A number and its opposite combine to 0: a + (−a) = 0. In a story, two changes combine to 0 when they have the same size and go in opposite directions. Examples are winning and losing, or rising and sinking. With several changes, first find out where they lead together. Then the opposite of this number brings you back to 0. In an atom, every proton counts +1 and every electron −1, and tiles worth +1 and −1 also cancel in pairs."
+    },
+    {
+      "heading": "Example",
+      "text": "A game figure goes 900 steps forward and 650 steps back. It is 250 steps in front of the start. So **250 steps back** take it to 0 again."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The 11 protons of an atom have a charge of +1 each. The charge of the whole atom is 0. What is the charge of all its electrons together?",
+          "answer": "−11",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "Both charges together would be twice as much, not 0. 11 + (−11) = 0."
+            },
+            {
+              "option": "−1",
+              "text": "That is the charge of one electron only. 11 + (−11) = 0."
+            },
+            {
+              "option": "0",
+              "text": "Then the total would be the charge of the protons. 11 + (−11) = 0."
+            }
+          ],
+          "right": "−11. 11 + (−11) = 0."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which two changes bring you back to the start?",
+          "answer": "Save 26 dollars, then spend 26",
+          "wrong": [
+            {
+              "option": "Spend 26 dollars, then spend 26",
+              "text": "Both changes go down, so they do not make 0. 26 + (−26) = 0: the same size in opposite directions."
+            },
+            {
+              "option": "Save 26 dollars, then spend 62",
+              "text": "26 and 62 are not the same size. 26 + (−26) = 0: the same size in opposite directions."
+            },
+            {
+              "option": "Save 26 dollars, then save 26",
+              "text": "Both changes go up: 26 + 26 is not 0. 26 + (−26) = 0: the same size in opposite directions."
+            }
+          ],
+          "right": "Save 26 dollars, then spend 26. 26 + (−26) = 0: the same size in opposite directions."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "An elevator starts at floor 0. It goes 31 floors down, then 11 floors up. Which move takes it back to floor 0?",
+          "answer": "20 floors up",
+          "wrong": [
+            {
+              "option": "20 floors down",
+              "text": "That goes farther away from floor 0. It is at floor −20, so it needs the opposite change."
+            },
+            {
+              "option": "11 floors down",
+              "text": "That takes back only the second move. It is at floor −20, so it needs the opposite change."
+            },
+            {
+              "option": "31 floors up",
+              "text": "That takes back only the first move. It is at floor −20, so it needs the opposite change."
+            }
+          ],
+          "right": "20 floors up. It is at floor −20, so it needs the opposite change."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "You have 31 tiles worth +1 and 58 tiles worth −1. What do you add so that they are worth 0 together?",
+          "answer": "27 tiles worth +1",
+          "wrong": [
+            {
+              "option": "27 tiles worth −1",
+              "text": "Then the total is −54. Pairs of +1 and −1 make 0. 27 tiles worth −1 are left without a partner."
+            },
+            {
+              "option": "89 tiles worth +1",
+              "text": "Each +1 already makes 0 with one −1, so do not add 31 and 58. Pairs of +1 and −1 make 0. 27 tiles worth −1 are left without a partner."
+            },
+            {
+              "option": "58 tiles worth +1",
+              "text": "There are already 31 tiles worth +1. Pairs of +1 and −1 make 0. 27 tiles worth −1 are left without a partner."
+            }
+          ],
+          "right": "27 tiles worth +1. Pairs of +1 and −1 make 0. 27 tiles worth −1 are left without a partner."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei's account is at $0. Mei pays in $119 and then spends $45 and $93. Which change brings the account back to $0?",
+          "answer": "Pay in $19",
+          "wrong": [
+            {
+              "option": "Spend $19",
+              "text": "That makes the difference from $0 twice as large. The changes make 119 − 45 − 93 = −19, so the opposite is needed."
+            },
+            {
+              "option": "Spend $74",
+              "text": "The $93 is missing. The changes make 119 − 45 − 93 = −19, so the opposite is needed."
+            },
+            {
+              "option": "Spend $26",
+              "text": "The $45 is missing. The changes make 119 − 45 − 93 = −19, so the opposite is needed."
+            }
+          ],
+          "right": "Pay in $19. The changes make 119 − 45 − 93 = −19, so the opposite is needed."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A hot-air balloon rises 168 meters, sinks 90 meters, and rises 178 meters. How must it move to be at its starting height again?",
+          "answer": "Sink 256 meters",
+          "wrong": [
+            {
+              "option": "Rise 256 meters",
+              "text": "That goes farther away from the start. The changes make 168 − 90 + 178 = 256, so the opposite move is needed."
+            },
+            {
+              "option": "Sink 78 meters",
+              "text": "The last change of 178 meters is missing. The changes make 168 − 90 + 178 = 256, so the opposite move is needed."
+            },
+            {
+              "option": "Sink 436 meters",
+              "text": "The second change goes in the other direction. The changes make 168 − 90 + 178 = 256, so the opposite move is needed."
+            }
+          ],
+          "right": "Sink 256 meters. The changes make 168 − 90 + 178 = 256, so the opposite move is needed."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Undo a change",
+        "text": "A number and its opposite combine to 0: a + (−a) = 0. In a story, two changes combine to 0 when they have the same size and go in opposite directions. Examples are winning and losing, or rising and sinking. With several changes, first find out where they lead together. Then the opposite of this number brings you back to 0. In an atom, every proton counts +1 and every electron −1, and tiles worth +1 and −1 also cancel in pairs."
+      },
+      {
+        "heading": "Example",
+        "text": "A game figure goes 900 steps forward and 650 steps back. It is 250 steps in front of the start. So **250 steps back** take it to 0 again."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The 90 protons of an atom have a charge of +1 each. The charge of the whole atom is 0. What is the charge of all its electrons together?",
+            "answer": "−90",
+            "wrong": [
+              {
+                "option": "90",
+                "text": "Both charges together would be twice as much, not 0. 90 + (−90) = 0."
+              },
+              {
+                "option": "−180",
+                "text": "Then the total would be −90, not 0. 90 + (−90) = 0."
+              },
+              {
+                "option": "0",
+                "text": "Then the total would be the charge of the protons. 90 + (−90) = 0."
+              }
+            ],
+            "right": "−90. 90 + (−90) = 0."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "In which story do the two changes combine to 0?",
+            "answer": "Give away 61 stickers, then get 61",
+            "wrong": [
+              {
+                "option": "Get 61 stickers, then get 61",
+                "text": "Both changes go up: 61 + 61 is not 0. 61 + (−61) = 0: the same size in opposite directions."
+              },
+              {
+                "option": "Give away 61 stickers, then give away 61",
+                "text": "Both changes go down, so they do not make 0. 61 + (−61) = 0: the same size in opposite directions."
+              },
+              {
+                "option": "Get 61 stickers, then give away 16",
+                "text": "61 and 16 are not the same size. 61 + (−61) = 0: the same size in opposite directions."
+              }
+            ],
+            "right": "Give away 61 stickers, then get 61. 61 + (−61) = 0: the same size in opposite directions."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "From floor 0, an elevator goes 28 floors up and then 38 floors down. How does it get back to floor 0?",
+            "answer": "10 floors up",
+            "wrong": [
+              {
+                "option": "10 floors down",
+                "text": "That goes farther away from floor 0. It is at floor −10, so it needs the opposite change."
+              },
+              {
+                "option": "38 floors up",
+                "text": "That takes back only the second move. It is at floor −10, so it needs the opposite change."
+              },
+              {
+                "option": "28 floors down",
+                "text": "That takes back only the first move. It is at floor −10, so it needs the opposite change."
+              }
+            ],
+            "right": "10 floors up. It is at floor −10, so it needs the opposite change."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "You have 53 tiles worth +1 and 25 tiles worth −1. What do you add so that they are worth 0 together?",
+            "answer": "28 tiles worth −1",
+            "wrong": [
+              {
+                "option": "28 tiles worth +1",
+                "text": "Then the total is 56. Pairs of +1 and −1 make 0. 28 tiles worth +1 are left without a partner."
+              },
+              {
+                "option": "78 tiles worth −1",
+                "text": "Each +1 already makes 0 with one −1, so do not add 53 and 25. Pairs of +1 and −1 make 0. 28 tiles worth +1 are left without a partner."
+              },
+              {
+                "option": "53 tiles worth −1",
+                "text": "There are already 25 tiles worth −1. Pairs of +1 and −1 make 0. 28 tiles worth +1 are left without a partner."
+              }
+            ],
+            "right": "28 tiles worth −1. Pairs of +1 and −1 make 0. 28 tiles worth +1 are left without a partner."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Kai's account is at $0. Kai pays in $99 and then spends $108 and $53. Which change brings the account back to $0?",
+            "answer": "Pay in $62",
+            "wrong": [
+              {
+                "option": "Spend $62",
+                "text": "That makes the difference from $0 twice as large. The changes make 99 − 108 − 53 = −62, so the opposite is needed."
+              },
+              {
+                "option": "Pay in $9",
+                "text": "The $53 is missing. The changes make 99 − 108 − 53 = −62, so the opposite is needed."
+              },
+              {
+                "option": "Spend $46",
+                "text": "The $108 is missing. The changes make 99 − 108 − 53 = −62, so the opposite is needed."
+              }
+            ],
+            "right": "Pay in $62. The changes make 99 − 108 − 53 = −62, so the opposite is needed."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A hot-air balloon rises 216 feet, sinks 122 feet, and rises 431 feet. How must it move to be at its starting height again?",
+            "answer": "Sink 525 feet",
+            "wrong": [
+              {
+                "option": "Rise 525 feet",
+                "text": "That goes farther away from the start. The changes make 216 − 122 + 431 = 525, so the opposite move is needed."
+              },
+              {
+                "option": "Sink 94 feet",
+                "text": "The last change of 431 feet is missing. The changes make 216 − 122 + 431 = 525, so the opposite move is needed."
+              },
+              {
+                "option": "Sink 769 feet",
+                "text": "The second change goes in the other direction. The changes make 216 − 122 + 431 = 525, so the opposite move is needed."
+              }
+            ],
+            "right": "Sink 525 feet. The changes make 216 − 122 + 431 = 525, so the opposite move is needed."
+          }
+        ]
+      }
+    ]
+  }
+}

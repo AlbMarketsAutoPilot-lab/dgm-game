@@ -1,0 +1,162 @@
+{
+  "id": "g7-7.4.2",
+  "number": "7.4.2",
+  "name": "Sample spaces of simple events",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "All that can happen",
+      "text": "The sample space is the list of all outcomes that are possible, each one once. An event is a part of it: the outcomes that fit. When you count the numbers from one number to another, both ends belong to it, so subtract and add 1. Even or odd numbers come in steps of 2. Outcomes are equally likely only if each of them has the same chance. Five red marbles and one blue one give two colors, but not equally likely. If a number fits two rules, do not count it twice."
+    },
+    {
+      "heading": "Example",
+      "text": "From 105 to 190 there are 190 − 105 + 1 = **86** whole numbers, so the sample space has 86 outcomes."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which list shows all outcomes of one spin?",
+          "answer": "24, 27, 30, 36, 40, 41",
+          "wrong": [
+            {
+              "option": "21, 24, 27, 30, 40, 41",
+              "text": "21 is not on the spinner, and 36 is missing. The sample space has every possible outcome: all 6 parts of the spinner."
+            },
+            {
+              "option": "24, 27, 30, 40, 41",
+              "text": "36 is missing. The sample space has every possible outcome: all 6 parts of the spinner."
+            },
+            {
+              "option": "21, 24, 27, 30, 36, 40, 41",
+              "text": "21 is not on the spinner. The sample space has every possible outcome: all 6 parts of the spinner."
+            }
+          ],
+          "right": "24, 27, 30, 36, 40, 41. The sample space has every possible outcome: all 6 parts of the spinner.",
+          "pic": {
+            "kind": "spin",
+            "s": [
+              [
+                "27",
+                "41",
+                "30",
+                "40",
+                "24",
+                "36"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "You pick an odd number from 79 to 87 by chance. How many outcomes are in the sample space?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "87",
+              "text": "The numbers before 79 do not belong to it. 87 − 79 = 8, in steps of 2 that are 4 steps, and with the first number 5 outcomes."
+            },
+            {
+              "option": "9",
+              "text": "That counts every number, not only the odd ones. 87 − 79 = 8, in steps of 2 that are 4 steps, and with the first number 5 outcomes."
+            },
+            {
+              "option": "6",
+              "text": "That is one too many. 87 − 79 = 8, in steps of 2 that are 4 steps, and with the first number 5 outcomes."
+            }
+          ],
+          "right": "5. 87 − 79 = 8, in steps of 2 that are 4 steps, and with the first number 5 outcomes."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "One card with a whole number from 18 to 29 is picked. Which outcomes belong to the event “a multiple of 3”?",
+          "answer": "18, 21, 24, 27",
+          "wrong": [
+            {
+              "option": "20, 21, 24, 27",
+              "text": "20 is not a multiple of 3, and 18 is missing. These are all multiples of 3 from 18 to 29."
+            },
+            {
+              "option": "21, 24, 27",
+              "text": "18 is missing. These are all multiples of 3 from 18 to 29."
+            },
+            {
+              "option": "18, 20, 21, 24, 27",
+              "text": "20 is not a multiple of 3. These are all multiples of 3 from 18 to 29."
+            }
+          ],
+          "right": "18, 21, 24, 27. These are all multiples of 3 from 18 to 29."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which experiment has outcomes that are not equally likely?",
+          "answer": "Pick a card from 1 to 19, see if it is even or odd",
+          "wrong": [
+            {
+              "option": "Spin a spinner with 8 equal parts in different colors",
+              "text": "Here every outcome has the same probability. From 1 to 19 there is one odd number more than even ones."
+            },
+            {
+              "option": "Pick a letter of the word NUMBER by chance",
+              "text": "Here every outcome has the same probability. From 1 to 19 there is one odd number more than even ones."
+            },
+            {
+              "option": "Pick one of the cards from 1 to 23",
+              "text": "Here every outcome has the same probability. From 1 to 19 there is one odd number more than even ones."
+            }
+          ],
+          "right": "Pick a card from 1 to 19, see if it is even or odd. From 1 to 19 there is one odd number more than even ones."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The sample space has 13 outcomes. Which experiment is it?",
+          "answer": "Pick an odd number from 11 to 35",
+          "wrong": [
+            {
+              "option": "Pick an even number from 66 to 88",
+              "text": "That has 12 outcomes. Count both ends. Count from 11 to 35 with both ends."
+            },
+            {
+              "option": "Pick an odd number from 15 to 33",
+              "text": "That has 10 outcomes. Count both ends. Count from 11 to 35 with both ends."
+            },
+            {
+              "option": "Pick a whole number from 40 to 55",
+              "text": "That has 16 outcomes. Count both ends. Count from 11 to 35 with both ends."
+            }
+          ],
+          "right": "Pick an odd number from 11 to 35. Count from 11 to 35 with both ends."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A card from 1 to 27 is picked. The event is “not a multiple of 2 and not of 9”. How many outcomes does it have?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "The multiples of 18 are taken away twice. 13 multiples of 2 and 3 of 9, but 1 belongs to both. 13 + 3 − 1 = 15, and 27 − 15 = 12."
+            },
+            {
+              "option": "1",
+              "text": "Those are the multiples of both numbers. 13 multiples of 2 and 3 of 9, but 1 belongs to both. 13 + 3 − 1 = 15, and 27 − 15 = 12."
+            },
+            {
+              "option": "10",
+              "text": "That is 2 too little. 13 multiples of 2 and 3 of 9, but 1 belongs to both. 13 + 3 − 1 = 15, and 27 − 15 = 12."
+            }
+          ],
+          "right": "12. 13 multiples of 2 and 3 of 9, but 1 belongs to both. 13 + 3 − 1 = 15, and 27 − 15 = 12."
+        }
+      ]
+    }
+  ]
+}

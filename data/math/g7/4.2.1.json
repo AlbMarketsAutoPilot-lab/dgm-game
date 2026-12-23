@@ -1,0 +1,149 @@
+{
+  "id": "g7-4.2.1",
+  "number": "4.2.1",
+  "name": "Identify equivalent expressions",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The same for every number",
+      "text": "Two expressions are equivalent if they have the same value for every number you put in. One number that fits is not enough. But one number that does not fit shows that they are different. You can change an expression with the properties: change the order of a sum, with each sign staying at its term; or multiply every term in the parentheses by the factor in front. A negative factor changes all the signs. To divide a sum, divide each term."
+    },
+    {
+      "heading": "Example",
+      "text": "−30(x − 50): −30 times x and −30 times −50 give **−30x + 1,500**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which expression always has the same value as −9(p − 3)?",
+          "answer": "−9p + 27",
+          "wrong": [
+            {
+              "option": "p + 27",
+              "text": "The first term is multiplied by −9 too. −9 × p = −9p and −9 × (−3) = 27."
+            },
+            {
+              "option": "−9p − 27",
+              "text": "−9 × (−3) is 27. Look at the signs. −9 × p = −9p and −9 × (−3) = 27."
+            },
+            {
+              "option": "−9p − 12",
+              "text": "Multiply −3 by −9, do not add. −9 × p = −9p and −9 × (−3) = 27."
+            }
+          ],
+          "right": "−9p + 27. −9 × p = −9p and −9 × (−3) = 27."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which expression always has the same value as 12a − 3?",
+          "answer": "−3 + 12a",
+          "wrong": [
+            {
+              "option": "12(a − 3)",
+              "text": "That is 12a − 36. 12a − 3 is 12a + (−3), and in a sum the order can change."
+            },
+            {
+              "option": "−3 − 12a",
+              "text": "The sign of 12a is plus, not minus. 12a − 3 is 12a + (−3), and in a sum the order can change."
+            },
+            {
+              "option": "3 − 12a",
+              "text": "Then 12a is subtracted, and 3 is not. 12a − 3 is 12a + (−3), and in a sum the order can change."
+            }
+          ],
+          "right": "−3 + 12a. 12a − 3 is 12a + (−3), and in a sum the order can change."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which expression is not equivalent to 0.5(14t − 18)?",
+          "answer": "7t − 18",
+          "wrong": [
+            {
+              "option": "0.5(−18 + 14t)",
+              "text": "This one is equivalent: it can be written as 7t − 9. 7t − 18 multiplies only the first term by 0.5."
+            },
+            {
+              "option": "7t − 9",
+              "text": "This one is equivalent: it can be written as 7t − 9. 7t − 18 multiplies only the first term by 0.5."
+            },
+            {
+              "option": "(14t − 18) ÷ 2",
+              "text": "This one is equivalent: it can be written as 7t − 9. 7t − 18 multiplies only the first term by 0.5."
+            }
+          ],
+          "right": "7t − 18. 7t − 18 multiplies only the first term by 0.5."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which expression always has the same value as (5n + 56) ÷ 8?",
+          "answer": "5/8 n + 7",
+          "wrong": [
+            {
+              "option": "5/8 n + 56",
+              "text": "56 is divided by 8 too. Divide each term by 8: 5n ÷ 8 = 5/8 n and 56 ÷ 8 = 7."
+            },
+            {
+              "option": "1 3/5 n + 7",
+              "text": "5 divided by 8 is 5/8, not the other way around. Divide each term by 8: 5n ÷ 8 = 5/8 n and 56 ÷ 8 = 7."
+            },
+            {
+              "option": "5n + 7",
+              "text": "5n is divided by 8 too. Divide each term by 8: 5n ÷ 8 = 5/8 n and 56 ÷ 8 = 7."
+            }
+          ],
+          "right": "5/8 n + 7. Divide each term by 8: 5n ÷ 8 = 5/8 n and 56 ÷ 8 = 7."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "For t = −3, both −6(t − 6) and −6t + 36 have the value 54. Are the two expressions equivalent?",
+          "answer": "Yes, the distributive property shows it",
+          "wrong": [
+            {
+              "option": "No, they do not look the same",
+              "text": "Equivalent expressions can look different. −6(t − 6) = −6t + 36 for every t."
+            },
+            {
+              "option": "Yes, one equal value is enough",
+              "text": "One equal value is never enough. They must be equal for every number. −6(t − 6) = −6t + 36 for every t."
+            },
+            {
+              "option": "No, other values give different results",
+              "text": "Try another number: the two results are equal again. −6(t − 6) = −6t + 36 for every t."
+            }
+          ],
+          "right": "Yes, the distributive property shows it. −6(t − 6) = −6t + 36 for every t."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "−12(6t + ___) is the same as −72t − 108 for every t. What is the missing number?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "−9",
+              "text": "The number is right, but its sign is wrong. −12 × 9 = −108."
+            },
+            {
+              "option": "108",
+              "text": "Divide −108 by −12. −12 × 9 = −108."
+            },
+            {
+              "option": "10",
+              "text": "That is 1 too much. −12 × 9 = −108."
+            }
+          ],
+          "right": "9. −12 × 9 = −108."
+        }
+      ]
+    }
+  ]
+}

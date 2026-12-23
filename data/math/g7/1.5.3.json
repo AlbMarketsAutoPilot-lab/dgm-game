@@ -1,0 +1,149 @@
+{
+  "id": "g7-1.5.3",
+  "number": "1.5.3",
+  "name": "Apply addition and subtraction rules",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The rules stay the same",
+      "text": "All rules for integers also hold for fractions and decimals. To subtract, add the opposite. You may add in any order, so put numbers together that make an integer. But you may not swap the numbers of a difference. A minus sign in front of parentheses takes the opposite of every number inside: −(a + b) = −a − b, and −(a − b) = −a + b. The sign of a sum comes from the number farther from 0."
+    },
+    {
+      "heading": "Example",
+      "text": "−20.7 + 35.1 + (−40.3): the first and the last number make −61. And −(20.7 − 35.1) = −20.7 + 35.1 = **14.4**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Write 3 3/8 − (−2 8/9) as an addition. Which one is right?",
+          "answer": "3 3/8 + 2 8/9",
+          "wrong": [
+            {
+              "option": "−3 3/8 + (−2 8/9)",
+              "text": "Change only the second number into its opposite, not the first one. To subtract −2 8/9, add its opposite, 2 8/9."
+            },
+            {
+              "option": "−3 3/8 + 2 8/9",
+              "text": "The first number stays 3 3/8. To subtract −2 8/9, add its opposite, 2 8/9."
+            },
+            {
+              "option": "3 3/8 + (−2 8/9)",
+              "text": "Change −2 8/9 into its opposite, too. To subtract −2 8/9, add its opposite, 2 8/9."
+            }
+          ],
+          "right": "3 3/8 + 2 8/9. To subtract −2 8/9, add its opposite, 2 8/9."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which result is positive?",
+          "answer": "3/4 − (−2 2/3)",
+          "wrong": [
+            {
+              "option": "−4 1/2 + 2 1/3",
+              "text": "Its value is −2 1/6. Its value is 3 5/12. Write a subtraction as an addition first, then look which number is farther from 0."
+            },
+            {
+              "option": "−2 1/4 − (−1 1/2)",
+              "text": "Its value is −3/4. Its value is 3 5/12. Write a subtraction as an addition first, then look which number is farther from 0."
+            },
+            {
+              "option": "3/4 − 1 1/5",
+              "text": "Its value is −9/20. Its value is 3 5/12. Write a subtraction as an addition first, then look which number is farther from 0."
+            }
+          ],
+          "right": "3/4 − (−2 2/3). Its value is 3 5/12. Write a subtraction as an addition first, then look which number is farther from 0."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which two numbers in −2.4 + (−7.6) + 3.8 + (−6.9) add up to an integer?",
+          "answer": "−2.4 and −7.6",
+          "wrong": [
+            {
+              "option": "3.8 and −6.9",
+              "text": "Together they make −3.1. −2.4 + (−7.6) = −10. You may add in any order."
+            },
+            {
+              "option": "−2.4 and 3.8",
+              "text": "Together they make 1.4. −2.4 + (−7.6) = −10. You may add in any order."
+            },
+            {
+              "option": "−7.6 and −6.9",
+              "text": "Together they make −14.5. −2.4 + (−7.6) = −10. You may add in any order."
+            }
+          ],
+          "right": "−2.4 and −7.6. −2.4 + (−7.6) = −10. You may add in any order."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which equation is false?",
+          "answer": "−2.8 − 2.6 = 2.6 − (−2.8)",
+          "wrong": [
+            {
+              "option": "−2.8 − 2.6 = −2.8 + (−2.6)",
+              "text": "Subtracting is adding the opposite, so it is true. The two sides are opposites: you may not swap the numbers of a difference."
+            },
+            {
+              "option": "−2.8 + 2.6 = 2.6 + (−2.8)",
+              "text": "You may add in any order, so it is true. The two sides are opposites: you may not swap the numbers of a difference."
+            },
+            {
+              "option": "2.6 − (−2.8) = 2.6 + 2.8",
+              "text": "Subtracting is adding the opposite, so it is true. The two sides are opposites: you may not swap the numbers of a difference."
+            }
+          ],
+          "right": "−2.8 − 2.6 = 2.6 − (−2.8). The two sides are opposites: you may not swap the numbers of a difference."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Write −(2.7 − 7.9) without the parentheses around the difference. Which one is right?",
+          "answer": "−2.7 + 7.9",
+          "wrong": [
+            {
+              "option": "2.7 + 7.9",
+              "text": "The minus sign takes the opposite of 2.7, too. Take the opposite of both numbers: −2.7 and 7.9."
+            },
+            {
+              "option": "−2.7 − 7.9",
+              "text": "The minus sign takes the opposite of 7.9, too. Take the opposite of both numbers: −2.7 and 7.9."
+            },
+            {
+              "option": "2.7 − 7.9",
+              "text": "That leaves out the minus sign in front. Take the opposite of both numbers: −2.7 and 7.9."
+            }
+          ],
+          "right": "−2.7 + 7.9. Take the opposite of both numbers: −2.7 and 7.9."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai writes −3 7/8 − (−1 2/7) = −2 33/56. Which sentence is true?",
+          "answer": "Nothing is wrong",
+          "wrong": [
+            {
+              "option": "The second number was added, not subtracted",
+              "text": "Then the result would be −5 9/56. Add the opposite: −3 7/8 + 1 2/7 = −2 33/56."
+            },
+            {
+              "option": "The two numbers were swapped",
+              "text": "Then the result would be 2 33/56. Add the opposite: −3 7/8 + 1 2/7 = −2 33/56."
+            },
+            {
+              "option": "The first number got the wrong sign",
+              "text": "Then the result would be 5 9/56. Add the opposite: −3 7/8 + 1 2/7 = −2 33/56."
+            }
+          ],
+          "right": "Nothing is wrong. Add the opposite: −3 7/8 + 1 2/7 = −2 33/56."
+        }
+      ]
+    }
+  ]
+}

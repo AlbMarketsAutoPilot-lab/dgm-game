@@ -1,6 +1,6 @@
 // Math mode M9 (Grade 6 Topic 8): the three pictures of statistics, in the look of the other data pictures.
 // - `dplot`: a dot plot, xs[i] dots above the number from + i; `t`: the text under the line; `miss`: the dots of that number are
-//   rubbed out and a red question mark stands there.
+//   rubbed out and a red question mark stands there. `two`: a second plot B under the first one, A, over the same numbers.
 // - `bplot`: one or more box plots over one number line from `from`, 20 marks of `st` each, a number at every fifth; each box
 //   is [least, first quartile, median, third quartile, greatest]; `names` stand on the left.
 // - `hist`: a histogram, its groups `w` wide from `from` on, its bars touching; `by`: the step of the scale; `ask`: a bar that is a
@@ -8,7 +8,7 @@
 // `sm`: narrow and high with greater marks, for a picture that is one of four answers.
 import { C, INK, S, S2 } from "./art-kit";
 
-export type DPlot = { kind: "dplot"; from: number; xs: number[]; t?: string; miss?: number; sm?: true };
+export type DPlot = { kind: "dplot"; from: number; xs: number[]; t?: string; miss?: number; two?: number[]; sm?: true };
 export type BPlot = { kind: "bplot"; from: number; st: number; boxes: number[][]; names?: string[]; t?: string; sm?: true };
 export type Hist = { kind: "hist"; from: number; w: number; vals: number[]; by: number; t?: string; ask?: number; sm?: true };
 
@@ -17,7 +17,24 @@ const svg = (W: number, H: number, label: string, s: string) => `<svg class="art
 const txt = (x: number, y: number, t: string | number, size: number, a = "middle", fill = INK) => `<text x="${f1(x)}" y="${f1(y)}" text-anchor="${a}" font-size="${size}" font-weight="700" fill="${fill}">${t}</text>`;
 const ask = (x: number, y: number) => `<rect x="${f1(x - 13)}" y="${f1(y - 13)}" width="26" height="26" rx="5" fill="#ffffff" stroke="${C.red}" stroke-width="2.4"/>${txt(x, y + 7, "?", 20, "middle", C.red)}`;
 
+/** two dot plots, A above B, over the same numbers */
+function dplot2(p: DPlot, B: number[]): string {
+  const n = p.xs.length, u = Math.max(38, Math.min(46, 340 / n)), x0 = 56, sp = 11.8, d = 5.5, rh = 4 * sp + 12, W = x0 + (n - 1) * u + 26, H = 6 + 2 * rh + 19 + (p.t ? 24 : 0), x = (i: number) => x0 + i * u;
+  let s = "";
+  [p.xs, B].forEach((xs, r) => {
+    const y = 5 + (r + 1) * rh - 4, col = r ? ["#e39a4d", "#a85f17"] : ["#3d6db3", "#27497c"];
+    s += `<path d="M${x0 - 18} ${f1(y)}H${f1(W - 8)}" fill="none" ${S2}/>` + txt(20, y - 2 * sp + 7, "AB"[r], 21);
+    xs.forEach((k, i) => {
+      s += `<path d="M${f1(x(i))} ${f1(y - 4)}V${f1(y + 4)}" stroke="${INK}" stroke-width="2"/>` + (r ? txt(x(i), y + 21, p.from + i, 19) : "");
+      for (let j = 0; j < k; j++) s += `<circle cx="${f1(x(i))}" cy="${f1(y - d - 4 - j * sp)}" r="${d}" fill="${col[0]}" stroke="${col[1]}" stroke-width="1.2"/>`;
+    });
+  });
+  if (p.t) s += txt(x0 + ((n - 1) * u) / 2, H - 8, p.t, 18);
+  return svg(W, H, `Two dot plots${p.t ? `, ${p.t}` : ""}: ${[p.xs, B].map((xs, r) => `${"AB"[r]}: ${xs.map((k, i) => `${k} above ${p.from + i}`).join(", ")}`).join("; ")}.`, s);
+}
+
 export function dplot(p: DPlot): string {
+  if (p.two) return dplot2(p, p.two);
   const n = p.xs.length, u = p.sm ? 25 : Math.max(30, Math.min(40, 330 / n)), x0 = p.sm ? 18 : 32, sp = p.sm ? 21 : 16, d = p.sm ? 9 : 6.6, y = 12 + Math.max(p.sm ? 5 : 3, ...p.xs) * sp + 4, W = x0 * 2 + (n - 1) * u, H = y + 27 + (p.t ? 24 : 0), x = (i: number) => x0 + i * u;
   let s = `<path d="M${p.sm ? 4 : 12} ${y}H${f1(W - (p.sm ? 4 : 12))}" fill="none" ${S2}/>`;
   p.xs.forEach((k, i) => {

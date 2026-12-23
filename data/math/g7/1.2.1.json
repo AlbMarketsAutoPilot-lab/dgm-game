@@ -1,0 +1,149 @@
+{
+  "id": "g7-1.2.1",
+  "number": "1.2.1",
+  "name": "Convert fractions or mixed numbers to terminating decimals",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Divide to get a decimal",
+      "text": "A fraction bar means divide: numerator ÷ denominator. If the division ends with the remainder 0, the decimal terminates. That happens when the denominator, in simplest form, has only the prime factors 2 and 5. Then the fraction can also be written with 10, 100 or 1,000 as the denominator. For a mixed number, keep the whole number and divide the fraction part. The minus sign stays in front of the whole result. Never just copy the digits of the fraction."
+    },
+    {
+      "heading": "Example",
+      "text": "−3 7/500: 7 ÷ 500 = 0.014, so the number is **−3.014**. The denominator 500 has only the factors 2 and 5, and three decimal places are enough."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which decimal is equal to −7/16?",
+          "answer": "−0.4375",
+          "wrong": [
+            {
+              "option": "0.4375",
+              "text": "The number is right, but its sign is wrong. 7 ÷ 16 = 0.4375, and the minus sign stays."
+            },
+            {
+              "option": "−0.04375",
+              "text": "The decimal point is one place too far to the left. 7 ÷ 16 = 0.4375, and the minus sign stays."
+            },
+            {
+              "option": "−0.4374",
+              "text": "That is 0.0001 too much. 7 ÷ 16 = 0.4375, and the minus sign stays."
+            }
+          ],
+          "right": "−0.4375. 7 ÷ 16 = 0.4375, and the minus sign stays."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Write −3 27/40 as a decimal.",
+          "answer": "−3.675",
+          "wrong": [
+            {
+              "option": "3.675",
+              "text": "The number is right, but its sign is wrong. 27 ÷ 40 = 0.675, so the number is −3.675."
+            },
+            {
+              "option": "−3.27",
+              "text": "27/40 is not 0.27: divide 27 by 40. 27 ÷ 40 = 0.675, so the number is −3.675."
+            },
+            {
+              "option": "−2.325",
+              "text": "The fraction makes the number go farther away from 0 than −3. 27 ÷ 40 = 0.675, so the number is −3.675."
+            }
+          ],
+          "right": "−3.675. 27 ÷ 40 = 0.675, so the number is −3.675."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The decimal of only one of these numbers comes to an end. Which one?",
+          "answer": "123/125",
+          "wrong": [
+            {
+              "option": "3/35",
+              "text": "The denominator 35 has the prime factor 7, so the decimal repeats. The denominator 125 has only the prime factor 5, so the decimal ends."
+            },
+            {
+              "option": "−11/30",
+              "text": "The denominator 30 has the prime factor 3, so the decimal repeats. The denominator 125 has only the prime factor 5, so the decimal ends."
+            },
+            {
+              "option": "6/7",
+              "text": "The denominator 7 has the prime factor 7, so the decimal repeats. The denominator 125 has only the prime factor 5, so the decimal ends."
+            }
+          ],
+          "right": "123/125. The denominator 125 has only the prime factor 5, so the decimal ends."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which mixed number is equal to −4.96?",
+          "answer": "−4 24/25",
+          "wrong": [
+            {
+              "option": "4 24/25",
+              "text": "The number is right, but its sign is wrong. 0.96 = 24/25, and the minus sign belongs to the whole number and the fraction."
+            },
+            {
+              "option": "−5 24/25",
+              "text": "The whole number is 1 too great. 0.96 = 24/25, and the minus sign belongs to the whole number and the fraction."
+            },
+            {
+              "option": "−5",
+              "text": "That is 1/25 too little. 0.96 = 24/25, and the minus sign belongs to the whole number and the fraction."
+            }
+          ],
+          "right": "−4 24/25. 0.96 = 24/25, and the minus sign belongs to the whole number and the fraction."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The fraction 5/32 is written as a decimal. How many digits come after the decimal point?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "The division has a remainder there: one more place is needed. 5/32 = 0.15625. The smallest power of 10 that 32 divides is 100,000."
+            },
+            {
+              "option": "7",
+              "text": "The division ends earlier. 5/32 = 0.15625. The smallest power of 10 that 32 divides is 100,000."
+            },
+            {
+              "option": "6",
+              "text": "One place too many: the division ends before that. 5/32 = 0.15625. The smallest power of 10 that 32 divides is 100,000."
+            }
+          ],
+          "right": "5. 5/32 = 0.15625. The smallest power of 10 that 32 divides is 100,000."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The fraction −94/25 is improper. Which decimal is equal to it?",
+          "answer": "−3.76",
+          "wrong": [
+            {
+              "option": "3.76",
+              "text": "The number is right, but its sign is wrong. 94 ÷ 25 = 3 with the remainder 19, and 19 ÷ 25 = 0.76. The minus sign stays."
+            },
+            {
+              "option": "−3.24",
+              "text": "The remainder is 19, not 6. 94 ÷ 25 = 3 with the remainder 19, and 19 ÷ 25 = 0.76. The minus sign stays."
+            },
+            {
+              "option": "−0.376",
+              "text": "The decimal point is one place too far to the left. 94 ÷ 25 = 3 with the remainder 19, and 19 ÷ 25 = 0.76. The minus sign stays."
+            }
+          ],
+          "right": "−3.76. 94 ÷ 25 = 3 with the remainder 19, and 19 ÷ 25 = 0.76. The minus sign stays."
+        }
+      ]
+    }
+  ]
+}

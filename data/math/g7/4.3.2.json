@@ -1,0 +1,149 @@
+{
+  "id": "g7-4.3.2",
+  "number": "4.3.2",
+  "name": "Simplify expressions using properties",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Shorter, but equal",
+      "text": "In a sum you may change the order and move the parentheses if there is only a plus sign in front of them. So numbers go to numbers. In a product, multiply the numbers, and the letter stays as a factor. Look at the signs: one negative factor makes the product negative, two make it positive. If a sum is divided, every term is divided. Multiply before you add. A term with a letter and a number alone can never be put together."
+    },
+    {
+      "heading": "Example",
+      "text": "−70 + (15x + 120): −70 + 120 = 50, so it is **15x + 50**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which expression is the simplest form of −12 + (−3m + 8)?",
+          "answer": "−3m − 4",
+          "wrong": [
+            {
+              "option": "−15m + 8",
+              "text": "−12 has no m, so it cannot go to −3m. Only the numbers belong together: −12 + 8 = −4."
+            },
+            {
+              "option": "−3m + 4",
+              "text": "The number without a letter has the wrong sign. Only the numbers belong together: −12 + 8 = −4."
+            },
+            {
+              "option": "36m − 96",
+              "text": "There is a plus sign in front of the parentheses, so nothing is multiplied. Only the numbers belong together: −12 + 8 = −4."
+            }
+          ],
+          "right": "−3m − 4. Only the numbers belong together: −12 + 8 = −4."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Simplify −2 × (−4x).",
+          "answer": "8x",
+          "wrong": [
+            {
+              "option": "−6x",
+              "text": "Multiply the numbers, do not add them. −2 × (−4) = 8, and x stays as a factor."
+            },
+            {
+              "option": "−8x",
+              "text": "Two negative factors make a positive product. −2 × (−4) = 8, and x stays as a factor."
+            },
+            {
+              "option": "8x²",
+              "text": "There is only one factor x. −2 × (−4) = 8, and x stays as a factor."
+            }
+          ],
+          "right": "8x. −2 × (−4) = 8, and x stays as a factor."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Simplify −0.2 × (−40k).",
+          "answer": "8k",
+          "wrong": [
+            {
+              "option": "80k",
+              "text": "The decimal point is one place too far to the right. −0.2 × (−40) = 8, and k stays as a factor."
+            },
+            {
+              "option": "−8k",
+              "text": "Two negative factors make a positive product. −0.2 × (−40) = 8, and k stays as a factor."
+            },
+            {
+              "option": "8 + k",
+              "text": "Here k is a factor, it is not added. −0.2 × (−40) = 8, and k stays as a factor."
+            }
+          ],
+          "right": "8k. −0.2 × (−40) = 8, and k stays as a factor."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which expression is the simplest form of (1.5t + 2.6) − 7.4?",
+          "answer": "1.5t − 4.8",
+          "wrong": [
+            {
+              "option": "−3.3t",
+              "text": "A term with a letter and a number are not like terms. 2.6 − 7.4 = −4.8, and the term with t stays the same."
+            },
+            {
+              "option": "1.5t − 10",
+              "text": "The number in the parentheses is 2.6. 2.6 − 7.4 = −4.8, and the term with t stays the same."
+            },
+            {
+              "option": "1.5t + 10",
+              "text": "7.4 is subtracted, not added. 2.6 − 7.4 = −4.8, and the term with t stays the same."
+            }
+          ],
+          "right": "1.5t − 4.8. 2.6 − 7.4 = −4.8, and the term with t stays the same."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Simplify (−14y − 18) ÷ 2.",
+          "answer": "−7y − 9",
+          "wrong": [
+            {
+              "option": "7y + 9",
+              "text": "Look at the sign of 2 again. −14 ÷ 2 = −7 and −18 ÷ 2 = −9."
+            },
+            {
+              "option": "−7y − 18",
+              "text": "The number −18 is divided by 2 too. −14 ÷ 2 = −7 and −18 ÷ 2 = −9."
+            },
+            {
+              "option": "−14y − 9",
+              "text": "The term with y is divided by 2 too. −14 ÷ 2 = −7 and −18 ÷ 2 = −9."
+            }
+          ],
+          "right": "−7y − 9. −14 ÷ 2 = −7 and −18 ÷ 2 = −9."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which expression is the simplest form of −9 + 2 × (−2n) − 17?",
+          "answer": "−4n − 26",
+          "wrong": [
+            {
+              "option": "14n − 17",
+              "text": "Multiply before you add: 2 multiplies −2n first. 2 × (−2n) = −4n and −9 − 17 = −26."
+            },
+            {
+              "option": "−4n + 8",
+              "text": "The last number is −17. 2 × (−2n) = −4n and −9 − 17 = −26."
+            },
+            {
+              "option": "−30n",
+              "text": "A term with a letter and a number are not like terms. 2 × (−2n) = −4n and −9 − 17 = −26."
+            }
+          ],
+          "right": "−4n − 26. 2 × (−2n) = −4n and −9 − 17 = −26."
+        }
+      ]
+    }
+  ]
+}

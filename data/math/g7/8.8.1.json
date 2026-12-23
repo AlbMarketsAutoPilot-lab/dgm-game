@@ -1,0 +1,1003 @@
+{
+  "id": "g7-8.8.1",
+  "number": "8.8.1",
+  "name": "Area of compound figures with triangles",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Take it apart",
+      "text": "Look for parts you know: rectangles, triangles, and half circles. Find the area of each part and add them. If a part is cut out, subtract it. A triangle is half of base times height. Often a length is missing. Then compare the lengths you know: the height of a triangle on a rectangle is the whole height minus the height of the rectangle. In stories with a price, find the whole area first and multiply it by the price for one square unit."
+    },
+    {
+      "heading": "Example",
+      "text": "A rectangle of 100 by 70 with a triangle 40 high on the long side: 7,000 + 2,000 = **9,000**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The orange part is a triangle. Whole area, in square meters?",
+          "answer": "376",
+          "wrong": [
+            {
+              "option": "176.25",
+              "text": "The triangle is missing. Rectangle: 23.5 × 7.5 = 176.25. The triangle is 24.5 − 7.5 = 17 high: 23.5 × 17 ÷ 2 = 199.75. 176.25 + 199.75 = 376."
+            },
+            {
+              "option": "199.75",
+              "text": "That is only the triangle. Rectangle: 23.5 × 7.5 = 176.25. The triangle is 24.5 − 7.5 = 17 high: 23.5 × 17 ÷ 2 = 199.75. 176.25 + 199.75 = 376."
+            },
+            {
+              "option": "464.125",
+              "text": "The triangle is only 24.5 − 7.5 = 17 high. Rectangle: 23.5 × 7.5 = 176.25. The triangle is 24.5 − 7.5 = 17 high: 23.5 × 17 ÷ 2 = 199.75. 176.25 + 199.75 = 376."
+            }
+          ],
+          "right": "376. Rectangle: 23.5 × 7.5 = 176.25. The triangle is 24.5 − 7.5 = 17 high: 23.5 × 17 ÷ 2 = 199.75. 176.25 + 199.75 = 376.",
+          "pic": {
+            "kind": "afig",
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    23.5,
+                    0
+                  ],
+                  [
+                    23.5,
+                    7.5
+                  ],
+                  [
+                    0,
+                    7.5
+                  ]
+                ],
+                0
+              ],
+              [
+                [
+                  [
+                    0,
+                    7.5
+                  ],
+                  [
+                    23.5,
+                    7.5
+                  ],
+                  [
+                    11.75,
+                    24.5
+                  ]
+                ],
+                1
+              ]
+            ],
+            "dims": [
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  23.5,
+                  0
+                ],
+                "t": "23.5 m",
+                "at": "s"
+              },
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  0,
+                  7.5
+                ],
+                "t": "7.5 m",
+                "at": "w"
+              },
+              {
+                "a": [
+                  23.5,
+                  0
+                ],
+                "b": [
+                  23.5,
+                  24.5
+                ],
+                "t": "24.5 m",
+                "at": "e",
+                "off": 14
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many square meters are both parts together?",
+          "answer": "364",
+          "wrong": [
+            {
+              "option": "196",
+              "text": "The triangle is missing. Rectangle: 14 × 14 = 196. The base of the triangle is 38 − 14 = 24: 24 × 14 ÷ 2 = 168. 196 + 168 = 364."
+            },
+            {
+              "option": "168",
+              "text": "That is only the triangle. Rectangle: 14 × 14 = 196. The base of the triangle is 38 − 14 = 24: 24 × 14 ÷ 2 = 168. 196 + 168 = 364."
+            },
+            {
+              "option": "266",
+              "text": "Only the orange part is a triangle. Rectangle: 14 × 14 = 196. The base of the triangle is 38 − 14 = 24: 24 × 14 ÷ 2 = 168. 196 + 168 = 364."
+            }
+          ],
+          "right": "364. Rectangle: 14 × 14 = 196. The base of the triangle is 38 − 14 = 24: 24 × 14 ÷ 2 = 168. 196 + 168 = 364.",
+          "pic": {
+            "kind": "afig",
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    14,
+                    0
+                  ],
+                  [
+                    14,
+                    14
+                  ],
+                  [
+                    0,
+                    14
+                  ]
+                ],
+                0
+              ],
+              [
+                [
+                  [
+                    14,
+                    0
+                  ],
+                  [
+                    38,
+                    0
+                  ],
+                  [
+                    14,
+                    14
+                  ]
+                ],
+                1
+              ]
+            ],
+            "dims": [
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  38,
+                  0
+                ],
+                "t": "38 m",
+                "at": "s"
+              },
+              {
+                "a": [
+                  0,
+                  14
+                ],
+                "b": [
+                  14,
+                  14
+                ],
+                "t": "14 m",
+                "at": "n"
+              },
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  0,
+                  14
+                ],
+                "t": "14 m",
+                "at": "w"
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many square centimeters is the blue part?",
+          "answer": "1,360",
+          "wrong": [
+            {
+              "option": "1,056",
+              "text": "Take half for the triangle. Rectangle: 52 × 32 = 1,664. Triangle: 19 × 32 ÷ 2 = 304. 1,664 − 304 = 1,360."
+            },
+            {
+              "option": "1,664",
+              "text": "The triangle is cut out of it. Rectangle: 52 × 32 = 1,664. Triangle: 19 × 32 ÷ 2 = 304. 1,664 − 304 = 1,360."
+            },
+            {
+              "option": "1,968",
+              "text": "Subtract the triangle, do not add it. Rectangle: 52 × 32 = 1,664. Triangle: 19 × 32 ÷ 2 = 304. 1,664 − 304 = 1,360."
+            }
+          ],
+          "right": "1,360. Rectangle: 52 × 32 = 1,664. Triangle: 19 × 32 ÷ 2 = 304. 1,664 − 304 = 1,360.",
+          "pic": {
+            "kind": "afig",
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    52,
+                    0
+                  ],
+                  [
+                    52,
+                    32
+                  ],
+                  [
+                    0,
+                    32
+                  ]
+                ],
+                0
+              ],
+              [
+                [
+                  [
+                    13.2,
+                    0
+                  ],
+                  [
+                    32.2,
+                    0
+                  ],
+                  [
+                    22.7,
+                    32
+                  ]
+                ],
+                2
+              ]
+            ],
+            "dims": [
+              {
+                "a": [
+                  0,
+                  32
+                ],
+                "b": [
+                  52,
+                  32
+                ],
+                "t": "52 cm",
+                "at": "n"
+              },
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  0,
+                  32
+                ],
+                "t": "32 cm",
+                "at": "w"
+              },
+              {
+                "a": [
+                  13.2,
+                  0
+                ],
+                "b": [
+                  32.2,
+                  0
+                ],
+                "t": "19 cm",
+                "at": "s"
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Both triangles are equal. Whole area, in square centimeters?",
+          "answer": "588",
+          "wrong": [
+            {
+              "option": "819",
+              "text": "That is a rectangle over the whole length. Each triangle has a base of (39 − 17) ÷ 2 = 11. Rectangle: 17 × 21 = 357. Two triangles: 2 × 11 × 21 ÷ 2 = 231. 357 + 231 = 588."
+            },
+            {
+              "option": "1,050",
+              "text": "Take half for each triangle. Each triangle has a base of (39 − 17) ÷ 2 = 11. Rectangle: 17 × 21 = 357. Two triangles: 2 × 11 × 21 ÷ 2 = 231. 357 + 231 = 588."
+            },
+            {
+              "option": "598",
+              "text": "That is 10 too much. Each triangle has a base of (39 − 17) ÷ 2 = 11. Rectangle: 17 × 21 = 357. Two triangles: 2 × 11 × 21 ÷ 2 = 231. 357 + 231 = 588."
+            }
+          ],
+          "right": "588. Each triangle has a base of (39 − 17) ÷ 2 = 11. Rectangle: 17 × 21 = 357. Two triangles: 2 × 11 × 21 ÷ 2 = 231. 357 + 231 = 588.",
+          "pic": {
+            "kind": "afig",
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    11,
+                    0
+                  ],
+                  [
+                    11,
+                    21
+                  ]
+                ],
+                1
+              ],
+              [
+                [
+                  [
+                    11,
+                    0
+                  ],
+                  [
+                    28,
+                    0
+                  ],
+                  [
+                    28,
+                    21
+                  ],
+                  [
+                    11,
+                    21
+                  ]
+                ],
+                0
+              ],
+              [
+                [
+                  [
+                    28,
+                    0
+                  ],
+                  [
+                    39,
+                    0
+                  ],
+                  [
+                    28,
+                    21
+                  ]
+                ],
+                1
+              ]
+            ],
+            "dims": [
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  39,
+                  0
+                ],
+                "t": "39 cm",
+                "at": "s"
+              },
+              {
+                "a": [
+                  11,
+                  21
+                ],
+                "b": [
+                  28,
+                  21
+                ],
+                "t": "17 cm",
+                "at": "n"
+              },
+              {
+                "a": [
+                  28,
+                  21
+                ],
+                "b": [
+                  28,
+                  0
+                ],
+                "t": "21 cm",
+                "at": "w",
+                "dash": true
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Whole area, in square meters? Use 3.14 for π.",
+          "answer": "397.17",
+          "wrong": [
+            {
+              "option": "298.26",
+              "text": "That adds the curved edge, not the area of the half circle. Triangle: 18 × 30 ÷ 2 = 270. The radius is 18 ÷ 2 = 9, so the half circle is 3.14 × 9 × 9 ÷ 2 = 127.17. 270 + 127.17 = 397.17."
+            },
+            {
+              "option": "127.17",
+              "text": "The triangle is missing. Triangle: 18 × 30 ÷ 2 = 270. The radius is 18 ÷ 2 = 9, so the half circle is 3.14 × 9 × 9 ÷ 2 = 127.17. 270 + 127.17 = 397.17."
+            },
+            {
+              "option": "270",
+              "text": "The half circle is missing. Triangle: 18 × 30 ÷ 2 = 270. The radius is 18 ÷ 2 = 9, so the half circle is 3.14 × 9 × 9 ÷ 2 = 127.17. 270 + 127.17 = 397.17."
+            }
+          ],
+          "right": "397.17. Triangle: 18 × 30 ÷ 2 = 270. The radius is 18 ÷ 2 = 9, so the half circle is 3.14 × 9 × 9 ÷ 2 = 127.17. 270 + 127.17 = 397.17.",
+          "pic": {
+            "kind": "circ",
+            "s": "cone",
+            "q": [
+              18,
+              30
+            ],
+            "t": [
+              "18 m",
+              "30 m"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A stage is a square with sides of 30 meters. On each side there is a triangle, 10 meters high. The material costs $5 per square meter. How much does it cost?",
+          "answer": "$7,500",
+          "wrong": [
+            {
+              "option": "$5,250",
+              "text": "There are four triangles, not one. Square: 30 × 30 = 900. The four triangles: 4 × 30 × 10 ÷ 2 = 600. 900 + 600 = 1,500, and 1,500 × 5 = 7,500."
+            },
+            {
+              "option": "$6,000",
+              "text": "That counts only half of the triangles. Square: 30 × 30 = 900. The four triangles: 4 × 30 × 10 ÷ 2 = 600. 900 + 600 = 1,500, and 1,500 × 5 = 7,500."
+            },
+            {
+              "option": "$3,000",
+              "text": "The square in the middle is missing. Square: 30 × 30 = 900. The four triangles: 4 × 30 × 10 ÷ 2 = 600. 900 + 600 = 1,500, and 1,500 × 5 = 7,500."
+            }
+          ],
+          "right": "$7,500. Square: 30 × 30 = 900. The four triangles: 4 × 30 × 10 ÷ 2 = 600. 900 + 600 = 1,500, and 1,500 × 5 = 7,500."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Take it apart",
+        "text": "Look for parts you know: rectangles, triangles, and half circles. Find the area of each part and add them. If a part is cut out, subtract it. A triangle is half of base times height. Often a length is missing. Then compare the lengths you know: the height of a triangle on a rectangle is the whole height minus the height of the rectangle. In stories with a price, find the whole area first and multiply it by the price for one square unit."
+      },
+      {
+        "heading": "Example",
+        "text": "A rectangle of 100 by 70 with a triangle 40 high on the long side: 7,000 + 2,000 = **9,000**."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Find the area of the house front in square feet.",
+            "answer": "100.75",
+            "wrong": [
+              {
+                "option": "71.5",
+                "text": "The triangle is missing. Rectangle: 13 × 5.5 = 71.5. The triangle is 10 − 5.5 = 4.5 high: 13 × 4.5 ÷ 2 = 29.25. 71.5 + 29.25 = 100.75."
+              },
+              {
+                "option": "29.25",
+                "text": "That is only the triangle. Rectangle: 13 × 5.5 = 71.5. The triangle is 10 − 5.5 = 4.5 high: 13 × 4.5 ÷ 2 = 29.25. 71.5 + 29.25 = 100.75."
+              },
+              {
+                "option": "65",
+                "text": "Only the orange part is a triangle. Rectangle: 13 × 5.5 = 71.5. The triangle is 10 − 5.5 = 4.5 high: 13 × 4.5 ÷ 2 = 29.25. 71.5 + 29.25 = 100.75."
+              }
+            ],
+            "right": "100.75. Rectangle: 13 × 5.5 = 71.5. The triangle is 10 − 5.5 = 4.5 high: 13 × 4.5 ÷ 2 = 29.25. 71.5 + 29.25 = 100.75.",
+            "pic": {
+              "kind": "afig",
+              "polys": [
+                [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      13,
+                      0
+                    ],
+                    [
+                      13,
+                      5.5
+                    ],
+                    [
+                      0,
+                      5.5
+                    ]
+                  ],
+                  0
+                ],
+                [
+                  [
+                    [
+                      0,
+                      5.5
+                    ],
+                    [
+                      13,
+                      5.5
+                    ],
+                    [
+                      6.5,
+                      10
+                    ]
+                  ],
+                  1
+                ]
+              ],
+              "dims": [
+                {
+                  "a": [
+                    0,
+                    0
+                  ],
+                  "b": [
+                    13,
+                    0
+                  ],
+                  "t": "13 ft",
+                  "at": "s"
+                },
+                {
+                  "a": [
+                    0,
+                    0
+                  ],
+                  "b": [
+                    0,
+                    5.5
+                  ],
+                  "t": "5.5 ft",
+                  "at": "w"
+                },
+                {
+                  "a": [
+                    13,
+                    0
+                  ],
+                  "b": [
+                    13,
+                    10
+                  ],
+                  "t": "10 ft",
+                  "at": "e",
+                  "off": 14
+                }
+              ]
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A rectangle and a triangle: whole area in square feet?",
+            "answer": "467.5",
+            "wrong": [
+              {
+                "option": "144.5",
+                "text": "That is only the triangle. Rectangle: 19 × 17 = 323. The base of the triangle is 36 − 19 = 17: 17 × 17 ÷ 2 = 144.5. 323 + 144.5 = 467.5."
+              },
+              {
+                "option": "323",
+                "text": "The triangle is missing. Rectangle: 19 × 17 = 323. The base of the triangle is 36 − 19 = 17: 17 × 17 ÷ 2 = 144.5. 323 + 144.5 = 467.5."
+              },
+              {
+                "option": "306",
+                "text": "Only the orange part is a triangle. Rectangle: 19 × 17 = 323. The base of the triangle is 36 − 19 = 17: 17 × 17 ÷ 2 = 144.5. 323 + 144.5 = 467.5."
+              }
+            ],
+            "right": "467.5. Rectangle: 19 × 17 = 323. The base of the triangle is 36 − 19 = 17: 17 × 17 ÷ 2 = 144.5. 323 + 144.5 = 467.5.",
+            "pic": {
+              "kind": "afig",
+              "polys": [
+                [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      19,
+                      0
+                    ],
+                    [
+                      19,
+                      17
+                    ],
+                    [
+                      0,
+                      17
+                    ]
+                  ],
+                  0
+                ],
+                [
+                  [
+                    [
+                      19,
+                      0
+                    ],
+                    [
+                      36,
+                      0
+                    ],
+                    [
+                      19,
+                      17
+                    ]
+                  ],
+                  1
+                ]
+              ],
+              "dims": [
+                {
+                  "a": [
+                    0,
+                    0
+                  ],
+                  "b": [
+                    36,
+                    0
+                  ],
+                  "t": "36 ft",
+                  "at": "s"
+                },
+                {
+                  "a": [
+                    0,
+                    17
+                  ],
+                  "b": [
+                    19,
+                    17
+                  ],
+                  "t": "19 ft",
+                  "at": "n"
+                },
+                {
+                  "a": [
+                    0,
+                    0
+                  ],
+                  "b": [
+                    0,
+                    17
+                  ],
+                  "t": "17 ft",
+                  "at": "w"
+                }
+              ]
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A triangle is cut out. Blue area in square inches?",
+            "answer": "1,558",
+            "wrong": [
+              {
+                "option": "1,083",
+                "text": "The triangle is not half of the rectangle. Rectangle: 57 × 38 = 2,166. Triangle: 32 × 38 ÷ 2 = 608. 2,166 − 608 = 1,558."
+              },
+              {
+                "option": "608",
+                "text": "That is the white triangle. Rectangle: 57 × 38 = 2,166. Triangle: 32 × 38 ÷ 2 = 608. 2,166 − 608 = 1,558."
+              },
+              {
+                "option": "950",
+                "text": "Take half for the triangle. Rectangle: 57 × 38 = 2,166. Triangle: 32 × 38 ÷ 2 = 608. 2,166 − 608 = 1,558."
+              }
+            ],
+            "right": "1,558. Rectangle: 57 × 38 = 2,166. Triangle: 32 × 38 ÷ 2 = 608. 2,166 − 608 = 1,558.",
+            "pic": {
+              "kind": "afig",
+              "polys": [
+                [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      57,
+                      0
+                    ],
+                    [
+                      57,
+                      38
+                    ],
+                    [
+                      0,
+                      38
+                    ]
+                  ],
+                  0
+                ],
+                [
+                  [
+                    [
+                      10,
+                      0
+                    ],
+                    [
+                      42,
+                      0
+                    ],
+                    [
+                      26,
+                      38
+                    ]
+                  ],
+                  2
+                ]
+              ],
+              "dims": [
+                {
+                  "a": [
+                    0,
+                    38
+                  ],
+                  "b": [
+                    57,
+                    38
+                  ],
+                  "t": "57 in.",
+                  "at": "n"
+                },
+                {
+                  "a": [
+                    0,
+                    0
+                  ],
+                  "b": [
+                    0,
+                    38
+                  ],
+                  "t": "38 in.",
+                  "at": "w"
+                },
+                {
+                  "a": [
+                    10,
+                    0
+                  ],
+                  "b": [
+                    42,
+                    0
+                  ],
+                  "t": "32 in.",
+                  "at": "s"
+                }
+              ]
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Two equal triangles, one rectangle: area in square feet?",
+            "answer": "1,222",
+            "wrong": [
+              {
+                "option": "1,560",
+                "text": "Take half for each triangle. Each triangle has a base of (60 − 34) ÷ 2 = 13. Rectangle: 34 × 26 = 884. Two triangles: 2 × 13 × 26 ÷ 2 = 338. 884 + 338 = 1,222."
+              },
+              {
+                "option": "1,898",
+                "text": "Take half for each triangle. Each triangle has a base of (60 − 34) ÷ 2 = 13. Rectangle: 34 × 26 = 884. Two triangles: 2 × 13 × 26 ÷ 2 = 338. 884 + 338 = 1,222."
+              },
+              {
+                "option": "1,232",
+                "text": "That is 10 too much. Each triangle has a base of (60 − 34) ÷ 2 = 13. Rectangle: 34 × 26 = 884. Two triangles: 2 × 13 × 26 ÷ 2 = 338. 884 + 338 = 1,222."
+              }
+            ],
+            "right": "1,222. Each triangle has a base of (60 − 34) ÷ 2 = 13. Rectangle: 34 × 26 = 884. Two triangles: 2 × 13 × 26 ÷ 2 = 338. 884 + 338 = 1,222.",
+            "pic": {
+              "kind": "afig",
+              "polys": [
+                [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      13,
+                      0
+                    ],
+                    [
+                      13,
+                      26
+                    ]
+                  ],
+                  1
+                ],
+                [
+                  [
+                    [
+                      13,
+                      0
+                    ],
+                    [
+                      47,
+                      0
+                    ],
+                    [
+                      47,
+                      26
+                    ],
+                    [
+                      13,
+                      26
+                    ]
+                  ],
+                  0
+                ],
+                [
+                  [
+                    [
+                      47,
+                      0
+                    ],
+                    [
+                      60,
+                      0
+                    ],
+                    [
+                      47,
+                      26
+                    ]
+                  ],
+                  1
+                ]
+              ],
+              "dims": [
+                {
+                  "a": [
+                    0,
+                    0
+                  ],
+                  "b": [
+                    60,
+                    0
+                  ],
+                  "t": "60 ft",
+                  "at": "s"
+                },
+                {
+                  "a": [
+                    13,
+                    26
+                  ],
+                  "b": [
+                    47,
+                    26
+                  ],
+                  "t": "34 ft",
+                  "at": "n"
+                },
+                {
+                  "a": [
+                    47,
+                    26
+                  ],
+                  "b": [
+                    47,
+                    0
+                  ],
+                  "t": "26 ft",
+                  "at": "w",
+                  "dash": true
+                }
+              ]
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Whole area, in square inches? Use 3.14 for π.",
+            "answer": "1,193.77",
+            "wrong": [
+              {
+                "option": "2,894.08",
+                "text": "Square the radius, not the diameter. Triangle: 38 × 33 ÷ 2 = 627. The radius is 38 ÷ 2 = 19, so the half circle is 3.14 × 19 × 19 ÷ 2 = 566.77. 627 + 566.77 = 1,193.77."
+              },
+              {
+                "option": "1,820.77",
+                "text": "Take half for the triangle. Triangle: 38 × 33 ÷ 2 = 627. The radius is 38 ÷ 2 = 19, so the half circle is 3.14 × 19 × 19 ÷ 2 = 566.77. 627 + 566.77 = 1,193.77."
+              },
+              {
+                "option": "2,387.54",
+                "text": "Take half for both parts. Triangle: 38 × 33 ÷ 2 = 627. The radius is 38 ÷ 2 = 19, so the half circle is 3.14 × 19 × 19 ÷ 2 = 566.77. 627 + 566.77 = 1,193.77."
+              }
+            ],
+            "right": "1,193.77. Triangle: 38 × 33 ÷ 2 = 627. The radius is 38 ÷ 2 = 19, so the half circle is 3.14 × 19 × 19 ÷ 2 = 566.77. 627 + 566.77 = 1,193.77.",
+            "pic": {
+              "kind": "circ",
+              "s": "cone",
+              "q": [
+                38,
+                33
+              ],
+              "t": [
+                "38 in.",
+                "33 in."
+              ]
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A sail is a square with sides of 23 feet. On each side there is a triangle, 7 feet high. The material costs $6 per square foot. How much does it cost?",
+            "answer": "$5,106",
+            "wrong": [
+              {
+                "option": "$1,932",
+                "text": "The square in the middle is missing. Square: 23 × 23 = 529. The four triangles: 4 × 23 × 7 ÷ 2 = 322. 529 + 322 = 851, and 851 × 6 = 5,106."
+              },
+              {
+                "option": "$851",
+                "text": "That is the area. Multiply it by $6. Square: 23 × 23 = 529. The four triangles: 4 × 23 × 7 ÷ 2 = 322. 529 + 322 = 851, and 851 × 6 = 5,106."
+              },
+              {
+                "option": "$4,140",
+                "text": "That counts only half of the triangles. Square: 23 × 23 = 529. The four triangles: 4 × 23 × 7 ÷ 2 = 322. 529 + 322 = 851, and 851 × 6 = 5,106."
+              }
+            ],
+            "right": "$5,106. Square: 23 × 23 = 529. The four triangles: 4 × 23 × 7 ÷ 2 = 322. 529 + 322 = 851, and 851 × 6 = 5,106."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "id": "g7-7.2.1",
+  "number": "7.2.1",
+  "name": "Probability of simple events",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Good outcomes over all outcomes",
+      "text": "If all outcomes are equally likely, the probability of an event is the number of outcomes that fit, divided by the number of all outcomes. Do not divide by the outcomes that do not fit. Write the fraction in simplest form. For “not”, count the outcomes that do not fit, or subtract from 1. The probabilities of all possible results add to 1, so you can find a missing one. If you know the probability, you can also find a missing number: think of equal parts."
+    },
+    {
+      "heading": "Example",
+      "text": "A box has 34 pens, and 14 of them are black. The probability of black is 14/34 = **7/17**, and of another color 10/17."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A bag has 12 blue, 15 yellow, and 9 green marbles. You take one without looking. What is the probability of blue?",
+          "answer": "1/3",
+          "wrong": [
+            {
+              "option": "1/4",
+              "text": "That is the probability of green. 12 of 36 marbles are blue, so it is 12/36 = 1/3."
+            },
+            {
+              "option": "1/36",
+              "text": "There are 12 blue marbles, not only one. 12 of 36 marbles are blue, so it is 12/36 = 1/3."
+            },
+            {
+              "option": "5/12",
+              "text": "That is the probability of yellow. 12 of 36 marbles are blue, so it is 12/36 = 1/3."
+            }
+          ],
+          "right": "1/3. 12 of 36 marbles are blue, so it is 12/36 = 1/3."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How likely is a number greater than 7? Give the probability.",
+          "answer": "2/9",
+          "wrong": [
+            {
+              "option": "1/9",
+              "text": "That is the probability of a single number. 9 equal parts, and 2 numbers: 8, 9. So it is 2/9."
+            },
+            {
+              "option": "2/7",
+              "text": "Divide by all 9 numbers, not only by the others. 9 equal parts, and 2 numbers: 8, 9. So it is 2/9."
+            },
+            {
+              "option": "1/3",
+              "text": "7 itself is not greater than 7. 9 equal parts, and 2 numbers: 8, 9. So it is 2/9."
+            }
+          ],
+          "right": "2/9. 9 equal parts, and 2 numbers: 8, 9. So it is 2/9.",
+          "pic": {
+            "kind": "spin",
+            "s": [
+              [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8",
+                "9"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Cards show the whole numbers from 1 to 29. One is picked by chance. How great is the probability that the number is not a multiple of 6?",
+          "answer": "25/29",
+          "wrong": [
+            {
+              "option": "1/29",
+              "text": "That is the probability of a single card. 4 of the 29 numbers fit “a multiple of 6”: 6, 12, 18, 24. The other 25 do not: 25/29."
+            },
+            {
+              "option": "4/29",
+              "text": "That is the probability of a multiple of 6. 4 of the 29 numbers fit “a multiple of 6”: 6, 12, 18, 24. The other 25 do not: 25/29."
+            },
+            {
+              "option": "26/29",
+              "text": "Count again: 4 cards show a multiple of 6. 4 of the 29 numbers fit “a multiple of 6”: 6, 12, 18, 24. The other 25 do not: 25/29."
+            }
+          ],
+          "right": "25/29. 4 of the 29 numbers fit “a multiple of 6”: 6, 12, 18, 24. The other 25 do not: 25/29."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Each letter of the word ENGINEER is on a card. One card is picked by chance. What is the probability of a vowel (A, E, I, O, U)?",
+          "answer": "1/2",
+          "wrong": [
+            {
+              "option": "1/4",
+              "text": "The same letter is on more than one card. Count each of them. 4 of the 8 cards show a vowel: 4/8 = 1/2."
+            },
+            {
+              "option": "2/13",
+              "text": "Divide by the number of cards, not by the letters of the alphabet. 4 of the 8 cards show a vowel: 4/8 = 1/2."
+            },
+            {
+              "option": "2/5",
+              "text": "Count every card. The same letter is on more than one of the 8 cards. 4 of the 8 cards show a vowel: 4/8 = 1/2."
+            }
+          ],
+          "right": "1/2. 4 of the 8 cards show a vowel: 4/8 = 1/2."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "In a bag of yellow, blue, and red marbles, the probability of yellow is 2/7 and of blue 4/9. How likely is red? Give the probability.",
+          "answer": "17/63",
+          "wrong": [
+            {
+              "option": "16/63",
+              "text": "That is 1/63 too little. All three add to 1: 2/7 + 4/9 = 46/63, and 1 − 46/63 = 17/63."
+            },
+            {
+              "option": "5/21",
+              "text": "That is 2/63 too little. All three add to 1: 2/7 + 4/9 = 46/63, and 1 − 46/63 = 17/63."
+            },
+            {
+              "option": "1/3",
+              "text": "The three colors do not have the same probability. All three add to 1: 2/7 + 4/9 = 46/63, and 1 − 46/63 = 17/63."
+            }
+          ],
+          "right": "17/63. All three add to 1: 2/7 + 4/9 = 46/63, and 1 − 46/63 = 17/63."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A bag has 25 red marbles, and the rest are blue. The probability of blue is 3/8. How many blue marbles are in the bag?",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "The red marbles are 5 equal parts. Find one part first. The 25 red marbles are 5/8 of all. One part is 25 ÷ 5 = 5, so 3 × 5 = 15."
+            },
+            {
+              "option": "3",
+              "text": "That is right only for a bag of 8 marbles. The 25 red marbles are 5/8 of all. One part is 25 ÷ 5 = 5, so 3 × 5 = 15."
+            },
+            {
+              "option": "14",
+              "text": "That is 1 too little. The 25 red marbles are 5/8 of all. One part is 25 ÷ 5 = 5, so 3 × 5 = 15."
+            }
+          ],
+          "right": "15. The 25 red marbles are 5/8 of all. One part is 25 ÷ 5 = 5, so 3 × 5 = 15."
+        }
+      ]
+    }
+  ]
+}

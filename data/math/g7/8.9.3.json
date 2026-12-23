@@ -1,0 +1,293 @@
+{
+  "id": "g7-8.9.3",
+  "number": "8.9.3",
+  "name": "Volume of cubes and rectangular prisms: word problems",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Boxes in real life",
+      "text": "The volume of a box is length times width times height. In stories, first find out which height counts: water may end below the top. If something sinks in a tank, the water rises, and the extra layer has the same volume as the thing. If you pour water into another box, its volume stays the same; divide it by the area of the new bottom. For a flow, divide the amount by the amount per minute. If you pack cubes, only whole cubes count, so look at each edge on its own."
+    },
+    {
+      "heading": "Example",
+      "text": "The water in a tank of 200 by 100 rises by 19: 200 × 100 × 19 = **380,000**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A tank measures 50 by 12 centimeters at the bottom and is 28 centimeters high. The water stands 12 centimeters below the edge. What is the volume of the water, in cubic centimeters?",
+          "answer": "9,600",
+          "wrong": [
+            {
+              "option": "9,000",
+              "text": "The water is one layer higher. The water is 28 − 12 = 16 deep. 50 × 12 × 16 = 9,600."
+            },
+            {
+              "option": "16,788",
+              "text": "Subtract 12 from the height, not from the volume. The water is 28 − 12 = 16 deep. 50 × 12 × 16 = 9,600."
+            },
+            {
+              "option": "10,200",
+              "text": "That is one layer too much. The water is 28 − 12 = 16 deep. 50 × 12 × 16 = 9,600."
+            }
+          ],
+          "right": "9,600. The water is 28 − 12 = 16 deep. 50 × 12 × 16 = 9,600."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The water in a tank rises from 12 to 14.5 centimeters when a stone is put into it, all under water. The tank is 60 by 36 centimeters at the bottom. How many cubic centimeters is the volume of the stone?",
+          "answer": "5,400",
+          "wrong": [
+            {
+              "option": "2,160",
+              "text": "That is the area of the bottom. The water rises by 14.5 − 12 = 2.5. 60 × 36 × 2.5 = 5,400."
+            },
+            {
+              "option": "7,560",
+              "text": "That is one layer too much. The water rises by 14.5 − 12 = 2.5. 60 × 36 × 2.5 = 5,400."
+            },
+            {
+              "option": "25,920",
+              "text": "That is the water before. The water rises by 14.5 − 12 = 2.5. 60 × 36 × 2.5 = 5,400."
+            }
+          ],
+          "right": "5,400. The water rises by 14.5 − 12 = 2.5. 60 × 36 × 2.5 = 5,400."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei fills a cube with inner edges of 24 centimeters to the top and pours the water into an empty box, 40 centimeters long and 18 centimeters wide. How many centimeters high does the water stand in the box?",
+          "answer": "19.2",
+          "wrong": [
+            {
+              "option": "18.2",
+              "text": "Check: 40 × 18 × 18.2 = 13,104, not 13,824. The water is 24 × 24 × 24 = 13,824. The bottom is 40 × 18 = 720. 13,824 ÷ 720 = 19.2."
+            },
+            {
+              "option": "19.1",
+              "text": "That is 0.1 too little. The water is 24 × 24 × 24 = 13,824. The bottom is 40 × 18 = 720. 13,824 ÷ 720 = 19.2."
+            },
+            {
+              "option": "30",
+              "text": "Divide the volume by the area of the bottom. The water is 24 × 24 × 24 = 13,824. The bottom is 40 × 18 = 720. 13,824 ÷ 720 = 19.2."
+            }
+          ],
+          "right": "19.2. The water is 24 × 24 × 24 = 13,824. The bottom is 40 × 18 = 720. 13,824 ÷ 720 = 19.2."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A tank is 120 by 60 by 50 centimeters. One liter is 1,000 cubic centimeters. Water flows in at 8 liters per minute. After how many minutes is the empty tank full?",
+          "answer": "45",
+          "wrong": [
+            {
+              "option": "4.5",
+              "text": "The decimal point is one place too far to the left. The volume is 120 × 60 × 50 = 360,000. 360,000 ÷ 1,000 = 360 liters, and 360 ÷ 8 = 45."
+            },
+            {
+              "option": "22.5",
+              "text": "In this time only half of the 360 liters flow in. The volume is 120 × 60 × 50 = 360,000. 360,000 ÷ 1,000 = 360 liters, and 360 ÷ 8 = 45."
+            },
+            {
+              "option": "44",
+              "text": "That is 1 too little. The volume is 120 × 60 × 50 = 360,000. 360,000 ÷ 1,000 = 360 liters, and 360 ÷ 8 = 45."
+            }
+          ],
+          "right": "45. The volume is 120 × 60 × 50 = 360,000. 360,000 ÷ 1,000 = 360 liters, and 360 ÷ 8 = 45."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A sheet of cardboard is 56 by 33 centimeters. A square with sides of 7 centimeters is cut out at each corner, and the four sides are folded up. What is the volume of the open box, in cubic centimeters?",
+          "answer": "5,586",
+          "wrong": [
+            {
+              "option": "798",
+              "text": "That is only the bottom. Multiply it by the height 7. Length: 56 − 2 × 7 = 42. Width: 33 − 2 × 7 = 19. The height is 7. 42 × 19 × 7 = 5,586."
+            },
+            {
+              "option": "1,652",
+              "text": "That is the area of the sheet that is left. Length: 56 − 2 × 7 = 42. Width: 33 − 2 × 7 = 19. The height is 7. 42 × 19 × 7 = 5,586."
+            },
+            {
+              "option": "11,564",
+              "text": "The sides of the box are not part of the bottom. Length: 56 − 2 × 7 = 42. Width: 33 − 2 × 7 = 19. The height is 7. 42 × 19 × 7 = 5,586."
+            }
+          ],
+          "right": "5,586. Length: 56 − 2 × 7 = 42. Width: 33 − 2 × 7 = 19. The height is 7. 42 × 19 × 7 = 5,586."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A carton is 19 by 16 by 14 centimeters inside. How many whole soap boxes fit in it if each is a cube with edges of 2 centimeters?",
+          "answer": "504",
+          "wrong": [
+            {
+              "option": "72",
+              "text": "That is only one layer. Along the edges fit 9, 8, and 7 whole cubes. 9 × 8 × 7 = 504."
+            },
+            {
+              "option": "432",
+              "text": "One more layer fits. Along the edges fit 9, 8, and 7 whole cubes. 9 × 8 × 7 = 504."
+            },
+            {
+              "option": "560",
+              "text": "Only 9 cubes fit along the length. Along the edges fit 9, 8, and 7 whole cubes. 9 × 8 × 7 = 504."
+            }
+          ],
+          "right": "504. Along the edges fit 9, 8, and 7 whole cubes. 9 × 8 × 7 = 504."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Boxes in real life",
+        "text": "The volume of a box is length times width times height. In stories, first find out which height counts: water may end below the top. If something sinks in a tank, the water rises, and the extra layer has the same volume as the thing. If you pour water into another box, its volume stays the same; divide it by the area of the new bottom. For a flow, divide the amount by the amount per minute. If you pack cubes, only whole cubes count, so look at each edge on its own."
+      },
+      {
+        "heading": "Example",
+        "text": "The water in a tank of 200 by 100 rises by 19: 200 × 100 × 19 = **380,000**."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A tank measures 54 by 27 inches at the bottom and is 60 inches high. The water stands 2 inches below the edge. What is the volume of the water, in cubic inches?",
+            "answer": "84,564",
+            "wrong": [
+              {
+                "option": "2,916",
+                "text": "That is the empty part at the top. The water is 60 − 2 = 58 deep. 54 × 27 × 58 = 84,564."
+              },
+              {
+                "option": "83,106",
+                "text": "The water is one layer higher. The water is 60 − 2 = 58 deep. 54 × 27 × 58 = 84,564."
+              },
+              {
+                "option": "84,554",
+                "text": "That is 10 too little. The water is 60 − 2 = 58 deep. 54 × 27 × 58 = 84,564."
+              }
+            ],
+            "right": "84,564. The water is 60 − 2 = 58 deep. 54 × 27 × 58 = 84,564."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The water in a tank rises from 20 to 24.5 inches when a stone is put into it, all under water. The tank is 40 by 15 inches at the bottom. How many cubic inches is the volume of the stone?",
+            "answer": "2,700",
+            "wrong": [
+              {
+                "option": "600",
+                "text": "That is the area of the bottom. The water rises by 24.5 − 20 = 4.5. 40 × 15 × 4.5 = 2,700."
+              },
+              {
+                "option": "247.5",
+                "text": "Multiply length and width, do not add them. The water rises by 24.5 − 20 = 4.5. 40 × 15 × 4.5 = 2,700."
+              },
+              {
+                "option": "1,350",
+                "text": "That is only half of it. The water rises by 24.5 − 20 = 4.5. 40 × 15 × 4.5 = 2,700."
+              }
+            ],
+            "right": "2,700. The water rises by 24.5 − 20 = 4.5. 40 × 15 × 4.5 = 2,700."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A cube with edges of 24 inches is full of water. All of it is poured into an empty tank with a bottom of 32 by 20 inches. How many inches deep is the water in the tank?",
+            "answer": "21.6",
+            "wrong": [
+              {
+                "option": "20.6",
+                "text": "Check: 32 × 20 × 20.6 = 13,184, not 13,824. The water is 24 × 24 × 24 = 13,824. The bottom is 32 × 20 = 640. 13,824 ÷ 640 = 21.6."
+              },
+              {
+                "option": "28.8",
+                "text": "Use the volume of the cube, not one face. The water is 24 × 24 × 24 = 13,824. The bottom is 32 × 20 = 640. 13,824 ÷ 640 = 21.6."
+              },
+              {
+                "option": "691.2",
+                "text": "Divide by 32, too. The water is 24 × 24 × 24 = 13,824. The bottom is 32 × 20 = 640. 13,824 ÷ 640 = 21.6."
+              }
+            ],
+            "right": "21.6. The water is 24 × 24 × 24 = 13,824. The bottom is 32 × 20 = 640. 13,824 ÷ 640 = 21.6."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A tank is 66 by 35 by 15 inches. One gallon is 231 cubic inches. Water flows in at 15 gallons per minute. After how many minutes is the empty tank full?",
+            "answer": "10",
+            "wrong": [
+              {
+                "option": "100",
+                "text": "The decimal point is one place too far to the right. The volume is 66 × 35 × 15 = 34,650. 34,650 ÷ 231 = 150 gallons, and 150 ÷ 15 = 10."
+              },
+              {
+                "option": "2,250",
+                "text": "Divide by 15, do not multiply. The volume is 66 × 35 × 15 = 34,650. 34,650 ÷ 231 = 150 gallons, and 150 ÷ 15 = 10."
+              },
+              {
+                "option": "135",
+                "text": "Divide, do not subtract. The volume is 66 × 35 × 15 = 34,650. 34,650 ÷ 231 = 150 gallons, and 150 ÷ 15 = 10."
+              }
+            ],
+            "right": "10. The volume is 66 × 35 × 15 = 34,650. 34,650 ÷ 231 = 150 gallons, and 150 ÷ 15 = 10."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Lea cuts squares of 10 by 10 inches from the four corners of a sheet that is 48 by 28 inches, and folds the sides up to make an open box. How many cubic inches does the box hold?",
+            "answer": "2,240",
+            "wrong": [
+              {
+                "option": "944",
+                "text": "That is the area of the sheet that is left. Length: 48 − 2 × 10 = 28. Width: 28 − 2 × 10 = 8. The height is 10. 28 × 8 × 10 = 2,240."
+              },
+              {
+                "option": "6,840",
+                "text": "There is a square at both ends, so each side gets shorter by 2 × 10. Length: 48 − 2 × 10 = 28. Width: 28 − 2 × 10 = 8. The height is 10. 28 × 8 × 10 = 2,240."
+              },
+              {
+                "option": "4,480",
+                "text": "The box is only 10 high. Length: 48 − 2 × 10 = 28. Width: 28 − 2 × 10 = 8. The height is 10. 28 × 8 × 10 = 2,240."
+              }
+            ],
+            "right": "2,240. Length: 48 − 2 × 10 = 28. Width: 28 − 2 × 10 = 8. The height is 10. 28 × 8 × 10 = 2,240."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A carton is 15 by 9 by 9 inches inside. How many whole tea boxes fit in it if each is a cube with edges of 2 inches?",
+            "answer": "112",
+            "wrong": [
+              {
+                "option": "28",
+                "text": "That is only one layer. Along the edges fit 7, 4, and 4 whole cubes. 7 × 4 × 4 = 112."
+              },
+              {
+                "option": "153",
+                "text": "The rest at the edges is too narrow for a whole cube. Along the edges fit 7, 4, and 4 whole cubes. 7 × 4 × 4 = 112."
+              },
+              {
+                "option": "607",
+                "text": "One cube takes 2 × 2 × 2 = 8 cubic inches. Along the edges fit 7, 4, and 4 whole cubes. 7 × 4 × 4 = 112."
+              }
+            ],
+            "right": "112. Along the edges fit 7, 4, and 4 whole cubes. 7 × 4 × 4 = 112."
+          }
+        ]
+      }
+    ]
+  }
+}

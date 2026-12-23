@@ -1,0 +1,149 @@
+{
+  "id": "g7-5.3.4",
+  "number": "5.3.4",
+  "name": "Solve equations of the form p(x + q) = r with fractions",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The reciprocal opens it",
+      "text": "To undo a fraction in front of parentheses, multiply both sides by its reciprocal: turn the fraction around and keep its sign. A fraction times its reciprocal is 1, so the parentheses stand alone. Then clear the number inside. If that number is a fraction, find a common denominator. If the factor is an integer, the right side can become a fraction when you divide. In stories, the parentheses hold the whole after a change, and the fraction is taken from it."
+    },
+    {
+      "heading": "Example",
+      "text": "2/7(x + 50) = 40: multiply by 7/2, so x + 50 = 140. Subtract 50: **x = 90**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number is y in 1/4(y − 3) = 4?",
+          "answer": "19",
+          "wrong": [
+            {
+              "option": "−19",
+              "text": "The number is right, but its sign is wrong. Multiply by 4: y − 3 = 16. Then add 3 to both sides: y = 19."
+            },
+            {
+              "option": "13",
+              "text": "After the first step y − 3 is 16. Then add 3 to both sides. Multiply by 4: y − 3 = 16. Then add 3 to both sides: y = 19."
+            },
+            {
+              "option": "6 3/4",
+              "text": "The factor 1/4 is not undone by subtracting. Multiply by 4. Multiply by 4: y − 3 = 16. Then add 3 to both sides: y = 19."
+            }
+          ],
+          "right": "19. Multiply by 4: y − 3 = 16. Then add 3 to both sides: y = 19."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number is n in 2(n − 1 1/3) = 4 2/3?",
+          "answer": "3 2/3",
+          "wrong": [
+            {
+              "option": "−3 2/3",
+              "text": "The number is right, but its sign is wrong. Divide by 2: n − 1 1/3 = 2 1/3. Then add 1 1/3 to both sides: n = 3 2/3."
+            },
+            {
+              "option": "4",
+              "text": "The factor 2 is not undone by subtracting. Divide by 2. Divide by 2: n − 1 1/3 = 2 1/3. Then add 1 1/3 to both sides: n = 3 2/3."
+            },
+            {
+              "option": "6",
+              "text": "The factor 2 must be undone too: divide by 2. Divide by 2: n − 1 1/3 = 2 1/3. Then add 1 1/3 to both sides: n = 3 2/3."
+            }
+          ],
+          "right": "3 2/3. Divide by 2: n − 1 1/3 = 2 1/3. Then add 1 1/3 to both sides: n = 3 2/3."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "7/8(t + 6) = −17: multiply both sides by one number, so that only t + 6 is left. Which number is it?",
+          "answer": "8/7",
+          "wrong": [
+            {
+              "option": "−8/7",
+              "text": "The number is right, but its sign is wrong. 8/7 × 7/8 = 1, so t + 6 stands alone."
+            },
+            {
+              "option": "8",
+              "text": "Then 7 is still in front. 8/7 × 7/8 = 1, so t + 6 stands alone."
+            },
+            {
+              "option": "9/7",
+              "text": "That is 1/7 too much. 8/7 × 7/8 = 1, so t + 6 stands alone."
+            }
+          ],
+          "right": "8/7. 8/7 × 7/8 = 1, so t + 6 stands alone."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Solve −2 1/4(k − 6) = −54. What is k?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "−30",
+              "text": "The number is right, but its sign is wrong. Multiply by −4/9: k − 6 = 24. Then add 6 to both sides: k = 30."
+            },
+            {
+              "option": "31",
+              "text": "That is 1 too much. Multiply by −4/9: k − 6 = 24. Then add 6 to both sides: k = 30."
+            },
+            {
+              "option": "21 1/3",
+              "text": "The factor −2 1/4 multiplies the 6 too, so multiply by −4/9 first. Multiply by −4/9: k − 6 = 24. Then add 6 to both sides: k = 30."
+            }
+          ],
+          "right": "30. Multiply by −4/9: k − 6 = 24. Then add 6 to both sides: k = 30."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is the solution of 1/4(m + 1/2) = −1/2?",
+          "answer": "−2 1/2",
+          "wrong": [
+            {
+              "option": "2 1/2",
+              "text": "The number is right, but its sign is wrong. Multiply by 4: m + 1/2 = −2. Then subtract 1/2 from both sides: m = −2 1/2."
+            },
+            {
+              "option": "−4",
+              "text": "The factor 1/4 multiplies the 1/2 too, so multiply by 4 first. Multiply by 4: m + 1/2 = −2. Then subtract 1/2 from both sides: m = −2 1/2."
+            },
+            {
+              "option": "−2",
+              "text": "That is m + 1/2, not m alone. Multiply by 4: m + 1/2 = −2. Then subtract 1/2 from both sides: m = −2 1/2."
+            }
+          ],
+          "right": "−2 1/2. Multiply by 4: m + 1/2 = −2. Then subtract 1/2 from both sides: m = −2 1/2."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea gets 8 new cards. Then Lea gives away 4/5 of all the cards, and that is 52 cards. How many cards were there before the new ones?",
+          "answer": "57",
+          "wrong": [
+            {
+              "option": "44",
+              "text": "The factor 4/5 must be undone too: multiply by 5/4. 4/5(x + 8) = 52. Multiply by 5/4: x + 8 = 65. Then subtract 8 from both sides: x = 57."
+            },
+            {
+              "option": "73",
+              "text": "After the first step x + 8 is 65. Then subtract 8 from both sides. 4/5(x + 8) = 52. Multiply by 5/4: x + 8 = 65. Then subtract 8 from both sides: x = 57."
+            },
+            {
+              "option": "65",
+              "text": "That is x + 8, not x alone. 4/5(x + 8) = 52. Multiply by 5/4: x + 8 = 65. Then subtract 8 from both sides: x = 57."
+            }
+          ],
+          "right": "57. 4/5(x + 8) = 52. Multiply by 5/4: x + 8 = 65. Then subtract 8 from both sides: x = 57."
+        }
+      ]
+    }
+  ]
+}

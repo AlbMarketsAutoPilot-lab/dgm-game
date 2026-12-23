@@ -92,8 +92,10 @@ export interface QuizResult {
 
 /** Text → HTML with exponents drawn as raised digits (the game's handwriting font has no ² ³ … of its own). */
 const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+/** a minus sign never stands alone at the end of a line: −(−74), −|5| (word joiner after it) */
+const joined = (t: string) => t.replace(/−(?=[(|])/g, "−\u2060");
 /** Mixed numbers (2 3/8) stay on one line. */
-const m = (t: string) => esc(t).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (d) => `<sup>${[...d].map((c) => SUP.indexOf(c)).join("")}</sup>`).replace(/\b(\d+ \d+\/\d+)\b/g, '<span class="qz-nb">$1</span>');
+const m = (t: string) => joined(esc(t)).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (d) => `<sup>${[...d].map((c) => SUP.indexOf(c)).join("")}</sup>`).replace(/\b(\d+ \d+\/\d+)\b/g, '<span class="qz-nb">$1</span>');
 /** Plain text → HTML: a new line is a line break, **…** is bold. */
 const rich = (t: string) => m(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
 /** The game's own pictures (the Lantern Festival's lanterns): Math mode is part of the game (owner, 29 Nov 2026). */
@@ -135,7 +137,9 @@ export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { rnd
    * done) choose the end screen's words. No bonus is spoken of. */
   page?: { best: number | null };
   /** M7: the gifts this finished quiz unlocks (their ids), for "You unlocked a gift!" and their pictures. */
-  gifts?: (r: QuizResult) => string[] } = {}): Promise<QuizResult | null> {
+  gifts?: (r: QuizResult) => string[];
+  /** 14 and older (owner, 23 Dec 2026): the chapters come from two grades, so each card also names its grade. */
+  grades?: boolean } = {}): Promise<QuizResult | null> {
   styleArt();
   return new Promise((resolve) => {
     const root = document.createElement("section");
@@ -178,7 +182,7 @@ export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { rnd
         return `<button class="qz-chapter" data-i="${i}" ${ready ? "" : 'aria-disabled="true"'}>
           <span class="qz-num">${esc(e.number)}</span>
           <span class="qz-cname">${esc(e.short)}</span>
-          <span class="qz-lesson">Lesson ${esc(e.lesson.number)} · ${esc(e.lesson.short)}</span>
+          <span class="qz-lesson">${opts.grades ? `${esc(e.grade.name)} · ` : ""}Lesson ${esc(e.lesson.number)} · ${esc(e.lesson.short)}</span>
           ${ready ? "" : `<span class="qz-soon">${esc(QT.soon)}</span>`}</button>`;
       }).join("");
       frame(`${pic("lanterns", "qz-top")}<p class="qz-sub">${esc(QT.chooseSub)}</p><div class="qz-chapters">${cards}</div>`, "", "qz-choose");

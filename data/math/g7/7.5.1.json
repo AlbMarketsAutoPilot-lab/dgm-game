@@ -1,0 +1,162 @@
+{
+  "id": "g7-7.5.1",
+  "number": "7.5.1",
+  "name": "Compound events: find the number of outcomes",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multiply the choices",
+      "text": "A compound event has two or more parts, for example a coin and then a number cube. A tree diagram shows all outcomes: every branch of the first event gets all branches of the second. So multiply the numbers of outcomes, never add them. If the same event is repeated, multiply the same number again and again. If nobody can be chosen twice, there is one less to choose from each time. If you know the number of all outcomes and one part is missing, divide."
+    },
+    {
+      "heading": "Example",
+      "text": "13 colors, 2 sizes, and 5 shapes make 13 × 2 × 5 = **130** different kites."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "For a trip there are 5 trains, 4 hotels, and 3 tours. How many trips with one of each can you choose from?",
+          "answer": "60",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "The trains are missing. 5 × 4 × 3 = 60."
+            },
+            {
+              "option": "23",
+              "text": "Every one of the 20 goes with each of the 3 tours. Multiply. 5 × 4 × 3 = 60."
+            },
+            {
+              "option": "40",
+              "text": "That is for 2 tours. 5 × 4 × 3 = 60."
+            }
+          ],
+          "right": "60. 5 × 4 × 3 = 60."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A third event has 7 outcomes. How many are there in all?",
+          "answer": "56",
+          "wrong": [
+            {
+              "option": "64",
+              "text": "That is for 8 outcomes in the third event. The tree has 2 × 4 = 8 paths, and 8 × 7 = 56."
+            },
+            {
+              "option": "57",
+              "text": "That is 1 too much. The tree has 2 × 4 = 8 paths, and 8 × 7 = 56."
+            },
+            {
+              "option": "8",
+              "text": "That is without the third event. The tree has 2 × 4 = 8 paths, and 8 × 7 = 56."
+            }
+          ],
+          "right": "56. The tree has 2 × 4 = 8 paths, and 8 × 7 = 56.",
+          "pic": {
+            "kind": "otree",
+            "a": [
+              "H",
+              "T"
+            ],
+            "b": [
+              "W",
+              "X",
+              "Y",
+              "Z"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A coin is flipped 5 times. How many outcomes are possible, in order?",
+          "answer": "32",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "That is for 4 tries. Every try has 2 outcomes: 2 × 2 × 2 × 2 × 2 = 32."
+            },
+            {
+              "option": "25",
+              "text": "That multiplies 5 by itself. Each try has 2 outcomes. Every try has 2 outcomes: 2 × 2 × 2 × 2 × 2 = 32."
+            },
+            {
+              "option": "7",
+              "text": "Do not add. Multiply the outcomes of all tries. Every try has 2 outcomes: 2 × 2 × 2 × 2 × 2 = 32."
+            }
+          ],
+          "right": "32. Every try has 2 outcomes: 2 × 2 × 2 × 2 × 2 = 32."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A door code has 1 letter from A to H, then 2 digits from 0 to 9. Letters and digits can repeat. How many different codes are there?",
+          "answer": "800",
+          "wrong": [
+            {
+              "option": "810",
+              "text": "That is 10 too much. One factor for each place: 8 × 10 × 10 = 800."
+            },
+            {
+              "option": "80",
+              "text": "Every place of the code has its own choices. One factor for each place: 8 × 10 × 10 = 800."
+            },
+            {
+              "option": "160",
+              "text": "Multiply one factor for each place of the code. One factor for each place: 8 × 10 × 10 = 800."
+            }
+          ],
+          "right": "800. One factor for each place: 8 × 10 × 10 = 800."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "8 runners are in a race. How many results are possible for first, second, and third place?",
+          "answer": "336",
+          "wrong": [
+            {
+              "option": "56",
+              "text": "That is for the first two places only. 8 × 7 × 6 = 336, because nobody can take two places."
+            },
+            {
+              "option": "24",
+              "text": "Do not multiply 8 by 3. Think of each place. 8 × 7 × 6 = 336, because nobody can take two places."
+            },
+            {
+              "option": "512",
+              "text": "Nobody can be chosen twice, so there is one less to choose from each time. 8 × 7 × 6 = 336, because nobody can take two places."
+            }
+          ],
+          "right": "336. 8 × 7 × 6 = 336, because nobody can take two places."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A café offers 6 soups, 8 main dishes, and 5 desserts. Then 3 more desserts are added. By how many does the number of lunches of one each grow?",
+          "answer": "144",
+          "wrong": [
+            {
+              "option": "384",
+              "text": "That is the new number of all. The question asks how many more. Each new one goes with 6 × 8 = 48 others, and 48 × 3 = 144."
+            },
+            {
+              "option": "240",
+              "text": "That is the number before. Each new one goes with 6 × 8 = 48 others, and 48 × 3 = 144."
+            },
+            {
+              "option": "154",
+              "text": "That is 10 too much. Each new one goes with 6 × 8 = 48 others, and 48 × 3 = 144."
+            }
+          ],
+          "right": "144. Each new one goes with 6 × 8 = 48 others, and 48 × 3 = 144."
+        }
+      ]
+    }
+  ]
+}

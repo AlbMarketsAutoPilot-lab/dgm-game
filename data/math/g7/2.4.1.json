@@ -1,0 +1,149 @@
+{
+  "id": "g7-2.4.1",
+  "number": "2.4.1",
+  "name": "Identify proportional relationships from equations",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The form y = kx",
+      "text": "y is proportional to x when y is always x times the same number k. The equation has the form y = kx, and k is the constant of proportionality. It can be a whole number, a decimal or a fraction. Nothing is added or subtracted, so x = 0 always gives y = 0. Sometimes you must rewrite an equation to see its form."
+    },
+    {
+      "heading": "Example",
+      "text": "21y = 42x. Divide both sides by 21: y = 2x. It has the form y = kx, so y is proportional to x, and **k = 2**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "In which equation is there a proportional relationship of n and c?",
+          "answer": "c = 1.4n",
+          "wrong": [
+            {
+              "option": "c = 11n − 2",
+              "text": "For n = 0, c is not 0. It has the form c = kn: c is always n times the same number."
+            },
+            {
+              "option": "c = n + 11",
+              "text": "Here 11 is added. A proportional relationship only multiplies. It has the form c = kn: c is always n times the same number."
+            },
+            {
+              "option": "c = 59/n",
+              "text": "Here c gets smaller when n grows. It has the form c = kn: c is always n times the same number."
+            }
+          ],
+          "right": "c = 1.4n. It has the form c = kn: c is always n times the same number."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which equation does NOT show a proportional relationship?",
+          "answer": "y = 3.2x + 14",
+          "wrong": [
+            {
+              "option": "y = 3/4 x",
+              "text": "It has the form y = kx: k may be a fraction. For x = 0, y is 14, not 0."
+            },
+            {
+              "option": "y = 7x",
+              "text": "It has the form y = kx with k = 7. For x = 0, y is 14, not 0."
+            },
+            {
+              "option": "y = x/6",
+              "text": "It has the form y = kx with k = 1/6. For x = 0, y is 14, not 0."
+            }
+          ],
+          "right": "y = 3.2x + 14. For x = 0, y is 14, not 0."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Rewrite the equations. In which one is y proportional to x?",
+          "answer": "y/x = 7",
+          "wrong": [
+            {
+              "option": "y − 7x = 5",
+              "text": "That is y = 7x + 5, and the 5 is added. Multiply by x: y = 7x."
+            },
+            {
+              "option": "9y = 7x + 5",
+              "text": "The 5 is added, so x = 0 does not give y = 0. Multiply by x: y = 7x."
+            },
+            {
+              "option": "y − x = 5",
+              "text": "That is y = x + 5, and the 5 is added. Multiply by x: y = 7x."
+            }
+          ],
+          "right": "y/x = 7. Multiply by x: y = 7x."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the constant of proportionality of 14y = 9x?",
+          "answer": "9/14",
+          "wrong": [
+            {
+              "option": "4/7",
+              "text": "That is 1/14 too little. Divide both sides by 14: y = 9/14 x, so k = 9/14."
+            },
+            {
+              "option": "1/2",
+              "text": "That is 1/7 too little. Divide both sides by 14: y = 9/14 x, so k = 9/14."
+            },
+            {
+              "option": "14",
+              "text": "That is the number of y. Divide both sides by 14: y = 9/14 x, so k = 9/14."
+            }
+          ],
+          "right": "9/14. Divide both sides by 14: y = 9/14 x, so k = 9/14."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number b makes y proportional to x in y = 3(x − 15) + b?",
+          "answer": "45",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "3 multiplies the 15, too. For x = 0, y must be 0: 3 × 15 = 45, so b = 45."
+            },
+            {
+              "option": "18",
+              "text": "Multiply 3 by 15, do not add. For x = 0, y must be 0: 3 × 15 = 45, so b = 45."
+            },
+            {
+              "option": "42",
+              "text": "That is one time too few. For x = 0, y must be 0: 3 × 15 = 45, so b = 45."
+            }
+          ],
+          "right": "45. For x = 0, y must be 0: 3 × 15 = 45, so b = 45."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "In which story are the two amounts proportional?",
+          "answer": "x packs with 7 cards each",
+          "wrong": [
+            {
+              "option": "$60 saved, $5 spent a day",
+              "text": "The money gets less when the days get more. y = 7x for x packs."
+            },
+            {
+              "option": "Mei is 5 years older than Tom",
+              "text": "That is y = x + 5, and nothing is multiplied. y = 7x for x packs."
+            },
+            {
+              "option": "72 cards shared by x friends",
+              "text": "More friends mean fewer cards for each one. y = 7x for x packs."
+            }
+          ],
+          "right": "x packs with 7 cards each. y = 7x for x packs."
+        }
+      ]
+    }
+  ]
+}

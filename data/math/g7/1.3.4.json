@@ -1,0 +1,149 @@
+{
+  "id": "g7-1.3.4",
+  "number": "1.3.4",
+  "name": "Add three or more integers",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Any order you like",
+      "text": "You may add integers in any order. So look for good partners first: two opposites make 0, and some numbers make a round number such as 100. Or add all positive numbers, then all negative numbers, and combine the two results at the end. If a number is missing, add the known ones first. In a long list from a negative to a positive integer, the opposites cancel in pairs, and only a few numbers are left."
+    },
+    {
+      "heading": "Example",
+      "text": "−800 + 350 + 800 + (−950): −800 and 800 make 0. Then 350 + (−950) = **−600** is left."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Work out −21 + 177 + 21.",
+          "answer": "177",
+          "wrong": [
+            {
+              "option": "−177",
+              "text": "The number is right, but its sign is wrong. −21 + 21 = 0, so only 177 is left."
+            },
+            {
+              "option": "0",
+              "text": "177 is left. −21 + 21 = 0, so only 177 is left."
+            },
+            {
+              "option": "135",
+              "text": "−21 and 21 are opposites, so they make 0. −21 + 21 = 0, so only 177 is left."
+            }
+          ],
+          "right": "177. −21 + 21 = 0, so only 177 is left."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find −64 + (−41) + 26.",
+          "answer": "−79",
+          "wrong": [
+            {
+              "option": "79",
+              "text": "The number is right, but its sign is wrong. First −64 + (−41) = −105, then −105 + 26 = −79."
+            },
+            {
+              "option": "−38",
+              "text": "−41 was left out. First −64 + (−41) = −105, then −105 + 26 = −79."
+            },
+            {
+              "option": "3",
+              "text": "The sign of −41 was turned around. First −64 + (−41) = −105, then −105 + 26 = −79."
+            }
+          ],
+          "right": "−79. First −64 + (−41) = −105, then −105 + 26 = −79."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "You want to find 15 + 45 + 46 + (−84). Which two numbers make 60?",
+          "answer": "15 and 45",
+          "wrong": [
+            {
+              "option": "46 and −84",
+              "text": "Together they make −38. 15 + 45 = 60. You may add in any order."
+            },
+            {
+              "option": "45 and 46",
+              "text": "Together they make 91. 15 + 45 = 60. You may add in any order."
+            },
+            {
+              "option": "45 and −84",
+              "text": "Together they make −39. 15 + 45 = 60. You may add in any order."
+            }
+          ],
+          "right": "15 and 45. 15 + 45 = 60. You may add in any order."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 22 + (−21) + (−51) + (−77)?",
+          "answer": "−127",
+          "wrong": [
+            {
+              "option": "127",
+              "text": "The number is right, but its sign is wrong. The positive numbers make 22, the negative ones −149, and 22 + (−149) = −127."
+            },
+            {
+              "option": "−76",
+              "text": "−51 was left out. The positive numbers make 22, the negative ones −149, and 22 + (−149) = −127."
+            },
+            {
+              "option": "−85",
+              "text": "The sign of −21 was turned around. The positive numbers make 22, the negative ones −149, and 22 + (−149) = −127."
+            }
+          ],
+          "right": "−127. The positive numbers make 22, the negative ones −149, and 22 + (−149) = −127."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number is missing in −38 + ___ + 65 = −22?",
+          "answer": "−49",
+          "wrong": [
+            {
+              "option": "49",
+              "text": "The number is right, but its sign is wrong. −38 + 65 = 27, and 27 + (−49) = −22."
+            },
+            {
+              "option": "16",
+              "text": "65 is also in the sum. −38 + 65 = 27, and 27 + (−49) = −22."
+            },
+            {
+              "option": "27",
+              "text": "That is the sum of the two known numbers. −38 + 65 = 27, and 27 + (−49) = −22."
+            }
+          ],
+          "right": "−49. −38 + 65 = 27, and 27 + (−49) = −22."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is the sum of all integers from −61 to 63?",
+          "answer": "125",
+          "wrong": [
+            {
+              "option": "−125",
+              "text": "The number is right, but its sign is wrong. The integers from −61 to 61 make 0. Left are 62 + 63 = 125."
+            },
+            {
+              "option": "63",
+              "text": "62 has no opposite in the list either. The integers from −61 to 61 make 0. Left are 62 + 63 = 125."
+            },
+            {
+              "option": "186",
+              "text": "61 and −61 make 0. The integers from −61 to 61 make 0. Left are 62 + 63 = 125."
+            }
+          ],
+          "right": "125. The integers from −61 to 61 make 0. Left are 62 + 63 = 125."
+        }
+      ]
+    }
+  ]
+}

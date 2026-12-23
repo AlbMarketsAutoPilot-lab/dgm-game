@@ -1,0 +1,293 @@
+{
+  "id": "g7-1.10.1",
+  "number": "1.10.1",
+  "name": "Identify quotients of rational numbers: word problems",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "What is divided by what?",
+      "text": "A quotient can tell the change for one part: whole change ÷ number of parts. Or it can tell how many times a change fits: whole change ÷ change of one step. A loss, a debt and a move down are negative. If a negative change is divided into equal parts, the quotient is negative. If a negative change is divided by the negative change of one step, the quotient is positive, because it counts something, for example hours."
+    },
+    {
+      "heading": "Example",
+      "text": "A balance changes by −$950 in 19 equal steps: −950 ÷ 19 = **−50**, so each step is −$50. And −950 ÷ (−50) = 19 tells how many steps there were."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "In 6 equal payments for a tablet, Mei's account changes by −$90 in all. Which division gives the change of one payment?",
+          "answer": "−90 ÷ 6",
+          "wrong": [
+            {
+              "option": "−90 ÷ (−6)",
+              "text": "There are 6 parts, not −6. The whole change is −$90, and it is divided into 6 equal parts: −$15 for each part."
+            },
+            {
+              "option": "6 ÷ (−90)",
+              "text": "Divide the whole change by the number of parts, not the other way around. The whole change is −$90, and it is divided into 6 equal parts: −$15 for each part."
+            },
+            {
+              "option": "90 ÷ 6",
+              "text": "Money goes out of the account, so the change is negative. The whole change is −$90, and it is divided into 6 equal parts: −$15 for each part."
+            }
+          ],
+          "right": "−90 ÷ 6. The whole change is −$90, and it is divided into 6 equal parts: −$15 for each part."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "In 1.7 minutes, a diver moves by −4.42 meters, at a steady speed. What is the change in one minute, in meters?",
+          "answer": "−2.6",
+          "wrong": [
+            {
+              "option": "2.6",
+              "text": "The diver goes down, so the change is negative. −4.42 ÷ 1.7 = −2.6."
+            },
+            {
+              "option": "−0.26",
+              "text": "Check the place of the decimal point. −4.42 ÷ 1.7 = −2.6."
+            },
+            {
+              "option": "−2.5",
+              "text": "That is 0.1 too much. −4.42 ÷ 1.7 = −2.6."
+            }
+          ],
+          "right": "−2.6. −4.42 ÷ 1.7 = −2.6."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Every hour, the water in a pool changes by −2.2 centimeters. Which quotient tells after how many hours the change is −48.4 centimeters?",
+          "answer": "−48.4 ÷ (−2.2)",
+          "wrong": [
+            {
+              "option": "−48.4 × (−2.2)",
+              "text": "Ask how many times the change of one hour fits: that is a division. The change of one hour fits into the whole change 22 times."
+            },
+            {
+              "option": "−2.2 ÷ (−48.4)",
+              "text": "Divide the whole change by the change in one hour. The change of one hour fits into the whole change 22 times."
+            },
+            {
+              "option": "−48.4 ÷ 2.2",
+              "text": "Then the number of hours would be negative. The change of one hour fits into the whole change 22 times."
+            }
+          ],
+          "right": "−48.4 ÷ (−2.2). The change of one hour fits into the whole change 22 times."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "In 1/4 hour, the height of a drill changes by −4/5 meter. Which quotient gives the change in one hour?",
+          "answer": "−4/5 ÷ 1/4",
+          "wrong": [
+            {
+              "option": "1/4 ÷ (−4/5)",
+              "text": "Divide the change by the time, not the time by the change. The change is divided by the time: −3 1/5 in one hour."
+            },
+            {
+              "option": "4/5 ÷ 1/4",
+              "text": "The drill goes down, so the change is negative. The change is divided by the time: −3 1/5 in one hour."
+            },
+            {
+              "option": "−4/5 × 1/4",
+              "text": "In one hour the change is greater than in a part of an hour: divide. The change is divided by the time: −3 1/5 in one hour."
+            }
+          ],
+          "right": "−4/5 ÷ 1/4. The change is divided by the time: −3 1/5 in one hour."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "For which story do you calculate −48 ÷ 8?",
+          "answer": "A debt of $48 is shared equally by 8 friends",
+          "wrong": [
+            {
+              "option": "A debt of $8 is shared equally by 48 friends",
+              "text": "That is −8 ÷ 48. A debt is negative, and it is divided into 8 equal parts."
+            },
+            {
+              "option": "A prize of $48 is shared equally by 8 friends",
+              "text": "Here the amount is positive: 48 ÷ 8. A debt is negative, and it is divided into 8 equal parts."
+            },
+            {
+              "option": "8 friends have a debt of $48 each",
+              "text": "That is 8 × (−48). A debt is negative, and it is divided into 8 equal parts."
+            }
+          ],
+          "right": "A debt of $48 is shared equally by 8 friends. A debt is negative, and it is divided into 8 equal parts."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "−22.1 ÷ (−1.3) = 17. An underwater robot started at 0, goes 1.3 meters deeper every minute, and is at −22.1 meters now. What does the 17 mean?",
+          "answer": "It has moved for 17 minutes",
+          "wrong": [
+            {
+              "option": "It moves 17 meters a minute",
+              "text": "It moves 1.3 meters a minute. The change of one minute, −1.3, fits 17 times into −22.1."
+            },
+            {
+              "option": "It needs 17 more minutes",
+              "text": "The quotient tells how long it has moved until now. The change of one minute, −1.3, fits 17 times into −22.1."
+            },
+            {
+              "option": "It is 17 meters deep",
+              "text": "It is 22.1 meters deep. The change of one minute, −1.3, fits 17 times into −22.1."
+            }
+          ],
+          "right": "It has moved for 17 minutes. The change of one minute, −1.3, fits 17 times into −22.1."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "What is divided by what?",
+        "text": "A quotient can tell the change for one part: whole change ÷ number of parts. Or it can tell how many times a change fits: whole change ÷ change of one step. A loss, a debt and a move down are negative. If a negative change is divided into equal parts, the quotient is negative. If a negative change is divided by the negative change of one step, the quotient is positive, because it counts something, for example hours."
+      },
+      {
+        "heading": "Example",
+        "text": "A balance changes by −$950 in 19 equal steps: −950 ÷ 19 = **−50**, so each step is −$50. And −950 ÷ (−50) = 19 tells how many steps there were."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "In 7 equal payments for a bike, Tao's account changes by −$49 in all. Which division gives the change of one payment?",
+            "answer": "−49 ÷ 7",
+            "wrong": [
+              {
+                "option": "49 ÷ 7",
+                "text": "Money goes out of the account, so the change is negative. The whole change is −$49, and it is divided into 7 equal parts: −$7 for each part."
+              },
+              {
+                "option": "7 ÷ (−49)",
+                "text": "Divide the whole change by the number of parts, not the other way around. The whole change is −$49, and it is divided into 7 equal parts: −$7 for each part."
+              },
+              {
+                "option": "−49 ÷ (−7)",
+                "text": "There are 7 parts, not −7. The whole change is −$49, and it is divided into 7 equal parts: −$7 for each part."
+              }
+            ],
+            "right": "−49 ÷ 7. The whole change is −$49, and it is divided into 7 equal parts: −$7 for each part."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "In 4.9 minutes, a diver moves by −112.7 feet, at a steady speed. What is the change in one minute, in feet?",
+            "answer": "−23",
+            "wrong": [
+              {
+                "option": "23",
+                "text": "The diver goes down, so the change is negative. −112.7 ÷ 4.9 = −23."
+              },
+              {
+                "option": "−2.3",
+                "text": "Check the place of the decimal point. −112.7 ÷ 4.9 = −23."
+              },
+              {
+                "option": "−22.9",
+                "text": "That is 0.1 too much. −112.7 ÷ 4.9 = −23."
+              }
+            ],
+            "right": "−23. −112.7 ÷ 4.9 = −23."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The water in a tank changes by −1/4 inch an hour. After how many hours has it changed by −3 1/4 inches? Choose the right quotient.",
+            "answer": "−3 1/4 ÷ (−1/4)",
+            "wrong": [
+              {
+                "option": "−3 1/4 × (−1/4)",
+                "text": "Ask how many times the change of one hour fits: that is a division. The change of one hour fits into the whole change 13 times."
+              },
+              {
+                "option": "−1/4 ÷ (−3 1/4)",
+                "text": "Divide the whole change by the change in one hour. The change of one hour fits into the whole change 13 times."
+              },
+              {
+                "option": "−3 1/4 ÷ 1/4",
+                "text": "Then the number of hours would be negative. The change of one hour fits into the whole change 13 times."
+              }
+            ],
+            "right": "−3 1/4 ÷ (−1/4). The change of one hour fits into the whole change 13 times."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "In 1/4 hour, the height of a drill changes by −5/8 yard. Which quotient gives the change in one hour?",
+            "answer": "−5/8 ÷ 1/4",
+            "wrong": [
+              {
+                "option": "1/4 ÷ (−5/8)",
+                "text": "Divide the change by the time, not the time by the change. The change is divided by the time: −2 1/2 in one hour."
+              },
+              {
+                "option": "5/8 ÷ 1/4",
+                "text": "The drill goes down, so the change is negative. The change is divided by the time: −2 1/2 in one hour."
+              },
+              {
+                "option": "−5/8 × 1/4",
+                "text": "In one hour the change is greater than in a part of an hour: divide. The change is divided by the time: −2 1/2 in one hour."
+              }
+            ],
+            "right": "−5/8 ÷ 1/4. The change is divided by the time: −2 1/2 in one hour."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Which story fits −60 ÷ 5?",
+            "answer": "A debt of $60 is shared equally by 5 friends",
+            "wrong": [
+              {
+                "option": "A prize of $60 is shared equally by 5 friends",
+                "text": "Here the amount is positive: 60 ÷ 5. A debt is negative, and it is divided into 5 equal parts."
+              },
+              {
+                "option": "A debt of $5 is shared equally by 60 friends",
+                "text": "That is −5 ÷ 60. A debt is negative, and it is divided into 5 equal parts."
+              },
+              {
+                "option": "5 friends have a debt of $60 each",
+                "text": "That is 5 × (−60). A debt is negative, and it is divided into 5 equal parts."
+              }
+            ],
+            "right": "A debt of $60 is shared equally by 5 friends. A debt is negative, and it is divided into 5 equal parts."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "−97.5 ÷ (−7.5) = 13. A diver started at 0, goes 7.5 feet deeper every minute, and is at −97.5 feet now. What does the 13 mean?",
+            "answer": "It has moved for 13 minutes",
+            "wrong": [
+              {
+                "option": "It is 13 feet deep",
+                "text": "It is 97.5 feet deep. The change of one minute, −7.5, fits 13 times into −97.5."
+              },
+              {
+                "option": "It needs 13 more minutes",
+                "text": "The quotient tells how long it has moved until now. The change of one minute, −7.5, fits 13 times into −97.5."
+              },
+              {
+                "option": "It moves 13 feet a minute",
+                "text": "It moves 7.5 feet a minute. The change of one minute, −7.5, fits 13 times into −97.5."
+              }
+            ],
+            "right": "It has moved for 13 minutes. The change of one minute, −7.5, fits 13 times into −97.5."
+          }
+        ]
+      }
+    ]
+  }
+}

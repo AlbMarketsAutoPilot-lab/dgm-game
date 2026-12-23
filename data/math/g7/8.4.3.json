@@ -1,0 +1,237 @@
+{
+  "id": "g7-8.4.3",
+  "number": "8.4.3",
+  "name": "Write and solve equations using angle relationships",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Angles make equations",
+      "text": "Expressions with x can stand for the measures of angles. The picture tells you the equation. Vertical angles are equal, so set the two expressions equal. Angles on a straight line have the sum 180, and angles in a right angle have the sum 90. Put like terms together and solve for x. Then read the question again: does it ask for x or for the angle? To get the angle, put x into its expression. The complement of an angle x is 90 − x, and its supplement is 180 − x."
+    },
+    {
+      "heading": "Example",
+      "text": "Vertical angles of 2x° and 170°: 2x = 170, so **x = 85**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "With which equation can you find x?",
+          "answer": "3x − 9 + 2x + 24 = 90",
+          "wrong": [
+            {
+              "option": "3x − 9 = 2x + 24",
+              "text": "Only vertical angles are equal. The two angles make a right angle, 90°."
+            },
+            {
+              "option": "3x − 9 + 2x + 24 = 180",
+              "text": "That fits two angles that make a straight line. The two angles make a right angle, 90°."
+            },
+            {
+              "option": "3x − 9 + 2x + 24 = 360",
+              "text": "That fits only all the angles around a point. The two angles make a right angle, 90°."
+            }
+          ],
+          "right": "3x − 9 + 2x + 24 = 90. The two angles make a right angle, 90°.",
+          "pic": {
+            "kind": "rays",
+            "dirs": [
+              0,
+              36,
+              90
+            ],
+            "labs": [
+              [
+                0,
+                1,
+                "(3x − 9)°"
+              ],
+              [
+                1,
+                2,
+                "(2x + 24)°"
+              ]
+            ],
+            "rt": [
+              0
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use the two angles to find x.",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "Put it in: the two sides are not equal. Vertical angles are equal: 4x + 4 = 36, so 4x = 32 and x = 8."
+            },
+            {
+              "option": "36",
+              "text": "That is the measure of an angle, not x. Vertical angles are equal: 4x + 4 = 36, so 4x = 32 and x = 8."
+            },
+            {
+              "option": "10",
+              "text": "Put it in: the two sides are not equal. Vertical angles are equal: 4x + 4 = 36, so 4x = 32 and x = 8."
+            }
+          ],
+          "right": "8. Vertical angles are equal: 4x + 4 = 36, so 4x = 32 and x = 8.",
+          "pic": {
+            "kind": "rays",
+            "dirs": [
+              -18,
+              18,
+              162,
+              198
+            ],
+            "labs": [
+              [
+                0,
+                1,
+                "(4x + 4)°"
+              ],
+              [
+                2,
+                3,
+                "36°"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is x in this picture of two angles?",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "Put it in: the two sides are not equal. The right angle gives 4x + 5x − 36 = 90, so 9x − 36 = 90, 9x = 126, and x = 14."
+            },
+            {
+              "option": "6",
+              "text": "Undo the number with the opposite operation. The right angle gives 4x + 5x − 36 = 90, so 9x − 36 = 90, 9x = 126, and x = 14."
+            },
+            {
+              "option": "11",
+              "text": "Put it in: the two sides are not equal. The right angle gives 4x + 5x − 36 = 90, so 9x − 36 = 90, 9x = 126, and x = 14."
+            }
+          ],
+          "right": "14. The right angle gives 4x + 5x − 36 = 90, so 9x − 36 = 90, 9x = 126, and x = 14.",
+          "pic": {
+            "kind": "rays",
+            "dirs": [
+              0,
+              56,
+              90
+            ],
+            "labs": [
+              [
+                0,
+                1,
+                "4x°"
+              ],
+              [
+                1,
+                2,
+                "(5x − 36)°"
+              ]
+            ],
+            "rt": [
+              0
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Angles A and B are supplementary. The measure of angle B is 35° less than 4 times the measure of angle A. What is the measure of angle A?",
+          "answer": "43°",
+          "wrong": [
+            {
+              "option": "29°",
+              "text": "Add 35 on both sides. x + 4x − 35 = 180, so 5x = 215 and x = 43."
+            },
+            {
+              "option": "41°",
+              "text": "Then angle B is 129°, and the sum is not 180°. x + 4x − 35 = 180, so 5x = 215 and x = 43."
+            },
+            {
+              "option": "36°",
+              "text": "The 35° are missing. x + 4x − 35 = 180, so 5x = 215 and x = 43."
+            }
+          ],
+          "right": "43°. x + 4x − 35 = 180, so 5x = 215 and x = 43."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many degrees does the angle (4x + 12)° have?",
+          "answer": "136°",
+          "wrong": [
+            {
+              "option": "112°",
+              "text": "Add 12 at the end. Vertical angles are equal: 4x + 12 = 5x − 19, so x = 31. The angle is 4 × 31 + 12 = 136 degrees."
+            },
+            {
+              "option": "31°",
+              "text": "That is x. Put it into the angle. Vertical angles are equal: 4x + 12 = 5x − 19, so x = 31. The angle is 4 × 31 + 12 = 136 degrees."
+            },
+            {
+              "option": "132°",
+              "text": "That uses an x that is 1 too small. Vertical angles are equal: 4x + 12 = 5x − 19, so x = 31. The angle is 4 × 31 + 12 = 136 degrees."
+            }
+          ],
+          "right": "136°. Vertical angles are equal: 4x + 12 = 5x − 19, so x = 31. The angle is 4 × 31 + 12 = 136 degrees.",
+          "pic": {
+            "kind": "rays",
+            "dirs": [
+              -22,
+              22,
+              158,
+              202
+            ],
+            "labs": [
+              [
+                1,
+                2,
+                "(4x + 12)°"
+              ],
+              [
+                3,
+                0,
+                "(5x − 19)°"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "An angle has a supplement that is 35° greater than 12 times its complement. What is the measure of the angle?",
+          "answer": "85°",
+          "wrong": [
+            {
+              "option": "82°",
+              "text": "Then the supplement is 98°, and the complement is 8°. The supplement is 180 − x, the complement 90 − x. For 85° they are 95° and 5°, and 12 × 5 + 35 = 95."
+            },
+            {
+              "option": "5°",
+              "text": "That is its complement. The supplement is 180 − x, the complement 90 − x. For 85° they are 95° and 5°, and 12 × 5 + 35 = 95."
+            },
+            {
+              "option": "80°",
+              "text": "Then the supplement is 100°, and the complement is 10°. The supplement is 180 − x, the complement 90 − x. For 85° they are 95° and 5°, and 12 × 5 + 35 = 95."
+            }
+          ],
+          "right": "85°. The supplement is 180 − x, the complement 90 − x. For 85° they are 95° and 5°, and 12 × 5 + 35 = 95."
+        }
+      ]
+    }
+  ]
+}

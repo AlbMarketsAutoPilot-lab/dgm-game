@@ -1,0 +1,149 @@
+{
+  "id": "g7-3.4.4",
+  "number": "3.4.4",
+  "name": "Percent of change: find the original amount word problems",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Back to the start",
+      "text": "Here you know the number after a change and look for the one before. The number before is always 100%. After an increase, the new number is more than 100% of it, after a decrease less than 100%. Write this percent as a decimal and divide by it. Never take the percent of the new number: it was taken from the old one. If you know only the change, divide it by its percent. After two changes, go back one step at a time, the last one first."
+    },
+    {
+      "heading": "Example",
+      "text": "After an increase of 28%, there are 8,960 birds. 8,960 ÷ 1.28 = 7,000, so there were **7,000 birds**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A channel gained 85% and now has 1,813 followers. How many followers did it have before?",
+          "answer": "980",
+          "wrong": [
+            {
+              "option": "970",
+              "text": "That is 10 too little. 1,813 is 100% + 85% = 185% of the first amount. 1,813 ÷ 1.85 = 980."
+            },
+            {
+              "option": "990",
+              "text": "That is 10 too much. 1,813 is 100% + 85% = 185% of the first amount. 1,813 ÷ 1.85 = 980."
+            },
+            {
+              "option": "1,728",
+              "text": "85% is not the number 85. 1,813 is 100% + 85% = 185% of the first amount. 1,813 ÷ 1.85 = 980."
+            }
+          ],
+          "right": "980. 1,813 is 100% + 85% = 185% of the first amount. 1,813 ÷ 1.85 = 980."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The number of frogs in a pond fell by 72%. Now there are 266. How many were there before?",
+          "answer": "950",
+          "wrong": [
+            {
+              "option": "940",
+              "text": "That is 10 too little. 266 is 100% − 72% = 28% of the first amount. 266 ÷ 0.28 = 950."
+            },
+            {
+              "option": "338",
+              "text": "72% is not the number 72. 266 is 100% − 72% = 28% of the first amount. 266 ÷ 0.28 = 950."
+            },
+            {
+              "option": "684",
+              "text": "That is only the change. 266 is 100% − 72% = 28% of the first amount. 266 ÷ 0.28 = 950."
+            }
+          ],
+          "right": "950. 266 is 100% − 72% = 28% of the first amount. 266 ÷ 0.28 = 950."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The number of seats in a hall grew by 56% to 1,599. Which equation gives the old number n?",
+          "answer": "1.56n = 1,599",
+          "wrong": [
+            {
+              "option": "n = 1.56 × 1,599",
+              "text": "The 56% belongs to the old number, not to 1,599. The new number is 100% + 56% = 156% of the old one, or 1.56 times n."
+            },
+            {
+              "option": "n = 0.44 × 1,599",
+              "text": "The 56% belongs to the old number, not to 1,599. The new number is 100% + 56% = 156% of the old one, or 1.56 times n."
+            },
+            {
+              "option": "0.44n = 1,599",
+              "text": "The number grew, so the factor is greater than 1. The new number is 100% + 56% = 156% of the old one, or 1.56 times n."
+            }
+          ],
+          "right": "1.56n = 1,599. The new number is 100% + 56% = 156% of the old one, or 1.56 times n."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The number of workers in a factory fell by 79%. That was 79 workers fewer. How many workers are there now?",
+          "answer": "21",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "That is 10 too few. 79 is 79% of the number before: 79 ÷ 0.79 = 100. 100 − 79 = 21."
+            },
+            {
+              "option": "100",
+              "text": "That is the number before. The 79 must still be taken off. 79 is 79% of the number before: 79 ÷ 0.79 = 100. 100 − 79 = 21."
+            },
+            {
+              "option": "179",
+              "text": "The number fell, so subtract the 79. 79 is 79% of the number before: 79 ÷ 0.79 = 100. 100 − 79 = 21."
+            }
+          ],
+          "right": "21. 79 is 79% of the number before: 79 ÷ 0.79 = 100. 100 − 79 = 21."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A club grew by 50% in the first year and lost 50% of its members in the second. Now it has 315 members. How many did it have at the start?",
+          "answer": "420",
+          "wrong": [
+            {
+              "option": "440",
+              "text": "That is 20 too many. Go backward. 315 ÷ 0.5 = 630 after the first year, and 630 ÷ 1.5 = 420."
+            },
+            {
+              "option": "630",
+              "text": "That is the number after the first year. Go backward. 315 ÷ 0.5 = 630 after the first year, and 630 ÷ 1.5 = 420."
+            },
+            {
+              "option": "430",
+              "text": "That is 10 too much. Go backward. 315 ÷ 0.5 = 630 after the first year, and 630 ÷ 1.5 = 420."
+            }
+          ],
+          "right": "420. Go backward. 315 ÷ 0.5 = 630 after the first year, and 630 ÷ 1.5 = 420."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Two shops both have 732 visitors this month. For Shop A that is 50% more than last month, for Shop B 50% less. How many more visitors did Shop B have last month?",
+          "answer": "976",
+          "wrong": [
+            {
+              "option": "966",
+              "text": "That is 10 too few. Shop A had 732 ÷ 1.5 = 488, and Shop B had 732 ÷ 0.5 = 1,464. 1,464 − 488 = 976."
+            },
+            {
+              "option": "986",
+              "text": "That is 10 too many. Shop A had 732 ÷ 1.5 = 488, and Shop B had 732 ÷ 0.5 = 1,464. 1,464 − 488 = 976."
+            },
+            {
+              "option": "1,464",
+              "text": "That is last month's number of Shop B. Shop A had 732 ÷ 1.5 = 488, and Shop B had 732 ÷ 0.5 = 1,464. 1,464 − 488 = 976."
+            }
+          ],
+          "right": "976. Shop A had 732 ÷ 1.5 = 488, and Shop B had 732 ÷ 0.5 = 1,464. 1,464 − 488 = 976."
+        }
+      ]
+    }
+  ]
+}

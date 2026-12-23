@@ -1,0 +1,241 @@
+{
+  "id": "g7-5.5.5",
+  "number": "5.5.5",
+  "name": "Graph solutions to one-step inequalities",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Same graph, same solutions",
+      "text": "To graph an inequality, solve it first. Two different inequalities can have the same graph, because they have the same solutions. To find out which inequality belongs to a graph, solve each one and compare: the number at the circle, open or closed, and the side of the arrow. At the circle both sides of the inequality are equal. So you can put that number in and find a missing number. Remember the sign that turns around with negative factors."
+    },
+    {
+      "heading": "Example",
+      "text": "x + 25 > 5 and −5x < 100 both have the solutions **x > −20**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which graph shows the solutions of −10 < y − 7?",
+          "answer": "Open circle at −3, arrow to the right",
+          "wrong": [
+            {
+              "option": "Closed circle at −3, arrow to the right",
+              "text": "The sign is >, so −3 is not a solution. Read it from the letter: y − 7 > −10. Add 7 to both sides: y > −3. The circle is open."
+            },
+            {
+              "option": "Closed circle at −3, arrow to the left",
+              "text": "The sign turns only for a negative factor, not because the other side is negative. Read it from the letter: y − 7 > −10. Add 7 to both sides: y > −3. The circle is open."
+            },
+            {
+              "option": "Open circle at −3, arrow to the left",
+              "text": "The sign turns only for a negative factor, not because the other side is negative. Read it from the letter: y − 7 > −10. Add 7 to both sides: y > −3. The circle is open."
+            }
+          ],
+          "right": "Open circle at −3, arrow to the right. Read it from the letter: y − 7 > −10. Add 7 to both sides: y > −3. The circle is open.",
+          "optionPics": {
+            "Open circle at −3, arrow to the right": {
+              "kind": "ray",
+              "lo": -5,
+              "hi": 1,
+              "at": -3,
+              "open": true,
+              "dir": 1
+            },
+            "Open circle at −3, arrow to the left": {
+              "kind": "ray",
+              "lo": -5,
+              "hi": 1,
+              "at": -3,
+              "open": true,
+              "dir": -1
+            },
+            "Closed circle at −3, arrow to the right": {
+              "kind": "ray",
+              "lo": -5,
+              "hi": 1,
+              "at": -3,
+              "open": false,
+              "dir": 1
+            },
+            "Closed circle at −3, arrow to the left": {
+              "kind": "ray",
+              "lo": -5,
+              "hi": 1,
+              "at": -3,
+              "open": false,
+              "dir": -1
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Solve 44 < −11m. Which graph is right?",
+          "answer": "Open circle at −4, arrow to the left",
+          "wrong": [
+            {
+              "option": "Open circle at 4, arrow to the left",
+              "text": "The number has the wrong sign. Work out the last step again. Read it from the letter: −11m > 44. Divide by −11 and turn the sign around: m < −4. The circle is open."
+            },
+            {
+              "option": "Open circle at 4, arrow to the right",
+              "text": "The number has the wrong sign. Work out the last step again. Read it from the letter: −11m > 44. Divide by −11 and turn the sign around: m < −4. The circle is open."
+            },
+            {
+              "option": "Open circle at −4, arrow to the right",
+              "text": "You divide or multiply by a negative number, so the sign turns around. Read it from the letter: −11m > 44. Divide by −11 and turn the sign around: m < −4. The circle is open."
+            }
+          ],
+          "right": "Open circle at −4, arrow to the left. Read it from the letter: −11m > 44. Divide by −11 and turn the sign around: m < −4. The circle is open.",
+          "optionPics": {
+            "Open circle at −4, arrow to the left": {
+              "kind": "ray",
+              "lo": -8,
+              "hi": -2,
+              "at": -4,
+              "open": true,
+              "dir": -1
+            },
+            "Open circle at −4, arrow to the right": {
+              "kind": "ray",
+              "lo": -8,
+              "hi": -2,
+              "at": -4,
+              "open": true,
+              "dir": 1
+            },
+            "Open circle at 4, arrow to the left": {
+              "kind": "ray",
+              "lo": 0,
+              "hi": 6,
+              "at": 4,
+              "open": true,
+              "dir": -1
+            },
+            "Open circle at 4, arrow to the right": {
+              "kind": "ray",
+              "lo": 0,
+              "hi": 6,
+              "at": 4,
+              "open": true,
+              "dir": 1
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which inequality has this graph?",
+          "answer": "12n > 84",
+          "wrong": [
+            {
+              "option": "12n < 84",
+              "text": "Its solutions are n < 7. Divide by 12: n > 7. The circle at 7 is open, and the arrow goes to the right."
+            },
+            {
+              "option": "12n ≤ 84",
+              "text": "Its solutions are n ≤ 7. Divide by 12: n > 7. The circle at 7 is open, and the arrow goes to the right."
+            },
+            {
+              "option": "12n ≥ 84",
+              "text": "Its solutions are n ≥ 7. Divide by 12: n > 7. The circle at 7 is open, and the arrow goes to the right."
+            }
+          ],
+          "right": "12n > 84. Divide by 12: n > 7. The circle at 7 is open, and the arrow goes to the right.",
+          "pic": {
+            "kind": "ray",
+            "lo": 4,
+            "hi": 10,
+            "at": 7,
+            "open": true,
+            "dir": 1
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei graphs y − 7 > −13. What is wrong?",
+          "answer": "The circle must be open",
+          "wrong": [
+            {
+              "option": "The circle must be at −20",
+              "text": "The circle stands at −6, and that is right. Add 7 to both sides: y > −6."
+            },
+            {
+              "option": "The arrow must go to the left",
+              "text": "The solutions are y > −6, so the arrow is right. Add 7 to both sides: y > −6."
+            },
+            {
+              "option": "Nothing: the graph is right",
+              "text": "Solve it, and then compare the circle and the arrow. Add 7 to both sides: y > −6."
+            }
+          ],
+          "right": "The circle must be open. Add 7 to both sides: y > −6.",
+          "pic": {
+            "kind": "ray",
+            "lo": -8,
+            "hi": -2,
+            "at": -6,
+            "open": false,
+            "dir": 1
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The graph shows t + ___ < 6. Which number is missing?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "−9",
+              "text": "The number is right, but its sign is wrong. For t = −3 both sides are equal, and t is −3. 6 − (−3) = 9."
+            },
+            {
+              "option": "10",
+              "text": "That is 1 too much. For t = −3 both sides are equal, and t is −3. 6 − (−3) = 9."
+            },
+            {
+              "option": "3",
+              "text": "Subtract (−3) from 6, do not add it. For t = −3 both sides are equal, and t is −3. 6 − (−3) = 9."
+            }
+          ],
+          "right": "9. For t = −3 both sides are equal, and t is −3. 6 − (−3) = 9.",
+          "pic": {
+            "kind": "ray",
+            "lo": -5,
+            "hi": 1,
+            "at": -3,
+            "open": true,
+            "dir": -1
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The graph of −5n < −5 is also the graph of another inequality. Which one?",
+          "answer": "n + 13 > 14",
+          "wrong": [
+            {
+              "option": "n + 13 > 12",
+              "text": "Its solutions are n > −1. Compare both. Divide by −5 and turn the sign around: n > 1. n + 13 > 14 has the same solutions."
+            },
+            {
+              "option": "n + 13 < 14",
+              "text": "Its solutions are n < 1. Compare both. Divide by −5 and turn the sign around: n > 1. n + 13 > 14 has the same solutions."
+            },
+            {
+              "option": "n + 13 < 12",
+              "text": "Its solutions are n < −1. Compare both. Divide by −5 and turn the sign around: n > 1. n + 13 > 14 has the same solutions."
+            }
+          ],
+          "right": "n + 13 > 14. Divide by −5 and turn the sign around: n > 1. n + 13 > 14 has the same solutions."
+        }
+      ]
+    }
+  ]
+}

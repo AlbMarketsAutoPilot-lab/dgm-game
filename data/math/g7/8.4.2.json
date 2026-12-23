@@ -1,0 +1,252 @@
+{
+  "id": "g7-8.4.2",
+  "number": "8.4.2",
+  "name": "Find measures of complementary, supplementary, vertical, and adjacent angles",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "One angle tells the others",
+      "text": "If you know one angle, look at how the next one is connected to it. Vertical angles are equal. Angles that make a straight line add up to 180°. Angles that make a right angle add up to 90°. Subtract what you know from 180 or from 90. Sometimes you need a step in between: find an angle next to the one you look for first. If two angles are given as a ratio, add the parts, divide the whole by them, and multiply."
+    },
+    {
+      "heading": "Example",
+      "text": "Two crossing lines make an angle of 6°. The angle next to it is 180 − 6 = **174°**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the measure of the angle with the question mark.",
+          "answer": "143°",
+          "wrong": [
+            {
+              "option": "133°",
+              "text": "Check the tens. Vertical angles have the same measure."
+            },
+            {
+              "option": "153°",
+              "text": "Check the tens. Vertical angles have the same measure."
+            },
+            {
+              "option": "163°",
+              "text": "That is 20 too much. Vertical angles have the same measure."
+            }
+          ],
+          "right": "143°. Vertical angles have the same measure.",
+          "pic": {
+            "kind": "rays",
+            "dirs": [
+              0,
+              37,
+              180,
+              217
+            ],
+            "labs": [
+              [
+                1,
+                2,
+                "143°"
+              ],
+              [
+                3,
+                0,
+                "?"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Angle A measures 30°. What is the measure of its supplement?",
+          "answer": "150°",
+          "wrong": [
+            {
+              "option": "140°",
+              "text": "Check the tens in your subtraction. Together they make 180°: 180 − 30 = 150."
+            },
+            {
+              "option": "30°",
+              "text": "Only vertical angles are equal. These two make 180°. Together they make 180°: 180 − 30 = 150."
+            },
+            {
+              "option": "60°",
+              "text": "Complementary angles make 90°, supplementary ones 180°. Together they make 180°: 180 − 30 = 150."
+            }
+          ],
+          "right": "150°. Together they make 180°: 180 − 30 = 150."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Together they make a right angle. What is the missing measure?",
+          "answer": "34°",
+          "wrong": [
+            {
+              "option": "24°",
+              "text": "Check the tens in your subtraction. 90 − 25 − 31 = 34."
+            },
+            {
+              "option": "33°",
+              "text": "That is 1 too little. 90 − 25 − 31 = 34."
+            },
+            {
+              "option": "56°",
+              "text": "That is the sum of the two angles you know. 90 − 25 − 31 = 34."
+            }
+          ],
+          "right": "34°. 90 − 25 − 31 = 34.",
+          "pic": {
+            "kind": "rays",
+            "dirs": [
+              0,
+              34,
+              59,
+              90
+            ],
+            "labs": [
+              [
+                0,
+                1,
+                "?"
+              ],
+              [
+                1,
+                2,
+                "25°"
+              ],
+              [
+                2,
+                3,
+                "31°"
+              ]
+            ],
+            "rt": [
+              0
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the measure of the angle with the question mark.",
+          "answer": "152°",
+          "wrong": [
+            {
+              "option": "28°",
+              "text": "That is only the angle in between. 90 − 62 = 28, and 180 − 28 = 152."
+            },
+            {
+              "option": "118°",
+              "text": "Look for the right angle: you need two steps. 90 − 62 = 28, and 180 − 28 = 152."
+            },
+            {
+              "option": "62°",
+              "text": "These two angles are not vertical. 90 − 62 = 28, and 180 − 28 = 152."
+            }
+          ],
+          "right": "152°. 90 − 62 = 28, and 180 − 28 = 152.",
+          "pic": {
+            "kind": "rays",
+            "dirs": [
+              0,
+              28,
+              90,
+              180,
+              208
+            ],
+            "labs": [
+              [
+                1,
+                2,
+                "62°"
+              ],
+              [
+                4,
+                0,
+                "?"
+              ]
+            ],
+            "rt": [
+              2
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Two complementary angles have the ratio 1:9. How large is the smaller one?",
+          "answer": "9°",
+          "wrong": [
+            {
+              "option": "8°",
+              "text": "That is 1 too little. 1 + 9 = 10 parts make 90°. One part is 90 ÷ 10 = 9, and 1 × 9 = 9."
+            },
+            {
+              "option": "81°",
+              "text": "That is the greater angle. 1 + 9 = 10 parts make 90°. One part is 90 ÷ 10 = 9, and 1 × 9 = 9."
+            },
+            {
+              "option": "18°",
+              "text": "That is one part too many. 1 + 9 = 10 parts make 90°. One part is 90 ÷ 10 = 9, and 1 × 9 = 9."
+            }
+          ],
+          "right": "9°. 1 + 9 = 10 parts make 90°. One part is 90 ÷ 10 = 9, and 1 × 9 = 9."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Three straight lines meet. What is the measure of the ? angle?",
+          "answer": "39°",
+          "wrong": [
+            {
+              "option": "49°",
+              "text": "Check the tens in your subtraction. Vertical angles are equal, so three neighboring angles are 34°, 107°, and the ? angle. 180 − 34 − 107 = 39."
+            },
+            {
+              "option": "73°",
+              "text": "Subtract 34°, too. Vertical angles are equal, so three neighboring angles are 34°, 107°, and the ? angle. 180 − 34 − 107 = 39."
+            },
+            {
+              "option": "141°",
+              "text": "That is the sum of the two angles you know. Vertical angles are equal, so three neighboring angles are 34°, 107°, and the ? angle. 180 − 34 − 107 = 39."
+            }
+          ],
+          "right": "39°. Vertical angles are equal, so three neighboring angles are 34°, 107°, and the ? angle. 180 − 34 − 107 = 39.",
+          "pic": {
+            "kind": "rays",
+            "dirs": [
+              -5,
+              29,
+              68,
+              175,
+              209,
+              248
+            ],
+            "labs": [
+              [
+                0,
+                1,
+                "34°"
+              ],
+              [
+                5,
+                0,
+                "107°"
+              ],
+              [
+                1,
+                2,
+                "?"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

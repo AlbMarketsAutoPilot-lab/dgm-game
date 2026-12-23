@@ -1,0 +1,149 @@
+{
+  "id": "g7-3.3.3",
+  "number": "3.3.3",
+  "name": "Tax, tips, and commission",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Three kinds of percents",
+      "text": "Sales tax is a percent of the price, and it is added. A tip is a percent of the bill, and it is added too. A commission is a percent of a sale, and the seller earns it, sometimes on top of a fixed pay. To find the rate, divide by the price or the sale. To go back from a total with tax, remember that the total is more than 100% of the price: divide by the decimal of it. If a commission starts above a limit, take the percent only of the part above it."
+    },
+    {
+      "heading": "Example",
+      "text": "A house is sold for $620,000 with a commission of 3.25%. 0.0325 × $620,000 = **$20,150**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A seller gets a commission of 4.5% on a sale of $540. How much is the commission?",
+          "answer": "$24.30",
+          "wrong": [
+            {
+              "option": "$2.43",
+              "text": "The decimal point is one place too far to the left. 4.5% of $540 = 0.045 × $540 = $24.30."
+            },
+            {
+              "option": "$21.60",
+              "text": "That is 4%. The 0.5% is missing. 4.5% of $540 = 0.045 × $540 = $24.30."
+            },
+            {
+              "option": "$23.80",
+              "text": "That is $0.50 too little. 4.5% of $540 = 0.045 × $540 = $24.30."
+            }
+          ],
+          "right": "$24.30. 4.5% of $540 = 0.045 × $540 = $24.30."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The sales tax is 7.5%. A lamp costs $220 without tax. What is the total?",
+          "answer": "$236.50",
+          "wrong": [
+            {
+              "option": "$235.40",
+              "text": "That is a tax of 7%, not 7.5%. The tax is 7.5% of $220 = 0.075 × $220 = $16.50. $220 + $16.50 = $236.50."
+            },
+            {
+              "option": "$385",
+              "text": "The tax is $16.50, not $165. The tax is 7.5% of $220 = 0.075 × $220 = $16.50. $220 + $16.50 = $236.50."
+            },
+            {
+              "option": "$237.60",
+              "text": "That is a tax of 8%, not 7.5%. The tax is 7.5% of $220 = 0.075 × $220 = $16.50. $220 + $16.50 = $236.50."
+            }
+          ],
+          "right": "$236.50. The tax is 7.5% of $220 = 0.075 × $220 = $16.50. $220 + $16.50 = $236.50."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "An agent sells a house for $393,000 and gets $11,790 for the work. What is the commission in percent?",
+          "answer": "3%",
+          "wrong": [
+            {
+              "option": "2.5%",
+              "text": "2.5% would be $9,825. $11,790 ÷ $393,000 = 0.03 = 3%."
+            },
+            {
+              "option": "6%",
+              "text": "That is twice as much. $11,790 ÷ $393,000 = 0.03 = 3%."
+            },
+            {
+              "option": "30%",
+              "text": "The decimal point is one place too far to the right. $11,790 ÷ $393,000 = 0.03 = 3%."
+            }
+          ],
+          "right": "3%. $11,790 ÷ $393,000 = 0.03 = 3%."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Sam earns $630 a week plus a commission of 3% on all sales. How much does Sam earn in a week with sales of $4,900?",
+          "answer": "$777",
+          "wrong": [
+            {
+              "option": "$630",
+              "text": "That is only the fixed pay. The commission is 3% of $4,900 = 0.03 × $4,900 = $147. $630 + $147 = $777."
+            },
+            {
+              "option": "$165.90",
+              "text": "The percent is taken only from the sales. The commission is 3% of $4,900 = 0.03 × $4,900 = $147. $630 + $147 = $777."
+            },
+            {
+              "option": "$4,753",
+              "text": "That takes the commission off the sales. The commission is 3% of $4,900 = 0.03 × $4,900 = $147. $630 + $147 = $777."
+            }
+          ],
+          "right": "$777. The commission is 3% of $4,900 = 0.03 × $4,900 = $147. $630 + $147 = $777."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "With a sales tax of 6%, a camera costs $190.80 in all. What is the price without tax?",
+          "answer": "$180",
+          "wrong": [
+            {
+              "option": "$179.35",
+              "text": "The tax was 6% of the lower price, not of $190.80. $190.80 is 100% + 6% = 106% of the price. $190.80 ÷ 1.06 = $180."
+            },
+            {
+              "option": "$179",
+              "text": "Check: $179 with tax is less than $190.80. $190.80 is 100% + 6% = 106% of the price. $190.80 ÷ 1.06 = $180."
+            },
+            {
+              "option": "$10.80",
+              "text": "That is only the tax. $190.80 is 100% + 6% = 106% of the price. $190.80 ÷ 1.06 = $180."
+            }
+          ],
+          "right": "$180. $190.80 is 100% + 6% = 106% of the price. $190.80 ÷ 1.06 = $180."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai earns $410 a week plus 8% of the sales above $2,000. This week Kai earns $650. What are the sales of the week?",
+          "answer": "$5,000",
+          "wrong": [
+            {
+              "option": "$3,000",
+              "text": "Those are only the sales above $2,000. The commission is $650 − $410 = $240. $240 ÷ 0.08 = $3,000, and $3,000 + $2,000 = $5,000."
+            },
+            {
+              "option": "$2,240",
+              "text": "$240 is only 8% of the sales above $2,000. The commission is $650 − $410 = $240. $240 ÷ 0.08 = $3,000, and $3,000 + $2,000 = $5,000."
+            },
+            {
+              "option": "$4,900",
+              "text": "Then the pay would be $8 less. The commission is $650 − $410 = $240. $240 ÷ 0.08 = $3,000, and $3,000 + $2,000 = $5,000."
+            }
+          ],
+          "right": "$5,000. The commission is $650 − $410 = $240. $240 ÷ 0.08 = $3,000, and $3,000 + $2,000 = $5,000."
+        }
+      ]
+    }
+  ]
+}

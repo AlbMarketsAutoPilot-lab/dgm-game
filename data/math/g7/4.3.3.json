@@ -1,0 +1,149 @@
+{
+  "id": "g7-4.3.3",
+  "number": "4.3.3",
+  "name": "Simplify expressions by combining like terms",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Like goes with like",
+      "text": "Like terms have the same letter. Add their coefficients and keep the letter. The sign in front of a term belongs to it, also when you change the order. A letter alone has the coefficient 1. Numbers without a letter are like terms too. Terms with different letters stay apart. The coefficients can be decimals or fractions: add them as you add such numbers, with a common denominator if you need one. If you look for a value, simplify first: then there is less to work out."
+    },
+    {
+      "heading": "Example",
+      "text": "30x − 24 − 75x + 60: 30 − 75 = −45 and −24 + 60 = 36, so it is **−45x + 36**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which expression is the simplest form of 4t − 8 − 10t?",
+          "answer": "−6t − 8",
+          "wrong": [
+            {
+              "option": "−14t",
+              "text": "A term with a letter and a number are not like terms. 4t − 10t = −6t."
+            },
+            {
+              "option": "14t − 8",
+              "text": "The sign in front belongs to the term: it is −10t. 4t − 10t = −6t."
+            },
+            {
+              "option": "6t − 8",
+              "text": "The term with t has the wrong sign. 4t − 10t = −6t."
+            }
+          ],
+          "right": "−6t − 8. 4t − 10t = −6t."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Simplify −4p − 8q − 13p − 6q.",
+          "answer": "−17p − 14q",
+          "wrong": [
+            {
+              "option": "−9p − 14q",
+              "text": "The sign in front belongs to the term: it is −4p. −4p − 13p = −17p and −8q − 6q = −14q."
+            },
+            {
+              "option": "−17p + 2q",
+              "text": "The sign in front belongs to the term: it is −8q. −4p − 13p = −17p and −8q − 6q = −14q."
+            },
+            {
+              "option": "9p − 14q",
+              "text": "The sign in front belongs to the term: it is −13p. −4p − 13p = −17p and −8q − 6q = −14q."
+            }
+          ],
+          "right": "−17p − 14q. −4p − 13p = −17p and −8q − 6q = −14q."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which expression is the simplest form of 1.2t − 3 − 2.4t + 8.4?",
+          "answer": "−1.2t + 5.4",
+          "wrong": [
+            {
+              "option": "−1.2t − 11.4",
+              "text": "8.4 is added, not subtracted. 1.2t − 2.4t = −1.2t and −3 + 8.4 = 5.4."
+            },
+            {
+              "option": "3.6t + 5.4",
+              "text": "The sign in front belongs to the term: it is −2.4t. 1.2t − 2.4t = −1.2t and −3 + 8.4 = 5.4."
+            },
+            {
+              "option": "−1.2t + 11.4",
+              "text": "The sign in front belongs to the term: it is −3. 1.2t − 2.4t = −1.2t and −3 + 8.4 = 5.4."
+            }
+          ],
+          "right": "−1.2t + 5.4. 1.2t − 2.4t = −1.2t and −3 + 8.4 = 5.4."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Simplify 1/2 x − 7 − 1/8 x − 5.",
+          "answer": "3/8 x − 12",
+          "wrong": [
+            {
+              "option": "3/8 x − 2",
+              "text": "The sign in front belongs to the term: it is −5. 1/2 x − 1/8 x = 3/8 x and −7 − 5 = −12."
+            },
+            {
+              "option": "−11 5/8 x",
+              "text": "A term with a letter and a number are not like terms. 1/2 x − 1/8 x = 3/8 x and −7 − 5 = −12."
+            },
+            {
+              "option": "3/8 x + 2",
+              "text": "The sign in front belongs to the term: it is −7. 1/2 x − 1/8 x = 3/8 x and −7 − 5 = −12."
+            }
+          ],
+          "right": "3/8 x − 12. 1/2 x − 1/8 x = 3/8 x and −7 − 5 = −12."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "−10x − 3 + ___x + 6 = −3x + 3 is true for every x. What is the missing number?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "−7",
+              "text": "That is the way from −3x back to −10x. −10 + 7 = −3, so the missing term is 7x."
+            },
+            {
+              "option": "3",
+              "text": "That is the number without x. −10 + 7 = −3, so the missing term is 7x."
+            },
+            {
+              "option": "−3",
+              "text": "−3x is the result. −10x is there already. −10 + 7 = −3, so the missing term is 7x."
+            }
+          ],
+          "right": "7. −10 + 7 = −3, so the missing term is 7x."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Simplify −4.5t + 17 − 3.5t + 15 first. What is its value for t = −5?",
+          "answer": "72",
+          "wrong": [
+            {
+              "option": "−72",
+              "text": "The number is right, but its sign is wrong. It is −8t + 32. −8 × (−5) + 32 = 40 + 32 = 72."
+            },
+            {
+              "option": "73",
+              "text": "That is 1 too much. It is −8t + 32. −8 × (−5) + 32 = 40 + 32 = 72."
+            },
+            {
+              "option": "−8",
+              "text": "−8 × (−5) is 40. Look at the signs. It is −8t + 32. −8 × (−5) + 32 = 40 + 32 = 72."
+            }
+          ],
+          "right": "72. It is −8t + 32. −8 × (−5) + 32 = 40 + 32 = 72."
+        }
+      ]
+    }
+  ]
+}

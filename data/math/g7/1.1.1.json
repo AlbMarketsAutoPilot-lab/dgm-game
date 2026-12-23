@@ -1,0 +1,149 @@
+{
+  "id": "g7-1.1.1",
+  "number": "1.1.1",
+  "name": "Absolute value and opposite integers",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two sides, one distance",
+      "text": "Opposite integers are on different sides of 0 and equally far from it. Their distance from 0 is the absolute value: |x| is never negative. So |x| = x for 0 and for positive numbers, and |x| = −x for 0 and for negative ones. To find how far apart two numbers are, look at the signs. On different sides of 0, add the absolute values. On the same side, subtract them. All integers with an absolute value less than a number n lie between −n and n, and 0 is one of them."
+    },
+    {
+      "heading": "Example",
+      "text": "−700 and 700 are opposites. Both have the absolute value 700, and they are **1,400** apart. −700 and −650 are only 50 apart, on the same side of 0."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "k is an integer, and its opposite is −401. Find |k|.",
+          "answer": "401",
+          "wrong": [
+            {
+              "option": "−401",
+              "text": "An absolute value is never negative. k is 401, and it is as far from 0 as its opposite."
+            },
+            {
+              "option": "0",
+              "text": "Only 0 has the absolute value 0. k is 401, and it is as far from 0 as its opposite."
+            },
+            {
+              "option": "802",
+              "text": "Count the distance from 0, not from the opposite. k is 401, and it is as far from 0 as its opposite."
+            }
+          ],
+          "right": "401. k is 401, and it is as far from 0 as its opposite."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The distance between an integer and its opposite is 288 units. Which integers are they?",
+          "answer": "−144 and 144",
+          "wrong": [
+            {
+              "option": "−288 and 288",
+              "text": "These two are 576 units apart. 0 is in the middle, so each is 288 ÷ 2 = 144 from 0."
+            },
+            {
+              "option": "0 and 288",
+              "text": "They are 288 units apart, but 0 is only its own opposite. 0 is in the middle, so each is 288 ÷ 2 = 144 from 0."
+            },
+            {
+              "option": "−154 and 134",
+              "text": "They are 288 units apart, but they are not equally far from 0. 0 is in the middle, so each is 288 ÷ 2 = 144 from 0."
+            }
+          ],
+          "right": "−144 and 144. 0 is in the middle, so each is 288 ÷ 2 = 144 from 0."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "You know that |y| = −y. What must be true?",
+          "answer": "y is negative or 0",
+          "wrong": [
+            {
+              "option": "y is positive or 0",
+              "text": "If y is positive, then |y| is y, not −y. For a negative y, −y is positive and equal to |y|."
+            },
+            {
+              "option": "y is always 0",
+              "text": "0 fits, but negative integers fit, too. For a negative y, −y is positive and equal to |y|."
+            },
+            {
+              "option": "No integer y fits",
+              "text": "Try y = −5: |−5| = 5, and that is the opposite of −5. For a negative y, −y is positive and equal to |y|."
+            }
+          ],
+          "right": "y is negative or 0. For a negative y, −y is positive and equal to |y|."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "p = −78, and q is the opposite of p. What is |p| + |q|?",
+          "answer": "156",
+          "wrong": [
+            {
+              "option": "−156",
+              "text": "Absolute values are never negative. Both absolute values are 78, so the sum is 156."
+            },
+            {
+              "option": "78",
+              "text": "That is only one of the two absolute values. Both absolute values are 78, so the sum is 156."
+            },
+            {
+              "option": "157",
+              "text": "That is 1 too much. Both absolute values are 78, so the sum is 156."
+            }
+          ],
+          "right": "156. Both absolute values are 78, so the sum is 156."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many integers have an absolute value less than 30?",
+          "answer": "59",
+          "wrong": [
+            {
+              "option": "29",
+              "text": "The negative integers fit, too. The integers go from −29 to 29: 29 negative ones, 29 positive ones, and 0."
+            },
+            {
+              "option": "58",
+              "text": "0 fits, too. The integers go from −29 to 29: 29 negative ones, 29 positive ones, and 0."
+            },
+            {
+              "option": "57",
+              "text": "That is 2 too little. The integers go from −29 to 29: 29 negative ones, 29 positive ones, and 0."
+            }
+          ],
+          "right": "59. The integers go from −29 to 29: 29 negative ones, 29 positive ones, and 0."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Two integers have the absolute values 45 and 35. They are on different sides of 0. How many units are between them?",
+          "answer": "80",
+          "wrong": [
+            {
+              "option": "35",
+              "text": "That is only the distance of the second one from 0. 0 lies between them, so add: 45 + 35 = 80."
+            },
+            {
+              "option": "45",
+              "text": "That is only the distance of the first one from 0. 0 lies between them, so add: 45 + 35 = 80."
+            },
+            {
+              "option": "81",
+              "text": "That is 1 too much. 0 lies between them, so add: 45 + 35 = 80."
+            }
+          ],
+          "right": "80. 0 lies between them, so add: 45 + 35 = 80."
+        }
+      ]
+    }
+  ]
+}

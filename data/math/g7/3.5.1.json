@@ -1,0 +1,149 @@
+{
+  "id": "g7-3.5.1",
+  "number": "3.5.1",
+  "name": "Markups and sales",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Up and down in a store",
+      "text": "A store buys a thing for its cost and adds a markup, a percent of the cost. In a sale the price is marked down by a percent of the price, not of the cost. So work step by step: the cost, the price, the sale price. The profit is what is left above the cost, and it is compared with the cost. If a store knows what it wants to get in the sale, this is less than 100% of the regular price: divide by the decimal to find it."
+    },
+    {
+      "heading": "Example",
+      "text": "Cost $700, markup 60%: 1.6 × $700 = $1,120. On sale at 15% off: 0.85 × $1,120 = **$952**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A store buys a skateboard for $178 and marks it up by 150%. What is the selling price?",
+          "answer": "$445",
+          "wrong": [
+            {
+              "option": "$623",
+              "text": "The cost is added twice. The markup is 150% of $178 = 1.5 × $178 = $267. $178 + $267 = $445."
+            },
+            {
+              "option": "$446",
+              "text": "That is $1 too much. The markup is 150% of $178 = 1.5 × $178 = $267. $178 + $267 = $445."
+            },
+            {
+              "option": "$267",
+              "text": "That is only the markup. The markup is 150% of $178 = 1.5 × $178 = $267. $178 + $267 = $445."
+            }
+          ],
+          "right": "$445. The markup is 150% of $178 = 1.5 × $178 = $267. $178 + $267 = $445."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A radio with a price of $40 gets a markdown of 42%. How much is it now?",
+          "answer": "$23.20",
+          "wrong": [
+            {
+              "option": "$16.80",
+              "text": "That is only the markdown. You pay 100% − 42% = 58%. 58% of $40 = 0.58 × $40 = $23.20."
+            },
+            {
+              "option": "$18.20",
+              "text": "That is $5 too little. You pay 100% − 42% = 58%. 58% of $40 = 0.58 × $40 = $23.20."
+            },
+            {
+              "option": "$22.70",
+              "text": "That is $0.50 too little. You pay 100% − 42% = 58%. 58% of $40 = 0.58 × $40 = $23.20."
+            }
+          ],
+          "right": "$23.20. You pay 100% − 42% = 58%. 58% of $40 = 0.58 × $40 = $23.20."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A store buys a tent for $48 and marks it up by 60%. Later it is 10% off. What does a customer pay then?",
+          "answer": "$69.12",
+          "wrong": [
+            {
+              "option": "$66.80",
+              "text": "10% is not $10. Marked up: 160% of $48 = 1.6 × $48 = $76.80. On sale: 90% of $76.80 = 0.9 × $76.80 = $69.12."
+            },
+            {
+              "option": "$7.68",
+              "text": "That is only the discount. Marked up: 160% of $48 = 1.6 × $48 = $76.80. On sale: 90% of $76.80 = 0.9 × $76.80 = $69.12."
+            },
+            {
+              "option": "$43.20",
+              "text": "That leaves out the markup. Marked up: 160% of $48 = 1.6 × $48 = $76.80. On sale: 90% of $76.80 = 0.9 × $76.80 = $69.12."
+            }
+          ],
+          "right": "$69.12. Marked up: 160% of $48 = 1.6 × $48 = $76.80. On sale: 90% of $76.80 = 0.9 × $76.80 = $69.12."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A shop pays $46 for a backpack and sells it for $103.50. By what percent is it marked up?",
+          "answer": "125%",
+          "wrong": [
+            {
+              "option": "25%",
+              "text": "That is not the part that was added. The markup is $103.50 − $46 = $57.50. $57.50 ÷ $46 = 1.25 = 125%."
+            },
+            {
+              "option": "130%",
+              "text": "That is 5% too much. The markup is $103.50 − $46 = $57.50. $57.50 ÷ $46 = 1.25 = 125%."
+            },
+            {
+              "option": "225%",
+              "text": "That is the whole price in percent of the cost. The markup is $103.50 − $46 = $57.50. $57.50 ÷ $46 = 1.25 = 125%."
+            }
+          ],
+          "right": "125%. The markup is $103.50 − $46 = $57.50. $57.50 ÷ $46 = 1.25 = 125%."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A store marks a desk up by 125% and then sells it at 30% off. How great is the profit, in percent of the cost?",
+          "answer": "57.5%",
+          "wrong": [
+            {
+              "option": "157.5%",
+              "text": "That is the sale price in percent of the cost. Take a cost of $100. The price is $225, and 70% of $225 = 0.7 × $225 = $157.50. The profit is $57.50 for each $100, or 57.5%."
+            },
+            {
+              "option": "125%",
+              "text": "That leaves out the sale. Take a cost of $100. The price is $225, and 70% of $225 = 0.7 × $225 = $157.50. The profit is $57.50 for each $100, or 57.5%."
+            },
+            {
+              "option": "62.5%",
+              "text": "That is 5% too much. Take a cost of $100. The price is $225, and 70% of $225 = 0.7 × $225 = $157.50. The profit is $57.50 for each $100, or 57.5%."
+            }
+          ],
+          "right": "57.5%. Take a cost of $100. The price is $225, and 70% of $225 = 0.7 × $225 = $157.50. The profit is $57.50 for each $100, or 57.5%."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A store pays $128 for a backpack. In a sale at 25% off, it still wants to get 20% more than it paid. What price must the tag show before the sale?",
+          "answer": "$204.80",
+          "wrong": [
+            {
+              "option": "$153.60",
+              "text": "That is what the store wants to get in the sale. The sale price is 120% of $128 = 1.2 × $128 = $153.60. That is 75% of the regular price: $153.60 ÷ 0.75 = $204.80."
+            },
+            {
+              "option": "$185.60",
+              "text": "The two percents cannot be added. The sale price is 120% of $128 = 1.2 × $128 = $153.60. That is 75% of the regular price: $153.60 ÷ 0.75 = $204.80."
+            },
+            {
+              "option": "$209.80",
+              "text": "That is $5 too much. The sale price is 120% of $128 = 1.2 × $128 = $153.60. That is 75% of the regular price: $153.60 ÷ 0.75 = $204.80."
+            }
+          ],
+          "right": "$204.80. The sale price is 120% of $128 = 1.2 × $128 = $153.60. That is 75% of the regular price: $153.60 ÷ 0.75 = $204.80."
+        }
+      ]
+    }
+  ]
+}

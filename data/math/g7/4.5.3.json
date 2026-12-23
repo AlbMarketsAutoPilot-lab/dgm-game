@@ -1,0 +1,149 @@
+{
+  "id": "g7-4.5.3",
+  "number": "4.5.3",
+  "name": "Greatest common factor",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The greatest one they share",
+      "text": "The greatest common factor is the greatest number that goes into all the numbers. Write them as products of primes and take the primes they share. Or start with any common factor, divide, and go on until nothing is shared. For terms with letters, do the numbers first. Then take every letter that is in all the terms, as often as it is in the term that has it least. In stories about equal groups with nothing left over, it gives the greatest number of groups."
+    },
+    {
+      "heading": "Example",
+      "text": "390xy and 520x: 390 = 130 × 3 and 520 = 130 × 4, and both have x. It is **130x**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which is the greatest number that goes into both 364 and 252?",
+          "answer": "28",
+          "wrong": [
+            {
+              "option": "14",
+              "text": "14 is a common factor, but not the greatest one. 364 = 28 × 13 and 252 = 28 × 9, and 13 and 9 have no common factor but 1."
+            },
+            {
+              "option": "7",
+              "text": "7 is a common factor, but not the greatest one. 364 = 28 × 13 and 252 = 28 × 9, and 13 and 9 have no common factor but 1."
+            },
+            {
+              "option": "84",
+              "text": "84 does not go into 364. 364 = 28 × 13 and 252 = 28 × 9, and 13 and 9 have no common factor but 1."
+            }
+          ],
+          "right": "28. 364 = 28 × 13 and 252 = 28 × 9, and 13 and 9 have no common factor but 1."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the greatest number that goes into 168, 192, and 120.",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "12 is a common factor, but not the greatest one. 168 = 24 × 7, 192 = 24 × 8, and 120 = 24 × 5."
+            },
+            {
+              "option": "26",
+              "text": "26 does not go into 168. 168 = 24 × 7, 192 = 24 × 8, and 120 = 24 × 5."
+            },
+            {
+              "option": "72",
+              "text": "72 does not go into 168. 168 = 24 × 7, 192 = 24 × 8, and 120 = 24 × 5."
+            }
+          ],
+          "right": "24. 168 = 24 × 7, 192 = 24 × 8, and 120 = 24 × 5."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which term is the greatest common factor of 24a² and 32a?",
+          "answer": "8a",
+          "wrong": [
+            {
+              "option": "96a²",
+              "text": "That is a common multiple, not a common factor. The greatest common factor of 24 and 32 is 8, and both terms have a."
+            },
+            {
+              "option": "8",
+              "text": "Both terms have a letter in common too. The greatest common factor of 24 and 32 is 8, and both terms have a."
+            },
+            {
+              "option": "8a²",
+              "text": "A letter can be there only as often as in both terms. The greatest common factor of 24 and 32 is 8, and both terms have a."
+            }
+          ],
+          "right": "8a. The greatest common factor of 24 and 32 is 8, and both terms have a."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the greatest common factor of 112p³q and 80pq²?",
+          "answer": "16pq",
+          "wrong": [
+            {
+              "option": "16q",
+              "text": "Both terms have p too. The greatest common factor of 112 and 80 is 16, and both terms have pq."
+            },
+            {
+              "option": "16p³q²",
+              "text": "A letter can be there only as often as in both terms. The greatest common factor of 112 and 80 is 16, and both terms have pq."
+            },
+            {
+              "option": "16",
+              "text": "Both terms have a letter in common too. The greatest common factor of 112 and 80 is 16, and both terms have pq."
+            }
+          ],
+          "right": "16pq. The greatest common factor of 112 and 80 is 16, and both terms have pq."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The greatest common factor of 252 and n is 21. Which number can n be?",
+          "answer": "273",
+          "wrong": [
+            {
+              "option": "272",
+              "text": "The greatest common factor of 252 and 272 is 4. 252 = 21 × 12 and 273 = 21 × 13, and 12 and 13 have no common factor but 1."
+            },
+            {
+              "option": "336",
+              "text": "The greatest common factor of 252 and 336 is 84. 252 = 21 × 12 and 273 = 21 × 13, and 12 and 13 have no common factor but 1."
+            },
+            {
+              "option": "306",
+              "text": "The greatest common factor of 252 and 306 is 18. 252 = 21 × 12 and 273 = 21 × 13, and 12 and 13 have no common factor but 1."
+            }
+          ],
+          "right": "273. 252 = 21 × 12 and 273 = 21 × 13, and 12 and 13 have no common factor but 1."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A baker packs 240 apples, 48 nuts, and 216 cookies. Every box gets the same, nothing is left, and there are as many boxes as possible. How many apples are in one box?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "That is the number of nuts. The greatest common factor of 240, 48, and 216 is 24. 240 ÷ 24 = 10."
+            },
+            {
+              "option": "9",
+              "text": "That is the number of cookies. The greatest common factor of 240, 48, and 216 is 24. 240 ÷ 24 = 10."
+            },
+            {
+              "option": "8",
+              "text": "That is 2 too little. The greatest common factor of 240, 48, and 216 is 24. 240 ÷ 24 = 10."
+            }
+          ],
+          "right": "10. The greatest common factor of 240, 48, and 216 is 24. 240 ÷ 24 = 10."
+        }
+      ]
+    }
+  ]
+}

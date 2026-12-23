@@ -1,0 +1,293 @@
+{
+  "id": "g7-1.10.4",
+  "number": "1.10.4",
+  "name": "Multiply and divide positive rational numbers: word problems",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multiply or divide?",
+      "text": "If you know the amount for one and want it for several or for a part, multiply. If you know the amount for several or for a part and want it for one, divide. How many pieces fit is a division, too. The area of a rectangle is length times width. In longer stories, first find the amount for one, and then go on from there. Fractions of an hour or of a whole are numbers like all others: write them as decimals if that is easier."
+    },
+    {
+      "heading": "Example",
+      "text": "60,900 for 2 1/10 is 60,900 ÷ 2.1 = **29,000** for one. For 5, it is 5 × 29,000 = 145,000."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Kai buys 3/4 kilogram of cheese for $9.20 a kilogram. How much is that?",
+          "answer": "$6.90",
+          "wrong": [
+            {
+              "option": "$2.30",
+              "text": "That is the price of the other part. $9.20 × 0.75 = $6.90."
+            },
+            {
+              "option": "$5.90",
+              "text": "That is $1 too little. $9.20 × 0.75 = $6.90."
+            },
+            {
+              "option": "$4.90",
+              "text": "That is $2 too little. $9.20 × 0.75 = $6.90."
+            }
+          ],
+          "right": "$6.90. $9.20 × 0.75 = $6.90."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A ribbon of 26.25 meters is cut into pieces of 1 3/4 meters. How many pieces are there?",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "14",
+              "text": "14 pieces need only 24.5 meters. 26.25 ÷ 1.75 = 15."
+            },
+            {
+              "option": "45",
+              "text": "Divide by the length of a piece, do not multiply. 26.25 ÷ 1.75 = 15."
+            },
+            {
+              "option": "30",
+              "text": "That is twice as many. 26.25 ÷ 1.75 = 15."
+            }
+          ],
+          "right": "15. 26.25 ÷ 1.75 = 15."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A rectangular garden is 9 1/4 meters long and 6.2 meters wide. How many square meters is its area?",
+          "answer": "57.35",
+          "wrong": [
+            {
+              "option": "30.9",
+              "text": "That is the perimeter, not the area. 9.25 × 6.2 = 57.35."
+            },
+            {
+              "option": "57.36",
+              "text": "That is 0.01 too much. 9.25 × 6.2 = 57.35."
+            },
+            {
+              "option": "55.8",
+              "text": "The 1/4 was left out. 9.25 × 6.2 = 57.35."
+            }
+          ],
+          "right": "57.35. 9.25 × 6.2 = 57.35."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A cyclist needs 3/5 hour for 12 3/5 kilometers. How many kilometers does the cyclist ride in one hour at this speed?",
+          "answer": "21",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "That is the distance in 3/5 hour. 12 3/5 ÷ 3/5 = 21."
+            },
+            {
+              "option": "8",
+              "text": "Divide by the time, do not multiply by it. 12 3/5 ÷ 3/5 = 21."
+            },
+            {
+              "option": "42",
+              "text": "That is the distance in two hours. 12 3/5 ÷ 3/5 = 21."
+            }
+          ],
+          "right": "21. 12 3/5 ÷ 3/5 = 21."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "With 1 1/4 liters of paint you can paint 8.25 square meters. How many square meters can you paint with 10 liters?",
+          "answer": "66",
+          "wrong": [
+            {
+              "option": "17",
+              "text": "The two amounts grow by the same factor, not by the same number. 8.25 ÷ 1.25 = 6.6 for 1 liter, and 10 × 6.6 = 66."
+            },
+            {
+              "option": "59.4",
+              "text": "That is for 9 liters. 8.25 ÷ 1.25 = 6.6 for 1 liter, and 10 × 6.6 = 66."
+            },
+            {
+              "option": "82.5",
+              "text": "8.25 square meters are for 1 1/4 liters, not for 1. 8.25 ÷ 1.25 = 6.6 for 1 liter, and 10 × 6.6 = 66."
+            }
+          ],
+          "right": "66. 8.25 ÷ 1.25 = 6.6 for 1 liter, and 10 × 6.6 = 66."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A cook fills 35 glasses with 2/5 liter of juice each. The juice comes in cartons of 3.5 liters. How many cartons does the cook use up?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "3 of them hold only 10.5 liters. 35 × 2/5 = 14, and 14 ÷ 3 1/2 = 4."
+            },
+            {
+              "option": "2",
+              "text": "That is 2 too little. 35 × 2/5 = 14, and 14 ÷ 3 1/2 = 4."
+            },
+            {
+              "option": "14",
+              "text": "That is about the number of liters, not of containers. 35 × 2/5 = 14, and 14 ÷ 3 1/2 = 4."
+            }
+          ],
+          "right": "4. 35 × 2/5 = 14, and 14 ÷ 3 1/2 = 4."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Multiply or divide?",
+        "text": "If you know the amount for one and want it for several or for a part, multiply. If you know the amount for several or for a part and want it for one, divide. How many pieces fit is a division, too. The area of a rectangle is length times width. In longer stories, first find the amount for one, and then go on from there. Fractions of an hour or of a whole are numbers like all others: write them as decimals if that is easier."
+      },
+      {
+        "heading": "Example",
+        "text": "60,900 for 2 1/10 is 60,900 ÷ 2.1 = **29,000** for one. For 5, it is 5 × 29,000 = 145,000."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "One pound of nuts costs $4.80. What is the price of 1 3/4 pounds?",
+            "answer": "$8.40",
+            "wrong": [
+              {
+                "option": "$6.55",
+                "text": "Multiply the price by the weight, do not add. $4.80 × 1.75 = $8.40."
+              },
+              {
+                "option": "$9.60",
+                "text": "That is the price of 2 pounds. $4.80 × 1.75 = $8.40."
+              },
+              {
+                "option": "$9.40",
+                "text": "That is $1 too much. $4.80 × 1.75 = $8.40."
+              }
+            ],
+            "right": "$8.40. $4.80 × 1.75 = $8.40."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "How many pieces of 1 1/8 yards can you cut from a rope of 12.375 yards?",
+            "answer": "11",
+            "wrong": [
+              {
+                "option": "22",
+                "text": "That is twice as many. 12.375 ÷ 1.125 = 11."
+              },
+              {
+                "option": "12",
+                "text": "12 pieces need 13.5 yards. 12.375 ÷ 1.125 = 11."
+              },
+              {
+                "option": "13",
+                "text": "Divide by the length of a piece, do not multiply. 12.375 ÷ 1.125 = 11."
+              }
+            ],
+            "right": "11. 12.375 ÷ 1.125 = 11."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The floor of a room is a rectangle of 8 3/4 feet by 8.3 feet. What is its area in square feet?",
+            "answer": "72.625",
+            "wrong": [
+              {
+                "option": "66.4",
+                "text": "The 3/4 was left out. 8.75 × 8.3 = 72.625."
+              },
+              {
+                "option": "17.05",
+                "text": "Multiply the length by the width, do not add. 8.75 × 8.3 = 72.625."
+              },
+              {
+                "option": "67.15",
+                "text": "The 3/4 must be multiplied, too. 8.75 × 8.3 = 72.625."
+              }
+            ],
+            "right": "72.625. 8.75 × 8.3 = 72.625."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Sam rides 25 1/2 miles in 1 1/2 hours, always at the same speed. How many miles is that in one hour?",
+            "answer": "17",
+            "wrong": [
+              {
+                "option": "16",
+                "text": "That is 1 too little. 25 1/2 ÷ 1 1/2 = 17."
+              },
+              {
+                "option": "15",
+                "text": "That is 2 too little. 25 1/2 ÷ 1 1/2 = 17."
+              },
+              {
+                "option": "20",
+                "text": "Check the division again. 25 1/2 ÷ 1 1/2 = 17."
+              }
+            ],
+            "right": "17. 25 1/2 ÷ 1 1/2 = 17."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "2 1/4 gallons of paint cover 735.75 square feet. How many square feet do 13 gallons cover?",
+            "answer": "4,251",
+            "wrong": [
+              {
+                "option": "746.5",
+                "text": "The two amounts grow by the same factor, not by the same number. 735.75 ÷ 2.25 = 327 for 1 gallon, and 13 × 327 = 4,251."
+              },
+              {
+                "option": "3,924",
+                "text": "That is for 12 gallons. 735.75 ÷ 2.25 = 327 for 1 gallon, and 13 × 327 = 4,251."
+              },
+              {
+                "option": "327",
+                "text": "That is for 1 gallon only. 735.75 ÷ 2.25 = 327 for 1 gallon, and 13 × 327 = 4,251."
+              }
+            ],
+            "right": "4,251. 735.75 ÷ 2.25 = 327 for 1 gallon, and 13 × 327 = 4,251."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A cook fills 16 glasses with 5/8 gallon of juice each. The juice comes in cartons of 2.5 gallons. How many cartons does the cook use up?",
+            "answer": "4",
+            "wrong": [
+              {
+                "option": "10",
+                "text": "That is about the number of gallons, not of containers. 16 × 5/8 = 10, and 10 ÷ 2 1/2 = 4."
+              },
+              {
+                "option": "6",
+                "text": "Each one holds 5/8 gallon, not 1 gallon. 16 × 5/8 = 10, and 10 ÷ 2 1/2 = 4."
+              },
+              {
+                "option": "5",
+                "text": "5 of them hold 12.5 gallons, and that is more than needed. 16 × 5/8 = 10, and 10 ÷ 2 1/2 = 4."
+              }
+            ],
+            "right": "4. 16 × 5/8 = 10, and 10 ÷ 2 1/2 = 4."
+          }
+        ]
+      }
+    ]
+  }
+}

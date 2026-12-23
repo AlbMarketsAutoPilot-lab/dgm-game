@@ -1,0 +1,174 @@
+{
+  "id": "g7-7.3.2",
+  "number": "7.3.2",
+  "name": "Make predictions using experimental probability",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "From the past to the next tries",
+      "text": "Often you cannot work out a probability by thinking: how many seeds grow, or how many buses are late? Then use what happened before. Divide how often it happened by the number of all tries. That is the experimental probability. Multiply it by the number of the next tries to predict what will happen. For things that do not happen, subtract. The other way around, find one equal part first. The prediction is an estimate, and it is better if it comes from many tries."
+    },
+    {
+      "heading": "Example",
+      "text": "11 of 70 trains are late. Of 70,000 trains, expect 11/70 × 70,000 = **11,000** late ones."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Of 80 visitors, 21 buy a snack. How many of the next 720 do you expect to buy a snack?",
+          "answer": "189",
+          "wrong": [
+            {
+              "option": "179",
+              "text": "That is 10 too little. The experimental probability is 21/80. 21/80 × 720 = 189."
+            },
+            {
+              "option": "531",
+              "text": "That is how many will not buy a snack. The experimental probability is 21/80. 21/80 × 720 = 189."
+            },
+            {
+              "option": "210",
+              "text": "720 is not 10 times 80. The experimental probability is 21/80. 21/80 × 720 = 189."
+            }
+          ],
+          "right": "189. The experimental probability is 21/80. 21/80 × 720 = 189."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many times will blue come in 540 more spins?",
+          "answer": "162",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "That is for 60 spins. All spins: 60. Blue: 18/60 = 3/10, and 3/10 × 540 = 162."
+            },
+            {
+              "option": "108",
+              "text": "That is for yellow. All spins: 60. Blue: 18/60 = 3/10, and 3/10 × 540 = 162."
+            },
+            {
+              "option": "135",
+              "text": "The 4 colors did not come equally often. Use the results. All spins: 60. Blue: 18/60 = 3/10, and 3/10 × 540 = 162."
+            }
+          ],
+          "right": "162. All spins: 60. Blue: 18/60 = 3/10, and 3/10 × 540 = 162.",
+          "pic": {
+            "kind": "freq",
+            "head": [
+              "Color",
+              "Spins"
+            ],
+            "rows": [
+              [
+                "Green",
+                25
+              ],
+              [
+                "Yellow",
+                12
+              ],
+              [
+                "Red",
+                5
+              ],
+              [
+                "Blue",
+                18
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Of 63 paper cups, 18 land on the side. After how many paper cups do you expect that about 30 land on the side?",
+          "answer": "105",
+          "wrong": [
+            {
+              "option": "42",
+              "text": "Of 42 paper cups, about 12 land on the side. The experimental probability is 18/63 = 2/7. 30 is 2 of 7 equal parts: 30 ÷ 2 = 15, and 15 × 7 = 105."
+            },
+            {
+              "option": "75",
+              "text": "Those are the paper cups that do not land on the side. The experimental probability is 18/63 = 2/7. 30 is 2 of 7 equal parts: 30 ÷ 2 = 15, and 15 × 7 = 105."
+            },
+            {
+              "option": "168",
+              "text": "Of 168 paper cups, about 48 land on the side. The experimental probability is 18/63 = 2/7. 30 is 2 of 7 equal parts: 30 ÷ 2 = 15, and 15 × 7 = 105."
+            }
+          ],
+          "right": "105. The experimental probability is 18/63 = 2/7. 30 is 2 of 7 equal parts: 30 ÷ 2 = 15, and 15 × 7 = 105."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "In a test of 80 light bulbs, 11 are broken. About how many of 10,000 light bulbs work?",
+          "answer": "8,625",
+          "wrong": [
+            {
+              "option": "69",
+              "text": "That is for the test only. In the test, 11/80 are broken, and 11/80 × 10,000 = 1,375. 10,000 − 1,375 = 8,625."
+            },
+            {
+              "option": "1,375",
+              "text": "That is how many are broken. In the test, 11/80 are broken, and 11/80 × 10,000 = 1,375. 10,000 − 1,375 = 8,625."
+            },
+            {
+              "option": "9,989",
+              "text": "That subtracts only the 11 from the test. In the test, 11/80 are broken, and 11/80 × 10,000 = 1,375. 10,000 − 1,375 = 8,625."
+            }
+          ],
+          "right": "8,625. In the test, 11/80 are broken, and 11/80 × 10,000 = 1,375. 10,000 − 1,375 = 8,625."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "One of 4 equal parts of a spinner is green. In 48 spins, green came 16 times. Now predict 240 spins both ways. By how much is the prediction from the experiment greater than from the theory?",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "140",
+              "text": "That adds the two predictions. Subtract them. Experiment: 16/48 × 240 = 80. Theory: 1/4 × 240 = 60. 80 − 60 = 20."
+            },
+            {
+              "option": "60",
+              "text": "That is the prediction from the theory. Experiment: 16/48 × 240 = 80. Theory: 1/4 × 240 = 60. 80 − 60 = 20."
+            },
+            {
+              "option": "32",
+              "text": "Find both predictions first, then subtract. Experiment: 16/48 × 240 = 80. Theory: 1/4 × 240 = 60. 80 − 60 = 20."
+            }
+          ],
+          "right": "20. Experiment: 16/48 × 240 = 80. Theory: 1/4 × 240 = 60. 80 − 60 = 20."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Of 50 visitors, 22 buy a guided tour for $9, and the others buy a normal ticket for $5. How much money do you expect from the next 200 visitors?",
+          "answer": "$1,352",
+          "wrong": [
+            {
+              "option": "$560",
+              "text": "The visitors who buy a guided tour are missing. 22/50 × 200 = 88 buy a guided tour, and 200 − 88 = 112 do not. 88 × 9 + 112 × 5 = 1,352."
+            },
+            {
+              "option": "$1,000",
+              "text": "Not all of them buy a normal ticket. 22/50 × 200 = 88 buy a guided tour, and 200 − 88 = 112 do not. 88 × 9 + 112 × 5 = 1,352."
+            },
+            {
+              "option": "$792",
+              "text": "The visitors who buy a normal ticket are missing. 22/50 × 200 = 88 buy a guided tour, and 200 − 88 = 112 do not. 88 × 9 + 112 × 5 = 1,352."
+            }
+          ],
+          "right": "$1,352. 22/50 × 200 = 88 buy a guided tour, and 200 − 88 = 112 do not. 88 × 9 + 112 × 5 = 1,352."
+        }
+      ]
+    }
+  ]
+}

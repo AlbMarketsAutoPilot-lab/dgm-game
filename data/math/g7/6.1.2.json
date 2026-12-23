@@ -1,0 +1,149 @@
+{
+  "id": "g7-6.1.2",
+  "number": "6.1.2",
+  "name": "Identify representative, random, and biased samples",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "A fair picture",
+      "text": "A sample is representative if it looks like a small picture of the population: each group has the same part in it. The best way to get one is chance. In a random sample, everyone in the population has the same chance to be picked, by a computer or from a box with all names. A sample is biased if some have a better chance than others: only friends, only one place, only people who want to answer. A biased sample leads to one side, and it does not help to make it larger."
+    },
+    {
+      "heading": "Example",
+      "text": "If 900 of 1,500 people are adults, that is 60%. So a representative sample of 250 people has **150** adults."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Tao wants to know which sport the students of a school like best. Which sample is random?",
+          "answer": "Let a computer pick 90 of all the students by chance",
+          "wrong": [
+            {
+              "option": "Ask 90 students on the school bus",
+              "text": "They all come by bus, so this sample is biased. Everyone and everything in the population has the same chance."
+            },
+            {
+              "option": "Ask 90 students at soccer practice",
+              "text": "They all play soccer, so this sample is biased. Everyone and everything in the population has the same chance."
+            },
+            {
+              "option": "Ask 90 students of the youngest grade",
+              "text": "The older students are left out, so this sample is biased. Everyone and everything in the population has the same chance."
+            }
+          ],
+          "right": "Let a computer pick 90 of all the students by chance. Everyone and everything in the population has the same chance."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Ana wants to know which sport the students of a school like best. The plan: “Ask 80 students at soccer practice.” What is wrong with this sample?",
+          "answer": "They all play soccer",
+          "wrong": [
+            {
+              "option": "The older students are left out",
+              "text": "That would be the problem of another plan. So a part of the population has no chance to be in the sample."
+            },
+            {
+              "option": "They all come by bus",
+              "text": "That would be the problem of another plan. So a part of the population has no chance to be in the sample."
+            },
+            {
+              "option": "They all like to ski",
+              "text": "That would be the problem of another plan. So a part of the population has no chance to be in the sample."
+            }
+          ],
+          "right": "They all play soccer. So a part of the population has no chance to be in the sample."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A club has 240 children, 300 teenagers, and 420 adults. A representative sample has 96 members. How many members in the sample should be children?",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "42",
+              "text": "That is the number of adults. 240 of 960 is 25%, and 25% of 96 is 24."
+            },
+            {
+              "option": "48",
+              "text": "That is twice too much. 240 of 960 is 25%, and 25% of 96 is 24."
+            },
+            {
+              "option": "30",
+              "text": "That is the number of teenagers. 240 of 960 is 25%, and 25% of 96 is 24."
+            }
+          ],
+          "right": "24. 240 of 960 is 25%, and 25% of 96 is 24."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "35% of the visitors of a museum are tourists, and the others are locals. Which sample of 40 fits this population best?",
+          "answer": "14 tourists and 26 locals",
+          "wrong": [
+            {
+              "option": "35 tourists and 5 locals",
+              "text": "35% does not mean 35 of 40. 35% of 40 is 14, and 40 − 14 = 26."
+            },
+            {
+              "option": "26 tourists and 14 locals",
+              "text": "That mixes up the tourists and the locals. 35% of 40 is 14, and 40 − 14 = 26."
+            },
+            {
+              "option": "18 tourists and 22 locals",
+              "text": "That would be 45% tourists. 35% of 40 is 14, and 40 − 14 = 26."
+            }
+          ],
+          "right": "14 tourists and 26 locals. 35% of 40 is 14, and 40 − 14 = 26."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "To estimate how many hours the people of a town drive in a week, Ana asks people at a bus stop. What do you expect of this estimate?",
+          "answer": "Probably too low",
+          "wrong": [
+            {
+              "option": "Probably about right",
+              "text": "This sample is biased. People who take the bus drive less."
+            },
+            {
+              "option": "Probably too high",
+              "text": "This sample pulls the result to the other side. People who take the bus drive less."
+            },
+            {
+              "option": "Exactly right for sure",
+              "text": "No sample gives the exact result for sure. People who take the bus drive less."
+            }
+          ],
+          "right": "Probably too low. People who take the bus drive less."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao wants to know if the people of a town want a new library. The plan: “Ask 80 people at a playground.” Which change makes the sample representative?",
+          "answer": "Let a computer pick 80 of all the people by chance",
+          "wrong": [
+            {
+              "option": "Ask 400 people at a playground",
+              "text": "Most of them have small children. A larger sample does not change that. Chance picks from the whole population, so the sample is not biased."
+            },
+            {
+              "option": "Ask 80 people in one street",
+              "text": "They all live close together, so this sample is biased, too. Chance picks from the whole population, so the sample is not biased."
+            },
+            {
+              "option": "Read 80 emails that people send",
+              "text": "Only people who care a lot write, so this sample is biased, too. Chance picks from the whole population, so the sample is not biased."
+            }
+          ],
+          "right": "Let a computer pick 80 of all the people by chance. Chance picks from the whole population, so the sample is not biased."
+        }
+      ]
+    }
+  ]
+}

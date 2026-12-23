@@ -1,0 +1,149 @@
+{
+  "id": "g7-4.6.1",
+  "number": "4.6.1",
+  "name": "Add linear expressions",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Add whole expressions",
+      "text": "With a plus sign in front, you can leave out the parentheses: no sign changes. Then put like terms together: terms with the same letter, and numbers without a letter. Keep the sign in front of each term. Decimals and fractions as coefficients are added as usual. For the perimeter of a shape, add all its sides. If one of the expressions is missing, ask for each kind of term: how do I get from the first number to the result?"
+    },
+    {
+      "heading": "Example",
+      "text": "(40x − 90) + (−65x + 30): 40 − 65 = −25 and −90 + 30 = −60. The sum is **−25x − 60**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Add: (−11p + 10) + (−5p + 10). Which sum do you get?",
+          "answer": "−16p + 20",
+          "wrong": [
+            {
+              "option": "−6p + 20",
+              "text": "The sign in front belongs to the term: it is −5p. −11p − 5p = −16p and 10 + 10 = 20."
+            },
+            {
+              "option": "−16p",
+              "text": "10 is added, not subtracted. −11p − 5p = −16p and 10 + 10 = 20."
+            },
+            {
+              "option": "4p",
+              "text": "A term with a letter and a number are not like terms. −11p − 5p = −16p and 10 + 10 = 20."
+            }
+          ],
+          "right": "−16p + 20. −11p − 5p = −16p and 10 + 10 = 20."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Add: (8x + 4y) + (−2x − 7y). Which sum do you get?",
+          "answer": "6x − 3y",
+          "wrong": [
+            {
+              "option": "6x + 11y",
+              "text": "The sign in front belongs to the term: it is −7y. 8x − 2x = 6x and 4y − 7y = −3y."
+            },
+            {
+              "option": "6x − 11y",
+              "text": "4y is added, not subtracted. 8x − 2x = 6x and 4y − 7y = −3y."
+            },
+            {
+              "option": "10x − 3y",
+              "text": "The sign in front belongs to the term: it is −2x. 8x − 2x = 6x and 4y − 7y = −3y."
+            }
+          ],
+          "right": "6x − 3y. 8x − 2x = 6x and 4y − 7y = −3y."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Add: (−2.1a − 5.8) + (−7.4a − 9). Which sum do you get?",
+          "answer": "−9.5a − 14.8",
+          "wrong": [
+            {
+              "option": "−9.5a + 3.2",
+              "text": "The sign in front belongs to the term: it is −9. −2.1a − 7.4a = −9.5a and −5.8 − 9 = −14.8."
+            },
+            {
+              "option": "−24.3a",
+              "text": "A term with a letter and a number are not like terms. −2.1a − 7.4a = −9.5a and −5.8 − 9 = −14.8."
+            },
+            {
+              "option": "−5.3a − 14.8",
+              "text": "The sign in front belongs to the term: it is −2.1a. −2.1a − 7.4a = −9.5a and −5.8 − 9 = −14.8."
+            }
+          ],
+          "right": "−9.5a − 14.8. −2.1a − 7.4a = −9.5a and −5.8 − 9 = −14.8."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Add: (−1/2 k − 6) + (−3/4 k + 12). Which sum do you get?",
+          "answer": "−1 1/4 k + 6",
+          "wrong": [
+            {
+              "option": "4 3/4 k",
+              "text": "A term with a letter and a number are not like terms. −1/2 k − 3/4 k = −1 1/4 k and −6 + 12 = 6."
+            },
+            {
+              "option": "1/4 k + 6",
+              "text": "The sign in front belongs to the term: it is −3/4 k. −1/2 k − 3/4 k = −1 1/4 k and −6 + 12 = 6."
+            },
+            {
+              "option": "−1/4 k + 6",
+              "text": "The sign in front belongs to the term: it is −1/2 k. −1/2 k − 3/4 k = −1 1/4 k and −6 + 12 = 6."
+            }
+          ],
+          "right": "−1 1/4 k + 6. −1/2 k − 3/4 k = −1 1/4 k and −6 + 12 = 6."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A triangle has the sides 5k − 10, 6k + 3, and 2k + 8. Which expression is the distance around it?",
+          "answer": "13k + 1",
+          "wrong": [
+            {
+              "option": "k + 1",
+              "text": "6k is added, not subtracted. Add the three sides: 5k + 6k + 2k = 13k and −10 + 3 + 8 = 1."
+            },
+            {
+              "option": "13k − 15",
+              "text": "8 is added, not subtracted. Add the three sides: 5k + 6k + 2k = 13k and −10 + 3 + 8 = 1."
+            },
+            {
+              "option": "13k + 21",
+              "text": "The sign in front belongs to the term: it is −10. Add the three sides: 5k + 6k + 2k = 13k and −10 + 3 + 8 = 1."
+            }
+          ],
+          "right": "13k + 1. Add the three sides: 5k + 6k + 2k = 13k and −10 + 3 + 8 = 1."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which expression must be added to −4t − 11 to get 3t − 23?",
+          "answer": "7t − 12",
+          "wrong": [
+            {
+              "option": "−t − 12",
+              "text": "The term with t has to go from −4t to 3t. Check: −4t + 7t = 3t and −11 − 12 = −23."
+            },
+            {
+              "option": "−7t + 12",
+              "text": "That goes the wrong way, from 3t − 23 to −4t − 11. Check: −4t + 7t = 3t and −11 − 12 = −23."
+            },
+            {
+              "option": "7t − 34",
+              "text": "The number has to go from −11 to −23. Check: −4t + 7t = 3t and −11 − 12 = −23."
+            }
+          ],
+          "right": "7t − 12. Check: −4t + 7t = 3t and −11 − 12 = −23."
+        }
+      ]
+    }
+  ]
+}

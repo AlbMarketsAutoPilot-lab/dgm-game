@@ -1,0 +1,172 @@
+{
+  "id": "g7-7.1.1",
+  "number": "7.1.1",
+  "name": "Understanding probability",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "A number from 0 to 1",
+      "text": "Probability tells how likely something is. It is a number from 0 to 1, written as a fraction, a decimal or a percent. 0 means impossible, 1 or 100% means certain, and one half means as likely as not. The nearer to 1, the more likely. To compare probabilities, write all of them in the same form. Something happens or it does not, so these two probabilities add to 1. If you count things, divide the number of good ones by the number of all. When you add or take away some, both numbers can change."
+    },
+    {
+      "heading": "Example",
+      "text": "13 of 65 lamps are red. The probability of red is 13/65 = 1/5, so the probability of another color is **4/5**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The probability that a bus is full is 87/100. How likely is it?",
+          "answer": "Likely",
+          "wrong": [
+            {
+              "option": "Unlikely",
+              "text": "Unlikely fits a probability near 0, but not 0 itself. 87/100 is near 1."
+            },
+            {
+              "option": "Impossible",
+              "text": "Impossible fits only a probability of 0. 87/100 is near 1."
+            },
+            {
+              "option": "Certain",
+              "text": "Certain fits only a probability of 1. 87/100 is near 1."
+            }
+          ],
+          "right": "Likely. 87/100 is near 1."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number cannot be a probability?",
+          "answer": "170%",
+          "wrong": [
+            {
+              "option": "0%",
+              "text": "0% is a probability: it is not less than 0 and not greater than 1. A probability is never greater than 1, and 1 is 100%."
+            },
+            {
+              "option": "25%",
+              "text": "25% is a probability: it is not less than 0 and not greater than 1. A probability is never greater than 1, and 1 is 100%."
+            },
+            {
+              "option": "0",
+              "text": "0 is a probability: it is not less than 0 and not greater than 1. A probability is never greater than 1, and 1 is 100%."
+            }
+          ],
+          "right": "170%. A probability is never greater than 1, and 1 is 100%."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Four teams have these probabilities to win. Which team is the least likely to win?",
+          "answer": "Team C: 9/25",
+          "wrong": [
+            {
+              "option": "Team B: 0.48",
+              "text": "As a decimal, that is 0.48, and 0.36 is less. Write all of them as decimals: 0.36 is the least."
+            },
+            {
+              "option": "Team A: 44%",
+              "text": "As a decimal, that is 0.44, and 0.36 is less. Write all of them as decimals: 0.36 is the least."
+            },
+            {
+              "option": "Team D: 52%",
+              "text": "As a decimal, that is 0.52, and 0.36 is less. Write all of them as decimals: 0.36 is the least."
+            }
+          ],
+          "right": "Team C: 9/25. Write all of them as decimals: 0.36 is the least."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "36 of 40 doors have a prize. Which point shows this?",
+          "answer": "Point D",
+          "wrong": [
+            {
+              "option": "Point C",
+              "text": "This point stands at 2/5. 36/40 = 9/10, and the line has 10 equal parts from 0 to 1."
+            },
+            {
+              "option": "Point B",
+              "text": "This point stands at 3/10. 36/40 = 9/10, and the line has 10 equal parts from 0 to 1."
+            },
+            {
+              "option": "Point A",
+              "text": "That is the probability that it does not happen. 36/40 = 9/10, and the line has 10 equal parts from 0 to 1."
+            }
+          ],
+          "right": "Point D. 36/40 = 9/10, and the line has 10 equal parts from 0 to 1.",
+          "pic": {
+            "kind": "fline",
+            "n": 10,
+            "to": 1,
+            "pts": [
+              [
+                1,
+                "A"
+              ],
+              [
+                3,
+                "B"
+              ],
+              [
+                4,
+                "C"
+              ],
+              [
+                9,
+                "D"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The probability that it snows tonight is 0.23. What is the probability that this does not happen?",
+          "answer": "0.77",
+          "wrong": [
+            {
+              "option": "0.67",
+              "text": "Subtract again: 0.67 and 0.23 are 0.9, not 1. The two probabilities add to 1: 1 − 0.23 = 0.77."
+            },
+            {
+              "option": "0.78",
+              "text": "Subtract again: 0.78 and 0.23 are 1.01, not 1. The two probabilities add to 1: 1 − 0.23 = 0.77."
+            },
+            {
+              "option": "0.87",
+              "text": "Subtract again: 0.87 and 0.23 are 1.1, not 1. The two probabilities add to 1: 1 − 0.23 = 0.77."
+            }
+          ],
+          "right": "0.77. The two probabilities add to 1: 1 − 0.23 = 0.77."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A bag has 3 blue and 27 yellow marbles. You add blue marbles until blue and yellow are equally likely. How many do you add?",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "Half of all marbles is not the number to add. As likely means the same number: 27 − 3 = 24."
+            },
+            {
+              "option": "12",
+              "text": "Then there are 15 blue and still 27 yellow marbles. As likely means the same number: 27 − 3 = 24."
+            },
+            {
+              "option": "3",
+              "text": "That would make 6 blue marbles, not 27. As likely means the same number: 27 − 3 = 24."
+            }
+          ],
+          "right": "24. As likely means the same number: 27 − 3 = 24."
+        }
+      ]
+    }
+  ]
+}

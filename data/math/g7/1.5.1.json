@@ -1,0 +1,185 @@
+{
+  "id": "g7-1.5.1",
+  "number": "1.5.1",
+  "name": "Distance between rational numbers on a number line",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The distance is a difference",
+      "text": "The distance between two numbers is the absolute value of their difference: |a − b|. It does not matter which number comes first. If 0 lies between the numbers, you can add their distances from 0; on the same side of 0, subtract them. Two numbers have the same distance from a point, one on the left and one on the right. To go a part of the way, find the whole distance, divide it, and count from the start."
+    },
+    {
+      "heading": "Example",
+      "text": "From −20.6 to 10.3 it is |−20.6 − 10.3| = **30.9**. One third of the way is 10.3, so you reach −20.6 + 10.3 = −10.3."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How far apart are points A and B?",
+          "answer": "3/5",
+          "wrong": [
+            {
+              "option": "2/5",
+              "text": "That is only the distance of one point from 0. Each mark is 1/5, and there are 3 spaces between them."
+            },
+            {
+              "option": "4/5",
+              "text": "Count the spaces, not the marks. Each mark is 1/5, and there are 3 spaces between them."
+            },
+            {
+              "option": "1",
+              "text": "That is 2/5 too much. Each mark is 1/5, and there are 3 spaces between them."
+            }
+          ],
+          "right": "3/5. Each mark is 1/5, and there are 3 spaces between them.",
+          "pic": {
+            "kind": "iline",
+            "lo": -10,
+            "hi": 10,
+            "st": 1,
+            "lab": 5,
+            "den": 5,
+            "pts": [
+              [
+                -2,
+                "B"
+              ],
+              [
+                1,
+                "A"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the distance between −1.9 and 2.46?",
+          "answer": "4.36",
+          "wrong": [
+            {
+              "option": "0.56",
+              "text": "They are on different sides of 0, so add the distances from 0. 0 lies between them: 1.9 + 2.46 = 4.36."
+            },
+            {
+              "option": "4.26",
+              "text": "Check the tenths again. 0 lies between them: 1.9 + 2.46 = 4.36."
+            },
+            {
+              "option": "1.9",
+              "text": "That is only the distance of one number from 0. 0 lies between them: 1.9 + 2.46 = 4.36."
+            }
+          ],
+          "right": "4.36. 0 lies between them: 1.9 + 2.46 = 4.36."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which expression gives the distance between −3 5/6 and 1/2?",
+          "answer": "|−3 5/6 − 1/2|",
+          "wrong": [
+            {
+              "option": "|−3 5/6 + 1/2|",
+              "text": "The distance comes from the difference, not from the sum. Subtract the numbers in any order, and take the absolute value: 4 1/3."
+            },
+            {
+              "option": "|3 5/6 − 1/2|",
+              "text": "The first number is −3 5/6, not 3 5/6. Subtract the numbers in any order, and take the absolute value: 4 1/3."
+            },
+            {
+              "option": "|−3 5/6| − |1/2|",
+              "text": "They are on different sides of 0, so this is not the way from one to the other. Subtract the numbers in any order, and take the absolute value: 4 1/3."
+            }
+          ],
+          "right": "|−3 5/6 − 1/2|. Subtract the numbers in any order, and take the absolute value: 4 1/3."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A point is 3.3 units from 4.84 on the number line. At which two numbers can it be?",
+          "answer": "1.54 and 8.14",
+          "wrong": [
+            {
+              "option": "−3.3 and 3.3",
+              "text": "These are 3.3 units from 0. Go 3.3 to the left and to the right: 4.84 − 3.3 = 1.54, and 4.84 + 3.3 = 8.14."
+            },
+            {
+              "option": "−8.14 and −1.54",
+              "text": "These are 3.3 units from −4.84. Go 3.3 to the left and to the right: 4.84 − 3.3 = 1.54, and 4.84 + 3.3 = 8.14."
+            },
+            {
+              "option": "−8.14 and 8.14",
+              "text": "Only 8.14 is 3.3 units from 4.84. Go 3.3 to the left and to the right: 4.84 − 3.3 = 1.54, and 4.84 + 3.3 = 8.14."
+            }
+          ],
+          "right": "1.54 and 8.14. Go 3.3 to the left and to the right: 4.84 − 3.3 = 1.54, and 4.84 + 3.3 = 8.14."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "C is as far from B as A is. C is not A. Which number is C?",
+          "answer": "3 1/3",
+          "wrong": [
+            {
+              "option": "−3 1/3",
+              "text": "The number is right, but its sign is wrong. From A to B it is 2. Go the same distance on from 1 1/3."
+            },
+            {
+              "option": "2",
+              "text": "That is the distance from A to B. Go on from B. From A to B it is 2. Go the same distance on from 1 1/3."
+            },
+            {
+              "option": "2/3",
+              "text": "Do not add the two numbers: go on from B. From A to B it is 2. Go the same distance on from 1 1/3."
+            }
+          ],
+          "right": "3 1/3. From A to B it is 2. Go the same distance on from 1 1/3.",
+          "pic": {
+            "kind": "iline",
+            "lo": -6,
+            "hi": 6,
+            "st": 1,
+            "lab": 3,
+            "den": 3,
+            "pts": [
+              [
+                -2,
+                "A"
+              ],
+              [
+                4,
+                "B"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A is at −1.9, and B is at 4.5. Point P is one fourth of the way from A to B. Which number is at P?",
+          "answer": "−0.3",
+          "wrong": [
+            {
+              "option": "0.3",
+              "text": "The number is right, but its sign is wrong. The distance is 6.4, and one fourth of it is 1.6. −1.9 + 1.6 = −0.3."
+            },
+            {
+              "option": "2.9",
+              "text": "That is counted from the other end. The distance is 6.4, and one fourth of it is 1.6. −1.9 + 1.6 = −0.3."
+            },
+            {
+              "option": "1.6",
+              "text": "That is one fourth of the distance. Count it from −1.9. The distance is 6.4, and one fourth of it is 1.6. −1.9 + 1.6 = −0.3."
+            }
+          ],
+          "right": "−0.3. The distance is 6.4, and one fourth of it is 1.6. −1.9 + 1.6 = −0.3."
+        }
+      ]
+    }
+  ]
+}

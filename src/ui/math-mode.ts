@@ -69,7 +69,7 @@ export interface Talker {
   quiet?(): void;
 }
 
-/** The ages offered (owner, 29 Nov 2026): 5 = Kindergarten … 13 = Grade 8; 14 and older start like grown-ups. */
+/** The ages offered (owner, 29 Nov 2026): 5 = Kindergarten … 13 = Grade 8; 14 and older: Grade 8 and Algebra 1. */
 export const OLDER = 14;
 
 const guideName = (): string => DESTINATIONS["lantern-festival"].guide?.name ?? "";

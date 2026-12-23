@@ -1,0 +1,149 @@
+{
+  "id": "g7-5.3.3",
+  "number": "5.3.3",
+  "name": "Solve two-step equations: word problems",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Write it, solve it, check it",
+      "text": "Give the unknown number a letter and write the story as an equation. Amounts that repeat are multiplied, amounts that count once are added or subtracted. If each of several people has the same two parts, use parentheses. Solve the equation in two steps. Then read the question again: it may ask for another number, such as the length and not the width. Put your answer into the story and check whether everything fits."
+    },
+    {
+      "heading": "Example",
+      "text": "Mia pays $45 once and $30 per lesson, $345 in all: 30n + 45 = 345, so 30n = 300 and **n = 10**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Lea buys 4 tickets for the same price and a poster for $6, and pays $86 in all. What does one ticket cost?",
+          "answer": "$20",
+          "wrong": [
+            {
+              "option": "$320",
+              "text": "Divide by 4, do not multiply. 4t + 6 = 86. Subtract 6 from both sides: 4t = 80. Then divide by 4: t = 20."
+            },
+            {
+              "option": "$76",
+              "text": "4t means 4 times t, so subtracting 4 does not help. 4t + 6 = 86. Subtract 6 from both sides: 4t = 80. Then divide by 4: t = 20."
+            },
+            {
+              "option": "$23",
+              "text": "The first step is to subtract 6 from both sides. 4t + 6 = 86. Subtract 6 from both sides: 4t = 80. Then divide by 4: t = 20."
+            }
+          ],
+          "right": "$20. 4t + 6 = 86. Subtract 6 from both sides: 4t = 80. Then divide by 4: t = 20."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Mei has $63 and buys 9 notebooks for the same price. Then $18 are left. What does one notebook cost?",
+          "answer": "$5",
+          "wrong": [
+            {
+              "option": "$4",
+              "text": "That is $1 too little. 63 − 9c = 18. Subtract 63 from both sides: −9c = −45. Then divide by −9: c = 5."
+            },
+            {
+              "option": "$405",
+              "text": "Divide by −9, do not multiply. 63 − 9c = 18. Subtract 63 from both sides: −9c = −45. Then divide by −9: c = 5."
+            },
+            {
+              "option": "$6",
+              "text": "That is $1 too much. 63 − 9c = 18. Subtract 63 from both sides: −9c = −45. Then divide by −9: c = 5."
+            }
+          ],
+          "right": "$5. 63 − 9c = 18. Subtract 63 from both sides: −9c = −45. Then divide by −9: c = 5."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Each of 3 friends pays $7 for a snack and also buys a ticket. Together they pay $66. What does one ticket cost?",
+          "answer": "$15",
+          "wrong": [
+            {
+              "option": "$14",
+              "text": "That is $1 too little. 3(t + 7) = 66. Divide by 3: t + 7 = 22. Then subtract 7 from both sides: t = 15."
+            },
+            {
+              "option": "$13",
+              "text": "That is $2 too little. 3(t + 7) = 66. Divide by 3: t + 7 = 22. Then subtract 7 from both sides: t = 15."
+            },
+            {
+              "option": "$29",
+              "text": "After the first step t + 7 is 22. Then subtract 7 from both sides. 3(t + 7) = 66. Divide by 3: t + 7 = 22. Then subtract 7 from both sides: t = 15."
+            }
+          ],
+          "right": "$15. 3(t + 7) = 66. Divide by 3: t + 7 = 22. Then subtract 7 from both sides: t = 15."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Cards are dealt equally to 6 players. Then every player draws 5 more cards and holds 12 cards. How many cards are dealt at the start?",
+          "answer": "42",
+          "wrong": [
+            {
+              "option": "102",
+              "text": "The first step is to subtract 5 from both sides. c ÷ 6 + 5 = 12. Subtract 5 from both sides: c ÷ 6 = 7. Then multiply by 6: c = 42."
+            },
+            {
+              "option": "67",
+              "text": "Subtract 5 from both sides before you multiply by 6. c ÷ 6 + 5 = 12. Subtract 5 from both sides: c ÷ 6 = 7. Then multiply by 6: c = 42."
+            },
+            {
+              "option": "43",
+              "text": "That is 1 too much. c ÷ 6 + 5 = 12. Subtract 5 from both sides: c ÷ 6 = 7. Then multiply by 6: c = 42."
+            }
+          ],
+          "right": "42. c ÷ 6 + 5 = 12. Subtract 5 from both sides: c ÷ 6 = 7. Then multiply by 6: c = 42."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana buys 3 sandwiches for the same price and a drink for $1.70. The bill is $18.35. What does one sandwich cost?",
+          "answer": "$5.55",
+          "wrong": [
+            {
+              "option": "$4.55",
+              "text": "That is $1 too little. 3s + 1.7 = 18.35. Subtract 1.7 from both sides: 3s = 16.65. Then divide by 3: s = 5.55."
+            },
+            {
+              "option": "$13.65",
+              "text": "3s means 3 times s, so subtracting 3 does not help. 3s + 1.7 = 18.35. Subtract 1.7 from both sides: 3s = 16.65. Then divide by 3: s = 5.55."
+            },
+            {
+              "option": "$49.95",
+              "text": "Divide by 3, do not multiply. 3s + 1.7 = 18.35. Subtract 1.7 from both sides: 3s = 16.65. Then divide by 3: s = 5.55."
+            }
+          ],
+          "right": "$5.55. 3s + 1.7 = 18.35. Subtract 1.7 from both sides: 3s = 16.65. Then divide by 3: s = 5.55."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A rectangle is 7 longer than it is wide. Its perimeter is 174. How long is it?",
+          "answer": "47",
+          "wrong": [
+            {
+              "option": "40",
+              "text": "That is the width. With the width w: 4w + 14 = 174, so 4w = 160 and w = 40. The length is 40 + 7 = 47."
+            },
+            {
+              "option": "87",
+              "text": "That is the length and the width together. With the width w: 4w + 14 = 174, so 4w = 160 and w = 40. The length is 40 + 7 = 47."
+            },
+            {
+              "option": "80",
+              "text": "There are two widths and two lengths, so four times the width. With the width w: 4w + 14 = 174, so 4w = 160 and w = 40. The length is 40 + 7 = 47."
+            }
+          ],
+          "right": "47. With the width w: 4w + 14 = 174, so 4w = 160 and w = 40. The length is 40 + 7 = 47."
+        }
+      ]
+    }
+  ]
+}

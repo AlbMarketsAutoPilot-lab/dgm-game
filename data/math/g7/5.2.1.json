@@ -1,0 +1,149 @@
+{
+  "id": "g7-5.2.1",
+  "number": "5.2.1",
+  "name": "Solve two-step equations without parentheses",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Undo it step by step",
+      "text": "In a two-step equation the letter is multiplied or divided, and then a number is added or subtracted. Undo it in the opposite order. First clear the number that stands alone: subtract it if it is added, add it if it is subtracted. Then clear the number at the letter: divide if it is multiplied, multiply if it is divided. Do every step on both sides. If there are two terms with the letter, put them together first. At the end, put your solution in and check."
+    },
+    {
+      "heading": "Example",
+      "text": "−20x + 75 = 275: subtract 75, so −20x = 200. Divide by −20: **x = −10**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number is n in 6n − 9 = −39?",
+          "answer": "−5",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "The number is right, but its sign is wrong. Add 9 to both sides: 6n = −30. Then divide by 6: n = −5."
+            },
+            {
+              "option": "−4",
+              "text": "That is 1 too much. Add 9 to both sides: 6n = −30. Then divide by 6: n = −5."
+            },
+            {
+              "option": "−8",
+              "text": "The first step is to add 9 to both sides. Add 9 to both sides: 6n = −30. Then divide by 6: n = −5."
+            }
+          ],
+          "right": "−5. Add 9 to both sides: 6n = −30. Then divide by 6: n = −5."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Solve −3m − 14 = −50. What is m?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "−12",
+              "text": "The number is right, but its sign is wrong. Add 14 to both sides: −3m = −36. Then divide by −3: m = 12."
+            },
+            {
+              "option": "−36",
+              "text": "That is −3m. One more step is needed. Add 14 to both sides: −3m = −36. Then divide by −3: m = 12."
+            },
+            {
+              "option": "108",
+              "text": "Divide by −3, do not multiply. Add 14 to both sides: −3m = −36. Then divide by −3: m = 12."
+            }
+          ],
+          "right": "12. Add 14 to both sides: −3m = −36. Then divide by −3: m = 12."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the solution of t ÷ (−4) + 4 = 1?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "−12",
+              "text": "The number is right, but its sign is wrong. Subtract 4 from both sides: t ÷ (−4) = −3. Then multiply by −4: t = 12."
+            },
+            {
+              "option": "−8",
+              "text": "Subtract 4 from both sides before you multiply by −4. Subtract 4 from both sides: t ÷ (−4) = −3. Then multiply by −4: t = 12."
+            },
+            {
+              "option": "−7",
+              "text": "To undo “÷ (−4)”, multiply. Do not add. Subtract 4 from both sides: t ÷ (−4) = −3. Then multiply by −4: t = 12."
+            }
+          ],
+          "right": "12. Subtract 4 from both sides: t ÷ (−4) = −3. Then multiply by −4: t = 12."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the solution of −3.8 − 5.5t = −14.8?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "−2",
+              "text": "The number is right, but its sign is wrong. Add 3.8 to both sides: −5.5t = −11. Then divide by −5.5: t = 2."
+            },
+            {
+              "option": "−11",
+              "text": "That is −5.5t. One more step is needed. Add 3.8 to both sides: −5.5t = −11. Then divide by −5.5: t = 2."
+            },
+            {
+              "option": "−5.5",
+              "text": "−5.5t means −5.5 times t, so subtracting −5.5 does not help. Add 3.8 to both sides: −5.5t = −11. Then divide by −5.5: t = 2."
+            }
+          ],
+          "right": "2. Add 3.8 to both sides: −5.5t = −11. Then divide by −5.5: t = 2."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The equation 4x + k = 42 has the solution x = 8. Find k.",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "−10",
+              "text": "The number is right, but its sign is wrong. 4 × 8 = 32, and 42 − 32 = 10."
+            },
+            {
+              "option": "32",
+              "text": "That is 4x, not k. 4 × 8 = 32, and 42 − 32 = 10."
+            },
+            {
+              "option": "30",
+              "text": "4x means 4 times x, not a sum. 4 × 8 = 32, and 42 − 32 = 10."
+            }
+          ],
+          "right": "10. 4 × 8 = 32, and 42 − 32 = 10."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is the solution of 8x + 3 + 12x = 143?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "−7",
+              "text": "The number is right, but its sign is wrong. Put like terms together: 20x + 3 = 143. Subtract 3 from both sides: 20x = 140. Then divide by 20: x = 7."
+            },
+            {
+              "option": "−35",
+              "text": "8x + 12x is 20x, not −4x. Put like terms together: 20x + 3 = 143. Subtract 3 from both sides: 20x = 140. Then divide by 20: x = 7."
+            },
+            {
+              "option": "6",
+              "text": "That is 1 too little. Put like terms together: 20x + 3 = 143. Subtract 3 from both sides: 20x = 140. Then divide by 20: x = 7."
+            }
+          ],
+          "right": "7. Put like terms together: 20x + 3 = 143. Subtract 3 from both sides: 20x = 140. Then divide by 20: x = 7."
+        }
+      ]
+    }
+  ]
+}

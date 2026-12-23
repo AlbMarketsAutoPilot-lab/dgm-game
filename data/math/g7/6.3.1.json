@@ -1,0 +1,605 @@
+{
+  "id": "g7-6.3.1",
+  "number": "6.3.1",
+  "name": "Compare populations using box plots",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two boxes, two populations",
+      "text": "Two box plots of random samples help you to compare two populations. Start with the center: the greater median tells which group usually has the greater numbers. Then look at the spread: a short box means that the numbers vary less. If the plots overlap, the sentence is not true for all, only usually. To see if a difference is large, divide the difference of the medians by the interquartile range. If the result is 2 or more, the two groups are clearly different."
+    },
+    {
+      "heading": "Example",
+      "text": "Medians 260 and 440, both boxes 120 long: 440 − 260 = 180, and 180 ÷ 120 = 1.5. The medians are 1.5 interquartile ranges apart."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How much greater is the interquartile range of A than of B?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "That compares the ranges, from end to end. A: 12 − 3 = 9. B: 17 − 11 = 6. 9 − 6 = 3."
+            },
+            {
+              "option": "1",
+              "text": "That is 2 too little. A: 12 − 3 = 9. B: 17 − 11 = 6. 9 − 6 = 3."
+            },
+            {
+              "option": "9",
+              "text": "That is the interquartile range of A. A: 12 − 3 = 9. B: 17 − 11 = 6. 9 − 6 = 3."
+            }
+          ],
+          "right": "3. A: 12 − 3 = 9. B: 17 − 11 = 6. 9 − 6 = 3.",
+          "pic": {
+            "kind": "bplot",
+            "from": 0,
+            "st": 1,
+            "boxes": [
+              [
+                1,
+                3,
+                5,
+                12,
+                17
+              ],
+              [
+                5,
+                11,
+                13,
+                17,
+                19
+              ]
+            ],
+            "names": [
+              "A",
+              "B"
+            ],
+            "t": "Length of a rope (m)"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Where does the median of A lie?",
+          "answer": "Exactly at the median of B",
+          "wrong": [
+            {
+              "option": "To the left of the box of B",
+              "text": "Compare it with the box of B, from 28 to 36. The median of A is 33. The box of B goes from 28 to 36, with the median 33."
+            },
+            {
+              "option": "To the right of the box of B",
+              "text": "Compare it with the box of B, from 28 to 36. The median of A is 33. The box of B goes from 28 to 36, with the median 33."
+            },
+            {
+              "option": "In the box of B, beside its median",
+              "text": "Compare it with the box of B, from 28 to 36. The median of A is 33. The box of B goes from 28 to 36, with the median 33."
+            }
+          ],
+          "right": "Exactly at the median of B. The median of A is 33. The box of B goes from 28 to 36, with the median 33.",
+          "pic": {
+            "kind": "bplot",
+            "from": 25,
+            "st": 1,
+            "boxes": [
+              [
+                28,
+                31,
+                33,
+                37,
+                39
+              ],
+              [
+                26,
+                28,
+                33,
+                36,
+                39
+              ]
+            ],
+            "names": [
+              "A",
+              "B"
+            ],
+            "t": "Pages in a chapter"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "About what percent of B is less than the first quartile of A?",
+          "answer": "25%",
+          "wrong": [
+            {
+              "option": "5%",
+              "text": "That is the first quartile of A, not a percent. The first quartile of A is 5, and that is the first quartile of B. One quarter of B lies on this side."
+            },
+            {
+              "option": "80%",
+              "text": "The four parts have 25% each, not 20%. The first quartile of A is 5, and that is the first quartile of B. One quarter of B lies on this side."
+            },
+            {
+              "option": "75%",
+              "text": "Each of the four parts is one quarter. Count the parts. The first quartile of A is 5, and that is the first quartile of B. One quarter of B lies on this side."
+            }
+          ],
+          "right": "25%. The first quartile of A is 5, and that is the first quartile of B. One quarter of B lies on this side.",
+          "pic": {
+            "kind": "bplot",
+            "from": 0,
+            "st": 1,
+            "boxes": [
+              [
+                3,
+                5,
+                11,
+                13,
+                19
+              ],
+              [
+                2,
+                5,
+                13,
+                16,
+                18
+              ]
+            ],
+            "names": [
+              "A",
+              "B"
+            ],
+            "t": "Length of a rope (m)"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Two random samples: which sentence fits?",
+          "answer": "Playlists of B usually have more",
+          "wrong": [
+            {
+              "option": "All of B have more than all of A",
+              "text": "The two plots overlap, so this is not true for all. The median of B, 90, is greater than the median of A, 65, and most of the box of B lies farther to the right."
+            },
+            {
+              "option": "Playlists of A usually have more",
+              "text": "It is the other way around. The median of B, 90, is greater than the median of A, 65, and most of the box of B lies farther to the right."
+            },
+            {
+              "option": "Both groups are about the same",
+              "text": "The two centers are clearly apart. The median of B, 90, is greater than the median of A, 65, and most of the box of B lies farther to the right."
+            }
+          ],
+          "right": "Playlists of B usually have more. The median of B, 90, is greater than the median of A, 65, and most of the box of B lies farther to the right.",
+          "pic": {
+            "kind": "bplot",
+            "from": 25,
+            "st": 5,
+            "boxes": [
+              [
+                35,
+                50,
+                65,
+                85,
+                95
+              ],
+              [
+                60,
+                70,
+                90,
+                105,
+                115
+              ]
+            ],
+            "names": [
+              "A",
+              "B"
+            ],
+            "t": "Songs on a playlist"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "By how many interquartile ranges do the medians differ?",
+          "answer": "2.5",
+          "wrong": [
+            {
+              "option": "2.4",
+              "text": "That is 0.1 too little. The medians differ by 66 − 46 = 20. Both boxes are 8 long, and 20 ÷ 8 = 2.5."
+            },
+            {
+              "option": "5",
+              "text": "That divides by only half of a box. The medians differ by 66 − 46 = 20. Both boxes are 8 long, and 20 ÷ 8 = 2.5."
+            },
+            {
+              "option": "3",
+              "text": "Check: 8 × 3 = 24, not 20. The medians differ by 66 − 46 = 20. Both boxes are 8 long, and 20 ÷ 8 = 2.5."
+            }
+          ],
+          "right": "2.5. The medians differ by 66 − 46 = 20. Both boxes are 8 long, and 20 ÷ 8 = 2.5.",
+          "pic": {
+            "kind": "bplot",
+            "from": 30,
+            "st": 2,
+            "boxes": [
+              [
+                34,
+                42,
+                46,
+                50,
+                52
+              ],
+              [
+                56,
+                60,
+                66,
+                68,
+                70
+              ]
+            ],
+            "names": [
+              "A",
+              "B"
+            ],
+            "t": "Length of a rope (m)"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which is usually greater, and which varies less?",
+          "answer": "A is greater, but B varies less",
+          "wrong": [
+            {
+              "option": "B is greater, but A varies less",
+              "text": "Compare the medians and the lengths of the boxes again. The median of A is greater: 29 > 25. The box of B is shorter: 7 < 14."
+            },
+            {
+              "option": "A is greater and varies less",
+              "text": "A shorter box means that the numbers vary less. The median of A is greater: 29 > 25. The box of B is shorter: 7 < 14."
+            },
+            {
+              "option": "B is greater and varies less",
+              "text": "Compare the medians again. The median of A is greater: 29 > 25. The box of B is shorter: 7 < 14."
+            }
+          ],
+          "right": "A is greater, but B varies less. The median of A is greater: 29 > 25. The box of B is shorter: 7 < 14.",
+          "pic": {
+            "kind": "bplot",
+            "from": 15,
+            "st": 1,
+            "boxes": [
+              [
+                16,
+                18,
+                29,
+                32,
+                34
+              ],
+              [
+                18,
+                23,
+                25,
+                30,
+                34
+              ]
+            ],
+            "names": [
+              "A",
+              "B"
+            ],
+            "t": "Pages in a chapter"
+          }
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Two boxes, two populations",
+        "text": "Two box plots of random samples help you to compare two populations. Start with the center: the greater median tells which group usually has the greater numbers. Then look at the spread: a short box means that the numbers vary less. If the plots overlap, the sentence is not true for all, only usually. To see if a difference is large, divide the difference of the medians by the interquartile range. If the result is 2 or more, the two groups are clearly different."
+      },
+      {
+        "heading": "Example",
+        "text": "Medians 260 and 440, both boxes 120 long: 440 − 260 = 180, and 180 ÷ 120 = 1.5. The medians are 1.5 interquartile ranges apart."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "By how much is the box of A longer than the box of B?",
+            "answer": "2",
+            "wrong": [
+              {
+                "option": "12",
+                "text": "That is the interquartile range of B. A: 32 − 18 = 14. B: 32 − 20 = 12. 14 − 12 = 2."
+              },
+              {
+                "option": "14",
+                "text": "That is the interquartile range of A. A: 32 − 18 = 14. B: 32 − 20 = 12. 14 − 12 = 2."
+              },
+              {
+                "option": "26",
+                "text": "That adds the two. Subtract them. A: 32 − 18 = 14. B: 32 − 20 = 12. 14 − 12 = 2."
+              }
+            ],
+            "right": "2. A: 32 − 18 = 14. B: 32 − 20 = 12. 14 − 12 = 2.",
+            "pic": {
+              "kind": "bplot",
+              "from": 10,
+              "st": 2,
+              "boxes": [
+                [
+                  14,
+                  18,
+                  26,
+                  32,
+                  38
+                ],
+                [
+                  16,
+                  20,
+                  24,
+                  32,
+                  42
+                ]
+              ],
+              "names": [
+                "A",
+                "B"
+              ],
+              "t": "Points in a game"
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Compare the median of A with the box of B. Where is it?",
+            "answer": "In the box of B, beside its median",
+            "wrong": [
+              {
+                "option": "To the right of the box of B",
+                "text": "Compare it with the box of B, from 24 to 30. The median of A is 27. The box of B goes from 24 to 30, with the median 28."
+              },
+              {
+                "option": "Exactly at the median of B",
+                "text": "Compare it with the box of B, from 24 to 30. The median of A is 27. The box of B goes from 24 to 30, with the median 28."
+              },
+              {
+                "option": "To the left of the box of B",
+                "text": "Compare it with the box of B, from 24 to 30. The median of A is 27. The box of B goes from 24 to 30, with the median 28."
+              }
+            ],
+            "right": "In the box of B, beside its median. The median of A is 27. The box of B goes from 24 to 30, with the median 28.",
+            "pic": {
+              "kind": "bplot",
+              "from": 20,
+              "st": 1,
+              "boxes": [
+                [
+                  21,
+                  24,
+                  27,
+                  32,
+                  34
+                ],
+                [
+                  21,
+                  24,
+                  28,
+                  30,
+                  37
+                ]
+              ],
+              "names": [
+                "A",
+                "B"
+              ],
+              "t": "Songs on a playlist"
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "About what percent of A is less than the first quartile of B?",
+            "answer": "50%",
+            "wrong": [
+              {
+                "option": "80%",
+                "text": "The four parts have 25% each, not 20%. The first quartile of B is 30, and that is the median of A. Half of A lies on this side."
+              },
+              {
+                "option": "75%",
+                "text": "Each of the four parts is one quarter. Count the parts. The first quartile of B is 30, and that is the median of A. Half of A lies on this side."
+              },
+              {
+                "option": "100%",
+                "text": "Some of the numbers lie on the other side. The first quartile of B is 30, and that is the median of A. Half of A lies on this side."
+              }
+            ],
+            "right": "50%. The first quartile of B is 30, and that is the median of A. Half of A lies on this side.",
+            "pic": {
+              "kind": "bplot",
+              "from": 0,
+              "st": 5,
+              "boxes": [
+                [
+                  5,
+                  15,
+                  30,
+                  40,
+                  95
+                ],
+                [
+                  15,
+                  30,
+                  60,
+                  70,
+                  90
+                ]
+              ],
+              "names": [
+                "A",
+                "B"
+              ],
+              "t": "Height of a plant (in.)"
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Two random samples: which sentence fits?",
+            "answer": "Plants of A usually measure more",
+            "wrong": [
+              {
+                "option": "Both groups are about the same",
+                "text": "The two centers are clearly apart. The median of A, 60, is greater than the median of B, 30, and most of the box of A lies farther to the right."
+              },
+              {
+                "option": "Plants of B usually measure more",
+                "text": "It is the other way around. The median of A, 60, is greater than the median of B, 30, and most of the box of A lies farther to the right."
+              },
+              {
+                "option": "All of A measure more than all of B",
+                "text": "The two plots overlap, so this is not true for all. The median of A, 60, is greater than the median of B, 30, and most of the box of A lies farther to the right."
+              }
+            ],
+            "right": "Plants of A usually measure more. The median of A, 60, is greater than the median of B, 30, and most of the box of A lies farther to the right.",
+            "pic": {
+              "kind": "bplot",
+              "from": 0,
+              "st": 5,
+              "boxes": [
+                [
+                  5,
+                  45,
+                  60,
+                  80,
+                  95
+                ],
+                [
+                  5,
+                  15,
+                  30,
+                  55,
+                  85
+                ]
+              ],
+              "names": [
+                "A",
+                "B"
+              ],
+              "t": "Height of a plant (in.)"
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "By how many interquartile ranges do the medians differ?",
+            "answer": "0.5",
+            "wrong": [
+              {
+                "option": "0.4",
+                "text": "That is 0.1 too little. The medians differ by 66 − 62 = 4. Both boxes are 8 long, and 4 ÷ 8 = 0.5."
+              },
+              {
+                "option": "1",
+                "text": "That divides by only half of a box. The medians differ by 66 − 62 = 4. Both boxes are 8 long, and 4 ÷ 8 = 0.5."
+              },
+              {
+                "option": "1.5",
+                "text": "Check: 8 × 1.5 = 12, not 4. The medians differ by 66 − 62 = 4. Both boxes are 8 long, and 4 ÷ 8 = 0.5."
+              }
+            ],
+            "right": "0.5. The medians differ by 66 − 62 = 4. Both boxes are 8 long, and 4 ÷ 8 = 0.5.",
+            "pic": {
+              "kind": "bplot",
+              "from": 40,
+              "st": 2,
+              "boxes": [
+                [
+                  58,
+                  64,
+                  66,
+                  72,
+                  78
+                ],
+                [
+                  54,
+                  58,
+                  62,
+                  66,
+                  72
+                ]
+              ],
+              "names": [
+                "A",
+                "B"
+              ],
+              "t": "Height of a plant (in.)"
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Which is usually greater, and which varies less?",
+            "answer": "A is greater, but B varies less",
+            "wrong": [
+              {
+                "option": "B is greater and varies less",
+                "text": "Compare the medians again. The median of A is greater: 85 > 65. The box of B is shorter: 25 < 40."
+              },
+              {
+                "option": "A is greater and varies less",
+                "text": "A shorter box means that the numbers vary less. The median of A is greater: 85 > 65. The box of B is shorter: 25 < 40."
+              },
+              {
+                "option": "B is greater, but A varies less",
+                "text": "Compare the medians and the lengths of the boxes again. The median of A is greater: 85 > 65. The box of B is shorter: 25 < 40."
+              }
+            ],
+            "right": "A is greater, but B varies less. The median of A is greater: 85 > 65. The box of B is shorter: 25 < 40.",
+            "pic": {
+              "kind": "bplot",
+              "from": 25,
+              "st": 5,
+              "boxes": [
+                [
+                  45,
+                  60,
+                  85,
+                  100,
+                  110
+                ],
+                [
+                  40,
+                  50,
+                  65,
+                  75,
+                  100
+                ]
+              ],
+              "names": [
+                "A",
+                "B"
+              ],
+              "t": "Length of a rope (yd)"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "id": "g7-1.8.1",
+  "number": "1.8.1",
+  "name": "Integer division rules",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The same rule for signs",
+      "text": "Division undoes multiplication, so its signs follow the same rule. Same signs: the quotient is positive. Different signs: it is negative. Check a division with a multiplication: quotient × divisor = dividend. 0 divided by another number is 0. But you cannot divide by 0, because no number times 0 gives the dividend. A letter can stand for a negative number: then −n is positive, and |n| is positive, too."
+    },
+    {
+      "heading": "Example",
+      "text": "−900 ÷ (−30) = **30**, because 30 × (−30) = −900. And −900 ÷ 30 = −30, because the signs are different."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which quotient is negative?",
+          "answer": "204 ÷ (−12)",
+          "wrong": [
+            {
+              "option": "−55 ÷ (−11)",
+              "text": "Its value is 5. Its value is −17. The two signs are different."
+            },
+            {
+              "option": "−63 ÷ (−9)",
+              "text": "Its value is 7. Its value is −17. The two signs are different."
+            },
+            {
+              "option": "−36 ÷ (−3)",
+              "text": "Its value is 12. Its value is −17. The two signs are different."
+            }
+          ],
+          "right": "204 ÷ (−12). Its value is −17. The two signs are different."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which multiplication checks that −110 ÷ 10 = −11?",
+          "answer": "−11 × 10 = −110",
+          "wrong": [
+            {
+              "option": "−11 × (−10) = −110",
+              "text": "−11 × (−10) is 110, not −110. The quotient times the divisor makes the dividend: −11 × 10 = −110."
+            },
+            {
+              "option": "11 × 10 = −110",
+              "text": "The quotient is −11, not 11. The quotient times the divisor makes the dividend: −11 × 10 = −110."
+            },
+            {
+              "option": "−110 × 10 = −11",
+              "text": "Multiply the quotient by the divisor, not the dividend. The quotient times the divisor makes the dividend: −11 × 10 = −110."
+            }
+          ],
+          "right": "−11 × 10 = −110. The quotient times the divisor makes the dividend: −11 × 10 = −110."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Three of these divisions have an answer. Which one has none?",
+          "answer": "−106 ÷ 0",
+          "wrong": [
+            {
+              "option": "0 ÷ (−106)",
+              "text": "0 divided by any other number is 0. No number times 0 makes −106, so you cannot divide by 0."
+            },
+            {
+              "option": "−106 ÷ 1",
+              "text": "A number divided by 1 stays the same. No number times 0 makes −106, so you cannot divide by 0."
+            },
+            {
+              "option": "−106 ÷ 106",
+              "text": "A number divided by its opposite is −1. No number times 0 makes −106, so you cannot divide by 0."
+            }
+          ],
+          "right": "−106 ÷ 0. No number times 0 makes −106, so you cannot divide by 0."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "p ÷ q is positive, and p is positive. What do you know about q?",
+          "answer": "q is positive",
+          "wrong": [
+            {
+              "option": "q is negative",
+              "text": "That does not fit the rule of signs. A quotient is positive when the two signs are the same."
+            },
+            {
+              "option": "q is 0",
+              "text": "That does not fit the rule of signs. A quotient is positive when the two signs are the same."
+            },
+            {
+              "option": "You cannot know the sign",
+              "text": "The signs and sizes tell enough here. A quotient is positive when the two signs are the same."
+            }
+          ],
+          "right": "q is positive. A quotient is positive when the two signs are the same."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The integer x is less than 0. Which of these is always greater than 0?",
+          "answer": "|x| ÷ 7",
+          "wrong": [
+            {
+              "option": "7 ÷ x",
+              "text": "Try x = −14: the result is less than 0. Count the minus signs, with the one that is inside x: here the result is greater than 0."
+            },
+            {
+              "option": "|x| ÷ (−7)",
+              "text": "Try x = −14: the result is less than 0. Count the minus signs, with the one that is inside x: here the result is greater than 0."
+            },
+            {
+              "option": "x ÷ 7",
+              "text": "Try x = −14: the result is less than 0. Count the minus signs, with the one that is inside x: here the result is greater than 0."
+            }
+          ],
+          "right": "|x| ÷ 7. Count the minus signs, with the one that is inside x: here the result is greater than 0."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao writes 162 ÷ (−6) = 28. Which sentence is true?",
+          "answer": "The sign and the size are both wrong",
+          "wrong": [
+            {
+              "option": "The sign is right, but the size is wrong",
+              "text": "The result should be −27. One negative number makes the quotient negative: 162 ÷ 6 = 27, so the quotient is −27."
+            },
+            {
+              "option": "Nothing is wrong",
+              "text": "The result should be −27. One negative number makes the quotient negative: 162 ÷ 6 = 27, so the quotient is −27."
+            },
+            {
+              "option": "The size is right, but the sign is wrong",
+              "text": "The result should be −27. One negative number makes the quotient negative: 162 ÷ 6 = 27, so the quotient is −27."
+            }
+          ],
+          "right": "The sign and the size are both wrong. One negative number makes the quotient negative: 162 ÷ 6 = 27, so the quotient is −27."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,319 @@
+{
+  "id": "g7-7.4.1",
+  "number": "7.4.1",
+  "name": "Use collected data to find probabilities and make predictions",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "A model made from data",
+      "text": "A probability model lists all possible results with their probabilities. If the results are equally likely, each one has the same probability. If not, take the probabilities from data: divide each number in a table by the total. All probabilities of a model add to 1, or 100%. In a table with two groups, divide by the total of the group that the question is about. Then use the model to predict. If many results are far from what a model says, the model is probably wrong: the cube or the spinner is not fair."
+    },
+    {
+      "heading": "Example",
+      "text": "A table shows 23 cats, 40 dogs, and 37 birds. The total is 100, so the probability of a cat is 23/100, and of 30,000 pets about **6,900** are cats."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How great is the probability of fewer than 3 pets?",
+          "answer": "3/5",
+          "wrong": [
+            {
+              "option": "2/25",
+              "text": "That is for exactly 3 pets. 30 of all 50 students: 30/50 = 3/5."
+            },
+            {
+              "option": "2/5",
+              "text": "That is the probability that it does not happen. 30 of all 50 students: 30/50 = 3/5."
+            },
+            {
+              "option": "1/5",
+              "text": "That is 2/5 too little. 30 of all 50 students: 30/50 = 3/5."
+            }
+          ],
+          "right": "3/5. 30 of all 50 students: 30/50 = 3/5.",
+          "pic": {
+            "kind": "freq",
+            "head": [
+              "Pets",
+              "Students"
+            ],
+            "rows": [
+              [
+                "0",
+                12
+              ],
+              [
+                "1",
+                10
+              ],
+              [
+                "2",
+                8
+              ],
+              [
+                "3",
+                4
+              ],
+              [
+                "4",
+                16
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the probability of green in this model?",
+          "answer": "50%",
+          "wrong": [
+            {
+              "option": "40%",
+              "text": "Then the sum is 90%. All probabilities add to 100%. 100 − 14 − 26 − 10 = 50."
+            },
+            {
+              "option": "51%",
+              "text": "Then the sum is 101%. All probabilities add to 100%. 100 − 14 − 26 − 10 = 50."
+            },
+            {
+              "option": "60%",
+              "text": "Then the sum is 110%. All probabilities add to 100%. 100 − 14 − 26 − 10 = 50."
+            }
+          ],
+          "right": "50%. All probabilities add to 100%. 100 − 14 − 26 − 10 = 50.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "Blue",
+              "Red",
+              "Yellow",
+              "Green"
+            ],
+            "rows": [
+              [
+                "14%"
+              ],
+              [
+                "26%"
+              ],
+              [
+                "10%"
+              ],
+              [
+                "?"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the probability that a grade 7 student runs?",
+          "answer": "8/25",
+          "wrong": [
+            {
+              "option": "16/31",
+              "text": "That divides by all who chose “Run”. Divide by the students of grade 7. Grade 7 has 23 + 16 + 11 = 50 students. “Run”: 16/50 = 8/25."
+            },
+            {
+              "option": "17/25",
+              "text": "That is the probability of the other two. Grade 7 has 23 + 16 + 11 = 50 students. “Run”: 16/50 = 8/25."
+            },
+            {
+              "option": "3/8",
+              "text": "That is for grade 8. Grade 7 has 23 + 16 + 11 = 50 students. “Run”: 16/50 = 8/25."
+            }
+          ],
+          "right": "8/25. Grade 7 has 23 + 16 + 11 = 50 students. “Run”: 16/50 = 8/25.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "",
+              "Grade 7",
+              "Grade 8"
+            ],
+            "rows": [
+              [
+                "Swim",
+                "Run",
+                "Row"
+              ],
+              [
+                23,
+                16,
+                11
+              ],
+              [
+                18,
+                15,
+                7
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many of 560 more do you expect red or blue?",
+          "answer": "238",
+          "wrong": [
+            {
+              "option": "189",
+              "text": "That is only for blue. 7 + 27 = 34 of 80 T-shirts, and 34/80 × 560 = 238."
+            },
+            {
+              "option": "322",
+              "text": "That is for the other two colors. 7 + 27 = 34 of 80 T-shirts, and 34/80 × 560 = 238."
+            },
+            {
+              "option": "280",
+              "text": "Two of 4 colors are not half of the results here. 7 + 27 = 34 of 80 T-shirts, and 34/80 × 560 = 238."
+            }
+          ],
+          "right": "238. 7 + 27 = 34 of 80 T-shirts, and 34/80 × 560 = 238.",
+          "pic": {
+            "kind": "freq",
+            "head": [
+              "Color",
+              "T-shirts"
+            ],
+            "rows": [
+              [
+                "Red",
+                7
+              ],
+              [
+                "Blue",
+                27
+              ],
+              [
+                "Green",
+                12
+              ],
+              [
+                "Yellow",
+                34
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "In 120 spins, blue came 60 times, green came 31 times, and red came 29 times. Which spinner fits these results best?",
+          "answer": "4 blue, 2 green, and 2 red",
+          "wrong": [
+            {
+              "option": "1 blue, 2 green, and 5 red",
+              "text": "This one should give blue about 15 times. With these 8 equal parts you expect about 60, 30, and 30."
+            },
+            {
+              "option": "3 blue, 4 green, and 1 red",
+              "text": "This one should give green about 60 times. With these 8 equal parts you expect about 60, 30, and 30."
+            },
+            {
+              "option": "2 blue, 2 green, and 4 red",
+              "text": "This one should give blue about 30 times. With these 8 equal parts you expect about 60, 30, and 30."
+            }
+          ],
+          "right": "4 blue, 2 green, and 2 red. With these 8 equal parts you expect about 60, 30, and 30.",
+          "optionPics": {
+            "4 blue, 2 green, and 2 red": {
+              "kind": "spin",
+              "s": [
+                [
+                  "B",
+                  "R",
+                  "B",
+                  "R",
+                  "G",
+                  "G",
+                  "B",
+                  "B"
+                ]
+              ],
+              "sm": true
+            },
+            "1 blue, 2 green, and 5 red": {
+              "kind": "spin",
+              "s": [
+                [
+                  "R",
+                  "R",
+                  "G",
+                  "R",
+                  "R",
+                  "B",
+                  "G",
+                  "R"
+                ]
+              ],
+              "sm": true
+            },
+            "3 blue, 4 green, and 1 red": {
+              "kind": "spin",
+              "s": [
+                [
+                  "G",
+                  "G",
+                  "B",
+                  "B",
+                  "R",
+                  "G",
+                  "B",
+                  "G"
+                ]
+              ],
+              "sm": true
+            },
+            "2 blue, 2 green, and 4 red": {
+              "kind": "spin",
+              "s": [
+                [
+                  "B",
+                  "R",
+                  "R",
+                  "G",
+                  "R",
+                  "B",
+                  "R",
+                  "G"
+                ]
+              ],
+              "sm": true
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam rolls a number cube 150 times. The 4 comes 48 times. What do you think about the cube?",
+          "answer": "It is probably not fair, because about 25 are expected",
+          "wrong": [
+            {
+              "option": "It is surely fair, because every cube is fair",
+              "text": "The results decide. A cube can be damaged or loaded. 1/6 × 150 = 25, and 48 is far from 25."
+            },
+            {
+              "option": "The 4 will not come in the next rolls",
+              "text": "A cube has no memory. The results before do not change the next roll. 1/6 × 150 = 25, and 48 is far from 25."
+            },
+            {
+              "option": "It is probably fair, because about 25 are expected",
+              "text": "48 is far from 25. With so many rolls, chance alone almost never does that. 1/6 × 150 = 25, and 48 is far from 25."
+            }
+          ],
+          "right": "It is probably not fair, because about 25 are expected. 1/6 × 150 = 25, and 48 is far from 25."
+        }
+      ]
+    }
+  ]
+}

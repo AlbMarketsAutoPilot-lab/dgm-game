@@ -1,0 +1,149 @@
+{
+  "id": "g7-4.4.2",
+  "number": "4.4.2",
+  "name": "Multiply using the distributive property",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Everyone gets the factor",
+      "text": "A factor in front of parentheses multiplies every term inside. It can also stand behind them. If the factor is negative, each term changes its sign. A minus sign alone means times negative one, so all signs change and the numbers stay. With a fraction or a decimal, multiply each coefficient by it. To find a missing factor, divide a term of the result by the matching term in the parentheses, and check it with the other term."
+    },
+    {
+      "heading": "Example",
+      "text": "−15(20x − 8): −15 × 20 = −300 and −15 × (−8) = 120, so it is **−300x + 120**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Multiply out −10(6p − 11). Which expression is it?",
+          "answer": "−60p + 110",
+          "wrong": [
+            {
+              "option": "−60p − 11",
+              "text": "Every term in the parentheses is multiplied by −10, not only the first one. −10 × 6p = −60p and −10 × (−11) = 110."
+            },
+            {
+              "option": "6p + 110",
+              "text": "The first term is multiplied by −10 too. −10 × 6p = −60p and −10 × (−11) = 110."
+            },
+            {
+              "option": "60p − 110",
+              "text": "The factor is −10, not 10. −10 × 6p = −60p and −10 × (−11) = 110."
+            }
+          ],
+          "right": "−60p + 110. −10 × 6p = −60p and −10 × (−11) = 110."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Multiply out (15 − 8y) × 4. Which expression is it?",
+          "answer": "60 − 32y",
+          "wrong": [
+            {
+              "option": "60 + 32y",
+              "text": "4 × (−8y) is −32y. Look at the signs. 4 × 15 = 60 and 4 × (−8y) = −32y."
+            },
+            {
+              "option": "60 − 8y",
+              "text": "Every term in the parentheses is multiplied by 4, not only the first one. 4 × 15 = 60 and 4 × (−8y) = −32y."
+            },
+            {
+              "option": "−60 − 32y",
+              "text": "The number without a letter has the wrong sign. 4 × 15 = 60 and 4 × (−8y) = −32y."
+            }
+          ],
+          "right": "60 − 32y. 4 × 15 = 60 and 4 × (−8y) = −32y."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Expand −(−2s + 2t − 15).",
+          "answer": "2s − 2t + 15",
+          "wrong": [
+            {
+              "option": "2s − 2t − 15",
+              "text": "The last sign changes too. The minus sign means times −1, so every sign changes."
+            },
+            {
+              "option": "2s + 2t − 15",
+              "text": "The minus sign changes every sign, not only the first one. The minus sign means times −1, so every sign changes."
+            },
+            {
+              "option": "−2s − 2t + 15",
+              "text": "The first sign changes too. The minus sign means times −1, so every sign changes."
+            }
+          ],
+          "right": "2s − 2t + 15. The minus sign means times −1, so every sign changes."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Multiply out 0.4(20m − 40n). Which expression is it?",
+          "answer": "8m − 16n",
+          "wrong": [
+            {
+              "option": "8m + 16n",
+              "text": "0.4 × (−40n) is −16n. Look at the signs. 0.4 × 20m = 8m and 0.4 × (−40n) = −16n."
+            },
+            {
+              "option": "8m − 40n",
+              "text": "Every term in the parentheses is multiplied by 0.4, not only the first one. 0.4 × 20m = 8m and 0.4 × (−40n) = −16n."
+            },
+            {
+              "option": "20m − 16n",
+              "text": "The first term is multiplied by 0.4 too. 0.4 × 20m = 8m and 0.4 × (−40n) = −16n."
+            }
+          ],
+          "right": "8m − 16n. 0.4 × 20m = 8m and 0.4 × (−40n) = −16n."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Expand −1.4(−7m + 2n + 11).",
+          "answer": "9.8m − 2.8n − 15.4",
+          "wrong": [
+            {
+              "option": "9.8m − 2.8n + 9.6",
+              "text": "Multiply 11 by −1.4, do not add. −1.4 × (−7m) = 9.8m, −1.4 × 2n = −2.8n, and −1.4 × 11 = −15.4."
+            },
+            {
+              "option": "9.8m − 2.8n + 15.4",
+              "text": "−1.4 × 11 is −15.4. Look at the signs. −1.4 × (−7m) = 9.8m, −1.4 × 2n = −2.8n, and −1.4 × 11 = −15.4."
+            },
+            {
+              "option": "9.8m + 2n + 11",
+              "text": "Every term in the parentheses is multiplied by −1.4, not only the first one. −1.4 × (−7m) = 9.8m, −1.4 × 2n = −2.8n, and −1.4 × 11 = −15.4."
+            }
+          ],
+          "right": "9.8m − 2.8n − 15.4. −1.4 × (−7m) = 9.8m, −1.4 × 2n = −2.8n, and −1.4 × 11 = −15.4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number multiplied by (4k − 6) gives 36k − 54?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "−9",
+              "text": "The number is right, but its sign is wrong. 9 × 4 = 36 and 9 × (−6) = −54."
+            },
+            {
+              "option": "−54",
+              "text": "That is a term of the result, not the factor. 9 × 4 = 36 and 9 × (−6) = −54."
+            },
+            {
+              "option": "8",
+              "text": "8 × 4 is 32, not 36. 9 × 4 = 36 and 9 × (−6) = −54."
+            }
+          ],
+          "right": "9. 9 × 4 = 36 and 9 × (−6) = −54."
+        }
+      ]
+    }
+  ]
+}

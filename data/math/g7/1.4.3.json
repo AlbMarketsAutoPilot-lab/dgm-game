@@ -1,0 +1,293 @@
+{
+  "id": "g7-1.4.3",
+  "number": "1.4.3",
+  "name": "Add and subtract integers: word problems",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "From words to signs",
+      "text": "First decide what is negative: below 0 degrees, below sea level, a debt, or under par. Then translate each change. Warmer, up and paying in mean add. Colder, down and spending mean subtract. How much higher, or how far apart, asks for a difference: subtract the lower number, also if it is negative. If one part of a total is missing, take the known parts away from the total. In golf, + is above par and − is below par."
+    },
+    {
+      "heading": "Example",
+      "text": "An elevator in a mine is at −700. It goes up 450, then down 900: −700 + 450 − 900 = −1,150. It is **1,150 below the ground**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The temperature in the morning is −19 degrees. It rises by 12 degrees and then falls by 23 degrees. What is the temperature now?",
+          "answer": "−30",
+          "wrong": [
+            {
+              "option": "30",
+              "text": "The number is right, but its sign is wrong. First −19 + 12 = −7, then −7 − 23 = −30."
+            },
+            {
+              "option": "−31",
+              "text": "That is 1 too little. First −19 + 12 = −7, then −7 − 23 = −30."
+            },
+            {
+              "option": "−8",
+              "text": "Warmer means add, colder means subtract. First −19 + 12 = −7, then −7 − 23 = −30."
+            }
+          ],
+          "right": "−30. First −19 + 12 = −7, then −7 − 23 = −30."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A mountain is 4,310 meters high. A valley lies at −360 meters. What is the difference between the two heights in meters?",
+          "answer": "4,670",
+          "wrong": [
+            {
+              "option": "4,310",
+              "text": "That is only the height above 0. 4,310 − (−360) = 4,310 + 360 = 4,670."
+            },
+            {
+              "option": "3,950",
+              "text": "The low place is below 0, so its distance from 0 is added. 4,310 − (−360) = 4,310 + 360 = 4,670."
+            },
+            {
+              "option": "3,590",
+              "text": "Subtracting −360 makes the difference greater. 4,310 − (−360) = 4,310 + 360 = 4,670."
+            }
+          ],
+          "right": "4,670. 4,310 − (−360) = 4,310 + 360 = 4,670."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai's account shows −$64. Kai pays in $170 and then spends $54. What does the account show now?",
+          "answer": "$52",
+          "wrong": [
+            {
+              "option": "−$52",
+              "text": "The number is right, but its sign is wrong. First −64 + 170 = 106, then 106 − 54 = 52."
+            },
+            {
+              "option": "−$180",
+              "text": "Paying in makes the number greater, and spending makes it less. First −64 + 170 = 106, then 106 − 54 = 52."
+            },
+            {
+              "option": "$51",
+              "text": "That is $1 too little. First −64 + 170 = 106, then 106 − 54 = 52."
+            }
+          ],
+          "right": "$52. First −64 + 170 = 106, then 106 − 54 = 52."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A submarine is at −255 meters. It rises 162 meters and then dives 62 meters. At which height is it now, in meters?",
+          "answer": "−155",
+          "wrong": [
+            {
+              "option": "155",
+              "text": "The number is right, but its sign is wrong. First −255 + 162 = −93, then −93 − 62 = −155."
+            },
+            {
+              "option": "−31",
+              "text": "Diving goes down, so subtract. First −255 + 162 = −93, then −93 − 62 = −155."
+            },
+            {
+              "option": "355",
+              "text": "It starts below 0, at −255. First −255 + 162 = −93, then −93 − 62 = −155."
+            }
+          ],
+          "right": "−155. First −255 + 162 = −93, then −93 − 62 = −155."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Four rounds of golf give Sam a total of +3. Three of the rounds were +3, +4 and −5. Which score did the other round have?",
+          "answer": "+1",
+          "wrong": [
+            {
+              "option": "−1",
+              "text": "The number is right, but its sign is wrong. The three rounds make +2, and 3 − 2 = +1."
+            },
+            {
+              "option": "+5",
+              "text": "Take the three rounds away from the total, do not add them. The three rounds make +2, and 3 − 2 = +1."
+            },
+            {
+              "option": "+2",
+              "text": "That is the total of the three rounds. The three rounds make +2, and 3 − 2 = +1."
+            }
+          ],
+          "right": "+1. The three rounds make +2, and 3 − 2 = +1."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A drone is at 58 meters, and a diver is straight below it at −30 meters. The drone sinks 7 meters, and the diver rises 13 meters. How far apart are they now, in meters?",
+          "answer": "68",
+          "wrong": [
+            {
+              "option": "81",
+              "text": "The diver moves 13 meters, too. The diver is now at −17, and the drone at 51. 51 − (−17) = 68."
+            },
+            {
+              "option": "75",
+              "text": "The drone moves 7 meters, too. The diver is now at −17, and the drone at 51. 51 − (−17) = 68."
+            },
+            {
+              "option": "88",
+              "text": "That was the distance before they moved. The diver is now at −17, and the drone at 51. 51 − (−17) = 68."
+            }
+          ],
+          "right": "68. The diver is now at −17, and the drone at 51. 51 − (−17) = 68."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "From words to signs",
+        "text": "First decide what is negative: below 0 degrees, below sea level, a debt, or under par. Then translate each change. Warmer, up and paying in mean add. Colder, down and spending mean subtract. How much higher, or how far apart, asks for a difference: subtract the lower number, also if it is negative. If one part of a total is missing, take the known parts away from the total. In golf, + is above par and − is below par."
+      },
+      {
+        "heading": "Example",
+        "text": "An elevator in a mine is at −700. It goes up 450, then down 900: −700 + 450 − 900 = −1,150. It is **1,150 below the ground**."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "At 6 a.m. it is −8 degrees. By noon it is 16 degrees warmer, and by night it is 11 degrees colder again. How many degrees is it at night?",
+            "answer": "−3",
+            "wrong": [
+              {
+                "option": "3",
+                "text": "The number is right, but its sign is wrong. First −8 + 16 = 8, then 8 − 11 = −3."
+              },
+              {
+                "option": "−13",
+                "text": "Warmer means add, colder means subtract. First −8 + 16 = 8, then 8 − 11 = −3."
+              },
+              {
+                "option": "19",
+                "text": "Colder means subtract. First −8 + 16 = 8, then 8 − 11 = −3."
+              }
+            ],
+            "right": "−3. First −8 + 16 = 8, then 8 − 11 = −3."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The highest place of a country is at 5,800 feet, and the lowest at −539 feet. How many feet higher is the highest place?",
+            "answer": "6,339",
+            "wrong": [
+              {
+                "option": "6,878",
+                "text": "Add 539 only once. 5,800 − (−539) = 5,800 + 539 = 6,339."
+              },
+              {
+                "option": "6,340",
+                "text": "That is 1 too much. 5,800 − (−539) = 5,800 + 539 = 6,339."
+              },
+              {
+                "option": "5,800",
+                "text": "That is only the height above 0. 5,800 − (−539) = 5,800 + 539 = 6,339."
+              }
+            ],
+            "right": "6,339. 5,800 − (−539) = 5,800 + 539 = 6,339."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Sam owes the bank $145, so the account shows −$145. After paying in $196 and spending $168, what does it show?",
+            "answer": "−$117",
+            "wrong": [
+              {
+                "option": "$117",
+                "text": "The number is right, but its sign is wrong. First −145 + 196 = 51, then 51 − 168 = −117."
+              },
+              {
+                "option": "$219",
+                "text": "Spending makes the number less. First −145 + 196 = 51, then 51 − 168 = −117."
+              },
+              {
+                "option": "$51",
+                "text": "The $168 is missing. First −145 + 196 = 51, then 51 − 168 = −117."
+              }
+            ],
+            "right": "−$117. First −145 + 196 = 51, then 51 − 168 = −117."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A submarine is at −951 feet. It rises 477 feet and then dives 410 feet. At which height is it now, in feet?",
+            "answer": "−884",
+            "wrong": [
+              {
+                "option": "884",
+                "text": "The number is right, but its sign is wrong. First −951 + 477 = −474, then −474 − 410 = −884."
+              },
+              {
+                "option": "1,018",
+                "text": "It starts below 0, at −951. First −951 + 477 = −474, then −474 − 410 = −884."
+              },
+              {
+                "option": "−474",
+                "text": "The dive at the end is missing. First −951 + 477 = −474, then −474 − 410 = −884."
+              }
+            ],
+            "right": "−884. First −951 + 477 = −474, then −474 − 410 = −884."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "After four rounds of golf, Tao has the score −2. The first three rounds were +3, −3 and +1. What was the fourth round?",
+            "answer": "−3",
+            "wrong": [
+              {
+                "option": "+3",
+                "text": "The number is right, but its sign is wrong. The three rounds make +1, and −2 − 1 = −3."
+              },
+              {
+                "option": "−9",
+                "text": "The scores below par are negative. The three rounds make +1, and −2 − 1 = −3."
+              },
+              {
+                "option": "−4",
+                "text": "That is 1 too little. The three rounds make +1, and −2 − 1 = −3."
+              }
+            ],
+            "right": "−3. The three rounds make +1, and −2 − 1 = −3."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A diver is at −74 feet, and a drone flies straight above at 178 feet. The diver goes up 29 feet, and the drone goes down 44 feet. How many feet are between them now?",
+            "answer": "179",
+            "wrong": [
+              {
+                "option": "89",
+                "text": "0 lies between them, so add the two distances from 0. The diver is now at −45, and the drone at 134. 134 − (−45) = 179."
+              },
+              {
+                "option": "223",
+                "text": "The drone moves 44 feet, too. The diver is now at −45, and the drone at 134. 134 − (−45) = 179."
+              },
+              {
+                "option": "252",
+                "text": "That was the distance before they moved. The diver is now at −45, and the drone at 134. 134 − (−45) = 179."
+              }
+            ],
+            "right": "179. The diver is now at −45, and the drone at 134. 134 − (−45) = 179."
+          }
+        ]
+      }
+    ]
+  }
+}
