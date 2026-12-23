@@ -1,0 +1,293 @@
+{
+  "id": "g6-5.9.1",
+  "number": "5.9.1",
+  "name": "Convert metric units",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Move by powers of ten",
+      "text": "Metric units go by tens: 1 centimeter is 10 millimeters, 1 meter is 100 centimeters, 1 kilometer is 1,000 meters, 1 liter is 1,000 milliliters, and 1 kilogram is 1,000 grams. So the digits stay, and only the decimal point moves. To the smaller unit, multiply. To the bigger unit, divide. Before you add or compare, use one unit for all. In a rate per second, there are 60 seconds in a minute."
+    },
+    {
+      "heading": "Example",
+      "text": "80 meters are 8,000 centimeters, and 90,000 grams are 90 kilograms."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "2.04 kilometers is the same as which amount?",
+          "answer": "2,040 meters",
+          "wrong": [
+            {
+              "option": "204,000 meters",
+              "text": "Count the places again: that is 100 times too much. 1 kilometer = 1,000 meters. 2.04 × 1,000 = 2,040."
+            },
+            {
+              "option": "2,004 meters",
+              "text": "The part after the point is 10 times too small. 1 kilometer = 1,000 meters. 2.04 × 1,000 = 2,040."
+            },
+            {
+              "option": "204 meters",
+              "text": "Count the places again: that is 10 times too little. 1 kilometer = 1,000 meters. 2.04 × 1,000 = 2,040."
+            }
+          ],
+          "right": "2,040 meters. 1 kilometer = 1,000 meters. 2.04 × 1,000 = 2,040."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which unit makes this true? 36 meters = 36,000 ___",
+          "answer": "millimeters",
+          "wrong": [
+            {
+              "option": "centimeters",
+              "text": "A centimeter is too long for this number. Compare the sizes: 1 meter = 1,000 millimeters."
+            },
+            {
+              "option": "meters",
+              "text": "Then both numbers would have to be equal. Compare the sizes: 1 meter = 1,000 millimeters."
+            },
+            {
+              "option": "kilometers",
+              "text": "A kilometer is too long for this number. Compare the sizes: 1 meter = 1,000 millimeters."
+            }
+          ],
+          "right": "millimeters. Compare the sizes: 1 meter = 1,000 millimeters."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many meters are 3.6 meters and 170 centimeters together?",
+          "answer": "5.3",
+          "wrong": [
+            {
+              "option": "3.6",
+              "text": "The 170 centimeters are missing. 170 ÷ 100 = 1.7 meters, and 3.6 + 1.7 = 5.3."
+            },
+            {
+              "option": "1.9",
+              "text": "Add the two amounts, do not subtract. 170 ÷ 100 = 1.7 meters, and 3.6 + 1.7 = 5.3."
+            },
+            {
+              "option": "3.77",
+              "text": "The small amount is 10 times too small. 170 ÷ 100 = 1.7 meters, and 3.6 + 1.7 = 5.3."
+            }
+          ],
+          "right": "5.3. 170 ÷ 100 = 1.7 meters, and 3.6 + 1.7 = 5.3."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which amount is between 2.8 meters and 2.9 meters?",
+          "answer": "284 centimeters",
+          "wrong": [
+            {
+              "option": "2,840 centimeters",
+              "text": "That is 10 times too much. 2.8 meters are 280 centimeters, and 2.9 meters are 290 centimeters."
+            },
+            {
+              "option": "276 centimeters",
+              "text": "It is less than 2.8 meters. 2.8 meters are 280 centimeters, and 2.9 meters are 290 centimeters."
+            },
+            {
+              "option": "294 centimeters",
+              "text": "It is more than 2.9 meters. 2.8 meters are 280 centimeters, and 2.9 meters are 290 centimeters."
+            }
+          ],
+          "right": "284 centimeters. 2.8 meters are 280 centimeters, and 2.9 meters are 290 centimeters."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A drone flies 15 meters per second. What is this rate in kilometers per minute?",
+          "answer": "0.9",
+          "wrong": [
+            {
+              "option": "0.015",
+              "text": "That is only for 1 second. 15 × 60 = 900 meters per minute, and 900 ÷ 1,000 = 0.9."
+            },
+            {
+              "option": "0.09",
+              "text": "That is 10 times too little. 15 × 60 = 900 meters per minute, and 900 ÷ 1,000 = 0.9."
+            },
+            {
+              "option": "0.45",
+              "text": "That is half as much. 15 × 60 = 900 meters per minute, and 900 ÷ 1,000 = 0.9."
+            }
+          ],
+          "right": "0.9. 15 × 60 = 900 meters per minute, and 900 ÷ 1,000 = 0.9."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "3.8 liters of soup are put into bowls of 180 milliliters each. How many full bowls is that, and how much is left over?",
+          "answer": "21 bowls, 20 milliliters left",
+          "wrong": [
+            {
+              "option": "21 bowls, 160 milliliters left",
+              "text": "That is what is missing for one more. 3.8 liters are 3,800 milliliters. 21 × 180 = 3,780, and 3,800 − 3,780 = 20."
+            },
+            {
+              "option": "20 bowls, 20 milliliters left",
+              "text": "One more can be filled. 3.8 liters are 3,800 milliliters. 21 × 180 = 3,780, and 3,800 − 3,780 = 20."
+            },
+            {
+              "option": "22 bowls, 160 milliliters left",
+              "text": "The last one is not full. 3.8 liters are 3,800 milliliters. 21 × 180 = 3,780, and 3,800 − 3,780 = 20."
+            }
+          ],
+          "right": "21 bowls, 20 milliliters left. 3.8 liters are 3,800 milliliters. 21 × 180 = 3,780, and 3,800 − 3,780 = 20."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Sizes that belong together",
+        "text": "1 foot is 12 inches, 1 yard is 3 feet, 1 pound is 16 ounces, 1 gallon is 4 quarts, 1 quart is 4 cups, and 1 mile is 5,280 feet. A decimal part of a unit is a part of these numbers, not of ten. To the smaller unit, multiply. To the bigger unit, divide. Before you add or compare, use one unit for all. In a rate per second, there are 60 seconds in a minute."
+      },
+      {
+        "heading": "Example",
+        "text": "80 feet are 960 inches, and 100 gallons are 400 quarts."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Which amount is the same as 5.75 quarts?",
+            "answer": "23 cups",
+            "wrong": [
+              {
+                "option": "27 cups",
+                "text": "That is 4 too many. 1 quart = 4 cups. 5.75 × 4 = 23."
+              },
+              {
+                "option": "20 cups",
+                "text": "The part after the point counts too. 1 quart = 4 cups. 5.75 × 4 = 23."
+              },
+              {
+                "option": "95 cups",
+                "text": "The part after the point is not that many small units. 1 quart = 4 cups. 5.75 × 4 = 23."
+              }
+            ],
+            "right": "23 cups. 1 quart = 4 cups. 5.75 × 4 = 23."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Which unit is missing? 48 feet = 576 ___",
+            "answer": "inches",
+            "wrong": [
+              {
+                "option": "feet",
+                "text": "Then both numbers would have to be equal. Compare the sizes: 1 foot = 12 inches."
+              },
+              {
+                "option": "yards",
+                "text": "A yard is too long for this number. Compare the sizes: 1 foot = 12 inches."
+              },
+              {
+                "option": "miles",
+                "text": "A mile is too long for this number. Compare the sizes: 1 foot = 12 inches."
+              }
+            ],
+            "right": "inches. Compare the sizes: 1 foot = 12 inches."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "How many gallons are 2.5 gallons and 6 quarts together?",
+            "answer": "4",
+            "wrong": [
+              {
+                "option": "5",
+                "text": "That is 1 too much. 6 ÷ 4 = 1.5 gallons, and 2.5 + 1.5 = 4."
+              },
+              {
+                "option": "6",
+                "text": "That is 2 too much. 6 ÷ 4 = 1.5 gallons, and 2.5 + 1.5 = 4."
+              },
+              {
+                "option": "1",
+                "text": "Add the two amounts, do not subtract. 6 ÷ 4 = 1.5 gallons, and 2.5 + 1.5 = 4."
+              }
+            ],
+            "right": "4. 6 ÷ 4 = 1.5 gallons, and 2.5 + 1.5 = 4."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Which amount is between 6.5 pounds and 7 pounds?",
+            "answer": "111 ounces",
+            "wrong": [
+              {
+                "option": "66 ounces",
+                "text": "The units do not go by tens. 6.5 pounds are 104 ounces, and 7 pounds are 112 ounces."
+              },
+              {
+                "option": "102 ounces",
+                "text": "It is less than 6.5 pounds. 6.5 pounds are 104 ounces, and 7 pounds are 112 ounces."
+              },
+              {
+                "option": "128 ounces",
+                "text": "It is more than 7 pounds. 6.5 pounds are 104 ounces, and 7 pounds are 112 ounces."
+              }
+            ],
+            "right": "111 ounces. 6.5 pounds are 104 ounces, and 7 pounds are 112 ounces."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A river pump moves 4 pints per second. What is this rate in gallons per minute?",
+            "answer": "30",
+            "wrong": [
+              {
+                "option": "3",
+                "text": "That is 10 times too little. 4 × 60 = 240 pints per minute, and 240 ÷ 8 = 30."
+              },
+              {
+                "option": "15",
+                "text": "That is half as much. 4 × 60 = 240 pints per minute, and 240 ÷ 8 = 30."
+              },
+              {
+                "option": "29",
+                "text": "That is 1 too little. 4 × 60 = 240 pints per minute, and 240 ÷ 8 = 30."
+              }
+            ],
+            "right": "30. 4 × 60 = 240 pints per minute, and 240 ÷ 8 = 30."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "7 pounds of nuts are put into bags of 13 ounces each. How many full bags is that, and how much is left over?",
+            "answer": "8 bags, 8 ounces left",
+            "wrong": [
+              {
+                "option": "8 bags, 5 ounces left",
+                "text": "That is what is missing for one more. 7 pounds are 112 ounces. 8 × 13 = 104, and 112 − 104 = 8."
+              },
+              {
+                "option": "9 bags, 5 ounces left",
+                "text": "The last one is not full. 7 pounds are 112 ounces. 8 × 13 = 104, and 112 − 104 = 8."
+              },
+              {
+                "option": "9 bags, 8 ounces left",
+                "text": "There is not enough for that many. 7 pounds are 112 ounces. 8 × 13 = 104, and 112 − 104 = 8."
+              }
+            ],
+            "right": "8 bags, 8 ounces left. 7 pounds are 112 ounces. 8 × 13 = 104, and 112 − 104 = 8."
+          }
+        ]
+      }
+    ]
+  }
+}

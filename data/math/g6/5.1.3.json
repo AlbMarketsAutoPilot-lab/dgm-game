@@ -1,0 +1,456 @@
+{
+  "id": "g6-5.1.3",
+  "number": "5.1.3",
+  "name": "Which model represents the ratio?",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Match the boxes",
+      "text": "A model of a ratio can be a tape diagram or a table. In a tape diagram, count the boxes of each row, and look which row is named first in the ratio. The numbers of boxes need not be the same as in the ratio: if both rows are multiplied by the same number, the ratio is equivalent. If a ratio compares a part with all, subtract to find the other part. In a table, every column must show the same ratio, so test each one."
+    },
+    {
+      "heading": "Example",
+      "text": "The ratio 1:10 fits a row with 1 box above a row with 10 boxes. A row with 2 boxes above one with 20 boxes shows the same ratio."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sheep to goats is 4 to 3. Which diagram shows it?",
+          "answer": "Goats 3, sheep 4",
+          "wrong": [
+            {
+              "option": "Goats 7, sheep 4",
+              "text": "The first row shows all animals. Sheep need 4 boxes and goats need 3, all of the same size."
+            },
+            {
+              "option": "Goats 4, sheep 4",
+              "text": "Count the boxes of the first row. Sheep need 4 boxes and goats need 3, all of the same size."
+            },
+            {
+              "option": "Goats 4, sheep 3",
+              "text": "The two rows are switched. Sheep need 4 boxes and goats need 3, all of the same size."
+            }
+          ],
+          "right": "Goats 3, sheep 4. Sheep need 4 boxes and goats need 3, all of the same size.",
+          "optionPics": {
+            "Goats 3, sheep 4": {
+              "kind": "tdia",
+              "rows": [
+                [
+                  "Goats",
+                  3
+                ],
+                [
+                  "Sheep",
+                  4
+                ]
+              ]
+            },
+            "Goats 7, sheep 4": {
+              "kind": "tdia",
+              "rows": [
+                [
+                  "Goats",
+                  7
+                ],
+                [
+                  "Sheep",
+                  4
+                ]
+              ]
+            },
+            "Goats 4, sheep 4": {
+              "kind": "tdia",
+              "rows": [
+                [
+                  "Goats",
+                  4
+                ],
+                [
+                  "Sheep",
+                  4
+                ]
+              ]
+            },
+            "Goats 4, sheep 3": {
+              "kind": "tdia",
+              "rows": [
+                [
+                  "Goats",
+                  4
+                ],
+                [
+                  "Sheep",
+                  3
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Look at the boxes. What is drums to flutes in simplest form?",
+          "answer": "3 to 1",
+          "wrong": [
+            {
+              "option": "6 to 1",
+              "text": "Only the second number is divided. The rows have 6 and 2 boxes. Divide both by 2."
+            },
+            {
+              "option": "3 to 4",
+              "text": "That compares one row with all the boxes. The rows have 6 and 2 boxes. Divide both by 2."
+            },
+            {
+              "option": "3 to 2",
+              "text": "Only the first number is divided. The rows have 6 and 2 boxes. Divide both by 2."
+            }
+          ],
+          "right": "3 to 1. The rows have 6 and 2 boxes. Divide both by 2.",
+          "pic": {
+            "kind": "tdia",
+            "rows": [
+              [
+                "Drums",
+                6
+              ],
+              [
+                "Flutes",
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Wins to losses is 1:2. Which diagram is equivalent?",
+          "answer": "Wins 4, losses 8",
+          "wrong": [
+            {
+              "option": "Wins 4, losses 9",
+              "text": "Count the boxes of the second row. 1 × 4 = 4 and 2 × 4 = 8. In both rows, 4 boxes stand for 1 part."
+            },
+            {
+              "option": "Wins 4, losses 2",
+              "text": "Only the first row was multiplied. 1 × 4 = 4 and 2 × 4 = 8. In both rows, 4 boxes stand for 1 part."
+            },
+            {
+              "option": "Wins 5, losses 8",
+              "text": "Count the boxes of the first row. 1 × 4 = 4 and 2 × 4 = 8. In both rows, 4 boxes stand for 1 part."
+            }
+          ],
+          "right": "Wins 4, losses 8. 1 × 4 = 4 and 2 × 4 = 8. In both rows, 4 boxes stand for 1 part.",
+          "optionPics": {
+            "Wins 4, losses 8": {
+              "kind": "tdia",
+              "rows": [
+                [
+                  "Wins",
+                  4
+                ],
+                [
+                  "Losses",
+                  8
+                ]
+              ]
+            },
+            "Wins 4, losses 9": {
+              "kind": "tdia",
+              "rows": [
+                [
+                  "Wins",
+                  4
+                ],
+                [
+                  "Losses",
+                  9
+                ]
+              ]
+            },
+            "Wins 4, losses 2": {
+              "kind": "tdia",
+              "rows": [
+                [
+                  "Wins",
+                  4
+                ],
+                [
+                  "Losses",
+                  2
+                ]
+              ]
+            },
+            "Wins 5, losses 8": {
+              "kind": "tdia",
+              "rows": [
+                [
+                  "Wins",
+                  5
+                ],
+                [
+                  "Losses",
+                  8
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "2 of 5 chips are plain, the rest spicy. Which fits?",
+          "answer": "Plain 2, spicy 3",
+          "wrong": [
+            {
+              "option": "Plain 2, spicy 4",
+              "text": "Count the boxes of the second row. 5 − 2 = 3, so the rows have 2 and 3 boxes."
+            },
+            {
+              "option": "Plain 3, spicy 2",
+              "text": "The two rows are switched. 5 − 2 = 3, so the rows have 2 and 3 boxes."
+            },
+            {
+              "option": "Plain 3, spicy 3",
+              "text": "Count the boxes of the first row. 5 − 2 = 3, so the rows have 2 and 3 boxes."
+            }
+          ],
+          "right": "Plain 2, spicy 3. 5 − 2 = 3, so the rows have 2 and 3 boxes.",
+          "optionPics": {
+            "Plain 2, spicy 3": {
+              "kind": "tdia",
+              "rows": [
+                [
+                  "Plain",
+                  2
+                ],
+                [
+                  "Spicy",
+                  3
+                ]
+              ]
+            },
+            "Plain 2, spicy 4": {
+              "kind": "tdia",
+              "rows": [
+                [
+                  "Plain",
+                  2
+                ],
+                [
+                  "Spicy",
+                  4
+                ]
+              ]
+            },
+            "Plain 3, spicy 2": {
+              "kind": "tdia",
+              "rows": [
+                [
+                  "Plain",
+                  3
+                ],
+                [
+                  "Spicy",
+                  2
+                ]
+              ]
+            },
+            "Plain 3, spicy 3": {
+              "kind": "tdia",
+              "rows": [
+                [
+                  "Plain",
+                  3
+                ],
+                [
+                  "Spicy",
+                  3
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "There are 105 oaks and 75 pines. Which diagram fits?",
+          "answer": "Oaks 7, pines 5",
+          "wrong": [
+            {
+              "option": "Oaks 7, pines 6",
+              "text": "Count the boxes of the second row. Each box is 15: 105 ÷ 15 = 7 and 75 ÷ 15 = 5."
+            },
+            {
+              "option": "Oaks 9, pines 7",
+              "text": "The boxes of the two rows would not be equal. Each box is 15: 105 ÷ 15 = 7 and 75 ÷ 15 = 5."
+            },
+            {
+              "option": "Oaks 8, pines 5",
+              "text": "Count the boxes of the first row. Each box is 15: 105 ÷ 15 = 7 and 75 ÷ 15 = 5."
+            }
+          ],
+          "right": "Oaks 7, pines 5. Each box is 15: 105 ÷ 15 = 7 and 75 ÷ 15 = 5.",
+          "optionPics": {
+            "Oaks 7, pines 5": {
+              "kind": "tdia",
+              "rows": [
+                [
+                  "Oaks",
+                  7
+                ],
+                [
+                  "Pines",
+                  5
+                ]
+              ]
+            },
+            "Oaks 7, pines 6": {
+              "kind": "tdia",
+              "rows": [
+                [
+                  "Oaks",
+                  7
+                ],
+                [
+                  "Pines",
+                  6
+                ]
+              ]
+            },
+            "Oaks 9, pines 7": {
+              "kind": "tdia",
+              "rows": [
+                [
+                  "Oaks",
+                  9
+                ],
+                [
+                  "Pines",
+                  7
+                ]
+              ]
+            },
+            "Oaks 8, pines 5": {
+              "kind": "tdia",
+              "rows": [
+                [
+                  "Oaks",
+                  8
+                ],
+                [
+                  "Pines",
+                  5
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which table fits the ratio 9 to 7 of roses to tulips?",
+          "answer": "Roses 27, 36, 45; tulips 21, 28, 35",
+          "wrong": [
+            {
+              "option": "Roses 21, 28, 35; tulips 27, 36, 45",
+              "text": "The two rows are switched. Every column is 9 and 7, both multiplied by the same number: 3, 4, 5."
+            },
+            {
+              "option": "Roses 12, 13, 14; tulips 10, 11, 12",
+              "text": "That adds the same number to both. Multiply instead. Every column is 9 and 7, both multiplied by the same number: 3, 4, 5."
+            },
+            {
+              "option": "Roses 27, 36, 45; tulips 21, 28, 37",
+              "text": "Not every column fits: look at column 3. Every column is 9 and 7, both multiplied by the same number: 3, 4, 5."
+            }
+          ],
+          "right": "Roses 27, 36, 45; tulips 21, 28, 35. Every column is 9 and 7, both multiplied by the same number: 3, 4, 5.",
+          "optionPics": {
+            "Roses 27, 36, 45; tulips 21, 28, 35": {
+              "kind": "rtab",
+              "heads": [
+                "Roses",
+                "Tulips"
+              ],
+              "rows": [
+                [
+                  27,
+                  36,
+                  45
+                ],
+                [
+                  21,
+                  28,
+                  35
+                ]
+              ]
+            },
+            "Roses 21, 28, 35; tulips 27, 36, 45": {
+              "kind": "rtab",
+              "heads": [
+                "Roses",
+                "Tulips"
+              ],
+              "rows": [
+                [
+                  21,
+                  28,
+                  35
+                ],
+                [
+                  27,
+                  36,
+                  45
+                ]
+              ]
+            },
+            "Roses 12, 13, 14; tulips 10, 11, 12": {
+              "kind": "rtab",
+              "heads": [
+                "Roses",
+                "Tulips"
+              ],
+              "rows": [
+                [
+                  12,
+                  13,
+                  14
+                ],
+                [
+                  10,
+                  11,
+                  12
+                ]
+              ]
+            },
+            "Roses 27, 36, 45; tulips 21, 28, 37": {
+              "kind": "rtab",
+              "heads": [
+                "Roses",
+                "Tulips"
+              ],
+              "rows": [
+                [
+                  27,
+                  36,
+                  45
+                ],
+                [
+                  21,
+                  28,
+                  37
+                ]
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

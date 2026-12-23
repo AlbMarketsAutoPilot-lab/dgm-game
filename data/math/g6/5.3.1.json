@@ -1,0 +1,149 @@
+{
+  "id": "g6-5.3.1",
+  "number": "5.3.1",
+  "name": "Compare ratios: word problems",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Make one number equal",
+      "text": "Which mix is stronger, which team is better? You cannot compare ratios by one number alone, and the difference does not help either. Make the second numbers equal first. Multiply both numbers of each ratio until the second ones match. Then compare the first ones. You can also find the amount for 1 by dividing. For three ratios, use a number that all the second numbers divide."
+    },
+    {
+      "heading": "Example",
+      "text": "Is 3:100 more than 7:300? Write 3:100 as 9:300. Now compare 9 with 7: the first ratio is greater."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The ratio of wins to losses decides. Which team is last?",
+          "answer": "Sharks: 10 wins, 15 losses",
+          "wrong": [
+            {
+              "option": "Bears: 6 wins, 6 losses",
+              "text": "Bears: 6 ÷ 6 = 1. Sharks: 10 ÷ 15 is about 0.67."
+            },
+            {
+              "option": "Eagles: 23 wins, 15 losses",
+              "text": "Eagles: 23 ÷ 15 is about 1.53. Sharks: 10 ÷ 15 is about 0.67."
+            },
+            {
+              "option": "Lions: 18 wins, 4 losses",
+              "text": "Lions: 18 ÷ 4 = 4.5. Sharks: 10 ÷ 15 is about 0.67."
+            }
+          ],
+          "right": "Sharks: 10 wins, 15 losses. Sharks: 10 ÷ 15 is about 0.67."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Mix A has 10 scoops of cocoa for 12 glasses of milk. Mix B has 7 for 9. How many scoops do they need for 36 glasses?",
+          "answer": "A needs 30, B needs 28",
+          "wrong": [
+            {
+              "option": "A needs 28, B needs 30",
+              "text": "The two mixes are switched. Mix A: 10 × 3 = 30. Mix B: 7 × 4 = 28."
+            },
+            {
+              "option": "A needs 40, B needs 28",
+              "text": "Mix A must be multiplied by its own number. Mix A: 10 × 3 = 30. Mix B: 7 × 4 = 28."
+            },
+            {
+              "option": "A needs 34, B needs 34",
+              "text": "That adds the same number to both amounts. A ratio multiplies. Mix A: 10 × 3 = 30. Mix B: 7 × 4 = 28."
+            }
+          ],
+          "right": "A needs 30, B needs 28. Mix A: 10 × 3 = 30. Mix B: 7 × 4 = 28."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai hits 19 of 50 free throws, and Lea hits 15 of 25. At these ratios, by how many hits does the better one win if both throw 100 times?",
+          "answer": "22",
+          "wrong": [
+            {
+              "option": "40",
+              "text": "Those are the misses of Lea. Out of 100, Kai hits 19 × 2 = 38 and Lea hits 15 × 4 = 60."
+            },
+            {
+              "option": "44",
+              "text": "That is twice as many. Out of 100, Kai hits 19 × 2 = 38 and Lea hits 15 × 4 = 60."
+            },
+            {
+              "option": "38",
+              "text": "Those are all the hits of Kai. Out of 100, Kai hits 19 × 2 = 38 and Lea hits 15 × 4 = 60."
+            }
+          ],
+          "right": "22. Out of 100, Kai hits 19 × 2 = 38 and Lea hits 15 × 4 = 60."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Lea: 8 goals in 12 games. Sam: 4 goals in 10 games. Mei: 13 goals in 15 games. Whose ratio of goals to games is smallest, whose is next, whose is greatest?",
+          "answer": "Sam, Lea, Mei",
+          "wrong": [
+            {
+              "option": "Mei, Lea, Sam",
+              "text": "That is the order the other way around. In 60 games that would be 40 goals for Lea, 24 goals for Sam, 52 goals for Mei."
+            },
+            {
+              "option": "Mei, Sam, Lea",
+              "text": "Mei must come after Sam. In 60 games that would be 40 goals for Lea, 24 goals for Sam, 52 goals for Mei."
+            },
+            {
+              "option": "Sam, Mei, Lea",
+              "text": "Mei must come after Lea. In 60 games that would be 40 goals for Lea, 24 goals for Sam, 52 goals for Mei."
+            }
+          ],
+          "right": "Sam, Lea, Mei. In 60 games that would be 40 goals for Lea, 24 goals for Sam, 52 goals for Mei."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mix A has 18 scoops of cocoa for 40 glasses of milk. Mix B has 21 scoops of cocoa for 30 glasses of milk. How many scoops must be added to mix A to make it like mix B?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "The two mixes are not the same size. Mix B is 7:10 in simplest form. For 40, that is 7 × 4 = 28, and 28 − 18 = 10."
+            },
+            {
+              "option": "28",
+              "text": "That is how many scoops mix A needs in all. Mix B is 7:10 in simplest form. For 40, that is 7 × 4 = 28, and 28 − 18 = 10."
+            },
+            {
+              "option": "17",
+              "text": "Compare again for the size of mix A. Mix B is 7:10 in simplest form. For 40, that is 7 × 4 = 28, and 28 − 18 = 10."
+            }
+          ],
+          "right": "10. Mix B is 7:10 in simplest form. For 40, that is 7 × 4 = 28, and 28 − 18 = 10."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mix A has 4 drops of dye for 5 jars of water, and mix B has 5 for 9. Tao says: \"Mix B is darker, because 5 is more than 4.\" Is Tao right?",
+          "answer": "No, mix A is darker",
+          "wrong": [
+            {
+              "option": "No, both are the same",
+              "text": "The two ratios are not equal. For 45, mix A has 4 × 9 = 36 and mix B has 5 × 5 = 25."
+            },
+            {
+              "option": "Yes, but the reason is wrong",
+              "text": "Mix B is not the stronger one. For 45, mix A has 4 × 9 = 36 and mix B has 5 × 5 = 25."
+            },
+            {
+              "option": "Yes, and the reason is right",
+              "text": "The first amount alone does not decide: the ratio does. For 45, mix A has 4 × 9 = 36 and mix B has 5 × 5 = 25."
+            }
+          ],
+          "right": "No, mix A is darker. For 45, mix A has 4 × 9 = 36 and mix B has 5 × 5 = 25."
+        }
+      ]
+    }
+  ]
+}

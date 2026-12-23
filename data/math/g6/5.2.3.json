@@ -1,0 +1,256 @@
+{
+  "id": "g6-5.2.3",
+  "number": "5.2.3",
+  "name": "Ratio tables",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Look for the simplest column",
+      "text": "In a ratio table, all columns are equivalent ratios. To find a missing number, take a column that is complete and write it in simplest form. Then ask: by which number must I multiply to get the known number of the other column? Multiply its partner by the same number. Never add the same number to both rows. If there is a row for all, it belongs to the sum of the parts. The number for 1 helps when the numbers do not divide evenly."
+    },
+    {
+      "heading": "Example",
+      "text": "A column has 200 above 700. That is 2:7. If 900 stands above, multiply by 450. So 3,150 stands below."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number is missing in the row \"Flour\"?",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "21",
+              "text": "That is one time too few. The simplest form is 7:3. 7 × 8 = 56, so also 3 × 8 = 24."
+            },
+            {
+              "option": "23",
+              "text": "That is 1 too little. The simplest form is 7:3. 7 × 8 = 56, so also 3 × 8 = 24."
+            },
+            {
+              "option": "30",
+              "text": "The columns do not go on by the first one. The simplest form is 7:3. 7 × 8 = 56, so also 3 × 8 = 24."
+            }
+          ],
+          "right": "24. The simplest form is 7:3. 7 × 8 = 56, so also 3 × 8 = 24.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "Salt",
+              "Flour"
+            ],
+            "rows": [
+              [
+                35,
+                56,
+                63,
+                77
+              ],
+              [
+                15,
+                "?",
+                27,
+                33
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Every column shows the same ratio. What is missing?",
+          "answer": "99",
+          "wrong": [
+            {
+              "option": "81",
+              "text": "That adds the same number to both rows. A ratio multiplies. The simplest form is 11:5. 5 × 9 = 45, so also 11 × 9 = 99."
+            },
+            {
+              "option": "110",
+              "text": "That is one time too many. The simplest form is 11:5. 5 × 9 = 45, so also 11 × 9 = 99."
+            },
+            {
+              "option": "143",
+              "text": "The columns do not go on by the first one. The simplest form is 11:5. 5 × 9 = 45, so also 11 × 9 = 99."
+            }
+          ],
+          "right": "99. The simplest form is 11:5. 5 × 9 = 45, so also 11 × 9 = 99.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "Cans",
+              "Jars"
+            ],
+            "rows": [
+              [
+                66,
+                77,
+                "?",
+                110
+              ],
+              [
+                30,
+                35,
+                45,
+                50
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The last column has 88 in all. How many are flour?",
+          "answer": "32",
+          "wrong": [
+            {
+              "option": "28",
+              "text": "That is one time too few. The simplest form is 7:4, with 11 parts in all. 88 ÷ 11 = 8, and 4 × 8 = 32."
+            },
+            {
+              "option": "31",
+              "text": "That is 1 too little. The simplest form is 7:4, with 11 parts in all. 88 ÷ 11 = 8, and 4 × 8 = 32."
+            },
+            {
+              "option": "56",
+              "text": "That is the number for \"Salt\". The simplest form is 7:4, with 11 parts in all. 88 ÷ 11 = 8, and 4 × 8 = 32."
+            }
+          ],
+          "right": "32. The simplest form is 7:4, with 11 parts in all. 88 ÷ 11 = 8, and 4 × 8 = 32.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "Salt",
+              "Flour",
+              "All"
+            ],
+            "rows": [
+              [
+                21,
+                28,
+                "?"
+              ],
+              [
+                12,
+                16,
+                "?"
+              ],
+              [
+                33,
+                44,
+                88
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the missing number for 2 pens.",
+          "answer": "3.2",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "The two rows are not equal. 16 ÷ 10 = 1.6 for 1, and 2 × 1.6 = 3.2."
+            },
+            {
+              "option": "4.8",
+              "text": "That is one time too many. 16 ÷ 10 = 1.6 for 1, and 2 × 1.6 = 3.2."
+            },
+            {
+              "option": "8",
+              "text": "That adds the same number to both rows. A ratio multiplies. 16 ÷ 10 = 1.6 for 1, and 2 × 1.6 = 3.2."
+            }
+          ],
+          "right": "3.2. 16 ÷ 10 = 1.6 for 1, and 2 × 1.6 = 3.2.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "Pens",
+              "Dollars"
+            ],
+            "rows": [
+              [
+                2,
+                8,
+                10
+              ],
+              [
+                "?",
+                12.8,
+                16
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "One column does not fit. What should \"Losses\" be there?",
+          "answer": "110",
+          "wrong": [
+            {
+              "option": "100",
+              "text": "That is one time too few. The other columns are 11:10 in simplest form. With 121 there must be 10 × 11 = 110, not 101."
+            },
+            {
+              "option": "119",
+              "text": "It is off by the same amount on the other side. The other columns are 11:10 in simplest form. With 121 there must be 10 × 11 = 110, not 101."
+            },
+            {
+              "option": "117",
+              "text": "That adds the same number to both rows. A ratio multiplies. The other columns are 11:10 in simplest form. With 121 there must be 10 × 11 = 110, not 101."
+            }
+          ],
+          "right": "110. The other columns are 11:10 in simplest form. With 121 there must be 10 × 11 = 110, not 101.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "Wins",
+              "Losses"
+            ],
+            "rows": [
+              [
+                44,
+                66,
+                77,
+                121
+              ],
+              [
+                40,
+                60,
+                70,
+                101
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A ratio table has a column with 24 above 80. Another column has a difference of 70 between its two numbers. What is its upper number?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "27",
+              "text": "That is one time too few. The simplest form is 3:10, with a difference of 7. 70 ÷ 7 = 10, and 3 × 10 = 30."
+            },
+            {
+              "option": "29",
+              "text": "That is 1 too little. The simplest form is 3:10, with a difference of 7. 70 ÷ 7 = 10, and 3 × 10 = 30."
+            },
+            {
+              "option": "38",
+              "text": "The numbers do not grow by the same amount. The simplest form is 3:10, with a difference of 7. 70 ÷ 7 = 10, and 3 × 10 = 30."
+            }
+          ],
+          "right": "30. The simplest form is 3:10, with a difference of 7. 70 ÷ 7 = 10, and 3 × 10 = 30."
+        }
+      ]
+    }
+  ]
+}

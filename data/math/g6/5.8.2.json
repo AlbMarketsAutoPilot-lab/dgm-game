@@ -1,0 +1,331 @@
+{
+  "id": "g6-5.8.2",
+  "number": "5.8.2",
+  "name": "Convert customary units using proportions",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two equal ratios",
+      "text": "A proportion says that two ratios are equal. For units, the first ratio is what you know: how many small units belong to 1 big unit. The second ratio has the known amount and an x. The same unit must stand above in both ratios, and the other unit below. Then find x: ask by which number one ratio is multiplied, and do the same with the other number. 1 meter is 100 centimeters, 1 kilogram is 1,000 grams."
+    },
+    {
+      "heading": "Example",
+      "text": "How many centimeters are 60 meters? 100/1 is x/60. The number below is 60 times as large, so x is 6,000."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which proportion tells how many milliliters are 12 liters? (milliliters over liters)",
+          "answer": "1,000/1 = x/12",
+          "wrong": [
+            {
+              "option": "1/1,000 = x/12",
+              "text": "The first ratio has the liters above. 1 liter = 1,000 milliliters. The x stands for the milliliters."
+            },
+            {
+              "option": "1,000/1 = 12/x",
+              "text": "12 are liters, so it belongs below. 1 liter = 1,000 milliliters. The x stands for the milliliters."
+            },
+            {
+              "option": "1,000/12 = 1/x",
+              "text": "This does not compare milliliters with liters. 1 liter = 1,000 milliliters. The x stands for the milliliters."
+            }
+          ],
+          "right": "1,000/1 = x/12. 1 liter = 1,000 milliliters. The x stands for the milliliters."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "This proportion finds the liters in 7,150 milliliters. What is x? 1,000/1 = 7,150/x",
+          "answer": "7.15",
+          "wrong": [
+            {
+              "option": "8.15",
+              "text": "That is 1 too much. 1,000 milliliters are 1 liter, so divide: 7,150 ÷ 1,000 = 7.15."
+            },
+            {
+              "option": "71.5",
+              "text": "Count the places of the decimal point again. 1,000 milliliters are 1 liter, so divide: 7,150 ÷ 1,000 = 7.15."
+            },
+            {
+              "option": "7.16",
+              "text": "That is 0.01 too much. 1,000 milliliters are 1 liter, so divide: 7,150 ÷ 1,000 = 7.15."
+            }
+          ],
+          "right": "7.15. 1,000 milliliters are 1 liter, so divide: 7,150 ÷ 1,000 = 7.15."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The table changes units. Find the missing centimeters.",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "That is 1 too little. 1 centimeter = 10 millimeters. 70 ÷ 10 = 7."
+            },
+            {
+              "option": "70",
+              "text": "That is 10 times too much. 1 centimeter = 10 millimeters. 70 ÷ 10 = 7."
+            },
+            {
+              "option": "10",
+              "text": "That is how many millimeters are 1 centimeter. 1 centimeter = 10 millimeters. 70 ÷ 10 = 7."
+            }
+          ],
+          "right": "7. 1 centimeter = 10 millimeters. 70 ÷ 10 = 7.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "Millimeters",
+              "Centimeters"
+            ],
+            "rows": [
+              [
+                20,
+                70,
+                80
+              ],
+              [
+                2,
+                "?",
+                8
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "11,000 grams are 11 kilograms. Which number of kilograms goes with 3,000 grams?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "That is 1 too much. 11,000 ÷ 11 = 1,000 grams for 1 kilogram, and 3,000 ÷ 1,000 = 3."
+            },
+            {
+              "option": "1,000",
+              "text": "That is how many grams are 1 kilogram. 11,000 ÷ 11 = 1,000 grams for 1 kilogram, and 3,000 ÷ 1,000 = 3."
+            },
+            {
+              "option": "30",
+              "text": "That is 10 times too much. 11,000 ÷ 11 = 1,000 grams for 1 kilogram, and 3,000 ÷ 1,000 = 3."
+            }
+          ],
+          "right": "3. 11,000 ÷ 11 = 1,000 grams for 1 kilogram, and 3,000 ÷ 1,000 = 3."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam wants to change 12,000 meters into x kilometers and writes 1,000/1 = x/12,000 (meters over kilometers). What is wrong?",
+          "answer": "12,000 must be above x",
+          "wrong": [
+            {
+              "option": "1,000 must be above 1",
+              "text": "The first ratio is right: 1,000 meters over 1 kilometer. 1 kilometer = 1,000 meters. The right proportion is 1,000/1 = 12,000/x."
+            },
+            {
+              "option": "Nothing is wrong",
+              "text": "The meters must stand above in both ratios. 1 kilometer = 1,000 meters. The right proportion is 1,000/1 = 12,000/x."
+            },
+            {
+              "option": "The x must be in both ratios",
+              "text": "One unknown number is enough. 1 kilometer = 1,000 meters. The right proportion is 1,000/1 = 12,000/x."
+            }
+          ],
+          "right": "12,000 must be above x. 1 kilometer = 1,000 meters. The right proportion is 1,000/1 = 12,000/x."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "400 grams of dried fruit cost $7.80. What do 2 kilograms cost at the same rate?",
+          "answer": "$39",
+          "wrong": [
+            {
+              "option": "$390",
+              "text": "Count the places again. 2 kilograms are 2,000 grams. That is 2,000 ÷ 400 = 5 times as much, so 5 × $7.80 = $39."
+            },
+            {
+              "option": "$46.80",
+              "text": "That is 400 grams too many. 2 kilograms are 2,000 grams. That is 2,000 ÷ 400 = 5 times as much, so 5 × $7.80 = $39."
+            },
+            {
+              "option": "$40",
+              "text": "That is $1 too much. 2 kilograms are 2,000 grams. That is 2,000 ÷ 400 = 5 times as much, so 5 × $7.80 = $39."
+            }
+          ],
+          "right": "$39. 2 kilograms are 2,000 grams. That is 2,000 ÷ 400 = 5 times as much, so 5 × $7.80 = $39."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Two equal ratios",
+        "text": "A proportion says that two ratios are equal. For units, the first ratio is what you know: how many small units belong to 1 big unit. The second ratio has the known amount and an x. The same unit must stand above in both ratios, and the other unit below. Then find x: ask by which number one ratio is multiplied, and do the same with the other number. 1 foot is 12 inches, 1 yard is 3 feet, 1 pound is 16 ounces, 1 gallon is 4 quarts or 8 pints."
+      },
+      {
+        "heading": "Example",
+        "text": "How many inches are 60 feet? 12/1 is x/60. The number below is 60 times as large, so x is 720."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Which proportion tells how many gallons are 160 pints? (pints over gallons)",
+            "answer": "8/1 = 160/x",
+            "wrong": [
+              {
+                "option": "8/1 = x/160",
+                "text": "160 are pints, so it belongs above. 1 gallon = 8 pints. The x stands for the gallons."
+              },
+              {
+                "option": "1/8 = 160/x",
+                "text": "The first ratio has the gallons above. 1 gallon = 8 pints. The x stands for the gallons."
+              },
+              {
+                "option": "8/160 = x/1",
+                "text": "This does not compare pints with gallons. 1 gallon = 8 pints. The x stands for the gallons."
+              }
+            ],
+            "right": "8/1 = 160/x. 1 gallon = 8 pints. The x stands for the gallons."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "This proportion finds the gallons in 19 quarts. What is x? 4/1 = 19/x",
+            "answer": "4 3/4",
+            "wrong": [
+              {
+                "option": "4 3/10",
+                "text": "The units do not go by tens. 4 quarts are 1 gallon, so divide: 19 ÷ 4 = 4 3/4."
+              },
+              {
+                "option": "4",
+                "text": "3 quarts are left over. 4 quarts are 1 gallon, so divide: 19 ÷ 4 = 4 3/4."
+              },
+              {
+                "option": "3 3/4",
+                "text": "That is 1 too little. 4 quarts are 1 gallon, so divide: 19 ÷ 4 = 4 3/4."
+              }
+            ],
+            "right": "4 3/4. 4 quarts are 1 gallon, so divide: 19 ÷ 4 = 4 3/4."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The table changes units. Find the missing pounds.",
+            "answer": "5",
+            "wrong": [
+              {
+                "option": "4",
+                "text": "That is 1 too little. 1 pound = 16 ounces. 80 ÷ 16 = 5."
+              },
+              {
+                "option": "16",
+                "text": "That is how many ounces are 1 pound. 1 pound = 16 ounces. 80 ÷ 16 = 5."
+              },
+              {
+                "option": "9",
+                "text": "That belongs to another column. 1 pound = 16 ounces. 80 ÷ 16 = 5."
+              }
+            ],
+            "right": "5. 1 pound = 16 ounces. 80 ÷ 16 = 5.",
+            "pic": {
+              "kind": "rtab",
+              "heads": [
+                "Ounces",
+                "Pounds"
+              ],
+              "rows": [
+                [
+                  64,
+                  80,
+                  144
+                ],
+                [
+                  4,
+                  "?",
+                  9
+                ]
+              ]
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "18 feet are 6 yards. Use this ratio: how many yards are 12 feet?",
+            "answer": "4",
+            "wrong": [
+              {
+                "option": "3",
+                "text": "That is 1 too little. 18 ÷ 6 = 3 feet for 1 yard, and 12 ÷ 3 = 4."
+              },
+              {
+                "option": "2",
+                "text": "That is only the difference. 18 ÷ 6 = 3 feet for 1 yard, and 12 ÷ 3 = 4."
+              },
+              {
+                "option": "10",
+                "text": "The first 6 yards do not count. 18 ÷ 6 = 3 feet for 1 yard, and 12 ÷ 3 = 4."
+              }
+            ],
+            "right": "4. 18 ÷ 6 = 3 feet for 1 yard, and 12 ÷ 3 = 4."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Kai wants to change 16 cups into x quarts and writes 4/1 = 16/x (cups over quarts). What is wrong?",
+            "answer": "Nothing is wrong",
+            "wrong": [
+              {
+                "option": "16 must be above x",
+                "text": "16 is in the right place: it counts cups. 1 quart = 4 cups. The right proportion is 4/1 = 16/x."
+              },
+              {
+                "option": "4 must be above 1",
+                "text": "The first ratio is right: 4 cups over 1 quart. 1 quart = 4 cups. The right proportion is 4/1 = 16/x."
+              },
+              {
+                "option": "The x must be in both ratios",
+                "text": "One unknown number is enough. 1 quart = 4 cups. The right proportion is 4/1 = 16/x."
+              }
+            ],
+            "right": "Nothing is wrong. 1 quart = 4 cups. The right proportion is 4/1 = 16/x."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "6 ounces of coffee cost $6.30. Use a proportion: how much are 3 pounds?",
+            "answer": "$50.40",
+            "wrong": [
+              {
+                "option": "$37.80",
+                "text": "A pound has 16 ounces, not 12. 3 pounds are 48 ounces. That is 48 ÷ 6 = 8 times as much, so 8 × $6.30 = $50.40."
+              },
+              {
+                "option": "$18.90",
+                "text": "6 ounces are not 1 pound. 3 pounds are 48 ounces. That is 48 ÷ 6 = 8 times as much, so 8 × $6.30 = $50.40."
+              },
+              {
+                "option": "$56.70",
+                "text": "That is 6 ounces too many. 3 pounds are 48 ounces. That is 48 ÷ 6 = 8 times as much, so 8 × $6.30 = $50.40."
+              }
+            ],
+            "right": "$50.40. 3 pounds are 48 ounces. That is 48 ÷ 6 = 8 times as much, so 8 × $6.30 = $50.40."
+          }
+        ]
+      }
+    ]
+  }
+}

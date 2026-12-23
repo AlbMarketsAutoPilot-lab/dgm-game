@@ -1,0 +1,293 @@
+{
+  "id": "g6-5.5.1",
+  "number": "5.5.1",
+  "name": "Unit rates",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "How much for one?",
+      "text": "A rate compares two amounts with different units. The unit rate tells the amount for 1. To find it, divide by the number whose unit should become 1. So every rate has two unit rates, and the words tell you which one is asked: pages per minute, or minutes per page. If the time is in minutes and the rate is per hour, use that an hour has 60 minutes. Divide or multiply both numbers until the time is 60."
+    },
+    {
+      "heading": "Example",
+      "text": "A press prints 6,000 pages in 4 hours. That is 1,500 pages per hour, because 6,000 divided by 4 is 1,500."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A truck needs 4 hours for 314 kilometers. How many kilometers is that per hour?",
+          "answer": "78.5",
+          "wrong": [
+            {
+              "option": "78",
+              "text": "Do not leave the remainder out. 314 ÷ 4 = 78.5."
+            },
+            {
+              "option": "68.5",
+              "text": "Check the tens. 314 ÷ 4 = 78.5."
+            },
+            {
+              "option": "78.4",
+              "text": "That is 0.1 too little. 314 ÷ 4 = 78.5."
+            }
+          ],
+          "right": "78.5. 314 ÷ 4 = 78.5."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A copier prints 253 pages in 5.5 minutes. What is the unit rate? How many pages is that per minute?",
+          "answer": "46",
+          "wrong": [
+            {
+              "option": "42",
+              "text": "Check: 5.5 × 42 is too little. 253 ÷ 5.5 = 46. Check: 46 × 5.5 = 253."
+            },
+            {
+              "option": "45",
+              "text": "That is 1 too little. 253 ÷ 5.5 = 46. Check: 46 × 5.5 = 253."
+            },
+            {
+              "option": "460",
+              "text": "The decimal point is in the wrong place. 253 ÷ 5.5 = 46. Check: 46 × 5.5 = 253."
+            }
+          ],
+          "right": "46. 253 ÷ 5.5 = 46. Check: 46 × 5.5 = 253."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A tap fills 24 liters in 15 minutes. Which one is a unit rate of this?",
+          "answer": "1.6 liters per minute",
+          "wrong": [
+            {
+              "option": "1.6 minutes per liter",
+              "text": "24 ÷ 15 = 1.6 tells the liters for 1 minute. For 1 minute: 24 ÷ 15 = 1.6. For 1 liter: 15 ÷ 24 = 0.625."
+            },
+            {
+              "option": "9.5 liters per minute",
+              "text": "A unit rate comes from a division, not from a difference. For 1 minute: 24 ÷ 15 = 1.6. For 1 liter: 15 ÷ 24 = 0.625."
+            },
+            {
+              "option": "0.625 liters per minute",
+              "text": "15 ÷ 24 = 0.625 tells the minutes for 1 liter. For 1 minute: 24 ÷ 15 = 1.6. For 1 liter: 15 ÷ 24 = 0.625."
+            }
+          ],
+          "right": "1.6 liters per minute. For 1 minute: 24 ÷ 15 = 1.6. For 1 liter: 15 ÷ 24 = 0.625."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A press folds 24 flyers in 6 minutes. How many seconds is that per flyer?",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "Use all the minutes and all the things. 6 × 60 = 360 seconds, and 360 ÷ 24 = 15."
+            },
+            {
+              "option": "4",
+              "text": "That is how many flyers it does in 1 minute. 6 × 60 = 360 seconds, and 360 ÷ 24 = 15."
+            },
+            {
+              "option": "25",
+              "text": "A minute has 60 seconds, not 100. 6 × 60 = 360 seconds, and 360 ÷ 24 = 15."
+            }
+          ],
+          "right": "15. 6 × 60 = 360 seconds, and 360 ÷ 24 = 15."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A canoe goes 4.2 kilometers in 24 minutes. What is the unit rate in kilometers per hour?",
+          "answer": "10.5",
+          "wrong": [
+            {
+              "option": "1.68",
+              "text": "Find the part for 1 minute first, then for 60 minutes. Divide by 24 for 1 minute, and multiply by 60 for an hour: 4.2 × 60 = 252, and 252 ÷ 24 = 10.5."
+            },
+            {
+              "option": "40.2",
+              "text": "The rate multiplies, it does not add. Divide by 24 for 1 minute, and multiply by 60 for an hour: 4.2 × 60 = 252, and 252 ÷ 24 = 10.5."
+            },
+            {
+              "option": "17.5",
+              "text": "An hour has 60 minutes, not 100. Divide by 24 for 1 minute, and multiply by 60 for an hour: 4.2 × 60 = 252, and 252 ÷ 24 = 10.5."
+            }
+          ],
+          "right": "10.5. Divide by 24 for 1 minute, and multiply by 60 for an hour: 4.2 × 60 = 252, and 252 ÷ 24 = 10.5."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A camera takes 56 photos in 40 seconds. How many photos is that per minute?",
+          "answer": "84",
+          "wrong": [
+            {
+              "option": "56",
+              "text": "That is only the number in 40 seconds. Divide both numbers by 20: 2.8 in 2 seconds. 2 × 30 = 60, so 2.8 × 30 = 84."
+            },
+            {
+              "option": "76",
+              "text": "The rate multiplies, it does not add. Divide both numbers by 20: 2.8 in 2 seconds. 2 × 30 = 60, so 2.8 × 30 = 84."
+            },
+            {
+              "option": "74",
+              "text": "That is 10 too little. Divide both numbers by 20: 2.8 in 2 seconds. 2 × 30 = 60, so 2.8 × 30 = 84."
+            }
+          ],
+          "right": "84. Divide both numbers by 20: 2.8 in 2 seconds. 2 × 30 = 60, so 2.8 × 30 = 84."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "How much for one?",
+        "text": "A rate compares two amounts with different units. The unit rate tells the amount for 1. To find it, divide by the number whose unit should become 1. So every rate has two unit rates, and the words tell you which one is asked: pages per minute, or minutes per page. If the time is in minutes and the rate is per hour, use that an hour has 60 minutes. Divide or multiply both numbers until the time is 60."
+      },
+      {
+        "heading": "Example",
+        "text": "A press prints 6,000 pages in 4 hours. That is 1,500 pages per hour, because 6,000 divided by 4 is 1,500."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A bus travels 417 miles in 6 hours. What is its unit rate in miles per hour?",
+            "answer": "69.5",
+            "wrong": [
+              {
+                "option": "69",
+                "text": "Do not leave the remainder out. 417 ÷ 6 = 69.5."
+              },
+              {
+                "option": "411",
+                "text": "A rate per hour needs a division, not a subtraction. 417 ÷ 6 = 69.5."
+              },
+              {
+                "option": "208.5",
+                "text": "Divide by 6, not by 2. 417 ÷ 6 = 69.5."
+              }
+            ],
+            "right": "69.5. 417 ÷ 6 = 69.5."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A copier prints 21 pages in 1.5 minutes. How many pages is that per minute?",
+            "answer": "14",
+            "wrong": [
+              {
+                "option": "18",
+                "text": "Check: 1.5 × 18 is too much. 21 ÷ 1.5 = 14. Check: 14 × 1.5 = 21."
+              },
+              {
+                "option": "140",
+                "text": "The decimal point is in the wrong place. 21 ÷ 1.5 = 14. Check: 14 × 1.5 = 21."
+              },
+              {
+                "option": "21",
+                "text": "Divide by 1.5, not by 1. 21 ÷ 1.5 = 14. Check: 14 × 1.5 = 21."
+              }
+            ],
+            "right": "14. 21 ÷ 1.5 = 14. Check: 14 × 1.5 = 21."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "10 hours of work earn 4 tokens. Which one is a unit rate of this?",
+            "answer": "0.4 tokens per hour",
+            "wrong": [
+              {
+                "option": "6.5 tokens per hour",
+                "text": "A unit rate comes from a division, not from a difference. For 1 hour: 4 ÷ 10 = 0.4. For 1 token: 10 ÷ 4 = 2.5."
+              },
+              {
+                "option": "0.4 hours per token",
+                "text": "4 ÷ 10 = 0.4 tells the tokens for 1 hour. For 1 hour: 4 ÷ 10 = 0.4. For 1 token: 10 ÷ 4 = 2.5."
+              },
+              {
+                "option": "40 tokens per hour",
+                "text": "Divide the two amounts, do not multiply them. For 1 hour: 4 ÷ 10 = 0.4. For 1 token: 10 ÷ 4 = 2.5."
+              }
+            ],
+            "right": "0.4 tokens per hour. For 1 hour: 4 ÷ 10 = 0.4. For 1 token: 10 ÷ 4 = 2.5."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A printer makes 75 posters in 10 minutes. How many seconds is that per poster?",
+            "answer": "8",
+            "wrong": [
+              {
+                "option": "16",
+                "text": "That is twice as long. 10 × 60 = 600 seconds, and 600 ÷ 75 = 8."
+              },
+              {
+                "option": "525",
+                "text": "Divide the seconds, do not subtract. 10 × 60 = 600 seconds, and 600 ÷ 75 = 8."
+              },
+              {
+                "option": "9",
+                "text": "That is 1 too much. 10 × 60 = 600 seconds, and 600 ÷ 75 = 8."
+              }
+            ],
+            "right": "8. 10 × 60 = 600 seconds, and 600 ÷ 75 = 8."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A canoe goes 2.3 miles in 12 minutes. At this rate, how many miles is that per hour?",
+            "answer": "11.5",
+            "wrong": [
+              {
+                "option": "0.46",
+                "text": "Find the part for 1 minute first, then for 60 minutes. Divide by 12 for 1 minute, and multiply by 60 for an hour: 2.3 × 60 = 138, and 138 ÷ 12 = 11.5."
+              },
+              {
+                "option": "4.6",
+                "text": "Twice 12 minutes is 24 minutes, not an hour. Divide by 12 for 1 minute, and multiply by 60 for an hour: 2.3 × 60 = 138, and 138 ÷ 12 = 11.5."
+              },
+              {
+                "option": "2.3",
+                "text": "That is only the way in 12 minutes. Divide by 12 for 1 minute, and multiply by 60 for an hour: 2.3 × 60 = 138, and 138 ÷ 12 = 11.5."
+              }
+            ],
+            "right": "11.5. Divide by 12 for 1 minute, and multiply by 60 for an hour: 2.3 × 60 = 138, and 138 ÷ 12 = 11.5."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A camera takes 14 photos in 8 seconds. How many photos is that per minute?",
+            "answer": "105",
+            "wrong": [
+              {
+                "option": "66",
+                "text": "The rate multiplies, it does not add. Divide both numbers by 4: 3.5 in 2 seconds. 2 × 30 = 60, so 3.5 × 30 = 105."
+              },
+              {
+                "option": "14",
+                "text": "That is only the number in 8 seconds. Divide both numbers by 4: 3.5 in 2 seconds. 2 × 30 = 60, so 3.5 × 30 = 105."
+              },
+              {
+                "option": "175",
+                "text": "A minute has 60 seconds, not 100. Divide both numbers by 4: 3.5 in 2 seconds. 2 × 30 = 60, so 3.5 × 30 = 105."
+              }
+            ],
+            "right": "105. Divide both numbers by 4: 3.5 in 2 seconds. 2 × 30 = 60, so 3.5 × 30 = 105."
+          }
+        ]
+      }
+    ]
+  }
+}

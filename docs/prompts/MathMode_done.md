@@ -1753,7 +1753,20 @@
   a letter) and `ebar` (a whole above its parts, or two bars that are compared). Seen at 390x844, 360x640 and 844x390. Repaired on
   the way: up to a quarter of the questions of some solving chapters had only numbers next to the answer as wrong answers (real
   slips added on both sides), corrections that said the same sentence twice, and small labels in `ebar`.
-- **Next:** Grade 6 Topic 5, in a new session, from its card `docs/prompts/MathMode_M9_G6.md`. Both cut-off repairs are on main
+- **Grade 6 Topic 5 "Understand and Use Ratio and Rate" (M9, 23 Dec 2026), 22 chapters, 5.1.1 to 5.10.1** (owner's list, 10
+  lessons). `src/math/g6/t05.ts`, 132 question makers (6 for each chapter: 2 easy, 2 medium, 2 hard), most with two sentence forms.
+  `checkT5` in `test/g6/check05.ts` works every answer out again: each kind of question has its own reader, which tests every
+  option, and only the right one may pass; units are changed by its own table, and tables, boxes and graphs are read from the
+  picture. It goes past Grade 5 (Common Core 6.RP.A.1 to A.3): ratios and simplest form, tape diagrams, equivalent ratios with
+  decimals and fractions, ratio tables, comparing ratios, graphs through 0, unit rates, unit prices, average speed, machines that
+  work together, and units changed with ratios and proportions. **Metric and US:** Lessons 5.5, 5.6, 5.8 and 5.9, and 5.7.2. A
+  chapter named after one system practices the other system in its other version (as in Grade 5 Topic 12). 5.10.1 changes between
+  the two systems, so its questions show both. No new picture kind: `tdia`, `rtab` and `plane` are used, now also as answers;
+  `tdia` and `rtab` answers stand in one column on a phone (`src/ui/quiz.ts`), because the numbers were too small in two. Seen at
+  390x844, 360x640 and 844x390. Repaired on the way: corrections that went on with a rounded number (3.333 × 6 = 20), a chapter
+  that could hang (quarters of a yard in 5.9.1), "1 feet", picture questions of 3 lines, wrong answers that were only the
+  next numbers, and the right number standing too rarely last (`nu` now chooses how many mistakes are smaller).
+- **Next:** Grade 6 Topic 6, in a new session, from its card `docs/prompts/MathMode_M9_G6.md`. Both cut-off repairs are on main
   (pull request #82).
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

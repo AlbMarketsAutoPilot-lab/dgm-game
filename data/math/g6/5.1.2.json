@@ -1,0 +1,193 @@
+{
+  "id": "g6-5.1.2",
+  "number": "5.1.2",
+  "name": "Use tape diagrams to solve ratio word problems",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Every box is worth the same",
+      "text": "A tape diagram shows a ratio with equal boxes. Ask first: which boxes belong to the number I know? It can be one row, both rows, or only the extra boxes of the longer row. Divide the number by these boxes to get one box. Then multiply for the boxes you need. A ratio with three numbers has three rows. If one person gives something to another until both are equal, only half of the extra boxes move. Draw the boxes yourself when there is no picture."
+    },
+    {
+      "heading": "Example",
+      "text": "Two rows have 1 box and 3 boxes. The longer row is 600 greater. That is 2 boxes, so one box is 300, and both rows together are 1,200."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "There are 240 adults. How many kids are there?",
+          "answer": "90",
+          "wrong": [
+            {
+              "option": "60",
+              "text": "That is one box too few. One box is 240 ÷ 8 = 30. Then 3 × 30 = 90."
+            },
+            {
+              "option": "30",
+              "text": "That is only one box. One box is 240 ÷ 8 = 30. Then 3 × 30 = 90."
+            },
+            {
+              "option": "235",
+              "text": "Count what each box stands for, not only the boxes. One box is 240 ÷ 8 = 30. Then 3 × 30 = 90."
+            }
+          ],
+          "right": "90. One box is 240 ÷ 8 = 30. Then 3 × 30 = 90.",
+          "pic": {
+            "kind": "tdia",
+            "rows": [
+              [
+                "Adults",
+                8
+              ],
+              [
+                "Kids",
+                3
+              ]
+            ],
+            "vals": [
+              240,
+              "?"
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "There are 144 instruments in all. How many are in one box?",
+          "answer": "18",
+          "wrong": [
+            {
+              "option": "72",
+              "text": "The boxes are equal, not the two rows. There are 3 + 5 = 8 boxes, and 144 ÷ 8 = 18."
+            },
+            {
+              "option": "28",
+              "text": "Check the tens. There are 3 + 5 = 8 boxes, and 144 ÷ 8 = 18."
+            },
+            {
+              "option": "48",
+              "text": "144 belongs to both rows, not only to the first. There are 3 + 5 = 8 boxes, and 144 ÷ 8 = 18."
+            }
+          ],
+          "right": "18. There are 3 + 5 = 8 boxes, and 144 ÷ 8 = 18.",
+          "pic": {
+            "kind": "tdia",
+            "rows": [
+              [
+                "Drums",
+                3
+              ],
+              [
+                "Flutes",
+                5
+              ]
+            ],
+            "all": 144
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "There are 66 more adults than kids. How many in all?",
+          "answer": "154",
+          "wrong": [
+            {
+              "option": "220",
+              "text": "The 66 are already in the longer row. 3 more boxes are 66, so one box is 66 ÷ 3 = 22. All 7 boxes: 7 × 22 = 154."
+            },
+            {
+              "option": "462",
+              "text": "66 is 3 boxes, not 1 box. 3 more boxes are 66, so one box is 66 ÷ 3 = 22. All 7 boxes: 7 × 22 = 154."
+            },
+            {
+              "option": "164",
+              "text": "That is 10 too much. 3 more boxes are 66, so one box is 66 ÷ 3 = 22. All 7 boxes: 7 × 22 = 154."
+            }
+          ],
+          "right": "154. 3 more boxes are 66, so one box is 66 ÷ 3 = 22. All 7 boxes: 7 × 22 = 154.",
+          "pic": {
+            "kind": "tdia",
+            "rows": [
+              [
+                "Adults",
+                5
+              ],
+              [
+                "Kids",
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A trail mix is made from nuts, raisins, and seeds in the ratio 1:4:7. How many bags of seeds are in 168 bags of trail mix?",
+          "answer": "98",
+          "wrong": [
+            {
+              "option": "56",
+              "text": "The three parts are not equal. There are 1 + 4 + 7 = 12 parts, and one part is 168 ÷ 12 = 14. Then 7 × 14 = 98."
+            },
+            {
+              "option": "14",
+              "text": "That is the nuts. There are 1 + 4 + 7 = 12 parts, and one part is 168 ÷ 12 = 14. Then 7 × 14 = 98."
+            },
+            {
+              "option": "70",
+              "text": "That is everything without the seeds. There are 1 + 4 + 7 = 12 parts, and one part is 168 ÷ 12 = 14. Then 7 × 14 = 98."
+            }
+          ],
+          "right": "98. There are 1 + 4 + 7 = 12 parts, and one part is 168 ÷ 12 = 14. Then 7 × 14 = 98."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana and Tao share a prize in the ratio 5:8. Tao gets $30 more than Ana. How much money is the prize in all?",
+          "answer": "$130",
+          "wrong": [
+            {
+              "option": "$80",
+              "text": "That is only the money of Tao. Tao has 8 − 5 = 3 more parts, so one part is $30 ÷ 3 = $10. All 13 parts: 13 × $10 = $130."
+            },
+            {
+              "option": "$50",
+              "text": "That is only the money of Ana. Tao has 8 − 5 = 3 more parts, so one part is $30 ÷ 3 = $10. All 13 parts: 13 × $10 = $130."
+            },
+            {
+              "option": "$100",
+              "text": "The share of Tao has 8 parts. Tao has 8 − 5 = 3 more parts, so one part is $30 ÷ 3 = $10. All 13 parts: 13 × $10 = $130."
+            }
+          ],
+          "right": "$130. Tao has 8 − 5 = 3 more parts, so one part is $30 ÷ 3 = $10. All 13 parts: 13 × $10 = $130."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai and Ana have stickers in the ratio 11:7. Kai gives 22 stickers to Ana, and now both have the same number. How many did Ana have before?",
+          "answer": "77",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "That is only one part. The difference is 11 − 7 = 4 parts, and Kai gives away half of it. So 22 stickers are 2 parts, one part is 11, and 7 × 11 = 77."
+            },
+            {
+              "option": "99",
+              "text": "That is what each of them has now. The difference is 11 − 7 = 4 parts, and Kai gives away half of it. So 22 stickers are 2 parts, one part is 11, and 7 × 11 = 77."
+            },
+            {
+              "option": "88",
+              "text": "That is one part too many. The difference is 11 − 7 = 4 parts, and Kai gives away half of it. So 22 stickers are 2 parts, one part is 11, and 7 × 11 = 77."
+            }
+          ],
+          "right": "77. The difference is 11 − 7 = 4 parts, and Kai gives away half of it. So 22 stickers are 2 parts, one part is 11, and 7 × 11 = 77."
+        }
+      ]
+    }
+  ]
+}
