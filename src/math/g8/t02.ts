@@ -733,4 +733,4 @@ export const CHAPTERS: GkChapter[] = [
   CU("2.9.1", "wls"), CH("2.9.2", "gsi"), CH("2.9.3", "wlg"), CH("2.9.4", "sfg"), CH("2.9.5", "glu"), CH("2.9.6", "sft"),
 ];
 // for later Topics: equations as lists of parts, and lines with their text, graph and table
-export { B, type E, fin, l4, lines, ln, lnO, pt, q4, sol, slips, slQ, slS, T, tab, txt, work };
+export { B, bC, bY, DNT, type E, fin, inv1, kF, l4, lat, lines, ln, lnO, loQ, lt, num, pt, q4, rf, rr2, seg, sgn, slC, sol, step, tC, tW, uneven, UPT, wb, z, slips, slQ, slS, T, tab, txt, work };

@@ -1,0 +1,338 @@
+{
+  "id": "g8-3.1.1",
+  "number": "3.1.1",
+  "name": "Identify functions from ordered pairs, arrow diagrams, and tables",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "One input, one output",
+      "text": "A relation joins inputs with outputs: as ordered pairs (input, output), with arrows, or in a table. It is a function if every input has exactly one output. So look at the inputs, the first numbers: if one of them comes twice with two different outputs, it is no function. Two inputs may share the same output; that is allowed. A rule such as “multiply by 3” is a function, because it always gives one result."
+    },
+    {
+      "heading": "Example",
+      "text": "(100, 700), (200, 500) and (300, 700) are a function: 700 comes twice, but only as an output. With (100, 900) added, the input **100** has two outputs, and it is no function."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which set of ordered pairs is a function?",
+          "answer": "(6, 15), (−9, −2), (4, 6), (15, 9)",
+          "wrong": [
+            {
+              "option": "(0, −8), (0, 1), (−2, 5), (−5, 10)",
+              "text": "The input 0 has two outputs, −8 and 1. Every input, the first number, has exactly one output."
+            },
+            {
+              "option": "(7, 9), (4, 2), (9, 10), (7, 15)",
+              "text": "The input 7 has two outputs, 9 and 15. Every input, the first number, has exactly one output."
+            },
+            {
+              "option": "(1, −6), (15, 1), (15, −3), (3, −6)",
+              "text": "The input 15 has two outputs, 1 and −3. Every input, the first number, has exactly one output."
+            }
+          ],
+          "right": "(6, 15), (−9, −2), (4, 6), (15, 9). Every input, the first number, has exactly one output."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Does this arrow diagram show a function? Why?",
+          "answer": "Yes: one output for each input",
+          "wrong": [
+            {
+              "option": "Yes: every output has one input",
+              "text": "The output −2 has two inputs, and that is allowed. One arrow starts at each input."
+            },
+            {
+              "option": "No: one input has two outputs",
+              "text": "Follow the arrows: only one starts at each input. One arrow starts at each input."
+            },
+            {
+              "option": "No: two inputs share an output",
+              "text": "That is allowed. Only two outputs for one input are not. One arrow starts at each input."
+            }
+          ],
+          "right": "Yes: one output for each input. One arrow starts at each input.",
+          "pic": {
+            "kind": "arrows",
+            "l": [
+              "−4",
+              "4",
+              "7"
+            ],
+            "r": [
+              "−8",
+              "−2",
+              "9"
+            ],
+            "to": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The table shows a function. What is the missing output?",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "−15",
+              "text": "The number is right, but its sign is wrong. The input 1 is there twice, and a function gives it the same output each time."
+            },
+            {
+              "option": "1",
+              "text": "That is the input. The input 1 is there twice, and a function gives it the same output each time."
+            },
+            {
+              "option": "−4",
+              "text": "−4 is the output of 21. The input 1 is there twice, and a function gives it the same output each time."
+            }
+          ],
+          "right": "15. The input 1 is there twice, and a function gives it the same output each time.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "input",
+              "output"
+            ],
+            "rows": [
+              [
+                "1",
+                "21",
+                "8",
+                "23",
+                "1"
+              ],
+              [
+                "15",
+                "−4",
+                "14",
+                "24",
+                "?"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "In which arrow diagram does each input have one output?",
+          "answer": "Arrows −6 to −2, −3 to −2, 0 to 12, 12 to 16",
+          "wrong": [
+            {
+              "option": "Arrows −3 to 18, −3 to 19, 1 to −2, −1 to −2",
+              "text": "Two arrows start at the input −3. One arrow starts at each input."
+            },
+            {
+              "option": "Arrows −4 to 17, 1 to 3, 1 to 0, 9 to 6, −2 to 3",
+              "text": "Two arrows start at the input 1. One arrow starts at each input."
+            },
+            {
+              "option": "Arrows 1 to 0, 1 to −1, 4 to 17, −4 to 0",
+              "text": "Two arrows start at the input 1. One arrow starts at each input."
+            }
+          ],
+          "right": "Arrows −6 to −2, −3 to −2, 0 to 12, 12 to 16. One arrow starts at each input.",
+          "optionPics": {
+            "Arrows −6 to −2, −3 to −2, 0 to 12, 12 to 16": {
+              "kind": "arrows",
+              "l": [
+                "−6",
+                "−3",
+                "0",
+                "12"
+              ],
+              "r": [
+                "−7",
+                "−2",
+                "12",
+                "16"
+              ],
+              "to": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "sm": true
+            },
+            "Arrows −3 to 18, −3 to 19, 1 to −2, −1 to −2": {
+              "kind": "arrows",
+              "l": [
+                "−3",
+                "−1",
+                "1"
+              ],
+              "r": [
+                "−2",
+                "18",
+                "19"
+              ],
+              "to": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "sm": true
+            },
+            "Arrows −4 to 17, 1 to 3, 1 to 0, 9 to 6, −2 to 3": {
+              "kind": "arrows",
+              "l": [
+                "−4",
+                "−2",
+                "1",
+                "9"
+              ],
+              "r": [
+                "0",
+                "3",
+                "6",
+                "17"
+              ],
+              "to": [
+                [
+                  0,
+                  3
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "sm": true
+            },
+            "Arrows 1 to 0, 1 to −1, 4 to 17, −4 to 0": {
+              "kind": "arrows",
+              "l": [
+                "−4",
+                "1",
+                "4"
+              ],
+              "r": [
+                "−1",
+                "0",
+                "17"
+              ],
+              "to": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  0,
+                  1
+                ]
+              ],
+              "sm": true
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "(9, 8), (18, 13), (13, 1), (8, 19). Turn every pair around: outputs become inputs. Do you get a function?",
+          "answer": "Yes: one output for each input",
+          "wrong": [
+            {
+              "option": "No: 13 then has two outputs",
+              "text": "13 is there only once as an output. All four outputs are different, so every new input has one output."
+            },
+            {
+              "option": "No: 19 then has two outputs",
+              "text": "19 is there only once as an output. All four outputs are different, so every new input has one output."
+            },
+            {
+              "option": "No: 8 then has two outputs",
+              "text": "8 is there only once as an output. All four outputs are different, so every new input has one output."
+            }
+          ],
+          "right": "Yes: one output for each input. All four outputs are different, so every new input has one output."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which of these rules can give more than one output?",
+          "answer": "From a number of pages to a book that long",
+          "wrong": [
+            {
+              "option": "From a number to 3 times the number",
+              "text": "Here every input has exactly one output. Many books have the same number of pages."
+            },
+            {
+              "option": "From a book to its number of pages",
+              "text": "Here every input has exactly one output. Many books have the same number of pages."
+            },
+            {
+              "option": "From a day of this year to the sunrise time in Oslo",
+              "text": "Here every input has exactly one output. Many books have the same number of pages."
+            }
+          ],
+          "right": "From a number of pages to a book that long. Many books have the same number of pages."
+        }
+      ]
+    }
+  ]
+}

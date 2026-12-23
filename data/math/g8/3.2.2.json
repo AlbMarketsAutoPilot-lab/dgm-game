@@ -1,0 +1,259 @@
+{
+  "id": "g8-3.2.2",
+  "number": "3.2.2",
+  "name": "Complete a table for a linear function",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Put in x, get y",
+      "text": "A linear function y = mx + b gives one y for every x. To complete its table, put in the x of the column: multiply it by m, and then add b. Use parentheses for a negative x. If y is given and x is missing, solve the equation: first undo + b, then divide by m. If the equation is not solved for y, put in the number for x and solve for y. At the end, check that the column fits the equation."
+    },
+    {
+      "heading": "Example",
+      "text": "y = 300x − 1,000: for x = 40, y is 12,000 − 1,000 = **11,000**. If y is 29,000, then 300x = 30,000 and x = 100."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "This table shows the linear function y = 8x + 10. What is missing?",
+          "answer": "42",
+          "wrong": [
+            {
+              "option": "−42",
+              "text": "The number is right, but its sign is wrong. For x = 4: 8 × 4 + 10 = 32 + 10 = 42."
+            },
+            {
+              "option": "−22",
+              "text": "Watch the signs: 8 × 4 = 32. For x = 4: 8 × 4 + 10 = 32 + 10 = 42."
+            },
+            {
+              "option": "22",
+              "text": "Watch the sign of the 10. For x = 4: 8 × 4 + 10 = 32 + 10 = 42."
+            }
+          ],
+          "right": "42. For x = 4: 8 × 4 + 10 = 32 + 10 = 42.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                "1",
+                "4",
+                "5",
+                "7"
+              ],
+              [
+                "18",
+                "?",
+                "50",
+                "66"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Complete the table for y = −6x + 6. What is missing?",
+          "answer": "−42",
+          "wrong": [
+            {
+              "option": "42",
+              "text": "The number is right, but its sign is wrong. For x = 8: −6 × 8 + 6 = −48 + 6 = −42."
+            },
+            {
+              "option": "−84",
+              "text": "Multiply only x by −6, then add 6. For x = 8: −6 × 8 + 6 = −48 + 6 = −42."
+            },
+            {
+              "option": "−48",
+              "text": "The 6 is missing. For x = 8: −6 × 8 + 6 = −48 + 6 = −42."
+            }
+          ],
+          "right": "−42. For x = 8: −6 × 8 + 6 = −48 + 6 = −42.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                "1",
+                "2",
+                "4",
+                "8"
+              ],
+              [
+                "0",
+                "−6",
+                "−18",
+                "?"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Complete the table for y = −15/2 x − 6. What is missing?",
+          "answer": "−111",
+          "wrong": [
+            {
+              "option": "111",
+              "text": "The number is right, but its sign is wrong. For x = 14: −15/2 × 14 − 6 = −105 − 6 = −111."
+            },
+            {
+              "option": "−112",
+              "text": "That is 1 too little. For x = 14: −15/2 × 14 − 6 = −105 − 6 = −111."
+            },
+            {
+              "option": "−105",
+              "text": "The 6 is missing. For x = 14: −15/2 × 14 − 6 = −105 − 6 = −111."
+            }
+          ],
+          "right": "−111. For x = 14: −15/2 × 14 − 6 = −105 − 6 = −111.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                "−8",
+                "−4",
+                "0",
+                "14"
+              ],
+              [
+                "54",
+                "24",
+                "−6",
+                "?"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Complete the table for y = −9x − 5. What is missing?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "−6",
+              "text": "Watch the signs when you divide. −9x − 5 = −59, so −9x = −54 and x = 6."
+            },
+            {
+              "option": "−54",
+              "text": "Then divide by −9, too. −9x − 5 = −59, so −9x = −54 and x = 6."
+            },
+            {
+              "option": "5",
+              "text": "That is 1 too little. −9x − 5 = −59, so −9x = −54 and x = 6."
+            }
+          ],
+          "right": "6. −9x − 5 = −59, so −9x = −54 and x = 6.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                "−7",
+                "−6",
+                "2",
+                "?"
+              ],
+              [
+                "58",
+                "49",
+                "−23",
+                "−59"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "This table shows the linear function −25x + 5y = −40. What is missing?",
+          "answer": "22",
+          "wrong": [
+            {
+              "option": "−22",
+              "text": "Watch the signs. For x = 6: −150 + 5y = −40, so 5y = 110 and y = 22."
+            },
+            {
+              "option": "−8",
+              "text": "The part with x is missing. For x = 6: −150 + 5y = −40, so 5y = 110 and y = 22."
+            },
+            {
+              "option": "38",
+              "text": "Watch the sign of −40. For x = 6: −150 + 5y = −40, so 5y = 110 and y = 22."
+            }
+          ],
+          "right": "22. For x = 6: −150 + 5y = −40, so 5y = 110 and y = 22.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                "−1",
+                "1",
+                "4",
+                "6"
+              ],
+              [
+                "−13",
+                "−3",
+                "12",
+                "?"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "You complete a table for y = −9x + 1. x is −6, 5, 8. What is y each time?",
+          "answer": "55, −44, −71",
+          "wrong": [
+            {
+              "option": "54, −45, −72",
+              "text": "The 1 is missing. For x = −6: −9 × (−6) + 1 = 54 + 1 = 55."
+            },
+            {
+              "option": "53, −46, −73",
+              "text": "Watch the sign of the 1. For x = −6: −9 × (−6) + 1 = 54 + 1 = 55."
+            },
+            {
+              "option": "−53, 46, 73",
+              "text": "Watch the sign of −9. For x = −6: −9 × (−6) + 1 = 54 + 1 = 55."
+            }
+          ],
+          "right": "55, −44, −71. For x = −6: −9 × (−6) + 1 = 54 + 1 = 55."
+        }
+      ]
+    }
+  ]
+}

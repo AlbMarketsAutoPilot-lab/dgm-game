@@ -1,0 +1,149 @@
+{
+  "id": "g8-3.4.1",
+  "number": "3.4.1",
+  "name": "Write a linear equation from two points",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "First m, then b",
+      "text": "Two points fix one line y = mx + b. First find the slope m: the change of y divided by the change of x, in the same order for both. Then find b: put the numbers of one point in for x and y. That gives b = y − m × x. If one point has x = 0, its y is b, and you have it at once. At the end, check the equation with the other point: it must fit, too."
+    },
+    {
+      "heading": "Example",
+      "text": "(100, 900) and (300, 1,700): m = 800 ÷ 200 = 4. Then b = 900 − 400 = **500**, so y = 4x + 500. Check: 4 × 300 + 500 = 1,700."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which line goes through (0, 8) and (3, 26)?",
+          "answer": "y = 6x + 8",
+          "wrong": [
+            {
+              "option": "y = −6x + 8",
+              "text": "The line goes up from left to right, so its slope is positive. The rise is 18 and the run is 3, so the slope is 18/3 = 6. For x = 0, y is 8."
+            },
+            {
+              "option": "y = 6x − 8",
+              "text": "For x = 0, y is 8. The rise is 18 and the run is 3, so the slope is 18/3 = 6. For x = 0, y is 8."
+            },
+            {
+              "option": "y = 26/3 x + 8",
+              "text": "Divide the change of y by the change of x. The rise is 18 and the run is 3, so the slope is 18/3 = 6. For x = 0, y is 8."
+            }
+          ],
+          "right": "y = 6x + 8. The rise is 18 and the run is 3, so the slope is 18/3 = 6. For x = 0, y is 8."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which line goes through (2, 4) and (3, 13)?",
+          "answer": "y = 9x − 14",
+          "wrong": [
+            {
+              "option": "y = 1/9 x − 14",
+              "text": "The slope is the change of y divided by the change of x. The rise is 9 and the run is 1, so the slope is 9. The y-intercept is 4 − 9 × 2 = 4 − 18 = −14."
+            },
+            {
+              "option": "y = −9x + 22",
+              "text": "The line goes up from left to right, so its slope is positive. The rise is 9 and the run is 1, so the slope is 9. The y-intercept is 4 − 9 × 2 = 4 − 18 = −14."
+            },
+            {
+              "option": "y = 9x + 14",
+              "text": "The y-intercept has the wrong sign. The rise is 9 and the run is 1, so the slope is 9. The y-intercept is 4 − 9 × 2 = 4 − 18 = −14."
+            }
+          ],
+          "right": "y = 9x − 14. The rise is 9 and the run is 1, so the slope is 9. The y-intercept is 4 − 9 × 2 = 4 − 18 = −14."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A linear function has the points (−8, −5) and (4, −50). Which one is it?",
+          "answer": "y = −15/4 x − 35",
+          "wrong": [
+            {
+              "option": "y = −15/4 x + 25",
+              "text": "Subtract −15/4 × (−8) from −5, do not add it. The rise is −45 and the run is 12, so the slope is −45/12 = −15/4. The y-intercept is −5 − (−15/4) × (−8) = −5 − 30 = −35."
+            },
+            {
+              "option": "y = −15/4 x − 5",
+              "text": "−5 is y for x = −8, not for x = 0. The rise is −45 and the run is 12, so the slope is −45/12 = −15/4. The y-intercept is −5 − (−15/4) × (−8) = −5 − 30 = −35."
+            },
+            {
+              "option": "y = −15/4 x + 35",
+              "text": "The y-intercept has the wrong sign. The rise is −45 and the run is 12, so the slope is −45/12 = −15/4. The y-intercept is −5 − (−15/4) × (−8) = −5 − 30 = −35."
+            }
+          ],
+          "right": "y = −15/4 x − 35. The rise is −45 and the run is 12, so the slope is −45/12 = −15/4. The y-intercept is −5 − (−15/4) × (−8) = −5 − 30 = −35."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A line goes through (−2, 10) and (4, −35). What is b in y = mx + b?",
+          "answer": "−5",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "The sign is wrong. The rise is −45 and the run is 6, so the slope is −45/6 = −15/2. The y-intercept is 10 − (−15/2) × (−2) = 10 − 15 = −5."
+            },
+            {
+              "option": "10",
+              "text": "That is y for x = −2, not for x = 0. The rise is −45 and the run is 6, so the slope is −45/6 = −15/2. The y-intercept is 10 − (−15/2) × (−2) = 10 − 15 = −5."
+            },
+            {
+              "option": "25",
+              "text": "Subtract m times x, do not add it. The rise is −45 and the run is 6, so the slope is −45/6 = −15/2. The y-intercept is 10 − (−15/2) × (−2) = 10 − 15 = −5."
+            }
+          ],
+          "right": "−5. The rise is −45 and the run is 6, so the slope is −45/6 = −15/2. The y-intercept is 10 − (−15/2) × (−2) = 10 − 15 = −5."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which line goes through (−3, −9) and (9, −17)?",
+          "answer": "y = −2/3 x − 11",
+          "wrong": [
+            {
+              "option": "y = −2/3 x − 9",
+              "text": "−9 is y for x = −3, not for x = 0. The rise is −8 and the run is 12, so the slope is −8/12 = −2/3. The y-intercept is −9 − (−2/3) × (−3) = −9 − 2 = −11."
+            },
+            {
+              "option": "y = −2/3 x − 7",
+              "text": "Subtract −2/3 × (−3) from −9, do not add it. The rise is −8 and the run is 12, so the slope is −8/12 = −2/3. The y-intercept is −9 − (−2/3) × (−3) = −9 − 2 = −11."
+            },
+            {
+              "option": "y = −2/3 x + 11",
+              "text": "The y-intercept has the wrong sign. The rise is −8 and the run is 12, so the slope is −8/12 = −2/3. The y-intercept is −9 − (−2/3) × (−3) = −9 − 2 = −11."
+            }
+          ],
+          "right": "y = −2/3 x − 11. The rise is −8 and the run is 12, so the slope is −8/12 = −2/3. The y-intercept is −9 − (−2/3) × (−3) = −9 − 2 = −11."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The points (−3, 3), (6, −27) and (24, k) are on one line. What is k?",
+          "answer": "−87",
+          "wrong": [
+            {
+              "option": "87",
+              "text": "The number is right, but its sign is wrong. The line is y = −10/3 x − 7. For x = 24: −10/3 × 24 − 7 = −80 − 7 = −87."
+            },
+            {
+              "option": "−88",
+              "text": "That is 1 too little. The line is y = −10/3 x − 7. For x = 24: −10/3 × 24 − 7 = −80 − 7 = −87."
+            },
+            {
+              "option": "−9",
+              "text": "Here y does not change by the same number as x. Use the slope. The line is y = −10/3 x − 7. For x = 24: −10/3 × 24 − 7 = −80 − 7 = −87."
+            }
+          ],
+          "right": "−87. The line is y = −10/3 x − 7. For x = 24: −10/3 × 24 − 7 = −80 − 7 = −87."
+        }
+      ]
+    }
+  ]
+}

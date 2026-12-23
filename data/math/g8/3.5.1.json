@@ -1,0 +1,307 @@
+{
+  "id": "g8-3.5.1",
+  "number": "3.5.1",
+  "name": "Identify intervals of increase and decrease",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Up, down or level",
+      "text": "Read a graph from left to right. Where it goes up, the function is increasing: y grows when x grows. Where it goes down, it is decreasing. Where it is level, it is constant: y stays the same. You name such a part with its x-values, from where it begins to where it ends, not with the y-values. The parts meet at the tops and bottoms of the graph. A function can increase in several parts; then name all of them."
+    },
+    {
+      "heading": "Example",
+      "text": "A graph goes up from x = 0 to x = 400, down to x = 700, and up again to x = 900. It is decreasing **from 400 to 700**, for 300 in all."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Where does this graph increase?",
+          "answer": "From 2 to 5",
+          "wrong": [
+            {
+              "option": "From 5 to 6",
+              "text": "From 5 to 6, it stays level. Read the graph from left to right: from 2 to 5, it goes up."
+            },
+            {
+              "option": "From 0 to 2",
+              "text": "From 0 to 2, it goes down. Read the graph from left to right: from 2 to 5, it goes up."
+            },
+            {
+              "option": "From 2 to 6",
+              "text": "From 5 to 6, it stays level. Read the graph from left to right: from 2 to 5, it goes up."
+            }
+          ],
+          "right": "From 2 to 5. Read the graph from left to right: from 2 to 5, it goes up.",
+          "pic": {
+            "kind": "sketch",
+            "xl": "x",
+            "yl": "y",
+            "p": [
+              [
+                0,
+                6
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                5,
+                4
+              ],
+              [
+                6,
+                4
+              ]
+            ],
+            "b": "wwl",
+            "nx": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "For which x is this function decreasing?",
+          "answer": "From 1 to 3",
+          "wrong": [
+            {
+              "option": "From 1 to 6",
+              "text": "From 3 to 6, it goes up. Read the graph from left to right: from 1 to 3, it goes down."
+            },
+            {
+              "option": "From 0 to 1",
+              "text": "From 0 to 1, it goes up. Read the graph from left to right: from 1 to 3, it goes down."
+            },
+            {
+              "option": "From 3 to 6",
+              "text": "From 3 to 6, it goes up. Read the graph from left to right: from 1 to 3, it goes down."
+            }
+          ],
+          "right": "From 1 to 3. Read the graph from left to right: from 1 to 3, it goes down.",
+          "pic": {
+            "kind": "sketch",
+            "xl": "x",
+            "yl": "y",
+            "p": [
+              [
+                0,
+                3
+              ],
+              [
+                1,
+                8
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                6,
+                7
+              ]
+            ],
+            "b": "www",
+            "nx": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Where does y stay the same on this graph?",
+          "answer": "From 6 to 8",
+          "wrong": [
+            {
+              "option": "From 0 to 6",
+              "text": "From 0 to 6, it goes up. Read the graph from left to right: from 6 to 8, it stays level."
+            },
+            {
+              "option": "From 6 to 9",
+              "text": "From 8 to 9, it goes up. Read the graph from left to right: from 6 to 8, it stays level."
+            },
+            {
+              "option": "From 0 to 8",
+              "text": "From 0 to 6, it goes up. Read the graph from left to right: from 6 to 8, it stays level."
+            }
+          ],
+          "right": "From 6 to 8. Read the graph from left to right: from 6 to 8, it stays level.",
+          "pic": {
+            "kind": "sketch",
+            "xl": "x",
+            "yl": "y",
+            "p": [
+              [
+                0,
+                1
+              ],
+              [
+                6,
+                4
+              ],
+              [
+                8,
+                4
+              ],
+              [
+                9,
+                10
+              ]
+            ],
+            "b": "wlw",
+            "nx": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "At which x does it change from increasing to decreasing?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "At x = 1, it changes the other way. The graph has a top above x = 2."
+            },
+            {
+              "option": "8",
+              "text": "The graph ends there. The graph has a top above x = 2."
+            },
+            {
+              "option": "3",
+              "text": "At x = 3, it changes the other way. The graph has a top above x = 2."
+            }
+          ],
+          "right": "2. The graph has a top above x = 2.",
+          "pic": {
+            "kind": "sketch",
+            "xl": "x",
+            "yl": "y",
+            "p": [
+              [
+                0,
+                7
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                10
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                8,
+                10
+              ]
+            ],
+            "b": "wwww",
+            "nx": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Name every part where this function is decreasing.",
+          "answer": "0 to 3 and 4 to 9",
+          "wrong": [
+            {
+              "option": "0 to 9",
+              "text": "Between them, from 3 to 4, the graph is not decreasing. Read the graph from left to right: it goes down in two parts."
+            },
+            {
+              "option": "3 to 4",
+              "text": "There the graph is not decreasing. Read the graph from left to right: it goes down in two parts."
+            },
+            {
+              "option": "4 to 9",
+              "text": "That is only one part. Look at the whole graph. Read the graph from left to right: it goes down in two parts."
+            }
+          ],
+          "right": "0 to 3 and 4 to 9. Read the graph from left to right: it goes down in two parts.",
+          "pic": {
+            "kind": "sketch",
+            "xl": "x",
+            "yl": "y",
+            "p": [
+              [
+                0,
+                4
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                9,
+                0
+              ]
+            ],
+            "b": "www",
+            "nx": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The height goes down: how many hours is that in all?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "That is only the first time. Add the other part. The parts are 3 to 4 and 6 to 8: 1 + 2 = 3 hours."
+            },
+            {
+              "option": "2",
+              "text": "That is only the second time. Add the other part. The parts are 3 to 4 and 6 to 8: 1 + 2 = 3 hours."
+            },
+            {
+              "option": "8",
+              "text": "That is the whole time. The parts are 3 to 4 and 6 to 8: 1 + 2 = 3 hours."
+            }
+          ],
+          "right": "3. The parts are 3 to 4 and 6 to 8: 1 + 2 = 3 hours.",
+          "pic": {
+            "kind": "sketch",
+            "xl": "hours",
+            "yl": "height",
+            "p": [
+              [
+                0,
+                6
+              ],
+              [
+                3,
+                10
+              ],
+              [
+                4,
+                4
+              ],
+              [
+                6,
+                4
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            "b": "wwlw",
+            "nx": true
+          }
+        }
+      ]
+    }
+  ]
+}

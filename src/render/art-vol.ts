@@ -165,8 +165,9 @@ export function iline(p: ILine): string {
 // unit, numbers at every unit (every 2nd across). `pts`: points with a letter, also between the lines. Grade 6: `sc`, what a
 // space stands for (points and corners still count spaces); a point may have a word; `loop`, the corners of a
 // figure; `note`, a line below the plane (the scale of a map). Grade 8 Topic 2: `lns`, straight lines through the dots `p`, drawn
-// to the edges of the plane, with a name at one end; the second line is red and dashed.
-export type Quad4 = { kind: "quad4"; x: number; y: number; pts: [number, number, string][]; sc?: number; loop?: XY[]; note?: string; lns?: { p: XY[]; n?: string }[] };
+// to the edges of the plane, with a name at one end; the second line is red and dashed. Topic 3: `crv`, curves as
+// points close together, drawn as they are.
+export type Quad4 = { kind: "quad4"; x: number; y: number; pts: [number, number, string][]; sc?: number; loop?: XY[]; note?: string; lns?: { p: XY[]; n?: string }[]; crv?: XY[][] };
 export function quad4(p: Quad4): string {
   const cw = 29, ch = 25, W = p.x * 2 * cw + 44, H = p.y * 2 * ch + 40, ox = W / 2, oy = H / 2, X = (v: number) => ox + v * cw, Y = (v: number) => oy - v * ch, sc = p.sc ?? 1;
   let g = "", s = "";
@@ -182,6 +183,7 @@ export function quad4(p: Quad4): string {
     for (const [x, y] of l.p) dots += `<circle cx="${f1(X(x))}" cy="${f1(Y(y))}" r="5.4" fill="${c}" stroke="#ffffff" stroke-width="1.6"/>`;
     if (l.n) { const e = b[0] >= a[0] ? b : a, up = dy * dx >= 0; dots += t17(X(e[0]) + (Math.abs(e[1]) > p.y ? 13 : -10), Y(e[1]) + (Math.abs(e[1]) > p.y ? (up ? 18 : -6) : up ? -10 : 24), l.n, "middle", 21, c); }
   });
+  for (const c of p.crv ?? []) s += `<path d="M${c.map(([x, y]) => `${f1(X(x))} ${f1(Y(y))}`).join("L")}" fill="none" stroke="${C.deep}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
   for (let i = -p.x; i <= p.x; i++) if (i && i % 2 === 0) s += t17(X(i), oy + 19, z17(i * sc), "middle", 19);
   for (let i = -p.y; i <= p.y; i++) if (i && i % 2 === 0) s += t17(ox - 5, Y(i) + 6, z17(i * sc), "end", 19);
   s += t17(X(p.x) + 13, oy - 8, "x", "middle", 18) + t17(ox + 13, Y(p.y) - 1, "y", "middle", 18);
@@ -189,7 +191,7 @@ export function quad4(p: Quad4): string {
   for (const [x, y, l] of p.pts) { const word = l.length > 1, left = word && Math.abs(x) > 2 ? x > 0 : x < 0, below = Math.abs(y) === p.y ? y > 0 : y < 0; s += `<circle cx="${f1(X(x))}" cy="${f1(Y(y))}" r="5.4" fill="${C.deep}" stroke="#ffffff" stroke-width="1.6"/>`; lab += t17(X(x) + (left ? -7 : 7), Y(y) + (below ? 18 : -6), l, left ? "end" : "start", 21, C.deep); }
   s += dots;
   if (p.note) s += t17(ox, H + 14, p.note, "middle", 21);
-  return card17(W, H + (p.note ? 24 : 0), `A coordinate plane with four quadrants${p.note ? `, ${p.note}` : ""}${(p.lns ?? []).map((l) => `, a line ${l.n ?? ""} through ${l.p.map(([x, y]) => `(${z17(x * sc)}, ${z17(y * sc)})`).join(" and ")}`).join("")}${p.loop ? `, a figure with corners ${p.loop.map(([x, y]) => `(${z17(x * sc)}, ${z17(y * sc)})`).join(", ")}` : ""}${p.pts.map(([x, y, l]) => `, ${l} at (${z17(x * sc)}, ${z17(y * sc)})`).join("")}.`, s + lab);
+  return card17(W, H + (p.note ? 24 : 0), `A coordinate plane with four quadrants${p.note ? `, ${p.note}` : ""}${(p.lns ?? []).map((l) => `, a line ${l.n ?? ""} through ${l.p.map(([x, y]) => `(${z17(x * sc)}, ${z17(y * sc)})`).join(" and ")}`).join("")}${p.crv ? `, a curve through ${p.crv.map((c) => c.filter(([x, y]) => x % 1 === 0 && y % 1 === 0).map(([x, y]) => `(${z17(x * sc)}, ${z17(y * sc)})`).join(", ")).join("; ")}` : ""}${p.loop ? `, a figure with corners ${p.loop.map(([x, y]) => `(${z17(x * sc)}, ${z17(y * sc)})`).join(", ")}` : ""}${p.pts.map(([x, y, l]) => `, ${l} at (${z17(x * sc)}, ${z17(y * sc)})`).join("")}.`, s + lab);
 }
 // ---- Math mode M9 (Grade 6 Topic 2): three groups of numbers, one inside the other ----
 // `names`: of the outer, the middle and the inner box ("?" is a red box). `items`: a number or a letter with its box (0 is

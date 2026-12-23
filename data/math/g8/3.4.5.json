@@ -1,0 +1,149 @@
+{
+  "id": "g8-3.4.5",
+  "number": "3.4.5",
+  "name": "Write a linear equation from a slope and a point",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Start from the point",
+      "text": "If you know the slope m and one point of a line, only b is missing in y = mx + b. Put the numbers of the point in for x and y, and solve for b: b = y − m × x. Watch the signs: subtracting a negative number is adding. Parallel lines have the same slope, so “parallel to y = 3x + 1” tells you that m is 3. In a story, the price for each one is the slope, and the fee at the start is b."
+    },
+    {
+      "heading": "Example",
+      "text": "Slope −30, point (20, 500): b = 500 − (−600) = **1,100**. The line is y = −30x + 1,100."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which line has the slope 6 and goes through (2, 16)?",
+          "answer": "y = 6x + 4",
+          "wrong": [
+            {
+              "option": "y = 4x + 6",
+              "text": "The slope belongs in front of x. The y-intercept is 16 − 6 × 2 = 16 − 12 = 4."
+            },
+            {
+              "option": "y = 6x + 28",
+              "text": "Subtract the slope times x, do not add it. The y-intercept is 16 − 6 × 2 = 16 − 12 = 4."
+            },
+            {
+              "option": "y = 6x + 16",
+              "text": "16 is y for x = 2, not for x = 0. The y-intercept is 16 − 6 × 2 = 16 − 12 = 4."
+            }
+          ],
+          "right": "y = 6x + 4. The y-intercept is 16 − 6 × 2 = 16 − 12 = 4."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which line has the slope −5 and goes through (2, 5)?",
+          "answer": "y = −5x + 15",
+          "wrong": [
+            {
+              "option": "y = −5x + 5",
+              "text": "5 is y for x = 2, not for x = 0. The y-intercept is 5 − (−5) × 2 = 5 − (−10) = 15."
+            },
+            {
+              "option": "y = −5x − 15",
+              "text": "The y-intercept is 15, with its sign. The y-intercept is 5 − (−5) × 2 = 5 − (−10) = 15."
+            },
+            {
+              "option": "y = −5x + 27",
+              "text": "Here x and y of the point are switched. The y-intercept is 5 − (−5) × 2 = 5 − (−10) = 15."
+            }
+          ],
+          "right": "y = −5x + 15. The y-intercept is 5 − (−5) × 2 = 5 − (−10) = 15."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which line has the slope 7/4 and goes through (−12, −3)?",
+          "answer": "y = 7/4 x + 18",
+          "wrong": [
+            {
+              "option": "y = 7/4 x − 18",
+              "text": "The y-intercept is 18, with its sign. The y-intercept is −3 − 7/4 × (−12) = −3 − (−21) = 18."
+            },
+            {
+              "option": "y = 18x + 7/4",
+              "text": "The slope belongs in front of x. The y-intercept is −3 − 7/4 × (−12) = −3 − (−21) = 18."
+            },
+            {
+              "option": "y = 7/4 x − 3",
+              "text": "−3 is y for x = −12, not for x = 0. The y-intercept is −3 − 7/4 × (−12) = −3 − (−21) = 18."
+            }
+          ],
+          "right": "y = 7/4 x + 18. The y-intercept is −3 − 7/4 × (−12) = −3 − (−21) = 18."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which line goes through (−6, 12) and never meets y = 11/2 x − 9?",
+          "answer": "y = 11/2 x + 45",
+          "wrong": [
+            {
+              "option": "y = 11/2 x + 12",
+              "text": "12 is y for x = −6, not for x = 0. The slope is 11/2, too. The y-intercept is 12 − 11/2 × (−6) = 12 − (−33) = 45."
+            },
+            {
+              "option": "y = 11/2 x − 21",
+              "text": "Subtract the slope times x, do not add it. The slope is 11/2, too. The y-intercept is 12 − 11/2 × (−6) = 12 − (−33) = 45."
+            },
+            {
+              "option": "y = 11/2 x − 9",
+              "text": "That is the line itself, and it misses (−6, 12). The slope is 11/2, too. The y-intercept is 12 − 11/2 × (−6) = 12 − (−33) = 45."
+            }
+          ],
+          "right": "y = 11/2 x + 45. The slope is 11/2, too. The y-intercept is 12 − 11/2 × (−6) = 12 − (−33) = 45."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tickets cost $25 each, and there is one fee for the order. 5 tickets cost $133. C is the cost of n tickets. Which function describes this?",
+          "answer": "C = 25n + 8",
+          "wrong": [
+            {
+              "option": "C = 8n + 25",
+              "text": "The $25 belong to n. The slope is 25. For n = 0: 133 − 5 × 25 = 8."
+            },
+            {
+              "option": "C = 25n + 133",
+              "text": "$133 belongs to n = 5, not to 0. The slope is 25. For n = 0: 133 − 5 × 25 = 8."
+            },
+            {
+              "option": "C = 25n + 258",
+              "text": "Go back to 0, not forward. The slope is 25. For n = 0: 133 − 5 × 25 = 8."
+            }
+          ],
+          "right": "C = 25n + 8. The slope is 25. For n = 0: 133 − 5 × 25 = 8."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "(6, −5) and (k, 3) are on a line with the slope 4. Find k.",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "−8",
+              "text": "The number is right, but its sign is wrong. y changes by 8, so x changes by 8 ÷ 4 = 2: 6 + 2 = 8."
+            },
+            {
+              "option": "2",
+              "text": "That is the change of x. Add 6. y changes by 8, so x changes by 8 ÷ 4 = 2: 6 + 2 = 8."
+            },
+            {
+              "option": "38",
+              "text": "Divide the change of y by the slope, do not multiply. y changes by 8, so x changes by 8 ÷ 4 = 2: 6 + 2 = 8."
+            }
+          ],
+          "right": "8. y changes by 8, so x changes by 8 ÷ 4 = 2: 6 + 2 = 8."
+        }
+      ]
+    }
+  ]
+}

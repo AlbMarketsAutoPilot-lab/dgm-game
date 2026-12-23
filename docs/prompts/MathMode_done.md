@@ -1933,7 +1933,16 @@
   Unit tests on every chapter of every grade passed, rules log empty. They ran in 37 parts, 4 at a time, in 49 minutes:
   `MATH_ALL=1` for Kindergarten to Grade 4, Grades 5, 6 and 7 by Topic; Grade 7 Topic 8 by its own long check and the other files by
   the full suite just before. Browser checks: 35 of 35 passed, with no change. Merged to main at the owner's request.
-- **Next:** Grade 8 Topic 3, in a new session (medium effort), from its card `docs/prompts/MathMode_M9_G8.md`, which ends with the
+- **Grade 8 Topic 3 "Use Functions to Model Relationships" (M9, 23 Dec 2026), 20 chapters, 3.1.1 to 3.6.1** (owner's list, 6 lessons;
+  one chapter created: 3.5.1 "Identify intervals of increase and decrease", because the list has none for Lesson 3-5; the "Also consider"
+  items of Lesson 3-2 are chapters, the "Checkpoint opportunity" lines are not). `src/math/g8/t03.ts`, 120 question makers (Common Core
+  8.F.A.1-3, 8.F.B.4-5): functions from pairs, arrow diagrams, tables, rules and graphs; tables and graphs of a rule; reading curves;
+  solutions of linear and nonlinear equations with x and y; two functions compared; linear or not; rates in a story's graph; y = mx + b from
+  points, tables, stories, graphs, a slope and a point; what a point means; the graph of a story. The word "function" is used, not f(x).
+  **Metric and US:** 3.3.4, 3.4.3, 3.4.6. **Tests:** `checkT3` in `test/g8/check03.ts` reads the answer from the drawn arrows, curves, lines
+  and tables, and knows each story in its own words. **Pictures** (`src/render/art-func.ts`): `arrows` and `sketch` are new, and `quad4`
+  draws curves (`crv`). Seen at 390x844, 360x640 and 844x390.
+- **Next:** Grade 8 Topic 4, in a new session (medium effort), from its card `docs/prompts/MathMode_M9_G8.md`, which ends with the
   prompts to paste.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

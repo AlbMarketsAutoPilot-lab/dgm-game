@@ -1,0 +1,149 @@
+{
+  "id": "g8-3.3.3",
+  "number": "3.3.3",
+  "name": "Evaluate a linear function",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Work out the output",
+      "text": "To evaluate a function means to find its output for a given input. Put the number in for x, multiply it by the slope first, and then add or subtract the other number. A negative input stands in parentheses: a negative times a negative is positive. If the output is given, work backward: undo the addition or subtraction, then divide by the slope. If you need only the change of y, multiply the change of x by the slope."
+    },
+    {
+      "heading": "Example",
+      "text": "y = −20x + 700. For x = −50, y is 1,000 + 700 = **1,700**. When x grows by 30, y changes by −20 × 30 = **−600**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Evaluate y = 11x − 40 for x = −5.",
+          "answer": "−95",
+          "wrong": [
+            {
+              "option": "95",
+              "text": "The number is right, but its sign is wrong. 11 × (−5) − 40 = −55 − 40 = −95."
+            },
+            {
+              "option": "−55",
+              "text": "The 40 is missing. 11 × (−5) − 40 = −55 − 40 = −95."
+            },
+            {
+              "option": "−15",
+              "text": "Watch the sign of the 40. 11 × (−5) − 40 = −55 − 40 = −95."
+            }
+          ],
+          "right": "−95. 11 × (−5) − 40 = −55 − 40 = −95."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A function multiplies the input by 4, and then you add 16. What is the output for 7?",
+          "answer": "44",
+          "wrong": [
+            {
+              "option": "−44",
+              "text": "The number is right, but its sign is wrong. 4 × 7 + 16 = 28 + 16 = 44."
+            },
+            {
+              "option": "28",
+              "text": "The 16 is missing. 4 × 7 + 16 = 28 + 16 = 44."
+            },
+            {
+              "option": "27",
+              "text": "4 stands before x, so multiply them. 4 × 7 + 16 = 28 + 16 = 44."
+            }
+          ],
+          "right": "44. 4 × 7 + 16 = 28 + 16 = 44."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "y = 13/6 x + 21. What is y for x = −48?",
+          "answer": "−83",
+          "wrong": [
+            {
+              "option": "83",
+              "text": "The number is right, but its sign is wrong. 13/6 × (−48) + 21 = −104 + 21 = −83."
+            },
+            {
+              "option": "125",
+              "text": "Watch the signs: 13/6 × (−48) = −104. 13/6 × (−48) + 21 = −104 + 21 = −83."
+            },
+            {
+              "option": "−82",
+              "text": "That is 1 too much. 13/6 × (−48) + 21 = −104 + 21 = −83."
+            }
+          ],
+          "right": "−83. 13/6 × (−48) + 21 = −104 + 21 = −83."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "y = 5/4 x − 18. For which x is y equal to 2?",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "−16",
+              "text": "Watch the signs when you divide. 5/4 x − 18 = 2, so 5/4 x = 20 and x = 16."
+            },
+            {
+              "option": "15",
+              "text": "That is 1 too little. 5/4 x − 18 = 2, so 5/4 x = 20 and x = 16."
+            },
+            {
+              "option": "20",
+              "text": "Then divide by 5/4, too. 5/4 x − 18 = 2, so 5/4 x = 20 and x = 16."
+            }
+          ],
+          "right": "16. 5/4 x − 18 = 2, so 5/4 x = 20 and x = 16."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "x goes from −9 to −1 in y = −6x − 28. What is the change of y?",
+          "answer": "−48",
+          "wrong": [
+            {
+              "option": "48",
+              "text": "The slope is negative, so y falls. x changes by 8, and y by −6 × 8 = −48."
+            },
+            {
+              "option": "−76",
+              "text": "The 28 does not matter for a change. x changes by 8, and y by −6 × 8 = −48."
+            },
+            {
+              "option": "−49",
+              "text": "That is 1 too little. x changes by 8, and y by −6 × 8 = −48."
+            }
+          ],
+          "right": "−48. x changes by 8, and y by −6 × 8 = −48."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "y = −4x − 2 and z = −5y + 15. What is z for x = 4?",
+          "answer": "105",
+          "wrong": [
+            {
+              "option": "−105",
+              "text": "The number is right, but its sign is wrong. y = −4 × 4 − 2 = −16 − 2 = −18, and z = −5 × (−18) + 15 = 90 + 15 = 105."
+            },
+            {
+              "option": "−18",
+              "text": "That is y. Put it in to find z. y = −4 × 4 − 2 = −16 − 2 = −18, and z = −5 × (−18) + 15 = 90 + 15 = 105."
+            },
+            {
+              "option": "85",
+              "text": "Watch the sign of the 2. y = −4 × 4 − 2 = −16 − 2 = −18, and z = −5 × (−18) + 15 = 90 + 15 = 105."
+            }
+          ],
+          "right": "105. y = −4 × 4 − 2 = −16 − 2 = −18, and z = −5 × (−18) + 15 = 90 + 15 = 105."
+        }
+      ]
+    }
+  ]
+}

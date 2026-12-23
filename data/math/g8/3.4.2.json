@@ -1,0 +1,281 @@
+{
+  "id": "g8-3.4.2",
+  "number": "3.4.2",
+  "name": "Write a linear function from a table",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "From the table to y = mx + b",
+      "text": "A table of a linear function has the same rate of change everywhere. Take two columns: divide the change of y by the change of x. That is m. If there is a column for x = 0, its y is b. If not, take any column, and subtract m times x from y. Then test your function with another column. In a story, the letters may be others, such as h for hours: they stand for x and y in the same way."
+    },
+    {
+      "heading": "Example",
+      "text": "x: 100, 300; y: 5,000, 9,000. m = 4,000 ÷ 200 = 20. b = 5,000 − 2,000 = **3,000**, so y = 20x + 3,000."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Write the function for this table. Which one is it?",
+          "answer": "y = 9x − 1",
+          "wrong": [
+            {
+              "option": "y = 9x + 71",
+              "text": "Subtract 9 × 4 from 35, do not add it. From x = 0 to x = 4, x grows by 4 and y changes by 36. The slope is 36 ÷ 4 = 9. For x = 0, y is −1."
+            },
+            {
+              "option": "y = 9x + 35",
+              "text": "35 is y for x = 4, not for x = 0. From x = 0 to x = 4, x grows by 4 and y changes by 36. The slope is 36 ÷ 4 = 9. For x = 0, y is −1."
+            },
+            {
+              "option": "y = 35/4 x",
+              "text": "For x = 5, y must be 44. From x = 0 to x = 4, x grows by 4 and y changes by 36. The slope is 36 ÷ 4 = 9. For x = 0, y is −1."
+            }
+          ],
+          "right": "y = 9x − 1. From x = 0 to x = 4, x grows by 4 and y changes by 36. The slope is 36 ÷ 4 = 9. For x = 0, y is −1.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                "0",
+                "4",
+                "5",
+                "6"
+              ],
+              [
+                "−1",
+                "35",
+                "44",
+                "53"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which function belongs to this table?",
+          "answer": "y = 3x − 14",
+          "wrong": [
+            {
+              "option": "y = 3x + 4",
+              "text": "Subtract 3 × 3 from −5, do not add it. From x = 3 to x = 7, x grows by 4 and y changes by 12. The slope is 12 ÷ 4 = 3. The y-intercept is −5 − 3 × 3 = −5 − 9 = −14."
+            },
+            {
+              "option": "y = −3x + 4",
+              "text": "The line goes up from left to right, so its slope is positive. From x = 3 to x = 7, x grows by 4 and y changes by 12. The slope is 12 ÷ 4 = 3. The y-intercept is −5 − 3 × 3 = −5 − 9 = −14."
+            },
+            {
+              "option": "y = 3x − 5",
+              "text": "−5 is y for x = 3, not for x = 0. From x = 3 to x = 7, x grows by 4 and y changes by 12. The slope is 12 ÷ 4 = 3. The y-intercept is −5 − 3 × 3 = −5 − 9 = −14."
+            }
+          ],
+          "right": "y = 3x − 14. From x = 3 to x = 7, x grows by 4 and y changes by 12. The slope is 12 ÷ 4 = 3. The y-intercept is −5 − 3 × 3 = −5 − 9 = −14.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                "3",
+                "7",
+                "9",
+                "12"
+              ],
+              [
+                "−5",
+                "7",
+                "13",
+                "22"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Write the function for this table. Which one is it?",
+          "answer": "y = 14/3 x − 13",
+          "wrong": [
+            {
+              "option": "y = 14/3 x + 15",
+              "text": "15 is y for x = 6, not for x = 0. From x = 6 to x = 9, x grows by 3 and y changes by 14. The slope is 14 ÷ 3 = 14/3. The y-intercept is 15 − 14/3 × 6 = 15 − 28 = −13."
+            },
+            {
+              "option": "y = 14/3 x + 43",
+              "text": "Subtract 14/3 × 6 from 15, do not add it. From x = 6 to x = 9, x grows by 3 and y changes by 14. The slope is 14 ÷ 3 = 14/3. The y-intercept is 15 − 14/3 × 6 = 15 − 28 = −13."
+            },
+            {
+              "option": "y = 14/3 x + 13",
+              "text": "The y-intercept has the wrong sign. From x = 6 to x = 9, x grows by 3 and y changes by 14. The slope is 14 ÷ 3 = 14/3. The y-intercept is 15 − 14/3 × 6 = 15 − 28 = −13."
+            }
+          ],
+          "right": "y = 14/3 x − 13. From x = 6 to x = 9, x grows by 3 and y changes by 14. The slope is 14 ÷ 3 = 14/3. The y-intercept is 15 − 14/3 × 6 = 15 − 28 = −13.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                "6",
+                "9",
+                "15",
+                "18"
+              ],
+              [
+                "15",
+                "29",
+                "57",
+                "71"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which function gives C for each h?",
+          "answer": "C = 16h + 22",
+          "wrong": [
+            {
+              "option": "C = −16h + 22",
+              "text": "C grows when h grows. The change is 16 for 1 more h. The y-intercept is 38 − 16 × 1 = 38 − 16 = 22."
+            },
+            {
+              "option": "C = 16h + 38",
+              "text": "38 belongs to h = 1, not to 0. The change is 16 for 1 more h. The y-intercept is 38 − 16 × 1 = 38 − 16 = 22."
+            },
+            {
+              "option": "C = 22h + 16",
+              "text": "The change belongs to h, and the start stands alone. The change is 16 for 1 more h. The y-intercept is 38 − 16 × 1 = 38 − 16 = 22."
+            }
+          ],
+          "right": "C = 16h + 22. The change is 16 for 1 more h. The y-intercept is 38 − 16 × 1 = 38 − 16 = 22.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "hours h",
+              "dollars C"
+            ],
+            "rows": [
+              [
+                "1",
+                "2",
+                "3",
+                "6"
+              ],
+              [
+                "38",
+                "54",
+                "70",
+                "118"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which function belongs to this table?",
+          "answer": "y = −8x + 15",
+          "wrong": [
+            {
+              "option": "y = −8x + 71",
+              "text": "71 is y for x = −7, not for x = 0. From x = −7 to x = −3, x grows by 4 and y changes by −32. The slope is −32 ÷ 4 = −8. The y-intercept is 71 − (−8) × (−7) = 71 − 56 = 15."
+            },
+            {
+              "option": "y = −71/7 x",
+              "text": "For x = 2, y must be −1. From x = −7 to x = −3, x grows by 4 and y changes by −32. The slope is −32 ÷ 4 = −8. The y-intercept is 71 − (−8) × (−7) = 71 − 56 = 15."
+            },
+            {
+              "option": "y = −8x + 127",
+              "text": "Subtract −8 × (−7) from 71, do not add it. From x = −7 to x = −3, x grows by 4 and y changes by −32. The slope is −32 ÷ 4 = −8. The y-intercept is 71 − (−8) × (−7) = 71 − 56 = 15."
+            }
+          ],
+          "right": "y = −8x + 15. From x = −7 to x = −3, x grows by 4 and y changes by −32. The slope is −32 ÷ 4 = −8. The y-intercept is 71 − (−8) × (−7) = 71 − 56 = 15.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                "−7",
+                "−3",
+                "2",
+                "7"
+              ],
+              [
+                "71",
+                "39",
+                "−1",
+                "−41"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Continue this linear table. What is y for x = 43?",
+          "answer": "250",
+          "wrong": [
+            {
+              "option": "−250",
+              "text": "The number is right, but its sign is wrong. The function is y = 6x − 8. For x = 43: 6 × 43 − 8 = 258 − 8 = 250."
+            },
+            {
+              "option": "−266",
+              "text": "Watch the sign of the slope. The function is y = 6x − 8. For x = 43: 6 × 43 − 8 = 258 − 8 = 250."
+            },
+            {
+              "option": "45",
+              "text": "Here y does not change by the same number as x. The function is y = 6x − 8. For x = 43: 6 × 43 − 8 = 258 − 8 = 250."
+            }
+          ],
+          "right": "250. The function is y = 6x − 8. For x = 43: 6 × 43 − 8 = 258 − 8 = 250.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                "2",
+                "4",
+                "5",
+                "6"
+              ],
+              [
+                "4",
+                "16",
+                "22",
+                "28"
+              ]
+            ],
+            "xy": true
+          }
+        }
+      ]
+    }
+  ]
+}

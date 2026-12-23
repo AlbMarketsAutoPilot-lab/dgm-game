@@ -268,3 +268,5 @@ export function checkT2(q0: Question, id: string): boolean | null {
   }
   return null;
 }
+// for the Topics after this one
+export { type Line, line, lin, NUM, on, optLine, type P, pairs, root, sameLine, through, worked };
