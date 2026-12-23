@@ -1,0 +1,174 @@
+{
+  "id": "g7-7.3.1",
+  "number": "7.3.1",
+  "name": "Experimental probability",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Try it and count",
+      "text": "Theoretical probability comes from thinking: how many of the equally likely outcomes fit? Experimental probability comes from trying: divide how often something happened by the number of all tries. The two are often not the same, because chance plays a part. With many tries, the experimental probability comes close to the theoretical one. A coin or a number cube has no memory: what came before does not change the next try. To put two series together, add the counts first, never the percents."
+    },
+    {
+      "heading": "Example",
+      "text": "A cap falls 3,000 times, and 21 times it lands on its edge. The experimental probability is 21 ÷ 3,000 = 0.007, or **0.7%**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Of 150 seeds, 63 grow. What is the experimental probability that a seed grows?",
+          "answer": "42%",
+          "wrong": [
+            {
+              "option": "21%",
+              "text": "That is only half of it. 63 ÷ 150 = 0.42, and that is 42%."
+            },
+            {
+              "option": "41%",
+              "text": "That is 1% too little. 63 ÷ 150 = 0.42, and that is 42%."
+            },
+            {
+              "option": "72%",
+              "text": "Divide by all 150 seeds, not only by the others. 63 ÷ 150 = 0.42, and that is 42%."
+            }
+          ],
+          "right": "42%. 63 ÷ 150 = 0.42, and that is 42%."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the experimental probability of blue from the table.",
+          "answer": "51/80",
+          "wrong": [
+            {
+              "option": "51/100",
+              "text": "There were 80 spins, not 100. All spins: 15 + 5 + 51 + 9 = 80. Blue: 51/80."
+            },
+            {
+              "option": "29/80",
+              "text": "That is the probability that it is not blue. All spins: 15 + 5 + 51 + 9 = 80. Blue: 51/80."
+            },
+            {
+              "option": "1/4",
+              "text": "That is right only if all 4 colors are equally likely. Use the results. All spins: 15 + 5 + 51 + 9 = 80. Blue: 51/80."
+            }
+          ],
+          "right": "51/80. All spins: 15 + 5 + 51 + 9 = 80. Blue: 51/80.",
+          "pic": {
+            "kind": "freq",
+            "head": [
+              "Color",
+              "Spins"
+            ],
+            "rows": [
+              [
+                "Yellow",
+                15
+              ],
+              [
+                "Green",
+                5
+              ],
+              [
+                "Blue",
+                51
+              ],
+              [
+                "Red",
+                9
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "One of 4 equal parts of a spinner is yellow. In 32 spins it lands on yellow 14 times. By how much is the experimental probability greater than the theoretical one?",
+          "answer": "3/16",
+          "wrong": [
+            {
+              "option": "1/8",
+              "text": "That is 1/16 too little. In theory it is 1/4 = 8/32. The experiment gives 14/32. 14/32 − 8/32 = 3/16."
+            },
+            {
+              "option": "1/16",
+              "text": "That is 1/8 too little. In theory it is 1/4 = 8/32. The experiment gives 14/32. 14/32 − 8/32 = 3/16."
+            },
+            {
+              "option": "1/4",
+              "text": "That is the theoretical probability. In theory it is 1/4 = 8/32. The experiment gives 14/32. 14/32 − 8/32 = 3/16."
+            }
+          ],
+          "right": "3/16. In theory it is 1/4 = 8/32. The experiment gives 14/32. 14/32 − 8/32 = 3/16."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "On Monday, 17 of 25 free throws go in. On Tuesday, 78 of 100 go in. Put both days together. What is the experimental probability?",
+          "answer": "76%",
+          "wrong": [
+            {
+              "option": "68%",
+              "text": "That is only for Monday. Together, 17 + 78 = 95 of 25 + 100 = 125. 95 ÷ 125 = 0.76, and that is 76%."
+            },
+            {
+              "option": "24%",
+              "text": "That is the part of the free throws that miss. Together, 17 + 78 = 95 of 25 + 100 = 125. 95 ÷ 125 = 0.76, and that is 76%."
+            },
+            {
+              "option": "73%",
+              "text": "The two days do not have the same number of tries. Add the counts first. Together, 17 + 78 = 95 of 25 + 100 = 125. 95 ÷ 125 = 0.76, and that is 76%."
+            }
+          ],
+          "right": "76%. Together, 17 + 78 = 95 of 25 + 100 = 125. 95 ÷ 125 = 0.76, and that is 76%."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A fair coin lands on tails 6 times in 25 flips. Then it is flipped 1,000 more times. What do you expect?",
+          "answer": "The part of tails gets close to 1/2",
+          "wrong": [
+            {
+              "option": "Tails must now come more often than heads",
+              "text": "A coin has no memory. Each flip has the same probability as before. With many tries, the experimental probability comes close to the theoretical one."
+            },
+            {
+              "option": "The part of tails stays at 6 of 25",
+              "text": "25 flips are few. The coin is fair, so the part moves toward one half. With many tries, the experimental probability comes close to the theoretical one."
+            },
+            {
+              "option": "Heads is now more likely, because it came more often",
+              "text": "A coin has no memory. Each flip has the same probability as before. With many tries, the experimental probability comes close to the theoretical one."
+            }
+          ],
+          "right": "The part of tails gets close to 1/2. With many tries, the experimental probability comes close to the theoretical one."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "After 50 shots, the experimental probability that Kai scores is 78%. Kai scores with all of the next 5 shots. What is the experimental probability now?",
+          "answer": "80%",
+          "wrong": [
+            {
+              "option": "78%",
+              "text": "The new shots change the result. Before: 0.78 × 50 = 39 goals. Now it is 39 + 5 = 44 goals in 50 + 5 = 55 shots. 44 ÷ 55 = 0.8, and that is 80%."
+            },
+            {
+              "option": "75%",
+              "text": "Find the goals before, add the new ones, and divide by all shots. Before: 0.78 × 50 = 39 goals. Now it is 39 + 5 = 44 goals in 50 + 5 = 55 shots. 44 ÷ 55 = 0.8, and that is 80%."
+            },
+            {
+              "option": "70%",
+              "text": "That is 10% too little. Before: 0.78 × 50 = 39 goals. Now it is 39 + 5 = 44 goals in 50 + 5 = 55 shots. 44 ÷ 55 = 0.8, and that is 80%."
+            }
+          ],
+          "right": "80%. Before: 0.78 × 50 = 39 goals. Now it is 39 + 5 = 44 goals in 50 + 5 = 55 shots. 44 ÷ 55 = 0.8, and that is 80%."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "id": "g7-7.6.1",
+  "number": "7.6.1",
+  "name": "Probability of compound events",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two events together",
+      "text": "For a compound event, count the outcomes in a list, a tree or a table, and divide by the number of all outcomes. If the first event does not change the second, you can also multiply the two probabilities: that one happens and then the other. If two orders are possible, such as red then blue or blue then red, add both. For “at least once”, find the probability that it does not happen at all, and subtract it from 1. That is faster than counting everything."
+    },
+    {
+      "heading": "Example",
+      "text": "The probability to win is 3/11. Winning twice has the probability 3/11 × 3/11 = **9/121**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Both are spun. How great is the probability of blue twice?",
+          "answer": "4/25",
+          "wrong": [
+            {
+              "option": "2/5",
+              "text": "Do not add the parts of the two spinners. Multiply the probabilities. 2/5 × 2/5 = 4/25."
+            },
+            {
+              "option": "1/5",
+              "text": "That is 1/25 too much. 2/5 × 2/5 = 4/25."
+            },
+            {
+              "option": "1/25",
+              "text": "More than one part is blue. Count all pairs of them. 2/5 × 2/5 = 4/25."
+            }
+          ],
+          "right": "4/25. 2/5 × 2/5 = 4/25.",
+          "pic": {
+            "kind": "spin",
+            "s": [
+              [
+                "G",
+                "G",
+                "B",
+                "B",
+                "R"
+              ],
+              [
+                "R",
+                "R",
+                "B",
+                "R",
+                "B"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A coin is flipped, and a number cube from 1 to 6 is rolled. How great is the probability of heads together with a number greater than 4?",
+          "answer": "1/6",
+          "wrong": [
+            {
+              "option": "1/12",
+              "text": "2 numbers fit, not only one. 1/2 for the coin, and 2 of 6 for the number (5, 6): 1/2 × 2/6 = 1/6."
+            },
+            {
+              "option": "1/3",
+              "text": "That is for the numbers that do not fit. 1/2 for the coin, and 2 of 6 for the number (5, 6): 1/2 × 2/6 = 1/6."
+            },
+            {
+              "option": "3/8",
+              "text": "Do not add the outcomes. Multiply the probabilities. 1/2 for the coin, and 2 of 6 for the number (5, 6): 1/2 × 2/6 = 1/6."
+            }
+          ],
+          "right": "1/6. 1/2 for the coin, and 2 of 6 for the number (5, 6): 1/2 × 2/6 = 1/6."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the probability that the product is greater than 30?",
+          "answer": "1/3",
+          "wrong": [
+            {
+              "option": "1/4",
+              "text": "Count the white cells again. 4 of the 12 white cells fit: 4/12 = 1/3."
+            },
+            {
+              "option": "1/12",
+              "text": "4 outcomes fit, not only one. 4 of the 12 white cells fit: 4/12 = 1/3."
+            },
+            {
+              "option": "4/7",
+              "text": "The table has 3 × 4 = 12 outcomes. 4 of the 12 white cells fit: 4/12 = 1/3."
+            }
+          ],
+          "right": "1/3. 4 of the 12 white cells fit: 4/12 = 1/3.",
+          "pic": {
+            "kind": "ogrid",
+            "op": "×",
+            "a": [
+              5,
+              6,
+              8
+            ],
+            "b": [
+              1,
+              2,
+              5,
+              9
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Two number cubes are rolled. How great is the probability that the sum is 5?",
+          "answer": "1/9",
+          "wrong": [
+            {
+              "option": "1/18",
+              "text": "The two numbers can be switched. That is another outcome. 4 of 6 × 6 = 36 outcomes fit, (1, 4), (2, 3), (3, 2), (4, 1): 4/36 = 1/9."
+            },
+            {
+              "option": "1/11",
+              "text": "The sums from 2 to 12 are not equally likely. 4 of 6 × 6 = 36 outcomes fit, (1, 4), (2, 3), (3, 2), (4, 1): 4/36 = 1/9."
+            },
+            {
+              "option": "1/3",
+              "text": "Two number cubes have 6 × 6 = 36 outcomes, not 12. 4 of 6 × 6 = 36 outcomes fit, (1, 4), (2, 3), (3, 2), (4, 1): 4/36 = 1/9."
+            }
+          ],
+          "right": "1/9. 4 of 6 × 6 = 36 outcomes fit, (1, 4), (2, 3), (3, 2), (4, 1): 4/36 = 1/9."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A bag has 8 green and 3 red marbles. You take one, put it back, and take one again. What is the probability of one marble of each color?",
+          "answer": "48/121",
+          "wrong": [
+            {
+              "option": "24/121",
+              "text": "That is only green first, then red. The other order counts, too. Green then red: 8/11 × 3/11 = 24/121. The other order is the same, so together 48/121."
+            },
+            {
+              "option": "9/121",
+              "text": "That is red twice. Green then red: 8/11 × 3/11 = 24/121. The other order is the same, so together 48/121."
+            },
+            {
+              "option": "47/121",
+              "text": "That is 1/121 too little. Green then red: 8/11 × 3/11 = 24/121. The other order is the same, so together 48/121."
+            }
+          ],
+          "right": "48/121. Green then red: 8/11 × 3/11 = 24/121. The other order is the same, so together 48/121."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A game has a winning probability of 1/3. You play it twice. How great is the probability that a win comes at least once?",
+          "answer": "5/9",
+          "wrong": [
+            {
+              "option": "4/9",
+              "text": "That is for exactly once. More than once also counts. Not once: 2/3 × 2/3 = 4/9. So at least once: 1 − 4/9 = 5/9."
+            },
+            {
+              "option": "1/9",
+              "text": "That is the probability that it happens every time. Not once: 2/3 × 2/3 = 4/9. So at least once: 1 − 4/9 = 5/9."
+            },
+            {
+              "option": "1/3",
+              "text": "That is for one try only. Not once: 2/3 × 2/3 = 4/9. So at least once: 1 − 4/9 = 5/9."
+            }
+          ],
+          "right": "5/9. Not once: 2/3 × 2/3 = 4/9. So at least once: 1 − 4/9 = 5/9."
+        }
+      ]
+    }
+  ]
+}

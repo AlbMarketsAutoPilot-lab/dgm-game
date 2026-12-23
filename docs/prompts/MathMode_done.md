@@ -1878,7 +1878,18 @@
   out on its own; plans for samples are judged by whom they ask. **Metric and US:** 6.2.3, 6.3.1 and 6.4.1. Pictures: no new kind;
   `dplot` has `two`, a second plot B under A over the same numbers; seen at 390x844, 360x640 and 844x390. Repaired on the way: a
   condition that could never be met (it hung 6.3.1), double dot plots too small on a phone held sideways, a sentence of Grade 6.
-- **Next:** Grade 7 Topic 7, in a new session (medium effort), from its card `docs/prompts/MathMode_M9_G7.md`, which ends with the
+- **Grade 7 Topic 7 "Probability" (M9, 23 Dec 2026), 11 chapters, 7.1.1 to 7.7.1** (owner's list, 7 lessons; the "Also consider"
+  item is chapter 7.4.2; none created). `src/math/g7/t07.ts`, 71 question makers (Common Core 7.SP.C.5 to 7.SP.C.8; no lower grade
+  asks probability): a probability from 0 to 1, likely and unlikely, the event that does not happen; simple events with bags,
+  spinners, cards and letters, with unknown counts; predictions for many tries, prizes and money; experimental against theoretical
+  probability, two series put together; models and tables from data, which spinner gave the results, is a number cube fair; sample
+  spaces, equally likely or not; outcomes of compound events counted by multiplying, with and without repeats; trees, tables of sums
+  and products, two number cubes; probabilities with both orders and "at least once"; simulations with coins, cubes, spinners, cards
+  and random digits. `test/g7/check07.ts` lists the outcomes one by one and judges a simulation by its own numbers. **Metric and
+  US:** none, as no chapter has a measurement unit. **Pictures:** `spin` (one or two spinners, `sm` as an answer), `otree` (tree
+  diagram) and `ogrid` (table of sums or products) in the new `src/render/art-prob.ts`; seen at 390x844, 360x640 and 844x390.
+  Repaired on the way: numbers on spinners too small, a probability model too wide for a phone (now a column).
+- **Next:** Grade 7 Topic 8, in a new session (medium effort), from its card `docs/prompts/MathMode_M9_G7.md`, which ends with the
   prompts to paste.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

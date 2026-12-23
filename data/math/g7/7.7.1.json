@@ -1,0 +1,204 @@
+{
+  "id": "g7-7.7.1",
+  "number": "7.7.1",
+  "name": "Which simulation represents the situation?",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Let chance play",
+      "text": "A simulation copies a real situation with something simple: a coin, a number cube, a spinner, cards or random digits. First, the probability must be the same as in the situation. Half fits a coin, thirds and sixths fit a number cube, tenths fit the digits from 0 to 9, where 0 counts, too. Second, the number of tries must fit: five games need five tries. Then repeat the whole thing many times, count how often the event comes, and divide by the number of all repeats."
+    },
+    {
+      "heading": "Example",
+      "text": "A bird sings on 90% of all mornings. The digits 0 to 8 mean that it sings, and 9 means that it does not. **9 of 10** digits fit."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "In a city it rains on half of all days. How can you simulate one day?",
+          "answer": "Flip a coin: heads means rain",
+          "wrong": [
+            {
+              "option": "Pick a card from 1 to 15: 1 to 11 means rain",
+              "text": "Here the probability is 11 of 15. The probability is 1 of 2, the same as in the situation."
+            },
+            {
+              "option": "Roll a number cube: 1 to 5 means rain",
+              "text": "Here the probability is 5 of 6. The probability is 1 of 2, the same as in the situation."
+            },
+            {
+              "option": "Spin a spinner: 6 of 8 equal parts mean rain",
+              "text": "Here the probability is 6 of 8. The probability is 1 of 2, the same as in the situation."
+            }
+          ],
+          "right": "Flip a coin: heads means rain. The probability is 1 of 2, the same as in the situation."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "At a store, half of all cereal boxes have a toy inside. Which simulation represents the next 4 cereal boxes?",
+          "answer": "Spin a spinner 4 times: 5 of 10 equal parts mean a toy",
+          "wrong": [
+            {
+              "option": "Spin a spinner 10 times: 3 of 5 equal parts mean a toy",
+              "text": "That simulates 10 cereal boxes, and the probability is 3 of 5. Each try stands for one cereal box, and the probability is 5 of 10."
+            },
+            {
+              "option": "Roll a number cube 4 times: 1 to 5 means a toy",
+              "text": "The number of tries fits, but the probability is 5 of 6. Each try stands for one cereal box, and the probability is 5 of 10."
+            },
+            {
+              "option": "Spin a spinner 4 times: 3 of 5 equal parts mean a toy",
+              "text": "The number of tries fits, but the probability is 3 of 5. Each try stands for one cereal box, and the probability is 5 of 10."
+            }
+          ],
+          "right": "Spin a spinner 4 times: 5 of 10 equal parts mean a toy. Each try stands for one cereal box, and the probability is 5 of 10."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A bus is late on 20% of all days. You simulate one day with a random digit from 0 to 9. Which digits can stand for a late bus?",
+          "answer": "0 and 1",
+          "wrong": [
+            {
+              "option": "0 to 7",
+              "text": "Those digits stand for the other result. Those are 8 digits, or 80%. Those are 2 of the 10 digits, so the probability is 20%."
+            },
+            {
+              "option": "0 to 2",
+              "text": "0 is a digit, too. Those are 3 digits, or 30%. Those are 2 of the 10 digits, so the probability is 20%."
+            },
+            {
+              "option": "Only 1",
+              "text": "That is 1 digit, or 10%. Those are 2 of the 10 digits, so the probability is 20%."
+            }
+          ],
+          "right": "0 and 1. Those are 2 of the 10 digits, so the probability is 20%."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A player hits 12 of 15 shots. Red means a hit. Which spinner represents this?",
+          "answer": "4 of 5 parts red",
+          "wrong": [
+            {
+              "option": "1 of 5 parts red",
+              "text": "Here blue has the right probability, not red. 12/15 = 4/5, and 4 of 5 parts are red."
+            },
+            {
+              "option": "3 of 5 parts red",
+              "text": "The probability of red is 3/5 here. 12/15 = 4/5, and 4 of 5 parts are red."
+            },
+            {
+              "option": "4 of 6 parts red",
+              "text": "The probability of red is 2/3 here. 12/15 = 4/5, and 4 of 5 parts are red."
+            }
+          ],
+          "right": "4 of 5 parts red. 12/15 = 4/5, and 4 of 5 parts are red.",
+          "optionPics": {
+            "4 of 5 parts red": {
+              "kind": "spin",
+              "s": [
+                [
+                  "R",
+                  "R",
+                  "R",
+                  "R",
+                  "B"
+                ]
+              ],
+              "sm": true
+            },
+            "1 of 5 parts red": {
+              "kind": "spin",
+              "s": [
+                [
+                  "B",
+                  "B",
+                  "B",
+                  "B",
+                  "R"
+                ]
+              ],
+              "sm": true
+            },
+            "3 of 5 parts red": {
+              "kind": "spin",
+              "s": [
+                [
+                  "R",
+                  "R",
+                  "B",
+                  "R",
+                  "B"
+                ]
+              ],
+              "sm": true
+            },
+            "4 of 6 parts red": {
+              "kind": "spin",
+              "s": [
+                [
+                  "R",
+                  "R",
+                  "B",
+                  "R",
+                  "B",
+                  "R"
+                ]
+              ],
+              "sm": true
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Digits from 0 to 6 mean a toy, and each group stands for 3 cereal boxes: 662, 332, 299, 130, 073, 218, 385, 463, 257, 702. What probability of a toy three times does this simulation give?",
+          "answer": "40%",
+          "wrong": [
+            {
+              "option": "10%",
+              "text": "Those are the groups with exactly one such digit. 4 of the 10 groups fit, and that is 40%."
+            },
+            {
+              "option": "70%",
+              "text": "That is the probability for one digit, not for a group of three. 4 of the 10 groups fit, and that is 40%."
+            },
+            {
+              "option": "90%",
+              "text": "Those are the groups with two or three such digits. 4 of the 10 groups fit, and that is 40%."
+            }
+          ],
+          "right": "40%. 4 of the 10 groups fit, and that is 40%."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A computer picks a whole number from 1 to 25. The numbers 1 to 3 mean rain. What does this simulation represent?",
+          "answer": "Rain on 12% of all days",
+          "wrong": [
+            {
+              "option": "Rain on 22% of all days",
+              "text": "3 ÷ 25 = 0.12, and that is less. 3 ÷ 25 = 0.12, and that is 12%."
+            },
+            {
+              "option": "Rain on 3% of all days",
+              "text": "3 is the number of good outcomes. Divide it by 25. 3 ÷ 25 = 0.12, and that is 12%."
+            },
+            {
+              "option": "Rain on 88% of all days",
+              "text": "That is the probability of the numbers from 4 to 25. 3 ÷ 25 = 0.12, and that is 12%."
+            }
+          ],
+          "right": "Rain on 12% of all days. 3 ÷ 25 = 0.12, and that is 12%."
+        }
+      ]
+    }
+  ]
+}
