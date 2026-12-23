@@ -1,0 +1,250 @@
+{
+  "id": "g6-4.4.2",
+  "number": "4.4.2",
+  "name": "Write and solve multiplication and division equations using diagrams: word problems",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Equal parts of a whole",
+      "text": "If all the parts of a bar are equal, the diagram shows multiplication or division. The upper bar is the whole. Count the parts below. If the letter stands in every part, the number of parts times the letter is the whole. Divide the whole by the number of parts to find one part. If the letter is the whole, then the letter divided by the number of parts gives one part. Multiply to find the whole. So first ask: does the letter stand for the whole, or for one of the equal parts?"
+    },
+    {
+      "heading": "Example",
+      "text": "20 equal parts z make 6,000: 20z = 6,000, so z = 300."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which equation fits this diagram?",
+          "answer": "4x = 184",
+          "wrong": [
+            {
+              "option": "x − 4 = 184",
+              "text": "That takes 4 away from x. There are 4 equal parts, and the whole is 184."
+            },
+            {
+              "option": "184x = 4",
+              "text": "The two numbers have changed places. There are 4 equal parts, and the whole is 184."
+            },
+            {
+              "option": "x + 4 = 184",
+              "text": "That adds 4 to x. There are 4 equal parts, and the whole is 184."
+            }
+          ],
+          "right": "4x = 184. There are 4 equal parts, and the whole is 184.",
+          "pic": {
+            "kind": "ebar",
+            "top": "184",
+            "parts": [
+              "x",
+              "x",
+              "x",
+              "x"
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What number is n in this diagram?",
+          "answer": "336",
+          "wrong": [
+            {
+              "option": "50",
+              "text": "Here n is divided by 8, so the inverse step is to multiply by it. n/8 = 42. Multiply both sides by 8: 42 × 8 = 336."
+            },
+            {
+              "option": "378",
+              "text": "That is 42 × 9, not 42 × 8. n/8 = 42. Multiply both sides by 8: 42 × 8 = 336."
+            },
+            {
+              "option": "346",
+              "text": "Check the tens. n/8 = 42. Multiply both sides by 8: 42 × 8 = 336."
+            }
+          ],
+          "right": "336. n/8 = 42. Multiply both sides by 8: 42 × 8 = 336.",
+          "shuffle": true,
+          "pic": {
+            "kind": "ebar",
+            "top": "n",
+            "parts": [
+              "42",
+              "42",
+              "42",
+              "42",
+              "42",
+              "42",
+              "42",
+              "42"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "All of Lea's photos fill 5 pages, with 40 photos on each page. In the diagram, x stands for all the photos. What belongs in the red box?",
+          "answer": "x",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "5 is the number of equal parts. The upper bar is the whole."
+            },
+            {
+              "option": "40",
+              "text": "40 is one part. The upper bar is the whole."
+            },
+            {
+              "option": "200",
+              "text": "This number is not in the story. The upper bar is the whole."
+            }
+          ],
+          "right": "x. The upper bar is the whole.",
+          "pic": {
+            "kind": "ebar",
+            "top": "?",
+            "parts": [
+              "40",
+              "40",
+              "40",
+              "40",
+              "40"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "All of Ana's photos fill 6 pages, with 19 photos on each page. Use the diagram. How many photos are there?",
+          "answer": "114",
+          "wrong": [
+            {
+              "option": "25",
+              "text": "Write the equation first: m/6 = 19. m/6 = 19. Multiply both sides by 6: 19 × 6 = 114."
+            },
+            {
+              "option": "19",
+              "text": "19 is what comes out after the division. m/6 = 19. Multiply both sides by 6: 19 × 6 = 114."
+            },
+            {
+              "option": "133",
+              "text": "That is 19 × 7, not 19 × 6. m/6 = 19. Multiply both sides by 6: 19 × 6 = 114."
+            }
+          ],
+          "right": "114. m/6 = 19. Multiply both sides by 6: 19 × 6 = 114.",
+          "shuffle": true,
+          "pic": {
+            "kind": "ebar",
+            "top": "m",
+            "parts": [
+              "19",
+              "19",
+              "19",
+              "19",
+              "19",
+              "19"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "All of Sam's photos fill 3 pages, with 13 photos on each page. Which diagram fits, if n stands for all the photos?",
+          "answer": "Whole n; parts 3 times 13",
+          "wrong": [
+            {
+              "option": "Whole 13; parts 4 times n",
+              "text": "Count the equal parts. n is the whole."
+            },
+            {
+              "option": "Whole n; parts 4 times 13",
+              "text": "Count the equal parts. n is the whole."
+            },
+            {
+              "option": "Whole 13; parts 3 times n",
+              "text": "Here n would be one of the equal parts. n is the whole."
+            }
+          ],
+          "right": "Whole n; parts 3 times 13. n is the whole.",
+          "optionPics": {
+            "Whole n; parts 3 times 13": {
+              "kind": "ebar",
+              "top": "n",
+              "parts": [
+                "13",
+                "13",
+                "13"
+              ]
+            },
+            "Whole 13; parts 3 times n": {
+              "kind": "ebar",
+              "top": "13",
+              "parts": [
+                "n",
+                "n",
+                "n"
+              ]
+            },
+            "Whole 13; parts 4 times n": {
+              "kind": "ebar",
+              "top": "13",
+              "parts": [
+                "n",
+                "n",
+                "n",
+                "n"
+              ]
+            },
+            "Whole n; parts 4 times 13": {
+              "kind": "ebar",
+              "top": "n",
+              "parts": [
+                "13",
+                "13",
+                "13",
+                "13"
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which equation and solution belong to this diagram?",
+          "answer": "6n = 198, so n = 33",
+          "wrong": [
+            {
+              "option": "n + 6 = 198, so n = 192",
+              "text": "The parts are equal, so multiply or divide. Divide both sides by 6: 198 ÷ 6 = 33."
+            },
+            {
+              "option": "6n = 198, so n = 43",
+              "text": "Put the number in to check it. Divide both sides by 6: 198 ÷ 6 = 33."
+            },
+            {
+              "option": "n/6 = 198, so n = 1,188",
+              "text": "The whole is the number, not the letter. Divide both sides by 6: 198 ÷ 6 = 33."
+            }
+          ],
+          "right": "6n = 198, so n = 33. Divide both sides by 6: 198 ÷ 6 = 33.",
+          "pic": {
+            "kind": "ebar",
+            "top": "198",
+            "parts": [
+              "n",
+              "n",
+              "n",
+              "n",
+              "n",
+              "n"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

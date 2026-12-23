@@ -3,10 +3,10 @@
 // picture). With one part: length, width, height. With more: the heights of the first and the last part (and of the
 // middle one, inside it); `parts` draws dashed cuts and labels each part's length, without it the whole length stands
 // below and the length of the taller part above it. `ask`: that label is a red question mark ("l", "w", "h", or "hr", the
-// height of the last part). Edges keep their order of size, not their exact scale, so that labels always have room.
+// height of the last part). `t` (Grade 6): the numbers of length, width and height as texts, for fractions. Edges keep their order of size, not their exact scale, so that labels always have room.
 import { C, INK, S, S2 } from "./art-kit";
 
-export type Prism = { kind: "prism"; cols: [number, number][]; w: number; u: string; parts?: true; ask?: "l" | "w" | "h" | "hr" };
+export type Prism = { kind: "prism"; cols: [number, number][]; w: number; u: string; parts?: true; ask?: "l" | "w" | "h" | "hr"; t?: [string, string, string] };
 const f1 = (n: number) => String(Math.round(n * 10) / 10);
 
 export function prism(p: Prism): string {
@@ -14,9 +14,9 @@ export function prism(p: Prism): string {
   const size = (v: number, lo: number, hi: number) => lo + (hi - lo) * (v / mx);
   const n = p.cols.length, fw = one ? size(L, 34, 100) : 66 * n + 14, fh = one ? size(Hm, 34, 100) : 104, d = size(p.w, 22, 52), dx = d, dy = d * 0.58;
   const lens = p.cols.map(([l]) => (one ? fw : 48 + (fw - 48 * n) * (l / L))), hs = p.cols.map(([, h]) => (one ? fh : 24 + (fh - 24) * (h / Hm)));
-  const lab = (v: number) => `${v} ${p.u}`, wide = (t: string) => t.length * FS * 0.56, hl = lab(p.cols[0][1]), hr = lab(p.cols[n - 1][1]);
+  const lab = (v: number, i?: 0 | 1 | 2) => `${p.t && i !== undefined ? p.t[i] : v} ${p.u}`, wide = (t: string) => t.length * FS * 0.56, hl = lab(p.cols[0][1], 2), hr = lab(p.cols[n - 1][1]);
   const x0 = Math.max(wide(hl), 34) + 20, topLab = !one && !p.parts, base = 12 + (topLab ? 24 : 0) + Math.max(...hs) + dy, xr = x0 + fw;
-  const W = xr + Math.max(dx + (one ? 0 : wide(hr) + 12), dx / 2 + 10 + wide(lab(p.w))) + 12, H = base + 34;
+  const W = xr + Math.max(dx + (one ? 0 : wide(hr) + 12), dx / 2 + 10 + wide(lab(p.w, 1))) + 12, H = base + 34;
   const txt = (x: number, y: number, t: string, a = "middle") => `<text x="${f1(x)}" y="${f1(y)}" text-anchor="${a}" font-size="${FS}" font-weight="700" fill="${INK}" stroke="#fffaf0" stroke-width="4" paint-order="stroke" stroke-linejoin="round">${t}</text>`;
   const put = (k: Prism["ask"], x: number, y: number, t: string, a = "middle") => {
     if (p.ask !== k || !k) return txt(x, y, t, a);
@@ -40,7 +40,7 @@ export function prism(p: Prism): string {
     if (i && i < n - 1) late += `<path d="M${f1(x + 10)} ${f1(y + 4)}V${f1(base - 4)}m-4 -6l4 6l4 -6M${f1(x + 6)} ${f1(y + 10)}l4 -6l4 6" fill="none" stroke="${INK}" stroke-width="1.8"/>` + txt(x + l / 2 + 7, base - h / 2 + 7, lab(p.cols[i][1]));
     x += l;
   });
-  s += late + (p.parts ? "" : put("l", x0 + fw / 2, base + 24, lab(L))) + put("h", x0 - 8, base - hs[0] / 2 + 7, hl, "end") + put("w", xr + dx / 2 + 8, base - dy / 2 + 18, lab(p.w), "start");
+  s += late + (p.parts ? "" : put("l", x0 + fw / 2, base + 24, lab(L, 0))) + put("h", x0 - 8, base - hs[0] / 2 + 7, hl, "end") + put("w", xr + dx / 2 + 8, base - dy / 2 + 18, lab(p.w, 1), "start");
   if (!one) s += put("hr", xr + dx + 8, base - dy - hs[n - 1] / 2 + 5, hr, "start");
   const say = p.cols.map(([l, h]) => `${p.ask === "l" ? "?" : l} long and ${h} tall`).join(", ");
   return `<svg class="art qz-count" viewBox="-2 -2 ${f1(W + 6)} ${f1(H + 9)}" role="img" aria-label="${p.ask ? "A prism with one unknown edge" : `${one ? "A rectangular prism" : `A figure of ${n} prisms`}, in ${p.u}: ${say}, ${p.w} wide`}.">${s}</svg>`;
@@ -119,7 +119,7 @@ export function plane(p: Plane): string {
 // upper one first, joined by a line.
 export type Tree = { kind: "tree"; nodes: [string, number, number][]; links: XY[] };
 export function tree(p: Tree): string {
-  const FS = 23, rh = 48, bh = 34, wide = (t: string) => (t === "?" ? 116 : t.length * FS * 0.46 + 16), Y = (r: number) => 12 + r * rh;
+  const FS = 23, rh = 48, bh = 34, num = p.nodes.some(([t]) => /\d/.test(t)), wide = (t: string) => (t === "?" ? (num ? 40 : 116) : t.length * FS * 0.46 + 16), Y = (r: number) => 12 + r * rh;
   const W = Math.max(...p.nodes.map(([t, x]) => x + wide(t) / 2)) + 10, H = Y(Math.max(...p.nodes.map((n) => n[2]))) + bh + 12;
   let s = `<rect class="bgc" x="2" y="5" width="${f1(W)}" height="${f1(H)}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${f1(W)}" height="${f1(H)}" rx="10" fill="#fffaf0" ${S}/>`;
   for (const [a, b] of p.links) s += `<path d="M${p.nodes[a][1]} ${Y(p.nodes[a][2]) + bh}L${p.nodes[b][1]} ${Y(p.nodes[b][2])}" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>`;
@@ -127,7 +127,7 @@ export function tree(p: Tree): string {
     const w = wide(t), q = t === "?";
     s += `<rect x="${f1(x - w / 2)}" y="${Y(r)}" width="${f1(w)}" height="${bh}" rx="8" fill="${q ? "#ffffff" : "#d5e8f8"}" stroke="${q ? C.red : INK}" stroke-width="${q ? 2.8 : 2}"/><text x="${x}" y="${Y(r) + 25}" text-anchor="middle" font-size="${FS}" font-weight="700" fill="${q ? C.red : INK}">${t}</text>`;
   }
-  return `<svg class="art qz-count" viewBox="-2 -2 ${f1(W + 6)} ${f1(H + 9)}" role="img" aria-label="A tree of shapes: ${p.links.map(([a, b]) => `${p.nodes[a][0]} above ${p.nodes[b][0]}`).join("; ")}.">${s}</svg>`;
+  return `<svg class="art qz-count" viewBox="-2 -2 ${f1(W + 6)} ${f1(H + 9)}" role="img" aria-label="${p.nodes.some(([t]) => /\d/.test(t)) ? "A factor tree" : "A tree of shapes"}: ${p.links.map(([a, b]) => `${p.nodes[a][0]} above ${p.nodes[b][0]}`).join("; ")}.">${s}</svg>`;
 }
 
 // ---- Math mode M9 (Grade 5 Topic 17): integers, four quadrants, parallelograms ----
@@ -135,40 +135,60 @@ const card17 = (W: number, H: number, say: string, s: string) => `<svg class="ar
 const t17 = (x: number, y: number, t: string, a = "middle", f = 19, fill = INK) => `<text x="${f1(x)}" y="${f1(y)}" text-anchor="${a}" font-size="${f}" font-weight="700" fill="${fill}" stroke="#fffaf0" stroke-width="4" paint-order="stroke" stroke-linejoin="round">${t}</text>`;
 const z17 = (n: number) => (n < 0 ? `−${-n}` : String(n));
 // A number line of integers from `lo` to `hi`, a mark every `st`, a number at every `lab`-th mark counted from 0; `up`: it
-// stands upright. `pts`: integers with a letter.
-export type ILine = { kind: "iline"; lo: number; hi: number; st: number; lab: number; up?: true; pts: [number, string][] };
+// stands upright. `pts`: integers with a letter. `den` (Grade 6): all numbers count parts of 1 whole (den 4: 5 is 5/4), so `lab`
+// equal to `den` writes the whole numbers only.
+export type ILine = { kind: "iline"; lo: number; hi: number; st: number; lab: number; up?: true; den?: number; pts: [number, string][] };
 export function iline(p: ILine): string {
-  const n = (p.hi - p.lo) / p.st, say = `A number line ${p.up ? "going up" : "going across"} from ${z17(p.lo)} to ${z17(p.hi)}, a mark every ${p.st}${p.pts.map(([v, l]) => `, ${l} at ${z17(v)}`).join("")}.`;
+  const n = (p.hi - p.lo) / p.st, e = p.den ?? 1, f = (v: number) => (v % e === 0 ? z17(v / e) : `${z17(v)}/${e}`), say = `A number line ${p.up ? "going up" : "going across"} from ${f(p.lo)} to ${f(p.hi)}, a mark every ${f(p.st)}${p.pts.map(([v, l]) => `, ${l} at ${f(v)}`).join("")}.`;
   let s = "";
   if (p.up) {
     const u = 130 / n, H = 130 + 36, W = 150, x = 76, Y = (v: number) => 18 + ((p.hi - v) / p.st) * u;
     s += `<path d="M${x} 6V${H - 6}M${x - 5} 13l5 -7l5 7M${x - 5} ${H - 13}l5 7l5 -7" fill="none" ${S2}/>`;
-    for (let i = 0; i <= n; i++) { const v = p.lo + i * p.st, big = (v / p.st) % p.lab === 0; s += `<path d="M${x - (big ? 9 : 6)} ${f1(Y(v))}H${x + (big ? 9 : 6)}" stroke="${INK}" stroke-width="${v === 0 ? 3.4 : big ? 2.2 : 1.5}"/>`; if (big) s += t17(x - 15, Y(v) + 6.5, z17(v), "end"); }
+    for (let i = 0; i <= n; i++) { const v = p.lo + i * p.st, big = (v / p.st) % p.lab === 0; s += `<path d="M${x - (big ? 9 : 6)} ${f1(Y(v))}H${x + (big ? 9 : 6)}" stroke="${INK}" stroke-width="${v === 0 ? 3.4 : big ? 2.2 : 1.5}"/>`; if (big) s += t17(x - 15, Y(v) + 6.5, z17(v / e), "end"); }
     for (const [v, l] of p.pts) s += `<circle cx="${x}" cy="${f1(Y(v))}" r="5.8" fill="${C.deep}" stroke="#ffffff" stroke-width="1.6"/>` + t17(x + 15, Y(v) + 7, l, "start", 21, C.deep);
     return card17(W, H, say, s);
   }
   const u = 420 / n, W = 472, H = 82, y = 40, X = (v: number) => 26 + ((v - p.lo) / p.st) * u;
   s += `<path d="M7 ${y}H${W - 7}M14 ${y - 5}l-7 5l7 5M${W - 14} ${y - 5}l7 5l-7 5" fill="none" ${S2}/>`;
-  for (let i = 0; i <= n; i++) { const v = p.lo + i * p.st, big = (v / p.st) % p.lab === 0; s += `<path d="M${f1(X(v))} ${y - (big ? 9 : 6)}V${y + (big ? 9 : 6)}" stroke="${INK}" stroke-width="${v === 0 ? 3.4 : big ? 2.2 : 1.5}"/>`; if (big) s += t17(X(v), y + 31, z17(v), "middle", 21); }
+  for (let i = 0; i <= n; i++) { const v = p.lo + i * p.st, big = (v / p.st) % p.lab === 0; s += `<path d="M${f1(X(v))} ${y - (big ? 9 : 6)}V${y + (big ? 9 : 6)}" stroke="${INK}" stroke-width="${v === 0 ? 3.4 : big ? 2.2 : 1.5}"/>`; if (big) s += t17(X(v), y + 31, z17(v / e), "middle", 21); }
   for (const [v, l] of p.pts) s += `<circle cx="${f1(X(v))}" cy="${y}" r="6.2" fill="${C.deep}" stroke="#ffffff" stroke-width="1.6"/>` + t17(X(v), y - 13, l, "middle", 22, C.deep);
   return card17(W, H, say, s);
 }
 // A coordinate plane with four quadrants, `x` spaces to each side of the origin and `y` up and down, a line for every
-// unit, numbers at every unit (every 2nd across). `pts`: points with a letter, also between the lines.
-export type Quad4 = { kind: "quad4"; x: number; y: number; pts: [number, number, string][] };
+// unit, numbers at every unit (every 2nd across). `pts`: points with a letter, also between the lines. Grade 6: `sc`, what a
+// space stands for (points and corners still count spaces); a point may have a word; `loop`, the corners of a
+// figure; `note`, a line below the plane (the scale of a map).
+export type Quad4 = { kind: "quad4"; x: number; y: number; pts: [number, number, string][]; sc?: number; loop?: XY[]; note?: string };
 export function quad4(p: Quad4): string {
-  const cw = 29, ch = 25, W = p.x * 2 * cw + 44, H = p.y * 2 * ch + 40, ox = W / 2, oy = H / 2, X = (v: number) => ox + v * cw, Y = (v: number) => oy - v * ch;
+  const cw = 29, ch = 25, W = p.x * 2 * cw + 44, H = p.y * 2 * ch + 40, ox = W / 2, oy = H / 2, X = (v: number) => ox + v * cw, Y = (v: number) => oy - v * ch, sc = p.sc ?? 1;
   let g = "", s = "";
   for (let i = -p.x; i <= p.x; i++) if (i) g += `M${X(i)} ${Y(p.y)}V${Y(-p.y)}`;
   for (let i = -p.y; i <= p.y; i++) if (i) g += `M${X(-p.x)} ${Y(i)}H${X(p.x)}`;
   s += `<rect x="${X(-p.x)}" y="${Y(p.y)}" width="${2 * p.x * cw}" height="${2 * p.y * ch}" fill="#ffffff"/><path d="${g}" stroke="#b7c6dc" stroke-width="1.3" fill="none"/>`;
   s += `<path d="M${X(-p.x) - 10} ${oy}H${X(p.x) + 10}m-6 -5l6 5l-6 5M${X(-p.x) - 4} ${oy - 5}l-6 5l6 5M${ox} ${Y(-p.y) + 10}V${Y(p.y) - 10}m-5 6l5 -6l5 6M${ox - 5} ${Y(-p.y) + 4}l5 6l5 -6" fill="none" ${S2}/>`;
-  for (let i = -p.x; i <= p.x; i++) if (i && i % 2 === 0) s += t17(X(i), oy + 19, z17(i), "middle", 19);
-  for (let i = -p.y; i <= p.y; i++) if (i && i % 2 === 0) s += t17(ox - 5, Y(i) + 6, z17(i), "end", 19);
+  if (p.loop) s += `<path d="M${p.loop.map(([x, y]) => `${f1(X(x))} ${f1(Y(y))}`).join("L")}z" fill="#a4cbec66" stroke="${C.deep}" stroke-width="2.6" stroke-linejoin="round"/>`;
+  for (let i = -p.x; i <= p.x; i++) if (i && i % 2 === 0) s += t17(X(i), oy + 19, z17(i * sc), "middle", 19);
+  for (let i = -p.y; i <= p.y; i++) if (i && i % 2 === 0) s += t17(ox - 5, Y(i) + 6, z17(i * sc), "end", 19);
   s += t17(X(p.x) + 13, oy - 8, "x", "middle", 18) + t17(ox + 13, Y(p.y) - 1, "y", "middle", 18);
   let lab = "";
-  for (const [x, y, l] of p.pts) { s += `<circle cx="${f1(X(x))}" cy="${f1(Y(y))}" r="5.4" fill="${C.deep}" stroke="#ffffff" stroke-width="1.6"/>`; lab += t17(X(x) + (x < 0 ? -7 : 7), Y(y) + (y < 0 ? 18 : -6), l, x < 0 ? "end" : "start", 21, C.deep); }
-  return card17(W, H, `A coordinate plane with four quadrants${p.pts.map(([x, y, l]) => `, ${l} at (${z17(x)}, ${z17(y)})`).join("")}.`, s + lab);
+  for (const [x, y, l] of p.pts) { const word = l.length > 1, left = word && Math.abs(x) > 2 ? x > 0 : x < 0, below = Math.abs(y) === p.y ? y > 0 : y < 0; s += `<circle cx="${f1(X(x))}" cy="${f1(Y(y))}" r="5.4" fill="${C.deep}" stroke="#ffffff" stroke-width="1.6"/>`; lab += t17(X(x) + (left ? -7 : 7), Y(y) + (below ? 18 : -6), l, left ? "end" : "start", 21, C.deep); }
+  if (p.note) s += t17(ox, H + 14, p.note, "middle", 21);
+  return card17(W, H + (p.note ? 24 : 0), `A coordinate plane with four quadrants${p.note ? `, ${p.note}` : ""}${p.loop ? `, a figure with corners ${p.loop.map(([x, y]) => `(${z17(x * sc)}, ${z17(y * sc)})`).join(", ")}` : ""}${p.pts.map(([x, y, l]) => `, ${l} at (${z17(x * sc)}, ${z17(y * sc)})`).join("")}.`, s + lab);
+}
+// ---- Math mode M9 (Grade 6 Topic 2): three groups of numbers, one inside the other ----
+// `names`: of the outer, the middle and the inner box ("?" is a red box). `items`: a number or a letter with its box (0 is
+// the outer one), at most 3, 3 and 3; "?" is a red box, too.
+export type Nest = { kind: "nest"; names: [string, string, string]; items: [string, 0 | 1 | 2][] };
+export function nest(p: Nest): string {
+  const W = 484, H = 196, R = [[8, 8, 468, 180, "#fdf1d3"], [124, 42, 344, 138, "#d5e8f8"], [262, 76, 198, 96, "#cfe8cf"]] as const, cx = [66, 193, 361];
+  const box = (x: number, y: number) => `<rect x="${f1(x - 14)}" y="${f1(y - 21)}" width="28" height="28" rx="5" fill="#ffffff" stroke="${C.red}" stroke-width="2.4"/><text x="${f1(x)}" y="${f1(y)}" text-anchor="middle" font-size="21" font-weight="700" fill="${C.red}">?</text>`;
+  let s = "";
+  R.forEach(([x, y, w, h, c], i) => { s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${c}" ${S2}/>` + (p.names[i] === "?" ? box(x + 30, y + 27) : t17(x + 14, y + 25, p.names[i], "start", 20)); });
+  ([0, 1, 2] as const).forEach((k) => {
+    const l = p.items.filter((t) => t[1] === k), y0 = k === 2 ? 136 : k === 1 ? 120 : 84;
+    l.forEach(([t], i) => { const x = k === 2 ? cx[2] + (i - (l.length - 1) / 2) * 62 : cx[k], y = k === 2 ? y0 : y0 + (l.length === 1 ? 14 : i * 38); s += t === "?" ? box(x, y) : t17(x, y, t, "middle", 22, C.deep); });
+  });
+  return card17(W, H, `Three boxes, one inside the other: ${p.names.map((n, i) => `${n}, with ${p.items.filter((t) => t[1] === i).map((t) => t[0]).join(", ") || "nothing"}`).join("; ")}.`, s);
 }
 // A parallelogram with base `b`, height `h` and slanted side `sd`. On a grid (`grid`: how many spaces it leans) it lies on
 // squares of 1 unit; `cut`: the left triangle is orange and its place on the right is dashed. Without a grid its base,
@@ -227,8 +247,8 @@ export function pstrip(p: PStrip): string {
   if (low) s += put(x0, y + bh + 28, "0") + put(x0 + L, y + bh + 28, p.whole!) + (p.part === undefined ? "" : put(X, y + bh + 28, p.part));
   return card17(W, H, `A strip of ${p.n} equal parts, ${p.k} of them blue, from 0% to 100%, ${p.pct} at the end of the blue part${low ? `; the whole strip is ${p.whole}${p.part === undefined ? "" : `, the blue part ${p.part}`}` : ""}.`, s);
 }
-// A ratio table: a row for each quantity, its name first; "?" is a red question mark.
-export type RTab = { kind: "rtab"; heads: string[]; rows: (number | "?")[][] };
+// A ratio table: a row for each quantity, its name first; "?" is a red question mark. `xy`: a table of two variables.
+export type RTab = { kind: "rtab"; heads: string[]; rows: (number | "?")[][]; xy?: true };
 export function rtab(p: RTab): string {
   const FS = 23, hw = Math.max(...p.heads.map((t) => t.length)) * FS * 0.54 + 22, cw = 62, rh = 40, n = p.rows[0].length, W = hw + n * cw + 20, H = p.rows.length * rh + 20;
   let s = "";
@@ -237,5 +257,74 @@ export function rtab(p: RTab): string {
     s += `<rect x="10" y="${y}" width="${f1(hw)}" height="${rh}" fill="#d5e8f8" ${S2}/>` + t17(10 + hw / 2, y + 28, p.heads[i], "middle", FS);
     r.forEach((v, c) => { const x = 10 + hw + c * cw; s += `<rect x="${f1(x)}" y="${y}" width="${cw}" height="${rh}" fill="#ffffff" ${S2}/>` + (v === "?" ? q17(x + cw / 2, y + 27) : t17(x + cw / 2, y + 28, String(v), "middle", FS)); });
   });
-  return card17(W, H, `A ratio table. ${p.heads.map((h, i) => `${h}: ${p.rows[i].join(", ")}`).join(". ")}.`, s);
+  return card17(W, H, `A ${p.xy ? "" : "ratio "}table. ${p.heads.map((h, i) => `${h}: ${p.rows[i].join(", ")}`).join(". ")}.`, s);
+}
+// ---- Math mode M9 (Grade 6 Topic 3): area models and strips with letters ----
+const mark6 = (x: number, y: number, t: string, f = 24) => (t === "?" ? q17(x, y) : t17(x, y, t, "middle", f));
+const AREA6 = ["#a4cbec", "#f7d774", "#b9dfae"];
+// A rectangle cut into parts side by side: `side` on the left, the length of each part above it (`tops`), its area inside
+// (`parts`). Texts such as "3x"; "?" is a red question mark, "" stays empty.
+export type AMod = { kind: "amod"; side: string; tops: string[]; parts: string[] };
+export function amod(p: AMod): string {
+  const FS = 24, n = p.tops.length, w = p.tops.map((t, i) => (n === 3 ? 0 : /[a-z]/.test(t + p.parts[i]) ? 34 : 0) + 96), sw = Math.max(1, p.side.length) * FS * 0.56 + 26, h = 92, y = 44, W = sw + w.reduce((a, b) => a + b, 0) + 16, H = y + h + 16;
+  let s = mark6(sw / 2 + 2, y + h / 2 + 8, p.side), x = sw;
+  w.forEach((k, i) => { s += `<rect x="${f1(x)}" y="${y}" width="${k}" height="${h}" fill="${AREA6[i]}" ${S2}/>` + mark6(x + k / 2, y - 13, p.tops[i]) + mark6(x + k / 2, y + h / 2 + 8, p.parts[i]); x += k; });
+  const nm = (t: string) => (t === "?" ? "unknown" : t || "not given");
+  return card17(W, H, `A rectangle in ${n} parts: side ${nm(p.side)}; lengths ${p.tops.map(nm).join(", ")}; areas ${p.parts.map(nm).join(", ")}.`, s);
+}
+// Rows of boxes in one strip each: a box is a letter ("x", "2y") or a number ("1", "6"), as wide as its kind; `names` stand
+// on the left. "?" is a red question mark.
+export type XBar = { kind: "xbar"; rows: string[][]; names?: string[] };
+export function xbar(p: XBar): string {
+  const FS = 24, nw = p.names ? Math.max(...p.names.map((t) => t.length)) * FS * 0.56 + 22 : 12, bh = 40, gap = 12, wd = (t: string) => (/[a-z]/.test(t) ? (t.includes("y") ? 72 : 56) : t === "1" ? 27 : t === "?" ? 46 : 42);
+  const W = nw + Math.max(...p.rows.map((r) => r.reduce((a, t) => a + wd(t), 0))) + 14, H = 12 + p.rows.length * (bh + gap);
+  let s = "";
+  p.rows.forEach((r, i) => {
+    const y = 12 + i * (bh + gap); let x = nw;
+    if (p.names) s += t17(nw - 10, y + 28, p.names[i], "end", FS);
+    for (const t of r) { const k = wd(t); s += `<rect x="${f1(x)}" y="${y}" width="${k}" height="${bh}" fill="${t === "?" ? "#ffffff" : AREA6[/[a-z]/.test(t) ? (t.includes("y") ? 2 : 0) : 1]}" ${S2}/>` + mark6(x + k / 2, y + 28, t); x += k; }
+  });
+  return card17(W, H, `${p.rows.length === 1 ? "A strip" : "Strips"} of boxes: ${p.rows.map((r, i) => `${p.names ? `${p.names[i]}: ` : ""}${r.map((t) => (t === "?" ? "unknown" : t)).join(", ")}`).join("; ")}.`, s);
+}
+// ---- Math mode M9 (Grade 6 Topic 4): inequalities, a balance, bars for equations ----
+// A number line from `lo` to `hi` with the graph of an inequality: a circle at `at` (`open`: not filled) and a thick arrow to
+// the right (`dir` 1) or to the left (-1). `lab`: a number at every lab-th mark; `den`: all numbers count parts of 1 whole, and
+// only the whole numbers are written.
+export type Ray = { kind: "ray"; lo: number; hi: number; lab?: number; den?: number; at: number; open: boolean; dir: 1 | -1 };
+export function ray(p: Ray): string {
+  const n = p.hi - p.lo, e = p.den ?? 1, lab = p.den ?? p.lab ?? 1, u = 34, W = n * u + 64, H = 80, y = 34, X = (v: number) => 32 + (v - p.lo) * u, end = p.dir > 0 ? W - 7 : 7, d = p.dir * 9;
+  let s = `<path d="M7 ${y}H${W - 7}M14 ${y - 5}l-7 5l7 5M${W - 14} ${y - 5}l7 5l-7 5" fill="none" ${S2}/>`;
+  for (let v = p.lo; v <= p.hi; v++) { const big = v % lab === 0; s += `<path d="M${X(v)} ${y - (big ? 9 : 6)}V${y + (big ? 9 : 6)}" stroke="${INK}" stroke-width="${big ? 2.2 : 1.5}"/>`; if (big) s += t17(X(v) - (v < 0 ? 4 : 0), y + 33, z17(v / e), "middle", 23); }
+  s += `<path d="M${X(p.at)} ${y}H${end - d / 3}M${end - d} ${y - 9}L${end} ${y}L${end - d} ${y + 9}" fill="none" stroke="${C.deep}" stroke-width="6" stroke-linejoin="round"/><circle cx="${X(p.at)}" cy="${y}" r="8.5" fill="${p.open ? "#ffffff" : C.deep}" stroke="${C.deep}" stroke-width="3.6"/>`;
+  return card17(W, H, `A number line from ${z17(p.lo / e)} to ${z17(p.hi / e)}: ${p.open ? "an open" : "a closed"} circle at ${z17(p.at / e)} and an arrow to the ${p.dir > 0 ? "right" : "left"}.`, s);
+}
+// A balance in balance: boxes with a letter or a number on the left and on the right.
+export type Bal = { kind: "bal"; left: string[]; right: string[] };
+export function bal(p: Bal): string {
+  const wd = (t: string) => (/[a-z]/.test(t) ? 40 : t === "1" ? 26 : 46), ht = (t: string) => (t === "1" ? 26 : 36), W = 440, H = 172, base = 92;
+  let s = `<path d="M220 100V150M180 156H260M100 118H340" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><circle cx="220" cy="118" r="7" fill="${C.deep}"/>`;
+  [p.left, p.right].forEach((l, i) => {
+    const cx = i ? 335 : 105;
+    // small boxes stand in rows of at most 4, beside the large ones
+    const big = l.filter((t) => t !== "1"), ones = l.length - big.length, cols = Math.min(ones, big.length ? 3 : 5), w = big.reduce((a, t) => a + wd(t), 0) + cols * 26;
+    s += `<path d="M${cx - 92} ${base}H${cx + 92}L${cx + 72} ${base + 14}H${cx - 72}z" fill="#d9b36a" ${S2}/><path d="M${cx} ${base + 14}V118" stroke="${INK}" stroke-width="4"/>`;
+    let x = cx - w / 2;
+    for (const t of big) { s += `<rect x="${f1(x)}" y="${base - ht(t)}" width="${wd(t)}" height="${ht(t)}" rx="3" fill="${AREA6[/[a-z]/.test(t) ? 0 : 1]}" ${S2}/>` + mark6(x + wd(t) / 2, base - 10, t); x += wd(t); }
+    for (let k = 0; k < ones; k++) { const a = x + (k % cols) * 26, b = base - 26 * (Math.floor(k / cols) + 1); s += `<rect x="${f1(a)}" y="${b}" width="26" height="26" rx="3" fill="${AREA6[1]}" ${S2}/>` + mark6(a + 13, b + 20, "1", 19); }
+  });
+  return card17(W, H, `A balance in balance: on the left ${p.left.join(", ")}; on the right ${p.right.join(", ")}.`, s);
+}
+// Two bars of the same length: the whole on top (`top`), its parts below (equal parts, or two parts with the first `cut` of
+// the length). `names` stand on the left: then the second row is a smaller amount and, dashed, what it lacks. "?" is a red mark.
+export type EBar = { kind: "ebar"; top: string; parts: string[]; cut?: number; names?: [string, string] };
+export function ebar(p: EBar): string {
+  const FS = 24, L = 360, T = p.names ? 12 : 10, bh = 34, nw = p.names ? Math.max(...p.names.map((t) => t.length)) * FS * 0.54 + 22 : 12, W = nw + L + 14, H = bh * 2 + (p.names ? 32 : 22), y2 = p.names ? 12 + bh + 10 : T + bh;
+  let s = `<rect x="${f1(nw)}" y="${T}" width="${L}" height="${bh}" fill="${AREA6[2]}" ${S2}/>` + mark6(nw + L / 2, T + 25, p.top), x = nw;
+  p.parts.forEach((t, i) => {
+    const w = p.cut ? L * (i ? 1 - p.cut : p.cut) : L / p.parts.length, gone = !!p.names && !!p.cut && i === 1;
+    s += `<rect x="${f1(x)}" y="${y2}" width="${f1(w)}" height="${bh}" fill="${gone ? "#ffffff" : /[a-z?]/.test(t) ? AREA6[0] : AREA6[1]}" ${S2}${gone ? ` stroke-dasharray="7 5"` : ""}/>` + mark6(x + w / 2, y2 + 25, t); x += w;
+  });
+  if (p.names) s += t17(nw - 10, 12 + 25, p.names[0], "end", FS) + t17(nw - 10, y2 + 25, p.names[1], "end", FS);
+  const nm = (t: string) => (t === "?" ? "unknown" : t);
+  return card17(W, H, `Two bars of the same length${p.names ? ` (${p.names.join(", ")})` : ""}: ${nm(p.top)}, and below it ${p.parts.map(nm).join(", ")}.`, s);
 }

@@ -1,0 +1,343 @@
+{
+  "id": "g6-8.2.1",
+  "number": "8.2.1",
+  "name": "Calculate mean, median, mode, and range",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Four numbers for a list",
+      "text": "The mean is the fair share: add all the numbers, and divide by how many there are. The median is the middle number when the data stand in order. If there are two middle numbers, take the number halfway between them. The mode is the number that comes most often. The range is the greatest number minus the least. In a frequency table, each number counts as often as its frequency says, so multiply before you add. Always put the list in order first: then you see the median, the mode, and the range."
+    },
+    {
+      "heading": "Example",
+      "text": "The data 100, 200, 200, and 700 have a mean of 300, a median of 200, a mode of 200, and a range of 600."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Weights of parcels, in kilograms: 12, 40, 25, 15, 14. Find the median.",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "14",
+              "text": "That is one place too early. In order: 12, 14, 15, 25, 40. The middle number is 15."
+            },
+            {
+              "option": "13",
+              "text": "That is 2 too little. In order: 12, 14, 15, 25, 40. The middle number is 15."
+            },
+            {
+              "option": "26",
+              "text": "That is halfway between the least and the greatest number. In order: 12, 14, 15, 25, 40. The middle number is 15."
+            }
+          ],
+          "right": "15. In order: 12, 14, 15, 25, 40. The middle number is 15."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Push-ups of each student: 36, 19, 37, 36, 9, 15, 36, 18. What is the mode?",
+          "answer": "36",
+          "wrong": [
+            {
+              "option": "28",
+              "text": "That is the range. The number 36 comes 3 times, more often than the others."
+            },
+            {
+              "option": "37",
+              "text": "That is the greatest number. The number 36 comes 3 times, more often than the others."
+            },
+            {
+              "option": "38",
+              "text": "That is 2 too much. The number 36 comes 3 times, more often than the others."
+            }
+          ],
+          "right": "36. The number 36 comes 3 times, more often than the others."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Pages in each chapter: 14, 49, 34, 15, 8, 12. What is the mean?",
+          "answer": "22",
+          "wrong": [
+            {
+              "option": "132",
+              "text": "Divide the sum by how many numbers there are. 14 + 49 + 34 + 15 + 8 + 12 = 132, and 132 ÷ 6 = 22."
+            },
+            {
+              "option": "23",
+              "text": "Add the numbers again. 14 + 49 + 34 + 15 + 8 + 12 = 132, and 132 ÷ 6 = 22."
+            },
+            {
+              "option": "41",
+              "text": "That is the range. 14 + 49 + 34 + 15 + 8 + 12 = 132, and 132 ÷ 6 = 22."
+            }
+          ],
+          "right": "22. 14 + 49 + 34 + 15 + 8 + 12 = 132, and 132 ÷ 6 = 22."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Points in each game: 50, 29, 60, 40, 56, 8. What is the median?",
+          "answer": "45",
+          "wrong": [
+            {
+              "option": "40.5",
+              "text": "That is the mean. In order: 8, 29, 40, 50, 56, 60. The two middle numbers give (40 + 50) ÷ 2 = 45."
+            },
+            {
+              "option": "50",
+              "text": "Put the numbers in order first. In order: 8, 29, 40, 50, 56, 60. The two middle numbers give (40 + 50) ÷ 2 = 45."
+            },
+            {
+              "option": "46",
+              "text": "That is 1 too much. In order: 8, 29, 40, 50, 56, 60. The two middle numbers give (40 + 50) ÷ 2 = 45."
+            }
+          ],
+          "right": "45. In order: 8, 29, 40, 50, 56, 60. The two middle numbers give (40 + 50) ÷ 2 = 45."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is the mean number of peas?",
+          "answer": "8.2",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "That is the mean of the frequencies. 1 × 6 + 3 × 7 + 7 × 8 + 9 × 9 = 164, and 164 ÷ 20 = 8.2."
+            },
+            {
+              "option": "7.7",
+              "text": "Multiply each number by its frequency, and add. 1 × 6 + 3 × 7 + 7 × 8 + 9 × 9 = 164, and 164 ÷ 20 = 8.2."
+            },
+            {
+              "option": "7.5",
+              "text": "That is the mean of the numbers on top. The frequencies count, too. 1 × 6 + 3 × 7 + 7 × 8 + 9 × 9 = 164, and 164 ÷ 20 = 8.2."
+            }
+          ],
+          "right": "8.2. 1 × 6 + 3 × 7 + 7 × 8 + 9 × 9 = 164, and 164 ÷ 20 = 8.2.",
+          "pic": {
+            "kind": "freq",
+            "head": [
+              "Peas",
+              "Pods"
+            ],
+            "rows": [
+              [
+                "6",
+                1
+              ],
+              [
+                "7",
+                3
+              ],
+              [
+                "8",
+                7
+              ],
+              [
+                "9",
+                9
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Weights of parcels, in kilograms: 7, 25, 24, 9, 8, 25, 28. What is 21 for these data?",
+          "answer": "The range",
+          "wrong": [
+            {
+              "option": "The mean",
+              "text": "The mean is 18. The greatest number minus the least: 28 − 7 = 21."
+            },
+            {
+              "option": "The median",
+              "text": "The median is 24. The greatest number minus the least: 28 − 7 = 21."
+            },
+            {
+              "option": "The mode",
+              "text": "The mode is 25. The greatest number minus the least: 28 − 7 = 21."
+            }
+          ],
+          "right": "The range. The greatest number minus the least: 28 − 7 = 21."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Four numbers for a list",
+        "text": "The mean is the fair share: add all the numbers, and divide by how many there are. The median is the middle number when the data stand in order. If there are two middle numbers, take the number halfway between them. The mode is the number that comes most often. The range is the greatest number minus the least. In a frequency table, each number counts as often as its frequency says, so multiply before you add. Always put the list in order first: then you see the median, the mode, and the range."
+      },
+      {
+        "heading": "Example",
+        "text": "The data 100, 200, 200, and 700 have a mean of 300, a median of 200, a mode of 200, and a range of 600."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Heights of plants, in inches: 18, 48, 21, 40, 43. What is the median?",
+            "answer": "40",
+            "wrong": [
+              {
+                "option": "33",
+                "text": "That is halfway between the least and the greatest number. In order: 18, 21, 40, 43, 48. The middle number is 40."
+              },
+              {
+                "option": "43",
+                "text": "That is one place too far. In order: 18, 21, 40, 43, 48. The middle number is 40."
+              },
+              {
+                "option": "41",
+                "text": "That is 1 too much. In order: 18, 21, 40, 43, 48. The middle number is 40."
+              }
+            ],
+            "right": "40. In order: 18, 21, 40, 43, 48. The middle number is 40."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Emails each day: 10, 28, 22, 7, 28, 19, 28. What is the range?",
+            "answer": "21",
+            "wrong": [
+              {
+                "option": "7",
+                "text": "That is how many numbers there are. The greatest number minus the least: 28 − 7 = 21."
+              },
+              {
+                "option": "20",
+                "text": "Subtract again. The greatest number minus the least: 28 − 7 = 21."
+              },
+              {
+                "option": "35",
+                "text": "Subtract the least number, do not add it. The greatest number minus the least: 28 − 7 = 21."
+              }
+            ],
+            "right": "21. The greatest number minus the least: 28 − 7 = 21."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Lengths of ropes, in yards: 13, 16, 28, 18, 10. What is the mean?",
+            "answer": "17",
+            "wrong": [
+              {
+                "option": "16",
+                "text": "Add the numbers again. 13 + 16 + 28 + 18 + 10 = 85, and 85 ÷ 5 = 17."
+              },
+              {
+                "option": "15",
+                "text": "Add the numbers again. 13 + 16 + 28 + 18 + 10 = 85, and 85 ÷ 5 = 17."
+              },
+              {
+                "option": "18",
+                "text": "Add the numbers again. 13 + 16 + 28 + 18 + 10 = 85, and 85 ÷ 5 = 17."
+              }
+            ],
+            "right": "17. 13 + 16 + 28 + 18 + 10 = 85, and 85 ÷ 5 = 17."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Points in each game: 43, 47, 22, 11, 58, 9, 60, 32. What is the median?",
+            "answer": "37.5",
+            "wrong": [
+              {
+                "option": "11",
+                "text": "Find the number halfway between the two middle numbers. In order: 9, 11, 22, 32, 43, 47, 58, 60. The two middle numbers give (32 + 43) ÷ 2 = 37.5."
+              },
+              {
+                "option": "32",
+                "text": "There are two middle numbers, and that is only the first one. In order: 9, 11, 22, 32, 43, 47, 58, 60. The two middle numbers give (32 + 43) ÷ 2 = 37.5."
+              },
+              {
+                "option": "34.5",
+                "text": "Put the numbers in order first. In order: 9, 11, 22, 32, 43, 47, 58, 60. The two middle numbers give (32 + 43) ÷ 2 = 37.5."
+              }
+            ],
+            "right": "37.5. In order: 9, 11, 22, 32, 43, 47, 58, 60. The two middle numbers give (32 + 43) ÷ 2 = 37.5."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Find the mean number of letters.",
+            "answer": "5.6",
+            "wrong": [
+              {
+                "option": "6.1",
+                "text": "Multiply each number by its frequency, and add. 4 × 4 + 9 × 5 + 5 × 6 + 7 × 7 = 140, and 140 ÷ 25 = 5.6."
+              },
+              {
+                "option": "6.25",
+                "text": "That is the mean of the frequencies. 4 × 4 + 9 × 5 + 5 × 6 + 7 × 7 = 140, and 140 ÷ 25 = 5.6."
+              },
+              {
+                "option": "140",
+                "text": "That is the number of all the letters. 4 × 4 + 9 × 5 + 5 × 6 + 7 × 7 = 140, and 140 ÷ 25 = 5.6."
+              }
+            ],
+            "right": "5.6. 4 × 4 + 9 × 5 + 5 × 6 + 7 × 7 = 140, and 140 ÷ 25 = 5.6.",
+            "pic": {
+              "kind": "freq",
+              "head": [
+                "Letters",
+                "Names"
+              ],
+              "rows": [
+                [
+                  "4",
+                  4
+                ],
+                [
+                  "5",
+                  9
+                ],
+                [
+                  "6",
+                  5
+                ],
+                [
+                  "7",
+                  7
+                ]
+              ]
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Lengths of fish, in inches: 34, 22, 35, 17, 17. Which measure of these data is 18?",
+            "answer": "The range",
+            "wrong": [
+              {
+                "option": "The median",
+                "text": "The median is 22. The greatest number minus the least: 35 − 17 = 18."
+              },
+              {
+                "option": "The mean",
+                "text": "The mean is 25. The greatest number minus the least: 35 − 17 = 18."
+              },
+              {
+                "option": "The mode",
+                "text": "The mode is 17. The greatest number minus the least: 35 − 17 = 18."
+              }
+            ],
+            "right": "The range. The greatest number minus the least: 35 − 17 = 18."
+          }
+        ]
+      }
+    ]
+  }
+}

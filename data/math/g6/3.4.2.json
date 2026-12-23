@@ -1,0 +1,149 @@
+{
+  "id": "g6-3.4.2",
+  "number": "3.4.2",
+  "name": "Write variable expressions: word problems",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "From a story to an expression",
+      "text": "First ask what the letter stands for: hours, people, pages. Then find what is there once and what is repeated. A price that is paid once stands alone. A price for each hour is multiplied by the number of hours. If something is shared equally, divide. If the first few are already paid, subtract them from the number before you multiply. If some people pay another price, count the two groups apart. For a rectangle, write the length with the help of the width, and then use both sides twice for the perimeter. At the end, test your expression with an easy number."
+    },
+    {
+      "heading": "Example",
+      "text": "100 dollars once and 200 for each of z days: 100 + 200z"
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A fair costs $60 to enter, and each ride costs $20. Someone takes r rides. Which expression is the total cost in dollars?",
+          "answer": "60 + 20r",
+          "wrong": [
+            {
+              "option": "60r + 20",
+              "text": "The $60 is paid only once. Pay $60 once and $20 for each one: 20r."
+            },
+            {
+              "option": "(60 + 20)r",
+              "text": "The $60 is paid only once. Pay $60 once and $20 for each one: 20r."
+            },
+            {
+              "option": "60 + 20 + r",
+              "text": "$20 is paid r times, so multiply. Pay $60 once and $20 for each one: 20r."
+            }
+          ],
+          "right": "60 + 20r. Pay $60 once and $20 for each one: 20r."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A teacher puts x books on 6 shelves, the same number on each. Then the top shelf loses 18 of them. Which expression is the number of books on the top shelf now?",
+          "answer": "x ÷ 6 − 18",
+          "wrong": [
+            {
+              "option": "(x − 18) ÷ 6",
+              "text": "The 18 come after the sharing and are not shared. First divide x by 6. Then subtract 18."
+            },
+            {
+              "option": "6 ÷ x − 18",
+              "text": "Here x is shared, so divide x by 6. First divide x by 6. Then subtract 18."
+            },
+            {
+              "option": "x ÷ 6 + 18",
+              "text": "Some go away, so subtract. First divide x by 6. Then subtract 18."
+            }
+          ],
+          "right": "x ÷ 6 − 18. First divide x by 6. Then subtract 18."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A baker makes x rolls an hour for 3 hours and sells y of them. Which expression shows how many rolls are left?",
+          "answer": "3x − y",
+          "wrong": [
+            {
+              "option": "y − 3x",
+              "text": "Start with 3x and subtract y. First 3 times x, and then y less."
+            },
+            {
+              "option": "x − 3y",
+              "text": "Here x comes 3 times, not y. First 3 times x, and then y less."
+            },
+            {
+              "option": "3 + x − y",
+              "text": "Here x comes 3 times, so multiply. First 3 times x, and then y less."
+            }
+          ],
+          "right": "3x − y. First 3 times x, and then y less."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A bike shop asks $25 an hour for a bike and $30 once for a helmet. For h hours that is 30 + 25h dollars. What does 25 stand for?",
+          "answer": "The price for one hour",
+          "wrong": [
+            {
+              "option": "The price for the helmet",
+              "text": "That is 30. 25 is multiplied by the number of hours."
+            },
+            {
+              "option": "The whole price",
+              "text": "That is 30 + 25h. 25 is multiplied by the number of hours."
+            },
+            {
+              "option": "The price for all h hours, without the helmet",
+              "text": "That is 25h. 25 is multiplied by the number of hours."
+            }
+          ],
+          "right": "The price for one hour. 25 is multiplied by the number of hours."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A phone plan costs $18 and includes 4 gigabytes. Each gigabyte after that costs $15. Someone uses g gigabytes, more than 4. Which expression is the total cost in dollars?",
+          "answer": "18 + 15(g − 4)",
+          "wrong": [
+            {
+              "option": "18 + 15g − 4",
+              "text": "Take the 4 away before multiplying by 15. g − 4 are left after the first 4, and each of these costs $15."
+            },
+            {
+              "option": "18g + 15(g − 4)",
+              "text": "The $18 is paid only once. g − 4 are left after the first 4, and each of these costs $15."
+            },
+            {
+              "option": "18 + 15(g + 4)",
+              "text": "The first 4 are not paid again. g − 4 are left after the first 4, and each of these costs $15."
+            }
+          ],
+          "right": "18 + 15(g − 4). g − 4 are left after the first 4, and each of these costs $15."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A rectangle is w units wide. Its length is 7 units more than 3 times the width. Which expression is its perimeter?",
+          "answer": "2(w + 3w + 7)",
+          "wrong": [
+            {
+              "option": "2(3w + 7)",
+              "text": "The two short sides are missing. The length is 3w + 7. Add width and length, and take that twice."
+            },
+            {
+              "option": "w(3w + 7)",
+              "text": "That is the area. The length is 3w + 7. Add width and length, and take that twice."
+            },
+            {
+              "option": "w + 3w + 7",
+              "text": "That is only two of the four sides. The length is 3w + 7. Add width and length, and take that twice."
+            }
+          ],
+          "right": "2(w + 3w + 7). The length is 3w + 7. Add width and length, and take that twice."
+        }
+      ]
+    }
+  ]
+}

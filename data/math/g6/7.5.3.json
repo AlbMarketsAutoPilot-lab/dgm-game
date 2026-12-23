@@ -1,0 +1,171 @@
+{
+  "id": "g6-7.5.3",
+  "number": "7.5.3",
+  "name": "Which figure is being described?",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Look for the clues",
+      "text": "Every solid has clues. Rectangles on the sides and two equal bases: a prism. Triangles that meet at a tip and one base: a pyramid. The base gives the name: a pentagonal prism has pentagons as bases. Circles tell you about round solids: a cylinder has two, a cone has one, and a sphere has no flat face. If you only get numbers, try the solids one after the other. For a sentence about every prism, one prism that does not fit is enough to make it wrong."
+    },
+    {
+      "heading": "Example",
+      "text": "A solid with 1 base of 100 sides and 100 triangles is a pyramid."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "My net has 6 squares of the same size. Which solid am I?",
+          "answer": "Cube",
+          "wrong": [
+            {
+              "option": "Cylinder",
+              "text": "It has circles as bases. Six equal squares make a cube."
+            },
+            {
+              "option": "Square pyramid",
+              "text": "Only its base is a square. Six equal squares make a cube."
+            },
+            {
+              "option": "Triangular prism",
+              "text": "It has 2 triangles as bases. Six equal squares make a cube."
+            }
+          ],
+          "right": "Cube. Six equal squares make a cube."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "My faces are 1 hexagon and 6 triangles. Which solid am I?",
+          "answer": "Hexagonal pyramid",
+          "wrong": [
+            {
+              "option": "Hexagonal prism",
+              "text": "Its faces are 2 hexagons and 6 rectangles. One base with triangles up to a tip makes a pyramid."
+            },
+            {
+              "option": "Pentagonal pyramid",
+              "text": "Its faces are 1 pentagon and 5 triangles. One base with triangles up to a tip makes a pyramid."
+            },
+            {
+              "option": "Decagonal pyramid",
+              "text": "Its faces are 1 decagon and 10 triangles. One base with triangles up to a tip makes a pyramid."
+            }
+          ],
+          "right": "Hexagonal pyramid. One base with triangles up to a tip makes a pyramid."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which solid has exactly 5 vertices?",
+          "answer": "Square pyramid",
+          "wrong": [
+            {
+              "option": "Rectangular prism",
+              "text": "It has 8 vertices. 4 corners at the base and the tip: 4 + 1 = 5."
+            },
+            {
+              "option": "Triangular pyramid",
+              "text": "It has 4 vertices. 4 corners at the base and the tip: 4 + 1 = 5."
+            },
+            {
+              "option": "Hexagonal pyramid",
+              "text": "It has 7 vertices. 4 corners at the base and the tip: 4 + 1 = 5."
+            }
+          ],
+          "right": "Square pyramid. 4 corners at the base and the tip: 4 + 1 = 5.",
+          "optionPics": {
+            "Square pyramid": {
+              "kind": "solid6",
+              "s": "pyramid",
+              "n": 4
+            },
+            "Rectangular prism": {
+              "kind": "solid6",
+              "s": "prism",
+              "n": 4
+            },
+            "Triangular pyramid": {
+              "kind": "solid6",
+              "s": "pyramid",
+              "n": 3
+            },
+            "Hexagonal pyramid": {
+              "kind": "solid6",
+              "s": "pyramid",
+              "n": 6
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "I am a prism or a pyramid with 9 edges and 6 vertices. Which solid am I?",
+          "answer": "Triangular prism",
+          "wrong": [
+            {
+              "option": "Triangular pyramid",
+              "text": "It has 6 edges and 4 vertices. A prism has 3 edges and 2 vertices for each side of its base, and 2 bases. Here the base has 3 sides."
+            },
+            {
+              "option": "Decagonal prism",
+              "text": "It has 30 edges and 20 vertices. A prism has 3 edges and 2 vertices for each side of its base, and 2 bases. Here the base has 3 sides."
+            },
+            {
+              "option": "Hexagonal prism",
+              "text": "It has 18 edges and 12 vertices. A prism has 3 edges and 2 vertices for each side of its base, and 2 bases. Here the base has 3 sides."
+            }
+          ],
+          "right": "Triangular prism. A prism has 3 edges and 2 vertices for each side of its base, and 2 bases. Here the base has 3 sides."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is true for each pyramid?",
+          "answer": "It has as many faces as vertices",
+          "wrong": [
+            {
+              "option": "It has 3 edges for each side of its base",
+              "text": "That is true for every prism. Both numbers are 1 more than the number of sides of the base."
+            },
+            {
+              "option": "It has two equal, parallel bases",
+              "text": "That is true for every prism. Both numbers are 1 more than the number of sides of the base."
+            },
+            {
+              "option": "It has at least one round face",
+              "text": "All its faces are flat. Both numbers are 1 more than the number of sides of the base."
+            }
+          ],
+          "right": "It has as many faces as vertices. Both numbers are 1 more than the number of sides of the base."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "I am a prism, and I have 8 more edges than faces. Which solid am I?",
+          "answer": "Pentagonal prism",
+          "wrong": [
+            {
+              "option": "Triangular prism",
+              "text": "It has 9 edges and 5 faces. It has 15 edges and 7 faces: 15 − 7 = 8."
+            },
+            {
+              "option": "Hexagonal prism",
+              "text": "It has 18 edges and 8 faces. It has 15 edges and 7 faces: 15 − 7 = 8."
+            },
+            {
+              "option": "Decagonal prism",
+              "text": "It has 30 edges and 12 faces. It has 15 edges and 7 faces: 15 − 7 = 8."
+            }
+          ],
+          "right": "Pentagonal prism. It has 15 edges and 7 faces: 15 − 7 = 8."
+        }
+      ]
+    }
+  ]
+}

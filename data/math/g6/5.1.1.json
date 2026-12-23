@@ -1,0 +1,149 @@
+{
+  "id": "g6-5.1.1",
+  "number": "5.1.1",
+  "name": "Write a ratio",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Which amount comes first?",
+      "text": "A ratio compares two amounts. You can write it with the word to, with a colon, or as a fraction. The amount that is named first comes first. Before you write a ratio, find both amounts. If you know all and one part, subtract to get the other part. If something is added or taken away, work out the new amounts first. If a fraction of all is one kind, the numerator is this part, and the rest of the denominator is the other part. For the simplest form, divide both numbers by their greatest common factor."
+    },
+    {
+      "heading": "Example",
+      "text": "A hall has 500 seats, and 300 are taken. So 200 are free. Taken to free is 300:200, in simplest form 3:2."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "An aquarium has 4 clownfish, 12 angelfish, and 19 guppies. Write the ratio of angelfish to clownfish.",
+          "answer": "12:4",
+          "wrong": [
+            {
+              "option": "4:12",
+              "text": "That is the ratio of clownfish to angelfish. There are 12 angelfish and 4 clownfish, and the angelfish are named first."
+            },
+            {
+              "option": "12:35",
+              "text": "That compares the angelfish with all of them. There are 12 angelfish and 4 clownfish, and the angelfish are named first."
+            },
+            {
+              "option": "12:19",
+              "text": "That compares the angelfish with the guppies. There are 12 angelfish and 4 clownfish, and the angelfish are named first."
+            }
+          ],
+          "right": "12:4. There are 12 angelfish and 4 clownfish, and the angelfish are named first."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which of these says the same as the ratio 11 to 6?",
+          "answer": "11:6",
+          "wrong": [
+            {
+              "option": "17:6",
+              "text": "The first number is now the sum of both. A ratio can be written with the word to, with a colon, or as a fraction, always in the same order."
+            },
+            {
+              "option": "6:11",
+              "text": "The order of a ratio matters. A ratio can be written with the word to, with a colon, or as a fraction, always in the same order."
+            },
+            {
+              "option": "6/11",
+              "text": "The two numbers have changed places. A ratio can be written with the word to, with a colon, or as a fraction, always in the same order."
+            }
+          ],
+          "right": "11:6. A ratio can be written with the word to, with a colon, or as a fraction, always in the same order."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A company owns 21 vehicles. There are 12 trucks, and all the others are vans. What is the ratio of trucks to vans in simplest form?",
+          "answer": "4 to 3",
+          "wrong": [
+            {
+              "option": "12 to 3",
+              "text": "Divide both numbers, not only one. 21 − 12 = 9 vans. Divide 12 and 9 by 3."
+            },
+            {
+              "option": "4 to 9",
+              "text": "Divide both numbers, not only one. 21 − 12 = 9 vans. Divide 12 and 9 by 3."
+            },
+            {
+              "option": "3 to 4",
+              "text": "The two numbers are in the wrong order. 21 − 12 = 9 vans. Divide 12 and 9 by 3."
+            }
+          ],
+          "right": "4 to 3. 21 − 12 = 9 vans. Divide 12 and 9 by 3."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A garage holds 44 electric cars and 8 fewer gas cars. What is the ratio of electric cars to gas cars in simplest form?",
+          "answer": "11:9",
+          "wrong": [
+            {
+              "option": "11:20",
+              "text": "That compares one kind with both together. 44 − 8 = 36 gas cars. Divide 44 and 36 by 4."
+            },
+            {
+              "option": "11:13",
+              "text": "Fewer gas cars means that you subtract. 44 − 8 = 36 gas cars. Divide 44 and 36 by 4."
+            },
+            {
+              "option": "9:11",
+              "text": "The two numbers are in the wrong order. 44 − 8 = 36 gas cars. Divide 44 and 36 by 4."
+            }
+          ],
+          "right": "11:9. 44 − 8 = 36 gas cars. Divide 44 and 36 by 4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A parking lot has 16 cars and 4 vans. Then 7 cars leave and 8 vans arrive. What is the ratio of cars to vans now, in simplest form?",
+          "answer": "3:4",
+          "wrong": [
+            {
+              "option": "9:4",
+              "text": "The number of vans changed too. Now there are 16 − 7 = 9 cars and 4 + 8 = 12 vans. Divide both by 3."
+            },
+            {
+              "option": "4:3",
+              "text": "That is the ratio of vans to cars. Now there are 16 − 7 = 9 cars and 4 + 8 = 12 vans. Divide both by 3."
+            },
+            {
+              "option": "4:1",
+              "text": "That was the ratio before the change. Now there are 16 − 7 = 9 cars and 4 + 8 = 12 vans. Divide both by 3."
+            }
+          ],
+          "right": "3:4. Now there are 16 − 7 = 9 cars and 4 + 8 = 12 vans. Divide both by 3."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Among the fish in a pond, the ratio of trout to carp is 10:13, and there are no others. What fraction of them are trout?",
+          "answer": "10/23",
+          "wrong": [
+            {
+              "option": "13/10",
+              "text": "That compares the carp with the trout. There are 10 + 13 = 23 equal parts in all, and 10 of them are trout."
+            },
+            {
+              "option": "13/23",
+              "text": "That is the fraction of the carp. There are 10 + 13 = 23 equal parts in all, and 10 of them are trout."
+            },
+            {
+              "option": "10/13",
+              "text": "That compares the trout with the carp, not with all. There are 10 + 13 = 23 equal parts in all, and 10 of them are trout."
+            }
+          ],
+          "right": "10/23. There are 10 + 13 = 23 equal parts in all, and 10 of them are trout."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "id": "g6-2.1.3",
+  "number": "2.1.3",
+  "name": "Compare and order integers",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Right is greater",
+      "text": "On a horizontal number line, the number farther to the right is greater. So every negative integer is less than 0 and less than every positive one. Of two negative integers, the one nearer to 0 is greater, even if its digits look smaller. Never compare only the digits without the signs. To order integers, first put the negative ones in order, starting with the one farthest from 0, then 0, then the positive ones. If you count the integers between two numbers, do not count the two ends, but do count 0. Opposites turn the order around."
+    },
+    {
+      "heading": "Example",
+      "text": "−1,002 < −1,001 < 0 < 1,000"
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which statement about the three integers is true?",
+          "answer": "−201 < −71 < 83",
+          "wrong": [
+            {
+              "option": "−201 < 83 < −71",
+              "text": "−71 is less than 83. From left to right on the number line, the integers become greater."
+            },
+            {
+              "option": "83 < −71 < −201",
+              "text": "That is the order from greatest to least. From left to right on the number line, the integers become greater."
+            },
+            {
+              "option": "83 < −201 < −71",
+              "text": "83 is the greatest of the three. From left to right on the number line, the integers become greater."
+            }
+          ],
+          "right": "−201 < −71 < 83. From left to right on the number line, the integers become greater."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which list goes from the greatest integer to the least?",
+          "answer": "178, −3, −65, −256",
+          "wrong": [
+            {
+              "option": "178, −256, −65, −3",
+              "text": "The negative integers are in the wrong order. Of two negative integers, the one nearer to 0 is greater."
+            },
+            {
+              "option": "−256, 178, −65, −3",
+              "text": "That looks only at the numbers without their signs. Of two negative integers, the one nearer to 0 is greater."
+            },
+            {
+              "option": "−256, −65, −3, 178",
+              "text": "That is from least to greatest. Of two negative integers, the one nearer to 0 is greater."
+            }
+          ],
+          "right": "178, −3, −65, −256. Of two negative integers, the one nearer to 0 is greater."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Order these integers from greatest to least: −90, −5, −23, 89, 79. Which one is second?",
+          "answer": "79",
+          "wrong": [
+            {
+              "option": "89",
+              "text": "89 is first in this order. The order is 89, 79, −5, −23, −90."
+            },
+            {
+              "option": "−5",
+              "text": "−5 is third in this order. The order is 89, 79, −5, −23, −90."
+            },
+            {
+              "option": "−90",
+              "text": "−90 is fifth in this order. The order is 89, 79, −5, −23, −90."
+            }
+          ],
+          "right": "79. The order is 89, 79, −5, −23, −90."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The integer n fits −24 < n < −3. How many different integers can n be?",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "19",
+              "text": "That is one too few. n goes from −23 to −4."
+            },
+            {
+              "option": "21",
+              "text": "Do not count −24 or −3. n goes from −23 to −4."
+            },
+            {
+              "option": "22",
+              "text": "−24 and −3 do not fit. n goes from −23 to −4."
+            }
+          ],
+          "right": "20. n goes from −23 to −4.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Only 0 is written on the number line. Which of these integers is the least?",
+          "answer": "The opposite of B",
+          "wrong": [
+            {
+              "option": "The opposite of A",
+              "text": "It is to the right of 0. B is the farther point from 0. Its opposite lies farthest to the left."
+            },
+            {
+              "option": "A",
+              "text": "It is on that side of 0, but nearer to 0. B is the farther point from 0. Its opposite lies farthest to the left."
+            },
+            {
+              "option": "B",
+              "text": "It is to the right of 0. B is the farther point from 0. Its opposite lies farthest to the left."
+            }
+          ],
+          "right": "The opposite of B. B is the farther point from 0. Its opposite lies farthest to the left.",
+          "pic": {
+            "kind": "iline",
+            "lo": -10,
+            "hi": 10,
+            "st": 1,
+            "lab": 100,
+            "pts": [
+              [
+                -5,
+                "A"
+              ],
+              [
+                10,
+                "B"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "An integer between −20 and −9 is greater than −16. Which ones digits are possible?",
+          "answer": "0 to 5",
+          "wrong": [
+            {
+              "option": "7 to 9",
+              "text": "Those integers are less than −16. Nearer to 0 means greater, so the ones digit is less."
+            },
+            {
+              "option": "0 to 6",
+              "text": "With the digit 6 it is equal to −16. Nearer to 0 means greater, so the ones digit is less."
+            },
+            {
+              "option": "6 to 9",
+              "text": "That is the other side of −16 on the number line. Nearer to 0 means greater, so the ones digit is less."
+            }
+          ],
+          "right": "0 to 5. Nearer to 0 means greater, so the ones digit is less."
+        }
+      ]
+    }
+  ]
+}

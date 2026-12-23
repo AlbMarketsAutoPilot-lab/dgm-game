@@ -1,0 +1,611 @@
+{
+  "id": "g6-8.3.2",
+  "number": "8.3.2",
+  "name": "Box plots",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Five numbers in a picture",
+      "text": "A box plot shows five numbers: the least number, the first quartile, the median, the third quartile, and the greatest number. The box goes from the first to the third quartile, and the line in it is the median. The lines outside reach the least and the greatest number. The five numbers cut the data into four parts, and each part has about one quarter of the data. A long part does not have more data: its numbers only lie farther apart. To compare two box plots, compare the medians, the boxes, and the ends."
+    },
+    {
+      "heading": "Example",
+      "text": "If a box goes from 200 to 300, about half of the data are between 200 and 300."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Read the third quartile from the box plot.",
+          "answer": "36",
+          "wrong": [
+            {
+              "option": "38",
+              "text": "One small step on the scale is 2. The box ends at the third quartile."
+            },
+            {
+              "option": "46",
+              "text": "That is the greatest number. The box ends at the third quartile."
+            },
+            {
+              "option": "37",
+              "text": "That is 1 too much. The box ends at the third quartile."
+            }
+          ],
+          "right": "36. The box ends at the third quartile.",
+          "pic": {
+            "kind": "bplot",
+            "from": 10,
+            "st": 2,
+            "boxes": [
+              [
+                12,
+                16,
+                20,
+                36,
+                46
+              ]
+            ],
+            "t": "Length of a fish (cm)"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Roughly what percent measure more than 52 centimeters?",
+          "answer": "25%",
+          "wrong": [
+            {
+              "option": "24%",
+              "text": "That is 1% too little. The third quartile is 52. On this side there is about one quarter of the data."
+            },
+            {
+              "option": "50%",
+              "text": "The length of a part does not tell how many data it has. The third quartile is 52. On this side there is about one quarter of the data."
+            },
+            {
+              "option": "75%",
+              "text": "Each of the four parts is one quarter. Count the parts. The third quartile is 52. On this side there is about one quarter of the data."
+            }
+          ],
+          "right": "25%. The third quartile is 52. On this side there is about one quarter of the data.",
+          "pic": {
+            "kind": "bplot",
+            "from": 20,
+            "st": 2,
+            "boxes": [
+              [
+                26,
+                36,
+                42,
+                52,
+                58
+              ]
+            ],
+            "t": "Height of a plant (cm)"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Data: 31, 36, 39, 40, 42, 43, 46. Which box plot fits?",
+          "answer": "Box plot with 31, 36, 40, 43, and 46",
+          "wrong": [
+            {
+              "option": "Box plot with 31, 36, 39, 43, and 46",
+              "text": "The red line must stand at the median. The least number is 31, the first quartile 36, the median 40, the third quartile 43, and the greatest number 46."
+            },
+            {
+              "option": "Box plot with 31, 38, 40, 43, and 46",
+              "text": "The box must start at the first quartile. The least number is 31, the first quartile 36, the median 40, the third quartile 43, and the greatest number 46."
+            },
+            {
+              "option": "Box plot with 31, 36, 40, 45, and 46",
+              "text": "The box must end at the third quartile. The least number is 31, the first quartile 36, the median 40, the third quartile 43, and the greatest number 46."
+            }
+          ],
+          "right": "Box plot with 31, 36, 40, 43, and 46. The least number is 31, the first quartile 36, the median 40, the third quartile 43, and the greatest number 46.",
+          "optionPics": {
+            "Box plot with 31, 36, 40, 43, and 46": {
+              "kind": "bplot",
+              "from": 30,
+              "st": 1,
+              "boxes": [
+                [
+                  31,
+                  36,
+                  40,
+                  43,
+                  46
+                ]
+              ],
+              "sm": true
+            },
+            "Box plot with 31, 36, 39, 43, and 46": {
+              "kind": "bplot",
+              "from": 30,
+              "st": 1,
+              "boxes": [
+                [
+                  31,
+                  36,
+                  39,
+                  43,
+                  46
+                ]
+              ],
+              "sm": true
+            },
+            "Box plot with 31, 38, 40, 43, and 46": {
+              "kind": "bplot",
+              "from": 30,
+              "st": 1,
+              "boxes": [
+                [
+                  31,
+                  38,
+                  40,
+                  43,
+                  46
+                ]
+              ],
+              "sm": true
+            },
+            "Box plot with 31, 36, 40, 45, and 46": {
+              "kind": "bplot",
+              "from": 30,
+              "st": 1,
+              "boxes": [
+                [
+                  31,
+                  36,
+                  40,
+                  45,
+                  46
+                ]
+              ],
+              "sm": true
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How much greater is the third quartile of B than of A?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "One small step on the scale is 2. The third quartile of B is 78, and that of A is 74. 78 − 74 = 4."
+            },
+            {
+              "option": "78",
+              "text": "That is the third quartile of B. The third quartile of B is 78, and that of A is 74. 78 − 74 = 4."
+            },
+            {
+              "option": "5",
+              "text": "That is 1 too much. The third quartile of B is 78, and that of A is 74. 78 − 74 = 4."
+            }
+          ],
+          "right": "4. The third quartile of B is 78, and that of A is 74. 78 − 74 = 4.",
+          "pic": {
+            "kind": "bplot",
+            "from": 50,
+            "st": 2,
+            "boxes": [
+              [
+                56,
+                60,
+                68,
+                74,
+                86
+              ],
+              [
+                58,
+                64,
+                72,
+                78,
+                86
+              ]
+            ],
+            "names": [
+              "A",
+              "B"
+            ],
+            "t": "Weight of a parcel (kg)"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "About how many of 188 parcels weigh less than 26 kilograms?",
+          "answer": "141",
+          "wrong": [
+            {
+              "option": "94",
+              "text": "Count the parts of the box plot on this side. Each part has one quarter of the data: 188 ÷ 4 = 47. Three parts fit: 3 × 47 = 141."
+            },
+            {
+              "option": "75",
+              "text": "That is the percent. Each part has one quarter of the data: 188 ÷ 4 = 47. Three parts fit: 3 × 47 = 141."
+            },
+            {
+              "option": "188",
+              "text": "Those are all the parcels. Each part has one quarter of the data: 188 ÷ 4 = 47. Three parts fit: 3 × 47 = 141."
+            }
+          ],
+          "right": "141. Each part has one quarter of the data: 188 ÷ 4 = 47. Three parts fit: 3 × 47 = 141.",
+          "pic": {
+            "kind": "bplot",
+            "from": 10,
+            "st": 1,
+            "boxes": [
+              [
+                11,
+                13,
+                23,
+                26,
+                29
+              ]
+            ],
+            "t": "Weight of a parcel (kg)"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which sentence is true?",
+          "answer": "A has a greater median than B",
+          "wrong": [
+            {
+              "option": "The box of B is longer than that of A",
+              "text": "It is the other way around. Compare the lengths of the boxes. Compare the red lines."
+            },
+            {
+              "option": "A has a greater range than B",
+              "text": "It is the other way around. Compare from end to end. Compare the red lines."
+            },
+            {
+              "option": "B has the greatest number of all",
+              "text": "It is the other way around. Compare the right ends of the lines. Compare the red lines."
+            }
+          ],
+          "right": "A has a greater median than B. Compare the red lines.",
+          "pic": {
+            "kind": "bplot",
+            "from": 30,
+            "st": 2,
+            "boxes": [
+              [
+                44,
+                48,
+                60,
+                64,
+                68
+              ],
+              [
+                32,
+                50,
+                56,
+                60,
+                64
+              ]
+            ],
+            "names": [
+              "A",
+              "B"
+            ],
+            "t": "Songs on a playlist"
+          }
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Five numbers in a picture",
+        "text": "A box plot shows five numbers: the least number, the first quartile, the median, the third quartile, and the greatest number. The box goes from the first to the third quartile, and the line in it is the median. The lines outside reach the least and the greatest number. The five numbers cut the data into four parts, and each part has about one quarter of the data. A long part does not have more data: its numbers only lie farther apart. To compare two box plots, compare the medians, the boxes, and the ends."
+      },
+      {
+        "heading": "Example",
+        "text": "If a box goes from 200 to 300, about half of the data are between 200 and 300."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Read the third quartile from the box plot.",
+            "answer": "25",
+            "wrong": [
+              {
+                "option": "18",
+                "text": "That is the median. The box ends at the third quartile."
+              },
+              {
+                "option": "14",
+                "text": "That is the first quartile. The box ends at the third quartile."
+              },
+              {
+                "option": "28",
+                "text": "That is the greatest number. The box ends at the third quartile."
+              }
+            ],
+            "right": "25. The box ends at the third quartile.",
+            "pic": {
+              "kind": "bplot",
+              "from": 10,
+              "st": 1,
+              "boxes": [
+                [
+                  11,
+                  14,
+                  18,
+                  25,
+                  28
+                ]
+              ],
+              "t": "Length of a fish (in.)"
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "About what percent have fewer than 31 pages?",
+            "answer": "50%",
+            "wrong": [
+              {
+                "option": "25%",
+                "text": "Each of the four parts is one quarter. Count the parts. The median is 31. On this side there is about one half of the data."
+              },
+              {
+                "option": "49%",
+                "text": "That is 1% too little. The median is 31. On this side there is about one half of the data."
+              },
+              {
+                "option": "100%",
+                "text": "Those are all the data. The median is 31. On this side there is about one half of the data."
+              }
+            ],
+            "right": "50%. The median is 31. On this side there is about one half of the data.",
+            "pic": {
+              "kind": "bplot",
+              "from": 25,
+              "st": 1,
+              "boxes": [
+                [
+                  26,
+                  28,
+                  31,
+                  37,
+                  42
+                ]
+              ],
+              "t": "Pages in a chapter"
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Data: 15, 16, 17, 19, 26, 27, 28. Which box plot fits?",
+            "answer": "Box plot with 15, 16, 19, 27, and 28",
+            "wrong": [
+              {
+                "option": "Box plot with 15, 16, 18, 27, and 28",
+                "text": "The red line must stand at the median. The least number is 15, the first quartile 16, the median 19, the third quartile 27, and the greatest number 28."
+              },
+              {
+                "option": "Box plot with 15, 16, 19, 26, and 28",
+                "text": "The box must end at the third quartile. The least number is 15, the first quartile 16, the median 19, the third quartile 27, and the greatest number 28."
+              },
+              {
+                "option": "Box plot with 15, 18, 19, 27, and 28",
+                "text": "The box must start at the first quartile. The least number is 15, the first quartile 16, the median 19, the third quartile 27, and the greatest number 28."
+              }
+            ],
+            "right": "Box plot with 15, 16, 19, 27, and 28. The least number is 15, the first quartile 16, the median 19, the third quartile 27, and the greatest number 28.",
+            "optionPics": {
+              "Box plot with 15, 16, 19, 27, and 28": {
+                "kind": "bplot",
+                "from": 10,
+                "st": 1,
+                "boxes": [
+                  [
+                    15,
+                    16,
+                    19,
+                    27,
+                    28
+                  ]
+                ],
+                "sm": true
+              },
+              "Box plot with 15, 16, 18, 27, and 28": {
+                "kind": "bplot",
+                "from": 10,
+                "st": 1,
+                "boxes": [
+                  [
+                    15,
+                    16,
+                    18,
+                    27,
+                    28
+                  ]
+                ],
+                "sm": true
+              },
+              "Box plot with 15, 16, 19, 26, and 28": {
+                "kind": "bplot",
+                "from": 10,
+                "st": 1,
+                "boxes": [
+                  [
+                    15,
+                    16,
+                    19,
+                    26,
+                    28
+                  ]
+                ],
+                "sm": true
+              },
+              "Box plot with 15, 18, 19, 27, and 28": {
+                "kind": "bplot",
+                "from": 10,
+                "st": 1,
+                "boxes": [
+                  [
+                    15,
+                    18,
+                    19,
+                    27,
+                    28
+                  ]
+                ],
+                "sm": true
+              }
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "How much greater is the third quartile of A than of B?",
+            "answer": "25",
+            "wrong": [
+              {
+                "option": "20",
+                "text": "One small step on the scale is 5. The third quartile of A is 85, and that of B is 60. 85 − 60 = 25."
+              },
+              {
+                "option": "10",
+                "text": "That compares the ranges. The third quartile of A is 85, and that of B is 60. 85 − 60 = 25."
+              },
+              {
+                "option": "15",
+                "text": "That compares the greatest numbers of both. The third quartile of A is 85, and that of B is 60. 85 − 60 = 25."
+              }
+            ],
+            "right": "25. The third quartile of A is 85, and that of B is 60. 85 − 60 = 25.",
+            "pic": {
+              "kind": "bplot",
+              "from": 0,
+              "st": 5,
+              "boxes": [
+                [
+                  30,
+                  60,
+                  75,
+                  85,
+                  95
+                ],
+                [
+                  5,
+                  30,
+                  40,
+                  60,
+                  80
+                ]
+              ],
+              "names": [
+                "A",
+                "B"
+              ],
+              "t": "Weight of a parcel (lb)"
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "About how many of 32 ropes measure less than 18 yards?",
+            "answer": "8",
+            "wrong": [
+              {
+                "option": "7",
+                "text": "25% of 32 is not 25. Each part has one quarter of the data: 32 ÷ 4 = 8. One part fits."
+              },
+              {
+                "option": "6",
+                "text": "That is 2 too little. Each part has one quarter of the data: 32 ÷ 4 = 8. One part fits."
+              },
+              {
+                "option": "25",
+                "text": "That is the percent. Each part has one quarter of the data: 32 ÷ 4 = 8. One part fits."
+              }
+            ],
+            "right": "8. Each part has one quarter of the data: 32 ÷ 4 = 8. One part fits.",
+            "pic": {
+              "kind": "bplot",
+              "from": 10,
+              "st": 2,
+              "boxes": [
+                [
+                  14,
+                  18,
+                  24,
+                  32,
+                  40
+                ]
+              ],
+              "t": "Length of a rope (yd)"
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Which sentence is true?",
+            "answer": "B has the least number of all",
+            "wrong": [
+              {
+                "option": "A has a greater range than B",
+                "text": "It is the other way around. Compare from end to end. Compare the left ends of the lines."
+              },
+              {
+                "option": "B has a greater median than A",
+                "text": "It is the other way around. Compare the red lines. Compare the left ends of the lines."
+              },
+              {
+                "option": "The box of A is longer than that of B",
+                "text": "It is the other way around. Compare the lengths of the boxes. Compare the left ends of the lines."
+              }
+            ],
+            "right": "B has the least number of all. Compare the left ends of the lines.",
+            "pic": {
+              "kind": "bplot",
+              "from": 10,
+              "st": 2,
+              "boxes": [
+                [
+                  16,
+                  26,
+                  32,
+                  36,
+                  42
+                ],
+                [
+                  14,
+                  24,
+                  30,
+                  40,
+                  44
+                ]
+              ],
+              "names": [
+                "A",
+                "B"
+              ],
+              "t": "Songs on a playlist"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

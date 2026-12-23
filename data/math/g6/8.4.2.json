@@ -1,0 +1,200 @@
+{
+  "id": "g6-8.4.2",
+  "number": "8.4.2",
+  "name": "Create frequency tables",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Make your own table",
+      "text": "First choose groups of the same size, so that every number of the data has a place. The groups may not overlap: after 200–299 comes 300–399, not 299–399. Then go through the list, make a mark for each number in its group, and count the marks. That is the frequency. The first and the last number of a group belong to it. At the end, add the frequencies: the sum must be the count of all the numbers. You can also write the frequencies as percents of this sum."
+    },
+    {
+      "heading": "Example",
+      "text": "The number 300 goes into the group 300–399, and the number 299 goes into the group 200–299."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Songs on each playlist: 25, 59, 37, 27, 27, 31, 20, 22, 39, 35, 38, 40. You make a frequency table. What is the frequency of the group 20–29?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "Both 20 and 29 belong to the group. These numbers belong to it: 20, 22, 25, 27, 27. There are 5."
+            },
+            {
+              "option": "3",
+              "text": "That is 2 too little. These numbers belong to it: 20, 22, 25, 27, 27. There are 5."
+            },
+            {
+              "option": "10",
+              "text": "That is how many numbers fit in the group, not how often they come. These numbers belong to it: 20, 22, 25, 27, 27. There are 5."
+            }
+          ],
+          "right": "5. These numbers belong to it: 20, 22, 25, 27, 27. There are 5."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A frequency table has equal groups: 16–23, 24–31, and so on. Which is the third group?",
+          "answer": "32–39",
+          "wrong": [
+            {
+              "option": "40–47",
+              "text": "That is one group too far. Each group has 8 numbers. The third group starts with 32 and ends with 39."
+            },
+            {
+              "option": "32–40",
+              "text": "The number 40 would be in two groups. Each group has 8 numbers. The third group starts with 32 and ends with 39."
+            },
+            {
+              "option": "32–38",
+              "text": "This group is smaller than the others. Each group has 8 numbers. The third group starts with 32 and ends with 39."
+            }
+          ],
+          "right": "32–39. Each group has 8 numbers. The third group starts with 32 and ends with 39."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Pages in each chapter: 50, 36, 55, 44, 58. A table shows percents. Which percent belongs to 50–59?",
+          "answer": "60%",
+          "wrong": [
+            {
+              "option": "80%",
+              "text": "Count again, and cross out each number you count. 3 of the 5 numbers belong to it: 50, 55, 58. 3 ÷ 5 = 0.6, and that is 60%."
+            },
+            {
+              "option": "100%",
+              "text": "Count again, and cross out each number you count. 3 of the 5 numbers belong to it: 50, 55, 58. 3 ÷ 5 = 0.6, and that is 60%."
+            },
+            {
+              "option": "70%",
+              "text": "That is 10% too much. 3 of the 5 numbers belong to it: 50, 55, 58. 3 ÷ 5 = 0.6, and that is 60%."
+            }
+          ],
+          "right": "60%. 3 of the 5 numbers belong to it: 50, 55, 58. 3 ÷ 5 = 0.6, and that is 60%."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The data go from 30 to 145. The first group of a frequency table is 25–49, and all groups have the same size. How many groups do you need?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "Write the groups down one by one. The first and the last one count. The groups start with 25, 50, 75, 100, 125. That makes 5 groups."
+            },
+            {
+              "option": "3",
+              "text": "The groups must reach 145. The groups start with 25, 50, 75, 100, 125. That makes 5 groups."
+            },
+            {
+              "option": "6",
+              "text": "The group of 145 is the last one. The groups start with 25, 50, 75, 100, 125. That makes 5 groups."
+            }
+          ],
+          "right": "5. The groups start with 25, 50, 75, 100, 125. That makes 5 groups."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Data: 75, 84, 66, 62, 80, 52, 87, 66. Which group is wrong?",
+          "answer": "80–89",
+          "wrong": [
+            {
+              "option": "60–69",
+              "text": "This group is right: 62, 66, 66. The group has 3 numbers, not 4: 80, 84, 87."
+            },
+            {
+              "option": "50–59",
+              "text": "This group is right: 52. The group has 3 numbers, not 4: 80, 84, 87."
+            },
+            {
+              "option": "70–79",
+              "text": "This group is right: 75. The group has 3 numbers, not 4: 80, 84, 87."
+            }
+          ],
+          "right": "80–89. The group has 3 numbers, not 4: 80, 84, 87.",
+          "pic": {
+            "kind": "freq",
+            "head": [
+              "Songs",
+              "Playlists"
+            ],
+            "rows": [
+              [
+                "50–59",
+                1
+              ],
+              [
+                "60–69",
+                3
+              ],
+              [
+                "70–79",
+                1
+              ],
+              [
+                "80–89",
+                4
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "50% of all the playlists belong to \"?\". Which number is it?",
+          "answer": "35",
+          "wrong": [
+            {
+              "option": "34",
+              "text": "Check the percent of the whole. The other groups have 2 + 22 + 11 = 35. That is 50% of all, so all are 70, and 70 − 35 = 35."
+            },
+            {
+              "option": "70",
+              "text": "That is the number of all the playlists. The other groups have 2 + 22 + 11 = 35. That is 50% of all, so all are 70, and 70 − 35 = 35."
+            },
+            {
+              "option": "37",
+              "text": "Check the percent of the whole. The other groups have 2 + 22 + 11 = 35. That is 50% of all, so all are 70, and 70 − 35 = 35."
+            }
+          ],
+          "right": "35. The other groups have 2 + 22 + 11 = 35. That is 50% of all, so all are 70, and 70 − 35 = 35.",
+          "pic": {
+            "kind": "freq",
+            "head": [
+              "Songs",
+              "Playlists"
+            ],
+            "rows": [
+              [
+                "20–29",
+                35
+              ],
+              [
+                "30–39",
+                2
+              ],
+              [
+                "40–49",
+                22
+              ],
+              [
+                "50–59",
+                11
+              ]
+            ],
+            "ask": 0
+          }
+        }
+      ]
+    }
+  ]
+}

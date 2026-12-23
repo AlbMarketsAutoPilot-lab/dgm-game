@@ -1,0 +1,679 @@
+{
+  "id": "g6-7.8.3",
+  "number": "7.8.3",
+  "name": "Volume of cubes and rectangular prisms",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "All about the box",
+      "text": "The volume of a rectangular prism is length times width times height. If one edge is missing, divide the volume by the product of the other two. The surface area of a cube helps, too: divide it by 6 to get one face, find the edge, and multiply it three times. The area of a face is the product of two edges, so a known edge gives you the other one. If one edge grows by a percent, the volume grows by the same percent. If two edges change, take one step after the other."
+    },
+    {
+      "heading": "Example",
+      "text": "Edges of 100, 50, and 2 units make 10,000 cubic units."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many cubic meters is the volume?",
+          "answer": "257.032",
+          "wrong": [
+            {
+              "option": "28.88",
+              "text": "The height is missing. 7.6 × 3.8 × 8.9 = 28.88 × 8.9 = 257.032."
+            },
+            {
+              "option": "260.68",
+              "text": "That is the surface area. 7.6 × 3.8 × 8.9 = 28.88 × 8.9 = 257.032."
+            },
+            {
+              "option": "2,570.32",
+              "text": "The decimal point is one place too far right. 7.6 × 3.8 × 8.9 = 28.88 × 8.9 = 257.032."
+            }
+          ],
+          "right": "257.032. 7.6 × 3.8 × 8.9 = 28.88 × 8.9 = 257.032.",
+          "pic": {
+            "kind": "prism",
+            "cols": [
+              [
+                7.6,
+                8.9
+              ]
+            ],
+            "w": 3.8,
+            "u": "m"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Fold it into a box. Find the volume in cubic meters.",
+          "answer": "476",
+          "wrong": [
+            {
+              "option": "47.6",
+              "text": "The decimal point is one place too far left. The box is 8.5 long, 7 wide, and 8 high. 8.5 × 7 × 8 = 476."
+            },
+            {
+              "option": "367",
+              "text": "That is the surface area. The box is 8.5 long, 7 wide, and 8 high. 8.5 × 7 × 8 = 476."
+            },
+            {
+              "option": "448",
+              "text": "The decimal places count too. The box is 8.5 long, 7 wide, and 8 high. 8.5 × 7 × 8 = 476."
+            }
+          ],
+          "right": "476. The box is 8.5 long, 7 wide, and 8 high. 8.5 × 7 × 8 = 476.",
+          "pic": {
+            "kind": "afig",
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    8.5,
+                    0
+                  ],
+                  [
+                    8.5,
+                    8
+                  ],
+                  [
+                    0,
+                    8
+                  ]
+                ],
+                0
+              ],
+              [
+                [
+                  [
+                    8.5,
+                    0
+                  ],
+                  [
+                    15.5,
+                    0
+                  ],
+                  [
+                    15.5,
+                    8
+                  ],
+                  [
+                    8.5,
+                    8
+                  ]
+                ],
+                0
+              ],
+              [
+                [
+                  [
+                    15.5,
+                    0
+                  ],
+                  [
+                    24,
+                    0
+                  ],
+                  [
+                    24,
+                    8
+                  ],
+                  [
+                    15.5,
+                    8
+                  ]
+                ],
+                0
+              ],
+              [
+                [
+                  [
+                    24,
+                    0
+                  ],
+                  [
+                    31,
+                    0
+                  ],
+                  [
+                    31,
+                    8
+                  ],
+                  [
+                    24,
+                    8
+                  ]
+                ],
+                0
+              ],
+              [
+                [
+                  [
+                    0,
+                    8
+                  ],
+                  [
+                    8.5,
+                    8
+                  ],
+                  [
+                    8.5,
+                    15
+                  ],
+                  [
+                    0,
+                    15
+                  ]
+                ],
+                1
+              ],
+              [
+                [
+                  [
+                    0,
+                    -7
+                  ],
+                  [
+                    8.5,
+                    -7
+                  ],
+                  [
+                    8.5,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                1
+              ]
+            ],
+            "net": true,
+            "dims": [
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  0,
+                  8
+                ],
+                "t": "8 m",
+                "at": "w"
+              },
+              {
+                "a": [
+                  24,
+                  0
+                ],
+                "b": [
+                  31,
+                  0
+                ],
+                "t": "7 m",
+                "at": "s"
+              },
+              {
+                "a": [
+                  15.5,
+                  0
+                ],
+                "b": [
+                  24,
+                  0
+                ],
+                "t": "8.5 m",
+                "at": "s"
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The surface area of a cube is 433.5 square centimeters. What is its volume, in cubic centimeters?",
+          "answer": "614.125",
+          "wrong": [
+            {
+              "option": "433.5",
+              "text": "That is the surface area. One face has 433.5 ÷ 6 = 72.25, so an edge is 8.5 long. 8.5 × 8.5 × 8.5 = 614.125."
+            },
+            {
+              "option": "25.5",
+              "text": "Multiply the edge by itself, do not take it 3 times. One face has 433.5 ÷ 6 = 72.25, so an edge is 8.5 long. 8.5 × 8.5 × 8.5 = 614.125."
+            },
+            {
+              "option": "1,228.25",
+              "text": "Multiply the three edges only once. One face has 433.5 ÷ 6 = 72.25, so an edge is 8.5 long. 8.5 × 8.5 × 8.5 = 614.125."
+            }
+          ],
+          "right": "614.125. One face has 433.5 ÷ 6 = 72.25, so an edge is 8.5 long. 8.5 × 8.5 × 8.5 = 614.125."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Volume: 680.4 cubic meters. Which edge is missing?",
+          "answer": "10.5",
+          "wrong": [
+            {
+              "option": "9.5",
+              "text": "Check: the three edges must give the volume. 9 × 7.2 = 64.8, and 680.4 ÷ 64.8 = 10.5."
+            },
+            {
+              "option": "5.25",
+              "text": "That is only half as long. 9 × 7.2 = 64.8, and 680.4 ÷ 64.8 = 10.5."
+            },
+            {
+              "option": "11.5",
+              "text": "Check: the three edges must give the volume. 9 × 7.2 = 64.8, and 680.4 ÷ 64.8 = 10.5."
+            }
+          ],
+          "right": "10.5. 9 × 7.2 = 64.8, and 680.4 ÷ 64.8 = 10.5.",
+          "pic": {
+            "kind": "prism",
+            "cols": [
+              [
+                10.5,
+                7.2
+              ]
+            ],
+            "w": 9,
+            "u": "m",
+            "ask": "l"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The volume of a box is 700 cubic centimeters. A new box is 10% longer, but 60% lower, and just as wide. What is its volume, in cubic centimeters?",
+          "answer": "308",
+          "wrong": [
+            {
+              "option": "280",
+              "text": "The length changes, too: it is 10% more. Longer: 700 × 1.1 = 770. Lower: 770 × 0.4 = 308."
+            },
+            {
+              "option": "298",
+              "text": "Check the multiplication again. Longer: 700 × 1.1 = 770. Lower: 770 × 0.4 = 308."
+            },
+            {
+              "option": "700",
+              "text": "The two changes do not cancel each other. Longer: 700 × 1.1 = 770. Lower: 770 × 0.4 = 308."
+            }
+          ],
+          "right": "308. Longer: 700 × 1.1 = 770. Lower: 770 × 0.4 = 308."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The front of a box has an area of 80 square centimeters, and the top has 48 square centimeters. The box is 8 centimeters long. What is its volume, in cubic centimeters?",
+          "answer": "480",
+          "wrong": [
+            {
+              "option": "60",
+              "text": "That is the area of the side. The width is 48 ÷ 8 = 6, and the height is 80 ÷ 8 = 10. 8 × 6 × 10 = 480."
+            },
+            {
+              "option": "24",
+              "text": "Multiply the three edges, do not add them. The width is 48 ÷ 8 = 6, and the height is 80 ÷ 8 = 10. 8 × 6 × 10 = 480."
+            },
+            {
+              "option": "384",
+              "text": "The top is length times width. Multiply it by the height. The width is 48 ÷ 8 = 6, and the height is 80 ÷ 8 = 10. 8 × 6 × 10 = 480."
+            }
+          ],
+          "right": "480. The width is 48 ÷ 8 = 6, and the height is 80 ÷ 8 = 10. 8 × 6 × 10 = 480."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "All about the box",
+        "text": "The volume of a rectangular prism is length times width times height. If one edge is missing, divide the volume by the product of the other two. The surface area of a cube helps, too: divide it by 6 to get one face, find the edge, and multiply it three times. The area of a face is the product of two edges, so a known edge gives you the other one. If one edge grows by a percent, the volume grows by the same percent. If two edges change, take one step after the other."
+      },
+      {
+        "heading": "Example",
+        "text": "Edges of 100, 50, and 2 units make 10,000 cubic units."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "What is the volume, in cubic inches?",
+            "answer": "34.1",
+            "wrong": [
+              {
+                "option": "66.64",
+                "text": "That is the surface area. 3.1 × 2.2 × 5 = 6.82 × 5 = 34.1."
+              },
+              {
+                "option": "40.92",
+                "text": "Check the multiplication again. 3.1 × 2.2 × 5 = 6.82 × 5 = 34.1."
+              },
+              {
+                "option": "341",
+                "text": "The decimal point is one place too far right. 3.1 × 2.2 × 5 = 6.82 × 5 = 34.1."
+              }
+            ],
+            "right": "34.1. 3.1 × 2.2 × 5 = 6.82 × 5 = 34.1.",
+            "pic": {
+              "kind": "prism",
+              "cols": [
+                [
+                  3.1,
+                  5
+                ]
+              ],
+              "w": 2.2,
+              "u": "in."
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Fold the net. How many cubic inches is the box?",
+            "answer": "1,012",
+            "wrong": [
+              {
+                "option": "968",
+                "text": "The decimal places count too. The box is 11.5 long, 11 wide, and 8 high. 11.5 × 11 × 8 = 1,012."
+              },
+              {
+                "option": "613",
+                "text": "That is the surface area. The box is 11.5 long, 11 wide, and 8 high. 11.5 × 11 × 8 = 1,012."
+              },
+              {
+                "option": "885.5",
+                "text": "Check the multiplication again. The box is 11.5 long, 11 wide, and 8 high. 11.5 × 11 × 8 = 1,012."
+              }
+            ],
+            "right": "1,012. The box is 11.5 long, 11 wide, and 8 high. 11.5 × 11 × 8 = 1,012.",
+            "pic": {
+              "kind": "afig",
+              "polys": [
+                [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      11.5,
+                      0
+                    ],
+                    [
+                      11.5,
+                      8
+                    ],
+                    [
+                      0,
+                      8
+                    ]
+                  ],
+                  0
+                ],
+                [
+                  [
+                    [
+                      11.5,
+                      0
+                    ],
+                    [
+                      22.5,
+                      0
+                    ],
+                    [
+                      22.5,
+                      8
+                    ],
+                    [
+                      11.5,
+                      8
+                    ]
+                  ],
+                  0
+                ],
+                [
+                  [
+                    [
+                      22.5,
+                      0
+                    ],
+                    [
+                      34,
+                      0
+                    ],
+                    [
+                      34,
+                      8
+                    ],
+                    [
+                      22.5,
+                      8
+                    ]
+                  ],
+                  0
+                ],
+                [
+                  [
+                    [
+                      34,
+                      0
+                    ],
+                    [
+                      45,
+                      0
+                    ],
+                    [
+                      45,
+                      8
+                    ],
+                    [
+                      34,
+                      8
+                    ]
+                  ],
+                  0
+                ],
+                [
+                  [
+                    [
+                      0,
+                      8
+                    ],
+                    [
+                      11.5,
+                      8
+                    ],
+                    [
+                      11.5,
+                      19
+                    ],
+                    [
+                      0,
+                      19
+                    ]
+                  ],
+                  1
+                ],
+                [
+                  [
+                    [
+                      0,
+                      -11
+                    ],
+                    [
+                      11.5,
+                      -11
+                    ],
+                    [
+                      11.5,
+                      0
+                    ],
+                    [
+                      0,
+                      0
+                    ]
+                  ],
+                  1
+                ]
+              ],
+              "net": true,
+              "dims": [
+                {
+                  "a": [
+                    0,
+                    0
+                  ],
+                  "b": [
+                    0,
+                    8
+                  ],
+                  "t": "8 in.",
+                  "at": "w"
+                },
+                {
+                  "a": [
+                    34,
+                    0
+                  ],
+                  "b": [
+                    45,
+                    0
+                  ],
+                  "t": "11 in.",
+                  "at": "s"
+                },
+                {
+                  "a": [
+                    22.5,
+                    0
+                  ],
+                  "b": [
+                    34,
+                    0
+                  ],
+                  "t": "11.5 in.",
+                  "at": "s"
+                }
+              ]
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A cube has a surface area of 864 square inches. How many cubic inches is its volume?",
+            "answer": "1,728",
+            "wrong": [
+              {
+                "option": "12",
+                "text": "That is the length of one edge. One face has 864 ÷ 6 = 144, so an edge is 12 long. 12 × 12 × 12 = 1,728."
+              },
+              {
+                "option": "864",
+                "text": "No half is taken here. One face has 864 ÷ 6 = 144, so an edge is 12 long. 12 × 12 × 12 = 1,728."
+              },
+              {
+                "option": "144",
+                "text": "That is the area of one face. One face has 864 ÷ 6 = 144, so an edge is 12 long. 12 × 12 × 12 = 1,728."
+              }
+            ],
+            "right": "1,728. One face has 864 ÷ 6 = 144, so an edge is 12 long. 12 × 12 × 12 = 1,728."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Volume: 277.2 cubic inches. Which edge is missing?",
+            "answer": "8",
+            "wrong": [
+              {
+                "option": "7",
+                "text": "Check: the three edges must give the volume. 5.5 × 6.3 = 34.65, and 277.2 ÷ 34.65 = 8."
+              },
+              {
+                "option": "44",
+                "text": "Divide by 5.5, too. 5.5 × 6.3 = 34.65, and 277.2 ÷ 34.65 = 8."
+              },
+              {
+                "option": "80",
+                "text": "The decimal point is one place too far right. 5.5 × 6.3 = 34.65, and 277.2 ÷ 34.65 = 8."
+              }
+            ],
+            "right": "8. 5.5 × 6.3 = 34.65, and 277.2 ÷ 34.65 = 8.",
+            "pic": {
+              "kind": "prism",
+              "cols": [
+                [
+                  8,
+                  6.3
+                ]
+              ],
+              "w": 5.5,
+              "u": "in.",
+              "ask": "l"
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The volume of a box is 370 cubic feet. A new box is 60% longer, but 25% lower, and just as wide. What is its volume, in cubic feet?",
+            "answer": "444",
+            "wrong": [
+              {
+                "option": "370",
+                "text": "The two changes do not cancel each other. Longer: 370 × 1.6 = 592. Lower: 592 × 0.75 = 444."
+              },
+              {
+                "option": "434",
+                "text": "Check the multiplication again. Longer: 370 × 1.6 = 592. Lower: 592 × 0.75 = 444."
+              },
+              {
+                "option": "592",
+                "text": "The height changes, too: it is 25% less. Longer: 370 × 1.6 = 592. Lower: 592 × 0.75 = 444."
+              }
+            ],
+            "right": "444. Longer: 370 × 1.6 = 592. Lower: 592 × 0.75 = 444."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A box is 14 inches long. Its top has an area of 84 square inches, and its front has 154 square inches. How many cubic inches is the volume?",
+            "answer": "924",
+            "wrong": [
+              {
+                "option": "12,936",
+                "text": "The length would be counted twice. The width is 84 ÷ 14 = 6, and the height is 154 ÷ 14 = 11. 14 × 6 × 11 = 924."
+              },
+              {
+                "option": "1,176",
+                "text": "The top is length times width. Multiply it by the height. The width is 84 ÷ 14 = 6, and the height is 154 ÷ 14 = 11. 14 × 6 × 11 = 924."
+              },
+              {
+                "option": "2,156",
+                "text": "The front is length times height. Multiply it by the width. The width is 84 ÷ 14 = 6, and the height is 154 ÷ 14 = 11. 14 × 6 × 11 = 924."
+              }
+            ],
+            "right": "924. The width is 84 ÷ 14 = 6, and the height is 154 ÷ 14 = 11. 14 × 6 × 11 = 924."
+          }
+        ]
+      }
+    ]
+  }
+}

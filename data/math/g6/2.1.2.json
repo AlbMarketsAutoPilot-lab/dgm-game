@@ -1,0 +1,174 @@
+{
+  "id": "g6-2.1.2",
+  "number": "2.1.2",
+  "name": "Understanding opposite integers",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The other side of 0",
+      "text": "Two integers are opposites if they are equally far from 0, on different sides. 0 is its own opposite. A minus sign in front means \"the opposite of\". So −n is not always negative: if n is less than 0, then −n is greater than 0. With several minus signs, take the opposite again and again. An even number of minus signs ends at a positive number, an odd number at a negative one. Two opposites are twice as far from each other as each is from 0. An opposite change brings you back to the start."
+    },
+    {
+      "heading": "Example",
+      "text": "The opposite of −1,000 is 1,000, and they are 2,000 units apart."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The value of a is 61. What is the value of −a?",
+          "answer": "−61",
+          "wrong": [
+            {
+              "option": "−122",
+              "text": "The opposite is as far from 0, not twice as far. −a is the opposite of a, on the other side of 0."
+            },
+            {
+              "option": "61",
+              "text": "That is a itself. −a is the opposite of a, on the other side of 0."
+            },
+            {
+              "option": "0",
+              "text": "0 lies in the middle between two opposites. −a is the opposite of a, on the other side of 0."
+            }
+          ],
+          "right": "−61. −a is the opposite of a, on the other side of 0."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which two points show opposite integers?",
+          "answer": "B and C",
+          "wrong": [
+            {
+              "option": "B and D",
+              "text": "They are at −1 and 3. They are at −1 and 1, equally far from 0."
+            },
+            {
+              "option": "C and D",
+              "text": "They are at 1 and 3. They are at −1 and 1, equally far from 0."
+            },
+            {
+              "option": "A and C",
+              "text": "They are at −5 and 1. They are at −1 and 1, equally far from 0."
+            }
+          ],
+          "right": "B and C. They are at −1 and 1, equally far from 0.",
+          "pic": {
+            "kind": "iline",
+            "lo": -6,
+            "hi": 6,
+            "st": 1,
+            "lab": 2,
+            "pts": [
+              [
+                -5,
+                "A"
+              ],
+              [
+                -1,
+                "B"
+              ],
+              [
+                1,
+                "C"
+              ],
+              [
+                3,
+                "D"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is −(−(−77))?",
+          "answer": "−77",
+          "wrong": [
+            {
+              "option": "77",
+              "text": "There are 3 minus signs: take the opposite 3 times. Each minus sign takes the opposite. 3 is odd, so the number is negative."
+            },
+            {
+              "option": "0",
+              "text": "Opposites change the side, never to 0. Each minus sign takes the opposite. 3 is odd, so the number is negative."
+            },
+            {
+              "option": "−231",
+              "text": "The minus signs do not multiply the number. Each minus sign takes the opposite. 3 is odd, so the number is negative."
+            }
+          ],
+          "right": "−77. Each minus sign takes the opposite. 3 is odd, so the number is negative."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A game score changes by −9 points. Which second change takes it back?",
+          "answer": "+9 points",
+          "wrong": [
+            {
+              "option": "−9 points",
+              "text": "That goes on in the same direction. The opposite change takes it back."
+            },
+            {
+              "option": "+18 points",
+              "text": "That goes past the start. The opposite change takes it back."
+            },
+            {
+              "option": "−18 points",
+              "text": "That goes away from the start. The opposite change takes it back."
+            }
+          ],
+          "right": "+9 points. The opposite change takes it back."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "You only know that x is a negative integer. What do you know about −x?",
+          "answer": "It is greater than 0",
+          "wrong": [
+            {
+              "option": "It is less than 0",
+              "text": "The minus sign takes the opposite; it does not always make a number negative. x is left of 0, so its opposite is right of 0."
+            },
+            {
+              "option": "It is 0",
+              "text": "Only 0 has the opposite 0. x is left of 0, so its opposite is right of 0."
+            },
+            {
+              "option": "It is less than x",
+              "text": "−x lies on the other side of 0. x is left of 0, so its opposite is right of 0."
+            }
+          ],
+          "right": "It is greater than 0. x is left of 0, so its opposite is right of 0."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which integer is 140 greater than its opposite?",
+          "answer": "70",
+          "wrong": [
+            {
+              "option": "−70",
+              "text": "That integer is 140 less than its opposite. 0 is in the middle, so each is half of 140 from 0. The integer is right of 0."
+            },
+            {
+              "option": "140",
+              "text": "Then the two would be 280 apart. 0 is in the middle, so each is half of 140 from 0. The integer is right of 0."
+            },
+            {
+              "option": "−140",
+              "text": "That is too far from 0, and on the other side. 0 is in the middle, so each is half of 140 from 0. The integer is right of 0."
+            }
+          ],
+          "right": "70. 0 is in the middle, so each is half of 140 from 0. The integer is right of 0."
+        }
+      ]
+    }
+  ]
+}

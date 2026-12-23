@@ -1,0 +1,304 @@
+{
+  "id": "g6-4.9.3",
+  "number": "4.9.3",
+  "name": "Find a value using two-variable equations: word problems",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two letters, one is known",
+      "text": "An equation such as d = 700t connects two quantities. If the story tells you one of them, you can find the other. If you know t, put it in and work out d. If you know d, put it in, and you have an equation with one letter: solve it with the inverse operation. If the equation has two steps, subtract the number that is added first, and then divide. Check what each letter means before you put a number in. A number that is added is there only once, from the start."
+    },
+    {
+      "heading": "Example",
+      "text": "d = 700t: for t = 20, d is 14,000. For d = 2,100, t is 3."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The equation d = 6.5h gives the distance d in kilometers that a hiker walks in h hours. How many kilometers does the hiker walk in 5 hours?",
+          "answer": "32.5",
+          "wrong": [
+            {
+              "option": "39",
+              "text": "Put 5 in for h, not 6. Put h = 5 into d = 6.5h: 6.5 × 5 = 32.5."
+            },
+            {
+              "option": "325",
+              "text": "Check the place value. Put h = 5 into d = 6.5h: 6.5 × 5 = 32.5."
+            },
+            {
+              "option": "26",
+              "text": "Put 5 in for h, not 4. Put h = 5 into d = 6.5h: 6.5 × 5 = 32.5."
+            }
+          ],
+          "right": "32.5. Put h = 5 into d = 6.5h: 6.5 × 5 = 32.5."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The equation d = 60t gives the distance d in kilometers that a train goes in t hours. How many hours does it need for 540 kilometers?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "Put it in: for t = 6, d is 360. 540 ÷ 60 = 9. So d = 60t is true for t = 9."
+            },
+            {
+              "option": "7",
+              "text": "Put it in: for t = 7, d is 420. 540 ÷ 60 = 9. So d = 60t is true for t = 9."
+            },
+            {
+              "option": "11",
+              "text": "Put it in: for t = 11, d is 660. 540 ÷ 60 = 9. So d = 60t is true for t = 9."
+            }
+          ],
+          "right": "9. 540 ÷ 60 = 9. So d = 60t is true for t = 9.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The equation w = 3m + 38 gives the water w in liters in a tank after m minutes. How many liters are in the tank after 19 minutes?",
+          "answer": "95",
+          "wrong": [
+            {
+              "option": "171",
+              "text": "Multiply first, then add. Put m = 19 into w = 3m + 38: 3 × 19 + 38 = 95."
+            },
+            {
+              "option": "725",
+              "text": "The two numbers of the equation are switched. Put m = 19 into w = 3m + 38: 3 × 19 + 38 = 95."
+            },
+            {
+              "option": "96",
+              "text": "That is 1 too much. Put m = 19 into w = 3m + 38: 3 × 19 + 38 = 95."
+            }
+          ],
+          "right": "95. Put m = 19 into w = 3m + 38: 3 × 19 + 38 = 95.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The equation c = 2d + 16 gives the cost c in dollars for a van that is rented for a trip of d kilometers. How many dollars more does a trip cost that is 6 kilometers longer?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "Multiply 2 by 6, do not add. For 1 more, c grows by 2, and 2 × 6 = 12."
+            },
+            {
+              "option": "2",
+              "text": "That is for 1 only. For 1 more, c grows by 2, and 2 × 6 = 12."
+            },
+            {
+              "option": "16",
+              "text": "That is the amount at the start. For 1 more, c grows by 2, and 2 × 6 = 12."
+            }
+          ],
+          "right": "12. For 1 more, c grows by 2, and 2 × 6 = 12.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The equation c = 3d + 41 gives the cost c in dollars for a van that is rented for a trip of d kilometers. How many kilometers long is a trip that costs $101?",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "17",
+              "text": "Put it in: for d = 17, c is 92. 101 − 41 = 60, and 60 ÷ 3 = 20. So c = 3d + 41 is true for d = 20."
+            },
+            {
+              "option": "18",
+              "text": "Put it in: for d = 18, c is 95. 101 − 41 = 60, and 60 ÷ 3 = 20. So c = 3d + 41 is true for d = 20."
+            },
+            {
+              "option": "60",
+              "text": "Divide by 3 too. 101 − 41 = 60, and 60 ÷ 3 = 20. So c = 3d + 41 is true for d = 20."
+            }
+          ],
+          "right": "20. 101 − 41 = 60, and 60 ÷ 3 = 20. So c = 3d + 41 is true for d = 20.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "For a trip of d kilometers, van A costs 4d + 44 dollars and van B costs 8d + 25 dollars. What is the difference between the two costs, in dollars, for 26 kilometers?",
+          "answer": "85",
+          "wrong": [
+            {
+              "option": "19",
+              "text": "That compares only the fixed costs. Van A: 4 × 26 + 44 = 148. Van B: 8 × 26 + 25 = 233. The difference is 233 − 148 = 85."
+            },
+            {
+              "option": "4",
+              "text": "That is the difference for 1 kilometer only. Van A: 4 × 26 + 44 = 148. Van B: 8 × 26 + 25 = 233. The difference is 233 − 148 = 85."
+            },
+            {
+              "option": "84",
+              "text": "That is 1 too little. Van A: 4 × 26 + 44 = 148. Van B: 8 × 26 + 25 = 233. The difference is 233 − 148 = 85."
+            }
+          ],
+          "right": "85. Van A: 4 × 26 + 44 = 148. Van B: 8 × 26 + 25 = 233. The difference is 233 − 148 = 85.",
+          "shuffle": true
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Two letters, one is known",
+        "text": "An equation such as d = 700t connects two quantities. If the story tells you one of them, you can find the other. If you know t, put it in and work out d. If you know d, put it in, and you have an equation with one letter: solve it with the inverse operation. If the equation has two steps, subtract the number that is added first, and then divide. Check what each letter means before you put a number in. A number that is added is there only once, from the start."
+      },
+      {
+        "heading": "Example",
+        "text": "d = 700t: for t = 20, d is 14,000. For d = 2,100, t is 3."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The equation w = 9t gives the water w in gallons that a pump moves in t minutes. How many gallons does it move in 13 minutes?",
+            "answer": "117",
+            "wrong": [
+              {
+                "option": "126",
+                "text": "Put 13 in for t, not 14. Put t = 13 into w = 9t: 9 × 13 = 117."
+              },
+              {
+                "option": "1,170",
+                "text": "Check the place value. Put t = 13 into w = 9t: 9 × 13 = 117."
+              },
+              {
+                "option": "118",
+                "text": "That is 1 too much. Put t = 13 into w = 9t: 9 × 13 = 117."
+              }
+            ],
+            "right": "117. Put t = 13 into w = 9t: 9 × 13 = 117.",
+            "shuffle": true
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The equation w = 10t gives the water w in gallons that a pump moves in t minutes. How many minutes does it need for 80 gallons?",
+            "answer": "8",
+            "wrong": [
+              {
+                "option": "6",
+                "text": "Put it in: for t = 6, w is 60. 80 ÷ 10 = 8. So w = 10t is true for t = 8."
+              },
+              {
+                "option": "10",
+                "text": "Put it in: for t = 10, w is 100. 80 ÷ 10 = 8. So w = 10t is true for t = 8."
+              },
+              {
+                "option": "18",
+                "text": "Check the tens. 80 ÷ 10 = 8. So w = 10t is true for t = 8."
+              }
+            ],
+            "right": "8. 80 ÷ 10 = 8. So w = 10t is true for t = 8.",
+            "shuffle": true
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The equation c = 2d + 20 gives the cost c in dollars for a van that is rented for a trip of d miles. How many dollars does a trip of 21 miles cost?",
+            "answer": "62",
+            "wrong": [
+              {
+                "option": "82",
+                "text": "Multiply first, then add. Put d = 21 into c = 2d + 20: 2 × 21 + 20 = 62."
+              },
+              {
+                "option": "422",
+                "text": "The two numbers of the equation are switched. Put d = 21 into c = 2d + 20: 2 × 21 + 20 = 62."
+              },
+              {
+                "option": "63",
+                "text": "That is 1 too much. Put d = 21 into c = 2d + 20: 2 × 21 + 20 = 62."
+              }
+            ],
+            "right": "62. Put d = 21 into c = 2d + 20: 2 × 21 + 20 = 62.",
+            "shuffle": true
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The equation h = 2w + 10 gives the height h of a plant in inches after w weeks. How many inches does the plant grow in 7 weeks?",
+            "answer": "14",
+            "wrong": [
+              {
+                "option": "10",
+                "text": "That is the amount at the start. For 1 more, h grows by 2, and 2 × 7 = 14."
+              },
+              {
+                "option": "9",
+                "text": "Multiply 2 by 7, do not add. For 1 more, h grows by 2, and 2 × 7 = 14."
+              },
+              {
+                "option": "70",
+                "text": "The 10 does not change with w. For 1 more, h grows by 2, and 2 × 7 = 14."
+              }
+            ],
+            "right": "14. For 1 more, h grows by 2, and 2 × 7 = 14.",
+            "shuffle": true
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The equation c = 5d + 41 gives the cost c in dollars for a van that is rented for a trip of d miles. How many miles long is a trip that costs $96?",
+            "answer": "11",
+            "wrong": [
+              {
+                "option": "27",
+                "text": "Subtract the 41, do not add it. 96 − 41 = 55, and 55 ÷ 5 = 11. So c = 5d + 41 is true for d = 11."
+              },
+              {
+                "option": "480",
+                "text": "Divide by 5, do not multiply. 96 − 41 = 55, and 55 ÷ 5 = 11. So c = 5d + 41 is true for d = 11."
+              },
+              {
+                "option": "55",
+                "text": "Divide by 5 too. 96 − 41 = 55, and 55 ÷ 5 = 11. So c = 5d + 41 is true for d = 11."
+              }
+            ],
+            "right": "11. 96 − 41 = 55, and 55 ÷ 5 = 11. So c = 5d + 41 is true for d = 11.",
+            "shuffle": true
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "For a trip of d miles, van A costs 2d + 51 dollars and van B costs 6d + 23 dollars. How many dollars do you save with the cheaper van on a trip of 10 miles?",
+            "answer": "12",
+            "wrong": [
+              {
+                "option": "4",
+                "text": "That is the difference for 1 mile only. Van A: 2 × 10 + 51 = 71. Van B: 6 × 10 + 23 = 83. The difference is 83 − 71 = 12."
+              },
+              {
+                "option": "40",
+                "text": "That compares only the cost of the distance. Van A: 2 × 10 + 51 = 71. Van B: 6 × 10 + 23 = 83. The difference is 83 − 71 = 12."
+              },
+              {
+                "option": "83",
+                "text": "That is the cost of the other van. Van A: 2 × 10 + 51 = 71. Van B: 6 × 10 + 23 = 83. The difference is 83 − 71 = 12."
+              }
+            ],
+            "right": "12. Van A: 2 × 10 + 51 = 71. Van B: 6 × 10 + 23 = 83. The difference is 83 − 71 = 12.",
+            "shuffle": true
+          }
+        ]
+      }
+    ]
+  }
+}

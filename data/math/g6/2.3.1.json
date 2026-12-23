@@ -1,0 +1,207 @@
+{
+  "id": "g6-2.3.1",
+  "number": "2.3.1",
+  "name": "Understanding absolute value",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "How far from 0?",
+      "text": "The absolute value of a number is its distance from 0 on the number line. We write it with two bars: |x|. A distance is never negative, so an absolute value is never less than 0. The number 0 is the only one with the absolute value 0. Two opposite numbers have the same absolute value, because they are equally far from 0. So if you only know the absolute value, there are two possible numbers. A number far to the left is small, but its absolute value is large. The distance between two points is something else."
+    },
+    {
+      "heading": "Example",
+      "text": "|−1,000| = 1,000 and |1,000| = 1,000"
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Read point A. What is the absolute value of its number?",
+          "answer": "125",
+          "wrong": [
+            {
+              "option": "−125",
+              "text": "An absolute value is a distance, so it is never negative. Point A is at −125, and that is 125 units from 0."
+            },
+            {
+              "option": "5",
+              "text": "Each mark is 25, not 1. Point A is at −125, and that is 125 units from 0."
+            },
+            {
+              "option": "150",
+              "text": "That is one mark too far. Point A is at −125, and that is 125 units from 0."
+            }
+          ],
+          "right": "125. Point A is at −125, and that is 125 units from 0.",
+          "pic": {
+            "kind": "iline",
+            "lo": -125,
+            "hi": 125,
+            "st": 25,
+            "lab": 2,
+            "up": true,
+            "pts": [
+              [
+                -125,
+                "A"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which distance on the number line is |−74|?",
+          "answer": "How far −74 is from 0",
+          "wrong": [
+            {
+              "option": "How far −74 is from −1",
+              "text": "That distance is 73. The absolute value is the distance to 0: 74."
+            },
+            {
+              "option": "How far −74 is from 1",
+              "text": "That distance is 75. The absolute value is the distance to 0: 74."
+            },
+            {
+              "option": "How far −74 is from 74",
+              "text": "That distance is 148. The absolute value is the distance to 0: 74."
+            }
+          ],
+          "right": "How far −74 is from 0. The absolute value is the distance to 0: 74."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "|x| = 4 4/5. Which values can x have?",
+          "answer": "4 4/5 or −4 4/5",
+          "wrong": [
+            {
+              "option": "Only 4 4/5",
+              "text": "−4 4/5 has the same distance from 0. Both numbers are 4 4/5 from 0, one on each side."
+            },
+            {
+              "option": "0 or 4 4/5",
+              "text": "The absolute value of 0 is 0. Both numbers are 4 4/5 from 0, one on each side."
+            },
+            {
+              "option": "Only −4 4/5",
+              "text": "4 4/5 has the same distance from 0. Both numbers are 4 4/5 from 0, one on each side."
+            }
+          ],
+          "right": "4 4/5 or −4 4/5. Both numbers are 4 4/5 from 0, one on each side."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which point shows the number with the greatest absolute value?",
+          "answer": "Point D",
+          "wrong": [
+            {
+              "option": "Point C",
+              "text": "Its absolute value is 2/3. It is at −2, farthest from 0: its absolute value is 2."
+            },
+            {
+              "option": "Point A",
+              "text": "Its absolute value is 1. It is at −2, farthest from 0: its absolute value is 2."
+            },
+            {
+              "option": "Point B",
+              "text": "Its absolute value is 1 2/3. It is at −2, farthest from 0: its absolute value is 2."
+            }
+          ],
+          "right": "Point D. It is at −2, farthest from 0: its absolute value is 2.",
+          "pic": {
+            "kind": "iline",
+            "lo": -6,
+            "hi": 6,
+            "st": 1,
+            "lab": 3,
+            "den": 3,
+            "pts": [
+              [
+                3,
+                "A"
+              ],
+              [
+                5,
+                "B"
+              ],
+              [
+                -2,
+                "C"
+              ],
+              [
+                -6,
+                "D"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How much greater is the absolute value of A than the absolute value of B?",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "40",
+              "text": "That is the distance between the two points. A is at −30 and B at 10. Their distances from 0 are 30 and 10."
+            },
+            {
+              "option": "30",
+              "text": "That is only the absolute value of A. A is at −30 and B at 10. Their distances from 0 are 30 and 10."
+            },
+            {
+              "option": "25",
+              "text": "That is one mark too much. A is at −30 and B at 10. Their distances from 0 are 30 and 10."
+            }
+          ],
+          "right": "20. A is at −30 and B at 10. Their distances from 0 are 30 and 10.",
+          "shuffle": true,
+          "pic": {
+            "kind": "iline",
+            "lo": -30,
+            "hi": 30,
+            "st": 5,
+            "lab": 2,
+            "pts": [
+              [
+                -30,
+                "A"
+              ],
+              [
+                10,
+                "B"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which of these is true for absolute values?",
+          "answer": "Only 0 has the absolute value 0",
+          "wrong": [
+            {
+              "option": "−56 has a greater one than −62",
+              "text": "56 is less than 62. It is the distance from 0, on both sides."
+            },
+            {
+              "option": "It is always greater than 0",
+              "text": "The absolute value of 0 is 0. It is the distance from 0, on both sides."
+            },
+            {
+              "option": "A greater number has a greater one",
+              "text": "−56 is greater than −62, but 56 is less than 62. It is the distance from 0, on both sides."
+            }
+          ],
+          "right": "Only 0 has the absolute value 0. It is the distance from 0, on both sides."
+        }
+      ]
+    }
+  ]
+}

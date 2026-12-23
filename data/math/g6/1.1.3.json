@@ -1,0 +1,293 @@
+{
+  "id": "g6-1.1.3",
+  "number": "1.1.3",
+  "name": "Add, subtract, and multiply decimals: word problems",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Plan the steps",
+      "text": "Read the whole story and ask what is wanted. Equal parts again and again mean multiplication. Amounts put together are added, and what is left, the change or a difference is found by subtracting. Many stories have two or three steps: write down what each step gives. For areas multiply length and width, and never mix them up with the way around. Round the numbers first to see how great the answer must be. At the end, read the question once more: is it the cost, or the money that is left?"
+    },
+    {
+      "heading": "Example",
+      "text": "3 pens and a book: first find the pens, then add the book."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Cheese costs $11.60 a kilogram. How much do 2.35 kilograms cost?",
+          "answer": "$27.26",
+          "wrong": [
+            {
+              "option": "$23.20",
+              "text": "That is the price of only 2 whole kilograms. $11.60 × 2.35 = $27.26."
+            },
+            {
+              "option": "$13.95",
+              "text": "Multiply the price by the weight; do not add. $11.60 × 2.35 = $27.26."
+            },
+            {
+              "option": "$272.60",
+              "text": "The decimal point is one place too far to the right. $11.60 × 2.35 = $27.26."
+            }
+          ],
+          "right": "$27.26. $11.60 × 2.35 = $27.26."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Tao rides 5.1 kilometers a day for 4 days, and then 13.32 kilometers on the weekend. What is the whole distance in kilometers?",
+          "answer": "33.72",
+          "wrong": [
+            {
+              "option": "18.42",
+              "text": "The first distance comes 4 times. 4 × 5.1 = 20.4. Then add 13.32."
+            },
+            {
+              "option": "73.68",
+              "text": "The last 13.32 comes only once. 4 × 5.1 = 20.4. Then add 13.32."
+            },
+            {
+              "option": "33.73",
+              "text": "That is 0.01 too much. 4 × 5.1 = 20.4. Then add 13.32."
+            }
+          ],
+          "right": "33.72. 4 × 5.1 = 20.4. Then add 13.32."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai buys 2 pens for $8.70 each and 3 notebooks for $11.30 each, and pays with $100. How much change does Kai get?",
+          "answer": "$48.70",
+          "wrong": [
+            {
+              "option": "$47.70",
+              "text": "That is $1 too little. The cost is $17.40 + $33.90 = $51.30, and $100 − $51.30 = $48.70."
+            },
+            {
+              "option": "$48.60",
+              "text": "That is $0.10 too little. The cost is $17.40 + $33.90 = $51.30, and $100 − $51.30 = $48.70."
+            },
+            {
+              "option": "$51.30",
+              "text": "That is the cost, not the change. The cost is $17.40 + $33.90 = $51.30, and $100 − $51.30 = $48.70."
+            }
+          ],
+          "right": "$48.70. The cost is $17.40 + $33.90 = $51.30, and $100 − $51.30 = $48.70."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A sunflower is 59.2 centimeters tall and grows 2.12 centimeters a day. How many centimeters tall is it after 14 days?",
+          "answer": "88.88",
+          "wrong": [
+            {
+              "option": "61.32",
+              "text": "That is after one day. 14 × 2.12 = 29.68. Then add it to 59.2."
+            },
+            {
+              "option": "88.89",
+              "text": "That is 0.01 too much. 14 × 2.12 = 29.68. Then add it to 59.2."
+            },
+            {
+              "option": "88.9",
+              "text": "That is 0.02 too much. 14 × 2.12 = 29.68. Then add it to 59.2."
+            }
+          ],
+          "right": "88.88. 14 × 2.12 = 29.68. Then add it to 59.2."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A job pays $13.60 an hour for the first 6 hours, and 1.5 times that for each hour after them. How much do 9.5 hours pay?",
+          "answer": "$153",
+          "wrong": [
+            {
+              "option": "$129.20",
+              "text": "The hours after hour 6 pay more. 6 hours pay $81.60, and 3.5 more at $20.40 pay $71.40."
+            },
+            {
+              "option": "$81.60",
+              "text": "That is only the first 6 hours. 6 hours pay $81.60, and 3.5 more at $20.40 pay $71.40."
+            },
+            {
+              "option": "$152",
+              "text": "That is $1 too little. 6 hours pay $81.60, and 3.5 more at $20.40 pay $71.40."
+            }
+          ],
+          "right": "$153. 6 hours pay $81.60, and 3.5 more at $20.40 pay $71.40."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A garden is 10.2 by 5.4 meters, with a pond of 2.6 by 3.4 meters in it. How many square meters are left for plants?",
+          "answer": "46.24",
+          "wrong": [
+            {
+              "option": "15.2",
+              "text": "Subtract the areas, not the sides. 10.2 × 5.4 = 55.08 and 2.6 × 3.4 = 8.84. Subtract them."
+            },
+            {
+              "option": "55.08",
+              "text": "That is the whole area. 10.2 × 5.4 = 55.08 and 2.6 × 3.4 = 8.84. Subtract them."
+            },
+            {
+              "option": "63.92",
+              "text": "The smaller area is taken away, not added. 10.2 × 5.4 = 55.08 and 2.6 × 3.4 = 8.84. Subtract them."
+            }
+          ],
+          "right": "46.24. 10.2 × 5.4 = 55.08 and 2.6 × 3.4 = 8.84. Subtract them."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Plan the steps",
+        "text": "Read the whole story and ask what is wanted. Equal parts again and again mean multiplication. Amounts put together are added, and what is left, the change or a difference is found by subtracting. Many stories have two or three steps: write down what each step gives. For areas multiply length and width, and never mix them up with the way around. Round the numbers first to see how great the answer must be. At the end, read the question once more: is it the cost, or the money that is left?"
+      },
+      {
+        "heading": "Example",
+        "text": "3 pens and a book: first find the pens, then add the book."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Ana buys 1.15 pounds of nuts. One pound costs $7.60. How much does Ana pay?",
+            "answer": "$8.74",
+            "wrong": [
+              {
+                "option": "$7.60",
+                "text": "That is the price of only 1 whole pounds. $7.60 × 1.15 = $8.74."
+              },
+              {
+                "option": "$7.74",
+                "text": "That is $1 too little. $7.60 × 1.15 = $8.74."
+              },
+              {
+                "option": "$8.75",
+                "text": "Multiply the price by the weight; do not add. $7.60 × 1.15 = $8.74."
+              }
+            ],
+            "right": "$8.74. $7.60 × 1.15 = $8.74."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Tao rides 2.6 miles a day for 5 days, and then 7.39 miles on the weekend. What is the whole distance in miles?",
+            "answer": "20.39",
+            "wrong": [
+              {
+                "option": "9.99",
+                "text": "The first distance comes 5 times. 5 × 2.6 = 13. Then add 7.39."
+              },
+              {
+                "option": "49.95",
+                "text": "The last 7.39 comes only once. 5 × 2.6 = 13. Then add 7.39."
+              },
+              {
+                "option": "20.4",
+                "text": "That is 0.01 too much. 5 × 2.6 = 13. Then add 7.39."
+              }
+            ],
+            "right": "20.39. 5 × 2.6 = 13. Then add 7.39."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Mei buys 2 pens for $8.90 each and 4 notebooks for $10.85 each, and pays with $100. How much change does Mei get?",
+            "answer": "$38.80",
+            "wrong": [
+              {
+                "option": "$37.80",
+                "text": "That is $1 too little. The cost is $17.80 + $43.40 = $61.20, and $100 − $61.20 = $38.80."
+              },
+              {
+                "option": "$38.70",
+                "text": "That is $0.10 too little. The cost is $17.80 + $43.40 = $61.20, and $100 − $61.20 = $38.80."
+              },
+              {
+                "option": "$61.20",
+                "text": "That is the cost, not the change. The cost is $17.80 + $43.40 = $61.20, and $100 − $61.20 = $38.80."
+              }
+            ],
+            "right": "$38.80. The cost is $17.80 + $43.40 = $61.20, and $100 − $61.20 = $38.80."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The snow is 33.3 inches deep and melts by 0.46 inches a day. How many inches are left after 7 days?",
+            "answer": "30.08",
+            "wrong": [
+              {
+                "option": "32.84",
+                "text": "That is after one day. 7 × 0.46 = 3.22. Then subtract it from 33.3."
+              },
+              {
+                "option": "36.52",
+                "text": "The snow melts, so subtract the change. 7 × 0.46 = 3.22. Then subtract it from 33.3."
+              },
+              {
+                "option": "30.09",
+                "text": "That is 0.01 too much. 7 × 0.46 = 3.22. Then subtract it from 33.3."
+              }
+            ],
+            "right": "30.08. 7 × 0.46 = 3.22. Then subtract it from 33.3."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A job pays $15.60 an hour for the first 8 hours, and 1.5 times that for each hour after them. How much do 11.5 hours pay?",
+            "answer": "$206.70",
+            "wrong": [
+              {
+                "option": "$179.40",
+                "text": "The hours after hour 8 pay more. 8 hours pay $124.80, and 3.5 more at $23.40 pay $81.90."
+              },
+              {
+                "option": "$124.80",
+                "text": "That is only the first 8 hours. 8 hours pay $124.80, and 3.5 more at $23.40 pay $81.90."
+              },
+              {
+                "option": "$269.10",
+                "text": "Only the hours after hour 8 pay 1.5 times as much. 8 hours pay $124.80, and 3.5 more at $23.40 pay $81.90."
+              }
+            ],
+            "right": "$206.70. 8 hours pay $124.80, and 3.5 more at $23.40 pay $81.90."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A floor measures 12.8 by 6.3 yards. A rug of 4.8 by 2.5 yards lies on it. How many square yards of the floor are not covered?",
+            "answer": "68.64",
+            "wrong": [
+              {
+                "option": "80.64",
+                "text": "That is the whole area. 12.8 × 6.3 = 80.64 and 4.8 × 2.5 = 12. Subtract them."
+              },
+              {
+                "option": "92.64",
+                "text": "The smaller area is taken away, not added. 12.8 × 6.3 = 80.64 and 4.8 × 2.5 = 12. Subtract them."
+              },
+              {
+                "option": "68.65",
+                "text": "That is 0.01 too much. 12.8 × 6.3 = 80.64 and 4.8 × 2.5 = 12. Subtract them."
+              }
+            ],
+            "right": "68.64. 12.8 × 6.3 = 80.64 and 4.8 × 2.5 = 12. Subtract them."
+          }
+        ]
+      }
+    ]
+  }
+}

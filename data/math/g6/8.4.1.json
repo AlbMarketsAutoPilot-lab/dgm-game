@@ -1,0 +1,307 @@
+{
+  "id": "g6-8.4.1",
+  "number": "8.4.1",
+  "name": "Interpret frequency tables",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Groups and their frequencies",
+      "text": "A frequency table can put numbers into groups of the same size. The frequency tells how many numbers are in a group. Add the frequencies to find how many there are in all, or how many are from a certain number on. For a percent, divide by the sum of all the frequencies. For the median, count through the groups until you reach the middle. A table with groups does not show the single numbers: you know that a number is in the group, but not which one it is."
+    },
+    {
+      "heading": "Example",
+      "text": "If the group 200–299 has the frequency 40, then 40 numbers are from 200 to 299."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many students have fewer than 25 push-ups?",
+          "answer": "41",
+          "wrong": [
+            {
+              "option": "54",
+              "text": "The group 25–29 starts with 25, so it does not count. Add the groups that fit: 19 + 11 + 8 + 3 = 41."
+            },
+            {
+              "option": "42",
+              "text": "That is 1 too much. Add the groups that fit: 19 + 11 + 8 + 3 = 41."
+            },
+            {
+              "option": "3",
+              "text": "That is only one group. Add all the groups that fit. Add the groups that fit: 19 + 11 + 8 + 3 = 41."
+            }
+          ],
+          "right": "41. Add the groups that fit: 19 + 11 + 8 + 3 = 41.",
+          "pic": {
+            "kind": "freq",
+            "head": [
+              "Push-ups",
+              "Students"
+            ],
+            "rows": [
+              [
+                "5–9",
+                19
+              ],
+              [
+                "10–14",
+                11
+              ],
+              [
+                "15–19",
+                8
+              ],
+              [
+                "20–24",
+                3
+              ],
+              [
+                "25–29",
+                13
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What percent of the students have 30 to 49 push-ups?",
+          "answer": "35%",
+          "wrong": [
+            {
+              "option": "20%",
+              "text": "That is the percent of the group 40–49. There are 4 + 9 + 3 + 4 = 20 students. 7 ÷ 20 = 0.35, and that is 35%."
+            },
+            {
+              "option": "7%",
+              "text": "That is the frequency, not the percent. There are 4 + 9 + 3 + 4 = 20 students. 7 ÷ 20 = 0.35, and that is 35%."
+            },
+            {
+              "option": "15%",
+              "text": "That is the percent of the group 30–39. There are 4 + 9 + 3 + 4 = 20 students. 7 ÷ 20 = 0.35, and that is 35%."
+            }
+          ],
+          "right": "35%. There are 4 + 9 + 3 + 4 = 20 students. 7 ÷ 20 = 0.35, and that is 35%.",
+          "pic": {
+            "kind": "freq",
+            "head": [
+              "Push-ups",
+              "Students"
+            ],
+            "rows": [
+              [
+                "10–19",
+                4
+              ],
+              [
+                "20–29",
+                9
+              ],
+              [
+                "30–39",
+                3
+              ],
+              [
+                "40–49",
+                4
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "In which group is the median?",
+          "answer": "15–19",
+          "wrong": [
+            {
+              "option": "10–14",
+              "text": "That group has the highest frequency, but the median is the middle of all. The median is number 23 of 45. Before the group 15–19 there are 18 playlists, and with it 27."
+            },
+            {
+              "option": "25–29",
+              "text": "That group has the highest frequency, but the median is the middle of all. The median is number 23 of 45. Before the group 15–19 there are 18 playlists, and with it 27."
+            },
+            {
+              "option": "5–9",
+              "text": "Less than half of the data come up to there. The median is number 23 of 45. Before the group 15–19 there are 18 playlists, and with it 27."
+            }
+          ],
+          "right": "15–19. The median is number 23 of 45. Before the group 15–19 there are 18 playlists, and with it 27.",
+          "pic": {
+            "kind": "freq",
+            "head": [
+              "Songs",
+              "Playlists"
+            ],
+            "rows": [
+              [
+                "5–9",
+                6
+              ],
+              [
+                "10–14",
+                12
+              ],
+              [
+                "15–19",
+                9
+              ],
+              [
+                "20–24",
+                6
+              ],
+              [
+                "25–29",
+                12
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which question can you answer with this table?",
+          "answer": "How many days were counted?",
+          "wrong": [
+            {
+              "option": "What is the mode of the emails?",
+              "text": "The table does not show the single numbers. Adding the frequencies of whole groups is enough."
+            },
+            {
+              "option": "What is the exact range of the emails?",
+              "text": "The table shows neither the least nor the greatest number. Adding the frequencies of whole groups is enough."
+            },
+            {
+              "option": "How many days have exactly 34 emails?",
+              "text": "The table shows only the group 30–39, not each number in it. Adding the frequencies of whole groups is enough."
+            }
+          ],
+          "right": "How many days were counted? Adding the frequencies of whole groups is enough.",
+          "pic": {
+            "kind": "freq",
+            "head": [
+              "Emails",
+              "Days"
+            ],
+            "rows": [
+              [
+                "10–19",
+                4
+              ],
+              [
+                "20–29",
+                19
+              ],
+              [
+                "30–39",
+                15
+              ],
+              [
+                "40–49",
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How large can the range be?",
+          "answer": "19",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "That is the smallest range they can have. The least number can be 10, and the greatest 29: 29 − 10 = 19."
+            },
+            {
+              "option": "18",
+              "text": "Subtract again. The least number can be 10, and the greatest 29: 29 − 10 = 19."
+            },
+            {
+              "option": "20",
+              "text": "Subtract the least number from the greatest one. The least number can be 10, and the greatest 29: 29 − 10 = 19."
+            }
+          ],
+          "right": "19. The least number can be 10, and the greatest 29: 29 − 10 = 19.",
+          "pic": {
+            "kind": "freq",
+            "head": [
+              "Points",
+              "Games"
+            ],
+            "rows": [
+              [
+                "10–14",
+                2
+              ],
+              [
+                "15–19",
+                13
+              ],
+              [
+                "20–24",
+                15
+              ],
+              [
+                "25–29",
+                5
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "At this rate, how many of 240 days have 10 or more?",
+          "answer": "228",
+          "wrong": [
+            {
+              "option": "60",
+              "text": "Use the frequencies. In the table 38 of 40 days fit. 240 ÷ 40 = 6, and 6 × 38 = 228."
+            },
+            {
+              "option": "12",
+              "text": "Those are the other ones. In the table 38 of 40 days fit. 240 ÷ 40 = 6, and 6 × 38 = 228."
+            },
+            {
+              "option": "38",
+              "text": "That is the number for the first 40 days. In the table 38 of 40 days fit. 240 ÷ 40 = 6, and 6 × 38 = 228."
+            }
+          ],
+          "right": "228. In the table 38 of 40 days fit. 240 ÷ 40 = 6, and 6 × 38 = 228.",
+          "pic": {
+            "kind": "freq",
+            "head": [
+              "Emails",
+              "Days"
+            ],
+            "rows": [
+              [
+                "5–9",
+                2
+              ],
+              [
+                "10–14",
+                23
+              ],
+              [
+                "15–19",
+                10
+              ],
+              [
+                "20–24",
+                5
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

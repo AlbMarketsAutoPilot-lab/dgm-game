@@ -1,0 +1,190 @@
+{
+  "id": "g6-1.1.4",
+  "number": "1.1.4",
+  "name": "Multiply decimals using grids",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Tenths of tenths",
+      "text": "One big square is 1 whole. It has 10 columns and 10 rows, and each small square is one hundredth. For 1.1 times 1.1, go one whole and 1 column to the right, and one whole and 1 row down. The rectangle has four parts: the whole square, 1 column, 1 row, and 1 small square in the corner. Together that is 1.21. Do not forget the parts beside and below the whole square. A part that is tenths wide and tenths tall is made of hundredths."
+    },
+    {
+      "heading": "Example",
+      "text": "2 columns wide and 1 row tall is 0.02."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each big square is 1 whole. The green part shows 1.7 × 1.5. What is the product?",
+          "answer": "2.55",
+          "wrong": [
+            {
+              "option": "25.5",
+              "text": "The decimal point is one place too far to the right. 17 columns × 15 rows are 255 hundredths."
+            },
+            {
+              "option": "2.56",
+              "text": "That is 0.01 too much. 17 columns × 15 rows are 255 hundredths."
+            },
+            {
+              "option": "2.57",
+              "text": "That is 0.02 too much. 17 columns × 15 rows are 255 hundredths."
+            }
+          ],
+          "right": "2.55. 17 columns × 15 rows are 255 hundredths.",
+          "pic": {
+            "kind": "fgrid",
+            "a": 17,
+            "n": 10,
+            "b": 15,
+            "m": 10,
+            "mode": "mix"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each big square is 1 whole. Which product does the green part show?",
+          "answer": "1.5 × 1.8",
+          "wrong": [
+            {
+              "option": "1.5 × 2.8",
+              "text": "Count the whole squares down again. The green part is 15 tenths wide and 18 tenths tall."
+            },
+            {
+              "option": "0.5 × 1.8",
+              "text": "The green part begins with a whole square. The green part is 15 tenths wide and 18 tenths tall."
+            },
+            {
+              "option": "1.5 × 0.8",
+              "text": "The green part goes on below the first whole square. The green part is 15 tenths wide and 18 tenths tall."
+            }
+          ],
+          "right": "1.5 × 1.8. The green part is 15 tenths wide and 18 tenths tall.",
+          "pic": {
+            "kind": "fgrid",
+            "a": 15,
+            "n": 10,
+            "b": 18,
+            "m": 10,
+            "mode": "mix"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The parts together are 1.9 × 1.2, and each big square is 1 whole. What is the value of the yellow part?",
+          "answer": "0.2",
+          "wrong": [
+            {
+              "option": "0.9",
+              "text": "That is a part of another color. It is 1 wide and 0.2 tall."
+            },
+            {
+              "option": "1",
+              "text": "That is the blue part. It is 1 wide and 0.2 tall."
+            },
+            {
+              "option": "2",
+              "text": "One small square is a hundredth. It is 1 wide and 0.2 tall."
+            }
+          ],
+          "right": "0.2. It is 1 wide and 0.2 tall.",
+          "pic": {
+            "kind": "fgrid",
+            "a": 19,
+            "n": 10,
+            "b": 12,
+            "m": 10,
+            "mode": "parts"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Each big square is 1 whole. Which number is missing? 1.7 × ___ = 2.04",
+          "answer": "1.2",
+          "wrong": [
+            {
+              "option": "0.34",
+              "text": "That subtracts, but the blank is a factor. The green part is 12 rows tall: 1.2."
+            },
+            {
+              "option": "0.2",
+              "text": "The green part is more than one square tall. The green part is 12 rows tall: 1.2."
+            },
+            {
+              "option": "1.1",
+              "text": "That is 0.1 too little. The green part is 12 rows tall: 1.2."
+            }
+          ],
+          "right": "1.2. The green part is 12 rows tall: 1.2.",
+          "pic": {
+            "kind": "fgrid",
+            "a": 17,
+            "n": 10,
+            "b": 12,
+            "m": 10,
+            "mode": "mix"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which sum adds up the four parts of 1.4 × 1.6?",
+          "answer": "1 + 0.4 + 0.6 + 0.24",
+          "wrong": [
+            {
+              "option": "1 + 0.4 + 0.6 + 0.1",
+              "text": "The green part is a product, not one column. Add the blue, the orange, the yellow and the green part."
+            },
+            {
+              "option": "1 + 0.24",
+              "text": "Two of the four parts are missing. Add the blue, the orange, the yellow and the green part."
+            },
+            {
+              "option": "1 + 0.4 + 0.6 + 2.4",
+              "text": "0.4 × 0.6 is 0.24: tenths of tenths are hundredths. Add the blue, the orange, the yellow and the green part."
+            }
+          ],
+          "right": "1 + 0.4 + 0.6 + 0.24. Add the blue, the orange, the yellow and the green part.",
+          "pic": {
+            "kind": "fgrid",
+            "a": 14,
+            "n": 10,
+            "b": 16,
+            "m": 10,
+            "mode": "parts"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "On grids of small squares, 100 to a whole, a rectangle is 4.5 wide and 1.5 tall. How many small squares does it cover?",
+          "answer": "675",
+          "wrong": [
+            {
+              "option": "600",
+              "text": "That adds the sides; multiply them. 45 columns × 15 rows = 675 small squares, or 6.75."
+            },
+            {
+              "option": "425",
+              "text": "Two of the four parts are missing. 45 columns × 15 rows = 675 small squares, or 6.75."
+            },
+            {
+              "option": "6,750",
+              "text": "One small square is a tenth of a tenth. 45 columns × 15 rows = 675 small squares, or 6.75."
+            }
+          ],
+          "right": "675. 45 columns × 15 rows = 675 small squares, or 6.75.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

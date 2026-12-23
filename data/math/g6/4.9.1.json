@@ -1,0 +1,286 @@
+{
+  "id": "g6-4.9.1",
+  "number": "4.9.1",
+  "name": "Complete a table for a two-variable relationship",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Every column follows the rule",
+      "text": "An equation with two letters is a rule. For each value of x, it gives one value of y. To complete a table, put the x of this column into the equation, and work out y. If the rule has two steps, multiply first, and then add or subtract. If x is missing, go backward: do the inverse operations, the last step first. Do not only look along the row, because the values of x do not always go up by the same step. You can check any column by putting both numbers into the equation."
+    },
+    {
+      "heading": "Example",
+      "text": "y = 100x + 700: for x = 9, y is 900 + 700, and that is 1,600."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The table belongs to p = n + 45. Which number is missing?",
+          "answer": "57",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "The 45 is missing. 12 + 45 = 57."
+            },
+            {
+              "option": "58",
+              "text": "That is for n = 13. 12 + 45 = 57."
+            },
+            {
+              "option": "56",
+              "text": "That is for n = 11. 12 + 45 = 57."
+            }
+          ],
+          "right": "57. 12 + 45 = 57.",
+          "shuffle": true,
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "n",
+              "p"
+            ],
+            "rows": [
+              [
+                6,
+                9,
+                12,
+                15
+              ],
+              [
+                51,
+                54,
+                "?",
+                60
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Complete the table for k = 3m. What is the missing number?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "3m means 3 times m. 3 × 4 = 12."
+            },
+            {
+              "option": "9",
+              "text": "Do not only go on along the row: put m = 4 in. 3 × 4 = 12."
+            },
+            {
+              "option": "15",
+              "text": "That is for m = 5. 3 × 4 = 12."
+            }
+          ],
+          "right": "12. 3 × 4 = 12.",
+          "shuffle": true,
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "m",
+              "k"
+            ],
+            "rows": [
+              [
+                3,
+                4,
+                5,
+                10
+              ],
+              [
+                9,
+                "?",
+                15,
+                30
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The table belongs to k = 5m + 15. Which number is missing?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "90",
+              "text": "Multiply first, then add. 5 × 3 + 15 = 30."
+            },
+            {
+              "option": "15",
+              "text": "The 15 is missing. 5 × 3 + 15 = 30."
+            },
+            {
+              "option": "25",
+              "text": "Do not only go on along the row: put m = 3 in. 5 × 3 + 15 = 30."
+            }
+          ],
+          "right": "30. 5 × 3 + 15 = 30.",
+          "shuffle": true,
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "m",
+              "k"
+            ],
+            "rows": [
+              [
+                2,
+                3,
+                4,
+                8
+              ],
+              [
+                25,
+                "?",
+                35,
+                55
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The table belongs to k = 1.25m + 3. Which number is missing?",
+          "answer": "78",
+          "wrong": [
+            {
+              "option": "72",
+              "text": "Look at the sign in k = 1.25m + 3. 1.25 × 60 + 3 = 78."
+            },
+            {
+              "option": "75",
+              "text": "The 3 is missing. 1.25 × 60 + 3 = 78."
+            },
+            {
+              "option": "79",
+              "text": "That is 1 too much. 1.25 × 60 + 3 = 78."
+            }
+          ],
+          "right": "78. 1.25 × 60 + 3 = 78.",
+          "shuffle": true,
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "m",
+              "k"
+            ],
+            "rows": [
+              [
+                24,
+                36,
+                48,
+                60
+              ],
+              [
+                33,
+                48,
+                63,
+                "?"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The table belongs to k = m + 26. Which number is missing?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "30",
+              "text": "That is the other variable. 4 + 26 = 30, so m = 4."
+            },
+            {
+              "option": "56",
+              "text": "The 30 is k, not m. 4 + 26 = 30, so m = 4."
+            },
+            {
+              "option": "2",
+              "text": "The values of m need not go up by 1. 4 + 26 = 30, so m = 4."
+            }
+          ],
+          "right": "4. 4 + 26 = 30, so m = 4.",
+          "shuffle": true,
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "m",
+              "k"
+            ],
+            "rows": [
+              [
+                1,
+                "?",
+                7,
+                10
+              ],
+              [
+                27,
+                30,
+                33,
+                36
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei made this table for t = 6s + 2. One value of t is wrong. Which one?",
+          "answer": "48",
+          "wrong": [
+            {
+              "option": "38",
+              "text": "This one is right: 6 × 6 + 2 = 38. The right value is 50: 6 × 8 + 2 = 50."
+            },
+            {
+              "option": "44",
+              "text": "This one is right: 6 × 7 + 2 = 44. The right value is 50: 6 × 8 + 2 = 50."
+            },
+            {
+              "option": "62",
+              "text": "This one is right: 6 × 10 + 2 = 62. The right value is 50: 6 × 8 + 2 = 50."
+            }
+          ],
+          "right": "48. The right value is 50: 6 × 8 + 2 = 50.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "s",
+              "t"
+            ],
+            "rows": [
+              [
+                6,
+                7,
+                8,
+                10
+              ],
+              [
+                38,
+                44,
+                48,
+                62
+              ]
+            ],
+            "xy": true
+          }
+        }
+      ]
+    }
+  ]
+}

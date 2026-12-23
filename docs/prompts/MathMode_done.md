@@ -1701,7 +1701,116 @@
   every chapter at 11 screen sizes (every question of a quiz at 7). What was left, on the narrowest phones: a picture
   over the first long answer (320x568), long answers and pictures cut on a folded phone held sideways (653x280), and one
   long word or number wider than its button (320 and 280 wide). All repaired. The texts of the chapters did not change, and answers over 31 letters are fine now.
-- **Next:** nothing open for Grade 5. No grade comes after it in `data/math/course.json`.
+- **Grade 6 set up, and Grade 6 Topic 1 "Use Positive Rational Numbers" (M9, 22 Dec 2026), 27 chapters, 1.1.1 to 1.7.2**
+  (owner's list, 7 lessons; the "Also consider" items are chapters; none created). Set-up: `src/math/g6.ts` (`G6`),
+  `src/math/g6/shared.ts` (passes on the helpers of Grade 5's shared, Topic 4, 8 and 14 files; its own `C`, unit makers and division
+  helpers), `g6` in `CODE` of `src/math/course.ts`, Grade 6 in `data/math/course.json`, make-gk, `tools/math/dev/all.ts`, the
+  probe's big-number limit, `test/math-place.test.ts`, the Grade 6 count line in `test/math-quiz.test.ts`, and
+  `test/math-g6.test.ts` (`G6_TOPIC`, `G6_RUNS`, `RULES_LOG`; no repeats of Grades 5 and 4) with `checkT1` in `test/g6/check01.ts`:
+  it reads decimals, fractions, mixed numbers, expressions and pictures as exact fractions and works every answer out again. One
+  file, `src/math/g6/t01.ts`, 162 question kinds. It goes past Grade 5 Topics 4, 6, 8, 9 and 17 (Common Core 6.NS.A.1, 6.NS.B.2,
+  6.NS.B.3): decimals of different lengths added, subtracted and multiplied (three numbers, a missing number, which mistake was
+  made), whole numbers divided to a decimal, decimals divided by decimals (quotients rounded to hundredths, greater or less than
+  1), products of fractions and mixed numbers (powers, area models with four parts, estimates, between which two products),
+  reciprocals of fractions and mixed numbers, fractions divided by fractions on number lines, strips and by rule, mixed numbers divided, and
+  word problems with several steps and with fractions and decimals together. **Metric and US:** 1.1.3, 1.2.3, 1.3.3, 1.5.2, 1.5.4,
+  1.6.2 and 1.7.1. No new picture kind, so no screenshots. The new check found one question with two right answers (a product that is
+  exactly a whole number lies in two ranges); its numbers are now chosen without that case.
+  `test/math-play.test.ts`: a person of 11 or older is now offered Grade 6 (1.1.1 to 1.1.4), no longer Grade 5.
+- **Grade 6 Topic 2 "Integers and Rational Numbers" (M9, 22 Dec 2026), 23 chapters, 2.1.1 to 2.6.2** (owner's list, 6 lessons; the
+  "Also consider" items are chapters; none created). `src/math/g6/t02.ts`, 139 question kinds; `checkT2` in `test/g6/check02.ts`
+  works every answer out again from the text and the picture. It goes past Grade 5 Topic 17 (Common Core 6.NS.C.5 to C.8, 6.G.A.3):
+  integers and opposites on both kinds of number lines, negative fractions and decimals compared and ordered, number sets, absolute
+  values with inequalities and stories, all four quadrants, reflections, distances on maps with a scale, directions, and
+  quadrilaterals with their area and perimeter from the coordinates. **Metric and US:** 2.2.3, 2.3.3, 2.5.1 and 2.6.2. Pictures: the new
+  kind `nest` (whole numbers inside integers inside rational numbers); `iline` can cut a whole into parts (`den`); `quad4` can have
+  a scale (`sc`), a figure (`loop`), a line below (`note`) and words as names, and its names at the top and bottom edge now stand inside
+  the grid (Grade 5's too). Seen at 390x844, 360x640 and 844x390. Repaired on the way: map questions with 3 to 5 lines on a phone
+  held sideways (the scale now stands in the picture), place names over each other, and questions whose wrong answers were
+  only the next numbers (real slips added).
+- **Grade 6 Topic 3 "Numeric and Algebraic Expressions" (M9, 22 Dec 2026), 33 chapters, 3.1.1 to 3.7.4** (owner's list, 7 lessons; the
+  "Also consider" items are chapters; none created). `src/math/g6/t03.ts`, 198 question makers, most with two sentence forms;
+  `src/math/g6/expr.ts` keeps an expression as a text, works it out step by step as exact fractions, puts numbers in for letters,
+  and works it out again with a real mistake (from left to right, parentheses left out, base times exponent, exponent on the whole
+  product, each number squared), so the wrong answers and their corrections come from the mistakes. `checkT3` in
+  `test/g6/check03.ts` has its own reader of expressions and works every answer and every line of a correction out again. It goes
+  past Grade 5 Topic 13 (Common Core 6.EE.A.1 to A.4, 6.NS.B.4): powers of whole numbers, fractions and decimals, powers of
+  ten, unknown bases and exponents, prime factorization (factor trees, exponents), GCF and LCM with word problems, sums as products,
+  order of operations with powers, brackets, fractions and decimals, finding mistakes, words and stories as expressions, terms and
+  coefficients, evaluating, the distributive property both ways, properties, like terms, and equivalent expressions. **Metric and
+  US:** 3.2.5 and 3.5.3. Pictures: the new kinds `amod` (an area model with letters) and `xbar` (strips of boxes with letters and
+  numbers); the "?" of a factor `tree` is narrower. Seen at 390x844, 360x640 and 844x390. Repaired on the way: parentheses that also
+  moved an exponent (3.3.3), and questions whose wrong answers were only the next numbers (real slips added).
+- **Grade 6 Topic 4 "Represent and Solve Equations and Inequalities" (M9, 22 Dec 2026), 31 chapters, 4.1.1 to 4.10.5** (owner's
+  list, 10 lessons; the "Also consider" items are chapters; none created). `src/math/g6/t04.ts`, 186 question makers, most with two
+  sentence forms. An equation is kept as x, a and b with x (op) a = b, so its solution, its wrong answers and their corrections
+  come from the numbers; `src/math/g6/expr.ts` is used for the letters. `checkT4` in `test/g6/check04.ts` works every answer out
+  again: it solves each equation with its own solver, reads the stories with its own list, and reads the balance, bars, number lines,
+  tables and graphs. It goes past Grade 5 (Common Core 6.EE.B.5 to B.8 and 6.EE.C.9): solutions of equations, properties of equality,
+  one-step equations with whole numbers, decimals, fractions and mixed numbers, diagrams and stories, inequalities and their graphs
+  (open and closed circle, negative numbers), dependent and independent variables, and tables, equations and graphs of two variables.
+  **Metric and US:** 4.5.3, 4.9.3 and 4.10.5. Pictures: the new kinds `ray` (an inequality on a number line), `bal` (a balance with
+  a letter) and `ebar` (a whole above its parts, or two bars that are compared). Seen at 390x844, 360x640 and 844x390. Repaired on
+  the way: up to a quarter of the questions of some solving chapters had only numbers next to the answer as wrong answers (real
+  slips added on both sides), corrections that said the same sentence twice, and small labels in `ebar`.
+- **Grade 6 Topic 5 "Understand and Use Ratio and Rate" (M9, 23 Dec 2026), 22 chapters, 5.1.1 to 5.10.1** (owner's list, 10
+  lessons). `src/math/g6/t05.ts`, 132 question makers (6 for each chapter: 2 easy, 2 medium, 2 hard), most with two sentence forms.
+  `checkT5` in `test/g6/check05.ts` works every answer out again: each kind of question has its own reader, which tests every
+  option, and only the right one may pass; units are changed by its own table, and tables, boxes and graphs are read from the
+  picture. It goes past Grade 5 (Common Core 6.RP.A.1 to A.3): ratios and simplest form, tape diagrams, equivalent ratios with
+  decimals and fractions, ratio tables, comparing ratios, graphs through 0, unit rates, unit prices, average speed, machines that
+  work together, and units changed with ratios and proportions. **Metric and US:** Lessons 5.5, 5.6, 5.8 and 5.9, and 5.7.2. A
+  chapter named after one system practices the other system in its other version (as in Grade 5 Topic 12). 5.10.1 changes between
+  the two systems, so its questions show both. No new picture kind: `tdia`, `rtab` and `plane` are used, now also as answers;
+  `tdia` and `rtab` answers stand in one column on a phone (`src/ui/quiz.ts`), because the numbers were too small in two. Seen at
+  390x844, 360x640 and 844x390. Repaired on the way: corrections that went on with a rounded number (3.333 × 6 = 20), a chapter
+  that could hang (quarters of a yard in 5.9.1), "1 feet", picture questions of 3 lines, wrong answers that were only the
+  next numbers, and the right number standing too rarely last (`nu` now chooses how many mistakes are smaller).
+- **Grade 6 Topic 6 "Understand and Use Percent" (M9, 23 Dec 2026), 16 chapters, 6.1.1 to 6.6.3** (owner's list, 6 lessons; the
+  "Also consider" items are chapters; none created). `src/math/g6/t06.ts`, 99 question makers, most with two sentence forms;
+  numbers as answers come from `nu` of Topic 5 (now also with a percent sign). `checkT6` in `test/g6/check06.ts` works every
+  answer out again from the words and the picture, one reader for each kind of question, and every line of a correction, with
+  35% read as 0.35. It goes past Grade 5 Topic 17 (Common Core 6.RP.A.3c): percents from boxes, number lines and squares of 20 to
+  80 parts; the whole, the rest or another percent from one part of a strip; percents with a decimal or a fraction both ways;
+  percents greater than 100% and, in one question of 6.3.1, less than 1% (the lesson's title names them); estimates, and whether
+  they are too high; any percent of a number, which percent it is, the whole from a part; percents of percents; tax, tip,
+  mark-up, commission, sale prices, two discounts, original prices. **Metric and US:** none, the stories use money and counted
+  things only. No new picture kind: `fgrid`, `dgrid`, `fbar`, `fline`, `tdia` and `pstrip` are used. Seen at 390x844, 360x640 and
+  844x390. Repaired on the way: nine kinds that could repeat a Grade 5 question (now with numbers past its range), decimals of
+  eightieths that were rounded, estimates that did not go to the nearest ten, and picture questions of 3 lines.
+- **Grade 6 Topic 7 "Solve Area, Surface Area, and Volume Problems" (M9, 23 Dec 2026), 20 chapters, 7.1.1 to 7.8.3** (owner's
+  list, 8 lessons; the "Also consider" items 7.5.3 and 7.8.3 are chapters; none created). `src/math/g6/t07.ts`, 120 kinds of
+  questions (6 for each chapter), most with two sentence forms. `checkT7` in `test/g6/check07.ts` works every answer out again:
+  a figure is measured from its corners, and every length written at it must be the drawn one; nets are folded there (a cube is
+  rolled over its six squares); the words have one reader for each kind of question. It goes past Grade 5 (Common Core 6.G.A.1 to
+  A.4; Grade 5 has parallelograms and boxes with whole edges): parallelograms with two pairs of side and height, why the formulas
+  of triangles and trapezoids are true, kites, figures put together or with parts cut out, corners on the coordinate plane,
+  nets, faces, edges and vertices of prisms and pyramids, surface area also backward, volume with fractional edges, small cubes
+  with an edge of 1/2, 1/3 or 1/4, and scaled boxes. **Metric and US:** 7.1.2, 7.2.2, 7.2.3, 7.3.2, 7.3.3, 7.4.1, 7.4.3 and
+  Lessons 7.6 to 7.8; the others count squares, corners or faces. **Two new picture kinds** in `src/render/art-area.ts`: `afig` (a
+  figure or a net drawn to scale, with lengths, right angles, parts in two colors and a white cut-out) and `solid6` (prisms and
+  pyramids with hidden edges dashed, a triangular prism or a square pyramid with lengths); `prism` in `art-vol.ts` can now write
+  edges as fractions. Seen at 390x844, 360x640 and 844x390. Repaired on the way: picture questions of 3 lines, small triangles as
+  answers, labels wider than the triangle they stand in, and a rhombus whose two pairs of side and height were the same numbers.
+- **Grade 6 Topic 8 "Display, Describe, and Summarize Data" (M9, 23 Dec 2026), 18 chapters, 8.1.1 to 8.7.1** (owner's list, 7
+  lessons, none created). One file, `src/math/g6/t08.ts`; `test/g6/check08.ts` works every answer out again from the list, the
+  words or the picture, and checks every worked sum. Grade 5 Topic 10 reads and makes line plots and frequency tables, so Topic 8
+  goes on (Common Core 6.SP): statistical questions; dot plots with percents, ratios and mistakes to find; mean, median, mode and
+  range, also from a table, backward, and after one number changes; quartiles and box plots; groups, what a table or a histogram
+  cannot tell, joined groups; mean absolute deviation and interquartile range; which measures fit, outliers, shapes.
+  **Quartiles:** with an odd count of numbers the median belongs to neither half; the other custom's value is never offered as a
+  wrong answer. **Metric and US:** 8.2.1, 8.2.3, 8.3.2, 8.4.3, 8.5.1, 8.5.3 and 8.6.2 (centimeters, meters, kilograms / inches,
+  yards, pounds); the others use counts such as points or pages. New pictures in `src/render/art-stat.ts`: `dplot` (dot plot),
+  `bplot` (one or more box plots over one number line), `hist` (histogram); `sm` is the narrow, high form for pictures that are
+  answers. Seen at 390x844, 360x640 and 844x390. Repaired on the way: pictures as answers far too small, distances from a mean
+  that cannot exist, a "skewed" dot plot whose mean and median were equal, questions of 3 lines beside a picture.
+- **Grade 6 end-of-grade checks (owner, 23 Dec 2026: Topic 8 was the last one):** Grade 6 is complete (Topics 1-8, 190 chapters).
+  Unit tests on every chapter of every grade: 35 files, 250 tests passed, rules log empty. They ran in parts, 4 at a time, in
+  about 35 minutes: `MATH_ALL=1` for Kindergarten to Grade 4, one file each, and for the other files; Grade 5 by `G5_TOPIC` 1 to
+  17, Grade 6 by `G6_TOPIC` 1 to 7, and Topic 8 by its own long check just before. Browser checks: 35 of 35 passed, with no change.
+  Merged to main at the owner's request.
+- **Next:** Grade 7 Topic 1, in a new session (high effort; medium for the later Topics), from its card
+  `docs/prompts/MathMode_M9_G7.md`, which ends with the prompts to paste.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

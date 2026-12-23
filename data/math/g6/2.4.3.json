@@ -1,0 +1,181 @@
+{
+  "id": "g6-2.4.3",
+  "number": "2.4.3",
+  "name": "Reflections of points",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "A mirror on an axis",
+      "text": "When you reflect a point across an axis, its image is just as far behind the mirror. Across the x-axis, the point goes up or down to the other side: only the y-coordinate changes its sign. Across the y-axis it goes left or right: only the x-coordinate changes its sign. After both reflections, both signs have changed. A point on the mirror stays where it is. From a point to its image it is twice as far as to the mirror. A reflection across an axis never switches the two numbers."
+    },
+    {
+      "heading": "Example",
+      "text": "(100, −1/7) goes to (100, 1/7) across the x-axis."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which point is the mirror image of (−6.4, −12.1) across the x-axis?",
+          "answer": "(−6.4, 12.1)",
+          "wrong": [
+            {
+              "option": "(−6.4, −12.1)",
+              "text": "That is the point itself. Across the x-axis, only the y-coordinate changes its sign."
+            },
+            {
+              "option": "(6.4, −12.1)",
+              "text": "That is the image across the y-axis. Across the x-axis, only the y-coordinate changes its sign."
+            },
+            {
+              "option": "(−12.1, −6.4)",
+              "text": "A reflection across an axis does not switch the numbers. Across the x-axis, only the y-coordinate changes its sign."
+            }
+          ],
+          "right": "(−6.4, 12.1). Across the x-axis, only the y-coordinate changes its sign."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The x-axis is a mirror. Which point is the image of point A?",
+          "answer": "Point E",
+          "wrong": [
+            {
+              "option": "Point D",
+              "text": "That point is at (3, −1). A is at (−3, 1), and its image is at (−3, −1)."
+            },
+            {
+              "option": "Point B",
+              "text": "That point is at (1, −3). A is at (−3, 1), and its image is at (−3, −1)."
+            },
+            {
+              "option": "Point C",
+              "text": "That point is at (3, 1). A is at (−3, 1), and its image is at (−3, −1)."
+            }
+          ],
+          "right": "Point E. A is at (−3, 1), and its image is at (−3, −1).",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [
+              [
+                -3,
+                1,
+                "A"
+              ],
+              [
+                1,
+                -3,
+                "B"
+              ],
+              [
+                3,
+                1,
+                "C"
+              ],
+              [
+                3,
+                -1,
+                "D"
+              ],
+              [
+                -3,
+                -1,
+                "E"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What takes the point (11, −2/3) to (−2/3, 11)?",
+          "answer": "No reflection across an axis",
+          "wrong": [
+            {
+              "option": "A reflection across the y-axis",
+              "text": "That gives (−11, −2/3). The two numbers are switched, and a reflection across an axis never does that."
+            },
+            {
+              "option": "Reflections across both axes",
+              "text": "That gives (−11, 2/3). The two numbers are switched, and a reflection across an axis never does that."
+            },
+            {
+              "option": "A reflection across the x-axis",
+              "text": "That gives (11, 2/3). The two numbers are switched, and a reflection across an axis never does that."
+            }
+          ],
+          "right": "No reflection across an axis. The two numbers are switched, and a reflection across an axis never does that."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The point (−11 1/2, −3 1/2) is reflected across the y-axis and then across the x-axis. Where does it stop?",
+          "answer": "(11 1/2, 3 1/2)",
+          "wrong": [
+            {
+              "option": "(−11 1/2, 3 1/2)",
+              "text": "That is only the image across the x-axis. First (11 1/2, −3 1/2), and then (11 1/2, 3 1/2)."
+            },
+            {
+              "option": "(−11 1/2, −3 1/2)",
+              "text": "Two different mirrors do not bring it back. First (11 1/2, −3 1/2), and then (11 1/2, 3 1/2)."
+            },
+            {
+              "option": "(11 1/2, −3 1/2)",
+              "text": "That is only the image across the y-axis. First (11 1/2, −3 1/2), and then (11 1/2, 3 1/2)."
+            }
+          ],
+          "right": "(11 1/2, 3 1/2). First (11 1/2, −3 1/2), and then (11 1/2, 3 1/2)."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Reflect each point across the y-axis. Which one does not move?",
+          "answer": "(0, −9 1/4)",
+          "wrong": [
+            {
+              "option": "(−9 1/4, 0)",
+              "text": "It moves to (9 1/4, 0). It lies on the y-axis, on the mirror itself."
+            },
+            {
+              "option": "(−9 1/4, −9 1/4)",
+              "text": "It moves to (9 1/4, −9 1/4). It lies on the y-axis, on the mirror itself."
+            },
+            {
+              "option": "(9 1/4, −9 1/4)",
+              "text": "It moves to (−9 1/4, −9 1/4). It lies on the y-axis, on the mirror itself."
+            }
+          ],
+          "right": "(0, −9 1/4). It lies on the y-axis, on the mirror itself."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How far is (22.5, 1.5) from its mirror image across the y-axis, in units?",
+          "answer": "45",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "That is for a reflection across the x-axis. It is 22.5 to the y-axis and 22.5 behind it."
+            },
+            {
+              "option": "24",
+              "text": "Only one of the two coordinates matters. It is 22.5 to the y-axis and 22.5 behind it."
+            },
+            {
+              "option": "22.5",
+              "text": "That is only the distance to the y-axis. It is 22.5 to the y-axis and 22.5 behind it."
+            }
+          ],
+          "right": "45. It is 22.5 to the y-axis and 22.5 behind it."
+        }
+      ]
+    }
+  ]
+}

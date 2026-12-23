@@ -1,0 +1,181 @@
+{
+  "id": "g6-1.3.6",
+  "number": "1.3.6",
+  "name": "Multiply with mixed numbers using area models",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Four parts again",
+      "text": "Draw a rectangle as wide as the first mixed number and as tall as the second one. It has four parts. Blue is whole times whole. Orange is the first fraction times the other whole number. Yellow is the first whole number times the other fraction. Green is fraction times fraction. The product is the sum of all four. A small part is a fraction of one big square, never of all the squares together. If one part is missing, find its two sides and multiply them."
+    },
+    {
+      "heading": "Example",
+      "text": "For 1 1/11 times 1 1/13 the parts are 1, 1/11, 1/13 and 1/143."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each big square is 1 whole. The colored rectangle shows 2 1/5 × 1 2/3. What is the product? Give the answer in simplest form.",
+          "answer": "3 2/3",
+          "wrong": [
+            {
+              "option": "2 2/15",
+              "text": "That multiplies only the wholes together and the fractions together. 2 1/5 × 1 2/3 = 11/5 × 5/3 = 55/15 = 3 2/3."
+            },
+            {
+              "option": "2 1/3",
+              "text": "One part is missing: 2 × 2/3. 2 1/5 × 1 2/3 = 11/5 × 5/3 = 55/15 = 3 2/3."
+            },
+            {
+              "option": "3 7/15",
+              "text": "One part is missing: 1/5 × 1. 2 1/5 × 1 2/3 = 11/5 × 5/3 = 55/15 = 3 2/3."
+            }
+          ],
+          "right": "3 2/3. 2 1/5 × 1 2/3 = 11/5 × 5/3 = 55/15 = 3 2/3.",
+          "pic": {
+            "kind": "fgrid",
+            "a": 11,
+            "n": 5,
+            "b": 5,
+            "m": 3,
+            "mode": "parts"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The four parts together are 2 2/5 × 1 1/2, and each big square is 1 whole. What is the value of the orange part? Write the answer in simplest form.",
+          "answer": "2/5",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "That is the yellow part. It is 2/5 wide and 1 tall."
+            },
+            {
+              "option": "2",
+              "text": "That is the blue part. It is 2/5 wide and 1 tall."
+            },
+            {
+              "option": "1/5",
+              "text": "That is the green part. It is 2/5 wide and 1 tall."
+            }
+          ],
+          "right": "2/5. It is 2/5 wide and 1 tall.",
+          "pic": {
+            "kind": "fgrid",
+            "a": 12,
+            "n": 5,
+            "b": 3,
+            "m": 2,
+            "mode": "parts"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Each big square is 1 whole. How many small parts are colored, and what fraction of a whole is each?",
+          "answer": "33 parts of 1/8",
+          "wrong": [
+            {
+              "option": "33 parts of 1/48",
+              "text": "The fraction is a part of one big square, not of all of them. 3 columns × 11 rows = 33 parts, and one big square has 2 × 4 = 8."
+            },
+            {
+              "option": "48 parts of 1/8",
+              "text": "Those are all small parts, the white ones too. 3 columns × 11 rows = 33 parts, and one big square has 2 × 4 = 8."
+            },
+            {
+              "option": "25 parts of 1/8",
+              "text": "One big square is missing. 3 columns × 11 rows = 33 parts, and one big square has 2 × 4 = 8."
+            }
+          ],
+          "right": "33 parts of 1/8. 3 columns × 11 rows = 33 parts, and one big square has 2 × 4 = 8.",
+          "pic": {
+            "kind": "fgrid",
+            "a": 3,
+            "n": 2,
+            "b": 11,
+            "m": 4,
+            "mode": "parts"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "An area model for 4 2/3 × 2 4/5 has four parts. Three of them are 8, 1 1/3 and 8/15. What is the fourth part?",
+          "answer": "3 1/5",
+          "wrong": [
+            {
+              "option": "4 4/5",
+              "text": "The sides of a part are multiplied, not added. The missing part is 4 × 4/5 = 3 1/5."
+            },
+            {
+              "option": "13 1/15",
+              "text": "That is the whole product. The missing part is 4 × 4/5 = 3 1/5."
+            },
+            {
+              "option": "8/15",
+              "text": "That is another part. The missing part is 4 × 4/5 = 3 1/5."
+            }
+          ],
+          "right": "3 1/5. The missing part is 4 × 4/5 = 3 1/5."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Each big square is 1 whole. How much do the orange, the yellow and the green part of 2 1/2 × 1 1/3 make together? Write the answer in simplest form.",
+          "answer": "1 1/3",
+          "wrong": [
+            {
+              "option": "3 1/3",
+              "text": "That is the whole rectangle, with the blue part. 1/2 + 2/3 + 1/6 = 1 1/3."
+            },
+            {
+              "option": "1 1/6",
+              "text": "The green part is missing. 1/2 + 2/3 + 1/6 = 1 1/3."
+            },
+            {
+              "option": "2/3",
+              "text": "The yellow part is missing. 1/2 + 2/3 + 1/6 = 1 1/3."
+            }
+          ],
+          "right": "1 1/3. 1/2 + 2/3 + 1/6 = 1 1/3.",
+          "pic": {
+            "kind": "fgrid",
+            "a": 5,
+            "n": 2,
+            "b": 4,
+            "m": 3,
+            "mode": "parts"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which sum adds the four parts of an area model for 9 1/2 × 2 1/3?",
+          "answer": "18 + 1 + 3 + 1/6",
+          "wrong": [
+            {
+              "option": "18 + 4 1/2 + 2/3 + 1/6",
+              "text": "Each fraction is multiplied by the whole number of the other factor. 9 × 2, 1/2 × 2, 9 × 1/3 and 1/2 × 1/3."
+            },
+            {
+              "option": "18 + 1/6",
+              "text": "Two of the four parts are missing. 9 × 2, 1/2 × 2, 9 × 1/3 and 1/2 × 1/3."
+            },
+            {
+              "option": "18 + 1/2 + 1/3 + 1/6",
+              "text": "Each fraction is multiplied by the other whole number. 9 × 2, 1/2 × 2, 9 × 1/3 and 1/2 × 1/3."
+            }
+          ],
+          "right": "18 + 1 + 3 + 1/6. 9 × 2, 1/2 × 2, 9 × 1/3 and 1/2 × 1/3."
+        }
+      ]
+    }
+  ]
+}

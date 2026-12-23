@@ -1,0 +1,149 @@
+{
+  "id": "g6-3.4.1",
+  "number": "3.4.1",
+  "name": "Write variable expressions",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Letters for numbers",
+      "text": "A letter, or variable, stands for a number that can change. Write operations with it as you do with numbers. The sign × is left out: 100n means 100 times n. Read the words slowly. \"Less than\" and \"subtracted from\" turn the order around: 100 less than n is n − 100. A sum or a difference that is multiplied or divided as a whole stands in parentheses. \"The square of the sum\" squares everything, but \"the sum of the squares\" squares each number first. To go back from a result to the number at the start, undo the last step first. Numbers in a row grow by the same step."
+    },
+    {
+      "heading": "Example",
+      "text": "100 times the sum of z and 1: 100(z + 1)"
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Write \"y less than 6\" as an expression. Which is right?",
+          "answer": "6 − y",
+          "wrong": [
+            {
+              "option": "y − 6",
+              "text": "That is \"6 less than y\". \"Y less than 6\" is 6 − y."
+            },
+            {
+              "option": "y ÷ 6",
+              "text": "That is \"y divided by 6\". \"Y less than 6\" is 6 − y."
+            },
+            {
+              "option": "6 ÷ y",
+              "text": "That is \"6 divided by y\". \"Y less than 6\" is 6 − y."
+            }
+          ],
+          "right": "6 − y. \"Y less than 6\" is 6 − y."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Write \"the quotient of a and 11, increased by 14\" as an expression. Which is right?",
+          "answer": "a ÷ 11 + 14",
+          "wrong": [
+            {
+              "option": "a ÷ (11 + 14)",
+              "text": "Divide by 11 first, and then add 14. Multiply or divide first, and then add or subtract."
+            },
+            {
+              "option": "(a + 14) ÷ 11",
+              "text": "Only a is divided by 11. Multiply or divide first, and then add or subtract."
+            },
+            {
+              "option": "11 ÷ a + 14",
+              "text": "Here a is divided by 11, not the other way around. Multiply or divide first, and then add or subtract."
+            }
+          ],
+          "right": "a ÷ 11 + 14. Multiply or divide first, and then add or subtract."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Write \"7 times the difference of n and 10\" as an expression. Which is right?",
+          "answer": "7(n − 10)",
+          "wrong": [
+            {
+              "option": "7(n + 10)",
+              "text": "A difference means subtracting. The words name the sum or the difference first, so it stands in parentheses."
+            },
+            {
+              "option": "7(10 − n)",
+              "text": "The difference of n and 10 starts with n. The words name the sum or the difference first, so it stands in parentheses."
+            },
+            {
+              "option": "7n − 10",
+              "text": "The whole difference is multiplied by 7, so it needs parentheses. The words name the sum or the difference first, so it stands in parentheses."
+            }
+          ],
+          "right": "7(n − 10). The words name the sum or the difference first, so it stands in parentheses."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How do you say 4(p − 27) in words?",
+          "answer": "4 times the difference of p and 27",
+          "wrong": [
+            {
+              "option": "27 less than 4 times p",
+              "text": "That is 4p − 27. The parentheses show that the sum or the difference comes first."
+            },
+            {
+              "option": "the difference of p and 27, divided by 4",
+              "text": "That is (p − 27) ÷ 4. The parentheses show that the sum or the difference comes first."
+            },
+            {
+              "option": "4 times the sum of p and 27",
+              "text": "That is 4(p + 27). The parentheses show that the sum or the difference comes first."
+            }
+          ],
+          "right": "4 times the difference of p and 27. The parentheses show that the sum or the difference comes first."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which expression means \"10 times the cube of a\"?",
+          "answer": "10a³",
+          "wrong": [
+            {
+              "option": "30a",
+              "text": "A cube uses the letter as a factor 3 times; it is not times 3. Read which numbers belong together before the exponent is used."
+            },
+            {
+              "option": "10 + a³",
+              "text": "Times means multiplying. Read which numbers belong together before the exponent is used."
+            },
+            {
+              "option": "(10a)³",
+              "text": "Only a is cubed, not the 10. Read which numbers belong together before the exponent is used."
+            }
+          ],
+          "right": "10a³. Read which numbers belong together before the exponent is used."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao is thinking of the number x. It is 26 more than 7 times Ana's number. Which expression is Ana's number?",
+          "answer": "(x − 26) ÷ 7",
+          "wrong": [
+            {
+              "option": "7x + 26",
+              "text": "That goes from Ana's number to Tao's number. Go back: first undo the 26, and then divide by 7."
+            },
+            {
+              "option": "x ÷ 7 − 26",
+              "text": "Undo the last step first: the 26. Go back: first undo the 26, and then divide by 7."
+            },
+            {
+              "option": "(x + 26) ÷ 7",
+              "text": "Undo adding by subtracting. Go back: first undo the 26, and then divide by 7."
+            }
+          ],
+          "right": "(x − 26) ÷ 7. Go back: first undo the 26, and then divide by 7."
+        }
+      ]
+    }
+  ]
+}

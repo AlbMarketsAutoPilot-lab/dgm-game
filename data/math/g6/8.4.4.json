@@ -1,0 +1,246 @@
+{
+  "id": "g6-8.4.4",
+  "number": "8.4.4",
+  "name": "Create histograms",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Draw the bars",
+      "text": "To make a histogram, start with groups of the same size and their frequencies. Write the groups under the bars. Then choose steps for the scale on the left, so that the highest bar fits and the lowest one can still be read. Draw each bar as high as its frequency, and leave no gaps between groups that follow each other. The sum of all the heights is the count of the data. If you join two neighboring groups, their heights are added. Larger groups give fewer and higher bars."
+    },
+    {
+      "heading": "Example",
+      "text": "The groups 200–299 and 300–399 with heights of 30 and 50 become one group 200–399 with a height of 80."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Points in each game: 39, 35, 26, 24, 34, 22, 20, 37, 39, 28, 33. You draw a histogram. How high must the bar 35–39 be?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "Count again, and cross out each number you count. These numbers belong to it: 35, 37, 39, 39. So the bar has a height of 4."
+            },
+            {
+              "option": "39",
+              "text": "That is the greatest number of the group. Count the numbers. These numbers belong to it: 35, 37, 39, 39. So the bar has a height of 4."
+            },
+            {
+              "option": "5",
+              "text": "Count again, and cross out each number you count. These numbers belong to it: 35, 37, 39, 39. So the bar has a height of 4."
+            }
+          ],
+          "right": "4. These numbers belong to it: 35, 37, 39, 39. So the bar has a height of 4."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Data: 43, 51, 61, 38, 55, 43, 64. Find the histogram.",
+          "answer": "Bars of 1, 2, 2, and 2 from 30 to 69",
+          "wrong": [
+            {
+              "option": "Bars of 1, 1, 3, and 2 from 30 to 69",
+              "text": "One number belongs to the bar 40–49, not to 50–59. Count the numbers of each group: 1, 2, 2, and 2."
+            },
+            {
+              "option": "Bars of 2, 2, 2, and 1 from 30 to 69",
+              "text": "The bars stand in the wrong order. Count the numbers of each group: 1, 2, 2, and 2."
+            },
+            {
+              "option": "Bars of 1, 2, 3, and 2 from 30 to 69",
+              "text": "The bar 50–59 is one too high. Count the numbers of each group: 1, 2, 2, and 2."
+            }
+          ],
+          "right": "Bars of 1, 2, 2, and 2 from 30 to 69. Count the numbers of each group: 1, 2, 2, and 2.",
+          "optionPics": {
+            "Bars of 1, 2, 2, and 2 from 30 to 69": {
+              "kind": "hist",
+              "from": 30,
+              "w": 10,
+              "vals": [
+                1,
+                2,
+                2,
+                2
+              ],
+              "by": 1,
+              "sm": true
+            },
+            "Bars of 1, 1, 3, and 2 from 30 to 69": {
+              "kind": "hist",
+              "from": 30,
+              "w": 10,
+              "vals": [
+                1,
+                1,
+                3,
+                2
+              ],
+              "by": 1,
+              "sm": true
+            },
+            "Bars of 2, 2, 2, and 1 from 30 to 69": {
+              "kind": "hist",
+              "from": 30,
+              "w": 10,
+              "vals": [
+                2,
+                2,
+                2,
+                1
+              ],
+              "by": 1,
+              "sm": true
+            },
+            "Bars of 1, 2, 3, and 2 from 30 to 69": {
+              "kind": "hist",
+              "from": 30,
+              "w": 10,
+              "vals": [
+                1,
+                2,
+                3,
+                2
+              ],
+              "by": 1,
+              "sm": true
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "There are 25 chapters in all. How high is the missing bar?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "Read the heights of the bars again. The other bars are 1 + 5 + 4 + 12 = 22, and 25 − 22 = 3."
+            },
+            {
+              "option": "1",
+              "text": "Read the heights of the bars again. The other bars are 1 + 5 + 4 + 12 = 22, and 25 − 22 = 3."
+            },
+            {
+              "option": "5",
+              "text": "The bars do not have the same height. The other bars are 1 + 5 + 4 + 12 = 22, and 25 − 22 = 3."
+            }
+          ],
+          "right": "3. The other bars are 1 + 5 + 4 + 12 = 22, and 25 − 22 = 3.",
+          "pic": {
+            "kind": "hist",
+            "from": 0,
+            "w": 10,
+            "vals": [
+              3,
+              1,
+              5,
+              4,
+              12
+            ],
+            "by": 2,
+            "t": "Pages in a chapter",
+            "ask": 0
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The frequencies for a histogram are 10, 9, 2, and 12. There is room for 6 steps up from 0. Which steps are best?",
+          "answer": "Steps of 2",
+          "wrong": [
+            {
+              "option": "Steps of 1",
+              "text": "The scale ends at 6, too low for 12. 6 × 2 = 12, just enough for 12."
+            },
+            {
+              "option": "Steps of 20",
+              "text": "All the bars would be too low to read. 6 × 2 = 12, just enough for 12."
+            },
+            {
+              "option": "Steps of 50",
+              "text": "All the bars would be too low to read. 6 × 2 = 12, just enough for 12."
+            }
+          ],
+          "right": "Steps of 2. 6 × 2 = 12, just enough for 12."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "New groups are 10 wide. How high is the highest bar?",
+          "answer": "21",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "That is a bar of the old histogram. Add two neighbors: the new bars are 21, 8, and 13. The highest is 10–19: 11 + 10 = 21."
+            },
+            {
+              "option": "22",
+              "text": "Read the heights of the bars again. Add two neighbors: the new bars are 21, 8, and 13. The highest is 10–19: 11 + 10 = 21."
+            },
+            {
+              "option": "23",
+              "text": "That is 2 too much. Add two neighbors: the new bars are 21, 8, and 13. The highest is 10–19: 11 + 10 = 21."
+            }
+          ],
+          "right": "21. Add two neighbors: the new bars are 21, 8, and 13. The highest is 10–19: 11 + 10 = 21.",
+          "pic": {
+            "kind": "hist",
+            "from": 10,
+            "w": 5,
+            "vals": [
+              11,
+              10,
+              5,
+              3,
+              10,
+              3
+            ],
+            "by": 2,
+            "t": "Points in a game"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Data: 55, 61, 37, 65, 53, 54, 61, 45. Which bar is wrong?",
+          "answer": "50–59",
+          "wrong": [
+            {
+              "option": "60–69",
+              "text": "This bar is right: 61, 61, 65. The bar must have a height of 3, not 4: 53, 54, 55."
+            },
+            {
+              "option": "30–39",
+              "text": "This bar is right: 37. The bar must have a height of 3, not 4: 53, 54, 55."
+            },
+            {
+              "option": "40–49",
+              "text": "This bar is right: 45. The bar must have a height of 3, not 4: 53, 54, 55."
+            }
+          ],
+          "right": "50–59. The bar must have a height of 3, not 4: 53, 54, 55.",
+          "pic": {
+            "kind": "hist",
+            "from": 30,
+            "w": 10,
+            "vals": [
+              1,
+              1,
+              4,
+              3
+            ],
+            "by": 1,
+            "t": "Push-ups of a student"
+          }
+        }
+      ]
+    }
+  ]
+}

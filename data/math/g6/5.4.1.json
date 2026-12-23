@@ -1,0 +1,444 @@
+{
+  "id": "g6-5.4.1",
+  "number": "5.4.1",
+  "name": "Ratios and rates: complete a table and make a graph",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Every pair is a point",
+      "text": "Equivalent ratios can stand in a table, and every column of the table is a point of a graph. The first number tells how far to go across, the second how far up. All points of one ratio lie on a straight line that starts at 0. Look at the numbers on the axes: one space can stand for more than 1. To go past the end of the graph, read one point, and multiply both numbers. A steeper line has more up for the same number across."
+    },
+    {
+      "heading": "Example",
+      "text": "A line goes through 100 across and 300 up. For 700 across, both numbers are multiplied by 7, so it is 2,100 up."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "5 tickets cost $8. Which number is missing?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "20",
+              "text": "The columns do not go on by the same step. 8 × 6 = 48, so also 5 × 6 = 30."
+            },
+            {
+              "option": "25",
+              "text": "That is one time too few. 8 × 6 = 48, so also 5 × 6 = 30."
+            },
+            {
+              "option": "29",
+              "text": "That is 1 too little. 8 × 6 = 48, so also 5 × 6 = 30."
+            }
+          ],
+          "right": "30. 8 × 6 = 48, so also 5 × 6 = 30.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "Tickets",
+              "Dollars"
+            ],
+            "rows": [
+              [
+                10,
+                15,
+                "?",
+                40
+              ],
+              [
+                16,
+                24,
+                48,
+                64
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "This ratio is graphed, cans across. Which point fits?",
+          "answer": "(10, 25)",
+          "wrong": [
+            {
+              "option": "(10, 20)",
+              "text": "That is 5 too low. Every point fits 2:5: here both numbers are × 5."
+            },
+            {
+              "option": "(8, 17)",
+              "text": "That adds the same number to both. Every point fits 2:5: here both numbers are × 5."
+            },
+            {
+              "option": "(10, 30)",
+              "text": "That is 5 too high. Every point fits 2:5: here both numbers are × 5."
+            }
+          ],
+          "right": "(10, 25). Every point fits 2:5: here both numbers are × 5.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "Cans",
+              "Points"
+            ],
+            "rows": [
+              [
+                6,
+                8,
+                14
+              ],
+              [
+                15,
+                20,
+                35
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "5 tickets cost $6. Which graph shows it?",
+          "answer": "Line through (0, 0), (5, 6), (10, 12)",
+          "wrong": [
+            {
+              "option": "Line through (0, 0), (5, 3), (10, 6)",
+              "text": "It is not steep enough: check the point above 5. The line starts at 0 and goes through (5, 6)."
+            },
+            {
+              "option": "Line through (0, 0), (10, 6), (20, 12)",
+              "text": "Check the point above 5. The line starts at 0 and goes through (5, 6)."
+            },
+            {
+              "option": "Line through (0, 3), (5, 6), (10, 9)",
+              "text": "For 0 tickets there are 0 dollars, so the line starts at 0. The line starts at 0 and goes through (5, 6)."
+            }
+          ],
+          "right": "Line through (0, 0), (5, 6), (10, 12). The line starts at 0 and goes through (5, 6).",
+          "optionPics": {
+            "Line through (0, 0), (5, 6), (10, 12)": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sx": 5,
+              "sy": 3,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      5,
+                      6
+                    ],
+                    [
+                      10,
+                      12
+                    ],
+                    [
+                      15,
+                      18
+                    ]
+                  ]
+                }
+              ],
+              "xl": "Tickets",
+              "yl": "Dollars"
+            },
+            "Line through (0, 0), (5, 3), (10, 6)": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sx": 5,
+              "sy": 3,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      5,
+                      3
+                    ],
+                    [
+                      10,
+                      6
+                    ],
+                    [
+                      15,
+                      9
+                    ],
+                    [
+                      20,
+                      12
+                    ],
+                    [
+                      25,
+                      15
+                    ],
+                    [
+                      30,
+                      18
+                    ]
+                  ]
+                }
+              ],
+              "xl": "Tickets",
+              "yl": "Dollars"
+            },
+            "Line through (0, 0), (10, 6), (20, 12)": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sx": 5,
+              "sy": 3,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      10,
+                      6
+                    ],
+                    [
+                      20,
+                      12
+                    ],
+                    [
+                      30,
+                      18
+                    ]
+                  ]
+                }
+              ],
+              "xl": "Tickets",
+              "yl": "Dollars"
+            },
+            "Line through (0, 3), (5, 6), (10, 9)": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sx": 5,
+              "sy": 3,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      3
+                    ],
+                    [
+                      5,
+                      6
+                    ],
+                    [
+                      10,
+                      9
+                    ],
+                    [
+                      15,
+                      12
+                    ]
+                  ]
+                }
+              ],
+              "xl": "Tickets",
+              "yl": "Dollars"
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the ratio of boxes to pens, in simplest form?",
+          "answer": "1:2",
+          "wrong": [
+            {
+              "option": "2:3",
+              "text": "Read the numbers on the axes, do not only count spaces. The line goes through (6, 12): 6 boxes for 12 pens."
+            },
+            {
+              "option": "1:3",
+              "text": "The second number is the sum of both. The line goes through (6, 12): 6 boxes for 12 pens."
+            },
+            {
+              "option": "2:1",
+              "text": "The two numbers are in the wrong order. The line goes through (6, 12): 6 boxes for 12 pens."
+            }
+          ],
+          "right": "1:2. The line goes through (6, 12): 6 boxes for 12 pens.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sx": 3,
+            "sy": 4,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    6,
+                    12
+                  ],
+                  [
+                    12,
+                    24
+                  ]
+                ]
+              }
+            ],
+            "xl": "Boxes",
+            "yl": "Pens"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The line goes on. Find the pens for 16 boxes.",
+          "answer": "48",
+          "wrong": [
+            {
+              "option": "36",
+              "text": "That is one step too few. The line goes through (4, 12). 4 × 4 = 16, so also 12 × 4 = 48."
+            },
+            {
+              "option": "32",
+              "text": "That adds the same number to both. A ratio multiplies. The line goes through (4, 12). 4 × 4 = 16, so also 12 × 4 = 48."
+            },
+            {
+              "option": "16",
+              "text": "The two amounts are not equal. The line goes through (4, 12). 4 × 4 = 16, so also 12 × 4 = 48."
+            }
+          ],
+          "right": "48. The line goes through (4, 12). 4 × 4 = 16, so also 12 × 4 = 48.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sx": 2,
+            "sy": 4,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    4,
+                    12
+                  ],
+                  [
+                    8,
+                    24
+                  ]
+                ]
+              }
+            ],
+            "xl": "Boxes",
+            "yl": "Pens"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many more points does B have than A at 36 cans?",
+          "answer": "120",
+          "wrong": [
+            {
+              "option": "135",
+              "text": "That is too far up. A: 3:5, so 36 go with 60. B: 3:15, so 36 go with 180. 180 − 60 = 120."
+            },
+            {
+              "option": "180",
+              "text": "That is the amount of B. A: 3:5, so 36 go with 60. B: 3:15, so 36 go with 180. 180 − 60 = 120."
+            },
+            {
+              "option": "240",
+              "text": "That is twice the difference. A: 3:5, so 36 go with 60. B: 3:15, so 36 go with 180. 180 − 60 = 120."
+            }
+          ],
+          "right": "120. A: 3:5, so 36 go with 60. B: 3:15, so 36 go with 180. 180 − 60 = 120.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sx": 3,
+            "sy": 5,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    5
+                  ],
+                  [
+                    6,
+                    10
+                  ],
+                  [
+                    9,
+                    15
+                  ],
+                  [
+                    12,
+                    20
+                  ],
+                  [
+                    15,
+                    25
+                  ],
+                  [
+                    18,
+                    30
+                  ]
+                ],
+                "n": "A"
+              },
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    15
+                  ],
+                  [
+                    6,
+                    30
+                  ]
+                ],
+                "n": "B"
+              }
+            ],
+            "xl": "Cans",
+            "yl": "Points"
+          }
+        }
+      ]
+    }
+  ]
+}

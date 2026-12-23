@@ -1,0 +1,657 @@
+{
+  "id": "g6-7.6.2",
+  "number": "7.6.2",
+  "name": "Surface area of triangular prisms",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two triangles, three rectangles",
+      "text": "A triangular prism has 5 faces: two equal triangles and three rectangles. Each rectangle is as long as the prism, and as wide as one side of the triangle. So you can take all three at once: multiply the perimeter of the triangle by the length of the prism. For the two triangles together, multiply base by height: half and half make a whole. Then add. In a net you see all five faces side by side. In a story, check if all faces are needed: a tent may have no floor."
+    },
+    {
+      "heading": "Example",
+      "text": "A triangle with a perimeter of 100 units and a length of 700 units make 70,000 square units of rectangles."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many square centimeters is the surface area?",
+          "answer": "760",
+          "wrong": [
+            {
+              "option": "960",
+              "text": "That is the volume. Two triangles: 2 × 15 × 8 ÷ 2 = 120. Three rectangles: (15 + 8 + 17) × 16 = 40 × 16 = 640. 120 + 640 = 760."
+            },
+            {
+              "option": "840",
+              "text": "The three rectangles are not all equal. Two triangles: 2 × 15 × 8 ÷ 2 = 120. Three rectangles: (15 + 8 + 17) × 16 = 40 × 16 = 640. 120 + 640 = 760."
+            },
+            {
+              "option": "1,000",
+              "text": "That is one rectangle too many. Two triangles: 2 × 15 × 8 ÷ 2 = 120. Three rectangles: (15 + 8 + 17) × 16 = 40 × 16 = 640. 120 + 640 = 760."
+            }
+          ],
+          "right": "760. Two triangles: 2 × 15 × 8 ÷ 2 = 120. Three rectangles: (15 + 8 + 17) × 16 = 40 × 16 = 640. 120 + 640 = 760.",
+          "pic": {
+            "kind": "solid6",
+            "s": "wedge",
+            "b": 15,
+            "h": 8,
+            "k": 0,
+            "L": 16,
+            "lab": {
+              "b": "15 cm",
+              "h": "8 cm",
+              "r": "17 cm",
+              "L": "16 cm"
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many square meters is the surface area?",
+          "answer": "564",
+          "wrong": [
+            {
+              "option": "540",
+              "text": "The two triangles are missing. The third side of the triangle is 5, too. Two triangles: 2 × 8 × 3 ÷ 2 = 24. Three rectangles: (8 + 5 + 5) × 30 = 18 × 30 = 540. 24 + 540 = 564."
+            },
+            {
+              "option": "324",
+              "text": "One rectangle is missing. The third side of the triangle is 5, too. Two triangles: 2 × 8 × 3 ÷ 2 = 24. Three rectangles: (8 + 5 + 5) × 30 = 18 × 30 = 540. 24 + 540 = 564."
+            },
+            {
+              "option": "414",
+              "text": "One rectangle is missing. The third side of the triangle is 5, too. Two triangles: 2 × 8 × 3 ÷ 2 = 24. Three rectangles: (8 + 5 + 5) × 30 = 18 × 30 = 540. 24 + 540 = 564."
+            }
+          ],
+          "right": "564. The third side of the triangle is 5, too. Two triangles: 2 × 8 × 3 ÷ 2 = 24. Three rectangles: (8 + 5 + 5) × 30 = 18 × 30 = 540. 24 + 540 = 564.",
+          "pic": {
+            "kind": "solid6",
+            "s": "wedge",
+            "b": 8,
+            "h": 3,
+            "k": 4,
+            "L": 30,
+            "lab": {
+              "b": "8 m",
+              "h": "3 m",
+              "l": "5 m",
+              "L": "30 m"
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many square meters is the whole net?",
+          "answer": "256",
+          "wrong": [
+            {
+              "option": "160",
+              "text": "The two triangles are missing. Two triangles: 2 × 12 × 8 ÷ 2 = 96. Three rectangles: (12 + 10 + 10) × 5 = 32 × 5 = 160. 96 + 160 = 256."
+            },
+            {
+              "option": "306",
+              "text": "That is one rectangle too many. Two triangles: 2 × 12 × 8 ÷ 2 = 96. Three rectangles: (12 + 10 + 10) × 5 = 32 × 5 = 160. 96 + 160 = 256."
+            },
+            {
+              "option": "276",
+              "text": "The three rectangles are not all equal. Two triangles: 2 × 12 × 8 ÷ 2 = 96. Three rectangles: (12 + 10 + 10) × 5 = 32 × 5 = 160. 96 + 160 = 256."
+            }
+          ],
+          "right": "256. Two triangles: 2 × 12 × 8 ÷ 2 = 96. Three rectangles: (12 + 10 + 10) × 5 = 32 × 5 = 160. 96 + 160 = 256.",
+          "pic": {
+            "kind": "afig",
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    10,
+                    0
+                  ],
+                  [
+                    10,
+                    5
+                  ],
+                  [
+                    0,
+                    5
+                  ]
+                ],
+                0
+              ],
+              [
+                [
+                  [
+                    10,
+                    0
+                  ],
+                  [
+                    22,
+                    0
+                  ],
+                  [
+                    22,
+                    5
+                  ],
+                  [
+                    10,
+                    5
+                  ]
+                ],
+                0
+              ],
+              [
+                [
+                  [
+                    22,
+                    0
+                  ],
+                  [
+                    32,
+                    0
+                  ],
+                  [
+                    32,
+                    5
+                  ],
+                  [
+                    22,
+                    5
+                  ]
+                ],
+                0
+              ],
+              [
+                [
+                  [
+                    10,
+                    5
+                  ],
+                  [
+                    22,
+                    5
+                  ],
+                  [
+                    16,
+                    13
+                  ]
+                ],
+                1
+              ],
+              [
+                [
+                  [
+                    10,
+                    0
+                  ],
+                  [
+                    22,
+                    0
+                  ],
+                  [
+                    16,
+                    -8
+                  ]
+                ],
+                1
+              ]
+            ],
+            "net": true,
+            "dims": [
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  10,
+                  0
+                ],
+                "t": "10 m",
+                "at": "s"
+              },
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  0,
+                  5
+                ],
+                "t": "5 m",
+                "at": "w"
+              },
+              {
+                "a": [
+                  10,
+                  5
+                ],
+                "b": [
+                  22,
+                  5
+                ],
+                "t": "12 m",
+                "at": "s"
+              },
+              {
+                "a": [
+                  16,
+                  13
+                ],
+                "b": [
+                  16,
+                  5
+                ],
+                "t": "8 m",
+                "at": "e",
+                "dash": true
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A greenhouse roof stands on the ground 23 meters long. Its two ends are triangles with a base of 3 meters and a height of 2 meters, and the sloping sides are 2.5 meters wide. How many square meters is its surface with the floor?",
+          "answer": "190",
+          "wrong": [
+            {
+              "option": "193",
+              "text": "There are only two triangles. Triangles: 2 × 3 × 2 ÷ 2 = 6. Sloping sides: 2 × 2.5 × 23 = 115. Floor: 3 × 23 = 69. 6 + 115 + 69 = 190."
+            },
+            {
+              "option": "196",
+              "text": "Take half for the triangles. Triangles: 2 × 3 × 2 ÷ 2 = 6. Sloping sides: 2 × 2.5 × 23 = 115. Floor: 3 × 23 = 69. 6 + 115 + 69 = 190."
+            },
+            {
+              "option": "247.5",
+              "text": "There are only two sloping sides. Triangles: 2 × 3 × 2 ÷ 2 = 6. Sloping sides: 2 × 2.5 × 23 = 115. Floor: 3 × 23 = 69. 6 + 115 + 69 = 190."
+            }
+          ],
+          "right": "190. Triangles: 2 × 3 × 2 ÷ 2 = 6. Sloping sides: 2 × 2.5 × 23 = 115. Floor: 3 × 23 = 69. 6 + 115 + 69 = 190."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A triangular prism has a surface area of 300 square centimeters. Its bases are right triangles with sides of 4, 3, and 5 centimeters. How long is the prism, in centimeters?",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "23",
+              "text": "Check it with the surface area again. Both triangles together: 4 × 3 = 12. The rectangles: 300 − 12 = 288. The perimeter of the triangle is 4 + 3 + 5 = 12, and 288 ÷ 12 = 24."
+            },
+            {
+              "option": "26",
+              "text": "Check it with the surface area again. Both triangles together: 4 × 3 = 12. The rectangles: 300 − 12 = 288. The perimeter of the triangle is 4 + 3 + 5 = 12, and 288 ÷ 12 = 24."
+            },
+            {
+              "option": "96",
+              "text": "Divide by the perimeter of the triangle. Both triangles together: 4 × 3 = 12. The rectangles: 300 − 12 = 288. The perimeter of the triangle is 4 + 3 + 5 = 12, and 288 ÷ 12 = 24."
+            }
+          ],
+          "right": "24. Both triangles together: 4 × 3 = 12. The rectangles: 300 − 12 = 288. The perimeter of the triangle is 4 + 3 + 5 = 12, and 288 ÷ 12 = 24."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A straight cut makes two equal triangular prisms from a wooden block. The block is 27 centimeters long. Its front is 5 by 12 centimeters, and the diagonal of the front is 13 centimeters. By how many square centimeters does the surface grow in all?",
+          "answer": "702",
+          "wrong": [
+            {
+              "option": "60",
+              "text": "The triangles were there before the cut. The cut is a rectangle, 13 by 27: 13 × 27 = 351. It shows on both pieces: 2 × 351 = 702."
+            },
+            {
+              "option": "351",
+              "text": "Both pieces get a new face. The cut is a rectangle, 13 by 27: 13 × 27 = 351. It shows on both pieces: 2 × 351 = 702."
+            },
+            {
+              "option": "762",
+              "text": "The triangles were there before the cut. The cut is a rectangle, 13 by 27: 13 × 27 = 351. It shows on both pieces: 2 × 351 = 702."
+            }
+          ],
+          "right": "702. The cut is a rectangle, 13 by 27: 13 × 27 = 351. It shows on both pieces: 2 × 351 = 702."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Two triangles, three rectangles",
+        "text": "A triangular prism has 5 faces: two equal triangles and three rectangles. Each rectangle is as long as the prism, and as wide as one side of the triangle. So you can take all three at once: multiply the perimeter of the triangle by the length of the prism. For the two triangles together, multiply base by height: half and half make a whole. Then add. In a net you see all five faces side by side. In a story, check if all faces are needed: a tent may have no floor."
+      },
+      {
+        "heading": "Example",
+        "text": "A triangle with a perimeter of 100 units and a length of 700 units make 70,000 square units of rectangles."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "How many square inches is the surface area?",
+            "answer": "372",
+            "wrong": [
+              {
+                "option": "222",
+                "text": "One rectangle is missing. Two triangles: 2 × 4 × 3 ÷ 2 = 12. Three rectangles: (4 + 3 + 5) × 30 = 12 × 30 = 360. 12 + 360 = 372."
+              },
+              {
+                "option": "360",
+                "text": "The two triangles are missing. Two triangles: 2 × 4 × 3 ÷ 2 = 12. Three rectangles: (4 + 3 + 5) × 30 = 12 × 30 = 360. 12 + 360 = 372."
+              },
+              {
+                "option": "492",
+                "text": "That is one rectangle too many. Two triangles: 2 × 4 × 3 ÷ 2 = 12. Three rectangles: (4 + 3 + 5) × 30 = 12 × 30 = 360. 12 + 360 = 372."
+              }
+            ],
+            "right": "372. Two triangles: 2 × 4 × 3 ÷ 2 = 12. Three rectangles: (4 + 3 + 5) × 30 = 12 × 30 = 360. 12 + 360 = 372.",
+            "pic": {
+              "kind": "solid6",
+              "s": "wedge",
+              "b": 4,
+              "h": 3,
+              "k": 0,
+              "L": 30,
+              "lab": {
+                "b": "4 in.",
+                "h": "3 in.",
+                "r": "5 in.",
+                "L": "30 in."
+              }
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "What is the surface area, in square inches?",
+            "answer": "96",
+            "wrong": [
+              {
+                "option": "71",
+                "text": "One rectangle is missing. The third side of the triangle is 2.5, too. Two triangles: 2 × 4 × 1.5 ÷ 2 = 6. Three rectangles: (4 + 2.5 + 2.5) × 10 = 9 × 10 = 90. 6 + 90 = 96."
+              },
+              {
+                "option": "121",
+                "text": "That is one rectangle too many. The third side of the triangle is 2.5, too. Two triangles: 2 × 4 × 1.5 ÷ 2 = 6. Three rectangles: (4 + 2.5 + 2.5) × 10 = 9 × 10 = 90. 6 + 90 = 96."
+              },
+              {
+                "option": "126",
+                "text": "The three rectangles are not all equal. The third side of the triangle is 2.5, too. Two triangles: 2 × 4 × 1.5 ÷ 2 = 6. Three rectangles: (4 + 2.5 + 2.5) × 10 = 9 × 10 = 90. 6 + 90 = 96."
+              }
+            ],
+            "right": "96. The third side of the triangle is 2.5, too. Two triangles: 2 × 4 × 1.5 ÷ 2 = 6. Three rectangles: (4 + 2.5 + 2.5) × 10 = 9 × 10 = 90. 6 + 90 = 96.",
+            "pic": {
+              "kind": "solid6",
+              "s": "wedge",
+              "b": 4,
+              "h": 1.5,
+              "k": 2,
+              "L": 10,
+              "lab": {
+                "b": "4 in.",
+                "h": "1.5 in.",
+                "l": "2.5 in.",
+                "L": "10 in."
+              }
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Find the area of the whole net in square inches.",
+            "answer": "594",
+            "wrong": [
+              {
+                "option": "426",
+                "text": "One rectangle is missing. Two triangles: 2 × 24 × 9 ÷ 2 = 216. Three rectangles: (24 + 15 + 15) × 7 = 54 × 7 = 378. 216 + 378 = 594."
+              },
+              {
+                "option": "810",
+                "text": "Take half for the triangles. Two triangles: 2 × 24 × 9 ÷ 2 = 216. Three rectangles: (24 + 15 + 15) × 7 = 54 × 7 = 378. 216 + 378 = 594."
+              },
+              {
+                "option": "756",
+                "text": "That is the volume. Two triangles: 2 × 24 × 9 ÷ 2 = 216. Three rectangles: (24 + 15 + 15) × 7 = 54 × 7 = 378. 216 + 378 = 594."
+              }
+            ],
+            "right": "594. Two triangles: 2 × 24 × 9 ÷ 2 = 216. Three rectangles: (24 + 15 + 15) × 7 = 54 × 7 = 378. 216 + 378 = 594.",
+            "pic": {
+              "kind": "afig",
+              "polys": [
+                [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      15,
+                      0
+                    ],
+                    [
+                      15,
+                      7
+                    ],
+                    [
+                      0,
+                      7
+                    ]
+                  ],
+                  0
+                ],
+                [
+                  [
+                    [
+                      15,
+                      0
+                    ],
+                    [
+                      39,
+                      0
+                    ],
+                    [
+                      39,
+                      7
+                    ],
+                    [
+                      15,
+                      7
+                    ]
+                  ],
+                  0
+                ],
+                [
+                  [
+                    [
+                      39,
+                      0
+                    ],
+                    [
+                      54,
+                      0
+                    ],
+                    [
+                      54,
+                      7
+                    ],
+                    [
+                      39,
+                      7
+                    ]
+                  ],
+                  0
+                ],
+                [
+                  [
+                    [
+                      15,
+                      7
+                    ],
+                    [
+                      39,
+                      7
+                    ],
+                    [
+                      27,
+                      16
+                    ]
+                  ],
+                  1
+                ],
+                [
+                  [
+                    [
+                      15,
+                      0
+                    ],
+                    [
+                      39,
+                      0
+                    ],
+                    [
+                      27,
+                      -9
+                    ]
+                  ],
+                  1
+                ]
+              ],
+              "net": true,
+              "dims": [
+                {
+                  "a": [
+                    0,
+                    0
+                  ],
+                  "b": [
+                    15,
+                    0
+                  ],
+                  "t": "15 in.",
+                  "at": "s"
+                },
+                {
+                  "a": [
+                    0,
+                    0
+                  ],
+                  "b": [
+                    0,
+                    7
+                  ],
+                  "t": "7 in.",
+                  "at": "w"
+                },
+                {
+                  "a": [
+                    15,
+                    7
+                  ],
+                  "b": [
+                    39,
+                    7
+                  ],
+                  "t": "24 in.",
+                  "at": "s"
+                },
+                {
+                  "a": [
+                    27,
+                    16
+                  ],
+                  "b": [
+                    27,
+                    7
+                  ],
+                  "t": "9 in.",
+                  "at": "e",
+                  "dash": true
+                }
+              ]
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A tent is a triangular prism. The front and the back are triangles, 6 feet wide and 4 feet high. The two roof sides are each 5 by 17 feet. How many square feet of cloth are needed with a floor?",
+            "answer": "296",
+            "wrong": [
+              {
+                "option": "194",
+                "text": "The floor is missing. Triangles: 2 × 6 × 4 ÷ 2 = 24. Sloping sides: 2 × 5 × 17 = 170. Floor: 6 × 17 = 102. 24 + 170 + 102 = 296."
+              },
+              {
+                "option": "211",
+                "text": "There are two sloping sides. Triangles: 2 × 6 × 4 ÷ 2 = 24. Sloping sides: 2 × 5 × 17 = 170. Floor: 6 × 17 = 102. 24 + 170 + 102 = 296."
+              },
+              {
+                "option": "284",
+                "text": "There are two triangles. Triangles: 2 × 6 × 4 ÷ 2 = 24. Sloping sides: 2 × 5 × 17 = 170. Floor: 6 × 17 = 102. 24 + 170 + 102 = 296."
+              }
+            ],
+            "right": "296. Triangles: 2 × 6 × 4 ÷ 2 = 24. Sloping sides: 2 × 5 × 17 = 170. Floor: 6 × 17 = 102. 24 + 170 + 102 = 296."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A triangular prism has a surface area of 760 square feet. Its bases are right triangles with sides of 8, 15, and 17 feet. How long is the prism, in feet?",
+            "answer": "16",
+            "wrong": [
+              {
+                "option": "14",
+                "text": "Check it with the surface area again. Both triangles together: 8 × 15 = 120. The rectangles: 760 − 120 = 640. The perimeter of the triangle is 8 + 15 + 17 = 40, and 640 ÷ 40 = 16."
+              },
+              {
+                "option": "15",
+                "text": "Check it with the surface area again. Both triangles together: 8 × 15 = 120. The rectangles: 760 − 120 = 640. The perimeter of the triangle is 8 + 15 + 17 = 40, and 640 ÷ 40 = 16."
+              },
+              {
+                "option": "13",
+                "text": "Take half for each triangle. Both triangles together: 8 × 15 = 120. The rectangles: 760 − 120 = 640. The perimeter of the triangle is 8 + 15 + 17 = 40, and 640 ÷ 40 = 16."
+              }
+            ],
+            "right": "16. Both triangles together: 8 × 15 = 120. The rectangles: 760 − 120 = 640. The perimeter of the triangle is 8 + 15 + 17 = 40, and 640 ÷ 40 = 16."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A straight cut makes two equal triangular prisms from a wooden block. The block is 11 feet long. Its front is 16 by 12 feet, and the diagonal of the front is 20 feet. By how many square feet does the surface grow in all?",
+            "answer": "440",
+            "wrong": [
+              {
+                "option": "176",
+                "text": "The new face is as wide as the diagonal. The cut is a rectangle, 20 by 11: 20 × 11 = 220. It shows on both pieces: 2 × 220 = 440."
+              },
+              {
+                "option": "880",
+                "text": "There are only two new faces. The cut is a rectangle, 20 by 11: 20 × 11 = 220. It shows on both pieces: 2 × 220 = 440."
+              },
+              {
+                "option": "462",
+                "text": "Check the multiplication again. The cut is a rectangle, 20 by 11: 20 × 11 = 220. It shows on both pieces: 2 × 220 = 440."
+              }
+            ],
+            "right": "440. The cut is a rectangle, 20 by 11: 20 × 11 = 220. It shows on both pieces: 2 × 220 = 440."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "id": "g6-6.3.1",
+  "number": "6.3.1",
+  "name": "Convert between percents, fractions, and decimals: percents greater than 100%",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "More than all, less than one",
+      "text": "100% is 1 whole. So 200% is 2 wholes, and every number greater than 1 is more than 100%. Change the wholes and the part past them separately: the wholes become hundreds of percents. A percent can also be less than 1%. Then it is less than 1/100, and its decimal has two zeros after the point. If something grows by a percent, this comes on top of the first 100%. If it is a percent of the old amount, the old amount is already in it."
+    },
+    {
+      "heading": "Example",
+      "text": "1,000% is 10 wholes, and 0.1% is 1/1,000."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which decimal is equal to 730%?",
+          "answer": "7.3",
+          "wrong": [
+            {
+              "option": "0.73",
+              "text": "The point moves two places, not three. Percent means out of 100: 730 ÷ 100 = 7.3."
+            },
+            {
+              "option": "0.3",
+              "text": "The 700% is 7 wholes. Percent means out of 100: 730 ÷ 100 = 7.3."
+            },
+            {
+              "option": "7.03",
+              "text": "Look at the tenths and hundredths again. Percent means out of 100: 730 ÷ 100 = 7.3."
+            }
+          ],
+          "right": "7.3. Percent means out of 100: 730 ÷ 100 = 7.3."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Write 8 17/25 as a percent.",
+          "answer": "868%",
+          "wrong": [
+            {
+              "option": "817%",
+              "text": "17/25 is 68%, not 17%. 8 = 800% and 17/25 = 68%, so together it is 868%."
+            },
+            {
+              "option": "148%",
+              "text": "The 8 is 800%, not 80%. 8 = 800% and 17/25 = 68%, so together it is 868%."
+            },
+            {
+              "option": "832%",
+              "text": "17/25 is 68%. 8 = 800% and 17/25 = 68%, so together it is 868%."
+            }
+          ],
+          "right": "868%. 8 = 800% and 17/25 = 68%, so together it is 868%."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which mixed number is equal to 507.5%?",
+          "answer": "5 3/40",
+          "wrong": [
+            {
+              "option": "5 3/400",
+              "text": "7.5% means out of 100. 500% = 5, and 7.5% = 3/40."
+            },
+            {
+              "option": "5 1/8",
+              "text": "7.5% is 3/40. 500% = 5, and 7.5% = 3/40."
+            },
+            {
+              "option": "6 3/40",
+              "text": "500% is 5, not 6. 500% = 5, and 7.5% = 3/40."
+            }
+          ],
+          "right": "5 3/40. 500% = 5, and 7.5% = 3/40."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Write 1/125 as a percent.",
+          "answer": "0.8%",
+          "wrong": [
+            {
+              "option": "8%",
+              "text": "8% is 8/100. 1/125 = 0.008, and 0.008 × 100% = 0.8%."
+            },
+            {
+              "option": "0.08%",
+              "text": "Multiply the decimal by 100, not by 10. 1/125 = 0.008, and 0.008 × 100% = 0.8%."
+            },
+            {
+              "option": "80%",
+              "text": "80% is 8/10. 1/125 = 0.008, and 0.008 × 100% = 0.8%."
+            }
+          ],
+          "right": "0.8%. 1/125 = 0.008, and 0.008 × 100% = 0.8%."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which percent is equal to 7/6?",
+          "answer": "116 2/3%",
+          "wrong": [
+            {
+              "option": "70%",
+              "text": "That is 7/10, not 7/6. 7/6 = 1 1/6. The 1 is 100%, and 1/6 is 16 2/3%."
+            },
+            {
+              "option": "16 2/3%",
+              "text": "7/6 is more than 1, so it is more than 100%. 7/6 = 1 1/6. The 1 is 100%, and 1/6 is 16 2/3%."
+            },
+            {
+              "option": "116%",
+              "text": "That leaves out the last part of a percent. 7/6 = 1 1/6. The 1 is 100%, and 1/6 is 16 2/3%."
+            }
+          ],
+          "right": "116 2/3%. 7/6 = 1 1/6. The 1 is 100%, and 1/6 is 16 2/3%."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A video had 540 views on Monday and 2,025 views on Tuesday. What percent of Monday's views did it have on Tuesday?",
+          "answer": "375%",
+          "wrong": [
+            {
+              "option": "275%",
+              "text": "That is only how much more it is. 2,025 ÷ 540 = 3.75, and 3.75 = 375%."
+            },
+            {
+              "option": "365%",
+              "text": "Check the tens. 2,025 ÷ 540 = 3.75, and 3.75 = 375%."
+            },
+            {
+              "option": "355%",
+              "text": "That is 20% too little. 2,025 ÷ 540 = 3.75, and 3.75 = 375%."
+            }
+          ],
+          "right": "375%. 2,025 ÷ 540 = 3.75, and 3.75 = 375%."
+        }
+      ]
+    }
+  ]
+}

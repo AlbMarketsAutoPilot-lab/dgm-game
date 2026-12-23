@@ -1,0 +1,297 @@
+{
+  "id": "g6-1.6.2",
+  "number": "1.6.2",
+  "name": "Divide fractions and mixed numbers: word problems",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Full pieces and the rest",
+      "text": "Write mixed numbers as fractions greater than 1 before you divide. If the question asks for full pieces, take only the whole number of the quotient, even if a large part of a piece is left. If it asks for the length of the rest, multiply the full pieces by the length of one, and subtract. The fraction in the quotient is a part of a piece, not a part of a unit. For a speed, divide the way by the time. If you know the time for one unit, you can find it for any way."
+    },
+    {
+      "heading": "Example",
+      "text": "23 1/11 divided by 11 is 2 pieces and 1 1/11 left over."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A roll of wire is 41 1/6 meters long. Each lamp needs 3 1/6 meters. For how many lamps is the wire enough?",
+          "answer": "13",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "That is 1 too little. 41 1/6 ÷ 3 1/6 = 247/6 × 6/19 = 1,482/114 = 13."
+            },
+            {
+              "option": "14",
+              "text": "The fractions were left out. 41 1/6 ÷ 3 1/6 = 247/6 × 6/19 = 1,482/114 = 13."
+            },
+            {
+              "option": "38",
+              "text": "Divide the lengths; do not subtract. 41 1/6 ÷ 3 1/6 = 247/6 × 6/19 = 1,482/114 = 13."
+            }
+          ],
+          "right": "13. 41 1/6 ÷ 3 1/6 = 247/6 × 6/19 = 1,482/114 = 13.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A ferry covers 11 2/3 kilometers in 1 1/4 hours. What is its speed in kilometers per hour?",
+          "answer": "9 1/3",
+          "wrong": [
+            {
+              "option": "58 1/3",
+              "text": "That turns only the fraction part of 1 1/4 around. 11 2/3 ÷ 1 1/4 = 35/3 × 4/5 = 140/15 = 9 1/3."
+            },
+            {
+              "option": "13 2/3",
+              "text": "That divides the whole numbers and the fractions apart from each other. 11 2/3 ÷ 1 1/4 = 35/3 × 4/5 = 140/15 = 9 1/3."
+            },
+            {
+              "option": "8/15",
+              "text": "The whole number 11 was left out. 11 2/3 ÷ 1 1/4 = 35/3 × 4/5 = 140/15 = 9 1/3."
+            }
+          ],
+          "right": "9 1/3. 11 2/3 ÷ 1 1/4 = 35/3 × 4/5 = 140/15 = 9 1/3."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A rectangular stage has an area of 20 5/12 square meters and is 2 1/2 meters deep. How many meters wide is it?",
+          "answer": "8 1/6",
+          "wrong": [
+            {
+              "option": "17 11/12",
+              "text": "Divide the area by the side; do not subtract. 20 5/12 ÷ 2 1/2 = 245/12 × 2/5 = 490/60 = 8 1/6."
+            },
+            {
+              "option": "81 2/3",
+              "text": "That turns only the fraction part of 2 1/2 around. 20 5/12 ÷ 2 1/2 = 245/12 × 2/5 = 490/60 = 8 1/6."
+            },
+            {
+              "option": "10 5/6",
+              "text": "That divides the whole numbers and the fractions apart from each other. 20 5/12 ÷ 2 1/2 = 245/12 × 2/5 = 490/60 = 8 1/6."
+            }
+          ],
+          "right": "8 1/6. 20 5/12 ÷ 2 1/2 = 245/12 × 2/5 = 490/60 = 8 1/6."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A tank with 16 7/8 liters of juice fills jugs of 1 2/3 liters. How many jugs become full?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "That is 1 too little. 16 7/8 ÷ 1 2/3 = 10 1/8, so 10 are full."
+            },
+            {
+              "option": "8",
+              "text": "That is 2 too little. 16 7/8 ÷ 1 2/3 = 10 1/8, so 10 are full."
+            },
+            {
+              "option": "7",
+              "text": "That is 3 too little. 16 7/8 ÷ 1 2/3 = 10 1/8, so 10 are full."
+            }
+          ],
+          "right": "10. 16 7/8 ÷ 1 2/3 = 10 1/8, so 10 are full.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A tailor has 12 1/2 meters of silk and cuts as many scarves of 1 1/5 meters as possible. How long is the rest, in meters?",
+          "answer": "1/2",
+          "wrong": [
+            {
+              "option": "5/12",
+              "text": "That is a fraction of one piece, not of a meter. 12 1/2 ÷ 1 1/5 = 10 5/12: 10 pieces, 12 in all. The rest is 1/2."
+            },
+            {
+              "option": "10",
+              "text": "That is the number of pieces. 12 1/2 ÷ 1 1/5 = 10 5/12: 10 pieces, 12 in all. The rest is 1/2."
+            },
+            {
+              "option": "7/10",
+              "text": "That is what is missing for one more piece. 12 1/2 ÷ 1 1/5 = 10 5/12: 10 pieces, 12 in all. The rest is 1/2."
+            }
+          ],
+          "right": "1/2. 12 1/2 ÷ 1 1/5 = 10 5/12: 10 pieces, 12 in all. The rest is 1/2."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei runs 2 4/5 kilometers in 19 3/5 minutes. How many minutes do 8 1/5 kilometers take at the same speed?",
+          "answer": "57 2/5",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "That is the time for one kilometer. For one: 19 3/5 ÷ 2 4/5 = 7 minutes. Then 7 × 8 1/5 = 57 2/5."
+            },
+            {
+              "option": "160 18/25",
+              "text": "19 3/5 minutes are for 2 4/5 kilometers, not for one. For one: 19 3/5 ÷ 2 4/5 = 7 minutes. Then 7 × 8 1/5 = 57 2/5."
+            },
+            {
+              "option": "1 6/35",
+              "text": "Divide the minutes by the kilometers, not the other way around. For one: 19 3/5 ÷ 2 4/5 = 7 minutes. Then 7 × 8 1/5 = 57 2/5."
+            }
+          ],
+          "right": "57 2/5. For one: 19 3/5 ÷ 2 4/5 = 7 minutes. Then 7 × 8 1/5 = 57 2/5."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Full pieces and the rest",
+        "text": "Write mixed numbers as fractions greater than 1 before you divide. If the question asks for full pieces, take only the whole number of the quotient, even if a large part of a piece is left. If it asks for the length of the rest, multiply the full pieces by the length of one, and subtract. The fraction in the quotient is a part of a piece, not a part of a unit. For a speed, divide the way by the time. If you know the time for one unit, you can find it for any way."
+      },
+      {
+        "heading": "Example",
+        "text": "23 1/11 divided by 11 is 2 pieces and 1 1/11 left over."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "One curtain takes 3 1/4 yards of cloth. How many curtains can be made from 19 1/2 yards?",
+            "answer": "6",
+            "wrong": [
+              {
+                "option": "5",
+                "text": "That is 1 too little. 19 1/2 ÷ 3 1/4 = 39/2 × 4/13 = 156/26 = 6."
+              },
+              {
+                "option": "4",
+                "text": "That is 2 too little. 19 1/2 ÷ 3 1/4 = 39/2 × 4/13 = 156/26 = 6."
+              },
+              {
+                "option": "3",
+                "text": "That is 3 too little. 19 1/2 ÷ 3 1/4 = 39/2 × 4/13 = 156/26 = 6."
+              }
+            ],
+            "right": "6. 19 1/2 ÷ 3 1/4 = 39/2 × 4/13 = 156/26 = 6.",
+            "shuffle": true
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A ferry covers 14 3/8 miles in 2 1/2 hours. What is its speed in miles per hour?",
+            "answer": "5 3/4",
+            "wrong": [
+              {
+                "option": "57 1/2",
+                "text": "That turns only the fraction part of 2 1/2 around. 14 3/8 ÷ 2 1/2 = 115/8 × 2/5 = 230/40 = 5 3/4."
+              },
+              {
+                "option": "7 3/4",
+                "text": "That divides the whole numbers and the fractions apart from each other. 14 3/8 ÷ 2 1/2 = 115/8 × 2/5 = 230/40 = 5 3/4."
+              },
+              {
+                "option": "3/20",
+                "text": "The whole number 14 was left out. 14 3/8 ÷ 2 1/2 = 115/8 × 2/5 = 230/40 = 5 3/4."
+              }
+            ],
+            "right": "5 3/4. 14 3/8 ÷ 2 1/2 = 115/8 × 2/5 = 230/40 = 5 3/4."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A rectangular stage has an area of 43 5/16 square yards and is 4 1/2 yards deep. How many yards wide is it?",
+            "answer": "9 5/8",
+            "wrong": [
+              {
+                "option": "38 13/16",
+                "text": "Divide the area by the side; do not subtract. 43 5/16 ÷ 4 1/2 = 693/16 × 2/9 = 1,386/144 = 9 5/8."
+              },
+              {
+                "option": "259 7/8",
+                "text": "That turns only the fraction part of 4 1/2 around. 43 5/16 ÷ 4 1/2 = 693/16 × 2/9 = 1,386/144 = 9 5/8."
+              },
+              {
+                "option": "11 3/8",
+                "text": "That divides the whole numbers and the fractions apart from each other. 43 5/16 ÷ 4 1/2 = 693/16 × 2/9 = 1,386/144 = 9 5/8."
+              }
+            ],
+            "right": "9 5/8. 43 5/16 ÷ 4 1/2 = 693/16 × 2/9 = 1,386/144 = 9 5/8."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Ana has 11 1/4 pounds of potatoes. A pot of soup needs 1 3/4 pounds. How many full pots can Ana cook?",
+            "answer": "6",
+            "wrong": [
+              {
+                "option": "5",
+                "text": "That is 1 too little. 11 1/4 ÷ 1 3/4 = 6 3/7, so 6 are full."
+              },
+              {
+                "option": "4",
+                "text": "That is 2 too little. 11 1/4 ÷ 1 3/4 = 6 3/7, so 6 are full."
+              },
+              {
+                "option": "3",
+                "text": "That is 3 too little. 11 1/4 ÷ 1 3/4 = 6 3/7, so 6 are full."
+              }
+            ],
+            "right": "6. 11 1/4 ÷ 1 3/4 = 6 3/7, so 6 are full.",
+            "shuffle": true
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Tao cuts as many pieces of 1 1/3 yards as possible from a pipe of 9 1/5 yards. How many yards of the pipe are left?",
+            "answer": "1 1/5",
+            "wrong": [
+              {
+                "option": "9/10",
+                "text": "That is a fraction of one piece, not of a yard. 9 1/5 ÷ 1 1/3 = 6 9/10: 6 pieces, 8 in all. The rest is 1 1/5."
+              },
+              {
+                "option": "6",
+                "text": "That is the number of pieces. 9 1/5 ÷ 1 1/3 = 6 9/10: 6 pieces, 8 in all. The rest is 1 1/5."
+              },
+              {
+                "option": "2/15",
+                "text": "That is what is missing for one more piece. 9 1/5 ÷ 1 1/3 = 6 9/10: 6 pieces, 8 in all. The rest is 1 1/5."
+              }
+            ],
+            "right": "1 1/5. 9 1/5 ÷ 1 1/3 = 6 9/10: 6 pieces, 8 in all. The rest is 1 1/5."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A drone flies 3 1/2 miles in 30 1/3 minutes. How many minutes does it need for 9 1/2 miles?",
+            "answer": "82 1/3",
+            "wrong": [
+              {
+                "option": "8 2/3",
+                "text": "That is the time for one mile. For one: 30 1/3 ÷ 3 1/2 = 8 2/3 minutes. Then 8 2/3 × 9 1/2 = 82 1/3."
+              },
+              {
+                "option": "288 1/6",
+                "text": "30 1/3 minutes are for 3 1/2 miles, not for one. For one: 30 1/3 ÷ 3 1/2 = 8 2/3 minutes. Then 8 2/3 × 9 1/2 = 82 1/3."
+              },
+              {
+                "option": "1 5/52",
+                "text": "Divide the minutes by the miles, not the other way around. For one: 30 1/3 ÷ 3 1/2 = 8 2/3 minutes. Then 8 2/3 × 9 1/2 = 82 1/3."
+              }
+            ],
+            "right": "82 1/3. For one: 30 1/3 ÷ 3 1/2 = 8 2/3 minutes. Then 8 2/3 × 9 1/2 = 82 1/3."
+          }
+        ]
+      }
+    ]
+  }
+}

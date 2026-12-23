@@ -1,0 +1,149 @@
+{
+  "id": "g6-4.9.4",
+  "number": "4.9.4",
+  "name": "Write a two-variable equation",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "From words to y =",
+      "text": "First decide which quantity depends on the other. The dependent variable stands alone on one side. Then think of one example: what do you do with the number to get the result? Do the same with the letter. An amount for each one is multiplied by the letter. An amount that is there once is added. If something is used up, start with the full amount and subtract. If something is shared equally, divide. “300 less than 20 times x” is 20x − 300: the 300 comes last, although you read it first."
+    },
+    {
+      "heading": "Example",
+      "text": "A tour costs $900 once and $200 for each person: c = 200p + 900."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A soccer club gets 5 points for every win. Let w be the number of wins and p the number of points. Which equation is right?",
+          "answer": "p = 5w",
+          "wrong": [
+            {
+              "option": "p = w + 8",
+              "text": "For w = 5 it gives p = 13, not 25. For example, w = 2 gives 5 × 2 = 10."
+            },
+            {
+              "option": "w = 5p",
+              "text": "The two variables are switched: p depends on w. For example, w = 2 gives 5 × 2 = 10."
+            },
+            {
+              "option": "p = w/5",
+              "text": "For w = 2 it gives p = 0.4, not 10. For example, w = 2 gives 5 × 2 = 10."
+            }
+          ],
+          "right": "p = 5w. For example, w = 2 gives 5 × 2 = 10."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "With a coupon, every pair of shoes costs $23 less. Let p be the old price and n the new price. Which equation gives n for every p?",
+          "answer": "n = p − 23",
+          "wrong": [
+            {
+              "option": "n = 1 − 23p",
+              "text": "For p = 25 it gives n = −574, not 2. For example, p = 25 gives 25 − 23 = 2."
+            },
+            {
+              "option": "n = p + 23",
+              "text": "For p = 25 it gives n = 48, not 2. For example, p = 25 gives 25 − 23 = 2."
+            },
+            {
+              "option": "n = p",
+              "text": "For p = 25 it gives n = 25, not 2. For example, p = 25 gives 25 − 23 = 2."
+            }
+          ],
+          "right": "n = p − 23. For example, p = 25 gives 25 − 23 = 2."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "11 friends share every bill equally. Let b be the bill and p the part of each friend. Which equation is right?",
+          "answer": "p = b/11",
+          "wrong": [
+            {
+              "option": "p = b − 20",
+              "text": "For b = 55 it gives p = 35, not 5. For example, b = 22 gives 22 ÷ 11 = 2."
+            },
+            {
+              "option": "b = p/11",
+              "text": "The two variables are switched: p depends on b. For example, b = 22 gives 22 ÷ 11 = 2."
+            },
+            {
+              "option": "p = 11b",
+              "text": "For b = 22 it gives p = 242, not 2. For example, b = 22 gives 22 ÷ 11 = 2."
+            }
+          ],
+          "right": "p = b/11. For example, b = 22 gives 22 ÷ 11 = 2."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A climbing club takes $21 once and then $5 for every visit. Let v be the number of visits and c the total cost. Which equation gives c for every v?",
+          "answer": "c = 5v + 21",
+          "wrong": [
+            {
+              "option": "c = 5v",
+              "text": "For v = 2 it gives c = 10, not 31. For example, v = 2 gives 5 × 2 + 21 = 31."
+            },
+            {
+              "option": "v = 5c + 21",
+              "text": "The two variables are switched: c depends on v. For example, v = 2 gives 5 × 2 + 21 = 31."
+            },
+            {
+              "option": "c = 5v − 21",
+              "text": "For v = 2 it gives c = −11, not 31. For example, v = 2 gives 5 × 2 + 21 = 31."
+            }
+          ],
+          "right": "c = 5v + 21. For example, v = 2 gives 5 × 2 + 21 = 31."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A printer has 90 sheets of paper and uses 4 sheets every minute. Let m be the number of minutes and s the sheets that are left. Which equation gives s for every m?",
+          "answer": "s = 90 − 4m",
+          "wrong": [
+            {
+              "option": "m = 90 − 4s",
+              "text": "The two variables are switched: s depends on m. For example, m = 2 gives 90 − 4 × 2 = 82."
+            },
+            {
+              "option": "s = 4m + 90",
+              "text": "For m = 2 it gives s = 98, not 82. For example, m = 2 gives 90 − 4 × 2 = 82."
+            },
+            {
+              "option": "s = 4m − 90",
+              "text": "For m = 2 it gives s = −82, not 82. For example, m = 2 gives 90 − 4 × 2 = 82."
+            }
+          ],
+          "right": "s = 90 − 4m. For example, m = 2 gives 90 − 4 × 2 = 82."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "“The number y is the sum of 14 and the product of 9 and x.” Which equation says this?",
+          "answer": "y = 9x + 14",
+          "wrong": [
+            {
+              "option": "y = 9(x + 14)",
+              "text": "Only x is multiplied by 9, not the 14. First 9 times x, and then add 14."
+            },
+            {
+              "option": "y = x + 126",
+              "text": "For x = 4 it gives y = 130, not 50. First 9 times x, and then add 14."
+            },
+            {
+              "option": "y = 9x − 14",
+              "text": "For x = 4 it gives y = 22, not 50. First 9 times x, and then add 14."
+            }
+          ],
+          "right": "y = 9x + 14. First 9 times x, and then add 14."
+        }
+      ]
+    }
+  ]
+}

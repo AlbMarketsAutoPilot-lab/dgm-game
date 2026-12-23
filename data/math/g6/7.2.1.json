@@ -1,0 +1,594 @@
+{
+  "id": "g6-7.2.1",
+  "number": "7.2.1",
+  "name": "Understanding area of a triangle",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Half of a parallelogram",
+      "text": "Two equal triangles make a parallelogram with the same base and the same height. So the area of a triangle is half of base times height. The base can be any side. The height goes from the opposite corner straight to the line of the base, at a right angle. Sometimes it stands outside the triangle. A triangle that reaches across a whole rectangle takes exactly half of it. And if a line from the top corner cuts the base into parts, it shares the area in the same way, because the height is the same."
+    },
+    {
+      "heading": "Example",
+      "text": "A triangle with a base of 900 units and a height of 100 units has an area of 45,000 square units."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each small square is 1 square unit. What is the area?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "Count the base again. The base is 6 and the height is 4. 6 × 4 ÷ 2 = 12."
+            },
+            {
+              "option": "9",
+              "text": "Count the height again. The base is 6 and the height is 4. 6 × 4 ÷ 2 = 12."
+            },
+            {
+              "option": "11",
+              "text": "That is 1 too little. The base is 6 and the height is 4. 6 × 4 ÷ 2 = 12."
+            }
+          ],
+          "right": "12. The base is 6 and the height is 4. 6 × 4 ÷ 2 = 12.",
+          "pic": {
+            "kind": "afig",
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    6,
+                    4
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                0
+              ]
+            ],
+            "grid": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which of these triangles covers 3 square units?",
+          "answer": "Triangle with base 2 and height 3",
+          "wrong": [
+            {
+              "option": "Triangle with base 6 and height 5",
+              "text": "This one has 6 × 5 ÷ 2 = 15 square units. 2 × 3 ÷ 2 = 3."
+            },
+            {
+              "option": "Triangle with base 6 and height 3",
+              "text": "This one has 6 × 3 ÷ 2 = 9 square units. 2 × 3 ÷ 2 = 3."
+            },
+            {
+              "option": "Triangle with base 2 and height 5",
+              "text": "This one has 2 × 5 ÷ 2 = 5 square units. 2 × 3 ÷ 2 = 3."
+            }
+          ],
+          "right": "Triangle with base 2 and height 3. 2 × 3 ÷ 2 = 3.",
+          "optionPics": {
+            "Triangle with base 2 and height 3": {
+              "kind": "afig",
+              "polys": [
+                [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      1,
+                      3
+                    ]
+                  ],
+                  0
+                ]
+              ],
+              "grid": true
+            },
+            "Triangle with base 6 and height 5": {
+              "kind": "afig",
+              "polys": [
+                [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      6,
+                      0
+                    ],
+                    [
+                      0,
+                      5
+                    ]
+                  ],
+                  0
+                ]
+              ],
+              "grid": true
+            },
+            "Triangle with base 6 and height 3": {
+              "kind": "afig",
+              "polys": [
+                [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      6,
+                      0
+                    ],
+                    [
+                      4,
+                      3
+                    ]
+                  ],
+                  0
+                ]
+              ],
+              "grid": true
+            },
+            "Triangle with base 2 and height 5": {
+              "kind": "afig",
+              "polys": [
+                [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      2,
+                      5
+                    ]
+                  ],
+                  0
+                ]
+              ],
+              "grid": true
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many square units is the orange part?",
+          "answer": "304",
+          "wrong": [
+            {
+              "option": "152",
+              "text": "The triangle is one half, not one fourth. The parallelogram has an area of 38 × 16 = 608. The diagonal cuts it into two equal triangles: 608 ÷ 2 = 304."
+            },
+            {
+              "option": "208",
+              "text": "The whole bottom side is the base. The parallelogram has an area of 38 × 16 = 608. The diagonal cuts it into two equal triangles: 608 ÷ 2 = 304."
+            },
+            {
+              "option": "74",
+              "text": "Those lengths do not make an area by adding. The parallelogram has an area of 38 × 16 = 608. The diagonal cuts it into two equal triangles: 608 ÷ 2 = 304."
+            }
+          ],
+          "right": "304. The parallelogram has an area of 38 × 16 = 608. The diagonal cuts it into two equal triangles: 608 ÷ 2 = 304.",
+          "pic": {
+            "kind": "afig",
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    38,
+                    0
+                  ],
+                  [
+                    12,
+                    16
+                  ]
+                ],
+                1
+              ],
+              [
+                [
+                  [
+                    38,
+                    0
+                  ],
+                  [
+                    50,
+                    16
+                  ],
+                  [
+                    12,
+                    16
+                  ]
+                ],
+                0
+              ]
+            ],
+            "dims": [
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  38,
+                  0
+                ],
+                "t": "38",
+                "at": "s"
+              },
+              {
+                "a": [
+                  12,
+                  16
+                ],
+                "b": [
+                  12,
+                  0
+                ],
+                "t": "16",
+                "at": "e",
+                "dash": true
+              },
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  12,
+                  16
+                ],
+                "t": "20",
+                "at": "w"
+              }
+            ],
+            "rt": [
+              [
+                [
+                  12,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  12,
+                  16
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Two areas are given. How large is the orange area?",
+          "answer": "63",
+          "wrong": [
+            {
+              "option": "54",
+              "text": "The two blue parts are not equal. The dashed line cuts the picture into two rectangles. Each is half blue and half orange. So orange is as large as blue: 36 + 27 = 63."
+            },
+            {
+              "option": "36",
+              "text": "Look at the dashed line: each side has two equal triangles. The dashed line cuts the picture into two rectangles. Each is half blue and half orange. So orange is as large as blue: 36 + 27 = 63."
+            },
+            {
+              "option": "9",
+              "text": "The orange part is as large as both blue parts together. The dashed line cuts the picture into two rectangles. Each is half blue and half orange. So orange is as large as blue: 36 + 27 = 63."
+            }
+          ],
+          "right": "63. The dashed line cuts the picture into two rectangles. Each is half blue and half orange. So orange is as large as blue: 36 + 27 = 63.",
+          "pic": {
+            "kind": "afig",
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1.371429,
+                    1
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                0
+              ],
+              [
+                [
+                  [
+                    2.4,
+                    0
+                  ],
+                  [
+                    2.4,
+                    1
+                  ],
+                  [
+                    1.371429,
+                    1
+                  ]
+                ],
+                0
+              ],
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2.4,
+                    0
+                  ],
+                  [
+                    1.371429,
+                    1
+                  ]
+                ],
+                1
+              ]
+            ],
+            "cuts": [
+              [
+                [
+                  1.371429,
+                  1
+                ],
+                [
+                  1.371429,
+                  0
+                ]
+              ]
+            ],
+            "txt": [
+              [
+                0.397714,
+                0.7,
+                "36"
+              ],
+              [
+                2.101714,
+                0.7,
+                "27"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which expression gives the area of the blue triangle?",
+          "answer": "27 × 24 ÷ 2",
+          "wrong": [
+            {
+              "option": "34 × 24 ÷ 2",
+              "text": "The base ends at the triangle, not at the dashed line. The base is 27. The height 24 stands outside the triangle, straight up from the line of the base."
+            },
+            {
+              "option": "24 × 25 ÷ 2",
+              "text": "The base is missing. The base is 27. The height 24 stands outside the triangle, straight up from the line of the base."
+            },
+            {
+              "option": "(27 + 24) ÷ 2",
+              "text": "Multiply the base and the height. The base is 27. The height 24 stands outside the triangle, straight up from the line of the base."
+            }
+          ],
+          "right": "27 × 24 ÷ 2. The base is 27. The height 24 stands outside the triangle, straight up from the line of the base.",
+          "pic": {
+            "kind": "afig",
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    27,
+                    0
+                  ],
+                  [
+                    34,
+                    24
+                  ]
+                ],
+                0
+              ]
+            ],
+            "dims": [
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  27,
+                  0
+                ],
+                "t": "27",
+                "at": "s"
+              },
+              {
+                "a": [
+                  34,
+                  24
+                ],
+                "b": [
+                  34,
+                  0
+                ],
+                "t": "24",
+                "at": "e",
+                "dash": true
+              },
+              {
+                "a": [
+                  27,
+                  0
+                ],
+                "b": [
+                  34,
+                  24
+                ],
+                "t": "25",
+                "at": "w"
+              }
+            ],
+            "cuts": [
+              [
+                [
+                  27,
+                  0
+                ],
+                [
+                  34,
+                  0
+                ]
+              ]
+            ],
+            "rt": [
+              [
+                [
+                  34,
+                  0
+                ],
+                [
+                  27,
+                  0
+                ],
+                [
+                  34,
+                  24
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Both parts together are 126. How large is the orange part?",
+          "answer": "72",
+          "wrong": [
+            {
+              "option": "48",
+              "text": "Those are two parts of the base. Both triangles have the same height, so the area is shared like the base: 8 of 8 + 6 = 14 parts. 126 ÷ 14 = 9, and 9 × 8 = 72."
+            },
+            {
+              "option": "63",
+              "text": "Check the parts of the base again. Both triangles have the same height, so the area is shared like the base: 8 of 8 + 6 = 14 parts. 126 ÷ 14 = 9, and 9 × 8 = 72."
+            },
+            {
+              "option": "168",
+              "text": "Compare 8 with the whole base, not with the blue part. Both triangles have the same height, so the area is shared like the base: 8 of 8 + 6 = 14 parts. 126 ÷ 14 = 9, and 9 × 8 = 72."
+            }
+          ],
+          "right": "72. Both triangles have the same height, so the area is shared like the base: 8 of 8 + 6 = 14 parts. 126 ÷ 14 = 9, and 9 × 8 = 72.",
+          "pic": {
+            "kind": "afig",
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    8,
+                    0
+                  ],
+                  [
+                    5.88,
+                    5.88
+                  ]
+                ],
+                1
+              ],
+              [
+                [
+                  [
+                    8,
+                    0
+                  ],
+                  [
+                    14,
+                    0
+                  ],
+                  [
+                    5.88,
+                    5.88
+                  ]
+                ],
+                0
+              ]
+            ],
+            "dims": [
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  8,
+                  0
+                ],
+                "t": "8",
+                "at": "s"
+              },
+              {
+                "a": [
+                  8,
+                  0
+                ],
+                "b": [
+                  14,
+                  0
+                ],
+                "t": "6",
+                "at": "s"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

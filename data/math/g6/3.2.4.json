@@ -1,0 +1,153 @@
+{
+  "id": "g6-3.2.4",
+  "number": "3.2.4",
+  "name": "Prime factorization with exponents",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Primes with exponents",
+      "text": "If a prime is in a prime factorization several times, write it once with an exponent. Only primes may be bases. To get the number back, work out each power, and then multiply. For the GCF of two numbers, take the primes that both have, each with its lesser exponent. For the LCM, take all the primes, each with its greater exponent. To compare two numbers, look at the exponents: a greater exponent means more of this factor. In a square number, every exponent is even, because the factors can be put into two equal groups."
+    },
+    {
+      "heading": "Example",
+      "text": "10,000 = 2⁴ × 5⁴"
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Write 126 as a product of powers of primes. Which product is it?",
+          "answer": "2 × 3² × 7",
+          "wrong": [
+            {
+              "option": "2 × 3 × 7",
+              "text": "Count every factor 3 again: that product is only 42. 126 = 2 × 3 × 3 × 7."
+            },
+            {
+              "option": "2² × 3² × 7",
+              "text": "That has one factor too many. 126 = 2 × 3 × 3 × 7."
+            },
+            {
+              "option": "9 × 2 × 7",
+              "text": "9 is not a prime number. 126 = 2 × 3 × 3 × 7."
+            }
+          ],
+          "right": "2 × 3² × 7. 126 = 2 × 3 × 3 × 7."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What number has the prime factorization 3 × 5² × 7?",
+          "answer": "525",
+          "wrong": [
+            {
+              "option": "105",
+              "text": "The exponents were left out. First 5² = 25, then 3 × 25 = 75, then 75 × 7 = 525."
+            },
+            {
+              "option": "210",
+              "text": "An exponent counts equal factors; it is not a factor itself. First 5² = 25, then 3 × 25 = 75, then 75 × 7 = 525."
+            },
+            {
+              "option": "1,575",
+              "text": "The exponent belongs only to the number right before it. First 5² = 25, then 3 × 25 = 75, then 75 × 7 = 525."
+            }
+          ],
+          "right": "525. First 5² = 25, then 3 × 25 = 75, then 75 × 7 = 525.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The prime factorization of 4,725 is 3³ × 5ⁿ × 7. What is the exponent n?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "Then the product is 945. 4,725 ÷ 189 = 25, and 25 = 5²."
+            },
+            {
+              "option": "0",
+              "text": "That is 2 too few. 4,725 ÷ 189 = 25, and 25 = 5²."
+            },
+            {
+              "option": "25",
+              "text": "That is 5ⁿ, not n. 4,725 ÷ 189 = 25, and 25 = 5²."
+            }
+          ],
+          "right": "2. 4,725 ÷ 189 = 25, and 25 = 5².",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A = 2⁴ × 7 and B = 2³ × 5² × 7². Which is the least common multiple of A and B?",
+          "answer": "2⁴ × 5² × 7²",
+          "wrong": [
+            {
+              "option": "2³ × 7",
+              "text": "That is the greatest common factor. Take every prime of the two numbers, each with its greater exponent."
+            },
+            {
+              "option": "2⁷ × 5² × 7³",
+              "text": "That multiplies the two numbers. Take every prime of the two numbers, each with its greater exponent."
+            },
+            {
+              "option": "2³ × 5² × 7²",
+              "text": "That is B itself. Take every prime of the two numbers, each with its greater exponent."
+            }
+          ],
+          "right": "2⁴ × 5² × 7². Take every prime of the two numbers, each with its greater exponent."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "By what number do you multiply 3 × 5 × 7² to get 3² × 5 × 7³?",
+          "answer": "21",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "That only counts the new factors; multiply them. The new number has these extra prime factors: 3 × 7. That makes 21."
+            },
+            {
+              "option": "63",
+              "text": "There is one factor 3 too many. The new number has these extra prime factors: 3 × 7. That makes 21."
+            },
+            {
+              "option": "147",
+              "text": "There is one factor 7 too many. The new number has these extra prime factors: 3 × 7. That makes 21."
+            }
+          ],
+          "right": "21. The new number has these extra prime factors: 3 × 7. That makes 21.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "N = 2³ × 3² × 7. What is the least number you can multiply N by to get a square number?",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "The other prime with an odd exponent needs a factor too. In a square number every exponent is even. Here the exponents of 2 and 7 are odd."
+            },
+            {
+              "option": "504",
+              "text": "That gives a square number, but a lesser number works too. In a square number every exponent is even. Here the exponents of 2 and 7 are odd."
+            },
+            {
+              "option": "42",
+              "text": "The exponent of 3 is already even. In a square number every exponent is even. Here the exponents of 2 and 7 are odd."
+            }
+          ],
+          "right": "14. In a square number every exponent is even. Here the exponents of 2 and 7 are odd.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

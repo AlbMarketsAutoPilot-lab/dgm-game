@@ -1,0 +1,220 @@
+{
+  "id": "g6-2.6.1",
+  "number": "2.6.1",
+  "name": "Graph quadrilaterals on the coordinate plane",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Corners and sides",
+      "text": "To draw a quadrilateral, graph its four corners and connect them in order. Two points with the same x-coordinate make a vertical side, and two with the same y-coordinate a horizontal side. Sides that go the same steps across and up are parallel and equal. A parallelogram has two pairs of parallel sides, a trapezoid only one. With four right angles it is a rectangle; if all sides are also equal, it is a square. Equal sides without right angles make a rhombus. Use the most exact name."
+    },
+    {
+      "heading": "Example",
+      "text": "A rectangle from (0, 0) to (100, 50) also has the corners (100, 0) and (0, 50)."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Look at the sides and the angles of this figure. Which name fits best?",
+          "answer": "Square",
+          "wrong": [
+            {
+              "option": "Parallelogram",
+              "text": "Parallelogram: it has 2 pairs of parallel sides, but no right angles, and its sides are not all equal. It has 4 equal sides and 4 right angles."
+            },
+            {
+              "option": "Trapezoid",
+              "text": "Trapezoid: it has only 1 pair of parallel sides. It has 4 equal sides and 4 right angles."
+            },
+            {
+              "option": "Rectangle",
+              "text": "Rectangle: it has 4 right angles, but its sides are not all equal. It has 4 equal sides and 4 right angles."
+            }
+          ],
+          "right": "Square. It has 4 equal sides and 4 right angles.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "loop": [
+              [
+                -3,
+                -2
+              ],
+              [
+                2,
+                -2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                -3,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which of these points is a corner of the quadrilateral? Mind the scale.",
+          "answer": "(−2, −1)",
+          "wrong": [
+            {
+              "option": "(2, 1)",
+              "text": "Both signs are wrong. That corner is 4 spaces left and 2 down, and a space is 0.5."
+            },
+            {
+              "option": "(−1, −2)",
+              "text": "The two numbers are switched. That corner is 4 spaces left and 2 down, and a space is 0.5."
+            },
+            {
+              "option": "(−2.5, −1)",
+              "text": "That is one space too far left. That corner is 4 spaces left and 2 down, and a space is 0.5."
+            }
+          ],
+          "right": "(−2, −1). That corner is 4 spaces left and 2 down, and a space is 0.5.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "sc": 0.5,
+            "loop": [
+              [
+                -4,
+                -2
+              ],
+              [
+                4,
+                -2
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                -5,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A, B and C are corners of the parallelogram ABCD, in this order. Where is corner D?",
+          "answer": "(5, −2)",
+          "wrong": [
+            {
+              "option": "(−2, 5)",
+              "text": "The two numbers are switched. From B to C it is 1 right and 5 down. Go the same way from A."
+            },
+            {
+              "option": "(5, −1)",
+              "text": "That is one space too far up. From B to C it is 1 right and 5 down. Go the same way from A."
+            },
+            {
+              "option": "(−5, −2)",
+              "text": "The first number goes left or right. From B to C it is 1 right and 5 down. Go the same way from A."
+            }
+          ],
+          "right": "(5, −2). From B to C it is 1 right and 5 down. Go the same way from A.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [
+              [
+                4,
+                3,
+                "A"
+              ],
+              [
+                -5,
+                3,
+                "B"
+              ],
+              [
+                -4,
+                -2,
+                "C"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The corners of a quadrilateral, in order, are (11, 10), (−9, 10), (−9, −12), (11, −12). What is its best name?",
+          "answer": "Rectangle",
+          "wrong": [
+            {
+              "option": "Square",
+              "text": "Square: it has 4 equal sides and 4 right angles. It has 4 right angles, but its sides are not all equal."
+            },
+            {
+              "option": "Parallelogram",
+              "text": "Parallelogram: it has 2 pairs of parallel sides, but no right angles, and its sides are not all equal. It has 4 right angles, but its sides are not all equal."
+            },
+            {
+              "option": "Rhombus",
+              "text": "Rhombus: it has 4 equal sides, but no right angles. It has 4 right angles, but its sides are not all equal."
+            }
+          ],
+          "right": "Rectangle. It has 4 right angles, but its sides are not all equal."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "(−14, 12.5) and (9, −3) are opposite corners of a rectangle with horizontal and vertical sides. Which is one of the other corners?",
+          "answer": "(9, 12.5)",
+          "wrong": [
+            {
+              "option": "(−9, −3)",
+              "text": "A corner shares one coordinate with each of the two given corners. It takes the x-coordinate of one corner, 9, and the y-coordinate of the other, 12.5."
+            },
+            {
+              "option": "(12.5, 9)",
+              "text": "The two numbers are switched. It takes the x-coordinate of one corner, 9, and the y-coordinate of the other, 12.5."
+            },
+            {
+              "option": "(−14, −12.5)",
+              "text": "A corner shares one coordinate with each of the two given corners. It takes the x-coordinate of one corner, 9, and the y-coordinate of the other, 12.5."
+            }
+          ],
+          "right": "(9, 12.5). It takes the x-coordinate of one corner, 9, and the y-coordinate of the other, 12.5."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "One side of a square goes from (−6, −2) to (24, −2), and the square lies below it. Which point is another corner?",
+          "answer": "(24, −32)",
+          "wrong": [
+            {
+              "option": "(−32, 24)",
+              "text": "The two numbers are switched. The side is 30 units long, so go 30 down from −2 to −32."
+            },
+            {
+              "option": "(24, −31)",
+              "text": "That is 1 unit too far up. The side is 30 units long, so go 30 down from −2 to −32."
+            },
+            {
+              "option": "(24, 2)",
+              "text": "All sides are 30 units long. The side is 30 units long, so go 30 down from −2 to −32."
+            }
+          ],
+          "right": "(24, −32). The side is 30 units long, so go 30 down from −2 to −32."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "id": "g6-2.3.4",
+  "number": "2.3.4",
+  "name": "Inequalities with absolute values",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Near 0 or far from 0",
+      "text": "|x| < 100 means that x is less than 100 units from 0. So x lies between −100 and 100. |x| > 100 means that x is more than 100 units from 0: it is either to the left of −100 or to the right of 100. The numbers with exactly this distance fit neither of them. When you compare, first work out all bars. A minus sign in front of the bars makes the value negative. A number can be less than another one and still have the greater absolute value. When you count integers around 0, count both sides, and 0 itself."
+    },
+    {
+      "heading": "Example",
+      "text": "−200 < 100, but |−200| > |100|"
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which comparison with absolute values is true?",
+          "answer": "|−54| > |−27|",
+          "wrong": [
+            {
+              "option": "−54 > −27",
+              "text": "Without the bars, −54 is farther to the left. −54 is 54 from 0, and −27 is only 27 from 0."
+            },
+            {
+              "option": "|−27| < −54",
+              "text": "An absolute value is never less than a negative number. −54 is 54 from 0, and −27 is only 27 from 0."
+            },
+            {
+              "option": "|−54| < |−27|",
+              "text": "|−54| is 54, and |−27| is 27. −54 is 54 from 0, and −27 is only 27 from 0."
+            }
+          ],
+          "right": "|−54| > |−27|. −54 is 54 from 0, and −27 is only 27 from 0."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "|x| < 20. Which of these numbers can x be?",
+          "answer": "−16",
+          "wrong": [
+            {
+              "option": "23",
+              "text": "Its absolute value is 23, and that is greater than 20. |−16| is 16."
+            },
+            {
+              "option": "−24",
+              "text": "Its absolute value is 24, and that is greater than 20. |−16| is 16."
+            },
+            {
+              "option": "−21",
+              "text": "Its absolute value is 21, and that is greater than 20. |−16| is 16."
+            }
+          ],
+          "right": "−16. |−16| is 16."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which order goes from least to greatest: −|39|, −17, 37, |−11|?",
+          "answer": "−|39|, −17, |−11|, 37",
+          "wrong": [
+            {
+              "option": "−17, |−11|, 37, −|39|",
+              "text": "The bars were left out. Work out the bars first. A minus sign before the bars makes the value negative."
+            },
+            {
+              "option": "|−11|, −17, 37, −|39|",
+              "text": "The minus signs without bars around them still count. Work out the bars first. A minus sign before the bars makes the value negative."
+            },
+            {
+              "option": "37, |−11|, −17, −|39|",
+              "text": "That is from greatest to least. Work out the bars first. A minus sign before the bars makes the value negative."
+            }
+          ],
+          "right": "−|39|, −17, |−11|, 37. Work out the bars first. A minus sign before the bars makes the value negative."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which inequality says that x is less than 2.6 units from 0?",
+          "answer": "|x| < 2.6",
+          "wrong": [
+            {
+              "option": "|x| > 2.6",
+              "text": "That says more than 2.6 from 0. The distance of x from 0 is |x|."
+            },
+            {
+              "option": "x < 2.6",
+              "text": "Then x could also be far to the left of −2.6. The distance of x from 0 is |x|."
+            },
+            {
+              "option": "|x| < −2.6",
+              "text": "A distance is compared with a positive number. The distance of x from 0 is |x|."
+            }
+          ],
+          "right": "|x| < 2.6. The distance of x from 0 is |x|."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many integers x make |x| < 10 true?",
+          "answer": "19",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "Count 0, too. From −9 to 9: 9 negative integers, 0, and 9 positive ones."
+            },
+            {
+              "option": "21",
+              "text": "10 and −10 do not fit: their absolute value is equal to 10. From −9 to 9: 9 negative integers, 0, and 9 positive ones."
+            },
+            {
+              "option": "20",
+              "text": "That is 1 too much. From −9 to 9: 9 negative integers, 0, and 9 positive ones."
+            }
+          ],
+          "right": "19. From −9 to 9: 9 negative integers, 0, and 9 positive ones.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which integers x make 7 < |x| < 10 true?",
+          "answer": "−9, −8, 8, 9",
+          "wrong": [
+            {
+              "option": "−9, −8",
+              "text": "Positive integers can have these absolute values, too. |x| is 8 or 9, and x can be on both sides of 0."
+            },
+            {
+              "option": "8, 9",
+              "text": "Negative integers can have these absolute values, too. |x| is 8 or 9, and x can be on both sides of 0."
+            },
+            {
+              "option": "−10, −7, 7, 10",
+              "text": "7 and 10 themselves do not fit. |x| is 8 or 9, and x can be on both sides of 0."
+            }
+          ],
+          "right": "−9, −8, 8, 9. |x| is 8 or 9, and x can be on both sides of 0."
+        }
+      ]
+    }
+  ]
+}

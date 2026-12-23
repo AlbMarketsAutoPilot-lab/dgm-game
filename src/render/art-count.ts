@@ -10,7 +10,9 @@ import { share, shares, type Share } from "./art-share";
 import { place, place2, placeSub } from "./art-place";
 import { bar, barCmp, col, io, nline, open } from "./art-g2";
 import { bars, freq, lplot, table } from "./art-data";
-import { type Plane, plane, type ILine, iline, type Para, para, type Prism, prism, type PStrip, pstrip, type Quad4, quad4, type RTab, rtab, type TDia, tdia, type Tree, tree } from "./art-vol";
+import { type AMod, amod, type Plane, plane, type ILine, iline, type Nest, nest, type Para, para, type Prism, prism, type PStrip, pstrip, type Quad4, quad4, type RTab, rtab, type TDia, tdia, type Tree, tree, type XBar, xbar, type Ray, ray, type Bal, bal, type EBar, ebar } from "./art-vol";
+import { type AFig, afig, type Solid6, solid6 } from "./art-area";
+import { type BPlot, bplot, type DPlot, dplot, type Hist, hist } from "./art-stat";
 import { area, type Fig, figs, mtable, type Rlab, rlab, sbars, strip, tally3 } from "./art-g3";
 import { dgrid, type DLine, dline, mgrid, farr, type FBar, fbar, type FGrid, fgrid, type FLine, fline, flines, flplot } from "./art-frac";
 import { type Beaker, beaker, dial } from "./art-meas3";
@@ -129,6 +131,17 @@ export type CountPic =
   | Prism
   | Plane
   | Tree
+  | Nest
+  | AMod
+  | XBar
+  | Ray
+  | Bal
+  | EBar
+  | AFig
+  | DPlot
+  | BPlot
+  | Hist
+  | Solid6
   | ILine
   | Quad4
   | Para
@@ -876,6 +889,17 @@ export function countPic(p: CountPic): string {
     case "prism": return prism(p);
     case "plane": return plane(p);
     case "tree": return tree(p);
+    case "nest": return nest(p);
+    case "amod": return amod(p);
+    case "xbar": return xbar(p);
+    case "ray": return ray(p);
+    case "bal": return bal(p);
+    case "ebar": return ebar(p);
+    case "afig": return afig(p);
+    case "dplot": return dplot(p);
+    case "bplot": return bplot(p);
+    case "hist": return hist(p);
+    case "solid6": return solid6(p);
     case "iline": return iline(p);
     case "quad4": return quad4(p);
     case "para": return para(p);

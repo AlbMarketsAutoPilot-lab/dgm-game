@@ -1,0 +1,293 @@
+{
+  "id": "g6-7.2.3",
+  "number": "7.2.3",
+  "name": "Area of quadrilaterals and triangles: word problems",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Draw it, then calculate",
+      "text": "Many things have the shape of a triangle or a parallelogram: sails, fields, tiles. Make a small drawing and write the lengths on it. Decide on the shape: base times height for a parallelogram, and half of it for a triangle. Then look what the question wants. For a price, multiply the area by the price of one square unit. For bags or cans, divide and round up, because a part of a can must be bought as a full can. If the lengths have different units, change them into the same unit first."
+    },
+    {
+      "heading": "Example",
+      "text": "A triangular sail with a base of 100 units and a height of 700 units has 35,000 square units of cloth."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Cloth costs $11 for each square meter. How much is the cloth for 12 triangular banners, each with a base of 9 meters and a height of 10 meters?",
+          "answer": "$5,940",
+          "wrong": [
+            {
+              "option": "$2,970",
+              "text": "Take half only once. One triangle: 9 × 10 ÷ 2 = 45. All: 12 × 45 = 540. Cost: 540 × $11 = $5,940."
+            },
+            {
+              "option": "$11,880",
+              "text": "A triangle is only half of base times height. One triangle: 9 × 10 ÷ 2 = 45. All: 12 × 45 = 540. Cost: 540 × $11 = $5,940."
+            },
+            {
+              "option": "$6,435",
+              "text": "That is for 13 of them. One triangle: 9 × 10 ÷ 2 = 45. All: 12 × 45 = 540. Cost: 540 × $11 = $5,940."
+            }
+          ],
+          "right": "$5,940. One triangle: 9 × 10 ÷ 2 = 45. All: 12 × 45 = 540. Cost: 540 × $11 = $5,940."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "One can of paint covers 60 square meters. The floor of a hall is a parallelogram with a base of 52 meters and a height of 33 meters. How many cans must a painter buy?",
+          "answer": "29",
+          "wrong": [
+            {
+              "option": "28",
+              "text": "28 are enough for only 1,680 square meters. The area is 52 × 33 = 1,716. 28 × 60 = 1,680 is too little, and 29 × 60 = 1,740 is enough."
+            },
+            {
+              "option": "30",
+              "text": "29 are enough already. The area is 52 × 33 = 1,716. 28 × 60 = 1,680 is too little, and 29 × 60 = 1,740 is enough."
+            },
+            {
+              "option": "58",
+              "text": "That is twice the area. The area is 52 × 33 = 1,716. 28 × 60 = 1,680 is too little, and 29 × 60 = 1,740 is enough."
+            }
+          ],
+          "right": "29. The area is 52 × 33 = 1,716. 28 × 60 = 1,680 is too little, and 29 × 60 = 1,740 is enough."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A sheet of felt is 44 centimeters long and 35 centimeters wide. Mei cuts all of it into right triangles. Their sides at the right angle are 11 centimeters and 5 centimeters. How many triangles does Mei get?",
+          "answer": "56",
+          "wrong": [
+            {
+              "option": "48",
+              "text": "One row is missing. 44 ÷ 11 = 4 and 35 ÷ 5 = 7, so there are 4 × 7 = 28 small rectangles. Each makes 2 triangles: 2 × 28 = 56."
+            },
+            {
+              "option": "11",
+              "text": "Multiply the rows and the columns. 44 ÷ 11 = 4 and 35 ÷ 5 = 7, so there are 4 × 7 = 28 small rectangles. Each makes 2 triangles: 2 × 28 = 56."
+            },
+            {
+              "option": "54",
+              "text": "Check the rows and the columns again. 44 ÷ 11 = 4 and 35 ÷ 5 = 7, so there are 4 × 7 = 28 small rectangles. Each makes 2 triangles: 2 × 28 = 56."
+            }
+          ],
+          "right": "56. 44 ÷ 11 = 4 and 35 ÷ 5 = 7, so there are 4 × 7 = 28 small rectangles. Each makes 2 triangles: 2 × 28 = 56."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "One playground is a triangle with a base of 23 meters and a height of 10 meters. Another is a parallelogram with a base of 30 meters and a height of 12 meters. By how many square meters do their areas differ?",
+          "answer": "245",
+          "wrong": [
+            {
+              "option": "115",
+              "text": "That is the area of the triangle. Triangle: 23 × 10 ÷ 2 = 115. Parallelogram: 30 × 12 = 360. 360 − 115 = 245."
+            },
+            {
+              "option": "65",
+              "text": "Do not take half for the parallelogram. Triangle: 23 × 10 ÷ 2 = 115. Parallelogram: 30 × 12 = 360. 360 − 115 = 245."
+            },
+            {
+              "option": "475",
+              "text": "Subtract, do not add. Triangle: 23 × 10 ÷ 2 = 115. Parallelogram: 30 × 12 = 360. 360 − 115 = 245."
+            }
+          ],
+          "right": "245. Triangle: 23 × 10 ÷ 2 = 115. Parallelogram: 30 × 12 = 360. 360 − 115 = 245."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Grass for a triangular garden costs $330 in all, at $6 for each square meter. One side of the garden is 10 meters long. How many meters is the height to this side?",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "Check it with the area again. The area is 330 ÷ 6 = 55. Base times height is 2 × 55 = 110, and 110 ÷ 10 = 11."
+            },
+            {
+              "option": "22",
+              "text": "Double the area only once. The area is 330 ÷ 6 = 55. Base times height is 2 × 55 = 110, and 110 ÷ 10 = 11."
+            },
+            {
+              "option": "33",
+              "text": "First find the area with the price. The area is 330 ÷ 6 = 55. Base times height is 2 × 55 = 110, and 110 ÷ 10 = 11."
+            }
+          ],
+          "right": "11. The area is 330 ÷ 6 = 55. Base times height is 2 × 55 = 110, and 110 ÷ 10 = 11."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A patio is a parallelogram with a base of 12 meters and a height of 5 meters. A tile is a triangle with a base of 20 centimeters and a height of 25 centimeters. How many tiles have the same area as the patio?",
+          "answer": "2,400",
+          "wrong": [
+            {
+              "option": "24",
+              "text": "One square meter is 100 × 100 square centimeters. In centimeters the patio is 1,200 by 500: 600,000 square centimeters. One tile has 20 × 25 ÷ 2 = 250. 600,000 ÷ 250 = 2,400."
+            },
+            {
+              "option": "1,200",
+              "text": "One tile is only half of base times height. In centimeters the patio is 1,200 by 500: 600,000 square centimeters. One tile has 20 × 25 ÷ 2 = 250. 600,000 ÷ 250 = 2,400."
+            },
+            {
+              "option": "2,390",
+              "text": "Check the division again. In centimeters the patio is 1,200 by 500: 600,000 square centimeters. One tile has 20 × 25 ÷ 2 = 250. 600,000 ÷ 250 = 2,400."
+            }
+          ],
+          "right": "2,400. In centimeters the patio is 1,200 by 500: 600,000 square centimeters. One tile has 20 × 25 ÷ 2 = 250. 600,000 ÷ 250 = 2,400."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Draw it, then calculate",
+        "text": "Many things have the shape of a triangle or a parallelogram: sails, fields, tiles. Make a small drawing and write the lengths on it. Decide on the shape: base times height for a parallelogram, and half of it for a triangle. Then look what the question wants. For a price, multiply the area by the price of one square unit. For bags or cans, divide and round up, because a part of a can must be bought as a full can. If the lengths have different units, change them into the same unit first."
+      },
+      {
+        "heading": "Example",
+        "text": "A triangular sail with a base of 100 units and a height of 700 units has 35,000 square units of cloth."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Cloth costs $7 for each square foot. How much is the cloth for 10 triangular sails, each with a base of 3 feet and a height of 4 feet?",
+            "answer": "$420",
+            "wrong": [
+              {
+                "option": "$210",
+                "text": "The height is missing. One triangle: 3 × 4 ÷ 2 = 6. All: 10 × 6 = 60. Cost: 60 × $7 = $420."
+              },
+              {
+                "option": "$490",
+                "text": "Multiply the base and the height, do not add them. One triangle: 3 × 4 ÷ 2 = 6. All: 10 × 6 = 60. Cost: 60 × $7 = $420."
+              },
+              {
+                "option": "$462",
+                "text": "That is for 11 of them. One triangle: 3 × 4 ÷ 2 = 6. All: 10 × 6 = 60. Cost: 60 × $7 = $420."
+              }
+            ],
+            "right": "$420. One triangle: 3 × 4 ÷ 2 = 6. All: 10 × 6 = 60. Cost: 60 × $7 = $420."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "One can of paint covers 80 square feet. The floor of a hall is a parallelogram with a base of 51 feet and a height of 32 feet. How many cans must a painter buy?",
+            "answer": "21",
+            "wrong": [
+              {
+                "option": "11",
+                "text": "That is right for a triangle. The area is 51 × 32 = 1,632. 20 × 80 = 1,600 is too little, and 21 × 80 = 1,680 is enough."
+              },
+              {
+                "option": "19",
+                "text": "19 are enough for only 1,520 square feet. The area is 51 × 32 = 1,632. 20 × 80 = 1,600 is too little, and 21 × 80 = 1,680 is enough."
+              },
+              {
+                "option": "20",
+                "text": "20 are enough for only 1,600 square feet. The area is 51 × 32 = 1,632. 20 × 80 = 1,600 is too little, and 21 × 80 = 1,680 is enough."
+              }
+            ],
+            "right": "21. The area is 51 × 32 = 1,632. 20 × 80 = 1,600 is too little, and 21 × 80 = 1,680 is enough."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A sheet of felt is 70 inches long and 8 inches wide. Ana cuts all of it into right triangles. Their sides at the right angle are 10 inches and 4 inches. How many triangles does Ana get?",
+            "answer": "28",
+            "wrong": [
+              {
+                "option": "42",
+                "text": "That is one row too many. 70 ÷ 10 = 7 and 8 ÷ 4 = 2, so there are 7 × 2 = 14 small rectangles. Each makes 2 triangles: 2 × 14 = 28."
+              },
+              {
+                "option": "56",
+                "text": "Each small rectangle makes only 2 triangles. 70 ÷ 10 = 7 and 8 ÷ 4 = 2, so there are 7 × 2 = 14 small rectangles. Each makes 2 triangles: 2 × 14 = 28."
+              },
+              {
+                "option": "30",
+                "text": "Check the rows and the columns again. 70 ÷ 10 = 7 and 8 ÷ 4 = 2, so there are 7 × 2 = 14 small rectangles. Each makes 2 triangles: 2 × 14 = 28."
+              }
+            ],
+            "right": "28. 70 ÷ 10 = 7 and 8 ÷ 4 = 2, so there are 7 × 2 = 14 small rectangles. Each makes 2 triangles: 2 × 14 = 28."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "One garden is a triangle with a base of 17 feet and a height of 8 feet. Another is a parallelogram with a base of 13 feet and a height of 11 feet. By how many square feet do their areas differ?",
+            "answer": "75",
+            "wrong": [
+              {
+                "option": "68",
+                "text": "That is the area of the triangle. Triangle: 17 × 8 ÷ 2 = 68. Parallelogram: 13 × 11 = 143. 143 − 68 = 75."
+              },
+              {
+                "option": "7",
+                "text": "Take half for the triangle. Triangle: 17 × 8 ÷ 2 = 68. Parallelogram: 13 × 11 = 143. 143 − 68 = 75."
+              },
+              {
+                "option": "211",
+                "text": "Subtract, do not add. Triangle: 17 × 8 ÷ 2 = 68. Parallelogram: 13 × 11 = 143. 143 − 68 = 75."
+              }
+            ],
+            "right": "75. Triangle: 17 × 8 ÷ 2 = 68. Parallelogram: 13 × 11 = 143. 143 − 68 = 75."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A triangular floor has a base of 10 feet. New tiles for it cost $6 for each square foot, and $570 in all. What is the height of the triangle, in feet?",
+            "answer": "19",
+            "wrong": [
+              {
+                "option": "85",
+                "text": "Divide the area, do not subtract. The area is 570 ÷ 6 = 95. Base times height is 2 × 95 = 190, and 190 ÷ 10 = 19."
+              },
+              {
+                "option": "20",
+                "text": "Check it with the area again. The area is 570 ÷ 6 = 95. Base times height is 2 × 95 = 190, and 190 ÷ 10 = 19."
+              },
+              {
+                "option": "57",
+                "text": "First find the area with the price. The area is 570 ÷ 6 = 95. Base times height is 2 × 95 = 190, and 190 ÷ 10 = 19."
+              }
+            ],
+            "right": "19. The area is 570 ÷ 6 = 95. Base times height is 2 × 95 = 190, and 190 ÷ 10 = 19."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A patio is a parallelogram with a base of 12 feet and a height of 8 feet. A tile is a triangle with a base of 12 inches and a height of 6 inches. How many tiles have the same area as the patio?",
+            "answer": "384",
+            "wrong": [
+              {
+                "option": "96",
+                "text": "One tile is only half of base times height. In inches the patio is 144 by 96: 13,824 square inches. One tile has 12 × 6 ÷ 2 = 36. 13,824 ÷ 36 = 384."
+              },
+              {
+                "option": "394",
+                "text": "Check the division again. In inches the patio is 144 by 96: 13,824 square inches. One tile has 12 × 6 ÷ 2 = 36. 13,824 ÷ 36 = 384."
+              },
+              {
+                "option": "768",
+                "text": "The patio is a parallelogram: take no half there. In inches the patio is 144 by 96: 13,824 square inches. One tile has 12 × 6 ÷ 2 = 36. 13,824 ÷ 36 = 384."
+              }
+            ],
+            "right": "384. In inches the patio is 144 by 96: 13,824 square inches. One tile has 12 × 6 ÷ 2 = 36. 13,824 ÷ 36 = 384."
+          }
+        ]
+      }
+    ]
+  }
+}

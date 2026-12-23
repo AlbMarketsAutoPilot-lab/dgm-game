@@ -1,0 +1,320 @@
+{
+  "id": "g6-8.5.1",
+  "number": "8.5.1",
+  "name": "Calculate mean absolute deviation",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "How far from the mean?",
+      "text": "The mean absolute deviation tells how much data vary. First find the mean. Then find the distance of each number from the mean. A distance is never negative: it does not matter if a number is less or greater than the mean. At last, take the mean of these distances: add them, and divide by how many numbers there are. A number that is equal to the mean has the distance 0, and it counts, too. A small result means that the data are close to the mean."
+    },
+    {
+      "heading": "Example",
+      "text": "The mean of 100, 200, and 600 is 300. The distances are 200, 100, and 300, so the mean absolute deviation is 200."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The mean of some plants is 22.5 centimeters. One plant has a value of 32. What is its absolute deviation from the mean?",
+          "answer": "9.5",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "Subtract again. The absolute deviation is the distance from the mean: 32 − 22.5 = 9.5."
+            },
+            {
+              "option": "27.25",
+              "text": "That is halfway between the two numbers. The absolute deviation is the distance from the mean: 32 − 22.5 = 9.5."
+            },
+            {
+              "option": "10.5",
+              "text": "Subtract again. The absolute deviation is the distance from the mean: 32 − 22.5 = 9.5."
+            }
+          ],
+          "right": "9.5. The absolute deviation is the distance from the mean: 32 − 22.5 = 9.5."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The distances of 4 numbers from their mean are 4, 5, 2, and 11. What is the mean absolute deviation?",
+          "answer": "5.5",
+          "wrong": [
+            {
+              "option": "4.5",
+              "text": "Add the distances again. 4 + 5 + 2 + 11 = 22, and 22 ÷ 4 = 5.5."
+            },
+            {
+              "option": "5.4",
+              "text": "That is 0.1 too little. 4 + 5 + 2 + 11 = 22, and 22 ÷ 4 = 5.5."
+            },
+            {
+              "option": "11",
+              "text": "That is the greatest distance. 4 + 5 + 2 + 11 = 22, and 22 ÷ 4 = 5.5."
+            }
+          ],
+          "right": "5.5. 4 + 5 + 2 + 11 = 22, and 22 ÷ 4 = 5.5."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Heights of plants, in centimeters: 19, 29, 22, 14. Their mean is 21. Find the mean absolute deviation.",
+          "answer": "4.5",
+          "wrong": [
+            {
+              "option": "4.4",
+              "text": "That is 0.1 too little. The distances from 21 are 2, 8, 1, 7. Their sum is 18, and 18 ÷ 4 = 4.5."
+            },
+            {
+              "option": "18",
+              "text": "That is the sum of the distances. Divide it. The distances from 21 are 2, 8, 1, 7. Their sum is 18, and 18 ÷ 4 = 4.5."
+            },
+            {
+              "option": "7.5",
+              "text": "That is half of the range. The distances from 21 are 2, 8, 1, 7. Their sum is 18, and 18 ÷ 4 = 4.5."
+            }
+          ],
+          "right": "4.5. The distances from 21 are 2, 8, 1, 7. Their sum is 18, and 18 ÷ 4 = 4.5."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Each list has a mean of 54. Which one has the least mean absolute deviation?",
+          "answer": "60, 54, 48, 54",
+          "wrong": [
+            {
+              "option": "60, 48, 61, 47",
+              "text": "Its mean absolute deviation is 6.5. Its distances from 54 are 6, 0, 6, 0, so its mean absolute deviation is 3."
+            },
+            {
+              "option": "46, 51, 57, 62",
+              "text": "Its mean absolute deviation is 5.5. Its distances from 54 are 6, 0, 6, 0, so its mean absolute deviation is 3."
+            },
+            {
+              "option": "51, 57, 48, 60",
+              "text": "Its mean absolute deviation is 4.5. Its distances from 54 are 6, 0, 6, 0, so its mean absolute deviation is 3."
+            }
+          ],
+          "right": "60, 54, 48, 54. Its distances from 54 are 6, 0, 6, 0, so its mean absolute deviation is 3."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Heights of plants, in centimeters: 38, 13, 12, 23, 19. Find the mean absolute deviation.",
+          "answer": "7.6",
+          "wrong": [
+            {
+              "option": "7.5",
+              "text": "That is 0.1 too little. The mean is 105 ÷ 5 = 21. The distances from 21 are 17, 8, 9, 2, 2. Their sum is 38, and 38 ÷ 5 = 7.6."
+            },
+            {
+              "option": "13",
+              "text": "That is half of the range. The mean is 105 ÷ 5 = 21. The distances from 21 are 17, 8, 9, 2, 2. Their sum is 38, and 38 ÷ 5 = 7.6."
+            },
+            {
+              "option": "21",
+              "text": "That is the mean of the data. The mean is 105 ÷ 5 = 21. The distances from 21 are 17, 8, 9, 2, 2. Their sum is 38, and 38 ÷ 5 = 7.6."
+            }
+          ],
+          "right": "7.6. The mean is 105 ÷ 5 = 21. The distances from 21 are 17, 8, 9, 2, 2. Their sum is 38, and 38 ÷ 5 = 7.6."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Find the mean absolute deviation of the eggs.",
+          "answer": "1.6",
+          "wrong": [
+            {
+              "option": "1.5",
+              "text": "That is 0.1 too little. The dots stand for 3, 5, 6, 8, 8. Their mean is 6. The distances from 6 are 3, 1, 0, 2, 2. Their sum is 8, and 8 ÷ 5 = 1.6."
+            },
+            {
+              "option": "2.5",
+              "text": "That is half of the range. The dots stand for 3, 5, 6, 8, 8. Their mean is 6. The distances from 6 are 3, 1, 0, 2, 2. Their sum is 8, and 8 ÷ 5 = 1.6."
+            },
+            {
+              "option": "5",
+              "text": "That is the range. The dots stand for 3, 5, 6, 8, 8. Their mean is 6. The distances from 6 are 3, 1, 0, 2, 2. Their sum is 8, and 8 ÷ 5 = 1.6."
+            }
+          ],
+          "right": "1.6. The dots stand for 3, 5, 6, 8, 8. Their mean is 6. The distances from 6 are 3, 1, 0, 2, 2. Their sum is 8, and 8 ÷ 5 = 1.6.",
+          "pic": {
+            "kind": "dplot",
+            "from": 3,
+            "xs": [
+              1,
+              0,
+              1,
+              1,
+              0,
+              2
+            ],
+            "t": "Eggs in a nest"
+          }
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "How far from the mean?",
+        "text": "The mean absolute deviation tells how much data vary. First find the mean. Then find the distance of each number from the mean. A distance is never negative: it does not matter if a number is less or greater than the mean. At last, take the mean of these distances: add them, and divide by how many numbers there are. A number that is equal to the mean has the distance 0, and it counts, too. A small result means that the data are close to the mean."
+      },
+      {
+        "heading": "Example",
+        "text": "The mean of 100, 200, and 600 is 300. The distances are 200, 100, and 300, so the mean absolute deviation is 200."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Some students have a mean of 8.5 push-ups. How far from the mean is the value 28?",
+            "answer": "19.5",
+            "wrong": [
+              {
+                "option": "20.5",
+                "text": "Subtract again. The absolute deviation is the distance from the mean: 28 − 8.5 = 19.5."
+              },
+              {
+                "option": "28",
+                "text": "That is the value itself. The absolute deviation is the distance from the mean: 28 − 8.5 = 19.5."
+              },
+              {
+                "option": "36.5",
+                "text": "Subtract to find a distance. The absolute deviation is the distance from the mean: 28 − 8.5 = 19.5."
+              }
+            ],
+            "right": "19.5. The absolute deviation is the distance from the mean: 28 − 8.5 = 19.5."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The distances of 4 numbers from their mean are 10, 1, 4, and 5. Find the mean absolute deviation.",
+            "answer": "5",
+            "wrong": [
+              {
+                "option": "4.5",
+                "text": "That is the median of the distances. 10 + 1 + 4 + 5 = 20, and 20 ÷ 4 = 5."
+              },
+              {
+                "option": "10",
+                "text": "That is the greatest distance. 10 + 1 + 4 + 5 = 20, and 20 ÷ 4 = 5."
+              },
+              {
+                "option": "20",
+                "text": "That is the sum. Divide it by the number of distances. 10 + 1 + 4 + 5 = 20, and 20 ÷ 4 = 5."
+              }
+            ],
+            "right": "5. 10 + 1 + 4 + 5 = 20, and 20 ÷ 4 = 5."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Push-ups of each student: 11, 7, 21, 26, 32, 35. Their mean is 22. Find the mean absolute deviation.",
+            "answer": "9",
+            "wrong": [
+              {
+                "option": "8",
+                "text": "That is 1 too little. The distances from 22 are 11, 15, 1, 4, 10, 13. Their sum is 54, and 54 ÷ 6 = 9."
+              },
+              {
+                "option": "10.5",
+                "text": "That is the median of the distances. The distances from 22 are 11, 15, 1, 4, 10, 13. Their sum is 54, and 54 ÷ 6 = 9."
+              },
+              {
+                "option": "28",
+                "text": "That is the range. The distances from 22 are 11, 15, 1, 4, 10, 13. Their sum is 54, and 54 ÷ 6 = 9."
+              }
+            ],
+            "right": "9. The distances from 22 are 11, 15, 1, 4, 10, 13. Their sum is 54, and 54 ÷ 6 = 9."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The mean of every list is 28. Whose mean absolute deviation is the least?",
+            "answer": "25, 26, 31, 30",
+            "wrong": [
+              {
+                "option": "20, 27, 36, 29",
+                "text": "Its mean absolute deviation is 4.5. Its distances from 28 are 3, 2, 3, 2, so its mean absolute deviation is 2.5."
+              },
+              {
+                "option": "21, 35, 19, 37",
+                "text": "Its mean absolute deviation is 8. Its distances from 28 are 3, 2, 3, 2, so its mean absolute deviation is 2.5."
+              },
+              {
+                "option": "19, 30, 26, 37",
+                "text": "Its mean absolute deviation is 5.5. Its distances from 28 are 3, 2, 3, 2, so its mean absolute deviation is 2.5."
+              }
+            ],
+            "right": "25, 26, 31, 30. Its distances from 28 are 3, 2, 3, 2, so its mean absolute deviation is 2.5."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Heights of plants, in inches: 14, 11, 32, 19. What is the mean absolute deviation?",
+            "answer": "6.5",
+            "wrong": [
+              {
+                "option": "6.4",
+                "text": "That is 0.1 too little. The mean is 76 ÷ 4 = 19. The distances from 19 are 5, 8, 13, 0. Their sum is 26, and 26 ÷ 4 = 6.5."
+              },
+              {
+                "option": "13",
+                "text": "That is the greatest distance. The mean is 76 ÷ 4 = 19. The distances from 19 are 5, 8, 13, 0. Their sum is 26, and 26 ÷ 4 = 6.5."
+              },
+              {
+                "option": "26",
+                "text": "That is the sum of the distances. Divide it. The mean is 76 ÷ 4 = 19. The distances from 19 are 5, 8, 13, 0. Their sum is 26, and 26 ÷ 4 = 6.5."
+              }
+            ],
+            "right": "6.5. The mean is 76 ÷ 4 = 19. The distances from 19 are 5, 8, 13, 0. Their sum is 26, and 26 ÷ 4 = 6.5."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "What is the mean absolute deviation?",
+            "answer": "2",
+            "wrong": [
+              {
+                "option": "1",
+                "text": "That is 1 too little. The dots stand for 18, 18, 20, 20, 22, 22, 24, 24. Their mean is 21. The distances from 21 are 3, 3, 1, 1, 1, 1, 3, 3. Their sum is 16, and 16 ÷ 8 = 2."
+              },
+              {
+                "option": "6",
+                "text": "That is the range. The dots stand for 18, 18, 20, 20, 22, 22, 24, 24. Their mean is 21. The distances from 21 are 3, 3, 1, 1, 1, 1, 3, 3. Their sum is 16, and 16 ÷ 8 = 2."
+              },
+              {
+                "option": "3",
+                "text": "That is half of the range. The dots stand for 18, 18, 20, 20, 22, 22, 24, 24. Their mean is 21. The distances from 21 are 3, 3, 1, 1, 1, 1, 3, 3. Their sum is 16, and 16 ÷ 8 = 2."
+              }
+            ],
+            "right": "2. The dots stand for 18, 18, 20, 20, 22, 22, 24, 24. Their mean is 21. The distances from 21 are 3, 3, 1, 1, 1, 1, 3, 3. Their sum is 16, and 16 ÷ 8 = 2.",
+            "pic": {
+              "kind": "dplot",
+              "from": 18,
+              "xs": [
+                2,
+                0,
+                2,
+                0,
+                2,
+                0,
+                2
+              ],
+              "t": "Emails in a day"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

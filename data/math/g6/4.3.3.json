@@ -1,0 +1,239 @@
+{
+  "id": "g6-4.3.3",
+  "number": "4.3.3",
+  "name": "Write and solve addition and subtraction equations using diagrams: word problems",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "One whole, two parts",
+      "text": "Two bars of the same length show one equation. The upper bar is the whole. The lower bar shows its parts, and together they are just as long. Put a letter in the place that you do not know. If a part is unknown, add: the letter plus the other part is the whole. To find it, subtract. If the whole is unknown, take one part away from it: the letter minus this part is the other part. To find the whole, add the parts. A bar can also compare two amounts: the shorter one and the difference make the longer one."
+    },
+    {
+      "heading": "Example",
+      "text": "Whole 9,000, parts z and 4,000: z + 4,000 = 9,000, so z = 5,000."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which equation fits this diagram?",
+          "answer": "n − 102 = 81",
+          "wrong": [
+            {
+              "option": "81n = 102",
+              "text": "The two numbers have changed places. If you take 102 away from the whole, n, then 81 is left."
+            },
+            {
+              "option": "n + 81 = 102",
+              "text": "The two numbers have changed places. If you take 102 away from the whole, n, then 81 is left."
+            },
+            {
+              "option": "n/102 = 81",
+              "text": "That divides n by 102. If you take 102 away from the whole, n, then 81 is left."
+            }
+          ],
+          "right": "n − 102 = 81. If you take 102 away from the whole, n, then 81 is left.",
+          "pic": {
+            "kind": "ebar",
+            "top": "n",
+            "parts": [
+              "81",
+              "102"
+            ],
+            "cut": 0.44
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What number is n in this diagram?",
+          "answer": "150",
+          "wrong": [
+            {
+              "option": "56",
+              "text": "47 is taken away from n, so the inverse step is to add it. n − 47 = 103. Add 47 to both sides: 103 + 47 = 150."
+            },
+            {
+              "option": "197",
+              "text": "Add 47 only once. n − 47 = 103. Add 47 to both sides: 103 + 47 = 150."
+            },
+            {
+              "option": "250",
+              "text": "Check the hundreds. n − 47 = 103. Add 47 to both sides: 103 + 47 = 150."
+            }
+          ],
+          "right": "150. n − 47 = 103. Add 47 to both sides: 103 + 47 = 150.",
+          "shuffle": true,
+          "pic": {
+            "kind": "ebar",
+            "top": "n",
+            "parts": [
+              "103",
+              "47"
+            ],
+            "cut": 0.69
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A bakery sells 129 of its rolls and has 139 rolls left. In the diagram, m stands for all the rolls. What does the question mark stand for?",
+          "answer": "m",
+          "wrong": [
+            {
+              "option": "129",
+              "text": "129 is only one of the parts. The upper bar is the whole."
+            },
+            {
+              "option": "139",
+              "text": "139 is only one of the parts. The upper bar is the whole."
+            },
+            {
+              "option": "268",
+              "text": "This number is not in the story. The upper bar is the whole."
+            }
+          ],
+          "right": "m. The upper bar is the whole.",
+          "pic": {
+            "kind": "ebar",
+            "top": "?",
+            "parts": [
+              "139",
+              "129"
+            ],
+            "cut": 0.52
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A choir has 411 singers. 130 of them are adults, and the others are children. Use the diagram. How many children sing in the choir?",
+          "answer": "281",
+          "wrong": [
+            {
+              "option": "130",
+              "text": "130 is what is added to n. n + 130 = 411. Subtract 130 from both sides: 411 − 130 = 281."
+            },
+            {
+              "option": "271",
+              "text": "Check the tens. n + 130 = 411. Subtract 130 from both sides: 411 − 130 = 281."
+            },
+            {
+              "option": "181",
+              "text": "Check the hundreds. n + 130 = 411. Subtract 130 from both sides: 411 − 130 = 281."
+            }
+          ],
+          "right": "281. n + 130 = 411. Subtract 130 from both sides: 411 − 130 = 281.",
+          "shuffle": true,
+          "pic": {
+            "kind": "ebar",
+            "top": "411",
+            "parts": [
+              "n",
+              "130"
+            ],
+            "cut": 0.68
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The Bears score 50 points more than the Sharks. The Bears score 133 points. Find p, the points of the Sharks.",
+          "answer": "83",
+          "wrong": [
+            {
+              "option": "50",
+              "text": "50 is what is added to p. p + 50 = 133. Subtract 50 from both sides: 133 − 50 = 83."
+            },
+            {
+              "option": "183",
+              "text": "50 is added to p, so the inverse step is to subtract it. p + 50 = 133. Subtract 50 from both sides: 133 − 50 = 83."
+            },
+            {
+              "option": "133",
+              "text": "133 is p and 50 together. p + 50 = 133. Subtract 50 from both sides: 133 − 50 = 83."
+            }
+          ],
+          "right": "83. p + 50 = 133. Subtract 50 from both sides: 133 − 50 = 83.",
+          "shuffle": true,
+          "pic": {
+            "kind": "ebar",
+            "top": "133",
+            "parts": [
+              "p",
+              "50"
+            ],
+            "cut": 0.68,
+            "names": [
+              "Bears",
+              "Sharks"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A bakery sells 195 of its rolls and has 145 rolls left. Let n be all the rolls. Which diagram shows this?",
+          "answer": "Whole n; parts 145 and 195",
+          "wrong": [
+            {
+              "option": "Whole 145; parts n and n",
+              "text": "The 195 is missing. n is the whole."
+            },
+            {
+              "option": "Whole 145; parts n and 195",
+              "text": "145 would be the whole. n is the whole."
+            },
+            {
+              "option": "Whole 195; parts n and 145",
+              "text": "195 is not the whole. n is the whole."
+            }
+          ],
+          "right": "Whole n; parts 145 and 195. n is the whole.",
+          "optionPics": {
+            "Whole n; parts 145 and 195": {
+              "kind": "ebar",
+              "top": "n",
+              "parts": [
+                "145",
+                "195"
+              ],
+              "cut": 0.6
+            },
+            "Whole 145; parts n and 195": {
+              "kind": "ebar",
+              "top": "145",
+              "parts": [
+                "n",
+                "195"
+              ],
+              "cut": 0.6
+            },
+            "Whole 195; parts n and 145": {
+              "kind": "ebar",
+              "top": "195",
+              "parts": [
+                "n",
+                "145"
+              ],
+              "cut": 0.6
+            },
+            "Whole 145; parts n and n": {
+              "kind": "ebar",
+              "top": "145",
+              "parts": [
+                "n",
+                "n"
+              ],
+              "cut": 0.5
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

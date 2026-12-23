@@ -1,0 +1,345 @@
+{
+  "id": "g6-8.5.3",
+  "number": "8.5.3",
+  "name": "Interpret measures of center and variability",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "What do the measures tell?",
+      "text": "The mean and the median are measures of center: they tell you what is typical. The mean is the fair share, and the median has half of the data on each side. The range, the interquartile range, and the mean absolute deviation are measures of variability: they tell you how much the numbers differ. A small value means that the numbers are alike. To compare two groups, ask two questions: which group has the greater center, and which group varies more? The two answers are independent."
+    },
+    {
+      "heading": "Example",
+      "text": "Two machines fill 500 bottles a day on average. The one with the smaller deviation works more evenly."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Four players have the same mean, 28 points. The mean absolute deviation is 7 for Tao, 5 for Lea, 3 for Mei, and 6.5 for Kai. Who plays most evenly?",
+          "answer": "Mei",
+          "wrong": [
+            {
+              "option": "Tao",
+              "text": "With 7, the points of Tao vary more. A small mean absolute deviation means that the points are close together."
+            },
+            {
+              "option": "Lea",
+              "text": "With 5, the points of Lea vary more. A small mean absolute deviation means that the points are close together."
+            },
+            {
+              "option": "Kai",
+              "text": "With 6.5, the points of Kai vary more. A small mean absolute deviation means that the points are close together."
+            }
+          ],
+          "right": "Mei. A small mean absolute deviation means that the points are close together."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "For 7 parcels, the range is 14 kilograms. What does this mean?",
+          "answer": "The greatest and the least differ by 14 kilograms",
+          "wrong": [
+            {
+              "option": "On average, they are 14 kilograms away from the mean",
+              "text": "That would be the mean absolute deviation. The range goes from the least to the greatest number."
+            },
+            {
+              "option": "14 kilograms comes most often",
+              "text": "That would be the mode. The range goes from the least to the greatest number."
+            },
+            {
+              "option": "If all were equally heavy, each would weigh 14 kilograms",
+              "text": "That would be the mean. The range goes from the least to the greatest number."
+            }
+          ],
+          "right": "The greatest and the least differ by 14 kilograms. The range goes from the least to the greatest number."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Fish on a list: there are 14, the mean is 22 centimeters, and the range is 9 centimeters. How many centimeters do they measure all together?",
+          "answer": "308",
+          "wrong": [
+            {
+              "option": "286",
+              "text": "There are 14 fish. The mean shares the total equally, so 14 × 22 = 308."
+            },
+            {
+              "option": "434",
+              "text": "The range is not needed. The mean shares the total equally, so 14 × 22 = 308."
+            },
+            {
+              "option": "330",
+              "text": "There are 14 fish. The mean shares the total equally, so 14 × 22 = 308."
+            }
+          ],
+          "right": "308. The mean shares the total equally, so 14 × 22 = 308."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use the median and the interquartile range. What is true?",
+          "answer": "B is greater, but varies less",
+          "wrong": [
+            {
+              "option": "A is greater and varies more",
+              "text": "The median of B is greater. The median of B is greater, and the box of A is longer."
+            },
+            {
+              "option": "B is greater and varies more",
+              "text": "The box of A is longer, so A varies more. The median of B is greater, and the box of A is longer."
+            },
+            {
+              "option": "A is greater, but varies less",
+              "text": "The median of B is greater, and the box of A is longer. The median of B is greater, and the box of A is longer."
+            }
+          ],
+          "right": "B is greater, but varies less. The median of B is greater, and the box of A is longer.",
+          "pic": {
+            "kind": "bplot",
+            "from": 25,
+            "st": 1,
+            "boxes": [
+              [
+                26,
+                28,
+                30,
+                38,
+                40
+              ],
+              [
+                27,
+                30,
+                33,
+                37,
+                39
+              ]
+            ],
+            "names": [
+              "A",
+              "B"
+            ],
+            "t": "Height of a plant (cm)"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which numbers have a mean of 19 and a range of 12?",
+          "answer": "20, 26, 16, 14",
+          "wrong": [
+            {
+              "option": "10, 19, 22, 21",
+              "text": "Here the mean is 18, and the range is 12. 20 + 26 + 16 + 14 = 76, and 76 ÷ 4 = 19. The range is 26 − 14 = 12."
+            },
+            {
+              "option": "19, 24, 28, 13",
+              "text": "Here the mean is 21, and the range is 15. 20 + 26 + 16 + 14 = 76, and 76 ÷ 4 = 19. The range is 26 − 14 = 12."
+            },
+            {
+              "option": "23, 20, 13, 20",
+              "text": "Here the mean is 19, and the range is 10. 20 + 26 + 16 + 14 = 76, and 76 ÷ 4 = 19. The range is 26 − 14 = 12."
+            }
+          ],
+          "right": "20, 26, 16, 14. 20 + 26 + 16 + 14 = 76, and 76 ÷ 4 = 19. The range is 26 − 14 = 12."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Parcels of group A: mean 42 kilograms, mean absolute deviation 7.5. Group B: mean 46 kilograms, mean absolute deviation 10. Which conclusion is right?",
+          "answer": "The parcels of B are typically heavier, and the weights of B vary more",
+          "wrong": [
+            {
+              "option": "The parcels of A are typically heavier, and the weights of B vary more",
+              "text": "The mean of B is greater. Compare the means, 42 and 46, and the mean absolute deviations, 7.5 and 10."
+            },
+            {
+              "option": "The parcels of A are typically heavier, and the weights of A vary more",
+              "text": "The mean tells how great the numbers are, the mean absolute deviation how much they vary. Compare the means, 42 and 46, and the mean absolute deviations, 7.5 and 10."
+            },
+            {
+              "option": "The parcels of B are typically heavier, and the weights of A vary more",
+              "text": "The mean absolute deviation of B is greater, so B varies more. Compare the means, 42 and 46, and the mean absolute deviations, 7.5 and 10."
+            }
+          ],
+          "right": "The parcels of B are typically heavier, and the weights of B vary more. Compare the means, 42 and 46, and the mean absolute deviations, 7.5 and 10."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "What do the measures tell?",
+        "text": "The mean and the median are measures of center: they tell you what is typical. The mean is the fair share, and the median has half of the data on each side. The range, the interquartile range, and the mean absolute deviation are measures of variability: they tell you how much the numbers differ. A small value means that the numbers are alike. To compare two groups, ask two questions: which group has the greater center, and which group varies more? The two answers are independent."
+      },
+      {
+        "heading": "Example",
+        "text": "Two machines fill 500 bottles a day on average. The one with the smaller deviation works more evenly."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Four players have the same mean, 60 points. The mean absolute deviation is 14.5 for Lea, 3 for Sam, 9 for Tao, and 12.5 for Ana. Who plays least evenly?",
+            "answer": "Lea",
+            "wrong": [
+              {
+                "option": "Sam",
+                "text": "With 3, the points of Sam vary less. A great mean absolute deviation means that the points are far apart."
+              },
+              {
+                "option": "Tao",
+                "text": "With 9, the points of Tao vary less. A great mean absolute deviation means that the points are far apart."
+              },
+              {
+                "option": "Ana",
+                "text": "With 12.5, the points of Ana vary less. A great mean absolute deviation means that the points are far apart."
+              }
+            ],
+            "right": "Lea. A great mean absolute deviation means that the points are far apart."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The mean absolute deviation of 15 fish is 29 inches. What does it tell you?",
+            "answer": "On average, they are 29 inches away from the mean",
+            "wrong": [
+              {
+                "option": "29 inches comes most often",
+                "text": "That would be the mode. It is the mean distance from the mean."
+              },
+              {
+                "option": "The greatest and the least differ by 29 inches",
+                "text": "That would be the range. It is the mean distance from the mean."
+              },
+              {
+                "option": "Half of them measure 29 inches or less",
+                "text": "That would be the median. It is the mean distance from the mean."
+              }
+            ],
+            "right": "On average, they are 29 inches away from the mean. It is the mean distance from the mean."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Ropes on a list: there are 17, the mean is 18 yards, and the median is 6 yards. How many yards do they measure all together?",
+            "answer": "306",
+            "wrong": [
+              {
+                "option": "288",
+                "text": "There are 17 ropes. The mean shares the total equally, so 17 × 18 = 306."
+              },
+              {
+                "option": "35",
+                "text": "Multiply the mean by the number of things. The mean shares the total equally, so 17 × 18 = 306."
+              },
+              {
+                "option": "324",
+                "text": "There are 17 ropes. The mean shares the total equally, so 17 × 18 = 306."
+              }
+            ],
+            "right": "306. The mean shares the total equally, so 17 × 18 = 306."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Use the median and the interquartile range. What is true?",
+            "answer": "B is greater and varies more",
+            "wrong": [
+              {
+                "option": "A is greater and varies more",
+                "text": "The median of B is greater, and the box of B is longer. The median of B is greater, and the box of B is longer."
+              },
+              {
+                "option": "B is greater, but varies less",
+                "text": "The box of B is longer, so B varies more. The median of B is greater, and the box of B is longer."
+              },
+              {
+                "option": "A is greater, but varies less",
+                "text": "The median of B is greater. The median of B is greater, and the box of B is longer."
+              }
+            ],
+            "right": "B is greater and varies more. The median of B is greater, and the box of B is longer.",
+            "pic": {
+              "kind": "bplot",
+              "from": 0,
+              "st": 2,
+              "boxes": [
+                [
+                  6,
+                  10,
+                  18,
+                  22,
+                  26
+                ],
+                [
+                  2,
+                  6,
+                  26,
+                  32,
+                  38
+                ]
+              ],
+              "names": [
+                "A",
+                "B"
+              ],
+              "t": "Length of a rope (yd)"
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Which numbers have a mean of 39 and a range of 14?",
+            "answer": "43, 43, 41, 29",
+            "wrong": [
+              {
+                "option": "46, 37, 45, 28",
+                "text": "Here the mean is 39, and the range is 18. 43 + 43 + 41 + 29 = 156, and 156 ÷ 4 = 39. The range is 43 − 29 = 14."
+              },
+              {
+                "option": "46, 36, 38, 32",
+                "text": "Here the mean is 38, and the range is 14. 43 + 43 + 41 + 29 = 156, and 156 ÷ 4 = 39. The range is 43 − 29 = 14."
+              },
+              {
+                "option": "45, 37, 28, 38",
+                "text": "Here the mean is 37, and the range is 17. 43 + 43 + 41 + 29 = 156, and 156 ÷ 4 = 39. The range is 43 − 29 = 14."
+              }
+            ],
+            "right": "43, 43, 41, 29. 43 + 43 + 41 + 29 = 156, and 156 ÷ 4 = 39. The range is 43 − 29 = 14."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Ropes of group A: mean 32 yards, mean absolute deviation 6. Group B: mean 26 yards, mean absolute deviation 8.5. Which conclusion is right?",
+            "answer": "The ropes of A are typically longer, and the lengths of B vary more",
+            "wrong": [
+              {
+                "option": "The ropes of B are typically longer, and the lengths of A vary more",
+                "text": "The mean tells how great the numbers are, the mean absolute deviation how much they vary. Compare the means, 32 and 26, and the mean absolute deviations, 6 and 8.5."
+              },
+              {
+                "option": "The ropes of A are typically longer, and the lengths of A vary more",
+                "text": "The mean absolute deviation of B is greater, so B varies more. Compare the means, 32 and 26, and the mean absolute deviations, 6 and 8.5."
+              },
+              {
+                "option": "The ropes of B are typically longer, and the lengths of B vary more",
+                "text": "The mean of A is greater. Compare the means, 32 and 26, and the mean absolute deviations, 6 and 8.5."
+              }
+            ],
+            "right": "The ropes of A are typically longer, and the lengths of B vary more. Compare the means, 32 and 26, and the mean absolute deviations, 6 and 8.5."
+          }
+        ]
+      }
+    ]
+  }
+}

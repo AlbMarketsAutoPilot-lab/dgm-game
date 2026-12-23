@@ -1,0 +1,153 @@
+{
+  "id": "g6-3.2.3",
+  "number": "3.2.3",
+  "name": "Least common multiple",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Where the multiples meet",
+      "text": "A common multiple can be divided by both numbers. The least one is the least common multiple, or LCM. Write the multiples of the greater number, and stop at the first one that the other number goes into. Or use the prime factorizations: take each prime as often as it is in the number that has more of it. The product of two numbers is always a common multiple, but often not the least one. For three numbers, find the LCM of two, and then the LCM of this and the third. If you multiply the GCF and the LCM of two numbers, you get the product of the two numbers."
+    },
+    {
+      "heading": "Example",
+      "text": "The LCM of 200 and 300 is 600, not 60,000."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the LCM of 6 and 22.",
+          "answer": "66",
+          "wrong": [
+            {
+              "option": "132",
+              "text": "132 is a common multiple, but not the least one. 66 = 6 × 11 = 22 × 3, and no lesser number works."
+            },
+            {
+              "option": "67",
+              "text": "That is 1 too much. 66 = 6 × 11 = 22 × 3, and no lesser number works."
+            },
+            {
+              "option": "68",
+              "text": "That is 2 too much. 66 = 6 × 11 = 22 × 3, and no lesser number works."
+            }
+          ],
+          "right": "66. 66 = 6 × 11 = 22 × 3, and no lesser number works.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Two numbers have the prime factorizations 2 × 3 × 3 × 3 and 2 × 2 × 3 × 11. What is their LCM?",
+          "answer": "1,188",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "That is the greatest common factor. Take each prime as often as it is in the number that has more of it: 2 × 2 × 3 × 3 × 3 × 11 = 1,188."
+            },
+            {
+              "option": "396",
+              "text": "One factor 3 is missing. Take each prime as often as it is in the number that has more of it: 2 × 2 × 3 × 3 × 3 × 11 = 1,188."
+            },
+            {
+              "option": "2,376",
+              "text": "The shared factor 2 is counted twice. Take each prime as often as it is in the number that has more of it: 2 × 2 × 3 × 3 × 3 × 11 = 1,188."
+            }
+          ],
+          "right": "1,188. Take each prime as often as it is in the number that has more of it: 2 × 2 × 3 × 3 × 3 × 11 = 1,188.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the least number that is a multiple of 7, 17 and 14.",
+          "answer": "238",
+          "wrong": [
+            {
+              "option": "119",
+              "text": "119 is not a multiple of 14. The LCM of 7 and 17 is 119, and the LCM of 119 and 14 is 238."
+            },
+            {
+              "option": "38",
+              "text": "That adds the three numbers. The LCM of 7 and 17 is 119, and the LCM of 119 and 14 is 238."
+            },
+            {
+              "option": "1,666",
+              "text": "That is a common multiple, but not the least one. The LCM of 7 and 17 is 119, and the LCM of 119 and 14 is 238."
+            }
+          ],
+          "right": "238. The LCM of 7 and 17 is 119, and the LCM of 119 and 14 is 238.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which two numbers have the least common multiple 42?",
+          "answer": "6 and 14",
+          "wrong": [
+            {
+              "option": "11 and 14",
+              "text": "Their least common multiple is 154. 42 = 6 × 7 = 14 × 3, and no lesser number works."
+            },
+            {
+              "option": "7 and 21",
+              "text": "Their least common multiple is 21. 42 = 6 × 7 = 14 × 3, and no lesser number works."
+            },
+            {
+              "option": "7 and 14",
+              "text": "Their least common multiple is 14. 42 = 6 × 7 = 14 × 3, and no lesser number works."
+            }
+          ],
+          "right": "6 and 14. 42 = 6 × 7 = 14 × 3, and no lesser number works."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The least common multiple of 8 and n is 40. Which number can n be?",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "The least common multiple of 8 and 4 is 8. 40 = 8 × 5 = 20 × 2, and no lesser number works."
+            },
+            {
+              "option": "80",
+              "text": "The least common multiple of 8 and 80 is 80. 40 = 8 × 5 = 20 × 2, and no lesser number works."
+            },
+            {
+              "option": "28",
+              "text": "The least common multiple of 8 and 28 is 56. 40 = 8 × 5 = 20 × 2, and no lesser number works."
+            }
+          ],
+          "right": "20. 40 = 8 × 5 = 20 × 2, and no lesser number works."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The greatest common factor of 39 and n is 13, and their least common multiple is 78. What is n?",
+          "answer": "26",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "78 ÷ 39 is only the part that 39 does not have; multiply by 13 too. 78 ÷ 39 = 2, and 2 × 13 = 26."
+            },
+            {
+              "option": "6",
+              "text": "That is 78 ÷ 13, but its GCF with 39 or their LCM is not right. 78 ÷ 39 = 2, and 2 × 13 = 26."
+            },
+            {
+              "option": "25",
+              "text": "That is 1 too little. 78 ÷ 39 = 2, and 2 × 13 = 26."
+            }
+          ],
+          "right": "26. 78 ÷ 39 = 2, and 2 × 13 = 26.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

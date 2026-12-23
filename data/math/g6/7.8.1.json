@@ -1,0 +1,359 @@
+{
+  "id": "g6-7.8.1",
+  "number": "7.8.1",
+  "name": "Volume of cubes and rectangular prisms with fractional side lengths",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Small cubes fill the box",
+      "text": "The volume of a box is length times width times height, also if the edges are fractions. Change mixed numbers into fractions first, then multiply. Why does it work? Fill the box with small cubes. If their edge is a unit fraction, count how many fit along each edge, and multiply. But each small cube is only a small part of a unit cube: with half the edge, it needs 8 of them, and with a third of the edge 27. If you shorten all edges, the volume gets smaller three times."
+    },
+    {
+      "heading": "Example",
+      "text": "Cubes with an edge of 1/10 unit: 10 of them fit along each edge, so 1,000 of them fill a unit cube."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each edge of a cube is 3 1/2 meters long. What is its volume, in cubic meters?",
+          "answer": "42 7/8",
+          "wrong": [
+            {
+              "option": "64",
+              "text": "Do not round the edge. 3 1/2 × 3 1/2 × 3 1/2 = 7/2 × 7/2 × 7/2 = 42 7/8."
+            },
+            {
+              "option": "73 1/2",
+              "text": "That is the surface area. 3 1/2 × 3 1/2 × 3 1/2 = 7/2 × 7/2 × 7/2 = 42 7/8."
+            },
+            {
+              "option": "43",
+              "text": "That is 1/8 too much. 3 1/2 × 3 1/2 × 3 1/2 = 7/2 × 7/2 × 7/2 = 42 7/8."
+            }
+          ],
+          "right": "42 7/8. 3 1/2 × 3 1/2 × 3 1/2 = 7/2 × 7/2 × 7/2 = 42 7/8."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the volume, in cubic centimeters?",
+          "answer": "22 11/12",
+          "wrong": [
+            {
+              "option": "45 5/6",
+              "text": "Multiply the three edges only once. 5 1/2 × 2 1/2 × 1 2/3 = 11/2 × 5/2 × 5/3 = 22 11/12."
+            },
+            {
+              "option": "36",
+              "text": "Do not round the edges. 5 1/2 × 2 1/2 × 1 2/3 = 11/2 × 5/2 × 5/3 = 22 11/12."
+            },
+            {
+              "option": "23",
+              "text": "That is 1/12 too much. 5 1/2 × 2 1/2 × 1 2/3 = 11/2 × 5/2 × 5/3 = 22 11/12."
+            }
+          ],
+          "right": "22 11/12. 5 1/2 × 2 1/2 × 1 2/3 = 11/2 × 5/2 × 5/3 = 22 11/12.",
+          "pic": {
+            "kind": "prism",
+            "cols": [
+              [
+                5.5,
+                1.666667
+              ]
+            ],
+            "w": 2.5,
+            "u": "cm",
+            "t": [
+              "5 1/2",
+              "2 1/2",
+              "1 2/3"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A box is 6 1/2 by 1 1/2 by 2 1/2 meters. How many cubes with an edge of 1/2 meter fit in it?",
+          "answer": "195",
+          "wrong": [
+            {
+              "option": "21",
+              "text": "Multiply the numbers of cubes along the edges. Along the edges there are 13, 3, and 5 small cubes. 13 × 3 × 5 = 195."
+            },
+            {
+              "option": "39",
+              "text": "That is only the bottom layer. Along the edges there are 13, 3, and 5 small cubes. 13 × 3 × 5 = 195."
+            },
+            {
+              "option": "390",
+              "text": "Count the layers again. Along the edges there are 13, 3, and 5 small cubes. 13 × 3 × 5 = 195."
+            }
+          ],
+          "right": "195. Along the edges there are 13, 3, and 5 small cubes. 13 × 3 × 5 = 195."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "750 cubes with edges of 1/5 meter fill a box without any gaps. What is the volume of the box, in cubic meters?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "Check the division again. One small cube has 1/5 × 1/5 × 1/5 = 1/125. So 125 of them make a unit cube, and 750 ÷ 125 = 6."
+            },
+            {
+              "option": "750",
+              "text": "The small cubes are smaller than a unit cube. One small cube has 1/5 × 1/5 × 1/5 = 1/125. So 125 of them make a unit cube, and 750 ÷ 125 = 6."
+            },
+            {
+              "option": "30",
+              "text": "One small cube has a volume of 1/5 × 1/5 × 1/5. One small cube has 1/5 × 1/5 × 1/5 = 1/125. So 125 of them make a unit cube, and 750 ÷ 125 = 6."
+            }
+          ],
+          "right": "6. One small cube has 1/5 × 1/5 × 1/5 = 1/125. So 125 of them make a unit cube, and 750 ÷ 125 = 6."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The volume is 48 1/8 cubic meters. How high is it?",
+          "answer": "1 3/4",
+          "wrong": [
+            {
+              "option": "2 3/4",
+              "text": "Check: the three edges must give the volume. The base is 5 1/2 × 5 = 27 1/2. 48 1/8 ÷ 27 1/2 = 385/8 × 2/55 = 1 3/4."
+            },
+            {
+              "option": "9 5/8",
+              "text": "Divide by the length 5 1/2, too. The base is 5 1/2 × 5 = 27 1/2. 48 1/8 ÷ 27 1/2 = 385/8 × 2/55 = 1 3/4."
+            },
+            {
+              "option": "3 1/2",
+              "text": "That is twice as high. The base is 5 1/2 × 5 = 27 1/2. 48 1/8 ÷ 27 1/2 = 385/8 × 2/55 = 1 3/4."
+            }
+          ],
+          "right": "1 3/4. The base is 5 1/2 × 5 = 27 1/2. 48 1/8 ÷ 27 1/2 = 385/8 × 2/55 = 1 3/4.",
+          "pic": {
+            "kind": "prism",
+            "cols": [
+              [
+                5.5,
+                1.75
+              ]
+            ],
+            "w": 5,
+            "u": "m",
+            "ask": "h",
+            "t": [
+              "5 1/2",
+              "5",
+              "1 3/4"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A box has a volume of 336 cubic centimeters. In a small model, every edge is only one fourth as long. What is the volume of the model, in cubic centimeters?",
+          "answer": "5 1/4",
+          "wrong": [
+            {
+              "option": "10 1/2",
+              "text": "That is twice as much. 1/4 × 1/4 × 1/4 = 1/64, so the volume is 336 ÷ 64 = 5 1/4."
+            },
+            {
+              "option": "28",
+              "text": "Multiply the three fractions, do not add them. 1/4 × 1/4 × 1/4 = 1/64, so the volume is 336 ÷ 64 = 5 1/4."
+            },
+            {
+              "option": "21",
+              "text": "All three edges get shorter, not only two. 1/4 × 1/4 × 1/4 = 1/64, so the volume is 336 ÷ 64 = 5 1/4."
+            }
+          ],
+          "right": "5 1/4. 1/4 × 1/4 × 1/4 = 1/64, so the volume is 336 ÷ 64 = 5 1/4."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Small cubes fill the box",
+        "text": "The volume of a box is length times width times height, also if the edges are fractions. Change mixed numbers into fractions first, then multiply. Why does it work? Fill the box with small cubes. If their edge is a unit fraction, count how many fit along each edge, and multiply. But each small cube is only a small part of a unit cube: with half the edge, it needs 8 of them, and with a third of the edge 27. If you shorten all edges, the volume gets smaller three times."
+      },
+      {
+        "heading": "Example",
+        "text": "Cubes with an edge of 1/10 unit: 10 of them fit along each edge, so 1,000 of them fill a unit cube."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A cube has edges of 6 1/2 inches. How many cubic inches is its volume?",
+            "answer": "274 5/8",
+            "wrong": [
+              {
+                "option": "84 1/2",
+                "text": "The edge is a factor three times. 6 1/2 × 6 1/2 × 6 1/2 = 13/2 × 13/2 × 13/2 = 274 5/8."
+              },
+              {
+                "option": "216",
+                "text": "The fraction counts too. 6 1/2 × 6 1/2 × 6 1/2 = 13/2 × 13/2 × 13/2 = 274 5/8."
+              },
+              {
+                "option": "216 1/8",
+                "text": "That multiplies the whole numbers and the fractions apart from each other. 6 1/2 × 6 1/2 × 6 1/2 = 13/2 × 13/2 × 13/2 = 274 5/8."
+              }
+            ],
+            "right": "274 5/8. 6 1/2 × 6 1/2 × 6 1/2 = 13/2 × 13/2 × 13/2 = 274 5/8."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "What is the volume, in cubic feet?",
+            "answer": "24 3/8",
+            "wrong": [
+              {
+                "option": "10 1/12",
+                "text": "Multiply the three edges, do not add them. 4 1/3 × 1 1/4 × 4 1/2 = 13/3 × 5/4 × 9/2 = 24 3/8."
+              },
+              {
+                "option": "50",
+                "text": "Do not round the edges. 4 1/3 × 1 1/4 × 4 1/2 = 13/3 × 5/4 × 9/2 = 24 3/8."
+              },
+              {
+                "option": "48 3/4",
+                "text": "Multiply the three edges only once. 4 1/3 × 1 1/4 × 4 1/2 = 13/3 × 5/4 × 9/2 = 24 3/8."
+              }
+            ],
+            "right": "24 3/8. 4 1/3 × 1 1/4 × 4 1/2 = 13/3 × 5/4 × 9/2 = 24 3/8.",
+            "pic": {
+              "kind": "prism",
+              "cols": [
+                [
+                  4.333333,
+                  4.5
+                ]
+              ],
+              "w": 1.25,
+              "u": "ft",
+              "t": [
+                "4 1/3",
+                "1 1/4",
+                "4 1/2"
+              ]
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A box is 4 1/2 by 3 1/2 by 4 inches. How many cubes with an edge of 1/2 inch fit in it?",
+            "answer": "504",
+            "wrong": [
+              {
+                "option": "24",
+                "text": "Multiply the numbers of cubes along the edges. Along the edges there are 9, 7, and 8 small cubes. 9 × 7 × 8 = 504."
+              },
+              {
+                "option": "63",
+                "text": "That is the volume of the box. Along the edges there are 9, 7, and 8 small cubes. 9 × 7 × 8 = 504."
+              },
+              {
+                "option": "252",
+                "text": "One cube is 1/2 long, 1/2 wide, and 1/2 high. Along the edges there are 9, 7, and 8 small cubes. 9 × 7 × 8 = 504."
+              }
+            ],
+            "right": "504. Along the edges there are 9, 7, and 8 small cubes. 9 × 7 × 8 = 504."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "44 cubes with edges of 1/2 foot fill a box without any gaps. What is the volume of the box, in cubic feet?",
+            "answer": "5 1/2",
+            "wrong": [
+              {
+                "option": "4 1/2",
+                "text": "Check the division again. One small cube has 1/2 × 1/2 × 1/2 = 1/8. So 8 of them make a unit cube, and 44 ÷ 8 = 5 1/2."
+              },
+              {
+                "option": "2 3/4",
+                "text": "That is only half as much. One small cube has 1/2 × 1/2 × 1/2 = 1/8. So 8 of them make a unit cube, and 44 ÷ 8 = 5 1/2."
+              },
+              {
+                "option": "11",
+                "text": "One small cube has a volume of 1/2 × 1/2 × 1/2. One small cube has 1/2 × 1/2 × 1/2 = 1/8. So 8 of them make a unit cube, and 44 ÷ 8 = 5 1/2."
+              }
+            ],
+            "right": "5 1/2. One small cube has 1/2 × 1/2 × 1/2 = 1/8. So 8 of them make a unit cube, and 44 ÷ 8 = 5 1/2."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The volume is 14 7/8 cubic inches. How high is it?",
+            "answer": "2 1/3",
+            "wrong": [
+              {
+                "option": "3 1/3",
+                "text": "Check: the three edges must give the volume. The base is 4 1/4 × 1 1/2 = 6 3/8. 14 7/8 ÷ 6 3/8 = 119/8 × 8/51 = 2 1/3."
+              },
+              {
+                "option": "9 11/12",
+                "text": "Divide by the length 4 1/4, too. The base is 4 1/4 × 1 1/2 = 6 3/8. 14 7/8 ÷ 6 3/8 = 119/8 × 8/51 = 2 1/3."
+              },
+              {
+                "option": "8 1/2",
+                "text": "Divide, do not subtract. The base is 4 1/4 × 1 1/2 = 6 3/8. 14 7/8 ÷ 6 3/8 = 119/8 × 8/51 = 2 1/3."
+              }
+            ],
+            "right": "2 1/3. The base is 4 1/4 × 1 1/2 = 6 3/8. 14 7/8 ÷ 6 3/8 = 119/8 × 8/51 = 2 1/3.",
+            "pic": {
+              "kind": "prism",
+              "cols": [
+                [
+                  4.25,
+                  2.333333
+                ]
+              ],
+              "w": 1.5,
+              "u": "in.",
+              "ask": "h",
+              "t": [
+                "4 1/4",
+                "1 1/2",
+                "2 1/3"
+              ]
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Every edge of a box is made half as long. The old volume was 56 cubic inches. What is the new volume, in cubic inches?",
+            "answer": "7",
+            "wrong": [
+              {
+                "option": "9 1/3",
+                "text": "That is not the product of the three fractions. 1/2 × 1/2 × 1/2 = 1/8, so the volume is 56 ÷ 8 = 7."
+              },
+              {
+                "option": "48",
+                "text": "Divide, do not subtract. 1/2 × 1/2 × 1/2 = 1/8, so the volume is 56 ÷ 8 = 7."
+              },
+              {
+                "option": "14",
+                "text": "All three edges get shorter, not only two. 1/2 × 1/2 × 1/2 = 1/8, so the volume is 56 ÷ 8 = 7."
+              }
+            ],
+            "right": "7. 1/2 × 1/2 × 1/2 = 1/8, so the volume is 56 ÷ 8 = 7."
+          }
+        ]
+      }
+    ]
+  }
+}

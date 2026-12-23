@@ -1,0 +1,274 @@
+{
+  "id": "g6-8.7.1",
+  "number": "8.7.1",
+  "name": "Describe distributions in dot plots",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Center, spread, and shape",
+      "text": "A distribution tells how data are spread. Look at the shape first. It is symmetric if the left side looks like the right side. It is skewed right if a long tail goes to the right, and skewed left if the tail goes to the left. The tail gives the name, not the high part. A peak is a high column, a cluster is a group of dots, and a gap is a place without dots. The tail also pulls the mean to its side. Then find the center and the spread, for example the median and the range."
+    },
+    {
+      "heading": "Example",
+      "text": "House prices are often skewed right: most are near $300,000, and a few cost $2,000,000."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which words describe the shape of the dot plot?",
+          "answer": "Skewed left",
+          "wrong": [
+            {
+              "option": "Skewed right",
+              "text": "Then the long tail would go to the right. Most dots stand on the right, and a long tail goes to the left."
+            },
+            {
+              "option": "Symmetric",
+              "text": "Then the left side would look like the right side. Most dots stand on the right, and a long tail goes to the left."
+            },
+            {
+              "option": "All columns equal",
+              "text": "Then every number would have the same count of dots. Most dots stand on the right, and a long tail goes to the left."
+            }
+          ],
+          "right": "Skewed left. Most dots stand on the right, and a long tail goes to the left.",
+          "pic": {
+            "kind": "dplot",
+            "from": 2,
+            "xs": [
+              1,
+              1,
+              1,
+              2,
+              3,
+              5,
+              4
+            ],
+            "t": "Eggs in a nest"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Where does the dot plot have a gap?",
+          "answer": "16 to 17",
+          "wrong": [
+            {
+              "option": "18 to 20",
+              "text": "Dots stand there. A gap has no dots. There are no dots above these numbers."
+            },
+            {
+              "option": "17 to 18",
+              "text": "There are dots above 18. There are no dots above these numbers."
+            },
+            {
+              "option": "13 to 20",
+              "text": "That is the whole dot plot. There are no dots above these numbers."
+            }
+          ],
+          "right": "16 to 17. There are no dots above these numbers.",
+          "pic": {
+            "kind": "dplot",
+            "from": 13,
+            "xs": [
+              1,
+              1,
+              2,
+              0,
+              0,
+              3,
+              5,
+              1
+            ],
+            "t": "Emails in a day"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the dot plot that is skewed right.",
+          "answer": "Dots: 5, 5, 3, 1, 1, 1 above the numbers from 5 to 10",
+          "wrong": [
+            {
+              "option": "Dots: 1, 1, 1, 3, 5, 5 above the numbers from 5 to 10",
+              "text": "Look at this shape. Most dots stand on the right, and a long tail goes to the left. Most dots stand on the left, and a long tail goes to the right."
+            },
+            {
+              "option": "Dots: 3, 3, 3, 3, 3, 3 above the numbers from 5 to 10",
+              "text": "Look at this shape. Every number has the same count of dots. Most dots stand on the left, and a long tail goes to the right."
+            },
+            {
+              "option": "Dots: 4, 2, 1, 1, 1, 2, 4 above the numbers from 5 to 11",
+              "text": "Look at this shape. The left side looks like the right side. Most dots stand on the left, and a long tail goes to the right."
+            }
+          ],
+          "right": "Dots: 5, 5, 3, 1, 1, 1 above the numbers from 5 to 10. Most dots stand on the left, and a long tail goes to the right.",
+          "optionPics": {
+            "Dots: 5, 5, 3, 1, 1, 1 above the numbers from 5 to 10": {
+              "kind": "dplot",
+              "from": 5,
+              "xs": [
+                5,
+                5,
+                3,
+                1,
+                1,
+                1
+              ],
+              "sm": true
+            },
+            "Dots: 1, 1, 1, 3, 5, 5 above the numbers from 5 to 10": {
+              "kind": "dplot",
+              "from": 5,
+              "xs": [
+                1,
+                1,
+                1,
+                3,
+                5,
+                5
+              ],
+              "sm": true
+            },
+            "Dots: 3, 3, 3, 3, 3, 3 above the numbers from 5 to 10": {
+              "kind": "dplot",
+              "from": 5,
+              "xs": [
+                3,
+                3,
+                3,
+                3,
+                3,
+                3
+              ],
+              "sm": true
+            },
+            "Dots: 4, 2, 1, 1, 1, 2, 4 above the numbers from 5 to 11": {
+              "kind": "dplot",
+              "from": 5,
+              "xs": [
+                4,
+                2,
+                1,
+                1,
+                1,
+                2,
+                4
+              ],
+              "sm": true
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Compare the mean and the median. What is true?",
+          "answer": "The mean and the median are equal",
+          "wrong": [
+            {
+              "option": "The dot plot does not show it",
+              "text": "You see every number, and the shape shows it. Both sides look the same, so the mean and the median are in the middle."
+            },
+            {
+              "option": "The median is greater than the mean",
+              "text": "That needs a tail on the left. Both sides look the same, so the mean and the median are in the middle."
+            },
+            {
+              "option": "The mean is greater than the median",
+              "text": "That needs a tail on the right. Both sides look the same, so the mean and the median are in the middle."
+            }
+          ],
+          "right": "The mean and the median are equal. Both sides look the same, so the mean and the median are in the middle.",
+          "pic": {
+            "kind": "dplot",
+            "from": 37,
+            "xs": [
+              1,
+              3,
+              5,
+              3,
+              1
+            ],
+            "t": "Songs on a playlist"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which words and numbers describe the dot plot?",
+          "answer": "Median 16, range 6, symmetric",
+          "wrong": [
+            {
+              "option": "Median 16, range 6, skewed right",
+              "text": "Look at the shape again. The left side looks like the right side. The middle dot stands above 16, and the range is 19 − 13 = 6. The left side looks like the right side."
+            },
+            {
+              "option": "Median 5, range 6, symmetric",
+              "text": "The median is a number under the line, not the height of the dots. The middle dot stands above 16, and the range is 19 − 13 = 6. The left side looks like the right side."
+            },
+            {
+              "option": "Median 17, range 6, symmetric",
+              "text": "Count the dots from both ends to the middle again. The middle dot stands above 16, and the range is 19 − 13 = 6. The left side looks like the right side."
+            }
+          ],
+          "right": "Median 16, range 6, symmetric. The middle dot stands above 16, and the range is 19 − 13 = 6. The left side looks like the right side.",
+          "pic": {
+            "kind": "dplot",
+            "from": 13,
+            "xs": [
+              1,
+              2,
+              3,
+              5,
+              3,
+              2,
+              1
+            ],
+            "t": "Pages in a chapter"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What percent of the days are in the smaller cluster?",
+          "answer": "40%",
+          "wrong": [
+            {
+              "option": "50%",
+              "text": "Count the dots again. It goes from 14 to 16 and has 4 of the 10 dots. 4 ÷ 10 = 0.4, and that is 40%."
+            },
+            {
+              "option": "60%",
+              "text": "That is the larger cluster. It goes from 14 to 16 and has 4 of the 10 dots. 4 ÷ 10 = 0.4, and that is 40%."
+            },
+            {
+              "option": "41%",
+              "text": "That is 1% too much. It goes from 14 to 16 and has 4 of the 10 dots. 4 ÷ 10 = 0.4, and that is 40%."
+            }
+          ],
+          "right": "40%. It goes from 14 to 16 and has 4 of the 10 dots. 4 ÷ 10 = 0.4, and that is 40%.",
+          "pic": {
+            "kind": "dplot",
+            "from": 9,
+            "xs": [
+              1,
+              3,
+              2,
+              0,
+              0,
+              1,
+              2,
+              1
+            ],
+            "t": "Emails in a day"
+          }
+        }
+      ]
+    }
+  ]
+}

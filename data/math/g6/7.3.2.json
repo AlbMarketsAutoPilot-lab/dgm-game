@@ -1,0 +1,801 @@
+{
+  "id": "g6-7.3.2",
+  "number": "7.3.2",
+  "name": "Area of trapezoids",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Add, multiply, take half",
+      "text": "Add the two parallel sides, multiply the sum by the height, and divide by 2. The slanted sides are not needed for the area. To go backward, double the area first. Divide it by the height, and you get the sum of the parallel sides. Divide it by this sum, and you get the height. If you know the perimeter and the slanted sides, subtract them: the parallel sides are left, and only their sum counts. If one parallel side is a number of times as long as the other, think of the sum as equal parts."
+    },
+    {
+      "heading": "Example",
+      "text": "Parallel sides of 100 and 900 units and a height of 200 units make 100,000 square units."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many square meters is the area?",
+          "answer": "327.6",
+          "wrong": [
+            {
+              "option": "470.4",
+              "text": "That uses only the bottom side. (11 + 28) × 16.8 ÷ 2 = 39 × 16.8 ÷ 2 = 327.6."
+            },
+            {
+              "option": "655.2",
+              "text": "Take half of the product. (11 + 28) × 16.8 ÷ 2 = 39 × 16.8 ÷ 2 = 327.6."
+            },
+            {
+              "option": "341.25",
+              "text": "The slanted side is not the height. (11 + 28) × 16.8 ÷ 2 = 39 × 16.8 ÷ 2 = 327.6."
+            }
+          ],
+          "right": "327.6. (11 + 28) × 16.8 ÷ 2 = 39 × 16.8 ÷ 2 = 327.6.",
+          "pic": {
+            "kind": "afig",
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    28,
+                    0
+                  ],
+                  [
+                    15.9,
+                    16.8
+                  ],
+                  [
+                    4.9,
+                    16.8
+                  ]
+                ],
+                0
+              ]
+            ],
+            "dims": [
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  28,
+                  0
+                ],
+                "t": "28 m",
+                "at": "s"
+              },
+              {
+                "a": [
+                  4.9,
+                  16.8
+                ],
+                "b": [
+                  15.9,
+                  16.8
+                ],
+                "t": "11 m",
+                "at": "n"
+              },
+              {
+                "a": [
+                  4.9,
+                  16.8
+                ],
+                "b": [
+                  4.9,
+                  0
+                ],
+                "t": "16.8 m",
+                "at": "e",
+                "dash": true
+              },
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  4.9,
+                  16.8
+                ],
+                "t": "17.5 m",
+                "at": "w"
+              }
+            ],
+            "rt": [
+              [
+                [
+                  4.9,
+                  0
+                ],
+                [
+                  28,
+                  0
+                ],
+                [
+                  4.9,
+                  16.8
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Area: 120 square meters. How high is it?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "Check it with the area again. 2 × 120 = 240, and the parallel sides are 6.5 + 13.5 = 20 together. 240 ÷ 20 = 12."
+            },
+            {
+              "option": "12.5",
+              "text": "Check it with the area again. 2 × 120 = 240, and the parallel sides are 6.5 + 13.5 = 20 together. 240 ÷ 20 = 12."
+            },
+            {
+              "option": "24",
+              "text": "Double the area only once. 2 × 120 = 240, and the parallel sides are 6.5 + 13.5 = 20 together. 240 ÷ 20 = 12."
+            }
+          ],
+          "right": "12. 2 × 120 = 240, and the parallel sides are 6.5 + 13.5 = 20 together. 240 ÷ 20 = 12.",
+          "pic": {
+            "kind": "afig",
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    13.5,
+                    0
+                  ],
+                  [
+                    6.5,
+                    12
+                  ],
+                  [
+                    0,
+                    12
+                  ]
+                ],
+                0
+              ]
+            ],
+            "dims": [
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  13.5,
+                  0
+                ],
+                "t": "13.5 m",
+                "at": "s"
+              },
+              {
+                "a": [
+                  0,
+                  12
+                ],
+                "b": [
+                  6.5,
+                  12
+                ],
+                "t": "6.5 m",
+                "at": "n"
+              },
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  0,
+                  12
+                ],
+                "t": "?",
+                "at": "w"
+              }
+            ],
+            "rt": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  13.5,
+                  0
+                ],
+                [
+                  0,
+                  12
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A trapezoid is 4 centimeters high. Its parallel sides are 4 1/4 and 6 1/3 centimeters long. How many square centimeters is its area?",
+          "answer": "21 1/6",
+          "wrong": [
+            {
+              "option": "17",
+              "text": "Add both parallel sides first. 4 1/4 + 6 1/3 = 10 7/12. 10 7/12 × 4 = 127/12 × 4 = 42 1/3. Half of it is 21 1/6."
+            },
+            {
+              "option": "20",
+              "text": "The fractions count too. 4 1/4 + 6 1/3 = 10 7/12. 10 7/12 × 4 = 127/12 × 4 = 42 1/3. Half of it is 21 1/6."
+            },
+            {
+              "option": "42 1/3",
+              "text": "Take half of the product. 4 1/4 + 6 1/3 = 10 7/12. 10 7/12 × 4 = 127/12 × 4 = 42 1/3. Half of it is 21 1/6."
+            }
+          ],
+          "right": "21 1/6. 4 1/4 + 6 1/3 = 10 7/12. 10 7/12 × 4 = 127/12 × 4 = 42 1/3. Half of it is 21 1/6."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Area: 424 square centimeters. Find the missing length.",
+          "answer": "33",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "The two parallel sides are not that close. 2 × 424 = 848. Both parallel sides together are 848 ÷ 16 = 53. 53 − 20 = 33."
+            },
+            {
+              "option": "32",
+              "text": "Check it with the area again. 2 × 424 = 848. Both parallel sides together are 848 ÷ 16 = 53. 53 − 20 = 33."
+            },
+            {
+              "option": "53",
+              "text": "That is the sum of both parallel sides. Subtract 20. 2 × 424 = 848. Both parallel sides together are 848 ÷ 16 = 53. 53 − 20 = 33."
+            }
+          ],
+          "right": "33. 2 × 424 = 848. Both parallel sides together are 848 ÷ 16 = 53. 53 − 20 = 33.",
+          "pic": {
+            "kind": "afig",
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    33,
+                    0
+                  ],
+                  [
+                    25,
+                    16
+                  ],
+                  [
+                    5,
+                    16
+                  ]
+                ],
+                0
+              ]
+            ],
+            "dims": [
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  33,
+                  0
+                ],
+                "t": "?",
+                "at": "s"
+              },
+              {
+                "a": [
+                  5,
+                  16
+                ],
+                "b": [
+                  25,
+                  16
+                ],
+                "t": "20 cm",
+                "at": "n"
+              },
+              {
+                "a": [
+                  5,
+                  16
+                ],
+                "b": [
+                  5,
+                  0
+                ],
+                "t": "16 cm",
+                "at": "e",
+                "dash": true
+              }
+            ],
+            "rt": [
+              [
+                [
+                  5,
+                  0
+                ],
+                [
+                  33,
+                  0
+                ],
+                [
+                  5,
+                  16
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A trapezoid with two equal slanted sides of 17 meters has a perimeter of 58 meters and a height of 15 meters. How many square meters is its area?",
+          "answer": "180",
+          "wrong": [
+            {
+              "option": "204",
+              "text": "Multiply by the height, not by the slanted side. The parallel sides together are 58 − 2 × 17 = 24. The area is 24 × 15 ÷ 2 = 180."
+            },
+            {
+              "option": "195",
+              "text": "Check the sum of the parallel sides again. The parallel sides together are 58 − 2 × 17 = 24. The area is 24 × 15 ÷ 2 = 180."
+            },
+            {
+              "option": "255",
+              "text": "The slanted sides are not the parallel sides. The parallel sides together are 58 − 2 × 17 = 24. The area is 24 × 15 ÷ 2 = 180."
+            }
+          ],
+          "right": "180. The parallel sides together are 58 − 2 × 17 = 24. The area is 24 × 15 ÷ 2 = 180."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "One of the parallel sides of a trapezoid is 5 times as long as the other. The height is 17 meters, and the area is 1,122 square meters. How long is the shorter one, in meters?",
+          "answer": "22",
+          "wrong": [
+            {
+              "option": "20",
+              "text": "Check it with the area again. The parallel sides together are 2 × 1,122 ÷ 17 = 132. That is 6 times the shorter side: 132 ÷ 6 = 22."
+            },
+            {
+              "option": "11",
+              "text": "Double the area before you divide. The parallel sides together are 2 × 1,122 ÷ 17 = 132. That is 6 times the shorter side: 132 ÷ 6 = 22."
+            },
+            {
+              "option": "21",
+              "text": "Check it with the area again. The parallel sides together are 2 × 1,122 ÷ 17 = 132. That is 6 times the shorter side: 132 ÷ 6 = 22."
+            }
+          ],
+          "right": "22. The parallel sides together are 2 × 1,122 ÷ 17 = 132. That is 6 times the shorter side: 132 ÷ 6 = 22."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Add, multiply, take half",
+        "text": "Add the two parallel sides, multiply the sum by the height, and divide by 2. The slanted sides are not needed for the area. To go backward, double the area first. Divide it by the height, and you get the sum of the parallel sides. Divide it by this sum, and you get the height. If you know the perimeter and the slanted sides, subtract them: the parallel sides are left, and only their sum counts. If one parallel side is a number of times as long as the other, think of the sum as equal parts."
+      },
+      {
+        "heading": "Example",
+        "text": "Parallel sides of 100 and 900 units and a height of 200 units make 100,000 square units."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "How many square feet is the area?",
+            "answer": "14.28",
+            "wrong": [
+              {
+                "option": "10.8",
+                "text": "Add the parallel sides, and multiply by the height. (3 + 7.2) × 2.8 ÷ 2 = 10.2 × 2.8 ÷ 2 = 14.28."
+              },
+              {
+                "option": "8.4",
+                "text": "That uses only the top side. (3 + 7.2) × 2.8 ÷ 2 = 10.2 × 2.8 ÷ 2 = 14.28."
+              },
+              {
+                "option": "10.08",
+                "text": "Add both parallel sides first. (3 + 7.2) × 2.8 ÷ 2 = 10.2 × 2.8 ÷ 2 = 14.28."
+              }
+            ],
+            "right": "14.28. (3 + 7.2) × 2.8 ÷ 2 = 10.2 × 2.8 ÷ 2 = 14.28.",
+            "pic": {
+              "kind": "afig",
+              "polys": [
+                [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      7.2,
+                      0
+                    ],
+                    [
+                      5.1,
+                      2.8
+                    ],
+                    [
+                      2.1,
+                      2.8
+                    ]
+                  ],
+                  0
+                ]
+              ],
+              "dims": [
+                {
+                  "a": [
+                    0,
+                    0
+                  ],
+                  "b": [
+                    7.2,
+                    0
+                  ],
+                  "t": "7.2 ft",
+                  "at": "s"
+                },
+                {
+                  "a": [
+                    2.1,
+                    2.8
+                  ],
+                  "b": [
+                    5.1,
+                    2.8
+                  ],
+                  "t": "3 ft",
+                  "at": "n"
+                },
+                {
+                  "a": [
+                    2.1,
+                    2.8
+                  ],
+                  "b": [
+                    2.1,
+                    0
+                  ],
+                  "t": "2.8 ft",
+                  "at": "e",
+                  "dash": true
+                },
+                {
+                  "a": [
+                    0,
+                    0
+                  ],
+                  "b": [
+                    2.1,
+                    2.8
+                  ],
+                  "t": "3.5 ft",
+                  "at": "w"
+                }
+              ],
+              "rt": [
+                [
+                  [
+                    2.1,
+                    0
+                  ],
+                  [
+                    7.2,
+                    0
+                  ],
+                  [
+                    2.1,
+                    2.8
+                  ]
+                ]
+              ]
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Area: 126 square inches. Which length is missing?",
+            "answer": "12",
+            "wrong": [
+              {
+                "option": "6",
+                "text": "Double the area before you divide. 2 × 126 = 252, and the parallel sides are 7 + 14 = 21 together. 252 ÷ 21 = 12."
+              },
+              {
+                "option": "11",
+                "text": "Check it with the area again. 2 × 126 = 252, and the parallel sides are 7 + 14 = 21 together. 252 ÷ 21 = 12."
+              },
+              {
+                "option": "7",
+                "text": "That is the difference of the parallel sides. 2 × 126 = 252, and the parallel sides are 7 + 14 = 21 together. 252 ÷ 21 = 12."
+              }
+            ],
+            "right": "12. 2 × 126 = 252, and the parallel sides are 7 + 14 = 21 together. 252 ÷ 21 = 12.",
+            "pic": {
+              "kind": "afig",
+              "polys": [
+                [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      14,
+                      0
+                    ],
+                    [
+                      7,
+                      12
+                    ],
+                    [
+                      0,
+                      12
+                    ]
+                  ],
+                  0
+                ]
+              ],
+              "dims": [
+                {
+                  "a": [
+                    0,
+                    0
+                  ],
+                  "b": [
+                    14,
+                    0
+                  ],
+                  "t": "14 in.",
+                  "at": "s"
+                },
+                {
+                  "a": [
+                    0,
+                    12
+                  ],
+                  "b": [
+                    7,
+                    12
+                  ],
+                  "t": "7 in.",
+                  "at": "n"
+                },
+                {
+                  "a": [
+                    0,
+                    0
+                  ],
+                  "b": [
+                    0,
+                    12
+                  ],
+                  "t": "?",
+                  "at": "w"
+                }
+              ],
+              "rt": [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    14,
+                    0
+                  ],
+                  [
+                    0,
+                    12
+                  ]
+                ]
+              ]
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A trapezoid is 7 inches high. Its parallel sides are 3 1/3 and 6 1/3 inches long. How many square inches is its area?",
+            "answer": "33 5/6",
+            "wrong": [
+              {
+                "option": "16 11/12",
+                "text": "Take half only once. 3 1/3 + 6 1/3 = 9 2/3. 9 2/3 × 7 = 29/3 × 7 = 67 2/3. Half of it is 33 5/6."
+              },
+              {
+                "option": "31 1/2",
+                "text": "The fractions count too. 3 1/3 + 6 1/3 = 9 2/3. 9 2/3 × 7 = 29/3 × 7 = 67 2/3. Half of it is 33 5/6."
+              },
+              {
+                "option": "11 5/6",
+                "text": "Multiply by the height, do not add it. 3 1/3 + 6 1/3 = 9 2/3. 9 2/3 × 7 = 29/3 × 7 = 67 2/3. Half of it is 33 5/6."
+              }
+            ],
+            "right": "33 5/6. 3 1/3 + 6 1/3 = 9 2/3. 9 2/3 × 7 = 29/3 × 7 = 67 2/3. Half of it is 33 5/6."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Area: 333 square feet. Which length is missing?",
+            "answer": "24",
+            "wrong": [
+              {
+                "option": "22",
+                "text": "Check it with the area again. 2 × 333 = 666. Both parallel sides together are 666 ÷ 18 = 37. 37 − 13 = 24."
+              },
+              {
+                "option": "23",
+                "text": "Check it with the area again. 2 × 333 = 666. Both parallel sides together are 666 ÷ 18 = 37. 37 − 13 = 24."
+              },
+              {
+                "option": "11",
+                "text": "The two parallel sides are not that close. 2 × 333 = 666. Both parallel sides together are 666 ÷ 18 = 37. 37 − 13 = 24."
+              }
+            ],
+            "right": "24. 2 × 333 = 666. Both parallel sides together are 666 ÷ 18 = 37. 37 − 13 = 24.",
+            "pic": {
+              "kind": "afig",
+              "polys": [
+                [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      24,
+                      0
+                    ],
+                    [
+                      17,
+                      18
+                    ],
+                    [
+                      4,
+                      18
+                    ]
+                  ],
+                  0
+                ]
+              ],
+              "dims": [
+                {
+                  "a": [
+                    0,
+                    0
+                  ],
+                  "b": [
+                    24,
+                    0
+                  ],
+                  "t": "?",
+                  "at": "s"
+                },
+                {
+                  "a": [
+                    4,
+                    18
+                  ],
+                  "b": [
+                    17,
+                    18
+                  ],
+                  "t": "13 ft",
+                  "at": "n"
+                },
+                {
+                  "a": [
+                    4,
+                    18
+                  ],
+                  "b": [
+                    4,
+                    0
+                  ],
+                  "t": "18 ft",
+                  "at": "e",
+                  "dash": true
+                }
+              ],
+              "rt": [
+                [
+                  [
+                    4,
+                    0
+                  ],
+                  [
+                    24,
+                    0
+                  ],
+                  [
+                    4,
+                    18
+                  ]
+                ]
+              ]
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The perimeter of a trapezoid is 30 inches. Its two slanted sides are 5 inches long each, and its height is 3 inches. What is its area, in square inches?",
+            "answer": "30",
+            "wrong": [
+              {
+                "option": "15",
+                "text": "The slanted sides are not the parallel sides. The parallel sides together are 30 − 2 × 5 = 20. The area is 20 × 3 ÷ 2 = 30."
+              },
+              {
+                "option": "27",
+                "text": "Check the sum of the parallel sides again. The parallel sides together are 30 − 2 × 5 = 20. The area is 20 × 3 ÷ 2 = 30."
+              },
+              {
+                "option": "20",
+                "text": "That is the sum of the parallel sides. The parallel sides together are 30 − 2 × 5 = 20. The area is 20 × 3 ÷ 2 = 30."
+              }
+            ],
+            "right": "30. The parallel sides together are 30 − 2 × 5 = 20. The area is 20 × 3 ÷ 2 = 30."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "One of the parallel sides of a trapezoid is 5 times as long as the other. The height is 8 inches, and the area is 216 square inches. How long is the shorter one, in inches?",
+            "answer": "9",
+            "wrong": [
+              {
+                "option": "54",
+                "text": "That is the sum of both parallel sides. The parallel sides together are 2 × 216 ÷ 8 = 54. That is 6 times the shorter side: 54 ÷ 6 = 9."
+              },
+              {
+                "option": "11",
+                "text": "Check it with the area again. The parallel sides together are 2 × 216 ÷ 8 = 54. That is 6 times the shorter side: 54 ÷ 6 = 9."
+              },
+              {
+                "option": "45",
+                "text": "That is the longer side. The parallel sides together are 2 × 216 ÷ 8 = 54. That is 6 times the shorter side: 54 ÷ 6 = 9."
+              }
+            ],
+            "right": "9. The parallel sides together are 2 × 216 ÷ 8 = 54. That is 6 times the shorter side: 54 ÷ 6 = 9."
+          }
+        ]
+      }
+    ]
+  }
+}

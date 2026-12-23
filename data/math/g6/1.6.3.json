@@ -1,0 +1,152 @@
+{
+  "id": "g6-1.6.3",
+  "number": "1.6.3",
+  "name": "Estimate quotients with mixed numbers",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Estimate a quotient",
+      "text": "Round the dividend and the divisor to whole numbers that are easy to divide. If the divisor is close to one half, the quotient is about 2 times the dividend. Think about the mistake you make: a greater dividend makes the quotient too great, but a greater divisor makes it too small. To find the whole numbers on both sides of a quotient, multiply back: which multiple of the divisor is just below the dividend? So you can find the one answer that is possible."
+    },
+    {
+      "heading": "Example",
+      "text": "200 9/10 divided by 99 9/10 is about 201 divided by 100, near 2."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Round to the nearest whole numbers. About how much is 179 5/6 ÷ 11 8/9?",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "13 × 12 = 156: too little. 180 ÷ 12 = 15."
+            },
+            {
+              "option": "14",
+              "text": "The divisor is rounded wrong. 180 ÷ 12 = 15."
+            },
+            {
+              "option": "168",
+              "text": "Divide the rounded numbers; do not subtract. 180 ÷ 12 = 15."
+            }
+          ],
+          "right": "15. 180 ÷ 12 = 15.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "8/17 is close to 1/2. About how much is 43 5/6 ÷ 8/17?",
+          "answer": "88",
+          "wrong": [
+            {
+              "option": "22",
+              "text": "Dividing by one half gives 2 times as much, not half of it. Two halves are in every whole: 44 ÷ 1/2 = 88."
+            },
+            {
+              "option": "44",
+              "text": "That rounds the divisor to 1, but it is close to 1/2. Two halves are in every whole: 44 ÷ 1/2 = 88."
+            },
+            {
+              "option": "90",
+              "text": "That is 2 too much. Two halves are in every whole: 44 ÷ 1/2 = 88."
+            }
+          ],
+          "right": "88. Two halves are in every whole: 44 ÷ 1/2 = 88.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "24 1/9 ÷ 3 5/7 is about 24 ÷ 4. Is this estimate greater or less than the exact answer?",
+          "answer": "Less than the exact answer",
+          "wrong": [
+            {
+              "option": "Greater than the exact answer",
+              "text": "Think about what the rounding of each number does. The dividend was rounded down and the divisor up: less is divided by more."
+            },
+            {
+              "option": "Equal to the exact answer",
+              "text": "Both numbers changed, and the changes do not cancel. The dividend was rounded down and the divisor up: less is divided by more."
+            },
+            {
+              "option": "There is no way to tell",
+              "text": "Look which way each number was rounded. The dividend was rounded down and the divisor up: less is divided by more."
+            }
+          ],
+          "right": "Less than the exact answer. The dividend was rounded down and the divisor up: less is divided by more."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Multiply back to check: between which whole numbers is the quotient 60 1/6 ÷ 7 2/3?",
+          "answer": "7 and 8",
+          "wrong": [
+            {
+              "option": "9 and 10",
+              "text": "9 × 7 2/3 = 69, more than 60 1/6. 7 × 7 2/3 = 53 2/3, and 8 × 7 2/3 = 61 1/3."
+            },
+            {
+              "option": "5 and 6",
+              "text": "6 × 7 2/3 = 46, still less than 60 1/6. 7 × 7 2/3 = 53 2/3, and 8 × 7 2/3 = 61 1/3."
+            },
+            {
+              "option": "8 and 9",
+              "text": "8 × 7 2/3 = 61 1/3, more than 60 1/6. 7 × 7 2/3 = 53 2/3, and 8 × 7 2/3 = 61 1/3."
+            }
+          ],
+          "right": "7 and 8. 7 × 7 2/3 = 53 2/3, and 8 × 7 2/3 = 61 1/3."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A shop sells 29 5/6 trays of rolls in 4 5/8 hours. A tray has 5 rolls. With the nearest whole numbers, about how many rolls is that per hour?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "One step is missing: × 5. 30 ÷ 5 = 6, and 6 × 5 = 30."
+            },
+            {
+              "option": "25",
+              "text": "The first number is rounded wrong. 30 ÷ 5 = 6, and 6 × 5 = 30."
+            },
+            {
+              "option": "20",
+              "text": "That is 10 too little. 30 ÷ 5 = 6, and 6 × 5 = 30."
+            }
+          ],
+          "right": "30. 30 ÷ 5 = 6, and 6 × 5 = 30.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Do not work it out. Which number is 32 1/2 ÷ 2 1/3?",
+          "answer": "13 13/14",
+          "wrong": [
+            {
+              "option": "55 5/7",
+              "text": "That is far too much. An estimate gives about 33 ÷ 2, near 14."
+            },
+            {
+              "option": "30 1/6",
+              "text": "That is the difference. An estimate gives about 33 ÷ 2, near 14."
+            },
+            {
+              "option": "27 6/7",
+              "text": "That is far too much. An estimate gives about 33 ÷ 2, near 14."
+            }
+          ],
+          "right": "13 13/14. An estimate gives about 33 ÷ 2, near 14."
+        }
+      ]
+    }
+  ]
+}

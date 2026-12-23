@@ -1,0 +1,152 @@
+{
+  "id": "g6-3.2.2",
+  "number": "3.2.2",
+  "name": "Greatest common factor",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "What both numbers share",
+      "text": "A common factor goes into two numbers without a remainder. The greatest one is the greatest common factor, or GCF. You can list the factors of both numbers and compare. Or use the prime factorizations: take each prime that both numbers have, as often as both have it, and multiply. For three numbers, the factor must go into all of them. If you divide both numbers by their GCF, the results have no common factor but 1. So two multiples of a number have this number as their GCF only if nothing more is shared. The GCF is never greater than the lesser number."
+    },
+    {
+      "heading": "Example",
+      "text": "The GCF of 200 and 300 is 100: twice 100 and three times 100."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the greatest common factor of 50 and 20?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "30",
+              "text": "That is the difference; it does not go into both numbers. 50 = 10 × 5 and 20 = 10 × 2, and 5 and 2 have no common factor but 1."
+            },
+            {
+              "option": "100",
+              "text": "That is the least common multiple. 50 = 10 × 5 and 20 = 10 × 2, and 5 and 2 have no common factor but 1."
+            },
+            {
+              "option": "20",
+              "text": "20 does not go into both numbers. 50 = 10 × 5 and 20 = 10 × 2, and 5 and 2 have no common factor but 1."
+            }
+          ],
+          "right": "10. 50 = 10 × 5 and 20 = 10 × 2, and 5 and 2 have no common factor but 1.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A = 2 × 2 × 3 × 5 and B = 3 × 5 × 5 × 11. What is the greatest common factor of A and B?",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "The numbers share more than one prime factor. Both numbers have 3 × 5, and that is 15."
+            },
+            {
+              "option": "3",
+              "text": "The numbers share more than one prime factor. Both numbers have 3 × 5, and that is 15."
+            },
+            {
+              "option": "8",
+              "text": "Multiply the shared factors, do not add them. Both numbers have 3 × 5, and that is 15."
+            }
+          ],
+          "right": "15. Both numbers have 3 × 5, and that is 15.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the greatest number that goes into 96, 48 and 36 without a remainder.",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "6 is a common factor, but not the greatest one. 96 = 12 × 8, 48 = 12 × 4, 36 = 12 × 3, and nothing greater goes into all three."
+            },
+            {
+              "option": "48",
+              "text": "48 does not go into 36. 96 = 12 × 8, 48 = 12 × 4, 36 = 12 × 3, and nothing greater goes into all three."
+            },
+            {
+              "option": "36",
+              "text": "36 does not go into all three numbers. 96 = 12 × 8, 48 = 12 × 4, 36 = 12 × 3, and nothing greater goes into all three."
+            }
+          ],
+          "right": "12. 96 = 12 × 8, 48 = 12 × 4, 36 = 12 × 3, and nothing greater goes into all three.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which two numbers have the greatest common factor 12?",
+          "answer": "24 and 84",
+          "wrong": [
+            {
+              "option": "120 and 168",
+              "text": "Their greatest common factor is 24. 24 = 12 × 2 and 84 = 12 × 7."
+            },
+            {
+              "option": "18 and 12",
+              "text": "Their greatest common factor is 6. 24 = 12 × 2 and 84 = 12 × 7."
+            },
+            {
+              "option": "28 and 12",
+              "text": "Their greatest common factor is 4. 24 = 12 × 2 and 84 = 12 × 7."
+            }
+          ],
+          "right": "24 and 84. 24 = 12 × 2 and 84 = 12 × 7."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "13 is the GCF of 52 and another number. Which number can it be?",
+          "answer": "65",
+          "wrong": [
+            {
+              "option": "56",
+              "text": "The greatest common factor of 52 and 56 is 4. 52 = 13 × 4 and 65 = 13 × 5."
+            },
+            {
+              "option": "16",
+              "text": "The greatest common factor of 52 and 16 is 4. 52 = 13 × 4 and 65 = 13 × 5."
+            },
+            {
+              "option": "104",
+              "text": "The greatest common factor of 52 and 104 is 52. 52 = 13 × 4 and 65 = 13 × 5."
+            }
+          ],
+          "right": "65. 52 = 13 × 4 and 65 = 13 × 5."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The GCF of two numbers is 4, and together they are 32. Which pair fits?",
+          "answer": "12 and 20",
+          "wrong": [
+            {
+              "option": "10 and 22",
+              "text": "The sum is right, but the greatest common factor is 2. 4 × 3 + 4 × 5 = 32, and 3 and 5 have no common factor but 1."
+            },
+            {
+              "option": "20 and 32",
+              "text": "The greatest common factor is right, but the sum is 52. 4 × 3 + 4 × 5 = 32, and 3 and 5 have no common factor but 1."
+            },
+            {
+              "option": "14 and 18",
+              "text": "The sum is right, but the greatest common factor is 2. 4 × 3 + 4 × 5 = 32, and 3 and 5 have no common factor but 1."
+            }
+          ],
+          "right": "12 and 20. 4 × 3 + 4 × 5 = 32, and 3 and 5 have no common factor but 1."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+{
+  "id": "g6-7.4.2",
+  "number": "7.4.2",
+  "name": "Area of figures on the coordinate plane",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Lengths from coordinates",
+      "text": "On a coordinate plane you find lengths by counting spaces or with the coordinates. On a line that goes across, subtract the x-coordinates. On a line that goes up, subtract the y-coordinates. If one number is negative and the other positive, the line goes through 0: add the two distances from 0. Then use the area of the shape. If a triangle has no side on a grid line, draw a rectangle around it and subtract the three empty corners. Each of them is a right triangle."
+    },
+    {
+      "heading": "Example",
+      "text": "From −500 to 200 there are 700 units. With a height of 100 units, a parallelogram has 70,000 square units."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the area of this triangle, in square units?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "Multiply the base and the height, then take half. One side lies on a grid line and is 4 units long. The height to it is 5 units. 4 × 5 ÷ 2 = 10."
+            },
+            {
+              "option": "20",
+              "text": "Take half: a triangle is half of a parallelogram. One side lies on a grid line and is 4 units long. The height to it is 5 units. 4 × 5 ÷ 2 = 10."
+            },
+            {
+              "option": "12",
+              "text": "Count the spaces of the height again. One side lies on a grid line and is 4 units long. The height to it is 5 units. 4 × 5 ÷ 2 = 10."
+            }
+          ],
+          "right": "10. One side lies on a grid line and is 4 units long. The height to it is 5 units. 4 × 5 ÷ 2 = 10.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "loop": [
+              [
+                -4,
+                2
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                5,
+                -3
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The corners of a parallelogram are (−4, −8), (13, −8), (18, 1), and (1, 1). What is its area, in square units?",
+          "answer": "153",
+          "wrong": [
+            {
+              "option": "144",
+              "text": "Count the base again. The base goes from −4 to 13: 4 + 13 = 17 units. The height goes from −8 to 1: 8 + 1 = 9 units. 17 × 9 = 153."
+            },
+            {
+              "option": "81",
+              "text": "From −4 to 13, go through 0: add the two distances. The base goes from −4 to 13: 4 + 13 = 17 units. The height goes from −8 to 1: 8 + 1 = 9 units. 17 × 9 = 153."
+            },
+            {
+              "option": "26",
+              "text": "Multiply the base and the height. The base goes from −4 to 13: 4 + 13 = 17 units. The height goes from −8 to 1: 8 + 1 = 9 units. 17 × 9 = 153."
+            }
+          ],
+          "right": "153. The base goes from −4 to 13: 4 + 13 = 17 units. The height goes from −8 to 1: 8 + 1 = 9 units. 17 × 9 = 153."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the area of this kite, in square units?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "The long diagonal goes from the left corner to the right corner. The diagonals are 6 and 4 units long. They make a right angle, so the area is 6 × 4 ÷ 2 = 12."
+            },
+            {
+              "option": "14",
+              "text": "Count the spaces of the long diagonal again. The diagonals are 6 and 4 units long. They make a right angle, so the area is 6 × 4 ÷ 2 = 12."
+            },
+            {
+              "option": "24",
+              "text": "That is the rectangle around the kite. Take half. The diagonals are 6 and 4 units long. They make a right angle, so the area is 6 × 4 ÷ 2 = 12."
+            }
+          ],
+          "right": "12. The diagonals are 6 and 4 units long. They make a right angle, so the area is 6 × 4 ÷ 2 = 12.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "loop": [
+              [
+                -1,
+                1
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                1,
+                -1
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the area of this figure, in square units?",
+          "answer": "48",
+          "wrong": [
+            {
+              "option": "30",
+              "text": "Take half for the triangle only. Cut it into a rectangle and a triangle. 6 × 6 = 36, and 6 × 4 ÷ 2 = 12. 36 + 12 = 48."
+            },
+            {
+              "option": "36",
+              "text": "That is only the rectangle. Cut it into a rectangle and a triangle. 6 × 6 = 36, and 6 × 4 ÷ 2 = 12. 36 + 12 = 48."
+            },
+            {
+              "option": "12",
+              "text": "That is only the triangle. Cut it into a rectangle and a triangle. 6 × 6 = 36, and 6 × 4 ÷ 2 = 12. 36 + 12 = 48."
+            }
+          ],
+          "right": "48. Cut it into a rectangle and a triangle. 6 × 6 = 36, and 6 × 4 ÷ 2 = 12. 36 + 12 = 48.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "loop": [
+              [
+                -5,
+                -3
+              ],
+              [
+                -5,
+                3
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                5,
+                -2
+              ],
+              [
+                1,
+                -3
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is the area of this triangle, in square units?",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "19",
+              "text": "Check the three empty corners again. The rectangle around it is 7 × 6 = 42. The three empty corners are 3.5 + 6 + 12.5 = 22. 42 − 22 = 20."
+            },
+            {
+              "option": "21",
+              "text": "This triangle has no side on a grid line, so it is not half of the rectangle. The rectangle around it is 7 × 6 = 42. The three empty corners are 3.5 + 6 + 12.5 = 22. 42 − 22 = 20."
+            },
+            {
+              "option": "40",
+              "text": "Each empty corner is a triangle: take half. The rectangle around it is 7 × 6 = 42. The three empty corners are 3.5 + 6 + 12.5 = 22. 42 − 22 = 20."
+            }
+          ],
+          "right": "20. The rectangle around it is 7 × 6 = 42. The three empty corners are 3.5 + 6 + 12.5 = 22. 42 − 22 = 20.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "loop": [
+              [
+                -2,
+                -3
+              ],
+              [
+                5,
+                -2
+              ],
+              [
+                0,
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A triangle has the corners A(−11, −6) and B(1, −6). Corner C lies above the line AB, and the area is 60 square units. What is the y-coordinate of C?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "Check it with the area again. AB is 11 + 1 = 12 units long. The height is 2 × 60 ÷ 12 = 10. Go up 10 units from −6: 10 − 6 = 4."
+            },
+            {
+              "option": "2",
+              "text": "That is 2 too little. AB is 11 + 1 = 12 units long. The height is 2 × 60 ÷ 12 = 10. Go up 10 units from −6: 10 − 6 = 4."
+            },
+            {
+              "option": "5",
+              "text": "Double the area first, and start at −6. AB is 11 + 1 = 12 units long. The height is 2 × 60 ÷ 12 = 10. Go up 10 units from −6: 10 − 6 = 4."
+            }
+          ],
+          "right": "4. AB is 11 + 1 = 12 units long. The height is 2 × 60 ÷ 12 = 10. Go up 10 units from −6: 10 − 6 = 4."
+        }
+      ]
+    }
+  ]
+}

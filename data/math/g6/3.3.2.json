@@ -1,0 +1,155 @@
+{
+  "id": "g6-3.3.2",
+  "number": "3.3.2",
+  "name": "Evaluate numerical expressions with parentheses or brackets",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "From the inside out",
+      "text": "Brackets are parentheses around other parentheses. They make it easier to see what belongs together. Start with the inner parentheses. When they are done, work out the rest inside the brackets, in the usual order: powers, then multiplying and dividing, then adding and subtracting. When only one number is left in the brackets, go on outside them. It helps to write a new line after every step and to copy everything that has not changed. If a number inside the brackets is missing, first find the value of the whole brackets by undoing what is outside."
+    },
+    {
+      "heading": "Example",
+      "text": "2 × [100 − (30 + 20)] = 2 × 50 = 100"
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the value inside the brackets in 9 × [31 − (10 + 9)]?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "108",
+              "text": "That is the value of the whole expression. First 10 + 9 = 19, then 31 − 19 = 12."
+            },
+            {
+              "option": "30",
+              "text": "Do what is inside the parentheses first. First 10 + 9 = 19, then 31 − 19 = 12."
+            },
+            {
+              "option": "50",
+              "text": "Subtract in the last step, do not add. First 10 + 9 = 19, then 31 − 19 = 12."
+            }
+          ],
+          "right": "12. First 10 + 9 = 19, then 31 − 19 = 12.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the value of 5 × [44 − (5 + 6)].",
+          "answer": "165",
+          "wrong": [
+            {
+              "option": "38",
+              "text": "Multiply in the last step, do not add. First 5 + 6 = 11, then 44 − 11 = 33, then 5 × 33 = 165."
+            },
+            {
+              "option": "33",
+              "text": "That is not the end: one more step is missing. First 5 + 6 = 11, then 44 − 11 = 33, then 5 × 33 = 165."
+            },
+            {
+              "option": "164",
+              "text": "That is 1 too little. First 5 + 6 = 11, then 44 − 11 = 33, then 5 × 33 = 165."
+            }
+          ],
+          "right": "165. First 5 + 6 = 11, then 44 − 11 = 33, then 5 × 33 = 165.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Evaluate [8² − (4 + 3)] × 5. What do you get?",
+          "answer": "285",
+          "wrong": [
+            {
+              "option": "45",
+              "text": "An exponent counts equal factors; it is not a factor itself. First 4 + 3 = 7, then 8² = 64, then 64 − 7 = 57, then 57 × 5 = 285."
+            },
+            {
+              "option": "75",
+              "text": "Do what is inside the parentheses first. First 4 + 3 = 7, then 8² = 64, then 64 − 7 = 57, then 57 × 5 = 285."
+            },
+            {
+              "option": "62",
+              "text": "Multiply in the last step, do not add. First 4 + 3 = 7, then 8² = 64, then 64 − 7 = 57, then 57 × 5 = 285."
+            }
+          ],
+          "right": "285. First 4 + 3 = 7, then 8² = 64, then 64 − 7 = 57, then 57 × 5 = 285.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the value of 80 ÷ [27 − (9 + 8)].",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "That is 1 too little. First 9 + 8 = 17, then 27 − 17 = 10, then 80 ÷ 10 = 8."
+            },
+            {
+              "option": "6",
+              "text": "That is 2 too little. First 9 + 8 = 17, then 27 − 17 = 10, then 80 ÷ 10 = 8."
+            },
+            {
+              "option": "5",
+              "text": "That is 3 too little. First 9 + 8 = 17, then 27 − 17 = 10, then 80 ÷ 10 = 8."
+            }
+          ],
+          "right": "8. First 9 + 8 = 17, then 27 − 17 = 10, then 80 ÷ 10 = 8.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What whole number n makes this true? 8 × [n − (10 + 2)] = 56",
+          "answer": "19",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "That is the value of the brackets, not n. 56 ÷ 8 = 7, and 7 + 12 = 19."
+            },
+            {
+              "option": "20",
+              "text": "Then the value is 64, not 56. 56 ÷ 8 = 7, and 7 + 12 = 19."
+            },
+            {
+              "option": "21",
+              "text": "Then the value is 72, not 56. 56 ÷ 8 = 7, and 7 + 12 = 19."
+            }
+          ],
+          "right": "19. 56 ÷ 8 = 7, and 7 + 12 = 19.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Find the value of 3 × [58 − (7 − 2)²] + 33.",
+          "answer": "132",
+          "wrong": [
+            {
+              "option": "72",
+              "text": "Work out the sum or difference in the parentheses before the exponent. First 7 − 2 = 5, then 5² = 25, then 58 − 25 = 33, then 3 × 33 = 99, then 99 + 33 = 132."
+            },
+            {
+              "option": "66",
+              "text": "Add in the last step, do not subtract. First 7 − 2 = 5, then 5² = 25, then 58 − 25 = 33, then 3 × 33 = 99, then 99 + 33 = 132."
+            },
+            {
+              "option": "99",
+              "text": "That is not the end: one more step is missing. First 7 − 2 = 5, then 5² = 25, then 58 − 25 = 33, then 3 × 33 = 99, then 99 + 33 = 132."
+            }
+          ],
+          "right": "132. First 7 − 2 = 5, then 5² = 25, then 58 − 25 = 33, then 3 × 33 = 99, then 99 + 33 = 132.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

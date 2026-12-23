@@ -1,0 +1,150 @@
+{
+  "id": "g6-1.4.2",
+  "number": "1.4.2",
+  "name": "Divide fractions and whole numbers",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Turn the divisor around",
+      "text": "To divide, multiply by the reciprocal of the divisor. A whole number has the denominator 1, so its reciprocal is one over that number. Only the second number is turned around, never the first one. Work from left to right if there are two divisions. A divisor less than 1 gives a quotient greater than the first number, because many small parts fit into it. A divisor greater than 1 gives a smaller quotient. To find a missing number, multiply back or divide."
+    },
+    {
+      "heading": "Example",
+      "text": "100 divided by 10/13 is 100 times 13/10, and that is 130."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 23 ÷ 3/8? Write the answer in simplest form.",
+          "answer": "61 1/3",
+          "wrong": [
+            {
+              "option": "3/184",
+              "text": "That turns the first number around, not the second. 23 ÷ 3/8 = 23 × 8/3 = 184/3 = 61 1/3."
+            },
+            {
+              "option": "8/69",
+              "text": "That turns both numbers around. 23 ÷ 3/8 = 23 × 8/3 = 184/3 = 61 1/3."
+            },
+            {
+              "option": "8 5/8",
+              "text": "That multiplies by 3/8, not by its reciprocal. 23 ÷ 3/8 = 23 × 8/3 = 184/3 = 61 1/3."
+            }
+          ],
+          "right": "61 1/3. 23 ÷ 3/8 = 23 × 8/3 = 184/3 = 61 1/3."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 24/25 ÷ 8? Give the answer in simplest form.",
+          "answer": "3/25",
+          "wrong": [
+            {
+              "option": "8/11",
+              "text": "That adds the denominator and the whole number. 24/25 ÷ 8 = 24/25 × 1/8 = 24/200 = 3/25."
+            },
+            {
+              "option": "25/192",
+              "text": "That turns both numbers around. 24/25 ÷ 8 = 24/25 × 1/8 = 24/200 = 3/25."
+            },
+            {
+              "option": "7 17/25",
+              "text": "That multiplies by 8, not by its reciprocal. 24/25 ÷ 8 = 24/25 × 1/8 = 24/200 = 3/25."
+            }
+          ],
+          "right": "3/25. 24/25 ÷ 8 = 24/25 × 1/8 = 24/200 = 3/25."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number is missing? ___ ÷ 3/5 = 13 1/3",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "That is the whole number of the quotient. Multiply back: 13 1/3 × 3/5 = 8."
+            },
+            {
+              "option": "22",
+              "text": "Multiply back by 3/5; do not divide again. Multiply back: 13 1/3 × 3/5 = 8."
+            },
+            {
+              "option": "16",
+              "text": "That would make the quotient two times as great. Multiply back: 13 1/3 × 3/5 = 8."
+            }
+          ],
+          "right": "8. Multiply back: 13 1/3 × 3/5 = 8.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 12 ÷ 2/3 ÷ 7?",
+          "answer": "2 4/7",
+          "wrong": [
+            {
+              "option": "126",
+              "text": "Work from left to right: first 12 ÷ 2/3. 12 ÷ 2/3 = 18, and 18 ÷ 7 = 2 4/7."
+            },
+            {
+              "option": "18",
+              "text": "The second division is missing. 12 ÷ 2/3 = 18, and 18 ÷ 7 = 2 4/7."
+            },
+            {
+              "option": "1 1/7",
+              "text": "The first step is 12 × 3/2, not × 2/3. 12 ÷ 2/3 = 18, and 18 ÷ 7 = 2 4/7."
+            }
+          ],
+          "right": "2 4/7. 12 ÷ 2/3 = 18, and 18 ÷ 7 = 2 4/7."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Subtract the product 5 × 3/5 from the quotient 5 ÷ 3/5. What is the difference?",
+          "answer": "5 1/3",
+          "wrong": [
+            {
+              "option": "8 1/3",
+              "text": "That is only the quotient. 5 ÷ 3/5 = 8 1/3 and 5 × 3/5 = 3."
+            },
+            {
+              "option": "3",
+              "text": "That is only the product. 5 ÷ 3/5 = 8 1/3 and 5 × 3/5 = 3."
+            },
+            {
+              "option": "3 1/3",
+              "text": "That compares the quotient with 5. 5 ÷ 3/5 = 8 1/3 and 5 × 3/5 = 3."
+            }
+          ],
+          "right": "5 1/3. 5 ÷ 3/5 = 8 1/3 and 5 × 3/5 = 3."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Do not divide. Which quotient is less than its dividend?",
+          "answer": "6 ÷ 13/7",
+          "wrong": [
+            {
+              "option": "17 ÷ 3/4",
+              "text": "The divisor is less than 1, so the quotient is greater than the dividend. The divisor is greater than 1."
+            },
+            {
+              "option": "20 ÷ 3/5",
+              "text": "The divisor is less than 1, so the quotient is greater than the dividend. The divisor is greater than 1."
+            },
+            {
+              "option": "9 ÷ 5/6",
+              "text": "The divisor is less than 1, so the quotient is greater than the dividend. The divisor is greater than 1."
+            }
+          ],
+          "right": "6 ÷ 13/7. The divisor is greater than 1."
+        }
+      ]
+    }
+  ]
+}

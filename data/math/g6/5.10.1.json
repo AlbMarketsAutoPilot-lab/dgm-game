@@ -1,0 +1,149 @@
+{
+  "id": "g6-5.10.1",
+  "number": "5.10.1",
+  "name": "Convert between customary and metric systems",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "From one system to the other",
+      "text": "Inches, feet, miles, pounds and gallons belong to the customary system. Centimeters, meters, kilometers, kilograms and liters belong to the metric system. To change between them, you need one pair, such as 1 inch and 2.54 centimeters. Most of these pairs are rounded, so the answer is about right. If your amount has the unit that stands with the 1, multiply. If it has the other unit, divide. Before you compare two amounts, bring them to the same unit."
+    },
+    {
+      "heading": "Example",
+      "text": "1 mile is about 1.6 kilometers. So 1,000 miles are about 1,600 kilometers, and 3,200 kilometers are about 2,000 miles."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "1 inch is 2.54 centimeters. How many centimeters are 48 inches?",
+          "answer": "121.92",
+          "wrong": [
+            {
+              "option": "12.192",
+              "text": "The decimal point is in the wrong place. 48 × 2.54 = 121.92."
+            },
+            {
+              "option": "50.54",
+              "text": "Multiply, do not add. 48 × 2.54 = 121.92."
+            },
+            {
+              "option": "96",
+              "text": "Use 2.54, not 2. 48 × 2.54 = 121.92."
+            }
+          ],
+          "right": "121.92. 48 × 2.54 = 121.92."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "1 mile is about 1.6 kilometers. Change 70.4 kilometers: about how many miles is that?",
+          "answer": "44",
+          "wrong": [
+            {
+              "option": "34",
+              "text": "Check the tens. 70.4 ÷ 1.6 = 44."
+            },
+            {
+              "option": "35",
+              "text": "Divide by 1.6, not by 2. 70.4 ÷ 1.6 = 44."
+            },
+            {
+              "option": "43",
+              "text": "That is 1 too little. 70.4 ÷ 1.6 = 44."
+            }
+          ],
+          "right": "44. 70.4 ÷ 1.6 = 44."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "1 mile is about 1.6 kilometers. Which amount is the greatest?",
+          "answer": "74 miles",
+          "wrong": [
+            {
+              "option": "101 kilometers",
+              "text": "This is already in kilometers: 101. 74 × 1.6 = 118.4 kilometers."
+            },
+            {
+              "option": "59 miles",
+              "text": "59 × 1.6 = 94.4 kilometers. 74 × 1.6 = 118.4 kilometers."
+            },
+            {
+              "option": "85 kilometers",
+              "text": "This is already in kilometers: 85. 74 × 1.6 = 118.4 kilometers."
+            }
+          ],
+          "right": "74 miles. 74 × 1.6 = 118.4 kilometers."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "1 mile is about 1.6 kilometers. A car goes 19 miles per hour. The speed limit is 24 kilometers per hour. Change the unit first. By about how many kilometers per hour is it too fast?",
+          "answer": "6.4",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "Use 1.6, not 1. 19 × 1.6 = 30.4, and 30.4 − 24 = 6.4."
+            },
+            {
+              "option": "3.2",
+              "text": "That is half as much. 19 × 1.6 = 30.4, and 30.4 − 24 = 6.4."
+            },
+            {
+              "option": "6.3",
+              "text": "That is 0.1 too little. 19 × 1.6 = 30.4, and 30.4 − 24 = 6.4."
+            }
+          ],
+          "right": "6.4. 19 × 1.6 = 30.4, and 30.4 − 24 = 6.4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "1 meter is about 3.3 feet. Fence wire costs $14.85 per meter. What is the price per foot, about?",
+          "answer": "$4.50",
+          "wrong": [
+            {
+              "option": "$4",
+              "text": "Check the division again. $14.85 ÷ 3.3 = $4.50."
+            },
+            {
+              "option": "$4.40",
+              "text": "That is $0.10 too little. $14.85 ÷ 3.3 = $4.50."
+            },
+            {
+              "option": "$11.55",
+              "text": "Divide, do not subtract. $14.85 ÷ 3.3 = $4.50."
+            }
+          ],
+          "right": "$4.50. $14.85 ÷ 3.3 = $4.50."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "1 mile is about 1.6 kilometers. A train goes 400 kilometers in 5 hours. What is its speed in miles per hour, about?",
+          "answer": "50",
+          "wrong": [
+            {
+              "option": "40",
+              "text": "Check the tens. 400 ÷ 1.6 = 250 miles, and 250 ÷ 5 = 50."
+            },
+            {
+              "option": "49",
+              "text": "That is 1 too little. 400 ÷ 1.6 = 250 miles, and 250 ÷ 5 = 50."
+            },
+            {
+              "option": "128",
+              "text": "A mile is longer than a kilometer, so there are fewer miles. 400 ÷ 1.6 = 250 miles, and 250 ÷ 5 = 50."
+            }
+          ],
+          "right": "50. 400 ÷ 1.6 = 250 miles, and 250 ÷ 5 = 50."
+        }
+      ]
+    }
+  ]
+}

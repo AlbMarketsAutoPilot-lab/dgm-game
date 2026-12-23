@@ -1,0 +1,293 @@
+{
+  "id": "g6-2.2.3",
+  "number": "2.2.3",
+  "name": "Compare and order rational numbers: word problems",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "What does \"less\" mean here?",
+      "text": "In a story, first find out what 0 is: the surface of the water, sea level, a record, or no change. Then translate the question. Deepest and coldest ask for the least number. Nearest to the surface, among places below it, asks for the greatest number. In a race the shortest time wins, so the least difference from the record is the best. The greatest loss is the negative number farthest from 0; a gain is no loss at all. Fractions and decimals must be written in the same way before you compare them."
+    },
+    {
+      "heading": "Example",
+      "text": "−11 1/7 degrees is colder than −11 1/9 degrees."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Four divers are below the surface, which is 0. In meters: Lea −10.1, Kai −11.07, Mei −11.7, Tao −11.12. Who is deepest?",
+          "answer": "Mei",
+          "wrong": [
+            {
+              "option": "Kai",
+              "text": "Kai is at −11.07. −11.7 is the least of the four numbers."
+            },
+            {
+              "option": "Tao",
+              "text": "Tao is at −11.12. −11.7 is the least of the four numbers."
+            },
+            {
+              "option": "Lea",
+              "text": "Lea is at −10.1. −11.7 is the least of the four numbers."
+            }
+          ],
+          "right": "Mei. −11.7 is the least of the four numbers."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "These are the lowest temperatures of four nights, in degrees: Monday −6 1/2, Tuesday −6 1/10, Wednesday −6 5/8, Thursday −6 2/5. Which night was the warmest?",
+          "answer": "Tuesday",
+          "wrong": [
+            {
+              "option": "Monday",
+              "text": "−6 1/2 is less than −6 1/10. Compare the fractions. −6 1/10 is the nearest to 0."
+            },
+            {
+              "option": "Thursday",
+              "text": "−6 2/5 is less than −6 1/10. Compare the fractions. −6 1/10 is the nearest to 0."
+            },
+            {
+              "option": "Wednesday",
+              "text": "−6 5/8 is less than −6 1/10. Compare the fractions. −6 1/10 is the nearest to 0."
+            }
+          ],
+          "right": "Tuesday. Compare the fractions. −6 1/10 is the nearest to 0."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Four swimmers compare their times with the school record. The differences in seconds are: Tao −0.05, Kai +0.9, Ana −0.4, Lea −0.47. Who was the fastest?",
+          "answer": "Lea",
+          "wrong": [
+            {
+              "option": "Ana",
+              "text": "−0.4 is a longer time than −0.47. The fastest time is the least number. −0.47 is 0.47 seconds less than the record."
+            },
+            {
+              "option": "Tao",
+              "text": "−0.05 is a longer time than −0.47. The fastest time is the least number. −0.47 is 0.47 seconds less than the record."
+            },
+            {
+              "option": "Kai",
+              "text": "+0.9 is a longer time than −0.47. The fastest time is the least number. −0.47 is 0.47 seconds less than the record."
+            }
+          ],
+          "right": "Lea. The fastest time is the least number. −0.47 is 0.47 seconds less than the record."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Four places on a map have these heights in meters: A −10.4, B −9.2, C 10.1, D −11.6. Which order goes from the highest to the lowest?",
+          "answer": "C, B, A, D",
+          "wrong": [
+            {
+              "option": "D, A, B, C",
+              "text": "That is from the lowest to the highest. The place above 0 is the highest. Below 0, the place nearest to 0 comes next."
+            },
+            {
+              "option": "D, A, C, B",
+              "text": "That looks only at the numbers without their signs. The place above 0 is the highest. Below 0, the place nearest to 0 comes next."
+            },
+            {
+              "option": "C, D, A, B",
+              "text": "The places below 0 are in the wrong order. The place above 0 is the highest. Below 0, the place nearest to 0 comes next."
+            }
+          ],
+          "right": "C, B, A, D. The place above 0 is the highest. Below 0, the place nearest to 0 comes next."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A sample in a laboratory must be kept warmer than −5 2/5 degrees and colder than −4 degrees. Which temperature is right?",
+          "answer": "−4.8",
+          "wrong": [
+            {
+              "option": "−3.91",
+              "text": "That is warmer than −4 degrees. It is greater than −5 2/5 and less than −4."
+            },
+            {
+              "option": "4.8",
+              "text": "That is above 0 degrees. It is greater than −5 2/5 and less than −4."
+            },
+            {
+              "option": "−5.57",
+              "text": "That is colder than −5 2/5 degrees. It is greater than −5 2/5 and less than −4."
+            }
+          ],
+          "right": "−4.8. It is greater than −5 2/5 and less than −4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The price of a share changes on four days, in dollars: Monday −1 1/2, Tuesday +1.71, Wednesday −1 1/4, Thursday −1.48. On which day was the greatest loss?",
+          "answer": "Monday",
+          "wrong": [
+            {
+              "option": "Tuesday",
+              "text": "That is a gain, not a loss. Only negative numbers are losses. −1 1/2 is the farthest from 0 of these."
+            },
+            {
+              "option": "Wednesday",
+              "text": "A loss of 1 1/4 is smaller than one of 1 1/2. Only negative numbers are losses. −1 1/2 is the farthest from 0 of these."
+            },
+            {
+              "option": "Thursday",
+              "text": "A loss of 1.48 is smaller than one of 1 1/2. Only negative numbers are losses. −1 1/2 is the farthest from 0 of these."
+            }
+          ],
+          "right": "Monday. Only negative numbers are losses. −1 1/2 is the farthest from 0 of these."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "What does \"less\" mean here?",
+        "text": "In a story, first find out what 0 is: the surface of the water, sea level, a record, or no change. Then translate the question. Deepest and coldest ask for the least number. Nearest to the surface, among places below it, asks for the greatest number. In a race the shortest time wins, so the least difference from the record is the best. The greatest loss is the negative number farthest from 0; a gain is no loss at all. Fractions and decimals must be written in the same way before you compare them."
+      },
+      {
+        "heading": "Example",
+        "text": "−11 1/7 degrees is colder than −11 1/9 degrees."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The surface of a lake is 0. Four divers are in the lake. In feet: Lea −36.3, Tao −37.8, Mei −36.07, Ana −36.89. Who is nearest to the surface?",
+            "answer": "Mei",
+            "wrong": [
+              {
+                "option": "Lea",
+                "text": "Lea is at −36.3. −36.07 is the greatest of the four numbers."
+              },
+              {
+                "option": "Ana",
+                "text": "Ana is at −36.89. −36.07 is the greatest of the four numbers."
+              },
+              {
+                "option": "Tao",
+                "text": "Tao is at −37.8. −36.07 is the greatest of the four numbers."
+              }
+            ],
+            "right": "Mei. −36.07 is the greatest of the four numbers."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "These are the lowest temperatures of four nights, in degrees: Monday −2 1/10, Tuesday −2 1/2, Wednesday −2 3/4, Thursday −2 1/3. Which night was the coldest?",
+            "answer": "Wednesday",
+            "wrong": [
+              {
+                "option": "Tuesday",
+                "text": "−2 1/2 is greater than −2 3/4. Compare the fractions. −2 3/4 is the farthest below 0."
+              },
+              {
+                "option": "Thursday",
+                "text": "−2 1/3 is greater than −2 3/4. Compare the fractions. −2 3/4 is the farthest below 0."
+              },
+              {
+                "option": "Monday",
+                "text": "−2 1/10 is greater than −2 3/4. Compare the fractions. −2 3/4 is the farthest below 0."
+              }
+            ],
+            "right": "Wednesday. Compare the fractions. −2 3/4 is the farthest below 0."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Four runners write how many seconds their times differ from the record: Tao −0.12, Lea −0.1, Sam +0.4, Mei −0.01. Who was the fastest?",
+            "answer": "Tao",
+            "wrong": [
+              {
+                "option": "Sam",
+                "text": "+0.4 is a longer time than −0.12. The fastest time is the least number. −0.12 is 0.12 seconds less than the record."
+              },
+              {
+                "option": "Lea",
+                "text": "−0.1 is a longer time than −0.12. The fastest time is the least number. −0.12 is 0.12 seconds less than the record."
+              },
+              {
+                "option": "Mei",
+                "text": "−0.01 is a longer time than −0.12. The fastest time is the least number. −0.12 is 0.12 seconds less than the record."
+              }
+            ],
+            "right": "Tao. The fastest time is the least number. −0.12 is 0.12 seconds less than the record."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Four places on a map have these heights in feet: A 72.6, B −71.4, C −72.7, D −70.7. Which order goes from the highest to the lowest?",
+            "answer": "A, D, B, C",
+            "wrong": [
+              {
+                "option": "C, B, D, A",
+                "text": "That is from the lowest to the highest. The place above 0 is the highest. Below 0, the place nearest to 0 comes next."
+              },
+              {
+                "option": "C, A, B, D",
+                "text": "That looks only at the numbers without their signs. The place above 0 is the highest. Below 0, the place nearest to 0 comes next."
+              },
+              {
+                "option": "A, C, B, D",
+                "text": "The places below 0 are in the wrong order. The place above 0 is the highest. Below 0, the place nearest to 0 comes next."
+              }
+            ],
+            "right": "A, D, B, C. The place above 0 is the highest. Below 0, the place nearest to 0 comes next."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A sample in a laboratory must be kept warmer than −10 1/5 degrees and colder than −9 degrees. Which temperature is right?",
+            "answer": "−9.52",
+            "wrong": [
+              {
+                "option": "9.52",
+                "text": "That is above 0 degrees. It is greater than −10 1/5 and less than −9."
+              },
+              {
+                "option": "−8.81",
+                "text": "That is warmer than −9 degrees. It is greater than −10 1/5 and less than −9."
+              },
+              {
+                "option": "−10.36",
+                "text": "That is colder than −10 1/5 degrees. It is greater than −10 1/5 and less than −9."
+              }
+            ],
+            "right": "−9.52. It is greater than −10 1/5 and less than −9."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The price of a share changes on four days, in dollars: Monday +2.95, Tuesday −2 1/2, Wednesday −2 2/5, Thursday −2.2. On which day was the smallest loss?",
+            "answer": "Thursday",
+            "wrong": [
+              {
+                "option": "Tuesday",
+                "text": "A loss of 2 1/2 is greater than one of 2.2. Only negative numbers are losses. −2.2 is the nearest to 0 of these."
+              },
+              {
+                "option": "Wednesday",
+                "text": "A loss of 2 2/5 is greater than one of 2.2. Only negative numbers are losses. −2.2 is the nearest to 0 of these."
+              },
+              {
+                "option": "Monday",
+                "text": "That is a gain, not a loss. Only negative numbers are losses. −2.2 is the nearest to 0 of these."
+              }
+            ],
+            "right": "Thursday. Only negative numbers are losses. −2.2 is the nearest to 0 of these."
+          }
+        ]
+      }
+    ]
+  }
+}

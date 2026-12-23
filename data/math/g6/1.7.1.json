@@ -1,0 +1,295 @@
+{
+  "id": "g6-1.7.1",
+  "number": "1.7.1",
+  "name": "Multi-step word problems with rational numbers",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Step by step",
+      "text": "Longer stories mix whole numbers, decimals and fractions. Choose one way to write them: 1/2 is 0.5, 1/4 is 0.25 and 3/4 is 0.75. A fraction of an amount means multiply; then ask if the part or the rest is wanted. If the end is known and the start is asked for, go backward and use the opposite operations. If something flows in and out at the same time, find the difference for one minute first. Write a short sentence for the result of every step."
+    },
+    {
+      "heading": "Example",
+      "text": "If 10/11 of a number is 200, then 1/11 is 20, and the number is 220."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Tao has 41.1 liters of paint. The walls take 1/3 of it, and the door 2.06 liters. How many liters are left?",
+          "answer": "25.34",
+          "wrong": [
+            {
+              "option": "11.64",
+              "text": "1/3 is used up, so 2/3 is left. 1/3 of 41.1 is 13.7. Then 41.1 − 13.7 − 2.06 = 25.34."
+            },
+            {
+              "option": "15.76",
+              "text": "That is what was used, not what is left. 1/3 of 41.1 is 13.7. Then 41.1 − 13.7 − 2.06 = 25.34."
+            },
+            {
+              "option": "25.33",
+              "text": "That is 0.01 too little. 1/3 of 41.1 is 13.7. Then 41.1 − 13.7 − 2.06 = 25.34."
+            }
+          ],
+          "right": "25.34. 1/3 of 41.1 is 13.7. Then 41.1 − 13.7 − 2.06 = 25.34."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Apples cost $9.40 a kilogram and grapes $5.20. What do 2 1/2 kilograms of apples and 3/4 kilogram of grapes cost together?",
+          "answer": "$27.40",
+          "wrong": [
+            {
+              "option": "$23.50",
+              "text": "That is only the first part. $23.50 + $3.90 = $27.40."
+            },
+            {
+              "option": "$14.60",
+              "text": "That is one of each. $23.50 + $3.90 = $27.40."
+            },
+            {
+              "option": "$28.70",
+              "text": "Only 3/4 kilogram of the second kind is bought. $23.50 + $3.90 = $27.40."
+            }
+          ],
+          "right": "$27.40. $23.50 + $3.90 = $27.40."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Lea wants to run 51 kilometers in 7 days. On the first three days Lea runs 9.08, 9 1/2 and 11.3 kilometers. How many kilometers must Lea run on each of the other days?",
+          "answer": "5.28",
+          "wrong": [
+            {
+              "option": "21.12",
+              "text": "That is for all the other days or weeks together. 29.88 are done and 21.12 are left: 21.12 ÷ 4 = 5.28."
+            },
+            {
+              "option": "7.29",
+              "text": "The first three amounts must be taken away first. 29.88 are done and 21.12 are left: 21.12 ÷ 4 = 5.28."
+            },
+            {
+              "option": "5.29",
+              "text": "That is 0.01 too much. 29.88 are done and 21.12 are left: 21.12 ÷ 4 = 5.28."
+            }
+          ],
+          "right": "5.28. 29.88 are done and 21.12 are left: 21.12 ÷ 4 = 5.28."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "3 friends earn $54.50 with a car wash. They put 2/5 of it aside for new brushes and share the rest equally. How much does each friend get?",
+          "answer": "$10.90",
+          "wrong": [
+            {
+              "option": "$7.27",
+              "text": "That shares the 2/5, not the rest. 2/5 of $54.50 is $21.80. The rest is $32.70, and $32.70 ÷ 3 = $10.90."
+            },
+            {
+              "option": "$9.90",
+              "text": "That is $1 too little. 2/5 of $54.50 is $21.80. The rest is $32.70, and $32.70 ÷ 3 = $10.90."
+            },
+            {
+              "option": "$10.80",
+              "text": "That is $0.10 too little. 2/5 of $54.50 is $21.80. The rest is $32.70, and $32.70 ÷ 3 = $10.90."
+            }
+          ],
+          "right": "$10.90. 2/5 of $54.50 is $21.80. The rest is $32.70, and $32.70 ÷ 3 = $10.90."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai gives 1/5 of the money in a jar to a friend and then pays $12.55 for a gift. $43.45 is left in the jar. How much was in it at first?",
+          "answer": "$70",
+          "wrong": [
+            {
+              "option": "$113",
+              "text": "The 1/5 is taken of the first amount, not of what is left. Go back: $43.45 + $12.55 = $56, which is 4/5 of the money. 56 ÷ 4/5 = 56 × 5/4 = 280/4 = 70."
+            },
+            {
+              "option": "$112",
+              "text": "$56 is 4/5 of the money, not half of it. Go back: $43.45 + $12.55 = $56, which is 4/5 of the money. 56 ÷ 4/5 = 56 × 5/4 = 280/4 = 70."
+            },
+            {
+              "option": "$71",
+              "text": "That is $1 too much. Go back: $43.45 + $12.55 = $56, which is 4/5 of the money. 56 ÷ 4/5 = 56 × 5/4 = 280/4 = 70."
+            }
+          ],
+          "right": "$70. Go back: $43.45 + $12.55 = $56, which is 4/5 of the money. 56 ÷ 4/5 = 56 × 5/4 = 280/4 = 70."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A pump brings 21.1 liters into an empty tank each minute, but 1 1/2 liters a minute run out again. How many minutes does it take to reach 313.6 liters?",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "The water that runs out was left out. 21.1 − 1.5 = 19.6 each minute, and 313.6 ÷ 19.6 = 16."
+            },
+            {
+              "option": "209",
+              "text": "That divides by the water that runs out. 21.1 − 1.5 = 19.6 each minute, and 313.6 ÷ 19.6 = 16."
+            },
+            {
+              "option": "17",
+              "text": "That is 1 too much. 21.1 − 1.5 = 19.6 each minute, and 313.6 ÷ 19.6 = 16."
+            }
+          ],
+          "right": "16. 21.1 − 1.5 = 19.6 each minute, and 313.6 ÷ 19.6 = 16.",
+          "shuffle": true
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Step by step",
+        "text": "Longer stories mix whole numbers, decimals and fractions. Choose one way to write them: 1/2 is 0.5, 1/4 is 0.25 and 3/4 is 0.75. A fraction of an amount means multiply; then ask if the part or the rest is wanted. If the end is known and the start is asked for, go backward and use the opposite operations. If something flows in and out at the same time, find the difference for one minute first. Write a short sentence for the result of every step."
+      },
+      {
+        "heading": "Example",
+        "text": "If 10/11 of a number is 200, then 1/11 is 20, and the number is 220."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A tank holds 7.2 gallons of water. Tao uses 1/4 of it for the garden and then 2.96 gallons for the car. How many gallons are left?",
+            "answer": "2.44",
+            "wrong": [
+              {
+                "option": "2.43",
+                "text": "That is 0.01 too little. 1/4 of 7.2 is 1.8. Then 7.2 − 1.8 − 2.96 = 2.44."
+              },
+              {
+                "option": "5.4",
+                "text": "The last step is missing. 1/4 of 7.2 is 1.8. Then 7.2 − 1.8 − 2.96 = 2.44."
+              },
+              {
+                "option": "4.76",
+                "text": "That is what was used, not what is left. 1/4 of 7.2 is 1.8. Then 7.2 − 1.8 − 2.96 = 2.44."
+              }
+            ],
+            "right": "2.44. 1/4 of 7.2 is 1.8. Then 7.2 − 1.8 − 2.96 = 2.44."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Apples cost $3 a pound and grapes $2.40. What do 1 1/4 pounds of apples and 1/2 pound of grapes cost together?",
+            "answer": "$4.95",
+            "wrong": [
+              {
+                "option": "$6.15",
+                "text": "Only 1/2 pound of the second kind is bought. $3.75 + $1.20 = $4.95."
+              },
+              {
+                "option": "$5.40",
+                "text": "That is one of each. $3.75 + $1.20 = $4.95."
+              },
+              {
+                "option": "$5.95",
+                "text": "That is $1 too much. $3.75 + $1.20 = $4.95."
+              }
+            ],
+            "right": "$4.95. $3.75 + $1.20 = $4.95."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Sam wants to run 30 miles in 5 days. On the first three days Sam runs 3.22, 8 1/2 and 7.8 miles. How many miles must Sam run on each of the other days?",
+            "answer": "5.24",
+            "wrong": [
+              {
+                "option": "2.1",
+                "text": "Three of the 5 are over; divide by 2. 19.52 are done and 10.48 are left: 10.48 ÷ 2 = 5.24."
+              },
+              {
+                "option": "5.23",
+                "text": "That is 0.01 too little. 19.52 are done and 10.48 are left: 10.48 ÷ 2 = 5.24."
+              },
+              {
+                "option": "5.22",
+                "text": "That is 0.02 too little. 19.52 are done and 10.48 are left: 10.48 ÷ 2 = 5.24."
+              }
+            ],
+            "right": "5.24. 19.52 are done and 10.48 are left: 10.48 ÷ 2 = 5.24."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A school fair brings in $86.40. The school gives 1/4 of it to an animal shelter and shares the rest equally among 4 classes. How much does each class get?",
+            "answer": "$16.20",
+            "wrong": [
+              {
+                "option": "$64.80",
+                "text": "That is the rest for all of them together. 1/4 of $86.40 is $21.60. The rest is $64.80, and $64.80 ÷ 4 = $16.20."
+              },
+              {
+                "option": "$21.60",
+                "text": "First take away the 1/4. 1/4 of $86.40 is $21.60. The rest is $64.80, and $64.80 ÷ 4 = $16.20."
+              },
+              {
+                "option": "$17.20",
+                "text": "That is $1 too much. 1/4 of $86.40 is $21.60. The rest is $64.80, and $64.80 ÷ 4 = $16.20."
+              }
+            ],
+            "right": "$16.20. 1/4 of $86.40 is $21.60. The rest is $64.80, and $64.80 ÷ 4 = $16.20."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Lea gives 1/3 of the money in a jar to a friend and then pays $10.40 for a gift. $13.60 is left in the jar. How much was in it at first?",
+            "answer": "$36",
+            "wrong": [
+              {
+                "option": "$24",
+                "text": "That is what was left after the first step: 2/3 of the money. Go back: $13.60 + $10.40 = $24, which is 2/3 of the money. 24 ÷ 2/3 = 24 × 3/2 = 72/2 = 36."
+              },
+              {
+                "option": "$32",
+                "text": "The 1/3 is taken of the first amount, not of what is left. Go back: $13.60 + $10.40 = $24, which is 2/3 of the money. 24 ÷ 2/3 = 24 × 3/2 = 72/2 = 36."
+              },
+              {
+                "option": "$35",
+                "text": "That is $1 too little. Go back: $13.60 + $10.40 = $24, which is 2/3 of the money. 24 ÷ 2/3 = 24 × 3/2 = 72/2 = 36."
+              }
+            ],
+            "right": "$36. Go back: $13.60 + $10.40 = $24, which is 2/3 of the money. 24 ÷ 2/3 = 24 × 3/2 = 72/2 = 36."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Every minute 12.4 gallons of water flow into a pool, and 3 1/4 gallons leak out. After how many minutes are there 91.5 gallons in the empty pool?",
+            "answer": "10",
+            "wrong": [
+              {
+                "option": "7",
+                "text": "The water that runs out was left out. 12.4 − 3.25 = 9.15 each minute, and 91.5 ÷ 9.15 = 10."
+              },
+              {
+                "option": "6",
+                "text": "The two amounts work against each other; subtract them. 12.4 − 3.25 = 9.15 each minute, and 91.5 ÷ 9.15 = 10."
+              },
+              {
+                "option": "9",
+                "text": "That is 1 too little. 12.4 − 3.25 = 9.15 each minute, and 91.5 ÷ 9.15 = 10."
+              }
+            ],
+            "right": "10. 12.4 − 3.25 = 9.15 each minute, and 91.5 ÷ 9.15 = 10.",
+            "shuffle": true
+          }
+        ]
+      }
+    ]
+  }
+}

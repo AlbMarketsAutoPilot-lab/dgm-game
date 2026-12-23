@@ -1,0 +1,771 @@
+{
+  "id": "g6-4.10.5",
+  "number": "4.10.5",
+  "name": "Interpret a graph: word problems",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Read what the line tells",
+      "text": "Before you read a graph, look at the names and the numbers on both axes. To find the amount for a time, go up from the time to the line, and then to the left. To find the time for an amount, go the other way. A point has two numbers: the first one tells the time, the second one the amount. If the line starts at 0, the amount above 1 is the amount for each unit of time. If it starts higher, subtract the start first. The steeper line is the faster one."
+    },
+    {
+      "heading": "Example",
+      "text": "The point (2, 900) in a graph of time and visitors says: after 2 hours, there are 900 visitors."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The graph shows the water in a pool while it is filled. How many liters are in it after 2 minutes?",
+          "answer": "40",
+          "wrong": [
+            {
+              "option": "50",
+              "text": "Go straight to the left from the point. The point (2, 40) is on the line."
+            },
+            {
+              "option": "41",
+              "text": "That is 1 too much. The point (2, 40) is on the line."
+            },
+            {
+              "option": "42",
+              "text": "That is 2 too much. The point (2, 40) is on the line."
+            }
+          ],
+          "right": "40. The point (2, 40) is on the line.",
+          "shuffle": true,
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sy": 10,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    20
+                  ],
+                  [
+                    1,
+                    30
+                  ],
+                  [
+                    2,
+                    40
+                  ],
+                  [
+                    3,
+                    50
+                  ],
+                  [
+                    4,
+                    60
+                  ]
+                ]
+              }
+            ],
+            "xl": "min",
+            "yl": "L"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The graph shows how far Lea rides a bike. After how many hours is it 24 kilometers?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "Go straight down from the point. The point (2, 24) is on the line."
+            },
+            {
+              "option": "0",
+              "text": "That is 2 too few. The point (2, 24) is on the line."
+            },
+            {
+              "option": "3",
+              "text": "Go straight down from the point. The point (2, 24) is on the line."
+            }
+          ],
+          "right": "2. The point (2, 24) is on the line.",
+          "shuffle": true,
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sy": 6,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    12
+                  ],
+                  [
+                    2,
+                    24
+                  ],
+                  [
+                    3,
+                    36
+                  ]
+                ]
+              }
+            ],
+            "xl": "h",
+            "yl": "km"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The graph shows how far Tao rides a bike. How many kilometers is that every hour?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "One space up is 8, not 1. At 1 hour, the line is at 8."
+            },
+            {
+              "option": "4",
+              "text": "Compare the points above 0 and 1. At 1 hour, the line is at 8."
+            },
+            {
+              "option": "7",
+              "text": "That is 1 too little. At 1 hour, the line is at 8."
+            }
+          ],
+          "right": "8. At 1 hour, the line is at 8.",
+          "shuffle": true,
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sy": 8,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    8
+                  ],
+                  [
+                    2,
+                    16
+                  ],
+                  [
+                    3,
+                    24
+                  ],
+                  [
+                    4,
+                    32
+                  ],
+                  [
+                    5,
+                    40
+                  ],
+                  [
+                    6,
+                    48
+                  ]
+                ]
+              }
+            ],
+            "xl": "h",
+            "yl": "km"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The graph shows how far Kai rides a bike. What does the point (3, 24) mean?",
+          "answer": "After 3 hours, it is 24 kilometers",
+          "wrong": [
+            {
+              "option": "After 24 hours, it is 3 kilometers",
+              "text": "The time goes across, so it comes first. The first number is the time, and the second one is the amount."
+            },
+            {
+              "option": "It takes 3 hours more for each kilometer",
+              "text": "The point does not tell a change. The first number is the time, and the second one is the amount."
+            },
+            {
+              "option": "After 3 hours, it is 28 kilometers",
+              "text": "The second number is what you read on the vertical axis. The first number is the time, and the second one is the amount."
+            }
+          ],
+          "right": "After 3 hours, it is 24 kilometers. The first number is the time, and the second one is the amount.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sy": 4,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    8
+                  ],
+                  [
+                    2,
+                    16
+                  ],
+                  [
+                    3,
+                    24
+                  ]
+                ]
+              }
+            ],
+            "xl": "h",
+            "yl": "km"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Line A shows Lea's bike ride, and line B shows Kai's. How many kilometers is Lea ahead after 4 hours?",
+          "answer": "40",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "One space up is 10, not 1. Lea: 4 × 30 = 120. Kai: 4 × 20 = 80. The difference is 120 − 80 = 40."
+            },
+            {
+              "option": "39",
+              "text": "That is 1 too little. Lea: 4 × 30 = 120. Kai: 4 × 20 = 80. The difference is 120 − 80 = 40."
+            },
+            {
+              "option": "120",
+              "text": "That is how far Lea is. Lea: 4 × 30 = 120. Kai: 4 × 20 = 80. The difference is 120 − 80 = 40."
+            }
+          ],
+          "right": "40. Lea: 4 × 30 = 120. Kai: 4 × 20 = 80. The difference is 120 − 80 = 40.",
+          "shuffle": true,
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sy": 10,
+            "xl": "h",
+            "yl": "km",
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    30
+                  ],
+                  [
+                    2,
+                    60
+                  ]
+                ],
+                "n": "A"
+              },
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    20
+                  ],
+                  [
+                    2,
+                    40
+                  ],
+                  [
+                    3,
+                    60
+                  ]
+                ],
+                "n": "B"
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The graph shows how far a boat goes on a river. It goes on like this. After how many hours has it gone 240 kilometers?",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "22",
+              "text": "Divide by the amount for 1. 240 ÷ 12 = 20."
+            },
+            {
+              "option": "21",
+              "text": "Check it with the amount for 1. 240 ÷ 12 = 20."
+            },
+            {
+              "option": "23",
+              "text": "That is 3 too much. 240 ÷ 12 = 20."
+            }
+          ],
+          "right": "20. 240 ÷ 12 = 20.",
+          "shuffle": true,
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sy": 12,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    12
+                  ],
+                  [
+                    2,
+                    24
+                  ],
+                  [
+                    3,
+                    36
+                  ],
+                  [
+                    4,
+                    48
+                  ],
+                  [
+                    5,
+                    60
+                  ],
+                  [
+                    6,
+                    72
+                  ]
+                ]
+              }
+            ],
+            "xl": "h",
+            "yl": "km"
+          }
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Read what the line tells",
+        "text": "Before you read a graph, look at the names and the numbers on both axes. To find the amount for a time, go up from the time to the line, and then to the left. To find the time for an amount, go the other way. A point has two numbers: the first one tells the time, the second one the amount. If the line starts at 0, the amount above 1 is the amount for each unit of time. If it starts higher, subtract the start first. The steeper line is the faster one."
+      },
+      {
+        "heading": "Example",
+        "text": "The point (2, 900) in a graph of time and visitors says: after 2 hours, there are 900 visitors."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The graph shows how far a boat goes on a river. How many miles has it gone after 2 hours?",
+            "answer": "20",
+            "wrong": [
+              {
+                "option": "10",
+                "text": "Go straight to the left from the point. The point (2, 20) is on the line."
+              },
+              {
+                "option": "2",
+                "text": "That is the time. The point (2, 20) is on the line."
+              },
+              {
+                "option": "30",
+                "text": "Go straight to the left from the point. The point (2, 20) is on the line."
+              }
+            ],
+            "right": "20. The point (2, 20) is on the line.",
+            "shuffle": true,
+            "pic": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sy": 10,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      10
+                    ],
+                    [
+                      2,
+                      20
+                    ],
+                    [
+                      3,
+                      30
+                    ],
+                    [
+                      4,
+                      40
+                    ],
+                    [
+                      5,
+                      50
+                    ],
+                    [
+                      6,
+                      60
+                    ]
+                  ]
+                }
+              ],
+              "xl": "h",
+              "yl": "mi"
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The graph shows how far a boat goes on a river. After how many hours has it gone 20 miles?",
+            "answer": "2",
+            "wrong": [
+              {
+                "option": "1",
+                "text": "Go straight down from the point. The point (2, 20) is on the line."
+              },
+              {
+                "option": "0",
+                "text": "That is 2 too few. The point (2, 20) is on the line."
+              },
+              {
+                "option": "3",
+                "text": "Go straight down from the point. The point (2, 20) is on the line."
+              }
+            ],
+            "right": "2. The point (2, 20) is on the line.",
+            "shuffle": true,
+            "pic": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sy": 5,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      10
+                    ],
+                    [
+                      2,
+                      20
+                    ],
+                    [
+                      3,
+                      30
+                    ]
+                  ]
+                }
+              ],
+              "xl": "h",
+              "yl": "mi"
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The graph shows how far Lea rides a bike. How many miles is that every hour?",
+            "answer": "3",
+            "wrong": [
+              {
+                "option": "1",
+                "text": "One space up is 3, not 1. At 1 hour, the line is at 3."
+              },
+              {
+                "option": "2",
+                "text": "That is 1 too little. At 1 hour, the line is at 3."
+              },
+              {
+                "option": "18",
+                "text": "That is after 6 hours. At 1 hour, the line is at 3."
+              }
+            ],
+            "right": "3. At 1 hour, the line is at 3.",
+            "shuffle": true,
+            "pic": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sy": 3,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      3
+                    ],
+                    [
+                      2,
+                      6
+                    ],
+                    [
+                      3,
+                      9
+                    ],
+                    [
+                      4,
+                      12
+                    ],
+                    [
+                      5,
+                      15
+                    ],
+                    [
+                      6,
+                      18
+                    ]
+                  ]
+                }
+              ],
+              "xl": "h",
+              "yl": "mi"
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The graph shows how far a boat goes on a river. What does the point (1, 5) mean?",
+            "answer": "After 1 hour, it is 5 miles",
+            "wrong": [
+              {
+                "option": "After 1 hour, it is 10 miles",
+                "text": "The second number is what you read on the vertical axis. The first number is the time, and the second one is the amount."
+              },
+              {
+                "option": "After 5 hours, it is 1 mile",
+                "text": "The time goes across, so it comes first. The first number is the time, and the second one is the amount."
+              },
+              {
+                "option": "It takes 1 hour more for each mile",
+                "text": "The point does not tell a change. The first number is the time, and the second one is the amount."
+              }
+            ],
+            "right": "After 1 hour, it is 5 miles. The first number is the time, and the second one is the amount.",
+            "pic": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sy": 5,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      5
+                    ],
+                    [
+                      2,
+                      10
+                    ],
+                    [
+                      3,
+                      15
+                    ],
+                    [
+                      4,
+                      20
+                    ],
+                    [
+                      5,
+                      25
+                    ],
+                    [
+                      6,
+                      30
+                    ]
+                  ]
+                }
+              ],
+              "xl": "h",
+              "yl": "mi"
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Line A shows Sam's bike ride, and line B shows Kai's. Both keep their speed. By how many miles does Sam lead after 8 hours?",
+            "answer": "80",
+            "wrong": [
+              {
+                "option": "40",
+                "text": "That is how far Kai is. Sam: 8 × 15 = 120. Kai: 8 × 5 = 40. The difference is 120 − 40 = 80."
+              },
+              {
+                "option": "16",
+                "text": "One space up is 5, not 1. Sam: 8 × 15 = 120. Kai: 8 × 5 = 40. The difference is 120 − 40 = 80."
+              },
+              {
+                "option": "160",
+                "text": "Subtract the two distances, do not add them. Sam: 8 × 15 = 120. Kai: 8 × 5 = 40. The difference is 120 − 40 = 80."
+              }
+            ],
+            "right": "80. Sam: 8 × 15 = 120. Kai: 8 × 5 = 40. The difference is 120 − 40 = 80.",
+            "shuffle": true,
+            "pic": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sy": 5,
+              "xl": "h",
+              "yl": "mi",
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      15
+                    ],
+                    [
+                      2,
+                      30
+                    ]
+                  ],
+                  "n": "A"
+                },
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      5
+                    ],
+                    [
+                      2,
+                      10
+                    ],
+                    [
+                      3,
+                      15
+                    ],
+                    [
+                      4,
+                      20
+                    ],
+                    [
+                      5,
+                      25
+                    ],
+                    [
+                      6,
+                      30
+                    ]
+                  ],
+                  "n": "B"
+                }
+              ]
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The graph shows the water in a pool while it is filled. It goes on like this. How many gallons are in it after 20 minutes?",
+            "answer": "205",
+            "wrong": [
+              {
+                "option": "215",
+                "text": "That is after 21 minutes. 20 × 10 + 5 = 205."
+              },
+              {
+                "option": "206",
+                "text": "That is 1 too much. 20 × 10 + 5 = 205."
+              },
+              {
+                "option": "207",
+                "text": "That is 2 too much. 20 × 10 + 5 = 205."
+              }
+            ],
+            "right": "205. 20 × 10 + 5 = 205.",
+            "shuffle": true,
+            "pic": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sy": 5,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      5
+                    ],
+                    [
+                      1,
+                      15
+                    ],
+                    [
+                      2,
+                      25
+                    ]
+                  ]
+                }
+              ],
+              "xl": "min",
+              "yl": "gal"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

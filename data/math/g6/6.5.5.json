@@ -1,0 +1,149 @@
+{
+  "id": "g6-6.5.5",
+  "number": "6.5.5",
+  "name": "Percents - calculate tax, tip, mark-up, and more",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Add it or take it away?",
+      "text": "Many prices change by a percent. A sales tax and a tip are added to the price. A store buys a thing and sells it for more: this is the mark-up. Someone who sells things can get a percent of the sales: the commission. Find the percent of the first amount, then add it, or subtract it if the money gets less. To find the percent, divide what was added by the first amount. If one percent follows another, use the new price for the second one, unless both belong to the same amount."
+    },
+    {
+      "heading": "Example",
+      "text": "1% tax on $700 is $7, so you pay $707."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A backpack costs $40. The sales tax is 9%. How many dollars of tax do you pay?",
+          "answer": "$3.60",
+          "wrong": [
+            {
+              "option": "$3.20",
+              "text": "That is only 8%. 9% of $40 = 0.09 × $40 = $3.60."
+            },
+            {
+              "option": "$3.50",
+              "text": "That is $0.10 too little. 9% of $40 = 0.09 × $40 = $3.60."
+            },
+            {
+              "option": "$36",
+              "text": "Divide by 100, not by 10. 9% of $40 = 0.09 × $40 = $3.60."
+            }
+          ],
+          "right": "$3.60. 9% of $40 = 0.09 × $40 = $3.60."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Lea gets a haircut for $48 and adds a 15% tip. How much does Lea pay in all?",
+          "answer": "$55.20",
+          "wrong": [
+            {
+              "option": "$52.80",
+              "text": "That is a tip of only 10%. The tip is 15% of $48 = 0.15 × $48 = $7.20. In all: $48 + $7.20 = $55.20."
+            },
+            {
+              "option": "$60",
+              "text": "That is a tip of 25%. The tip is 15% of $48 = 0.15 × $48 = $7.20. In all: $48 + $7.20 = $55.20."
+            },
+            {
+              "option": "$63",
+              "text": "The tip is 15%, not $15. The tip is 15% of $48 = 0.15 × $48 = $7.20. In all: $48 + $7.20 = $55.20."
+            }
+          ],
+          "right": "$55.20. The tip is 15% of $48 = 0.15 × $48 = $7.20. In all: $48 + $7.20 = $55.20."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A store buys a radio for $105. The mark-up is 60%. What is the price in the store?",
+          "answer": "$168",
+          "wrong": [
+            {
+              "option": "$165",
+              "text": "The mark-up is 60%, not $60. The mark-up is 60% of $105 = 0.6 × $105 = $63. The price is $105 + $63 = $168."
+            },
+            {
+              "option": "$157.50",
+              "text": "That is a mark-up of only 50%. The mark-up is 60% of $105 = 0.6 × $105 = $63. The price is $105 + $63 = $168."
+            },
+            {
+              "option": "$42",
+              "text": "A mark-up is added, not taken away. The mark-up is 60% of $105 = 0.6 × $105 = $63. The price is $105 + $63 = $168."
+            }
+          ],
+          "right": "$168. The mark-up is 60% of $105 = 0.6 × $105 = $63. The price is $105 + $63 = $168."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei earns $90 on Saturday and saves 36% of it. How much money can Mei still spend?",
+          "answer": "$57.60",
+          "wrong": [
+            {
+              "option": "$66.60",
+              "text": "That takes away only 26%. 36% of $90 = 0.36 × $90 = $32.40, and $90 − $32.40 = $57.60."
+            },
+            {
+              "option": "$122.40",
+              "text": "The money gets less, not more. 36% of $90 = 0.36 × $90 = $32.40, and $90 − $32.40 = $57.60."
+            },
+            {
+              "option": "$58.10",
+              "text": "That is $0.50 too much. 36% of $90 = 0.36 × $90 = $32.40, and $90 − $32.40 = $57.60."
+            }
+          ],
+          "right": "$57.60. 36% of $90 = 0.36 × $90 = $32.40, and $90 − $32.40 = $57.60."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A coat costs $79 without tax and $82.95 with tax. What percent is the tax?",
+          "answer": "5%",
+          "wrong": [
+            {
+              "option": "4%",
+              "text": "Check the division: that is 1% too little. The tax is $82.95 − $79 = $3.95. $3.95 ÷ $79 = 0.05, or 5%."
+            },
+            {
+              "option": "3%",
+              "text": "That is 2% too little. The tax is $82.95 − $79 = $3.95. $3.95 ÷ $79 = 0.05, or 5%."
+            },
+            {
+              "option": "6%",
+              "text": "Check the division: that is 1% too much. The tax is $82.95 − $79 = $3.95. $3.95 ÷ $79 = 0.05, or 5%."
+            }
+          ],
+          "right": "5%. The tax is $82.95 − $79 = $3.95. $3.95 ÷ $79 = 0.05, or 5%."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The food in a restaurant costs $53. Kai pays 8% tax and a 25% tip, both on the price of the food. How much is the bill in all?",
+          "answer": "$70.49",
+          "wrong": [
+            {
+              "option": "$75.79",
+              "text": "Check the tens of the percents. The tax is 8% of $53 = 0.08 × $53 = $4.24, and the tip is 25% of $53 = 0.25 × $53 = $13.25. $53 + $4.24 + $13.25 = $70.49."
+            },
+            {
+              "option": "$86",
+              "text": "A percent is not a number of dollars. The tax is 8% of $53 = 0.08 × $53 = $4.24, and the tip is 25% of $53 = 0.25 × $53 = $13.25. $53 + $4.24 + $13.25 = $70.49."
+            },
+            {
+              "option": "$70.99",
+              "text": "That is $0.50 too much. The tax is 8% of $53 = 0.08 × $53 = $4.24, and the tip is 25% of $53 = 0.25 × $53 = $13.25. $53 + $4.24 + $13.25 = $70.49."
+            }
+          ],
+          "right": "$70.49. The tax is 8% of $53 = 0.08 × $53 = $4.24, and the tip is 25% of $53 = 0.25 × $53 = $13.25. $53 + $4.24 + $13.25 = $70.49."
+        }
+      ]
+    }
+  ]
+}

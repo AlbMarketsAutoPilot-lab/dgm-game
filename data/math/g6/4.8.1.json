@@ -1,0 +1,149 @@
+{
+  "id": "g6-4.8.1",
+  "number": "4.8.1",
+  "name": "Identify independent and dependent variables: word problems",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Which one follows from the other?",
+      "text": "In many stories, two quantities change together. One of them can be chosen, or goes on by itself, like the time. It is the independent variable. The other one follows from it: it is the dependent variable. Say it as a sentence: the dependent variable depends on the independent variable. A number that always stays the same, such as the price of one thing, is not a variable. In an equation such as y = 900x, the letter y depends on x. Read the question: in another story, the roles can be the other way around."
+    },
+    {
+      "heading": "Example",
+      "text": "The more hours a lamp burns, the more power it uses. The hours are independent; the power is dependent."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A soccer club gets 5 points for every win. Which quantity is the independent variable?",
+          "answer": "The number of wins",
+          "wrong": [
+            {
+              "option": "The number of points",
+              "text": "That is the dependent variable. The number of points depends on the number of wins."
+            },
+            {
+              "option": "The points for one win",
+              "text": "That stays the same, so it is not a variable. The number of points depends on the number of wins."
+            },
+            {
+              "option": "Both of them",
+              "text": "One of the two depends on the other. The number of points depends on the number of wins."
+            }
+          ],
+          "right": "The number of wins. The number of points depends on the number of wins."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A soccer club gets 4 points for every win. Which quantity depends on the other one?",
+          "answer": "The number of points",
+          "wrong": [
+            {
+              "option": "The number of wins",
+              "text": "That is the independent variable. The number of points depends on the number of wins."
+            },
+            {
+              "option": "The points for one win",
+              "text": "That stays the same, so it is not a variable. The number of points depends on the number of wins."
+            },
+            {
+              "option": "Both of them",
+              "text": "One of the two depends on the other. The number of points depends on the number of wins."
+            }
+          ],
+          "right": "The number of points. The number of points depends on the number of wins."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A soccer club gets 5 points for every win. In p = 5w, p is the number of points, and w is the number of wins. Which letter is the independent variable?",
+          "answer": "w, because p depends on w",
+          "wrong": [
+            {
+              "option": "p, because w depends on p",
+              "text": "It is the other way around. The number of points depends on the number of wins."
+            },
+            {
+              "option": "p, because p depends on w",
+              "text": "The reason is right, but p is the dependent variable. The number of points depends on the number of wins."
+            },
+            {
+              "option": "w, because w depends on p",
+              "text": "The letter is right, but the reason is turned around. The number of points depends on the number of wins."
+            }
+          ],
+          "right": "w, because p depends on w. The number of points depends on the number of wins."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "There are 21 pencils in every box. Which sentence is right?",
+          "answer": "The number of all pencils depends on the number of boxes",
+          "wrong": [
+            {
+              "option": "The number of pencils in one box depends on the number of boxes",
+              "text": "The number of pencils in one box stays the same. If the number of boxes changes, the number of all pencils changes too."
+            },
+            {
+              "option": "The number of pencils in one box depends on the number of all pencils",
+              "text": "The number of pencils in one box stays the same. If the number of boxes changes, the number of all pencils changes too."
+            },
+            {
+              "option": "The number of boxes depends on the number of all pencils",
+              "text": "It is the other way around. If the number of boxes changes, the number of all pencils changes too."
+            }
+          ],
+          "right": "The number of all pencils depends on the number of boxes. If the number of boxes changes, the number of all pencils changes too."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai buys cards that all cost the same and wants to know how many cards different amounts of money can buy. What are the two variables here?",
+          "answer": "Independent: money; dependent: number of cards",
+          "wrong": [
+            {
+              "option": "Independent: number of cards; dependent: money",
+              "text": "Here the money is chosen first. The money is chosen, and the number of cards follows from it."
+            },
+            {
+              "option": "Independent: money; dependent: price of one card",
+              "text": "The price of one card stays the same, so it is not a variable. The money is chosen, and the number of cards follows from it."
+            },
+            {
+              "option": "Independent: price of one card; dependent: number of cards",
+              "text": "The price of one card stays the same, so it is not a variable. The money is chosen, and the number of cards follows from it."
+            }
+          ],
+          "right": "Independent: money; dependent: number of cards. The money is chosen, and the number of cards follows from it."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The time to download a file is the dependent variable. Which one can be its independent variable?",
+          "answer": "The size of the file",
+          "wrong": [
+            {
+              "option": "The color of the screen",
+              "text": "It does not change the time to download a file. If the size of the file changes, the time to download a file changes too."
+            },
+            {
+              "option": "The number of files next to it",
+              "text": "It does not change the time to download a file. If the size of the file changes, the time to download a file changes too."
+            },
+            {
+              "option": "The name of the file",
+              "text": "It does not change the time to download a file. If the size of the file changes, the time to download a file changes too."
+            }
+          ],
+          "right": "The size of the file. If the size of the file changes, the time to download a file changes too."
+        }
+      ]
+    }
+  ]
+}

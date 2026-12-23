@@ -1,0 +1,150 @@
+{
+  "id": "g6-3.3.5",
+  "number": "3.3.5",
+  "name": "Evaluate numerical expressions one step at a time",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "One step, one line",
+      "text": "Work out an expression line by line. In every line, do only one step, and copy all the rest without a change. Then all the lines have the same value. Look for the inner parentheses first. After them come the powers, then multiplying and dividing from left to right, and at the end adding and subtracting from left to right. The step that you may do last is often the first one that you read. If a line has another value than the line before it, there is a mistake in this step. A number that is missing in a line is the result of the step just done."
+    },
+    {
+      "heading": "Example",
+      "text": "1,000 − 2 × (1 + 9)² → 1,000 − 2 × 10² → 1,000 − 2 × 100 → 1,000 − 200"
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "You do only the first step of 60 + 3 × 8². What do you write?",
+          "answer": "60 + 3 × 64",
+          "wrong": [
+            {
+              "option": "60 + 3 × 16",
+              "text": "An exponent counts equal factors; it is not a factor itself. The first step is 8² = 64."
+            },
+            {
+              "option": "60 + 24²",
+              "text": "The exponent belongs only to the number right before it. The first step is 8² = 64."
+            },
+            {
+              "option": "60 + 3 × 65",
+              "text": "8² is 64, not 65. The first step is 8² = 64."
+            }
+          ],
+          "right": "60 + 3 × 64. The first step is 8² = 64."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "You do only the first step of 8 × (9 + 4)². What do you write?",
+          "answer": "8 × 13²",
+          "wrong": [
+            {
+              "option": "8 × (81 + 4²)",
+              "text": "Work out the sum or difference in the parentheses before the exponent. The first step is 9 + 4 = 13."
+            },
+            {
+              "option": "8 × 9 + 16",
+              "text": "Do what is inside the parentheses first. The first step is 9 + 4 = 13."
+            },
+            {
+              "option": "8 × 14²",
+              "text": "9 + 4 is 13, not 14. The first step is 9 + 4 = 13."
+            }
+          ],
+          "right": "8 × 13². The first step is 9 + 4 = 13."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is left of 5 × (2 + 3)² − 24 after the parentheses and the power are done?",
+          "answer": "5 × 25 − 24",
+          "wrong": [
+            {
+              "option": "5 × (4 + 9) − 24",
+              "text": "Work out the sum or difference in the parentheses before the exponent. The steps are 2 + 3 = 5, then 5² = 25."
+            },
+            {
+              "option": "5 × 10 − 24",
+              "text": "An exponent counts equal factors; it is not a factor itself. The steps are 2 + 3 = 5, then 5² = 25."
+            },
+            {
+              "option": "25² − 24",
+              "text": "The exponent belongs only to the number right before it. The steps are 2 + 3 = 5, then 5² = 25."
+            }
+          ],
+          "right": "5 × 25 − 24. The steps are 2 + 3 = 5, then 5² = 25."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "[34 − (7 + 5)] × 2² is worked out one step at a time. What is the last step?",
+          "answer": "22 × 4",
+          "wrong": [
+            {
+              "option": "7 + 5",
+              "text": "That is step 1 of 4. First 7 + 5 = 12, then 34 − 12 = 22, then 2² = 4, then 22 × 4 = 88."
+            },
+            {
+              "option": "2²",
+              "text": "That is step 3 of 4. First 7 + 5 = 12, then 34 − 12 = 22, then 2² = 4, then 22 × 4 = 88."
+            },
+            {
+              "option": "34 − 12",
+              "text": "That is step 2 of 4. First 7 + 5 = 12, then 34 − 12 = 22, then 2² = 4, then 22 × 4 = 88."
+            }
+          ],
+          "right": "22 × 4. First 7 + 5 = 12, then 34 − 12 = 22, then 2² = 4, then 22 × 4 = 88."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "62 − 5 × (5 + 2) = 62 − ___. What is the missing number?",
+          "answer": "35",
+          "wrong": [
+            {
+              "option": "50",
+              "text": "Add the two numbers in the parentheses, do not multiply them. 5 + 2 = 7, and 5 × 7 = 35."
+            },
+            {
+              "option": "62",
+              "text": "The missing number is only 5 times the sum in the parentheses. 5 + 2 = 7, and 5 × 7 = 35."
+            },
+            {
+              "option": "36",
+              "text": "That is 1 too much. 5 + 2 = 7, and 5 × 7 = 35."
+            }
+          ],
+          "right": "35. 5 + 2 = 7, and 5 × 7 = 35.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Three steps of [70 − (11 − 6)²] × 2 + 28 are done, one after another. Which line is left?",
+          "answer": "45 × 2 + 28",
+          "wrong": [
+            {
+              "option": "60 × 2 + 28",
+              "text": "An exponent counts equal factors; it is not a factor itself. The steps are 11 − 6 = 5, then 5² = 25, then 70 − 25 = 45."
+            },
+            {
+              "option": "70 − 50 + 28",
+              "text": "Do what is inside the parentheses first. The steps are 11 − 6 = 5, then 5² = 25, then 70 − 25 = 45."
+            },
+            {
+              "option": "46 × 2 + 28",
+              "text": "70 − 25 is 45, not 46. The steps are 11 − 6 = 5, then 5² = 25, then 70 − 25 = 45."
+            }
+          ],
+          "right": "45 × 2 + 28. The steps are 11 − 6 = 5, then 5² = 25, then 70 − 25 = 45."
+        }
+      ]
+    }
+  ]
+}

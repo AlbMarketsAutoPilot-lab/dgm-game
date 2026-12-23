@@ -1,0 +1,293 @@
+{
+  "id": "g6-5.8.1",
+  "number": "5.8.1",
+  "name": "Convert customary units",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "How many small ones in a big one?",
+      "text": "1 meter is 100 centimeters. 1 kilogram is 1,000 grams. 1 liter is 1,000 milliliters. To get the smaller unit, multiply: there are more of them. To get the bigger unit, divide. Some changes need two steps. In a rate, change the amount and the time one after the other: an hour has 60 minutes. For a price, ask how many times the small amount fits."
+    },
+    {
+      "heading": "Example",
+      "text": "70 meters are 7,000 centimeters. A pump with 5,000 milliliters per minute moves 5 liters per minute."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many centimeters are 5.1 meters?",
+          "answer": "510",
+          "wrong": [
+            {
+              "option": "5,100",
+              "text": "That is 10 times too much: count the places again. 1 meter = 100 centimeters. 5.1 × 100 = 510."
+            },
+            {
+              "option": "520",
+              "text": "That is 10 too much. 1 meter = 100 centimeters. 5.1 × 100 = 510."
+            },
+            {
+              "option": "51",
+              "text": "That is 10 times too little: count the places again. 1 meter = 100 centimeters. 5.1 × 100 = 510."
+            }
+          ],
+          "right": "510. 1 meter = 100 centimeters. 5.1 × 100 = 510."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Change 14,300 meters into kilometers. How many are there?",
+          "answer": "14.3",
+          "wrong": [
+            {
+              "option": "1,430",
+              "text": "Count the places of the decimal point again. 1 kilometer = 1,000 meters. 14,300 ÷ 1,000 = 14.3."
+            },
+            {
+              "option": "15.3",
+              "text": "That is 1 kilometer too much. 1 kilometer = 1,000 meters. 14,300 ÷ 1,000 = 14.3."
+            },
+            {
+              "option": "143",
+              "text": "Count the places of the decimal point again. 1 kilometer = 1,000 meters. 14,300 ÷ 1,000 = 14.3."
+            }
+          ],
+          "right": "14.3. 1 kilometer = 1,000 meters. 14,300 ÷ 1,000 = 14.3."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which of these is the smallest amount?",
+          "answer": "3,810 centimeters",
+          "wrong": [
+            {
+              "option": "0.042 kilometers",
+              "text": "This is the same as 4,200 centimeters. This is 3,810 centimeters."
+            },
+            {
+              "option": "4,740 centimeters",
+              "text": "This is 4,740 centimeters. This is 3,810 centimeters."
+            },
+            {
+              "option": "60.1 meters",
+              "text": "This is the same as 6,010 centimeters. This is 3,810 centimeters."
+            }
+          ],
+          "right": "3,810 centimeters. This is 3,810 centimeters."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A fountain sprays 350 milliliters per minute. What is this rate in liters per hour?",
+          "answer": "21",
+          "wrong": [
+            {
+              "option": "210",
+              "text": "That is 10 times too much. 350 × 60 = 21,000 milliliters per hour. 1 liter = 1,000 milliliters. 21,000 ÷ 1,000 = 21."
+            },
+            {
+              "option": "42",
+              "text": "That is twice as much. 350 × 60 = 21,000 milliliters per hour. 1 liter = 1,000 milliliters. 21,000 ÷ 1,000 = 21."
+            },
+            {
+              "option": "21,000",
+              "text": "Those are milliliters, not liters. 350 × 60 = 21,000 milliliters per hour. 1 liter = 1,000 milliliters. 21,000 ÷ 1,000 = 21."
+            }
+          ],
+          "right": "21. 350 × 60 = 21,000 milliliters per hour. 1 liter = 1,000 milliliters. 21,000 ÷ 1,000 = 21."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "100 grams of tea cost $2.22. How much is that per kilogram?",
+          "answer": "$22.20",
+          "wrong": [
+            {
+              "option": "$23.20",
+              "text": "That is $1 too much. 1 kilogram = 1,000 grams, that is 10 times 100 grams. 10 × $2.22 = $22.20."
+            },
+            {
+              "option": "$222",
+              "text": "Multiply by 10, not by 100. 1 kilogram = 1,000 grams, that is 10 times 100 grams. 10 × $2.22 = $22.20."
+            },
+            {
+              "option": "$2,220",
+              "text": "Multiply by 10, not by 1,000. 1 kilogram = 1,000 grams, that is 10 times 100 grams. 10 × $2.22 = $22.20."
+            }
+          ],
+          "right": "$22.20. 1 kilogram = 1,000 grams, that is 10 times 100 grams. 10 × $2.22 = $22.20."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Change 4.1 kilometers into centimeters. How many are there?",
+          "answer": "410,000",
+          "wrong": [
+            {
+              "option": "410",
+              "text": "One step is missing. 1 kilometer = 1,000 meters, and 1 meter = 100 centimeters. 4.1 × 1,000 = 4,100, and 4,100 × 100 = 410,000."
+            },
+            {
+              "option": "4,100",
+              "text": "Those are meters, not centimeters. 1 kilometer = 1,000 meters, and 1 meter = 100 centimeters. 4.1 × 1,000 = 4,100, and 4,100 × 100 = 410,000."
+            },
+            {
+              "option": "4,100,000",
+              "text": "That is 10 times too much. 1 kilometer = 1,000 meters, and 1 meter = 100 centimeters. 4.1 × 1,000 = 4,100, and 4,100 × 100 = 410,000."
+            }
+          ],
+          "right": "410,000. 1 kilometer = 1,000 meters, and 1 meter = 100 centimeters. 4.1 × 1,000 = 4,100, and 4,100 × 100 = 410,000."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "How many small ones in a big one?",
+        "text": "1 foot is 12 inches. 1 yard is 3 feet. 1 pound is 16 ounces, and 1 ton is 2,000 pounds. 1 gallon is 4 quarts, 1 quart is 2 pints or 4 cups, and 1 cup is 8 fluid ounces. To get the smaller unit, multiply: there are more of them. To get the bigger unit, divide. Some changes need two steps. In a rate, change the amount and the time one after the other: an hour has 60 minutes. For a price, ask how many times the small amount fits."
+      },
+      {
+        "heading": "Example",
+        "text": "100 feet are 1,200 inches. A pump with 80 quarts per minute moves 20 gallons per minute."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Change 5 1/8 pounds into ounces. How many are there?",
+            "answer": "82",
+            "wrong": [
+              {
+                "option": "80",
+                "text": "The fraction of a pound counts too. 1 pound = 16 ounces. 5 1/8 × 16 = 82."
+              },
+              {
+                "option": "66",
+                "text": "That is 16 too little. 1 pound = 16 ounces. 5 1/8 × 16 = 82."
+              },
+              {
+                "option": "51",
+                "text": "The units do not go by tens. 1 pound = 16 ounces. 5 1/8 × 16 = 82."
+              }
+            ],
+            "right": "82. 1 pound = 16 ounces. 5 1/8 × 16 = 82."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Change 82 ounces into pounds. How many are there?",
+            "answer": "5 1/8",
+            "wrong": [
+              {
+                "option": "4 1/8",
+                "text": "That is 1 pound too little. 1 pound = 16 ounces. 82 ÷ 16 = 5 1/8."
+              },
+              {
+                "option": "6 1/8",
+                "text": "That is 1 pound too much. 1 pound = 16 ounces. 82 ÷ 16 = 5 1/8."
+              },
+              {
+                "option": "5 1/2",
+                "text": "The part left over is not a half. 1 pound = 16 ounces. 82 ÷ 16 = 5 1/8."
+              }
+            ],
+            "right": "5 1/8. 1 pound = 16 ounces. 82 ÷ 16 = 5 1/8."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Which of these is the smallest amount?",
+            "answer": "3 pounds",
+            "wrong": [
+              {
+                "option": "55 ounces",
+                "text": "This is 55 ounces. This is the same as 48 ounces."
+              },
+              {
+                "option": "3 3/4 pounds",
+                "text": "This is the same as 60 ounces. This is the same as 48 ounces."
+              },
+              {
+                "option": "82 ounces",
+                "text": "This is 82 ounces. This is the same as 48 ounces."
+              }
+            ],
+            "right": "3 pounds. This is the same as 48 ounces."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A small pump moves 10 pints per minute. How many gallons is that per hour?",
+            "answer": "75",
+            "wrong": [
+              {
+                "option": "65",
+                "text": "That is 10 too little. 10 × 60 = 600 pints per hour. 1 gallon = 8 pints. 600 ÷ 8 = 75."
+              },
+              {
+                "option": "125",
+                "text": "An hour has 60 minutes, not 100. 10 × 60 = 600 pints per hour. 1 gallon = 8 pints. 600 ÷ 8 = 75."
+              },
+              {
+                "option": "600",
+                "text": "Those are pints, not gallons. 10 × 60 = 600 pints per hour. 1 gallon = 8 pints. 600 ÷ 8 = 75."
+              }
+            ],
+            "right": "75. 10 × 60 = 600 pints per hour. 1 gallon = 8 pints. 600 ÷ 8 = 75."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Tea costs $9.92 per pound. What is the price of 1 ounce?",
+            "answer": "$0.62",
+            "wrong": [
+              {
+                "option": "$0.52",
+                "text": "Check the division again. 1 pound = 16 ounces. $9.92 ÷ 16 = $0.62."
+              },
+              {
+                "option": "$0.42",
+                "text": "That is $0.20 too little. 1 pound = 16 ounces. $9.92 ÷ 16 = $0.62."
+              },
+              {
+                "option": "$6.20",
+                "text": "Divide by 16. 1 pound = 16 ounces. $9.92 ÷ 16 = $0.62."
+              }
+            ],
+            "right": "$0.62. 1 pound = 16 ounces. $9.92 ÷ 16 = $0.62."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Change 216 fluid ounces into quarts. How many are there?",
+            "answer": "6 3/4",
+            "wrong": [
+              {
+                "option": "6",
+                "text": "The rest is left out. 1 quart = 4 cups, and 1 cup = 8 fluid ounces. 216 ÷ 8 = 27, and 27 ÷ 4 = 6 3/4."
+              },
+              {
+                "option": "6 1/2",
+                "text": "That is 1/4 too little. 1 quart = 4 cups, and 1 cup = 8 fluid ounces. 216 ÷ 8 = 27, and 27 ÷ 4 = 6 3/4."
+              },
+              {
+                "option": "13 1/2",
+                "text": "That is twice as much. 1 quart = 4 cups, and 1 cup = 8 fluid ounces. 216 ÷ 8 = 27, and 27 ÷ 4 = 6 3/4."
+              }
+            ],
+            "right": "6 3/4. 1 quart = 4 cups, and 1 cup = 8 fluid ounces. 216 ÷ 8 = 27, and 27 ÷ 4 = 6 3/4."
+          }
+        ]
+      }
+    ]
+  }
+}

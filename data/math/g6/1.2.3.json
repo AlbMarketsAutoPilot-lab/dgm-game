@@ -1,0 +1,295 @@
+{
+  "id": "g6-1.2.3",
+  "number": "1.2.3",
+  "name": "Multiply and divide decimals: word problems",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multiply or divide?",
+      "text": "If you know the price or the amount for one, multiply to get many. If you know it for many, divide to get one. How many pieces fit into a length is also a division. For the best price, find the cost of one for each bag, and compare. Some stories need both: first divide to find how many or how much for one, and then multiply. For a fence you need all sides, so find the missing side from the area first. Estimate to see if your answer can be right."
+    },
+    {
+      "heading": "Example",
+      "text": "0.7 of a unit for $2.10 is $3 for one unit."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sam pays $39.36 for 4.8 kilograms of cherries. What does one kilogram cost?",
+          "answer": "$8.20",
+          "wrong": [
+            {
+              "option": "$34.56",
+              "text": "Divide the price by the weight; do not subtract. $39.36 ÷ 4.8 = $8.20."
+            },
+            {
+              "option": "$82",
+              "text": "The decimal point is one place too far to the right. $39.36 ÷ 4.8 = $8.20."
+            },
+            {
+              "option": "$39.36",
+              "text": "That is the price of all. $39.36 ÷ 4.8 = $8.20."
+            }
+          ],
+          "right": "$8.20. $39.36 ÷ 4.8 = $8.20."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "One loop of a chain is 0.23 meters long. How many loops make a chain of 8.51 meters?",
+          "answer": "37",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "That is only the length in whole meters. Move both points 2 places: 851 ÷ 23 = 37."
+            },
+            {
+              "option": "27",
+              "text": "27 pieces need less than 8.51 meters. Move both points 2 places: 851 ÷ 23 = 37."
+            },
+            {
+              "option": "370",
+              "text": "The decimal point is one place off. Move both points 2 places: 851 ÷ 23 = 37."
+            }
+          ],
+          "right": "37. Move both points 2 places: 851 ÷ 23 = 37.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai's van needs one liter of gas for 15.5 kilometers. Gas costs $1.40 a liter. How much is the gas for a trip of 322.4 kilometers?",
+          "answer": "$29.12",
+          "wrong": [
+            {
+              "option": "$20.80",
+              "text": "That is the number of liters, not the cost. 322.4 ÷ 15.5 = 20.8 liters, and 20.8 × $1.40 = $29.12."
+            },
+            {
+              "option": "$21.70",
+              "text": "Divide the distance by 15.5 first. 322.4 ÷ 15.5 = 20.8 liters, and 20.8 × $1.40 = $29.12."
+            },
+            {
+              "option": "$22.20",
+              "text": "Multiply by the price; do not add. 322.4 ÷ 15.5 = 20.8 liters, and 20.8 × $1.40 = $29.12."
+            }
+          ],
+          "right": "$29.12. 322.4 ÷ 15.5 = 20.8 liters, and 20.8 × $1.40 = $29.12."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A toy boat goes 12.3 meters in 1.5 minutes. At this speed, how many meters does it go in 7.9 minutes?",
+          "answer": "64.78",
+          "wrong": [
+            {
+              "option": "8.2",
+              "text": "That is for one minute. In one minute: 12.3 ÷ 1.5 = 8.2. Then 8.2 × 7.9 = 64.78."
+            },
+            {
+              "option": "18.7",
+              "text": "Adding the extra minutes does not work: find one minute first. In one minute: 12.3 ÷ 1.5 = 8.2. Then 8.2 × 7.9 = 64.78."
+            },
+            {
+              "option": "97.17",
+              "text": "12.3 meters are for 1.5 minutes, not for one. In one minute: 12.3 ÷ 1.5 = 8.2. Then 8.2 × 7.9 = 64.78."
+            }
+          ],
+          "right": "64.78. In one minute: 12.3 ÷ 1.5 = 8.2. Then 8.2 × 7.9 = 64.78."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A store sells rice in four bags: 1.5 kilograms for $4.80, 0.8 kilograms for $4, 4.5 kilograms for $18.90, 3.5 kilograms for $8.40. Which bag costs the least per kilogram?",
+          "answer": "The 3.5-kilogram bag",
+          "wrong": [
+            {
+              "option": "The 0.8-kilogram bag",
+              "text": "It costs $5 a kilogram. $8.40 ÷ 3.5 = $2.40 a kilogram."
+            },
+            {
+              "option": "The 1.5-kilogram bag",
+              "text": "It costs $3.20 a kilogram. $8.40 ÷ 3.5 = $2.40 a kilogram."
+            },
+            {
+              "option": "The 4.5-kilogram bag",
+              "text": "It costs $4.20 a kilogram. $8.40 ÷ 3.5 = $2.40 a kilogram."
+            }
+          ],
+          "right": "The 3.5-kilogram bag. $8.40 ÷ 3.5 = $2.40 a kilogram."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A rectangular garden has an area of 75.99 square meters and is 5.1 meters wide. A fence costs $11.50 a meter. What does the fence all the way around cost?",
+          "answer": "$460",
+          "wrong": [
+            {
+              "option": "$461",
+              "text": "That is $1 too much. Length 75.99 ÷ 5.1 = 14.9, way around 40, and 40 × $11.50 = $460."
+            },
+            {
+              "option": "$460.10",
+              "text": "That is $0.10 too much. Length 75.99 ÷ 5.1 = 14.9, way around 40, and 40 × $11.50 = $460."
+            },
+            {
+              "option": "$462",
+              "text": "That is $2 too much. Length 75.99 ÷ 5.1 = 14.9, way around 40, and 40 × $11.50 = $460."
+            }
+          ],
+          "right": "$460. Length 75.99 ÷ 5.1 = 14.9, way around 40, and 40 × $11.50 = $460."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Multiply or divide?",
+        "text": "If you know the price or the amount for one, multiply to get many. If you know it for many, divide to get one. How many pieces fit into a length is also a division. For the best price, find the cost of one for each bag, and compare. Some stories need both: first divide to find how many or how much for one, and then multiply. For a fence you need all sides, so find the missing side from the area first. Estimate to see if your answer can be right."
+      },
+      {
+        "heading": "Example",
+        "text": "0.7 of a unit for $2.10 is $3 for one unit."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Kai pays $19.71 for 2.7 pounds of cherries. What does one pound cost?",
+            "answer": "$7.30",
+            "wrong": [
+              {
+                "option": "$6.30",
+                "text": "That is $1 too little. $19.71 ÷ 2.7 = $7.30."
+              },
+              {
+                "option": "$17.01",
+                "text": "Divide the price by the weight; do not subtract. $19.71 ÷ 2.7 = $7.30."
+              },
+              {
+                "option": "$73",
+                "text": "The decimal point is one place too far to the right. $19.71 ÷ 2.7 = $7.30."
+              }
+            ],
+            "right": "$7.30. $19.71 ÷ 2.7 = $7.30."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A rope of 22.57 yards is cut into pieces of 0.61 yards. How many pieces are there?",
+            "answer": "37",
+            "wrong": [
+              {
+                "option": "370",
+                "text": "The decimal point is one place off. Move both points 2 places: 2,257 ÷ 61 = 37."
+              },
+              {
+                "option": "47",
+                "text": "47 pieces need more than 22.57 yards. Move both points 2 places: 2,257 ÷ 61 = 37."
+              },
+              {
+                "option": "38",
+                "text": "That is 1 too much. Move both points 2 places: 2,257 ÷ 61 = 37."
+              }
+            ],
+            "right": "37. Move both points 2 places: 2,257 ÷ 61 = 37.",
+            "shuffle": true
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Tao's van needs one gallon of gas for 32.5 miles. Gas costs $3.60 a gallon. How much is the gas for a trip of 299 miles?",
+            "answer": "$33.12",
+            "wrong": [
+              {
+                "option": "$1,076.40",
+                "text": "One gallon is enough for 32.5 miles, not for one. 299 ÷ 32.5 = 9.2 gallons, and 9.2 × $3.60 = $33.12."
+              },
+              {
+                "option": "$117",
+                "text": "Divide the distance by 32.5 first. 299 ÷ 32.5 = 9.2 gallons, and 9.2 × $3.60 = $33.12."
+              },
+              {
+                "option": "$34.12",
+                "text": "That is $1 too much. 299 ÷ 32.5 = 9.2 gallons, and 9.2 × $3.60 = $33.12."
+              }
+            ],
+            "right": "$33.12. 299 ÷ 32.5 = 9.2 gallons, and 9.2 × $3.60 = $33.12."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A printer uses 13.05 yards of paper in 1.5 minutes. How many yards does it use in 13.9 minutes?",
+            "answer": "120.93",
+            "wrong": [
+              {
+                "option": "8.7",
+                "text": "That is for one minute. In one minute: 13.05 ÷ 1.5 = 8.7. Then 8.7 × 13.9 = 120.93."
+              },
+              {
+                "option": "25.45",
+                "text": "Adding the extra minutes does not work: find one minute first. In one minute: 13.05 ÷ 1.5 = 8.7. Then 8.7 × 13.9 = 120.93."
+              },
+              {
+                "option": "181.395",
+                "text": "13.05 yards are for 1.5 minutes, not for one. In one minute: 13.05 ÷ 1.5 = 8.7. Then 8.7 × 13.9 = 120.93."
+              }
+            ],
+            "right": "120.93. In one minute: 13.05 ÷ 1.5 = 8.7. Then 8.7 × 13.9 = 120.93."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A store sells rice in four bags: 0.8 pounds for $2.72, 4.5 pounds for $14.40, 1.5 pounds for $3.60, 2.5 pounds for $9. Which bag costs the least per pound?",
+            "answer": "The 1.5-pound bag",
+            "wrong": [
+              {
+                "option": "The 4.5-pound bag",
+                "text": "It costs $3.20 a pound. $3.60 ÷ 1.5 = $2.40 a pound."
+              },
+              {
+                "option": "The 2.5-pound bag",
+                "text": "It costs $3.60 a pound. $3.60 ÷ 1.5 = $2.40 a pound."
+              },
+              {
+                "option": "The 0.8-pound bag",
+                "text": "It costs $3.40 a pound. $3.60 ÷ 1.5 = $2.40 a pound."
+              }
+            ],
+            "right": "The 1.5-pound bag. $3.60 ÷ 1.5 = $2.40 a pound."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A rectangular pool of 261.59 square yards is 10.1 yards wide. An edge all the way around costs $9.50 a yard. How much is the edge?",
+            "answer": "$684",
+            "wrong": [
+              {
+                "option": "$342",
+                "text": "That is only one long and one short side. Length 261.59 ÷ 10.1 = 25.9, way around 72, and 72 × $9.50 = $684."
+              },
+              {
+                "option": "$246.05",
+                "text": "That is only one side. Length 261.59 ÷ 10.1 = 25.9, way around 72, and 72 × $9.50 = $684."
+              },
+              {
+                "option": "$685",
+                "text": "That is $1 too much. Length 261.59 ÷ 10.1 = 25.9, way around 72, and 72 × $9.50 = $684."
+              }
+            ],
+            "right": "$684. Length 261.59 ÷ 10.1 = 25.9, way around 72, and 72 × $9.50 = $684."
+          }
+        ]
+      }
+    ]
+  }
+}

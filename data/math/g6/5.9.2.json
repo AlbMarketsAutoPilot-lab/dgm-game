@@ -1,0 +1,331 @@
+{
+  "id": "g6-5.9.2",
+  "number": "5.9.2",
+  "name": "Convert metric units using proportions",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The same unit on top",
+      "text": "When you change units, you use two equal ratios. The first one is the size of the units. For meters over kilometers, it is 1,000/1, for centimeters over meters 100/1, and for millimeters over centimeters 10/1. In the second one, the same unit stands on top again. A map or a plan is a ratio too, and so is a mix. If their units do not match, change one amount first. Then find the missing number by multiplying or dividing."
+    },
+    {
+      "heading": "Example",
+      "text": "A plan shows 1 centimeter for 700 meters. Then 70 kilometers are 70,000 meters, and that is 100 centimeters."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the missing number of the proportion. 1,000/1 = ___/8.55 (grams over kilograms)",
+          "answer": "8,550",
+          "wrong": [
+            {
+              "option": "7,550",
+              "text": "That is 1,000 too little. 8.55 × 1,000 = 8,550."
+            },
+            {
+              "option": "855",
+              "text": "That is 10 times too little. 8.55 × 1,000 = 8,550."
+            },
+            {
+              "option": "8,000",
+              "text": "The part after the point counts too. 8.55 × 1,000 = 8,550."
+            }
+          ],
+          "right": "8,550. 8.55 × 1,000 = 8,550."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which ratio shows equal amounts, grams to kilograms?",
+          "answer": "8,000:8",
+          "wrong": [
+            {
+              "option": "9,000:8",
+              "text": "That is 1,000 too much. 1 kilogram = 1,000 grams. 8 × 1,000 = 8,000."
+            },
+            {
+              "option": "1,008:8",
+              "text": "Multiply, do not add. 1 kilogram = 1,000 grams. 8 × 1,000 = 8,000."
+            },
+            {
+              "option": "8:8,000",
+              "text": "The two units are switched. 1 kilogram = 1,000 grams. 8 × 1,000 = 8,000."
+            }
+          ],
+          "right": "8,000:8. 1 kilogram = 1,000 grams. 8 × 1,000 = 8,000."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A bridge is 9,900 meters long. Which proportion finds this in kilometers?",
+          "answer": "1,000/1 = 9,900/x",
+          "wrong": [
+            {
+              "option": "1,000/x = 9,900/1",
+              "text": "Here x belongs to 9,900 meters. 1 kilometer = 1,000 meters. So 1,000 is to 1 as 9,900 is to x."
+            },
+            {
+              "option": "x/1 = 9,900/10",
+              "text": "1 kilometer has 1,000 meters. 1 kilometer = 1,000 meters. So 1,000 is to 1 as 9,900 is to x."
+            },
+            {
+              "option": "1,000/1 = x/9,900",
+              "text": "The meters must stand in the same place in both ratios. 1 kilometer = 1,000 meters. So 1,000 is to 1 as 9,900 is to x."
+            }
+          ],
+          "right": "1,000/1 = 9,900/x. 1 kilometer = 1,000 meters. So 1,000 is to 1 as 9,900 is to x."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The columns are equal ratios. Find the missing centimeters.",
+          "answer": "480",
+          "wrong": [
+            {
+              "option": "380",
+              "text": "That is 100 too little. 1 meter = 100 centimeters. 4.8 × 100 = 480."
+            },
+            {
+              "option": "500",
+              "text": "That is rounded up. 1 meter = 100 centimeters. 4.8 × 100 = 480."
+            },
+            {
+              "option": "4,800",
+              "text": "That is 10 times too much. 1 meter = 100 centimeters. 4.8 × 100 = 480."
+            }
+          ],
+          "right": "480. 1 meter = 100 centimeters. 4.8 × 100 = 480.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "Meters",
+              "Centimeters"
+            ],
+            "rows": [
+              [
+                2.2,
+                4.8,
+                8
+              ],
+              [
+                220,
+                "?",
+                800
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "On a map, 1 centimeter stands for 200 meters. Two villages are 2 kilometers apart. How many centimeters long is that on the map?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "The kilometers are not the same as the centimeters. 2 × 1,000 = 2,000 meters, and 2,000 ÷ 200 = 10."
+            },
+            {
+              "option": "1",
+              "text": "1 kilometer has 1,000 meters. 2 × 1,000 = 2,000 meters, and 2,000 ÷ 200 = 10."
+            },
+            {
+              "option": "20",
+              "text": "That is twice as long. 2 × 1,000 = 2,000 meters, and 2,000 ÷ 200 = 10."
+            }
+          ],
+          "right": "10. 2 × 1,000 = 2,000 meters, and 2,000 ÷ 200 = 10."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "8 drops of plant food go into 500 milliliters of water. How many drops go into 8.5 liters of water?",
+          "answer": "136",
+          "wrong": [
+            {
+              "option": "272",
+              "text": "That is twice as much. 8.5 × 1,000 = 8,500, and 8,500 ÷ 500 = 17. So 17 × 8 = 136."
+            },
+            {
+              "option": "144",
+              "text": "That is one time too many. 8.5 × 1,000 = 8,500, and 8,500 ÷ 500 = 17. So 17 × 8 = 136."
+            },
+            {
+              "option": "146",
+              "text": "That is 10 too much. 8.5 × 1,000 = 8,500, and 8,500 ÷ 500 = 17. So 17 × 8 = 136."
+            }
+          ],
+          "right": "136. 8.5 × 1,000 = 8,500, and 8,500 ÷ 500 = 17. So 17 × 8 = 136."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "The same unit on top",
+        "text": "When you change units, you use two equal ratios. The first one is the size of the units. For inches over feet, it is 12/1, for feet over yards 3/1, for ounces over pounds 16/1, and for quarts over gallons 4/1. In the second one, the same unit stands on top again. A map or a plan is a ratio too, and so is a mix. If their units do not match, change one amount first. Then find the missing number by multiplying or dividing."
+      },
+      {
+        "heading": "Example",
+        "text": "A plan shows 1 inch for 30 feet. Then 700 yards are 2,100 feet, and that is 70 inches."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Find the missing number of the proportion. 16/1 = ___/3.5 (ounces over pounds)",
+            "answer": "56",
+            "wrong": [
+              {
+                "option": "48",
+                "text": "The part after the point counts too. 3.5 × 16 = 56."
+              },
+              {
+                "option": "40",
+                "text": "That is 16 too little. 3.5 × 16 = 56."
+              },
+              {
+                "option": "55",
+                "text": "That is 1 too little. 3.5 × 16 = 56."
+              }
+            ],
+            "right": "56. 3.5 × 16 = 56."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Which ratio shows equal amounts, cups to quarts?",
+            "answer": "20:5",
+            "wrong": [
+              {
+                "option": "9:5",
+                "text": "Multiply, do not add. 1 quart = 4 cups. 5 × 4 = 20."
+              },
+              {
+                "option": "5:20",
+                "text": "The two units are switched. 1 quart = 4 cups. 5 × 4 = 20."
+              },
+              {
+                "option": "24:5",
+                "text": "That is 4 too much. 1 quart = 4 cups. 5 × 4 = 20."
+              }
+            ],
+            "right": "20:5. 1 quart = 4 cups. 5 × 4 = 20."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A trail is 20 feet long. You want to know x, the number of yards. Which proportion is right?",
+            "answer": "3/1 = 20/x",
+            "wrong": [
+              {
+                "option": "1/3 = 20/x",
+                "text": "The feet must stand in the same place in both ratios. 1 yard = 3 feet. So 3 is to 1 as 20 is to x."
+              },
+              {
+                "option": "3/1 = x/20",
+                "text": "The feet must stand in the same place in both ratios. 1 yard = 3 feet. So 3 is to 1 as 20 is to x."
+              },
+              {
+                "option": "x/1 = 20/10",
+                "text": "1 yard has 3 feet. 1 yard = 3 feet. So 3 is to 1 as 20 is to x."
+              }
+            ],
+            "right": "3/1 = 20/x. 1 yard = 3 feet. So 3 is to 1 as 20 is to x."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The columns are equal ratios. Find the missing inches.",
+            "answer": "42",
+            "wrong": [
+              {
+                "option": "36",
+                "text": "The half counts too. 1 foot = 12 inches. 3.5 × 12 = 42."
+              },
+              {
+                "option": "30",
+                "text": "That is 12 too little. 1 foot = 12 inches. 3.5 × 12 = 42."
+              },
+              {
+                "option": "54",
+                "text": "That is 12 too much. 1 foot = 12 inches. 3.5 × 12 = 42."
+              }
+            ],
+            "right": "42. 1 foot = 12 inches. 3.5 × 12 = 42.",
+            "pic": {
+              "kind": "rtab",
+              "heads": [
+                "Feet",
+                "Inches"
+              ],
+              "rows": [
+                [
+                  1.5,
+                  2.5,
+                  3.5
+                ],
+                [
+                  18,
+                  30,
+                  "?"
+                ]
+              ]
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "On a plan, 1 inch stands for 4 feet. A hall is 4 yards long. How many inches is that on the plan?",
+            "answer": "3",
+            "wrong": [
+              {
+                "option": "4",
+                "text": "That is 4 feet too much. 4 × 3 = 12 feet, and 12 ÷ 4 = 3."
+              },
+              {
+                "option": "16",
+                "text": "Divide by the scale, do not multiply. 4 × 3 = 12 feet, and 12 ÷ 4 = 3."
+              },
+              {
+                "option": "30",
+                "text": "That is 10 times too much. 4 × 3 = 12 feet, and 12 ÷ 4 = 3."
+              }
+            ],
+            "right": "3. 4 × 3 = 12 feet, and 12 ÷ 4 = 3."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "2 spoons of plant food go into 2 quarts of water. Keep the ratio: how many spoons do 9 gallons need?",
+            "answer": "36",
+            "wrong": [
+              {
+                "option": "18",
+                "text": "That is how many times 2 quarts fit. 9 × 4 = 36, and 36 ÷ 2 = 18. So 18 × 2 = 36."
+              },
+              {
+                "option": "34",
+                "text": "That is one time too few. 9 × 4 = 36, and 36 ÷ 2 = 18. So 18 × 2 = 36."
+              },
+              {
+                "option": "35",
+                "text": "That is 1 too little. 9 × 4 = 36, and 36 ÷ 2 = 18. So 18 × 2 = 36."
+              }
+            ],
+            "right": "36. 9 × 4 = 36, and 36 ÷ 2 = 18. So 18 × 2 = 36."
+          }
+        ]
+      }
+    ]
+  }
+}

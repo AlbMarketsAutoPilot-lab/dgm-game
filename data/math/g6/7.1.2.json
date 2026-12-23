@@ -1,0 +1,841 @@
+{
+  "id": "g6-7.1.2",
+  "number": "7.1.2",
+  "name": "Area of parallelograms",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "One product, three numbers",
+      "text": "The area of a parallelogram is base times height. If you know the area and one of the two lengths, divide to find the other. A side always goes with the height that makes a right angle with it. With two pairs, use the complete pair to find the area first, then divide by the other number. A rhombus has 4 equal sides: divide its perimeter by 4 to get one side. Change mixed numbers into fractions before you multiply. If a path crosses a figure, subtract its area."
+    },
+    {
+      "heading": "Example",
+      "text": "An area of 60,000 square units with a base of 300 units has a height of 200 units."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many square centimeters is the area?",
+          "answer": "818.4",
+          "wrong": [
+            {
+              "option": "81.84",
+              "text": "The decimal point is one place too far left. Base times height: 31 × 26.4 = 818.4. The side of 28.6 is not needed."
+            },
+            {
+              "option": "119.2",
+              "text": "That is the perimeter. Base times height: 31 × 26.4 = 818.4. The side of 28.6 is not needed."
+            },
+            {
+              "option": "755.04",
+              "text": "Multiply the base and the height. Base times height: 31 × 26.4 = 818.4. The side of 28.6 is not needed."
+            }
+          ],
+          "right": "818.4. Base times height: 31 × 26.4 = 818.4. The side of 28.6 is not needed.",
+          "pic": {
+            "kind": "afig",
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    31,
+                    0
+                  ],
+                  [
+                    42,
+                    26.4
+                  ],
+                  [
+                    11,
+                    26.4
+                  ]
+                ],
+                0
+              ]
+            ],
+            "dims": [
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  31,
+                  0
+                ],
+                "t": "31 cm",
+                "at": "s"
+              },
+              {
+                "a": [
+                  11,
+                  26.4
+                ],
+                "b": [
+                  11,
+                  0
+                ],
+                "t": "26.4 cm",
+                "at": "e",
+                "dash": true
+              },
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  11,
+                  26.4
+                ],
+                "t": "28.6 cm",
+                "at": "w"
+              }
+            ],
+            "rt": [
+              [
+                [
+                  11,
+                  0
+                ],
+                [
+                  31,
+                  0
+                ],
+                [
+                  11,
+                  26.4
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A rhombus has an area of 292.5 square meters and a perimeter of 78 meters. How many meters is its height?",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "4.5",
+              "text": "Divide the area by a side. One side is 78 ÷ 4 = 19.5. The height is 292.5 ÷ 19.5 = 15."
+            },
+            {
+              "option": "14",
+              "text": "Check: side times height must give the area. One side is 78 ÷ 4 = 19.5. The height is 292.5 ÷ 19.5 = 15."
+            },
+            {
+              "option": "3.75",
+              "text": "Divide by one side, not by all four. One side is 78 ÷ 4 = 19.5. The height is 292.5 ÷ 19.5 = 15."
+            }
+          ],
+          "right": "15. One side is 78 ÷ 4 = 19.5. The height is 292.5 ÷ 19.5 = 15."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the missing length, in centimeters?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "19.2",
+              "text": "20 and 24 belong together: multiply them. The side of 20 and the height of 24 make a right angle. So the area is 20 × 24 = 480, and 480 ÷ 16 = 30."
+            },
+            {
+              "option": "24",
+              "text": "Each side has its own height. The side of 20 and the height of 24 make a right angle. So the area is 20 × 24 = 480, and 480 ÷ 16 = 30."
+            },
+            {
+              "option": "20",
+              "text": "Each side has its own height. The side of 20 and the height of 24 make a right angle. So the area is 20 × 24 = 480, and 480 ÷ 16 = 30."
+            }
+          ],
+          "right": "30. The side of 20 and the height of 24 make a right angle. So the area is 20 × 24 = 480, and 480 ÷ 16 = 30.",
+          "pic": {
+            "kind": "afig",
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    30,
+                    0
+                  ],
+                  [
+                    42,
+                    16
+                  ],
+                  [
+                    12,
+                    16
+                  ]
+                ],
+                0
+              ]
+            ],
+            "dims": [
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  30,
+                  0
+                ],
+                "t": "?",
+                "at": "s"
+              },
+              {
+                "a": [
+                  30,
+                  16
+                ],
+                "b": [
+                  30,
+                  0
+                ],
+                "t": "16 cm",
+                "at": "e",
+                "dash": true
+              },
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  12,
+                  16
+                ],
+                "t": "20 cm",
+                "at": "w"
+              },
+              {
+                "a": [
+                  30,
+                  0
+                ],
+                "b": [
+                  10.8,
+                  14.4
+                ],
+                "t": "24 cm",
+                "at": "n",
+                "dash": true
+              }
+            ],
+            "rt": [
+              [
+                [
+                  30,
+                  16
+                ],
+                [
+                  12,
+                  16
+                ],
+                [
+                  30,
+                  0
+                ]
+              ],
+              [
+                [
+                  10.8,
+                  14.4
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  30,
+                  0
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A parallelogram has a base of 5 3/5 centimeters and a height of 2 1/2 centimeters. What is its area, in square centimeters?",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "That is the area of a triangle. 5 3/5 × 2 1/2 = 28/5 × 5/2 = 14."
+            },
+            {
+              "option": "10 3/10",
+              "text": "That multiplies the whole numbers and the fractions apart from each other. 5 3/5 × 2 1/2 = 28/5 × 5/2 = 14."
+            },
+            {
+              "option": "18",
+              "text": "Do not round the lengths. 5 3/5 × 2 1/2 = 28/5 × 5/2 = 14."
+            }
+          ],
+          "right": "14. 5 3/5 × 2 1/2 = 28/5 × 5/2 = 14."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A parallelogram has a base that is 3 times its height. Its area is 768 square meters. How long is the base, in meters?",
+          "answer": "48",
+          "wrong": [
+            {
+              "option": "47",
+              "text": "Check: base times height must give the area. The area is 3 × height × height. 768 ÷ 3 = 256, and 16 × 16 = 256, so the height is 16 and the base is 3 × 16 = 48."
+            },
+            {
+              "option": "16",
+              "text": "That is the height. The area is 3 × height × height. 768 ÷ 3 = 256, and 16 × 16 = 256, so the height is 16 and the base is 3 × 16 = 48."
+            },
+            {
+              "option": "256",
+              "text": "That is the height times itself. The area is 3 × height × height. 768 ÷ 3 = 256, and 16 × 16 = 256, so the height is 16 and the base is 3 × 16 = 48."
+            }
+          ],
+          "right": "48. The area is 3 × height × height. 768 ÷ 3 = 256, and 16 × 16 = 256, so the height is 16 and the base is 3 × 16 = 48."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A path crosses a lawn. How many square meters are grass?",
+          "answer": "2,070",
+          "wrong": [
+            {
+              "option": "2,280",
+              "text": "That is the lawn with the path. The path is a parallelogram: 7 × 30 = 210. The lawn is 76 × 30 = 2,280. 2,280 − 210 = 2,070."
+            },
+            {
+              "option": "2,175",
+              "text": "The path is a parallelogram, not a triangle. The path is a parallelogram: 7 × 30 = 210. The lawn is 76 × 30 = 2,280. 2,280 − 210 = 2,070."
+            },
+            {
+              "option": "2,490",
+              "text": "Subtract the path, do not add it. The path is a parallelogram: 7 × 30 = 210. The lawn is 76 × 30 = 2,280. 2,280 − 210 = 2,070."
+            }
+          ],
+          "right": "2,070. The path is a parallelogram: 7 × 30 = 210. The lawn is 76 × 30 = 2,280. 2,280 − 210 = 2,070.",
+          "pic": {
+            "kind": "afig",
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    76,
+                    0
+                  ],
+                  [
+                    76,
+                    30
+                  ],
+                  [
+                    0,
+                    30
+                  ]
+                ],
+                0
+              ],
+              [
+                [
+                  [
+                    21,
+                    0
+                  ],
+                  [
+                    28,
+                    0
+                  ],
+                  [
+                    42,
+                    30
+                  ],
+                  [
+                    35,
+                    30
+                  ]
+                ],
+                2
+              ]
+            ],
+            "dims": [
+              {
+                "a": [
+                  0,
+                  30
+                ],
+                "b": [
+                  76,
+                  30
+                ],
+                "t": "76 m",
+                "at": "n"
+              },
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  0,
+                  30
+                ],
+                "t": "30 m",
+                "at": "w"
+              },
+              {
+                "a": [
+                  21,
+                  0
+                ],
+                "b": [
+                  28,
+                  0
+                ],
+                "t": "7 m",
+                "at": "s"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "One product, three numbers",
+        "text": "The area of a parallelogram is base times height. If you know the area and one of the two lengths, divide to find the other. A side always goes with the height that makes a right angle with it. With two pairs, use the complete pair to find the area first, then divide by the other number. A rhombus has 4 equal sides: divide its perimeter by 4 to get one side. Change mixed numbers into fractions before you multiply. If a path crosses a figure, subtract its area."
+      },
+      {
+        "heading": "Example",
+        "text": "An area of 60,000 square units with a base of 300 units has a height of 200 units."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "What is the area, in square feet?",
+            "answer": "18.48",
+            "wrong": [
+              {
+                "option": "184.8",
+                "text": "The decimal point is one place too far right. Base times height: 6.6 × 2.8 = 18.48. The side of 3.5 is not needed."
+              },
+              {
+                "option": "20.2",
+                "text": "That is the perimeter. Base times height: 6.6 × 2.8 = 18.48. The side of 3.5 is not needed."
+              },
+              {
+                "option": "23.1",
+                "text": "The slanted side is not the height. Base times height: 6.6 × 2.8 = 18.48. The side of 3.5 is not needed."
+              }
+            ],
+            "right": "18.48. Base times height: 6.6 × 2.8 = 18.48. The side of 3.5 is not needed.",
+            "pic": {
+              "kind": "afig",
+              "polys": [
+                [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      6.6,
+                      0
+                    ],
+                    [
+                      8.7,
+                      2.8
+                    ],
+                    [
+                      2.1,
+                      2.8
+                    ]
+                  ],
+                  0
+                ]
+              ],
+              "dims": [
+                {
+                  "a": [
+                    0,
+                    0
+                  ],
+                  "b": [
+                    6.6,
+                    0
+                  ],
+                  "t": "6.6 ft",
+                  "at": "s"
+                },
+                {
+                  "a": [
+                    2.1,
+                    2.8
+                  ],
+                  "b": [
+                    2.1,
+                    0
+                  ],
+                  "t": "2.8 ft",
+                  "at": "e",
+                  "dash": true
+                },
+                {
+                  "a": [
+                    0,
+                    0
+                  ],
+                  "b": [
+                    2.1,
+                    2.8
+                  ],
+                  "t": "3.5 ft",
+                  "at": "w"
+                }
+              ],
+              "rt": [
+                [
+                  [
+                    2.1,
+                    0
+                  ],
+                  [
+                    6.6,
+                    0
+                  ],
+                  [
+                    2.1,
+                    2.8
+                  ]
+                ]
+              ]
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The perimeter of a rhombus is 54 inches, and its area is 135 square inches. What is its height, in inches?",
+            "answer": "10",
+            "wrong": [
+              {
+                "option": "3.5",
+                "text": "Divide the area by a side. One side is 54 ÷ 4 = 13.5. The height is 135 ÷ 13.5 = 10."
+              },
+              {
+                "option": "9",
+                "text": "Check: side times height must give the area. One side is 54 ÷ 4 = 13.5. The height is 135 ÷ 13.5 = 10."
+              },
+              {
+                "option": "13.5",
+                "text": "That is the length of one side. One side is 54 ÷ 4 = 13.5. The height is 135 ÷ 13.5 = 10."
+              }
+            ],
+            "right": "10. One side is 54 ÷ 4 = 13.5. The height is 135 ÷ 13.5 = 10."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "One length is missing. How many inches is it?",
+            "answer": "25",
+            "wrong": [
+              {
+                "option": "20",
+                "text": "Each side has its own height. The side of 30 and the height of 20 make a right angle. So the area is 30 × 20 = 600, and 600 ÷ 24 = 25."
+              },
+              {
+                "option": "16",
+                "text": "30 and 20 belong together: multiply them. The side of 30 and the height of 20 make a right angle. So the area is 30 × 20 = 600, and 600 ÷ 24 = 25."
+              },
+              {
+                "option": "26",
+                "text": "Work with the area, do not add and subtract lengths. The side of 30 and the height of 20 make a right angle. So the area is 30 × 20 = 600, and 600 ÷ 24 = 25."
+              }
+            ],
+            "right": "25. The side of 30 and the height of 20 make a right angle. So the area is 30 × 20 = 600, and 600 ÷ 24 = 25.",
+            "pic": {
+              "kind": "afig",
+              "polys": [
+                [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      30,
+                      0
+                    ],
+                    [
+                      45,
+                      20
+                    ],
+                    [
+                      15,
+                      20
+                    ]
+                  ],
+                  0
+                ]
+              ],
+              "dims": [
+                {
+                  "a": [
+                    0,
+                    0
+                  ],
+                  "b": [
+                    30,
+                    0
+                  ],
+                  "t": "30 in.",
+                  "at": "s"
+                },
+                {
+                  "a": [
+                    30,
+                    20
+                  ],
+                  "b": [
+                    30,
+                    0
+                  ],
+                  "t": "20 in.",
+                  "at": "e",
+                  "dash": true
+                },
+                {
+                  "a": [
+                    0,
+                    0
+                  ],
+                  "b": [
+                    15,
+                    20
+                  ],
+                  "t": "?",
+                  "at": "w"
+                },
+                {
+                  "a": [
+                    30,
+                    0
+                  ],
+                  "b": [
+                    10.8,
+                    14.4
+                  ],
+                  "t": "24 in.",
+                  "at": "n",
+                  "dash": true
+                }
+              ],
+              "rt": [
+                [
+                  [
+                    30,
+                    20
+                  ],
+                  [
+                    15,
+                    20
+                  ],
+                  [
+                    30,
+                    0
+                  ]
+                ],
+                [
+                  [
+                    10.799999999999999,
+                    14.399999999999999
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    30,
+                    0
+                  ]
+                ]
+              ]
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A parallelogram has a base of 9 1/2 feet and a height of 3 2/3 feet. What is its area, in square feet?",
+            "answer": "34 5/6",
+            "wrong": [
+              {
+                "option": "26 1/3",
+                "text": "Multiply the base and the height. 9 1/2 × 3 2/3 = 19/2 × 11/3 = 34 5/6."
+              },
+              {
+                "option": "27",
+                "text": "The fractions count too. 9 1/2 × 3 2/3 = 19/2 × 11/3 = 34 5/6."
+              },
+              {
+                "option": "13 1/6",
+                "text": "Multiply, do not add. 9 1/2 × 3 2/3 = 19/2 × 11/3 = 34 5/6."
+              }
+            ],
+            "right": "34 5/6. 9 1/2 × 3 2/3 = 19/2 × 11/3 = 34 5/6."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A parallelogram has a base that is 2 times its height. Its area is 722 square inches. How long is the height, in inches?",
+            "answer": "19",
+            "wrong": [
+              {
+                "option": "17",
+                "text": "Check: base times height must give the area. The area is 2 × height × height. 722 ÷ 2 = 361, and 19 × 19 = 361, so the height is 19."
+              },
+              {
+                "option": "18",
+                "text": "Check: base times height must give the area. The area is 2 × height × height. 722 ÷ 2 = 361, and 19 × 19 = 361, so the height is 19."
+              },
+              {
+                "option": "38",
+                "text": "That is twice as long. The area is 2 × height × height. 722 ÷ 2 = 361, and 19 × 19 = 361, so the height is 19."
+              }
+            ],
+            "right": "19. The area is 2 × height × height. 722 ÷ 2 = 361, and 19 × 19 = 361, so the height is 19."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A path crosses a lawn. How many square feet are grass?",
+            "answer": "2,190",
+            "wrong": [
+              {
+                "option": "270",
+                "text": "That is the area of the path. The path is a parallelogram: 9 × 30 = 270. The lawn is 82 × 30 = 2,460. 2,460 − 270 = 2,190."
+              },
+              {
+                "option": "2,460",
+                "text": "That is the lawn with the path. The path is a parallelogram: 9 × 30 = 270. The lawn is 82 × 30 = 2,460. 2,460 − 270 = 2,190."
+              },
+              {
+                "option": "2,730",
+                "text": "Subtract the path, do not add it. The path is a parallelogram: 9 × 30 = 270. The lawn is 82 × 30 = 2,460. 2,460 − 270 = 2,190."
+              }
+            ],
+            "right": "2,190. The path is a parallelogram: 9 × 30 = 270. The lawn is 82 × 30 = 2,460. 2,460 − 270 = 2,190.",
+            "pic": {
+              "kind": "afig",
+              "polys": [
+                [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      82,
+                      0
+                    ],
+                    [
+                      82,
+                      30
+                    ],
+                    [
+                      0,
+                      30
+                    ]
+                  ],
+                  0
+                ],
+                [
+                  [
+                    [
+                      23,
+                      0
+                    ],
+                    [
+                      32,
+                      0
+                    ],
+                    [
+                      46,
+                      30
+                    ],
+                    [
+                      37,
+                      30
+                    ]
+                  ],
+                  2
+                ]
+              ],
+              "dims": [
+                {
+                  "a": [
+                    0,
+                    30
+                  ],
+                  "b": [
+                    82,
+                    30
+                  ],
+                  "t": "82 ft",
+                  "at": "n"
+                },
+                {
+                  "a": [
+                    0,
+                    0
+                  ],
+                  "b": [
+                    0,
+                    30
+                  ],
+                  "t": "30 ft",
+                  "at": "w"
+                },
+                {
+                  "a": [
+                    23,
+                    0
+                  ],
+                  "b": [
+                    32,
+                    0
+                  ],
+                  "t": "9 ft",
+                  "at": "s"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

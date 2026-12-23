@@ -1,0 +1,293 @@
+{
+  "id": "g6-5.5.2",
+  "number": "5.5.2",
+  "name": "Rates: word problems",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "First one, then many",
+      "text": "The unit rate is the key to most rate problems. Divide to find the amount for 1 hour or 1 minute. Then multiply by the time you need. If the time is asked, divide the total by the unit rate. If two machines work together, add their unit rates. If one started earlier and the other one is faster, see how much it gets closer in 1 minute. Always ask what the number you found tells you, and if a last step is missing."
+    },
+    {
+      "heading": "Example",
+      "text": "Two presses print 700 and 800 pages per minute, together 1,500. For 30,000 pages, they need 20 minutes. In one hour, it would be 90,000."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A boat travels 100 kilometers in 4 hours. At this rate, how many kilometers is that in 3 hours?",
+          "answer": "75",
+          "wrong": [
+            {
+              "option": "99",
+              "text": "The rate multiplies, it does not add the same number. 100 ÷ 4 = 25 for 1 hour, and 3 × 25 = 75."
+            },
+            {
+              "option": "175",
+              "text": "That counts the first part twice. 100 ÷ 4 = 25 for 1 hour, and 3 × 25 = 75."
+            },
+            {
+              "option": "100",
+              "text": "That is one hour too many. 100 ÷ 4 = 25 for 1 hour, and 3 × 25 = 75."
+            }
+          ],
+          "right": "75. 100 ÷ 4 = 25 for 1 hour, and 3 × 25 = 75."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A bakery fills 252 donuts in 12 minutes. How many minutes does it need for 315 donuts?",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "That is the time after the first 12 minutes. 252 ÷ 12 = 21 per minute, and 315 ÷ 21 = 15."
+            },
+            {
+              "option": "13",
+              "text": "In 13 minutes it does only 273. 252 ÷ 12 = 21 per minute, and 315 ÷ 21 = 15."
+            },
+            {
+              "option": "14",
+              "text": "That is 1 too little. 252 ÷ 12 = 21 per minute, and 315 ÷ 21 = 15."
+            }
+          ],
+          "right": "15. 252 ÷ 12 = 21 per minute, and 315 ÷ 21 = 15."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana earned $92 in 8 hours and is saving for a camera that costs $276. How many more hours of work are needed at the same rate?",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "That is $11.50 too little. $92 ÷ 8 = $11.50 per hour. $276 − $92 = $184 are missing, and $184 ÷ $11.50 = 16."
+            },
+            {
+              "option": "8",
+              "text": "Subtract the money, not the hours. $92 ÷ 8 = $11.50 per hour. $276 − $92 = $184 are missing, and $184 ÷ $11.50 = 16."
+            },
+            {
+              "option": "14",
+              "text": "That is 2 too little. $92 ÷ 8 = $11.50 per hour. $276 − $92 = $184 are missing, and $184 ÷ $11.50 = 16."
+            }
+          ],
+          "right": "16. $92 ÷ 8 = $11.50 per hour. $276 − $92 = $184 are missing, and $184 ÷ $11.50 = 16."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A candle is 39 centimeters tall. It burns down 6 centimeters in 50 minutes. How many centimeters are left after 125 minutes?",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "It did not burn down that much. 125 ÷ 50 = 2.5, so 2.5 × 6 = 15 centimeters burn down. 39 − 15 = 24."
+            },
+            {
+              "option": "15",
+              "text": "That is how much burned down. 125 ÷ 50 = 2.5, so 2.5 × 6 = 15 centimeters burn down. 39 − 15 = 24."
+            },
+            {
+              "option": "21",
+              "text": "125 minutes are not a full number of 50 minutes. 125 ÷ 50 = 2.5, so 2.5 × 6 = 15 centimeters burn down. 39 − 15 = 24."
+            }
+          ],
+          "right": "24. 125 ÷ 50 = 2.5, so 2.5 × 6 = 15 centimeters burn down. 39 − 15 = 24."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Machine A fills 108 bottles in 4 minutes, and machine B fills 161 in 7 minutes. Both work together. How many minutes do they need for 1,200 bottles?",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "21",
+              "text": "In 21 minutes they do only 1,050. A does 108 ÷ 4 = 27 per minute, B does 161 ÷ 7 = 23. Together 27 + 23 = 50, and 1,200 ÷ 50 = 24."
+            },
+            {
+              "option": "48",
+              "text": "They work at the same time, so do not add the times. A does 108 ÷ 4 = 27 per minute, B does 161 ÷ 7 = 23. Together 27 + 23 = 50, and 1,200 ÷ 50 = 24."
+            },
+            {
+              "option": "27",
+              "text": "In 27 minutes they do 1,350. A does 108 ÷ 4 = 27 per minute, B does 161 ÷ 7 = 23. Together 27 + 23 = 50, and 1,200 ÷ 50 = 24."
+            }
+          ],
+          "right": "24. A does 108 ÷ 4 = 27 per minute, B does 161 ÷ 7 = 23. Together 27 + 23 = 50, and 1,200 ÷ 50 = 24."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Machine A fills 64 bottles in 4 minutes, and machine B fills 72 in 3 minutes. A starts 9 minutes before B. After how many minutes of work has B caught up with A?",
+          "answer": "18",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "That is how much B gets closer in 1 minute. A does 16 per minute and B does 24. A is ahead by 9 × 16 = 144. B gets 24 − 16 = 8 closer in 1 minute, and 144 ÷ 8 = 18."
+            },
+            {
+              "option": "9",
+              "text": "That is the time that A is ahead. A does 16 per minute and B does 24. A is ahead by 9 × 16 = 144. B gets 24 − 16 = 8 closer in 1 minute, and 144 ÷ 8 = 18."
+            },
+            {
+              "option": "144",
+              "text": "That is how many bottles A is ahead. A does 16 per minute and B does 24. A is ahead by 9 × 16 = 144. B gets 24 − 16 = 8 closer in 1 minute, and 144 ÷ 8 = 18."
+            }
+          ],
+          "right": "18. A does 16 per minute and B does 24. A is ahead by 9 × 16 = 144. B gets 24 − 16 = 8 closer in 1 minute, and 144 ÷ 8 = 18."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "First one, then many",
+        "text": "The unit rate is the key to most rate problems. Divide to find the amount for 1 hour or 1 minute. Then multiply by the time you need. If the time is asked, divide the total by the unit rate. If two machines work together, add their unit rates. If one started earlier and the other one is faster, see how much it gets closer in 1 minute. Always ask what the number you found tells you, and if a last step is missing."
+      },
+      {
+        "heading": "Example",
+        "text": "Two presses print 700 and 800 pages per minute, together 1,500. For 30,000 pages, they need 20 minutes. In one hour, it would be 90,000."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A tap gives 209 gallons in 11 minutes. At the same rate, how many gallons does it give in 4 minutes?",
+            "answer": "76",
+            "wrong": [
+              {
+                "option": "57",
+                "text": "That is one minute too few. 209 ÷ 11 = 19 for 1 minute, and 4 × 19 = 76."
+              },
+              {
+                "option": "66",
+                "text": "That is 10 too little. 209 ÷ 11 = 19 for 1 minute, and 4 × 19 = 76."
+              },
+              {
+                "option": "133",
+                "text": "That is only the difference. 209 ÷ 11 = 19 for 1 minute, and 4 × 19 = 76."
+              }
+            ],
+            "right": "76. 209 ÷ 11 = 19 for 1 minute, and 4 × 19 = 76."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A pump moves 198 gallons in 9 minutes. At the same rate, how many minutes does it take for 506 gallons?",
+            "answer": "23",
+            "wrong": [
+              {
+                "option": "21",
+                "text": "In 21 minutes it does only 462. 198 ÷ 9 = 22 per minute, and 506 ÷ 22 = 23."
+              },
+              {
+                "option": "22",
+                "text": "That is the number of gallons per minute. 198 ÷ 9 = 22 per minute, and 506 ÷ 22 = 23."
+              },
+              {
+                "option": "14",
+                "text": "That is the time after the first 9 minutes. 198 ÷ 9 = 22 per minute, and 506 ÷ 22 = 23."
+              }
+            ],
+            "right": "23. 198 ÷ 9 = 22 per minute, and 506 ÷ 22 = 23."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Tao earned $162 in 9 hours and is saving for a bike that costs $306. How many more hours of work are needed at the same rate?",
+            "answer": "8",
+            "wrong": [
+              {
+                "option": "7",
+                "text": "That is $18 too little. $162 ÷ 9 = $18 per hour. $306 − $162 = $144 are missing, and $144 ÷ $18 = 8."
+              },
+              {
+                "option": "1",
+                "text": "Subtract the money, not the hours. $162 ÷ 9 = $18 per hour. $306 − $162 = $144 are missing, and $144 ÷ $18 = 8."
+              },
+              {
+                "option": "6",
+                "text": "That is 2 too little. $162 ÷ 9 = $18 per hour. $306 − $162 = $144 are missing, and $144 ÷ $18 = 8."
+              }
+            ],
+            "right": "8. $162 ÷ 9 = $18 per hour. $306 − $162 = $144 are missing, and $144 ÷ $18 = 8."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A candle is 15 inches tall. It burns down 2 inches in 50 minutes. How many inches tall is it after 75 minutes?",
+            "answer": "12",
+            "wrong": [
+              {
+                "option": "13",
+                "text": "That is the height after 50 minutes. 75 ÷ 50 = 1.5, so 1.5 × 2 = 3 inches burn down. 15 − 3 = 12."
+              },
+              {
+                "option": "14",
+                "text": "It burned down more than that. 75 ÷ 50 = 1.5, so 1.5 × 2 = 3 inches burn down. 15 − 3 = 12."
+              },
+              {
+                "option": "18",
+                "text": "A candle gets shorter. 75 ÷ 50 = 1.5, so 1.5 × 2 = 3 inches burn down. 15 − 3 = 12."
+              }
+            ],
+            "right": "12. 75 ÷ 50 = 1.5, so 1.5 × 2 = 3 inches burn down. 15 − 3 = 12."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Machine A fills 252 bottles in 9 minutes, and machine B fills 72 in 4 minutes. Both work together. How many minutes do they need for 736 bottles?",
+            "answer": "16",
+            "wrong": [
+              {
+                "option": "32",
+                "text": "They work at the same time, so do not add the times. A does 252 ÷ 9 = 28 per minute, B does 72 ÷ 4 = 18. Together 28 + 18 = 46, and 736 ÷ 46 = 16."
+              },
+              {
+                "option": "46",
+                "text": "That is how many bottles they do in 1 minute. A does 252 ÷ 9 = 28 per minute, B does 72 ÷ 4 = 18. Together 28 + 18 = 46, and 736 ÷ 46 = 16."
+              },
+              {
+                "option": "19",
+                "text": "In 19 minutes they do 874. A does 252 ÷ 9 = 28 per minute, B does 72 ÷ 4 = 18. Together 28 + 18 = 46, and 736 ÷ 46 = 16."
+              }
+            ],
+            "right": "16. A does 252 ÷ 9 = 28 per minute, B does 72 ÷ 4 = 18. Together 28 + 18 = 46, and 736 ÷ 46 = 16."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Printer A prints 60 pages in 6 minutes, and printer B prints 135 in 9 minutes. A starts 5 minutes before B. How many minutes does B work until both have done the same number?",
+            "answer": "10",
+            "wrong": [
+              {
+                "option": "5",
+                "text": "That is the time that A is ahead. A does 10 per minute and B does 15. A is ahead by 5 × 10 = 50. B gets 15 − 10 = 5 closer in 1 minute, and 50 ÷ 5 = 10."
+              },
+              {
+                "option": "8",
+                "text": "By then B is still behind. A does 10 per minute and B does 15. A is ahead by 5 × 10 = 50. B gets 15 − 10 = 5 closer in 1 minute, and 50 ÷ 5 = 10."
+              },
+              {
+                "option": "12",
+                "text": "By then B has already done more. A does 10 per minute and B does 15. A is ahead by 5 × 10 = 50. B gets 15 − 10 = 5 closer in 1 minute, and 50 ÷ 5 = 10."
+              }
+            ],
+            "right": "10. A does 10 per minute and B does 15. A is ahead by 5 × 10 = 50. B gets 15 − 10 = 5 closer in 1 minute, and 50 ÷ 5 = 10."
+          }
+        ]
+      }
+    ]
+  }
+}

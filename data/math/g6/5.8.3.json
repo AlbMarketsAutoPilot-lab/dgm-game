@@ -1,0 +1,293 @@
+{
+  "id": "g6-5.8.3",
+  "number": "5.8.3",
+  "name": "Multi-step problems with customary unit conversions",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Plan, change, solve",
+      "text": "Read the question first: which unit does it want? Then plan the steps. Usually you find a total and change the unit once. Work in the small unit as long as you can, because the numbers stay whole. 1 kilogram is 1,000 grams, 1 meter is 100 centimeters, and 1 liter is 1,000 milliliters. A day has 24 hours. If only whole things fit, round down. At the end, check the unit of your answer."
+    },
+    {
+      "heading": "Example",
+      "text": "50 bags of 200 grams are 10,000 grams. That is 10 kilograms."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A baker uses 700 grams of flour for each of 8 loaves. How many kilograms of flour is that in all?",
+          "answer": "5.6",
+          "wrong": [
+            {
+              "option": "4.9",
+              "text": "That is for 7 loaves. 8 × 700 = 5,600 grams, and 5,600 ÷ 1,000 = 5.6."
+            },
+            {
+              "option": "0.56",
+              "text": "That is 10 times too little. 8 × 700 = 5,600 grams, and 5,600 ÷ 1,000 = 5.6."
+            },
+            {
+              "option": "5.5",
+              "text": "That is 0.1 too little. 8 × 700 = 5,600 grams, and 5,600 ÷ 1,000 = 5.6."
+            }
+          ],
+          "right": "5.6. 8 × 700 = 5,600 grams, and 5,600 ÷ 1,000 = 5.6."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A rope is 4 meters long. Sam cuts off 4 pieces of 33 centimeters each. How many centimeters long is the rest?",
+          "answer": "268",
+          "wrong": [
+            {
+              "option": "235",
+              "text": "That is one piece too many. 4 × 100 = 400 and 4 × 33 = 132. 400 − 132 = 268."
+            },
+            {
+              "option": "132",
+              "text": "That is what was cut off. 4 × 100 = 400 and 4 × 33 = 132. 400 − 132 = 268."
+            },
+            {
+              "option": "258",
+              "text": "That is 10 too little. 4 × 100 = 400 and 4 × 33 = 132. 400 − 132 = 268."
+            }
+          ],
+          "right": "268. 4 × 100 = 400 and 4 × 33 = 132. 400 − 132 = 268."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A barrel holds 8.4 liters of water. How many jugs of 200 milliliters can be filled from it?",
+          "answer": "42",
+          "wrong": [
+            {
+              "option": "40",
+              "text": "Then some water is still left. 8.4 × 1,000 = 8,400 milliliters, and 8,400 ÷ 200 = 42."
+            },
+            {
+              "option": "21",
+              "text": "That is half as many. 8.4 × 1,000 = 8,400 milliliters, and 8,400 ÷ 200 = 42."
+            },
+            {
+              "option": "41",
+              "text": "That is 1 too little. 8.4 × 1,000 = 8,400 milliliters, and 8,400 ÷ 200 = 42."
+            }
+          ],
+          "right": "42. 8.4 × 1,000 = 8,400 milliliters, and 8,400 ÷ 200 = 42."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Cheese costs $7.20 per kilogram. What do 250 grams cost?",
+          "answer": "$1.80",
+          "wrong": [
+            {
+              "option": "$0.18",
+              "text": "Count the places of the decimal point again. 250 ÷ 1,000 = 0.25, and 0.25 × $7.20 = $1.80."
+            },
+            {
+              "option": "$1.70",
+              "text": "That is $0.10 too little. 250 ÷ 1,000 = 0.25, and 0.25 × $7.20 = $1.80."
+            },
+            {
+              "option": "$9",
+              "text": "Do not add the price of a whole one. 250 ÷ 1,000 = 0.25, and 0.25 × $7.20 = $1.80."
+            }
+          ],
+          "right": "$1.80. 250 ÷ 1,000 = 0.25, and 0.25 × $7.20 = $1.80."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A faucet leaks 100 milliliters every 4 hours. How many liters does it lose in 5 days?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "That is 1 too little. That is 24 ÷ 4 = 6 times a day and 6 × 5 = 30 times in all. 30 × 100 = 3,000, and 3,000 ÷ 1,000 = 3."
+            },
+            {
+              "option": "3,000",
+              "text": "Those are milliliters, not liters. That is 24 ÷ 4 = 6 times a day and 6 × 5 = 30 times in all. 30 × 100 = 3,000, and 3,000 ÷ 1,000 = 3."
+            },
+            {
+              "option": "30",
+              "text": "1 liter has 1,000 milliliters. That is 24 ÷ 4 = 6 times a day and 6 × 5 = 30 times in all. 30 × 100 = 3,000, and 3,000 ÷ 1,000 = 3."
+            }
+          ],
+          "right": "3. That is 24 ÷ 4 = 6 times a day and 6 × 5 = 30 times in all. 30 × 100 = 3,000, and 3,000 ÷ 1,000 = 3."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A box can hold 12 kilograms. 22 books of 425 grams each are already in it. At most, how many more books like these can go in?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "1 kilogram has 1,000 grams. 12 × 1,000 = 12,000, and 22 × 425 = 9,350. 2,650 grams are left, that is 6 times 425 and a rest."
+            },
+            {
+              "option": "5",
+              "text": "One more is still possible. 12 × 1,000 = 12,000, and 22 × 425 = 9,350. 2,650 grams are left, that is 6 times 425 and a rest."
+            },
+            {
+              "option": "28",
+              "text": "That is all the books that the box can hold. 12 × 1,000 = 12,000, and 22 × 425 = 9,350. 2,650 grams are left, that is 6 times 425 and a rest."
+            }
+          ],
+          "right": "6. 12 × 1,000 = 12,000, and 22 × 425 = 9,350. 2,650 grams are left, that is 6 times 425 and a rest."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Plan, change, solve",
+        "text": "Read the question first: which unit does it want? Then plan the steps. Usually you find a total and change the unit once. Work in the small unit as long as you can, because the numbers stay whole. 1 pound is 16 ounces, 1 yard is 36 inches, and 1 gallon is 4 quarts, 8 pints or 16 cups. A day has 24 hours. If only whole things fit, round down. At the end, check the unit of your answer."
+      },
+      {
+        "heading": "Example",
+        "text": "50 bags of 32 ounces are 1,600 ounces. That is 100 pounds."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A baker uses 12 ounces of butter for each of 19 cakes. How many pounds of butter is that in all?",
+            "answer": "14 1/4",
+            "wrong": [
+              {
+                "option": "14",
+                "text": "4 ounces are left out. 19 × 12 = 228 ounces, and 228 ÷ 16 = 14 1/4."
+              },
+              {
+                "option": "13 3/4",
+                "text": "That is 1/2 too little. 19 × 12 = 228 ounces, and 228 ÷ 16 = 14 1/4."
+              },
+              {
+                "option": "28 1/2",
+                "text": "That is twice as much. 19 × 12 = 228 ounces, and 228 ÷ 16 = 14 1/4."
+              }
+            ],
+            "right": "14 1/4. 19 × 12 = 228 ounces, and 228 ÷ 16 = 14 1/4."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A wire is 4 yards long. Sam cuts off 5 pieces of 9 inches each. How many inches long is the rest?",
+            "answer": "99",
+            "wrong": [
+              {
+                "option": "3",
+                "text": "1 yard has 36 inches. 4 × 36 = 144 and 5 × 9 = 45. 144 − 45 = 99."
+              },
+              {
+                "option": "90",
+                "text": "That is one piece too many. 4 × 36 = 144 and 5 × 9 = 45. 144 − 45 = 99."
+              },
+              {
+                "option": "45",
+                "text": "That is what was cut off. 4 × 36 = 144 and 5 × 9 = 45. 144 − 45 = 99."
+              }
+            ],
+            "right": "99. 4 × 36 = 144 and 5 × 9 = 45. 144 − 45 = 99."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A barrel holds 15 gallons of water. How many jugs of 5 cups can be filled from it?",
+            "answer": "48",
+            "wrong": [
+              {
+                "option": "96",
+                "text": "That is twice as many. 15 × 16 = 240 cups, and 240 ÷ 5 = 48."
+              },
+              {
+                "option": "52",
+                "text": "52 jugs hold more than the water there is. 15 × 16 = 240 cups, and 240 ÷ 5 = 48."
+              },
+              {
+                "option": "240",
+                "text": "That is the number of cups. 15 × 16 = 240 cups, and 240 ÷ 5 = 48."
+              }
+            ],
+            "right": "48. 15 × 16 = 240 cups, and 240 ÷ 5 = 48."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Cheese costs $5.20 per pound. Tao buys 6 ounces. How much is that?",
+            "answer": "$1.95",
+            "wrong": [
+              {
+                "option": "$3.12",
+                "text": "A pound has 16 ounces, not 10. 6 ÷ 16 = 0.375, and 0.375 × $5.20 = $1.95."
+              },
+              {
+                "option": "$2.60",
+                "text": "A pound has 16 ounces, not 12. 6 ÷ 16 = 0.375, and 0.375 × $5.20 = $1.95."
+              },
+              {
+                "option": "$2.95",
+                "text": "That is $1 too much. 6 ÷ 16 = 0.375, and 0.375 × $5.20 = $1.95."
+              }
+            ],
+            "right": "$1.95. 6 ÷ 16 = 0.375, and 0.375 × $5.20 = $1.95."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A faucet leaks 4 pints every 3 hours. How many gallons of water is that in 8 days?",
+            "answer": "32",
+            "wrong": [
+              {
+                "option": "4",
+                "text": "That is only for 1 day. That is 24 ÷ 3 = 8 times a day and 8 × 8 = 64 times in all. 64 × 4 = 256, and 256 ÷ 8 = 32."
+              },
+              {
+                "option": "16",
+                "text": "A day has 24 hours, not 12. That is 24 ÷ 3 = 8 times a day and 8 × 8 = 64 times in all. 64 × 4 = 256, and 256 ÷ 8 = 32."
+              },
+              {
+                "option": "31",
+                "text": "That is 1 too little. That is 24 ÷ 3 = 8 times a day and 8 × 8 = 64 times in all. 64 × 4 = 256, and 256 ÷ 8 = 32."
+              }
+            ],
+            "right": "32. That is 24 ÷ 3 = 8 times a day and 8 × 8 = 64 times in all. 64 × 4 = 256, and 256 ÷ 8 = 32."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A box can hold 14 pounds. 4 cans of 18 ounces each are already in it. At most, how many more cans like these can go in?",
+            "answer": "8",
+            "wrong": [
+              {
+                "option": "7",
+                "text": "One more is still possible. 14 × 16 = 224, and 4 × 18 = 72. 152 ounces are left, that is 8 times 18 and a rest."
+              },
+              {
+                "option": "4",
+                "text": "Those are already in the box. 14 × 16 = 224, and 4 × 18 = 72. 152 ounces are left, that is 8 times 18 and a rest."
+              },
+              {
+                "option": "6",
+                "text": "That is 2 too little. 14 × 16 = 224, and 4 × 18 = 72. 152 ounces are left, that is 8 times 18 and a rest."
+              }
+            ],
+            "right": "8. 14 × 16 = 224, and 4 × 18 = 72. 152 ounces are left, that is 8 times 18 and a rest."
+          }
+        ]
+      }
+    ]
+  }
+}

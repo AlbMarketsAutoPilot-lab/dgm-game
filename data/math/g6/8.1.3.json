@@ -1,0 +1,227 @@
+{
+  "id": "g6-8.1.3",
+  "number": "8.1.3",
+  "name": "Create dot plots",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "From a list to dots",
+      "text": "To make a dot plot, find the least and the greatest number first. Draw a number line that starts a little before and ends a little after them, with equal steps. Then go through the list and put one dot above its number for each entry, and cross the entry out. If a number comes again, its dots grow into a column. At the end, check: there must be as many dots as numbers in the list. A number that never comes keeps its place on the line, but it has no dot."
+    },
+    {
+      "heading": "Example",
+      "text": "A list from 203 to 218 fits on a number line from 200 to 220."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Emails each day: 15, 13, 15, 17, 14, 14, 13, 13, 15, 16, 14. You draw a dot plot. How many dots go above 13?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "Count again, and cross out each number you count. The number 13 comes 3 times."
+            },
+            {
+              "option": "1",
+              "text": "That is 2 too little. The number 13 comes 3 times."
+            },
+            {
+              "option": "11",
+              "text": "That is the number of all the dots. The number 13 comes 3 times."
+            }
+          ],
+          "right": "3. The number 13 comes 3 times."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Data: 6, 7, 9, 5, 5, 4, 9, 8. Find the dot plot.",
+          "answer": "Dots: 1, 2, 1, 1, 1, 2 above the numbers from 4 to 9",
+          "wrong": [
+            {
+              "option": "Dots: 2, 2, 1, 0, 1, 2 above the numbers from 4 to 9",
+              "text": "One dot stands above 4, not above 7. Put one dot above its number for each number in the list."
+            },
+            {
+              "option": "Dots: 2, 1, 1, 1, 2, 1 above the numbers from 4 to 9",
+              "text": "The columns stand in the wrong order. Put one dot above its number for each number in the list."
+            },
+            {
+              "option": "Dots: 2, 2, 1, 1, 1, 2 above the numbers from 4 to 9",
+              "text": "There is one dot too many above 4. Put one dot above its number for each number in the list."
+            }
+          ],
+          "right": "Dots: 1, 2, 1, 1, 1, 2 above the numbers from 4 to 9. Put one dot above its number for each number in the list.",
+          "optionPics": {
+            "Dots: 1, 2, 1, 1, 1, 2 above the numbers from 4 to 9": {
+              "kind": "dplot",
+              "from": 4,
+              "xs": [
+                1,
+                2,
+                1,
+                1,
+                1,
+                2
+              ],
+              "sm": true
+            },
+            "Dots: 2, 2, 1, 0, 1, 2 above the numbers from 4 to 9": {
+              "kind": "dplot",
+              "from": 4,
+              "xs": [
+                2,
+                2,
+                1,
+                0,
+                1,
+                2
+              ],
+              "sm": true
+            },
+            "Dots: 2, 1, 1, 1, 2, 1 above the numbers from 4 to 9": {
+              "kind": "dplot",
+              "from": 4,
+              "xs": [
+                2,
+                1,
+                1,
+                1,
+                2,
+                1
+              ],
+              "sm": true
+            },
+            "Dots: 2, 2, 1, 1, 1, 2 above the numbers from 4 to 9": {
+              "kind": "dplot",
+              "from": 4,
+              "xs": [
+                2,
+                2,
+                1,
+                1,
+                1,
+                2
+              ],
+              "sm": true
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Data: 15, 10, 13, 11, 15, 11, 13, 12. Which dot is missing?",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "The number 13 comes 2 times, and it has 2 dots. The number 11 comes 2 times, but it has only 1 dot."
+            },
+            {
+              "option": "10",
+              "text": "The number 10 comes 1 time, and it has 1 dot. The number 11 comes 2 times, but it has only 1 dot."
+            },
+            {
+              "option": "15",
+              "text": "The number 15 comes 2 times, and it has 2 dots. The number 11 comes 2 times, but it has only 1 dot."
+            }
+          ],
+          "right": "11. The number 11 comes 2 times, but it has only 1 dot.",
+          "pic": {
+            "kind": "dplot",
+            "from": 10,
+            "xs": [
+              1,
+              1,
+              1,
+              2,
+              0,
+              2
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The least number of the data is 58, and the greatest is 87. Which number line is best for a dot plot?",
+          "answer": "From 55 to 90",
+          "wrong": [
+            {
+              "option": "From 0 to 29",
+              "text": "That is how far the data spread, but 87 does not fit. It starts just before 58 and ends just after 87."
+            },
+            {
+              "option": "From 55 to 85",
+              "text": "There is no place for 87. It starts just before 58 and ends just after 87."
+            },
+            {
+              "option": "From 60 to 90",
+              "text": "There is no place for 58. It starts just before 58 and ends just after 87."
+            }
+          ],
+          "right": "From 55 to 90. It starts just before 58 and ends just after 87."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A dot plot has 40 dots above the numbers from 36 to 39. 10% of the dots stand above 36, 9 dots above 37, and twice as many above 38 as above 37. How many dots stand above 39?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "So many dots stand above 36. Above 36: 10% of 40 is 4. Above 38: 2 × 9 = 18. The rest is 40 − 4 − 9 − 18 = 9."
+            },
+            {
+              "option": "3",
+              "text": "10% is not 10 dots. Above 36: 10% of 40 is 4. Above 38: 2 × 9 = 18. The rest is 40 − 4 − 9 − 18 = 9."
+            },
+            {
+              "option": "8",
+              "text": "That is 1 too little. Above 36: 10% of 40 is 4. Above 38: 2 × 9 = 18. The rest is 40 − 4 − 9 − 18 = 9."
+            }
+          ],
+          "right": "9. Above 36: 10% of 40 is 4. Above 38: 2 × 9 = 18. The rest is 40 − 4 − 9 − 18 = 9."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Data: 8, 6, 3, 7, 5, 7, 3, 7, 8. Find the mistake.",
+          "answer": "One dot too many above 7",
+          "wrong": [
+            {
+              "option": "One dot too many above 6",
+              "text": "The number 6 comes 1 time, and it has as many dots. The number 7 comes 3 times in the list, but there are 4 dots."
+            },
+            {
+              "option": "One dot too few above 6",
+              "text": "The number 6 comes 1 time, and it has as many dots. The number 7 comes 3 times in the list, but there are 4 dots."
+            },
+            {
+              "option": "One dot too few above 7",
+              "text": "Compare: 7 comes 3 times in the list. The number 7 comes 3 times in the list, but there are 4 dots."
+            }
+          ],
+          "right": "One dot too many above 7. The number 7 comes 3 times in the list, but there are 4 dots.",
+          "pic": {
+            "kind": "dplot",
+            "from": 3,
+            "xs": [
+              2,
+              0,
+              1,
+              1,
+              4,
+              2
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

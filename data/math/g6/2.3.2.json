@@ -1,0 +1,149 @@
+{
+  "id": "g6-2.3.2",
+  "number": "2.3.2",
+  "name": "Absolute value",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The bars come first",
+      "text": "Work out what is between the bars first: write the distance from 0 without a minus sign. Then go on as usual, with products before sums. A minus sign inside the bars disappears, but a minus sign in front of the bars stays: it takes the opposite of the result. Fractions and decimals have absolute values, too: they are not rounded. In an equation with |x|, find the value of |x| first, using the opposite operation. Then remember that x can be on both sides of 0, so there are two numbers."
+    },
+    {
+      "heading": "Example",
+      "text": "−|−1,000| = −1,000, but |−1,000| = 1,000."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the absolute value of −6.53.",
+          "answer": "6.53",
+          "wrong": [
+            {
+              "option": "−6.53",
+              "text": "A distance is never negative. −6.53 is 6.53 units from 0."
+            },
+            {
+              "option": "0.47",
+              "text": "That is the distance to −7, not to 0. −6.53 is 6.53 units from 0."
+            },
+            {
+              "option": "0.53",
+              "text": "That is the distance to −6, not to 0. −6.53 is 6.53 units from 0."
+            }
+          ],
+          "right": "6.53. −6.53 is 6.53 units from 0."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Work out −|−93|. Which number is it?",
+          "answer": "−93",
+          "wrong": [
+            {
+              "option": "93",
+              "text": "The minus sign before the bars takes the opposite at the end. |−93| = 93, and the minus sign in front makes it −93."
+            },
+            {
+              "option": "0",
+              "text": "Only |0| is 0. |−93| = 93, and the minus sign in front makes it −93."
+            },
+            {
+              "option": "−186",
+              "text": "The minus signs do not double the number. |−93| = 93, and the minus sign in front makes it −93."
+            }
+          ],
+          "right": "−93. |−93| = 93, and the minus sign in front makes it −93."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is |−62| − |−29|?",
+          "answer": "33",
+          "wrong": [
+            {
+              "option": "−33",
+              "text": "Each absolute value is positive. 62 − 29 = 33."
+            },
+            {
+              "option": "91",
+              "text": "Take 29 away, do not add it. 62 − 29 = 33."
+            },
+            {
+              "option": "−91",
+              "text": "|−62| is 62, not −62. 62 − 29 = 33."
+            }
+          ],
+          "right": "33. 62 − 29 = 33."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 3 × |−7| + |−9|?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "−30",
+              "text": "The absolute values are positive. 3 × 7 = 21. Then 21 + 9 = 30."
+            },
+            {
+              "option": "48",
+              "text": "Only |−7| is multiplied by 3. 3 × 7 = 21. Then 21 + 9 = 30."
+            },
+            {
+              "option": "−12",
+              "text": "|−7| is 7, not −7. 3 × 7 = 21. Then 21 + 9 = 30."
+            }
+          ],
+          "right": "30. 3 × 7 = 21. Then 21 + 9 = 30."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Find the value of |−5.1| − |−2.66|.",
+          "answer": "2.44",
+          "wrong": [
+            {
+              "option": "−2.44",
+              "text": "Each absolute value is positive. 5.1 − 2.66 = 2.44."
+            },
+            {
+              "option": "3.44",
+              "text": "That is 1 too much: check the ones. 5.1 − 2.66 = 2.44."
+            },
+            {
+              "option": "−7.76",
+              "text": "|−5.1| is 5.1, not −5.1. 5.1 − 2.66 = 2.44."
+            }
+          ],
+          "right": "2.44. 5.1 − 2.66 = 2.44."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which numbers make |x| + 38 = 70 true?",
+          "answer": "32 or −32",
+          "wrong": [
+            {
+              "option": "108 or −108",
+              "text": "Use the opposite operation: subtract 38. |x| = 32, so x is 32 units from 0."
+            },
+            {
+              "option": "70 or −70",
+              "text": "First subtract 38. |x| = 32, so x is 32 units from 0."
+            },
+            {
+              "option": "Only −32",
+              "text": "32 has the same absolute value. |x| = 32, so x is 32 units from 0."
+            }
+          ],
+          "right": "32 or −32. |x| = 32, so x is 32 units from 0."
+        }
+      ]
+    }
+  ]
+}

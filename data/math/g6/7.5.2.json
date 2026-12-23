@@ -1,0 +1,154 @@
+{
+  "id": "g6-7.5.2",
+  "number": "7.5.2",
+  "name": "Count vertices, edges, and faces",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Count with a plan",
+      "text": "A face is a flat side, an edge is where two faces meet, and a vertex is a corner. Do not count one by one: use the base. A prism has its corners twice, at the top and at the bottom, and edges at the top, at the bottom, and between them. A pyramid has the corners of its base and the tip, and as many edges up to the tip as around the base. To go backward, ask how often the sides of the base are counted. The dashed lines in a picture are hidden edges. They count, too."
+    },
+    {
+      "heading": "Example",
+      "text": "A prism with a base of 200 sides has 202 faces, 600 edges, and 400 vertices."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many edges does this solid have?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "Count them again, one after the other. 5 edges around the base and 5 up to the tip: 2 × 5 = 10."
+            },
+            {
+              "option": "12",
+              "text": "Count them again, one after the other. 5 edges around the base and 5 up to the tip: 2 × 5 = 10."
+            },
+            {
+              "option": "15",
+              "text": "Those are 5 too many. 5 edges around the base and 5 up to the tip: 2 × 5 = 10."
+            }
+          ],
+          "right": "10. 5 edges around the base and 5 up to the tip: 2 × 5 = 10.",
+          "pic": {
+            "kind": "solid6",
+            "s": "pyramid",
+            "n": 5
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The base of a prism has 17 sides. How many faces does the prism have?",
+          "answer": "19",
+          "wrong": [
+            {
+              "option": "20",
+              "text": "Count them again, one after the other. 2 bases and 17 rectangles: 2 + 17 = 19 faces."
+            },
+            {
+              "option": "36",
+              "text": "Those are 17 too many. 2 bases and 17 rectangles: 2 + 17 = 19 faces."
+            },
+            {
+              "option": "34",
+              "text": "That is the number of vertices. 2 bases and 17 rectangles: 2 + 17 = 19 faces."
+            }
+          ],
+          "right": "19. 2 bases and 17 rectangles: 2 + 17 = 19 faces."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many sides does the base of a pyramid with 7 faces have?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "Then there are only 6 faces. A pyramid has 1 face more than its base has sides: 7 − 1 = 6."
+            },
+            {
+              "option": "4",
+              "text": "Then there are only 5 faces. A pyramid has 1 face more than its base has sides: 7 − 1 = 6."
+            },
+            {
+              "option": "8",
+              "text": "The base has fewer sides than that. A pyramid has 1 face more than its base has sides: 7 − 1 = 6."
+            }
+          ],
+          "right": "6. A pyramid has 1 face more than its base has sides: 7 − 1 = 6."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "For solids with flat faces, faces + vertices = edges + 2. A solid has 14 faces and 24 edges. How many vertices does it have?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "Add 2 to the edges, do not subtract it. 24 + 2 = 26, and 26 − 14 = 12."
+            },
+            {
+              "option": "14",
+              "text": "Add 2 only once. 24 + 2 = 26, and 26 − 14 = 12."
+            },
+            {
+              "option": "40",
+              "text": "Subtract the faces, do not add them. 24 + 2 = 26, and 26 − 14 = 12."
+            }
+          ],
+          "right": "12. 24 + 2 = 26, and 26 − 14 = 12."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is the difference between the numbers of edges of an octagonal prism and a hexagonal pyramid?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "Count again, one solid after the other. Prism: 24 edges. Pyramid: 12 edges. 24 − 12 = 12."
+            },
+            {
+              "option": "24",
+              "text": "Those are the edges of the prism. Prism: 24 edges. Pyramid: 12 edges. 24 − 12 = 12."
+            },
+            {
+              "option": "36",
+              "text": "Subtract the two numbers. Prism: 24 edges. Pyramid: 12 edges. 24 − 12 = 12."
+            }
+          ],
+          "right": "12. Prism: 24 edges. Pyramid: 12 edges. 24 − 12 = 12."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Someone cuts two small corners off a pentagonal prism. Each cut makes a new triangle, and the cuts do not touch. How many faces are there now?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "That is the pentagonal prism before the cuts. A pentagonal prism has 7 faces. Each cut adds 1 new face: 7 + 2 × 1 = 9."
+            },
+            {
+              "option": "8",
+              "text": "Count the old ones and the new ones again. A pentagonal prism has 7 faces. Each cut adds 1 new face: 7 + 2 × 1 = 9."
+            },
+            {
+              "option": "5",
+              "text": "Each cut makes the number greater, not smaller. A pentagonal prism has 7 faces. Each cut adds 1 new face: 7 + 2 × 1 = 9."
+            }
+          ],
+          "right": "9. A pentagonal prism has 7 faces. Each cut adds 1 new face: 7 + 2 × 1 = 9."
+        }
+      ]
+    }
+  ]
+}

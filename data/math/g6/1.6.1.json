@@ -1,0 +1,150 @@
+{
+  "id": "g6-1.6.1",
+  "number": "1.6.1",
+  "name": "Divide fractions and mixed numbers",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Mixed numbers in a division",
+      "text": "First write every mixed number as one fraction. Only then turn the divisor around and multiply. Never turn around just the fraction part of a mixed number, and never divide the whole numbers and the fractions apart from each other: both give a wrong answer. A whole number gets the denominator 1. In an expression with parentheses, find their value first. If a number is missing, multiply the quotient by the divisor to get back to the first number."
+    },
+    {
+      "heading": "Example",
+      "text": "20 divided by 1 7/13 is 20 divided by 20/13, and that is 13."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Divide 2 2/5 by 3/5. Give the answer in simplest form.",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "That is 1 too little. 2 2/5 ÷ 3/5 = 12/5 × 5/3 = 60/15 = 4."
+            },
+            {
+              "option": "5",
+              "text": "That is 1 too much. 2 2/5 ÷ 3/5 = 12/5 × 5/3 = 60/15 = 4."
+            },
+            {
+              "option": "6",
+              "text": "That is 2 too much. 2 2/5 ÷ 3/5 = 12/5 × 5/3 = 60/15 = 4."
+            }
+          ],
+          "right": "4. 2 2/5 ÷ 3/5 = 12/5 × 5/3 = 60/15 = 4.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 8 1/3 ÷ 2 11/12? Write the answer in simplest form.",
+          "answer": "2 6/7",
+          "wrong": [
+            {
+              "option": "25 25/33",
+              "text": "That turns only the fraction part of 2 11/12 around. 8 1/3 ÷ 2 11/12 = 25/3 × 12/35 = 300/105 = 2 6/7."
+            },
+            {
+              "option": "4 4/11",
+              "text": "That divides the whole numbers and the fractions apart from each other. 8 1/3 ÷ 2 11/12 = 25/3 × 12/35 = 300/105 = 2 6/7."
+            },
+            {
+              "option": "4/35",
+              "text": "The whole number 8 was left out. 8 1/3 ÷ 2 11/12 = 25/3 × 12/35 = 300/105 = 2 6/7."
+            }
+          ],
+          "right": "2 6/7. 8 1/3 ÷ 2 11/12 = 25/3 × 12/35 = 300/105 = 2 6/7."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Divide 7 1/8 by 5. Give the answer in simplest form.",
+          "answer": "1 17/40",
+          "wrong": [
+            {
+              "option": "1 21/40",
+              "text": "The fraction part must be divided too. 7 1/8 ÷ 5 = 57/8 × 1/5 = 57/40 = 1 17/40."
+            },
+            {
+              "option": "1/40",
+              "text": "The whole number 7 was left out. 7 1/8 ÷ 5 = 57/8 × 1/5 = 57/40 = 1 17/40."
+            },
+            {
+              "option": "40/57",
+              "text": "That turns the first number around, not the second. 7 1/8 ÷ 5 = 57/8 × 1/5 = 57/40 = 1 17/40."
+            }
+          ],
+          "right": "1 17/40. 7 1/8 ÷ 5 = 57/8 × 1/5 = 57/40 = 1 17/40."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the missing number: 11 2/3 ÷ ___ = 7 7/9",
+          "answer": "1 1/2",
+          "wrong": [
+            {
+              "option": "90 20/27",
+              "text": "Divide by the quotient; do not multiply. 11 2/3 ÷ 7 7/9 = 1 1/2."
+            },
+            {
+              "option": "2/3",
+              "text": "That is the number turned around. 11 2/3 ÷ 7 7/9 = 1 1/2."
+            },
+            {
+              "option": "3 8/9",
+              "text": "That subtracts instead of dividing. 11 2/3 ÷ 7 7/9 = 1 1/2."
+            }
+          ],
+          "right": "1 1/2. 11 2/3 ÷ 7 7/9 = 1 1/2."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Work out (4 1/6 − 1 1/2) ÷ 3/8. Give the answer in simplest form.",
+          "answer": "7 1/9",
+          "wrong": [
+            {
+              "option": "1/6",
+              "text": "The parentheses come first. In the parentheses: 2 2/3. 2 2/3 ÷ 3/8 = 8/3 × 8/3 = 64/9 = 7 1/9."
+            },
+            {
+              "option": "2 2/3",
+              "text": "That is only the value in the parentheses. In the parentheses: 2 2/3. 2 2/3 ÷ 3/8 = 8/3 × 8/3 = 64/9 = 7 1/9."
+            },
+            {
+              "option": "1",
+              "text": "Divide by 3/8; do not multiply. In the parentheses: 2 2/3. 2 2/3 ÷ 3/8 = 8/3 × 8/3 = 64/9 = 7 1/9."
+            }
+          ],
+          "right": "7 1/9. In the parentheses: 2 2/3. 2 2/3 ÷ 3/8 = 8/3 × 8/3 = 64/9 = 7 1/9."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "This is not right: 4 3/4 ÷ 1 1/4 = 7. What is the mistake?",
+          "answer": "Wholes and fractions are divided apart",
+          "wrong": [
+            {
+              "option": "It multiplies by the divisor",
+              "text": "That mistake would give 5 15/16. The right way: 4 3/4 ÷ 1 1/4 = 19/4 × 4/5 = 76/20 = 3 4/5."
+            },
+            {
+              "option": "The first number is turned around",
+              "text": "That mistake would give 5/19. The right way: 4 3/4 ÷ 1 1/4 = 19/4 × 4/5 = 76/20 = 3 4/5."
+            },
+            {
+              "option": "Only the divisor's fraction part is turned around",
+              "text": "That mistake would give 23 3/4. The right way: 4 3/4 ÷ 1 1/4 = 19/4 × 4/5 = 76/20 = 3 4/5."
+            }
+          ],
+          "right": "Wholes and fractions are divided apart. The right way: 4 3/4 ÷ 1 1/4 = 19/4 × 4/5 = 76/20 = 3 4/5."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "id": "g6-2.4.2",
+  "number": "2.4.2",
+  "name": "Graph points on a coordinate plane",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Across, then up or down",
+      "text": "To graph an ordered pair, start at the origin. The first number is the x-coordinate: go right if it is positive, and left if it is negative. The second number is the y-coordinate: go up if it is positive, and down if it is negative. The order matters. If a coordinate is 0, the point lies on an axis. Coordinates can be fractions or decimals. Look at the scale: with four spaces for each whole, one space is a fourth. A pattern of points goes on with the same step across and the same step up or down."
+    },
+    {
+      "heading": "Example",
+      "text": "For (−1/7, 0) go one seventh to the left, and stay on the x-axis."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "One space is not 1 on these axes. What are the coordinates of point A?",
+          "answer": "(−250, 150)",
+          "wrong": [
+            {
+              "option": "(−250, −150)",
+              "text": "The second number goes up or down. Each space is 50. A is 5 spaces left and 3 up."
+            },
+            {
+              "option": "(250, 150)",
+              "text": "The first number goes left or right. Each space is 50. A is 5 spaces left and 3 up."
+            },
+            {
+              "option": "(−5, 3)",
+              "text": "One space is 50, not 1. Each space is 50. A is 5 spaces left and 3 up."
+            }
+          ],
+          "right": "(−250, 150). Each space is 50. A is 5 spaces left and 3 up.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [
+              [
+                -5,
+                3,
+                "A"
+              ]
+            ],
+            "sc": 50
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which point graphs the ordered pair (−1 1/4, 3/4)?",
+          "answer": "Point B",
+          "wrong": [
+            {
+              "option": "Point D",
+              "text": "That point is at (1 1/4, 3/4). Each space is 1/4. Go 5 spaces left and 3 up."
+            },
+            {
+              "option": "Point C",
+              "text": "That point is at (−1 1/4, −3/4). Each space is 1/4. Go 5 spaces left and 3 up."
+            },
+            {
+              "option": "Point A",
+              "text": "That point is at (1 1/4, −3/4). Each space is 1/4. Go 5 spaces left and 3 up."
+            }
+          ],
+          "right": "Point B. Each space is 1/4. Go 5 spaces left and 3 up.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [
+              [
+                5,
+                -3,
+                "A"
+              ],
+              [
+                -5,
+                3,
+                "B"
+              ],
+              [
+                -5,
+                -3,
+                "C"
+              ],
+              [
+                5,
+                3,
+                "D"
+              ]
+            ],
+            "sc": 0.25
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How do you get from the origin to (−2.9, −6)?",
+          "answer": "2.9 left, 6 down",
+          "wrong": [
+            {
+              "option": "2.9 right, 6 down",
+              "text": "The first number goes left or right. Negative is left. First go left or right, and then down or up."
+            },
+            {
+              "option": "2.9 left, 6 up",
+              "text": "The second number goes up or down. Negative is down. First go left or right, and then down or up."
+            },
+            {
+              "option": "6 left, 2.9 down",
+              "text": "The two numbers are switched. First go left or right, and then down or up."
+            }
+          ],
+          "right": "2.9 left, 6 down. First go left or right, and then down or up."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A point lies on the y-axis, above the origin. Which ordered pair can it have?",
+          "answer": "(0, 8.2)",
+          "wrong": [
+            {
+              "option": "(−8.2, 0)",
+              "text": "That point is on the x-axis, left of the origin. On the y-axis you go 0 to the left or right."
+            },
+            {
+              "option": "(8.2, 0)",
+              "text": "That point is on the x-axis, right of the origin. On the y-axis you go 0 to the left or right."
+            },
+            {
+              "option": "(0, −8.2)",
+              "text": "That point is on the y-axis, below the origin. On the y-axis you go 0 to the left or right."
+            }
+          ],
+          "right": "(0, 8.2). On the y-axis you go 0 to the left or right."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Point A should be at (−3, −2). What is the mistake?",
+          "answer": "It went 1 too far across",
+          "wrong": [
+            {
+              "option": "It went right, not left",
+              "text": "Then point A would be at (3, −2). Point A is at (−4, −2), not at (−3, −2)."
+            },
+            {
+              "option": "It went up, not down",
+              "text": "Then point A would be at (−3, 2). Point A is at (−4, −2), not at (−3, −2)."
+            },
+            {
+              "option": "The numbers were switched",
+              "text": "Then point A would be at (−2, −3). Point A is at (−4, −2), not at (−3, −2)."
+            }
+          ],
+          "right": "It went 1 too far across. Point A is at (−4, −2), not at (−3, −2).",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [
+              [
+                -4,
+                -2,
+                "A"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Points A, B and C start a pattern: the step is always the same. Where is the next point, D?",
+          "answer": "(5, 0)",
+          "wrong": [
+            {
+              "option": "(0, 5)",
+              "text": "The two numbers are switched. Each step is 3 right and 1 up, and C is at (2, −1)."
+            },
+            {
+              "option": "(2, 0)",
+              "text": "The step also goes left or right. Each step is 3 right and 1 up, and C is at (2, −1)."
+            },
+            {
+              "option": "(5, −1)",
+              "text": "The step also goes up or down. Each step is 3 right and 1 up, and C is at (2, −1)."
+            }
+          ],
+          "right": "(5, 0). Each step is 3 right and 1 up, and C is at (2, −1).",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [
+              [
+                -4,
+                -3,
+                "A"
+              ],
+              [
+                -1,
+                -2,
+                "B"
+              ],
+              [
+                2,
+                -1,
+                "C"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

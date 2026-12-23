@@ -1,0 +1,151 @@
+{
+  "id": "g6-2.1.4",
+  "number": "2.1.4",
+  "name": "Understanding integers",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "What does 0 mean?",
+      "text": "Integers describe amounts that go in two directions: above and below, won and lost, before and after, paid in and taken out. First ask what 0 means. It can be the sea level, the start, a goal, or an average. Numbers above it are positive, and numbers below it are negative. To find the real amount again, go from the number that 0 stands for, up or down. With many changes, put all the positive ones together and all the negative ones together, and then compare. If two places are on different sides of 0, add their distances from 0."
+    },
+    {
+      "heading": "Example",
+      "text": "If 0 means 1,000 visitors, then −1 means 999 visitors."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which situation does +60 describe?",
+          "answer": "60 steps in front of a line",
+          "wrong": [
+            {
+              "option": "60 minutes before the start",
+              "text": "That is −60. Paid in, won, above, up, after or in front is positive."
+            },
+            {
+              "option": "60 points lost in a game",
+              "text": "That is −60. Paid in, won, above, up, after or in front is positive."
+            },
+            {
+              "option": "60 floors down from the lobby",
+              "text": "That is −60. Paid in, won, above, up, after or in front is positive."
+            }
+          ],
+          "right": "60 steps in front of a line. Paid in, won, above, up, after or in front is positive."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "You start at 0 on a number line. After which moves are you back at 0?",
+          "answer": "25 right, 10 right, 35 left",
+          "wrong": [
+            {
+              "option": "25 right, 10 right, 15 left",
+              "text": "Then you are still 20 units from 0. The two moves to the right make 35 units, and the last move is the opposite."
+            },
+            {
+              "option": "25 right, 10 left, 35 left",
+              "text": "Then you stop 20 units on the other side of 0. The two moves to the right make 35 units, and the last move is the opposite."
+            },
+            {
+              "option": "25 right, 35 right, 10 left",
+              "text": "Then you are still 50 units from 0. The two moves to the right make 35 units, and the last move is the opposite."
+            }
+          ],
+          "right": "25 right, 10 right, 35 left. The two moves to the right make 35 units, and the last move is the opposite."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The average score in a class is 86 points and is written as 0. Lea has 83 points. Which integer shows this?",
+          "answer": "−3",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "83 is less than 86. 83 is 3 below 86."
+            },
+            {
+              "option": "−83",
+              "text": "Count from the new 0, not from no points at all. 83 is 3 below 86."
+            },
+            {
+              "option": "−4",
+              "text": "That is one too far from the new 0. 83 is 3 below 86."
+            }
+          ],
+          "right": "−3. 83 is 3 below 86."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei wants to read 66 pages a week and writes this goal as 0. This week shows −8. How many pages did Mei read?",
+          "answer": "58",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "That is only the difference from the plan. 66 − 8 = 58."
+            },
+            {
+              "option": "74",
+              "text": "−8 means fewer than planned. 66 − 8 = 58."
+            },
+            {
+              "option": "66",
+              "text": "That is the plan, not the result. 66 − 8 = 58."
+            }
+          ],
+          "right": "58. 66 − 8 = 58.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "People get off (−) and on (+) a bus at four stops: −22, +18, −30 and +9. How many more or fewer people are on the bus after that?",
+          "answer": "25 fewer",
+          "wrong": [
+            {
+              "option": "25 more",
+              "text": "52 go away and 27 come. Away: 52. New: 27. The difference is 25."
+            },
+            {
+              "option": "79 more",
+              "text": "That adds all the numbers without their signs. Away: 52. New: 27. The difference is 25."
+            },
+            {
+              "option": "34 fewer",
+              "text": "That leaves out the last change. Away: 52. New: 27. The difference is 25."
+            }
+          ],
+          "right": "25 fewer. Away: 52. New: 27. The difference is 25."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Compared with London, the time is −9 hours in Town A and +4 hours in Town B. How many hours apart are the two towns?",
+          "answer": "13",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "The towns are on different sides of London's time, so add the hours. 9 hours to London's time and 4 more: 9 + 4 = 13."
+            },
+            {
+              "option": "14",
+              "text": "Count the steps, not the marks. 9 hours to London's time and 4 more: 9 + 4 = 13."
+            },
+            {
+              "option": "15",
+              "text": "That is 2 too much. 9 hours to London's time and 4 more: 9 + 4 = 13."
+            }
+          ],
+          "right": "13. 9 hours to London's time and 4 more: 9 + 4 = 13.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "g6-6.5.3",
+  "number": "6.5.3",
+  "name": "Solve percent word problems",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "What is 100%?",
+      "text": "Every percent story has three numbers: the whole, the part, and the percent. Ask first what the whole is: it is 100%. If the part is missing, multiply the whole by the percent. If the percent is missing, divide the part by the whole. If the rest is asked, subtract from 100% first, or subtract the part at the end. A second percent often belongs to a smaller group: then this group is its 100%. Read the question again at the end."
+    },
+    {
+      "heading": "Example",
+      "text": "Of 9,000 fish, 2% are gold: 180 fish. The other 98% are not."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A museum has 1,075 visitors in a week. 84% of them are teens. How many teens come?",
+          "answer": "903",
+          "wrong": [
+            {
+              "option": "172",
+              "text": "That is the number of the others. 84% of 1,075 = 0.84 × 1,075 = 903."
+            },
+            {
+              "option": "893",
+              "text": "That is 10 too little. 84% of 1,075 = 0.84 × 1,075 = 903."
+            },
+            {
+              "option": "991",
+              "text": "A percent is not subtracted like a number. 84% of 1,075 = 0.84 × 1,075 = 903."
+            }
+          ],
+          "right": "903. 84% of 1,075 = 0.84 × 1,075 = 903."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A farmer picks 80 pears and sells 15% of them. How many pears are not sold?",
+          "answer": "68",
+          "wrong": [
+            {
+              "option": "76",
+              "text": "100% − 15% = 85%, not 95%. The rest is 100% − 15% = 85%. 85% of 80 = 0.85 × 80 = 68."
+            },
+            {
+              "option": "78",
+              "text": "That is 10 too much. The rest is 100% − 15% = 85%. 85% of 80 = 0.85 × 80 = 68."
+            },
+            {
+              "option": "12",
+              "text": "That is the 15%, not the rest. The rest is 100% − 15% = 85%. 85% of 80 = 0.85 × 80 = 68."
+            }
+          ],
+          "right": "68. The rest is 100% − 15% = 85%. 85% of 80 = 0.85 × 80 = 68."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A shop has 40 bikes: 9 for the road, 17 for the mountains, and the others for kids. What percent of the bikes are for kids?",
+          "answer": "35%",
+          "wrong": [
+            {
+              "option": "14%",
+              "text": "That is the number: 14 out of 40, not out of 100. 40 − 9 − 17 = 14, and 14 ÷ 40 = 0.35. That is 35%."
+            },
+            {
+              "option": "65%",
+              "text": "That is the percent of the first two groups together. 40 − 9 − 17 = 14, and 14 ÷ 40 = 0.35. That is 35%."
+            },
+            {
+              "option": "45%",
+              "text": "Check the division: that is 10% too much. 40 − 9 − 17 = 14, and 14 ÷ 40 = 0.35. That is 35%."
+            }
+          ],
+          "right": "35%. 40 − 9 − 17 = 14, and 14 ÷ 40 = 0.35. That is 35%."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A factory makes 600 toys: 55% cars, 40% planes, and the others are boats. How many boats does it make?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "That is the percent, not the number. 100% − 55% − 40% = 5%, and 5% of 600 = 0.05 × 600 = 30."
+            },
+            {
+              "option": "29",
+              "text": "That is 1 too little. 100% − 55% − 40% = 5%, and 5% of 600 = 0.05 × 600 = 30."
+            },
+            {
+              "option": "240",
+              "text": "That is the second group. 100% − 55% − 40% = 5%, and 5% of 600 = 0.05 × 600 = 30."
+            }
+          ],
+          "right": "30. 100% − 55% − 40% = 5%, and 5% of 600 = 0.05 × 600 = 30."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "900 students go to a school. 60% of them take a bus, and 70% of these take Bus 7. How many students take Bus 7?",
+          "answer": "378",
+          "wrong": [
+            {
+              "option": "162",
+              "text": "That is the rest of the first group. 60% of 900 = 0.6 × 900 = 540, and 70% of 540 = 0.7 × 540 = 378."
+            },
+            {
+              "option": "540",
+              "text": "That is the whole first group. 60% of 900 = 0.6 × 900 = 540, and 70% of 540 = 0.7 × 540 = 378."
+            },
+            {
+              "option": "1,170",
+              "text": "Do not add the two percents. 60% of 900 = 0.6 × 900 = 540, and 70% of 540 = 0.7 × 540 = 378."
+            }
+          ],
+          "right": "378. 60% of 900 = 0.6 × 900 = 540, and 70% of 540 = 0.7 × 540 = 378."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei has read 35% of 780 pages. Lea has read 85% of 440 pages. Who has read more, and how many more?",
+          "answer": "Lea, by 101 pages",
+          "wrong": [
+            {
+              "option": "Mei, by 101 pages",
+              "text": "Mei has read only 273 pages. 35% of 780 = 0.35 × 780 = 273, and 85% of 440 = 0.85 × 440 = 374. 374 − 273 = 101."
+            },
+            {
+              "option": "Mei, by 106 pages",
+              "text": "Compare the two parts again. 35% of 780 = 0.35 × 780 = 273, and 85% of 440 = 0.85 × 440 = 374. 374 − 273 = 101."
+            },
+            {
+              "option": "Mei, by 340 pages",
+              "text": "Compare the parts, not the whole numbers. 35% of 780 = 0.35 × 780 = 273, and 85% of 440 = 0.85 × 440 = 374. 374 − 273 = 101."
+            }
+          ],
+          "right": "Lea, by 101 pages. 35% of 780 = 0.35 × 780 = 273, and 85% of 440 = 0.85 × 440 = 374. 374 − 273 = 101."
+        }
+      ]
+    }
+  ]
+}

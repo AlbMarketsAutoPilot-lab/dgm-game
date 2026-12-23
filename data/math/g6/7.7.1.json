@@ -1,0 +1,787 @@
+{
+  "id": "g6-7.7.1",
+  "number": "7.7.1",
+  "name": "Surface area of pyramids",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "One base and its triangles",
+      "text": "A square pyramid has 5 faces: one square and four equal triangles. The base of each triangle is a side of the square. The height of the triangle goes from the tip down the middle of the face. It is not the height of the pyramid inside. Find the square, find one triangle, take it four times, and add. A pyramid with 4 equal triangles has no square at all. For a roof, the square at the bottom does not count. If a pyramid stands on a cube, the faces between them are hidden."
+    },
+    {
+      "heading": "Example",
+      "text": "A square of 100 by 100 units and four triangles of 7,000 square units make 38,000 square units."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the surface area, in square meters?",
+          "answer": "350",
+          "wrong": [
+            {
+              "option": "162.5",
+              "text": "There are four triangles. Square: 10 × 10 = 100. One triangle: 10 × 12.5 ÷ 2 = 62.5, all four: 250. 100 + 250 = 350."
+            },
+            {
+              "option": "225",
+              "text": "There are four triangles, not two. Square: 10 × 10 = 100. One triangle: 10 × 12.5 ÷ 2 = 62.5, all four: 250. 100 + 250 = 350."
+            },
+            {
+              "option": "100",
+              "text": "That is only the square. Square: 10 × 10 = 100. One triangle: 10 × 12.5 ÷ 2 = 62.5, all four: 250. 100 + 250 = 350."
+            }
+          ],
+          "right": "350. Square: 10 × 10 = 100. One triangle: 10 × 12.5 ÷ 2 = 62.5, all four: 250. 100 + 250 = 350.",
+          "pic": {
+            "kind": "solid6",
+            "s": "spyr",
+            "b": 10,
+            "h": 12.5,
+            "k": 0,
+            "L": 0,
+            "lab": {
+              "b": "10 m",
+              "h": "12.5 m"
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the area of the whole net in square meters.",
+          "answer": "614.25",
+          "wrong": [
+            {
+              "option": "432",
+              "text": "The square at the bottom is missing. Square: 13.5 × 13.5 = 182.25. One triangle: 13.5 × 16 ÷ 2 = 108, all four: 432. 182.25 + 432 = 614.25."
+            },
+            {
+              "option": "506.25",
+              "text": "One triangle is missing. Square: 13.5 × 13.5 = 182.25. One triangle: 13.5 × 16 ÷ 2 = 108, all four: 432. 182.25 + 432 = 614.25."
+            },
+            {
+              "option": "182.25",
+              "text": "That is only the square. Square: 13.5 × 13.5 = 182.25. One triangle: 13.5 × 16 ÷ 2 = 108, all four: 432. 182.25 + 432 = 614.25."
+            }
+          ],
+          "right": "614.25. Square: 13.5 × 13.5 = 182.25. One triangle: 13.5 × 16 ÷ 2 = 108, all four: 432. 182.25 + 432 = 614.25.",
+          "pic": {
+            "kind": "afig",
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    13.5,
+                    0
+                  ],
+                  [
+                    13.5,
+                    13.5
+                  ],
+                  [
+                    0,
+                    13.5
+                  ]
+                ],
+                0
+              ],
+              [
+                [
+                  [
+                    0,
+                    13.5
+                  ],
+                  [
+                    13.5,
+                    13.5
+                  ],
+                  [
+                    6.75,
+                    29.5
+                  ]
+                ],
+                1
+              ],
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    13.5,
+                    0
+                  ],
+                  [
+                    6.75,
+                    -16
+                  ]
+                ],
+                1
+              ],
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    13.5
+                  ],
+                  [
+                    -16,
+                    6.75
+                  ]
+                ],
+                1
+              ],
+              [
+                [
+                  [
+                    13.5,
+                    0
+                  ],
+                  [
+                    13.5,
+                    13.5
+                  ],
+                  [
+                    29.5,
+                    6.75
+                  ]
+                ],
+                1
+              ]
+            ],
+            "net": true,
+            "dims": [
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  13.5,
+                  0
+                ],
+                "t": "13.5 m",
+                "at": "n"
+              },
+              {
+                "a": [
+                  6.75,
+                  29.5
+                ],
+                "b": [
+                  6.75,
+                  13.5
+                ],
+                "t": "16 m",
+                "at": "e",
+                "dash": true
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "All 4 triangles are equal. What is the net's area?",
+          "answer": "1,085",
+          "wrong": [
+            {
+              "option": "542.5",
+              "text": "That is only two triangles. One triangle: 25 × 21.7 ÷ 2 = 271.25 square centimeters. All four: 4 × 271.25 = 1,085."
+            },
+            {
+              "option": "1,627.5",
+              "text": "There are only 4 triangles. One triangle: 25 × 21.7 ÷ 2 = 271.25 square centimeters. All four: 4 × 271.25 = 1,085."
+            },
+            {
+              "option": "1,250",
+              "text": "Multiply by the height, not by the side. One triangle: 25 × 21.7 ÷ 2 = 271.25 square centimeters. All four: 4 × 271.25 = 1,085."
+            }
+          ],
+          "right": "1,085. One triangle: 25 × 21.7 ÷ 2 = 271.25 square centimeters. All four: 4 × 271.25 = 1,085.",
+          "pic": {
+            "kind": "afig",
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    25,
+                    0
+                  ],
+                  [
+                    12.5,
+                    21.7
+                  ]
+                ],
+                1
+              ],
+              [
+                [
+                  [
+                    25,
+                    0
+                  ],
+                  [
+                    37.5,
+                    21.7
+                  ],
+                  [
+                    12.5,
+                    21.7
+                  ]
+                ],
+                0
+              ],
+              [
+                [
+                  [
+                    25,
+                    0
+                  ],
+                  [
+                    50,
+                    0
+                  ],
+                  [
+                    37.5,
+                    21.7
+                  ]
+                ],
+                1
+              ],
+              [
+                [
+                  [
+                    12.5,
+                    21.7
+                  ],
+                  [
+                    37.5,
+                    21.7
+                  ],
+                  [
+                    25,
+                    43.4
+                  ]
+                ],
+                1
+              ]
+            ],
+            "net": true,
+            "dims": [
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  25,
+                  0
+                ],
+                "t": "25 cm",
+                "at": "s"
+              },
+              {
+                "a": [
+                  25,
+                  43.4
+                ],
+                "b": [
+                  25,
+                  21.7
+                ],
+                "t": "21.7 cm",
+                "at": "e",
+                "dash": true
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The roof of a tower is a pyramid on a square with sides of 11 meters. Each of its triangles is 17 meters high. Copper for the roof costs $20 per square meter. How much does the copper cost?",
+          "answer": "$7,480",
+          "wrong": [
+            {
+              "option": "$9,900",
+              "text": "The square at the bottom does not count here. Four triangles: 4 × 11 × 17 ÷ 2 = 374. 374 × $20 = $7,480."
+            },
+            {
+              "option": "$14,960",
+              "text": "Take half for the triangles. Four triangles: 4 × 11 × 17 ÷ 2 = 374. 374 × $20 = $7,480."
+            },
+            {
+              "option": "$7,680",
+              "text": "Check the area again. Four triangles: 4 × 11 × 17 ÷ 2 = 374. 374 × $20 = $7,480."
+            }
+          ],
+          "right": "$7,480. Four triangles: 4 × 11 × 17 ÷ 2 = 374. 374 × $20 = $7,480."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Surface: 95 square meters. How high is one triangle?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "Check it with the surface area again. The four triangles have 95 − 25 = 70. One has 70 ÷ 4 = 17.5. Its height is 2 × 17.5 ÷ 5 = 7."
+            },
+            {
+              "option": "6",
+              "text": "Check it with the surface area again. The four triangles have 95 − 25 = 70. One has 70 ÷ 4 = 17.5. Its height is 2 × 17.5 ÷ 5 = 7."
+            },
+            {
+              "option": "9",
+              "text": "Check it with the surface area again. The four triangles have 95 − 25 = 70. One has 70 ÷ 4 = 17.5. Its height is 2 × 17.5 ÷ 5 = 7."
+            }
+          ],
+          "right": "7. The four triangles have 95 − 25 = 70. One has 70 ÷ 4 = 17.5. Its height is 2 × 17.5 ÷ 5 = 7.",
+          "pic": {
+            "kind": "solid6",
+            "s": "spyr",
+            "b": 5,
+            "h": 7,
+            "k": 0,
+            "L": 0,
+            "lab": {
+              "b": "5 m",
+              "h": "?"
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A square pyramid stands on a cube and covers its top exactly. The edges of the cube are 16 centimeters long, and each triangle of the pyramid is 20 centimeters high. What is the surface area of the whole solid, in square centimeters?",
+          "answer": "1,920",
+          "wrong": [
+            {
+              "option": "1,536",
+              "text": "That is only a cube. The cube shows 5 squares: 5 × 16 × 16 = 1,280. The four triangles have 4 × 16 × 20 ÷ 2 = 640. 1,280 + 640 = 1,920."
+            },
+            {
+              "option": "1,280",
+              "text": "The triangles are missing. The cube shows 5 squares: 5 × 16 × 16 = 1,280. The four triangles have 4 × 16 × 20 ÷ 2 = 640. 1,280 + 640 = 1,920."
+            },
+            {
+              "option": "1,664",
+              "text": "The bottom of the cube counts, too. The cube shows 5 squares: 5 × 16 × 16 = 1,280. The four triangles have 4 × 16 × 20 ÷ 2 = 640. 1,280 + 640 = 1,920."
+            }
+          ],
+          "right": "1,920. The cube shows 5 squares: 5 × 16 × 16 = 1,280. The four triangles have 4 × 16 × 20 ÷ 2 = 640. 1,280 + 640 = 1,920."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "One base and its triangles",
+        "text": "A square pyramid has 5 faces: one square and four equal triangles. The base of each triangle is a side of the square. The height of the triangle goes from the tip down the middle of the face. It is not the height of the pyramid inside. Find the square, find one triangle, take it four times, and add. A pyramid with 4 equal triangles has no square at all. For a roof, the square at the bottom does not count. If a pyramid stands on a cube, the faces between them are hidden."
+      },
+      {
+        "heading": "Example",
+        "text": "A square of 100 by 100 units and four triangles of 7,000 square units make 38,000 square units."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "How many square feet is the surface area?",
+            "answer": "442",
+            "wrong": [
+              {
+                "option": "273",
+                "text": "The square at the bottom is missing. Square: 13 × 13 = 169. One triangle: 13 × 10.5 ÷ 2 = 68.25, all four: 273. 169 + 273 = 442."
+              },
+              {
+                "option": "373.75",
+                "text": "One triangle is missing. Square: 13 × 13 = 169. One triangle: 13 × 10.5 ÷ 2 = 68.25, all four: 273. 169 + 273 = 442."
+              },
+              {
+                "option": "237.25",
+                "text": "There are four triangles. Square: 13 × 13 = 169. One triangle: 13 × 10.5 ÷ 2 = 68.25, all four: 273. 169 + 273 = 442."
+              }
+            ],
+            "right": "442. Square: 13 × 13 = 169. One triangle: 13 × 10.5 ÷ 2 = 68.25, all four: 273. 169 + 273 = 442.",
+            "pic": {
+              "kind": "solid6",
+              "s": "spyr",
+              "b": 13,
+              "h": 10.5,
+              "k": 0,
+              "L": 0,
+              "lab": {
+                "b": "13 ft",
+                "h": "10.5 ft"
+              }
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Find the area of the whole net in square feet.",
+            "answer": "1,320",
+            "wrong": [
+              {
+                "option": "9,200",
+                "text": "That is not a surface area: add the faces. Square: 20 × 20 = 400. One triangle: 20 × 23 ÷ 2 = 230, all four: 920. 400 + 920 = 1,320."
+              },
+              {
+                "option": "2,240",
+                "text": "Take half for the triangles. Square: 20 × 20 = 400. One triangle: 20 × 23 ÷ 2 = 230, all four: 920. 400 + 920 = 1,320."
+              },
+              {
+                "option": "1,720",
+                "text": "There is only one square. Square: 20 × 20 = 400. One triangle: 20 × 23 ÷ 2 = 230, all four: 920. 400 + 920 = 1,320."
+              }
+            ],
+            "right": "1,320. Square: 20 × 20 = 400. One triangle: 20 × 23 ÷ 2 = 230, all four: 920. 400 + 920 = 1,320.",
+            "pic": {
+              "kind": "afig",
+              "polys": [
+                [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      20,
+                      0
+                    ],
+                    [
+                      20,
+                      20
+                    ],
+                    [
+                      0,
+                      20
+                    ]
+                  ],
+                  0
+                ],
+                [
+                  [
+                    [
+                      0,
+                      20
+                    ],
+                    [
+                      20,
+                      20
+                    ],
+                    [
+                      10,
+                      43
+                    ]
+                  ],
+                  1
+                ],
+                [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      20,
+                      0
+                    ],
+                    [
+                      10,
+                      -23
+                    ]
+                  ],
+                  1
+                ],
+                [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      20
+                    ],
+                    [
+                      -23,
+                      10
+                    ]
+                  ],
+                  1
+                ],
+                [
+                  [
+                    [
+                      20,
+                      0
+                    ],
+                    [
+                      20,
+                      20
+                    ],
+                    [
+                      43,
+                      10
+                    ]
+                  ],
+                  1
+                ]
+              ],
+              "net": true,
+              "dims": [
+                {
+                  "a": [
+                    0,
+                    0
+                  ],
+                  "b": [
+                    20,
+                    0
+                  ],
+                  "t": "20 ft",
+                  "at": "n"
+                },
+                {
+                  "a": [
+                    10,
+                    43
+                  ],
+                  "b": [
+                    10,
+                    20
+                  ],
+                  "t": "23 ft",
+                  "at": "e",
+                  "dash": true
+                }
+              ]
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "How many square inches are the 4 equal triangles?",
+            "answer": "28",
+            "wrong": [
+              {
+                "option": "7",
+                "text": "That is only one triangle. One triangle: 4 × 3.5 ÷ 2 = 7 square inches. All four: 4 × 7 = 28."
+              },
+              {
+                "option": "42",
+                "text": "There are only 4 triangles. One triangle: 4 × 3.5 ÷ 2 = 7 square inches. All four: 4 × 7 = 28."
+              },
+              {
+                "option": "56",
+                "text": "Take half for the triangles. One triangle: 4 × 3.5 ÷ 2 = 7 square inches. All four: 4 × 7 = 28."
+              }
+            ],
+            "right": "28. One triangle: 4 × 3.5 ÷ 2 = 7 square inches. All four: 4 × 7 = 28.",
+            "pic": {
+              "kind": "afig",
+              "polys": [
+                [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      2,
+                      3.5
+                    ]
+                  ],
+                  1
+                ],
+                [
+                  [
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      6,
+                      3.5
+                    ],
+                    [
+                      2,
+                      3.5
+                    ]
+                  ],
+                  0
+                ],
+                [
+                  [
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      8,
+                      0
+                    ],
+                    [
+                      6,
+                      3.5
+                    ]
+                  ],
+                  1
+                ],
+                [
+                  [
+                    [
+                      2,
+                      3.5
+                    ],
+                    [
+                      6,
+                      3.5
+                    ],
+                    [
+                      4,
+                      7
+                    ]
+                  ],
+                  1
+                ]
+              ],
+              "net": true,
+              "dims": [
+                {
+                  "a": [
+                    0,
+                    0
+                  ],
+                  "b": [
+                    4,
+                    0
+                  ],
+                  "t": "4 in.",
+                  "at": "s"
+                },
+                {
+                  "a": [
+                    4,
+                    7
+                  ],
+                  "b": [
+                    4,
+                    3.5
+                  ],
+                  "t": "3.5 in.",
+                  "at": "e",
+                  "dash": true
+                }
+              ]
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The roof of a tower is a pyramid on a square with sides of 8 feet. Each of its triangles is 9 feet high. Copper for the roof costs $35 per square foot. How much does the copper cost?",
+            "answer": "$5,040",
+            "wrong": [
+              {
+                "option": "$4,690",
+                "text": "Check the area again. Four triangles: 4 × 8 × 9 ÷ 2 = 144. 144 × $35 = $5,040."
+              },
+              {
+                "option": "$144",
+                "text": "That is the area. Multiply it by the price. Four triangles: 4 × 8 × 9 ÷ 2 = 144. 144 × $35 = $5,040."
+              },
+              {
+                "option": "$2,240",
+                "text": "That is the price for the square at the bottom. Four triangles: 4 × 8 × 9 ÷ 2 = 144. 144 × $35 = $5,040."
+              }
+            ],
+            "right": "$5,040. Four triangles: 4 × 8 × 9 ÷ 2 = 144. 144 × $35 = $5,040."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Surface: 152 square inches. How high is one triangle?",
+            "answer": "5.5",
+            "wrong": [
+              {
+                "option": "4.5",
+                "text": "Check it with the surface area again. The four triangles have 152 − 64 = 88. One has 88 ÷ 4 = 22. Its height is 2 × 22 ÷ 8 = 5.5."
+              },
+              {
+                "option": "2.75",
+                "text": "Take half for each triangle. The four triangles have 152 − 64 = 88. One has 88 ÷ 4 = 22. Its height is 2 × 22 ÷ 8 = 5.5."
+              },
+              {
+                "option": "3.5",
+                "text": "Check it with the surface area again. The four triangles have 152 − 64 = 88. One has 88 ÷ 4 = 22. Its height is 2 × 22 ÷ 8 = 5.5."
+              }
+            ],
+            "right": "5.5. The four triangles have 152 − 64 = 88. One has 88 ÷ 4 = 22. Its height is 2 × 22 ÷ 8 = 5.5.",
+            "pic": {
+              "kind": "solid6",
+              "s": "spyr",
+              "b": 8,
+              "h": 5.5,
+              "k": 0,
+              "L": 0,
+              "lab": {
+                "b": "8 in.",
+                "h": "?"
+              }
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A monument is a cube with a pyramid on top. The cube has edges of 13 inches. The pyramid covers the top of the cube, and its triangles are 12 inches high. How many square inches is the whole surface, with the bottom?",
+            "answer": "1,157",
+            "wrong": [
+              {
+                "option": "1,495",
+                "text": "The top of the cube and the base of the pyramid are inside. The cube shows 5 squares: 5 × 13 × 13 = 845. The four triangles have 4 × 13 × 12 ÷ 2 = 312. 845 + 312 = 1,157."
+              },
+              {
+                "option": "1,469",
+                "text": "Take half for the triangles. The cube shows 5 squares: 5 × 13 × 13 = 845. The four triangles have 4 × 13 × 12 ÷ 2 = 312. 845 + 312 = 1,157."
+              },
+              {
+                "option": "1,326",
+                "text": "The top of the cube is covered. The cube shows 5 squares: 5 × 13 × 13 = 845. The four triangles have 4 × 13 × 12 ÷ 2 = 312. 845 + 312 = 1,157."
+              }
+            ],
+            "right": "1,157. The cube shows 5 squares: 5 × 13 × 13 = 845. The four triangles have 4 × 13 × 12 ÷ 2 = 312. 845 + 312 = 1,157."
+          }
+        ]
+      }
+    ]
+  }
+}

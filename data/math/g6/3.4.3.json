@@ -1,0 +1,151 @@
+{
+  "id": "g6-3.4.3",
+  "number": "3.4.3",
+  "name": "Identify terms and coefficients",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The parts of an expression",
+      "text": "Terms are the parts of an expression that are added or subtracted. A term can be a number, a letter, or a product of them. Parentheses with a factor in front are one term. The number in front of a letter is its coefficient. If no number is there, the coefficient is 1. If the letter is divided by a number, the coefficient is a fraction: z/100 is a hundredth of z. A term without a letter is a constant, because it never changes. The last step that you would work out gives the whole expression its name: a sum, a difference, a product or a quotient."
+    },
+    {
+      "heading": "Example",
+      "text": "100z + w + 200 has 3 terms; the coefficients are 100 and 1."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "By what number is q multiplied in 30 + 17q + 2p?",
+          "answer": "17",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "That is the coefficient of p. The term with q is 17q."
+            },
+            {
+              "option": "16",
+              "text": "That is 1 too little. The term with q is 17q."
+            },
+            {
+              "option": "15",
+              "text": "That is 2 too little. The term with q is 17q."
+            }
+          ],
+          "right": "17. The term with q is 17q.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which part of 6 + 13a + 9b always stays the same, whatever the letters stand for?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "9 is a coefficient; the term is 9b. A constant is a term without a letter."
+            },
+            {
+              "option": "13",
+              "text": "13 is a coefficient; the term is 13a. A constant is a term without a letter."
+            },
+            {
+              "option": "13a",
+              "text": "It changes with a. A constant is a term without a letter."
+            }
+          ],
+          "right": "6. A constant is a term without a letter."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Count the terms of 13m² + 17m + 7n + 5. How many are there?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "That counts the plus signs, not the terms. The terms are 13m², 17m, 7n and 5."
+            },
+            {
+              "option": "7",
+              "text": "That counts every number and every letter. The terms are 13m², 17m, 7n and 5."
+            },
+            {
+              "option": "5",
+              "text": "A product such as a number times a letter is one term. The terms are 13m², 17m, 7n and 5."
+            }
+          ],
+          "right": "4. The terms are 13m², 17m, 7n and 5.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "By what number is c multiplied in 5d + 5c/6 + 15?",
+          "answer": "5/6",
+          "wrong": [
+            {
+              "option": "1 1/5",
+              "text": "That fraction is turned upside down. 5c/6 is the same as 5/6 × c."
+            },
+            {
+              "option": "5",
+              "text": "That is the coefficient of d. 5c/6 is the same as 5/6 × c."
+            },
+            {
+              "option": "15",
+              "text": "15 is the constant. 5c/6 is the same as 5/6 × c."
+            }
+          ],
+          "right": "5/6. 5c/6 is the same as 5/6 × c."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "\"A product of 4 and a difference\": which expression is this?",
+          "answer": "4(y − 8)",
+          "wrong": [
+            {
+              "option": "4y + 8",
+              "text": "This is a sum of a product and a constant. The last step gives the name: a sum, a difference, a product or a quotient."
+            },
+            {
+              "option": "(y + 8) ÷ 4",
+              "text": "This is a quotient with a sum in it. The last step gives the name: a sum, a difference, a product or a quotient."
+            },
+            {
+              "option": "y ÷ 4 − 8",
+              "text": "This is a difference that starts with a quotient. The last step gives the name: a sum, a difference, a product or a quotient."
+            }
+          ],
+          "right": "4(y − 8). The last step gives the name: a sum, a difference, a product or a quotient."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The coefficient of x is 15, the constant is 7, and there are 3 terms. Which expression is it?",
+          "answer": "7 + 12y + 15x",
+          "wrong": [
+            {
+              "option": "7x + 12y + 15",
+              "text": "Its constant is 15, and the coefficient of x is 7. Its terms are 15x, 12y and 7."
+            },
+            {
+              "option": "15x + 7",
+              "text": "It has only two terms. Its terms are 15x, 12y and 7."
+            },
+            {
+              "option": "15(x + 7) + 12y",
+              "text": "It has only two terms: the parentheses belong to one term. Its terms are 15x, 12y and 7."
+            }
+          ],
+          "right": "7 + 12y + 15x. Its terms are 15x, 12y and 7."
+        }
+      ]
+    }
+  ]
+}

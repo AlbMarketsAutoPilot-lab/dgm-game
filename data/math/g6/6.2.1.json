@@ -1,0 +1,149 @@
+{
+  "id": "g6-6.2.1",
+  "number": "6.2.1",
+  "name": "Convert between percents, fractions, and decimals",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Three names for one number",
+      "text": "A percent, a fraction and a decimal can name the same number. From percent to decimal, divide by 100: the point moves two places to the left. From decimal to percent, multiply by 100. From percent to fraction, write the number over 100 and simplify. From fraction to percent, divide the numerator by the denominator, or make the denominator 100. If the division never ends, take the fraction of 100 and keep the rest as a fraction. To compare, write all the numbers as percents."
+    },
+    {
+      "heading": "Example",
+      "text": "0.1% = 0.001 = 1/1,000."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which decimal is equal to 97.1%?",
+          "answer": "0.971",
+          "wrong": [
+            {
+              "option": "0.0971",
+              "text": "The point moves two places, not three. Percent means out of 100: 97.1 ÷ 100 = 0.971."
+            },
+            {
+              "option": "971",
+              "text": "Divide by 100; do not multiply. Percent means out of 100: 97.1 ÷ 100 = 0.971."
+            },
+            {
+              "option": "97.1",
+              "text": "That only leaves out the percent sign. Percent means out of 100: 97.1 ÷ 100 = 0.971."
+            }
+          ],
+          "right": "0.971. Percent means out of 100: 97.1 ÷ 100 = 0.971."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Write 28% as a fraction in simplest form.",
+          "answer": "7/25",
+          "wrong": [
+            {
+              "option": "7/20",
+              "text": "Divide both numbers by the same number. 28% = 28/100. Divide both numbers by 4: 28/100 = 7/25."
+            },
+            {
+              "option": "18/25",
+              "text": "That is the rest, 72%. 28% = 28/100. Divide both numbers by 4: 28/100 = 7/25."
+            },
+            {
+              "option": "1/28",
+              "text": "Percent means out of 100. 28% = 28/100. Divide both numbers by 4: 28/100 = 7/25."
+            }
+          ],
+          "right": "7/25. 28% = 28/100. Divide both numbers by 4: 28/100 = 7/25."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What percent is equal to 103/200?",
+          "answer": "51.5%",
+          "wrong": [
+            {
+              "option": "0.515%",
+              "text": "That is the decimal with a percent sign. 103 ÷ 200 = 0.515, and 0.515 × 100% = 51.5%."
+            },
+            {
+              "option": "48.5%",
+              "text": "That is the rest up to 1 whole. 103 ÷ 200 = 0.515, and 0.515 × 100% = 51.5%."
+            },
+            {
+              "option": "5.15%",
+              "text": "Multiply the decimal by 100, not by 10. 103 ÷ 200 = 0.515, and 0.515 × 100% = 51.5%."
+            }
+          ],
+          "right": "51.5%. 103 ÷ 200 = 0.515, and 0.515 × 100% = 51.5%."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which one is equal to 0.165?",
+          "answer": "16.5%",
+          "wrong": [
+            {
+              "option": "1.65%",
+              "text": "That is 10 times too little. 0.165 = 165/1,000 = 33/200 = 16.5%."
+            },
+            {
+              "option": "1 13/20",
+              "text": "That is 10 times too much. 0.165 = 165/1,000 = 33/200 = 16.5%."
+            },
+            {
+              "option": "0.165%",
+              "text": "The percent sign makes it 100 times smaller. 0.165 = 165/1,000 = 33/200 = 16.5%."
+            }
+          ],
+          "right": "16.5%. 0.165 = 165/1,000 = 33/200 = 16.5%."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Write 93 1/3% as a fraction in simplest form.",
+          "answer": "14/15",
+          "wrong": [
+            {
+              "option": "93/100",
+              "text": "That is only 93%; the 1/3% is left out. 93 1/3% is 280/3 out of 100, and 280/3 ÷ 100 = 280/300 = 14/15."
+            },
+            {
+              "option": "7/8",
+              "text": "Check it: divide the numerator by the denominator. 93 1/3% is 280/3 out of 100, and 280/3 ÷ 100 = 280/300 = 14/15."
+            },
+            {
+              "option": "13/15",
+              "text": "That is 1/15 too little. 93 1/3% is 280/3 out of 100, and 280/3 ÷ 100 = 280/300 = 14/15."
+            }
+          ],
+          "right": "14/15. 93 1/3% is 280/3 out of 100, and 280/3 ÷ 100 = 280/300 = 14/15."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Order from least to greatest: 0.6, 54.9%, 23/40. Which order is right?",
+          "answer": "54.9%, 23/40, 0.6",
+          "wrong": [
+            {
+              "option": "54.9%, 0.6, 23/40",
+              "text": "The last two have changed places. As percents: 23/40 = 57.5% and 0.6 = 60%. So the order is 54.9%, 57.5%, 60%."
+            },
+            {
+              "option": "23/40, 0.6, 54.9%",
+              "text": "The least one must stand first. As percents: 23/40 = 57.5% and 0.6 = 60%. So the order is 54.9%, 57.5%, 60%."
+            },
+            {
+              "option": "23/40, 54.9%, 0.6",
+              "text": "The first two have changed places. As percents: 23/40 = 57.5% and 0.6 = 60%. So the order is 54.9%, 57.5%, 60%."
+            }
+          ],
+          "right": "54.9%, 23/40, 0.6. As percents: 23/40 = 57.5% and 0.6 = 60%. So the order is 54.9%, 57.5%, 60%."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "id": "g6-3.5.1",
+  "number": "3.5.1",
+  "name": "Evaluate variable expressions",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Put the numbers in",
+      "text": "To evaluate an expression, replace each letter with its number. Write the sign × again where it was left out: 100n with n = 2 is 100 times 2, not 1,002. If a letter is there several times, put the number in every time. Then use the order of operations: parentheses, powers, multiplying and dividing, adding and subtracting. An exponent belongs only to the letter right before it. So for 100n², first square n, and then multiply by 100. To compare expressions, work out each one with the same number. A power can be small for small numbers and still grow faster than all the others."
+    },
+    {
+      "heading": "Example",
+      "text": "For z = 3, 100z² is 900, not 90,000."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the value of 203 − 4n for n = 25.",
+          "answer": "103",
+          "wrong": [
+            {
+              "option": "303",
+              "text": "Subtract in the last step, do not add. Put the numbers in: 203 − 4 × 25. First 4 × 25 = 100, then 203 − 100 = 103."
+            },
+            {
+              "option": "174",
+              "text": "Multiply 4 and 25, do not add them. Put the numbers in: 203 − 4 × 25. First 4 × 25 = 100, then 203 − 100 = 103."
+            },
+            {
+              "option": "4,975",
+              "text": "Do not add or subtract before you multiply or divide. Put the numbers in: 203 − 4 × 25. First 4 × 25 = 100, then 203 − 100 = 103."
+            }
+          ],
+          "right": "103. Put the numbers in: 203 − 4 × 25. First 4 × 25 = 100, then 203 − 100 = 103.",
+          "shuffle": true
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the value of 4x + y ÷ 2 for x = 8 and y = 52.",
+          "answer": "58",
+          "wrong": [
+            {
+              "option": "26",
+              "text": "That is not the end: one more step is missing. Put the numbers in: 4 × 8 + 52 ÷ 2. First 4 × 8 = 32, then 52 ÷ 2 = 26, then 32 + 26 = 58."
+            },
+            {
+              "option": "38",
+              "text": "Multiply 4 and 8, do not add them. Put the numbers in: 4 × 8 + 52 ÷ 2. First 4 × 8 = 32, then 52 ÷ 2 = 26, then 32 + 26 = 58."
+            },
+            {
+              "option": "120",
+              "text": "Do not add or subtract before you multiply or divide. Put the numbers in: 4 × 8 + 52 ÷ 2. First 4 × 8 = 32, then 52 ÷ 2 = 26, then 32 + 26 = 58."
+            }
+          ],
+          "right": "58. Put the numbers in: 4 × 8 + 52 ÷ 2. First 4 × 8 = 32, then 52 ÷ 2 = 26, then 32 + 26 = 58.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Evaluate 6p³ + 13 when p = 5.",
+          "answer": "763",
+          "wrong": [
+            {
+              "option": "737",
+              "text": "Add in the last step, do not subtract. Put the numbers in: 6 × 5³ + 13. First 5³ = 125, then 6 × 125 = 750, then 750 + 13 = 763."
+            },
+            {
+              "option": "103",
+              "text": "An exponent counts equal factors; it is not a factor itself. Put the numbers in: 6 × 5³ + 13. First 5³ = 125, then 6 × 125 = 750, then 750 + 13 = 763."
+            },
+            {
+              "option": "27,013",
+              "text": "The exponent belongs only to the number right before it. Put the numbers in: 6 × 5³ + 13. First 5³ = 125, then 6 × 125 = 750, then 750 + 13 = 763."
+            }
+          ],
+          "right": "763. Put the numbers in: 6 × 5³ + 13. First 5³ = 125, then 6 × 125 = 750, then 750 + 13 = 763.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the value of (c + d)² ÷ 3 for c = 9 and d = 3.",
+          "answer": "48",
+          "wrong": [
+            {
+              "option": "432",
+              "text": "Divide in the last step, do not multiply. Put the numbers in: (9 + 3)² ÷ 3. First 9 + 3 = 12, then 12² = 144, then 144 ÷ 3 = 48."
+            },
+            {
+              "option": "144",
+              "text": "That is not the end: one more step is missing. Put the numbers in: (9 + 3)² ÷ 3. First 9 + 3 = 12, then 12² = 144, then 144 ÷ 3 = 48."
+            },
+            {
+              "option": "49",
+              "text": "That is 1 too much. Put the numbers in: (9 + 3)² ÷ 3. First 9 + 3 = 12, then 12² = 144, then 144 ÷ 3 = 48."
+            }
+          ],
+          "right": "48. Put the numbers in: (9 + 3)² ÷ 3. First 9 + 3 = 12, then 12² = 144, then 144 ÷ 3 = 48.",
+          "shuffle": true
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Put y = 7 into all four. Which value is the least?",
+          "answer": "6(y + 2)",
+          "wrong": [
+            {
+              "option": "y³ − 14",
+              "text": "For y = 7 it is 7³ − 14 = 329. For y = 7 it is 6 × (7 + 2) = 54."
+            },
+            {
+              "option": "107 − 2y",
+              "text": "For y = 7 it is 107 − 2 × 7 = 93. For y = 7 it is 6 × (7 + 2) = 54."
+            },
+            {
+              "option": "9y + 4",
+              "text": "For y = 7 it is 9 × 7 + 4 = 67. For y = 7 it is 6 × (7 + 2) = 54."
+            }
+          ],
+          "right": "6(y + 2). For y = 7 it is 6 × (7 + 2) = 54."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Find the value of [4(s + t) − t²] ÷ 5 for s = 10 and t = 5.",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "That is 1 too little. Put the numbers in: [4 × (10 + 5) − 5²] ÷ 5. First 10 + 5 = 15, then 5² = 25, then 4 × 15 = 60, then 60 − 25 = 35, then 35 ÷ 5 = 7."
+            },
+            {
+              "option": "5",
+              "text": "That is 2 too little. Put the numbers in: [4 × (10 + 5) − 5²] ÷ 5. First 10 + 5 = 15, then 5² = 25, then 4 × 15 = 60, then 60 − 25 = 35, then 35 ÷ 5 = 7."
+            },
+            {
+              "option": "175",
+              "text": "Divide in the last step, do not multiply. Put the numbers in: [4 × (10 + 5) − 5²] ÷ 5. First 10 + 5 = 15, then 5² = 25, then 4 × 15 = 60, then 60 − 25 = 35, then 35 ÷ 5 = 7."
+            }
+          ],
+          "right": "7. Put the numbers in: [4 × (10 + 5) − 5²] ÷ 5. First 10 + 5 = 15, then 5² = 25, then 4 × 15 = 60, then 60 − 25 = 35, then 35 ÷ 5 = 7.",
+          "shuffle": true
+        }
+      ]
+    }
+  ]
+}
