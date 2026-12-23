@@ -1,0 +1,293 @@
+{
+  "id": "g6-7.8.2",
+  "number": "7.8.2",
+  "name": "Volume of cubes and rectangular prisms: word problems",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Which volume is it?",
+      "text": "Tanks, pits, slabs, and cartons are often rectangular prisms. Their volume is length times width times height. Read which numbers belong to the outside and which to the inside: walls take space on both sides, the bottom only once. If a tank is filled to a part of its height, take this part of the volume. If you know the volume and the bottom, divide to find the depth. For packing, count how many pieces fit along each edge. For truckloads, round up. Keep fractions exact."
+    },
+    {
+      "heading": "Example",
+      "text": "A pit of 100 by 20 by 1/2 units has a volume of 1,000 cubic units."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Inside, a water tank is 2 1/2 meters long, 2 meters wide, and 3 1/2 meters high. It is 1/2 full. How many cubic meters of water are in it?",
+          "answer": "8 3/4",
+          "wrong": [
+            {
+              "option": "2 1/2",
+              "text": "The height is missing. The full volume is 2 1/2 × 2 × 3 1/2 = 17 1/2. 1/2 × 17 1/2 = 8 3/4."
+            },
+            {
+              "option": "4 3/8",
+              "text": "That is only half as much. The full volume is 2 1/2 × 2 × 3 1/2 = 17 1/2. 1/2 × 17 1/2 = 8 3/4."
+            },
+            {
+              "option": "17 1/2",
+              "text": "That is twice as much. The full volume is 2 1/2 × 2 × 3 1/2 = 17 1/2. 1/2 × 17 1/2 = 8 3/4."
+            }
+          ],
+          "right": "8 3/4. The full volume is 2 1/2 × 2 × 3 1/2 = 17 1/2. 1/2 × 17 1/2 = 8 3/4."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A slab of wood is 5 meters long, 6 1/2 meters wide, and 1 1/2 meters thick. One cubic meter costs $114. How much does the slab cost?",
+          "answer": "$5,557.50",
+          "wrong": [
+            {
+              "option": "$3,705",
+              "text": "The thickness is missing. The volume is 5 × 6 1/2 × 1 1/2 = 48 3/4. 48 3/4 × $114 = $5,557.50."
+            },
+            {
+              "option": "$5,671.50",
+              "text": "That is one cubic meter too many. The volume is 5 × 6 1/2 × 1 1/2 = 48 3/4. 48 3/4 × $114 = $5,557.50."
+            },
+            {
+              "option": "$5,614.50",
+              "text": "Check the volume again. The volume is 5 × 6 1/2 × 1 1/2 = 48 3/4. 48 3/4 × $114 = $5,557.50."
+            }
+          ],
+          "right": "$5,557.50. The volume is 5 × 6 1/2 × 1 1/2 = 48 3/4. 48 3/4 × $114 = $5,557.50."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many small boxes of 2 1/2 by 1 1/2 by 1/2 centimeters fill a carton of 17 1/2 by 6 by 4 centimeters without any gaps?",
+          "answer": "224",
+          "wrong": [
+            {
+              "option": "32",
+              "text": "Multiply all three numbers. Along the edges: 17 1/2 ÷ 2 1/2 = 7, 6 ÷ 1 1/2 = 4, and 4 ÷ 1/2 = 8. 7 × 4 × 8 = 224."
+            },
+            {
+              "option": "19",
+              "text": "Multiply the numbers along the edges, do not add them. Along the edges: 17 1/2 ÷ 2 1/2 = 7, 6 ÷ 1 1/2 = 4, and 4 ÷ 1/2 = 8. 7 × 4 × 8 = 224."
+            },
+            {
+              "option": "28",
+              "text": "That is only one layer. Along the edges: 17 1/2 ÷ 2 1/2 = 7, 6 ÷ 1 1/2 = 4, and 4 ÷ 1/2 = 8. 7 × 4 × 8 = 224."
+            }
+          ],
+          "right": "224. Along the edges: 17 1/2 ÷ 2 1/2 = 7, 6 ÷ 1 1/2 = 4, and 4 ÷ 1/2 = 8. 7 × 4 × 8 = 224."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The bottom of an empty aquarium is 15 1/4 by 6 centimeters. Lea fills in 686 1/4 cubic centimeters of water. How high does the water stand, in centimeters?",
+          "answer": "7 1/2",
+          "wrong": [
+            {
+              "option": "3 3/4",
+              "text": "That is only half as deep. The bottom has 15 1/4 × 6 = 91 1/2. 686 1/4 ÷ 91 1/2 = 7 1/2."
+            },
+            {
+              "option": "6 1/2",
+              "text": "Check it with the volume again. The bottom has 15 1/4 × 6 = 91 1/2. 686 1/4 ÷ 91 1/2 = 7 1/2."
+            },
+            {
+              "option": "8 1/2",
+              "text": "Check it with the volume again. The bottom has 15 1/4 × 6 = 91 1/2. 686 1/4 ÷ 91 1/2 = 7 1/2."
+            }
+          ],
+          "right": "7 1/2. The bottom has 15 1/4 × 6 = 91 1/2. 686 1/4 ÷ 91 1/2 = 7 1/2."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A pit is 14 1/2 meters long, 10 meters wide, and 2 1/4 meters deep. A truck carries 15 cubic meters of earth at a time. How many trips are needed to take all the earth away?",
+          "answer": "22",
+          "wrong": [
+            {
+              "option": "19",
+              "text": "The fractions count too. The volume is 14 1/2 × 10 × 2 1/4 = 326 1/4. 21 × 15 = 315 is too little, and 22 × 15 = 330 is enough."
+            },
+            {
+              "option": "21",
+              "text": "21 are too few: some earth is left. The volume is 14 1/2 × 10 × 2 1/4 = 326 1/4. 21 × 15 = 315 is too little, and 22 × 15 = 330 is enough."
+            },
+            {
+              "option": "20",
+              "text": "20 are too few: some earth is left. The volume is 14 1/2 × 10 × 2 1/4 = 326 1/4. 21 × 15 = 315 is too little, and 22 × 15 = 330 is enough."
+            }
+          ],
+          "right": "22. The volume is 14 1/2 × 10 × 2 1/4 = 326 1/4. 21 × 15 = 315 is too little, and 22 × 15 = 330 is enough."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A wooden box has no lid. Outside it is 12 centimeters long, 9 centimeters wide, and 12 centimeters high. The bottom and the sides are 1/2 centimeter thick. How many cubic centimeters of sand fit in it?",
+          "answer": "1,012",
+          "wrong": [
+            {
+              "option": "284",
+              "text": "That is the volume of the walls and the bottom. Inside it is 12 − 2 × 1/2 = 11 long, 9 − 2 × 1/2 = 8 wide, and 12 − 1/2 = 11 1/2 high. 11 × 8 × 11 1/2 = 1,012."
+            },
+            {
+              "option": "968",
+              "text": "There is no lid, so subtract only the bottom from the height. Inside it is 12 − 2 × 1/2 = 11 long, 9 − 2 × 1/2 = 8 wide, and 12 − 1/2 = 11 1/2 high. 11 × 8 × 11 1/2 = 1,012."
+            },
+            {
+              "option": "1,296",
+              "text": "That is the box with its walls. Inside it is 12 − 2 × 1/2 = 11 long, 9 − 2 × 1/2 = 8 wide, and 12 − 1/2 = 11 1/2 high. 11 × 8 × 11 1/2 = 1,012."
+            }
+          ],
+          "right": "1,012. Inside it is 12 − 2 × 1/2 = 11 long, 9 − 2 × 1/2 = 8 wide, and 12 − 1/2 = 11 1/2 high. 11 × 8 × 11 1/2 = 1,012."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Which volume is it?",
+        "text": "Tanks, pits, slabs, and cartons are often rectangular prisms. Their volume is length times width times height. Read which numbers belong to the outside and which to the inside: walls take space on both sides, the bottom only once. If a tank is filled to a part of its height, take this part of the volume. If you know the volume and the bottom, divide to find the depth. For packing, count how many pieces fit along each edge. For truckloads, round up. Keep fractions exact."
+      },
+      {
+        "heading": "Example",
+        "text": "A pit of 100 by 20 by 1/2 units has a volume of 1,000 cubic units."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A sandbox is 6 1/2 by 2 feet, and 2 3/4 feet deep. It is filled to 2/3 of its depth. How many cubic feet of sand are in it?",
+            "answer": "23 5/6",
+            "wrong": [
+              {
+                "option": "11 11/12",
+                "text": "That is only half as much. The full volume is 6 1/2 × 2 × 2 3/4 = 35 3/4. 2/3 × 35 3/4 = 23 5/6."
+              },
+              {
+                "option": "8 2/3",
+                "text": "The height is missing. The full volume is 6 1/2 × 2 × 2 3/4 = 35 3/4. 2/3 × 35 3/4 = 23 5/6."
+              },
+              {
+                "option": "13",
+                "text": "That is the area of the bottom. The full volume is 6 1/2 × 2 × 2 3/4 = 35 3/4. 2/3 × 35 3/4 = 23 5/6."
+              }
+            ],
+            "right": "23 5/6. The full volume is 6 1/2 × 2 × 2 3/4 = 35 3/4. 2/3 × 35 3/4 = 23 5/6."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "One cubic foot of stone costs $153. What is the price of a block of 4 by 3 1/2 by 1/4 feet?",
+            "answer": "$535.50",
+            "wrong": [
+              {
+                "option": "$688.50",
+                "text": "That is one cubic foot too many. The volume is 4 × 3 1/2 × 1/4 = 3 1/2. 3 1/2 × $153 = $535.50."
+              },
+              {
+                "option": "$1,185.75",
+                "text": "Multiply the edges, do not add them. The volume is 4 × 3 1/2 × 1/4 = 3 1/2. 3 1/2 × $153 = $535.50."
+              },
+              {
+                "option": "$1,071",
+                "text": "Multiply the three edges only once. The volume is 4 × 3 1/2 × 1/4 = 3 1/2. 3 1/2 × $153 = $535.50."
+              }
+            ],
+            "right": "$535.50. The volume is 4 × 3 1/2 × 1/4 = 3 1/2. 3 1/2 × $153 = $535.50."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "How many bars of soap of 3 1/4 by 1 by 3/4 inches fill a carton of 16 1/4 by 6 by 5 1/4 inches without any gaps?",
+            "answer": "210",
+            "wrong": [
+              {
+                "option": "42",
+                "text": "Multiply all three numbers. Along the edges: 16 1/4 ÷ 3 1/4 = 5, 6 ÷ 1 = 6, and 5 1/4 ÷ 3/4 = 7. 5 × 6 × 7 = 210."
+              },
+              {
+                "option": "30",
+                "text": "That is only one layer. Along the edges: 16 1/4 ÷ 3 1/4 = 5, 6 ÷ 1 = 6, and 5 1/4 ÷ 3/4 = 7. 5 × 6 × 7 = 210."
+              },
+              {
+                "option": "512",
+                "text": "Divide by the volume of one of them. Along the edges: 16 1/4 ÷ 3 1/4 = 5, 6 ÷ 1 = 6, and 5 1/4 ÷ 3/4 = 7. 5 × 6 × 7 = 210."
+              }
+            ],
+            "right": "210. Along the edges: 16 1/4 ÷ 3 1/4 = 5, 6 ÷ 1 = 6, and 5 1/4 ÷ 3/4 = 7. 5 × 6 × 7 = 210."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The bottom of an empty aquarium is 11 1/2 by 5 inches. Lea fills in 301 7/8 cubic inches of water. How high does the water stand, in inches?",
+            "answer": "5 1/4",
+            "wrong": [
+              {
+                "option": "2 5/8",
+                "text": "That is only half as deep. The bottom has 11 1/2 × 5 = 57 1/2. 301 7/8 ÷ 57 1/2 = 5 1/4."
+              },
+              {
+                "option": "10 1/2",
+                "text": "That is twice as deep. The bottom has 11 1/2 × 5 = 57 1/2. 301 7/8 ÷ 57 1/2 = 5 1/4."
+              },
+              {
+                "option": "57 1/2",
+                "text": "That is the area of the bottom. The bottom has 11 1/2 × 5 = 57 1/2. 301 7/8 ÷ 57 1/2 = 5 1/4."
+              }
+            ],
+            "right": "5 1/4. The bottom has 11 1/2 × 5 = 57 1/2. 301 7/8 ÷ 57 1/2 = 5 1/4."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Workers dig out a cellar of 15 1/2 by 4 1/2 feet, 1 1/2 feet deep. One truck holds 6 cubic feet of earth. How many truckloads is that?",
+            "answer": "18",
+            "wrong": [
+              {
+                "option": "20",
+                "text": "18 are enough already. The volume is 15 1/2 × 4 1/2 × 1 1/2 = 104 5/8. 17 × 6 = 102 is too little, and 18 × 6 = 108 is enough."
+              },
+              {
+                "option": "36",
+                "text": "Divide the volume by one truckload. The volume is 15 1/2 × 4 1/2 × 1 1/2 = 104 5/8. 17 × 6 = 102 is too little, and 18 × 6 = 108 is enough."
+              },
+              {
+                "option": "19",
+                "text": "18 are enough already. The volume is 15 1/2 × 4 1/2 × 1 1/2 = 104 5/8. 17 × 6 = 102 is too little, and 18 × 6 = 108 is enough."
+              }
+            ],
+            "right": "18. The volume is 15 1/2 × 4 1/2 × 1 1/2 = 104 5/8. 17 × 6 = 102 is too little, and 18 × 6 = 108 is enough."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A concrete flower box is open at the top. Its walls and its bottom are 1/2 inch thick. Outside it is 23 by 9 inches, and 11 inches high. How many cubic inches of soil fill it?",
+            "answer": "1,848",
+            "wrong": [
+              {
+                "option": "1,760",
+                "text": "There is no lid, so subtract only the bottom from the height. Inside it is 23 − 2 × 1/2 = 22 long, 9 − 2 × 1/2 = 8 wide, and 11 − 1/2 = 10 1/2 high. 22 × 8 × 10 1/2 = 1,848."
+              },
+              {
+                "option": "429",
+                "text": "That is the volume of the walls and the bottom. Inside it is 23 − 2 × 1/2 = 22 long, 9 − 2 × 1/2 = 8 wide, and 11 − 1/2 = 10 1/2 high. 22 × 8 × 10 1/2 = 1,848."
+              },
+              {
+                "option": "176",
+                "text": "That is the area of the bottom inside. Inside it is 23 − 2 × 1/2 = 22 long, 9 − 2 × 1/2 = 8 wide, and 11 − 1/2 = 10 1/2 high. 22 × 8 × 10 1/2 = 1,848."
+              }
+            ],
+            "right": "1,848. Inside it is 23 − 2 × 1/2 = 22 long, 9 − 2 × 1/2 = 8 wide, and 11 − 1/2 = 10 1/2 high. 22 × 8 × 10 1/2 = 1,848."
+          }
+        ]
+      }
+    ]
+  }
+}

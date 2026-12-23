@@ -1,0 +1,679 @@
+{
+  "id": "g6-7.6.1",
+  "number": "7.6.1",
+  "name": "Surface area of cubes and rectangular prisms",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Wrap the box",
+      "text": "The surface area is the area of all faces together, as if you wrap the box in paper. A box has 6 faces in 3 pairs: top and bottom, front and back, left and right. Find one face of each pair, add them, and double the sum. In a cube all 6 faces are equal squares. A box without a top has only 5 faces. Faces that are glued together are inside and do not count. To find a missing edge, subtract the faces you know. Surface area is measured in square units, not in cubic units."
+    },
+    {
+      "heading": "Example",
+      "text": "A cube with edges of 100 units has 6 faces of 10,000 square units: 60,000 square units."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many square meters is the surface area?",
+          "answer": "705",
+          "wrong": [
+            {
+              "option": "352.5",
+              "text": "Each face comes twice. 15 × 6 = 90, 15 × 12.5 = 187.5, and 6 × 12.5 = 75. Each face comes twice: 2 × (90 + 187.5 + 75) = 705."
+            },
+            {
+              "option": "540",
+              "text": "The faces are not all equal. 15 × 6 = 90, 15 × 12.5 = 187.5, and 6 × 12.5 = 75. Each face comes twice: 2 × (90 + 187.5 + 75) = 705."
+            },
+            {
+              "option": "525",
+              "text": "The top and the bottom are missing. 15 × 6 = 90, 15 × 12.5 = 187.5, and 6 × 12.5 = 75. Each face comes twice: 2 × (90 + 187.5 + 75) = 705."
+            }
+          ],
+          "right": "705. 15 × 6 = 90, 15 × 12.5 = 187.5, and 6 × 12.5 = 75. Each face comes twice: 2 × (90 + 187.5 + 75) = 705.",
+          "pic": {
+            "kind": "prism",
+            "cols": [
+              [
+                15,
+                12.5
+              ]
+            ],
+            "w": 6,
+            "u": "m"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "All faces of a cube together have an area of 253.5 square meters. How many meters long is an edge?",
+          "answer": "6.5",
+          "wrong": [
+            {
+              "option": "5.5",
+              "text": "Check: 6 times the area of one face must give the surface area. One face has 253.5 ÷ 6 = 42.25. 6.5 × 6.5 = 42.25, so an edge is 6.5 long."
+            },
+            {
+              "option": "21.125",
+              "text": "Divide by the 6 faces, not by the 12 edges. One face has 253.5 ÷ 6 = 42.25. 6.5 × 6.5 = 42.25, so an edge is 6.5 long."
+            },
+            {
+              "option": "42.25",
+              "text": "That is the area of one face. One face has 253.5 ÷ 6 = 42.25. 6.5 × 6.5 = 42.25, so an edge is 6.5 long."
+            }
+          ],
+          "right": "6.5. One face has 253.5 ÷ 6 = 42.25. 6.5 × 6.5 = 42.25, so an edge is 6.5 long."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many square centimeters is the whole net?",
+          "answer": "664",
+          "wrong": [
+            {
+              "option": "1,328",
+              "text": "Take each face twice, not four times. The net has three pairs of equal faces. 14 × 10 = 140, 14 × 8 = 112, and 10 × 8 = 80. Each face comes twice: 2 × (140 + 112 + 80) = 664."
+            },
+            {
+              "option": "804",
+              "text": "That is one face too many. The net has three pairs of equal faces. 14 × 10 = 140, 14 × 8 = 112, and 10 × 8 = 80. Each face comes twice: 2 × (140 + 112 + 80) = 664."
+            },
+            {
+              "option": "840",
+              "text": "The faces are not all equal. The net has three pairs of equal faces. 14 × 10 = 140, 14 × 8 = 112, and 10 × 8 = 80. Each face comes twice: 2 × (140 + 112 + 80) = 664."
+            }
+          ],
+          "right": "664. The net has three pairs of equal faces. 14 × 10 = 140, 14 × 8 = 112, and 10 × 8 = 80. Each face comes twice: 2 × (140 + 112 + 80) = 664.",
+          "pic": {
+            "kind": "afig",
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    14,
+                    0
+                  ],
+                  [
+                    14,
+                    8
+                  ],
+                  [
+                    0,
+                    8
+                  ]
+                ],
+                0
+              ],
+              [
+                [
+                  [
+                    14,
+                    0
+                  ],
+                  [
+                    24,
+                    0
+                  ],
+                  [
+                    24,
+                    8
+                  ],
+                  [
+                    14,
+                    8
+                  ]
+                ],
+                0
+              ],
+              [
+                [
+                  [
+                    24,
+                    0
+                  ],
+                  [
+                    38,
+                    0
+                  ],
+                  [
+                    38,
+                    8
+                  ],
+                  [
+                    24,
+                    8
+                  ]
+                ],
+                0
+              ],
+              [
+                [
+                  [
+                    38,
+                    0
+                  ],
+                  [
+                    48,
+                    0
+                  ],
+                  [
+                    48,
+                    8
+                  ],
+                  [
+                    38,
+                    8
+                  ]
+                ],
+                0
+              ],
+              [
+                [
+                  [
+                    0,
+                    8
+                  ],
+                  [
+                    14,
+                    8
+                  ],
+                  [
+                    14,
+                    18
+                  ],
+                  [
+                    0,
+                    18
+                  ]
+                ],
+                1
+              ],
+              [
+                [
+                  [
+                    0,
+                    -10
+                  ],
+                  [
+                    14,
+                    -10
+                  ],
+                  [
+                    14,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                1
+              ]
+            ],
+            "net": true,
+            "dims": [
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  0,
+                  8
+                ],
+                "t": "8 cm",
+                "at": "w"
+              },
+              {
+                "a": [
+                  38,
+                  0
+                ],
+                "b": [
+                  48,
+                  0
+                ],
+                "t": "10 cm",
+                "at": "s"
+              },
+              {
+                "a": [
+                  24,
+                  0
+                ],
+                "b": [
+                  38,
+                  0
+                ],
+                "t": "14 cm",
+                "at": "s"
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A sandbox has no top. It is 6.5 meters long, 3 meters wide, and 4.5 meters high. How many square meters of wood are in it?",
+          "answer": "105",
+          "wrong": [
+            {
+              "option": "62.25",
+              "text": "The sides come in pairs. Bottom: 6.5 × 3 = 19.5. Sides: 2 × 6.5 × 4.5 = 58.5 and 2 × 3 × 4.5 = 27. 19.5 + 58.5 + 27 = 105."
+            },
+            {
+              "option": "56",
+              "text": "That adds all the edges. Bottom: 6.5 × 3 = 19.5. Sides: 2 × 6.5 × 4.5 = 58.5 and 2 × 3 × 4.5 = 27. 19.5 + 58.5 + 27 = 105."
+            },
+            {
+              "option": "124.5",
+              "text": "It has no top. Bottom: 6.5 × 3 = 19.5. Sides: 2 × 6.5 × 4.5 = 58.5 and 2 × 3 × 4.5 = 27. 19.5 + 58.5 + 27 = 105."
+            }
+          ],
+          "right": "105. Bottom: 6.5 × 3 = 19.5. Sides: 2 × 6.5 × 4.5 = 58.5 and 2 × 3 × 4.5 = 27. 19.5 + 58.5 + 27 = 105."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Surface: 538 square centimeters. Which edge is missing?",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "Check it with the surface area again. Top and bottom: 2 × 9 × 5 = 90. The four sides: 538 − 90 = 448. The perimeter of the base is 28, and 448 ÷ 28 = 16."
+            },
+            {
+              "option": "32",
+              "text": "Divide by both pairs of sides. Top and bottom: 2 × 9 × 5 = 90. The four sides: 538 − 90 = 448. The perimeter of the base is 28, and 448 ÷ 28 = 16."
+            },
+            {
+              "option": "18",
+              "text": "Check it with the surface area again. Top and bottom: 2 × 9 × 5 = 90. The four sides: 538 − 90 = 448. The perimeter of the base is 28, and 448 ÷ 28 = 16."
+            }
+          ],
+          "right": "16. Top and bottom: 2 × 9 × 5 = 90. The four sides: 538 − 90 = 448. The perimeter of the base is 28, and 448 ÷ 28 = 16.",
+          "pic": {
+            "kind": "prism",
+            "cols": [
+              [
+                9,
+                16
+              ]
+            ],
+            "w": 5,
+            "u": "cm",
+            "ask": "h"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The surface area of a box is 188 square centimeters. All its edges are made 4 times as long. What is the new surface area, in square centimeters?",
+          "answer": "3,008",
+          "wrong": [
+            {
+              "option": "188",
+              "text": "Longer edges make larger faces. Each face gets 4 times as long and 4 times as wide, so it is 4 × 4 = 16 times as large. 16 × 188 = 3,008."
+            },
+            {
+              "option": "1,504",
+              "text": "Each face is 4 × 4 times as large. Each face gets 4 times as long and 4 times as wide, so it is 4 × 4 = 16 times as large. 16 × 188 = 3,008."
+            },
+            {
+              "option": "4,512",
+              "text": "The 6 faces are in the surface area already. Each face gets 4 times as long and 4 times as wide, so it is 4 × 4 = 16 times as large. 16 × 188 = 3,008."
+            }
+          ],
+          "right": "3,008. Each face gets 4 times as long and 4 times as wide, so it is 4 × 4 = 16 times as large. 16 × 188 = 3,008."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Wrap the box",
+        "text": "The surface area is the area of all faces together, as if you wrap the box in paper. A box has 6 faces in 3 pairs: top and bottom, front and back, left and right. Find one face of each pair, add them, and double the sum. In a cube all 6 faces are equal squares. A box without a top has only 5 faces. Faces that are glued together are inside and do not count. To find a missing edge, subtract the faces you know. Surface area is measured in square units, not in cubic units."
+      },
+      {
+        "heading": "Example",
+        "text": "A cube with edges of 100 units has 6 faces of 10,000 square units: 60,000 square units."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "What is the surface area, in square feet?",
+            "answer": "211",
+            "wrong": [
+              {
+                "option": "120",
+                "text": "The faces are not all equal. 5 × 4 = 20, 5 × 9.5 = 47.5, and 4 × 9.5 = 38. Each face comes twice: 2 × (20 + 47.5 + 38) = 211."
+              },
+              {
+                "option": "190",
+                "text": "That is the volume. 5 × 4 = 20, 5 × 9.5 = 47.5, and 4 × 9.5 = 38. Each face comes twice: 2 × (20 + 47.5 + 38) = 211."
+              },
+              {
+                "option": "74",
+                "text": "That adds all the edges. 5 × 4 = 20, 5 × 9.5 = 47.5, and 4 × 9.5 = 38. Each face comes twice: 2 × (20 + 47.5 + 38) = 211."
+              }
+            ],
+            "right": "211. 5 × 4 = 20, 5 × 9.5 = 47.5, and 4 × 9.5 = 38. Each face comes twice: 2 × (20 + 47.5 + 38) = 211.",
+            "pic": {
+              "kind": "prism",
+              "cols": [
+                [
+                  5,
+                  9.5
+                ]
+              ],
+              "w": 4,
+              "u": "ft"
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The surface area of a cube is 37.5 square inches. How long is one edge, in inches?",
+            "answer": "2.5",
+            "wrong": [
+              {
+                "option": "1.5",
+                "text": "Check: 6 times the area of one face must give the surface area. One face has 37.5 ÷ 6 = 6.25. 2.5 × 2.5 = 6.25, so an edge is 2.5 long."
+              },
+              {
+                "option": "1.25",
+                "text": "Check: 6 times the area of one face must give the surface area. One face has 37.5 ÷ 6 = 6.25. 2.5 × 2.5 = 6.25, so an edge is 2.5 long."
+              },
+              {
+                "option": "3",
+                "text": "Check: 6 times the area of one face must give the surface area. One face has 37.5 ÷ 6 = 6.25. 2.5 × 2.5 = 6.25, so an edge is 2.5 long."
+              }
+            ],
+            "right": "2.5. One face has 37.5 ÷ 6 = 6.25. 2.5 × 2.5 = 6.25, so an edge is 2.5 long."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Find the area of the whole net in square feet.",
+            "answer": "608",
+            "wrong": [
+              {
+                "option": "440",
+                "text": "The left and the right face are missing. The net has three pairs of equal faces. 11 × 6 = 66, 11 × 14 = 154, and 6 × 14 = 84. Each face comes twice: 2 × (66 + 154 + 84) = 608."
+              },
+              {
+                "option": "542",
+                "text": "The box has a top and a bottom. The net has three pairs of equal faces. 11 × 6 = 66, 11 × 14 = 154, and 6 × 14 = 84. Each face comes twice: 2 × (66 + 154 + 84) = 608."
+              },
+              {
+                "option": "304",
+                "text": "Each face comes twice. The net has three pairs of equal faces. 11 × 6 = 66, 11 × 14 = 154, and 6 × 14 = 84. Each face comes twice: 2 × (66 + 154 + 84) = 608."
+              }
+            ],
+            "right": "608. The net has three pairs of equal faces. 11 × 6 = 66, 11 × 14 = 154, and 6 × 14 = 84. Each face comes twice: 2 × (66 + 154 + 84) = 608.",
+            "pic": {
+              "kind": "afig",
+              "polys": [
+                [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      11,
+                      0
+                    ],
+                    [
+                      11,
+                      14
+                    ],
+                    [
+                      0,
+                      14
+                    ]
+                  ],
+                  0
+                ],
+                [
+                  [
+                    [
+                      11,
+                      0
+                    ],
+                    [
+                      17,
+                      0
+                    ],
+                    [
+                      17,
+                      14
+                    ],
+                    [
+                      11,
+                      14
+                    ]
+                  ],
+                  0
+                ],
+                [
+                  [
+                    [
+                      17,
+                      0
+                    ],
+                    [
+                      28,
+                      0
+                    ],
+                    [
+                      28,
+                      14
+                    ],
+                    [
+                      17,
+                      14
+                    ]
+                  ],
+                  0
+                ],
+                [
+                  [
+                    [
+                      28,
+                      0
+                    ],
+                    [
+                      34,
+                      0
+                    ],
+                    [
+                      34,
+                      14
+                    ],
+                    [
+                      28,
+                      14
+                    ]
+                  ],
+                  0
+                ],
+                [
+                  [
+                    [
+                      0,
+                      14
+                    ],
+                    [
+                      11,
+                      14
+                    ],
+                    [
+                      11,
+                      20
+                    ],
+                    [
+                      0,
+                      20
+                    ]
+                  ],
+                  1
+                ],
+                [
+                  [
+                    [
+                      0,
+                      -6
+                    ],
+                    [
+                      11,
+                      -6
+                    ],
+                    [
+                      11,
+                      0
+                    ],
+                    [
+                      0,
+                      0
+                    ]
+                  ],
+                  1
+                ]
+              ],
+              "net": true,
+              "dims": [
+                {
+                  "a": [
+                    0,
+                    0
+                  ],
+                  "b": [
+                    0,
+                    14
+                  ],
+                  "t": "14 ft",
+                  "at": "w"
+                },
+                {
+                  "a": [
+                    28,
+                    0
+                  ],
+                  "b": [
+                    34,
+                    0
+                  ],
+                  "t": "6 ft",
+                  "at": "s"
+                },
+                {
+                  "a": [
+                    17,
+                    0
+                  ],
+                  "b": [
+                    28,
+                    0
+                  ],
+                  "t": "11 ft",
+                  "at": "s"
+                }
+              ]
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A drawer has no top. It is 31 inches long, 30 inches wide, and 22 inches high. How many square inches of wood are in it?",
+            "answer": "3,614",
+            "wrong": [
+              {
+                "option": "2,684",
+                "text": "The bottom is missing. Bottom: 31 × 30 = 930. Sides: 2 × 31 × 22 = 1,364 and 2 × 30 × 22 = 1,320. 930 + 1,364 + 1,320 = 3,614."
+              },
+              {
+                "option": "2,954",
+                "text": "The left and the right side are both needed. Bottom: 31 × 30 = 930. Sides: 2 × 31 × 22 = 1,364 and 2 × 30 × 22 = 1,320. 930 + 1,364 + 1,320 = 3,614."
+              },
+              {
+                "option": "2,932",
+                "text": "The front and the back are both needed. Bottom: 31 × 30 = 930. Sides: 2 × 31 × 22 = 1,364 and 2 × 30 × 22 = 1,320. 930 + 1,364 + 1,320 = 3,614."
+              }
+            ],
+            "right": "3,614. Bottom: 31 × 30 = 930. Sides: 2 × 31 × 22 = 1,364 and 2 × 30 × 22 = 1,320. 930 + 1,364 + 1,320 = 3,614."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Surface area: 648 square inches. How high is it?",
+            "answer": "14",
+            "wrong": [
+              {
+                "option": "13",
+                "text": "Check it with the surface area again. Top and bottom: 2 × 12 × 6 = 144. The four sides: 648 − 144 = 504. The perimeter of the base is 36, and 504 ÷ 36 = 14."
+              },
+              {
+                "option": "9",
+                "text": "That works for a volume, not for a surface area. Top and bottom: 2 × 12 × 6 = 144. The four sides: 648 − 144 = 504. The perimeter of the base is 36, and 504 ÷ 36 = 14."
+              },
+              {
+                "option": "12",
+                "text": "Check it with the surface area again. Top and bottom: 2 × 12 × 6 = 144. The four sides: 648 − 144 = 504. The perimeter of the base is 36, and 504 ÷ 36 = 14."
+              }
+            ],
+            "right": "14. Top and bottom: 2 × 12 × 6 = 144. The four sides: 648 − 144 = 504. The perimeter of the base is 36, and 504 ÷ 36 = 14.",
+            "pic": {
+              "kind": "prism",
+              "cols": [
+                [
+                  12,
+                  14
+                ]
+              ],
+              "w": 6,
+              "u": "in.",
+              "ask": "h"
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "8 equal cubes with edges of 9 feet are glued together in one row. What is the surface area of the new solid, in square feet?",
+            "answer": "2,754",
+            "wrong": [
+              {
+                "option": "2,592",
+                "text": "The two faces at the ends are missing. Outside there are 4 × 8 + 2 = 34 squares. Each has 9 × 9 = 81. 34 × 81 = 2,754."
+              },
+              {
+                "option": "486",
+                "text": "That is only one cube. Outside there are 4 × 8 + 2 = 34 squares. Each has 9 × 9 = 81. 34 × 81 = 2,754."
+              },
+              {
+                "option": "2,744",
+                "text": "That is 10 too little. Outside there are 4 × 8 + 2 = 34 squares. Each has 9 × 9 = 81. 34 × 81 = 2,754."
+              }
+            ],
+            "right": "2,754. Outside there are 4 × 8 + 2 = 34 squares. Each has 9 × 9 = 81. 34 × 81 = 2,754."
+          }
+        ]
+      }
+    ]
+  }
+}

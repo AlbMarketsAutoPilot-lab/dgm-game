@@ -1,0 +1,511 @@
+{
+  "id": "g6-7.3.1",
+  "number": "7.3.1",
+  "name": "Understanding area of a trapezoid",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two trapezoids make a parallelogram",
+      "text": "A trapezoid has two parallel sides. They are its bases, and the distance between them is the height. Turn a second, equal trapezoid upside down and put it beside the first one. Both together are a parallelogram. Its base is the sum of the two parallel sides. So one trapezoid is half of this sum times the height. You can also cut a trapezoid into two triangles, or into a rectangle and triangles, and add the parts. It is always as large as a rectangle that is as long as the mean of the parallel sides."
+    },
+    {
+      "heading": "Example",
+      "text": "Parallel sides of 300 and 700 units and a height of 100 units make 50,000 square units."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each small square is 1 square unit. What is the area?",
+          "answer": "28",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "That uses only the top side. The parallel sides are 4 and 10, and the height is 4. (4 + 10) × 4 ÷ 2 = 28."
+            },
+            {
+              "option": "18",
+              "text": "Multiply the sum of the parallel sides by the height. The parallel sides are 4 and 10, and the height is 4. (4 + 10) × 4 ÷ 2 = 28."
+            },
+            {
+              "option": "21",
+              "text": "Count the height again. The parallel sides are 4 and 10, and the height is 4. (4 + 10) × 4 ÷ 2 = 28."
+            }
+          ],
+          "right": "28. The parallel sides are 4 and 10, and the height is 4. (4 + 10) × 4 ÷ 2 = 28.",
+          "pic": {
+            "kind": "afig",
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    10,
+                    0
+                  ],
+                  [
+                    6,
+                    4
+                  ],
+                  [
+                    2,
+                    4
+                  ]
+                ],
+                0
+              ]
+            ],
+            "grid": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The parallel sides of a trapezoid are 20 and 53 units long. A rectangle has the same height and the same area. How long is the rectangle, in units?",
+          "answer": "36.5",
+          "wrong": [
+            {
+              "option": "35.5",
+              "text": "The length is exactly in the middle between 20 and 53. The rectangle is as long as the mean of the parallel sides: (20 + 53) ÷ 2 = 36.5."
+            },
+            {
+              "option": "20",
+              "text": "A rectangle as long as the short side is too small. The rectangle is as long as the mean of the parallel sides: (20 + 53) ÷ 2 = 36.5."
+            },
+            {
+              "option": "53",
+              "text": "A rectangle as long as the long side is too large. The rectangle is as long as the mean of the parallel sides: (20 + 53) ÷ 2 = 36.5."
+            }
+          ],
+          "right": "36.5. The rectangle is as long as the mean of the parallel sides: (20 + 53) ÷ 2 = 36.5."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Both parts are equal. How many square units are blue?",
+          "answer": "140",
+          "wrong": [
+            {
+              "option": "40",
+              "text": "The base of the parallelogram is 24 + 4. Together they make a parallelogram with the base 24 + 4 = 28 and the height 10: 28 × 10 = 280. The blue part is half of it: 140."
+            },
+            {
+              "option": "120",
+              "text": "The base of the parallelogram is 24 + 4. Together they make a parallelogram with the base 24 + 4 = 28 and the height 10: 28 × 10 = 280. The blue part is half of it: 140."
+            },
+            {
+              "option": "130",
+              "text": "Check the base of the parallelogram again. Together they make a parallelogram with the base 24 + 4 = 28 and the height 10: 28 × 10 = 280. The blue part is half of it: 140."
+            }
+          ],
+          "right": "140. Together they make a parallelogram with the base 24 + 4 = 28 and the height 10: 28 × 10 = 280. The blue part is half of it: 140.",
+          "pic": {
+            "kind": "afig",
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    24,
+                    0
+                  ],
+                  [
+                    10,
+                    10
+                  ],
+                  [
+                    6,
+                    10
+                  ]
+                ],
+                0
+              ],
+              [
+                [
+                  [
+                    24,
+                    0
+                  ],
+                  [
+                    28,
+                    0
+                  ],
+                  [
+                    34,
+                    10
+                  ],
+                  [
+                    10,
+                    10
+                  ]
+                ],
+                1
+              ]
+            ],
+            "dims": [
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  24,
+                  0
+                ],
+                "t": "24",
+                "at": "s"
+              },
+              {
+                "a": [
+                  6,
+                  10
+                ],
+                "b": [
+                  10,
+                  10
+                ],
+                "t": "4",
+                "at": "n"
+              },
+              {
+                "a": [
+                  6,
+                  10
+                ],
+                "b": [
+                  6,
+                  0
+                ],
+                "t": "10",
+                "at": "e",
+                "dash": true
+              }
+            ],
+            "rt": [
+              [
+                [
+                  6,
+                  0
+                ],
+                [
+                  24,
+                  0
+                ],
+                [
+                  6,
+                  10
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which expression gives the area of both triangles together?",
+          "answer": "8 × 9 ÷ 2 + 24 × 9 ÷ 2",
+          "wrong": [
+            {
+              "option": "8 × 24 ÷ 2",
+              "text": "The height is missing. Both triangles have the height 9. One has the base 8, the other 24."
+            },
+            {
+              "option": "8 × 9 + 24 × 9",
+              "text": "Each triangle is only half of base times height. Both triangles have the height 9. One has the base 8, the other 24."
+            },
+            {
+              "option": "8 × 9 + 24 × 9 ÷ 2",
+              "text": "Take half for both triangles. Both triangles have the height 9. One has the base 8, the other 24."
+            }
+          ],
+          "right": "8 × 9 ÷ 2 + 24 × 9 ÷ 2. Both triangles have the height 9. One has the base 8, the other 24.",
+          "pic": {
+            "kind": "afig",
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    24,
+                    0
+                  ],
+                  [
+                    9,
+                    9
+                  ]
+                ],
+                0
+              ],
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    9,
+                    9
+                  ],
+                  [
+                    1,
+                    9
+                  ]
+                ],
+                1
+              ]
+            ],
+            "dims": [
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  24,
+                  0
+                ],
+                "t": "24",
+                "at": "s"
+              },
+              {
+                "a": [
+                  1,
+                  9
+                ],
+                "b": [
+                  9,
+                  9
+                ],
+                "t": "8",
+                "at": "n"
+              },
+              {
+                "a": [
+                  24,
+                  9
+                ],
+                "b": [
+                  24,
+                  0
+                ],
+                "t": "9",
+                "at": "e",
+                "dash": true
+              }
+            ],
+            "cuts": [
+              [
+                [
+                  9,
+                  9
+                ],
+                [
+                  24,
+                  9
+                ]
+              ]
+            ],
+            "rt": [
+              [
+                [
+                  24,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  24,
+                  9
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many square units is the whole trapezoid?",
+          "answer": "98",
+          "wrong": [
+            {
+              "option": "91",
+              "text": "Add the parts again. Rectangle: 9 × 7 = 63. Triangles: (6 + 4) × 7 ÷ 2 = 35. 63 + 35 = 98."
+            },
+            {
+              "option": "84",
+              "text": "The right triangle is missing. Rectangle: 9 × 7 = 63. Triangles: (6 + 4) × 7 ÷ 2 = 35. 63 + 35 = 98."
+            },
+            {
+              "option": "105",
+              "text": "Add the parts again. Rectangle: 9 × 7 = 63. Triangles: (6 + 4) × 7 ÷ 2 = 35. 63 + 35 = 98."
+            }
+          ],
+          "right": "98. Rectangle: 9 × 7 = 63. Triangles: (6 + 4) × 7 ÷ 2 = 35. 63 + 35 = 98.",
+          "pic": {
+            "kind": "afig",
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    6,
+                    0
+                  ],
+                  [
+                    6,
+                    7
+                  ]
+                ],
+                1
+              ],
+              [
+                [
+                  [
+                    6,
+                    0
+                  ],
+                  [
+                    15,
+                    0
+                  ],
+                  [
+                    15,
+                    7
+                  ],
+                  [
+                    6,
+                    7
+                  ]
+                ],
+                0
+              ],
+              [
+                [
+                  [
+                    15,
+                    0
+                  ],
+                  [
+                    19,
+                    0
+                  ],
+                  [
+                    15,
+                    7
+                  ]
+                ],
+                1
+              ]
+            ],
+            "dims": [
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  6,
+                  0
+                ],
+                "t": "6",
+                "at": "s"
+              },
+              {
+                "a": [
+                  6,
+                  0
+                ],
+                "b": [
+                  15,
+                  0
+                ],
+                "t": "9",
+                "at": "s"
+              },
+              {
+                "a": [
+                  15,
+                  0
+                ],
+                "b": [
+                  19,
+                  0
+                ],
+                "t": "4",
+                "at": "s"
+              },
+              {
+                "a": [
+                  6,
+                  7
+                ],
+                "b": [
+                  6,
+                  0
+                ],
+                "t": "7",
+                "at": "e",
+                "dash": true
+              }
+            ],
+            "rt": [
+              [
+                [
+                  6,
+                  0
+                ],
+                [
+                  15,
+                  0
+                ],
+                [
+                  6,
+                  7
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The height of a trapezoid is 19 units and does not change. Each of the two parallel sides gets 9 units longer. How many square units are added to the area?",
+          "answer": "171",
+          "wrong": [
+            {
+              "option": "19",
+              "text": "Multiply by the new part of the sides. The sum of the parallel sides grows by 2 × 9 = 18. The area grows by 18 × 19 ÷ 2 = 171."
+            },
+            {
+              "option": "18",
+              "text": "Multiply by the height. The sum of the parallel sides grows by 2 × 9 = 18. The area grows by 18 × 19 ÷ 2 = 171."
+            },
+            {
+              "option": "152",
+              "text": "Check the multiplication again. The sum of the parallel sides grows by 2 × 9 = 18. The area grows by 18 × 19 ÷ 2 = 171."
+            }
+          ],
+          "right": "171. The sum of the parallel sides grows by 2 × 9 = 18. The area grows by 18 × 19 ÷ 2 = 171."
+        }
+      ]
+    }
+  ]
+}

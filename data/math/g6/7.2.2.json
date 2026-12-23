@@ -1,0 +1,783 @@
+{
+  "id": "g6-7.2.2",
+  "number": "7.2.2",
+  "name": "Area of triangles",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multiply, then take half",
+      "text": "For the area of a triangle, multiply the base by the height and divide by 2. To go backward, double the area first. Then divide by the length you know. Check which height belongs to which side: the slanted sides are not heights. In a right triangle, the two short sides make the right angle, so each is the height of the other. With the area you can then find the height to the long side. For the same area and the same base, a triangle needs a height twice as long as a parallelogram."
+    },
+    {
+      "heading": "Example",
+      "text": "An area of 40,000 square units with a base of 800 units has a height of 100 units."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the area, in square meters?",
+          "answer": "1,008",
+          "wrong": [
+            {
+              "option": "95.5",
+              "text": "Multiply the base and the height, then take half. 64 × 31.5 = 2,016, and 2,016 ÷ 2 = 1,008."
+            },
+            {
+              "option": "139",
+              "text": "Those lengths do not make an area by adding. 64 × 31.5 = 2,016, and 2,016 ÷ 2 = 1,008."
+            },
+            {
+              "option": "685.125",
+              "text": "The height belongs to the base of 64. 64 × 31.5 = 2,016, and 2,016 ÷ 2 = 1,008."
+            }
+          ],
+          "right": "1,008. 64 × 31.5 = 2,016, and 2,016 ÷ 2 = 1,008.",
+          "pic": {
+            "kind": "afig",
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    64,
+                    0
+                  ],
+                  [
+                    30,
+                    31.5
+                  ]
+                ],
+                0
+              ]
+            ],
+            "dims": [
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  64,
+                  0
+                ],
+                "t": "64 m",
+                "at": "s"
+              },
+              {
+                "a": [
+                  30,
+                  31.5
+                ],
+                "b": [
+                  30,
+                  0
+                ],
+                "t": "31.5 m",
+                "at": "e",
+                "dash": true
+              },
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  30,
+                  31.5
+                ],
+                "t": "43.5 m",
+                "at": "w"
+              }
+            ],
+            "rt": [
+              [
+                [
+                  30,
+                  0
+                ],
+                [
+                  64,
+                  0
+                ],
+                [
+                  30,
+                  31.5
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A triangle and a parallelogram have the same area and the same height. The base of the triangle is 4.5 meters. How many meters is the base of the parallelogram?",
+          "answer": "2.25",
+          "wrong": [
+            {
+              "option": "1.125",
+              "text": "Two times is enough, not four times. A triangle is half of a parallelogram with the same height and base. For the same area, its base is twice as long. 4.5 ÷ 2 = 2.25."
+            },
+            {
+              "option": "2.24",
+              "text": "That is 0.01 too little. A triangle is half of a parallelogram with the same height and base. For the same area, its base is twice as long. 4.5 ÷ 2 = 2.25."
+            },
+            {
+              "option": "6.75",
+              "text": "The triangle is half of a parallelogram. A triangle is half of a parallelogram with the same height and base. For the same area, its base is twice as long. 4.5 ÷ 2 = 2.25."
+            }
+          ],
+          "right": "2.25. A triangle is half of a parallelogram with the same height and base. For the same area, its base is twice as long. 4.5 ÷ 2 = 2.25."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Area: 175 square meters. Find the missing length.",
+          "answer": "25",
+          "wrong": [
+            {
+              "option": "14",
+              "text": "The two lengths are not equal. Base times height is twice the area: 2 × 175 = 350. 350 ÷ 14 = 25."
+            },
+            {
+              "option": "24",
+              "text": "Check: base times height must be twice the area. Base times height is twice the area: 2 × 175 = 350. 350 ÷ 14 = 25."
+            },
+            {
+              "option": "161",
+              "text": "Divide the area, do not subtract. Base times height is twice the area: 2 × 175 = 350. 350 ÷ 14 = 25."
+            }
+          ],
+          "right": "25. Base times height is twice the area: 2 × 175 = 350. 350 ÷ 14 = 25.",
+          "pic": {
+            "kind": "afig",
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    25,
+                    0
+                  ],
+                  [
+                    15,
+                    14
+                  ]
+                ],
+                0
+              ]
+            ],
+            "dims": [
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  25,
+                  0
+                ],
+                "t": "?",
+                "at": "s"
+              },
+              {
+                "a": [
+                  15,
+                  14
+                ],
+                "b": [
+                  15,
+                  0
+                ],
+                "t": "14 m",
+                "at": "e",
+                "dash": true
+              }
+            ],
+            "rt": [
+              [
+                [
+                  15,
+                  0
+                ],
+                [
+                  25,
+                  0
+                ],
+                [
+                  15,
+                  14
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A triangle is 6 3/5 centimeters high on a base of 7 1/2 centimeters. How many square centimeters is its area?",
+          "answer": "24 3/4",
+          "wrong": [
+            {
+              "option": "28",
+              "text": "Do not round the lengths. 7 1/2 × 6 3/5 = 15/2 × 33/5 = 49 1/2. Half of it is 24 3/4."
+            },
+            {
+              "option": "49 1/2",
+              "text": "Take half: a triangle is half of a parallelogram. 7 1/2 × 6 3/5 = 15/2 × 33/5 = 49 1/2. Half of it is 24 3/4."
+            },
+            {
+              "option": "25",
+              "text": "That is 1/4 too much. 7 1/2 × 6 3/5 = 15/2 × 33/5 = 49 1/2. Half of it is 24 3/4."
+            }
+          ],
+          "right": "24 3/4. 7 1/2 × 6 3/5 = 15/2 × 33/5 = 49 1/2. Half of it is 24 3/4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is the red height, in centimeters?",
+          "answer": "15.6",
+          "wrong": [
+            {
+              "option": "6.5",
+              "text": "Use the area to find the height. The two short sides make a right angle, so the area is 26 × 19.5 ÷ 2 = 253.5. With the long side as the base: 2 × 253.5 ÷ 32.5 = 15.6."
+            },
+            {
+              "option": "13",
+              "text": "Use the area to find the height. The two short sides make a right angle, so the area is 26 × 19.5 ÷ 2 = 253.5. With the long side as the base: 2 × 253.5 ÷ 32.5 = 15.6."
+            },
+            {
+              "option": "16.6",
+              "text": "Check it with the area again. The two short sides make a right angle, so the area is 26 × 19.5 ÷ 2 = 253.5. With the long side as the base: 2 × 253.5 ÷ 32.5 = 15.6."
+            }
+          ],
+          "right": "15.6. The two short sides make a right angle, so the area is 26 × 19.5 ÷ 2 = 253.5. With the long side as the base: 2 × 253.5 ÷ 32.5 = 15.6.",
+          "pic": {
+            "kind": "afig",
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    32.5,
+                    0
+                  ],
+                  [
+                    20.8,
+                    15.6
+                  ]
+                ],
+                0
+              ]
+            ],
+            "dims": [
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  32.5,
+                  0
+                ],
+                "t": "32.5 cm",
+                "at": "s"
+              },
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  20.8,
+                  15.6
+                ],
+                "t": "26 cm",
+                "at": "w"
+              },
+              {
+                "a": [
+                  32.5,
+                  0
+                ],
+                "b": [
+                  20.8,
+                  15.6
+                ],
+                "t": "19.5 cm",
+                "at": "e"
+              },
+              {
+                "a": [
+                  20.8,
+                  15.6
+                ],
+                "b": [
+                  20.8,
+                  0
+                ],
+                "t": "?",
+                "at": "w",
+                "dash": true
+              }
+            ],
+            "rt": [
+              [
+                [
+                  20.8,
+                  15.6
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  32.5,
+                  0
+                ]
+              ],
+              [
+                [
+                  20.8,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  20.8,
+                  15.6
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A triangle has two equal sides of 8.5 meters and a perimeter of 25 meters. The height to its third side is 7.5 meters. How many square meters is its area?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "That is the third side. The third side is 25 − 2 × 8.5 = 8. The area is 8 × 7.5 ÷ 2 = 30."
+            },
+            {
+              "option": "93.75",
+              "text": "The base is one side, not the perimeter. The third side is 25 − 2 × 8.5 = 8. The area is 8 × 7.5 ÷ 2 = 30."
+            },
+            {
+              "option": "63.75",
+              "text": "The height does not stand on a side of 8.5. The third side is 25 − 2 × 8.5 = 8. The area is 8 × 7.5 ÷ 2 = 30."
+            }
+          ],
+          "right": "30. The third side is 25 − 2 × 8.5 = 8. The area is 8 × 7.5 ÷ 2 = 30."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Multiply, then take half",
+        "text": "For the area of a triangle, multiply the base by the height and divide by 2. To go backward, double the area first. Then divide by the length you know. Check which height belongs to which side: the slanted sides are not heights. In a right triangle, the two short sides make the right angle, so each is the height of the other. With the area you can then find the height to the long side. For the same area and the same base, a triangle needs a height twice as long as a parallelogram."
+      },
+      {
+        "heading": "Example",
+        "text": "An area of 40,000 square units with a base of 800 units has a height of 100 units."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "What is the area, in square feet?",
+            "answer": "11.475",
+            "wrong": [
+              {
+                "option": "11.2",
+                "text": "Multiply the base and the height, then take half. 8.5 × 2.7 = 22.95, and 22.95 ÷ 2 = 11.475."
+              },
+              {
+                "option": "22.95",
+                "text": "That is a parallelogram. Take half. 8.5 × 2.7 = 22.95, and 22.95 ÷ 2 = 11.475."
+              },
+              {
+                "option": "19.125",
+                "text": "The slanted side is not the height. 8.5 × 2.7 = 22.95, and 22.95 ÷ 2 = 11.475."
+              }
+            ],
+            "right": "11.475. 8.5 × 2.7 = 22.95, and 22.95 ÷ 2 = 11.475.",
+            "pic": {
+              "kind": "afig",
+              "polys": [
+                [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      8.5,
+                      0
+                    ],
+                    [
+                      3.6,
+                      2.7
+                    ]
+                  ],
+                  0
+                ]
+              ],
+              "dims": [
+                {
+                  "a": [
+                    0,
+                    0
+                  ],
+                  "b": [
+                    8.5,
+                    0
+                  ],
+                  "t": "8.5 ft",
+                  "at": "s"
+                },
+                {
+                  "a": [
+                    3.6,
+                    2.7
+                  ],
+                  "b": [
+                    3.6,
+                    0
+                  ],
+                  "t": "2.7 ft",
+                  "at": "e",
+                  "dash": true
+                },
+                {
+                  "a": [
+                    0,
+                    0
+                  ],
+                  "b": [
+                    3.6,
+                    2.7
+                  ],
+                  "t": "4.5 ft",
+                  "at": "w"
+                }
+              ],
+              "rt": [
+                [
+                  [
+                    3.6,
+                    0
+                  ],
+                  [
+                    8.5,
+                    0
+                  ],
+                  [
+                    3.6,
+                    2.7
+                  ]
+                ]
+              ]
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A triangle and a parallelogram have the same area and the same base. The height of the parallelogram is 14.5 inches. How many inches is the height of the triangle?",
+            "answer": "29",
+            "wrong": [
+              {
+                "option": "14.5",
+                "text": "With the same base and height, the triangle has only half of the area. A triangle is half of a parallelogram with the same base and height. For the same area, its height is twice as long. 2 × 14.5 = 29."
+              },
+              {
+                "option": "21.75",
+                "text": "The triangle is half of a parallelogram. A triangle is half of a parallelogram with the same base and height. For the same area, its height is twice as long. 2 × 14.5 = 29."
+              },
+              {
+                "option": "12.5",
+                "text": "Multiply or divide by 2, do not subtract. A triangle is half of a parallelogram with the same base and height. For the same area, its height is twice as long. 2 × 14.5 = 29."
+              }
+            ],
+            "right": "29. A triangle is half of a parallelogram with the same base and height. For the same area, its height is twice as long. 2 × 14.5 = 29."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Area: 24.75 square inches. Which length is missing?",
+            "answer": "5.5",
+            "wrong": [
+              {
+                "option": "4.5",
+                "text": "Check: base times height must be twice the area. Base times height is twice the area: 2 × 24.75 = 49.5. 49.5 ÷ 9 = 5.5."
+              },
+              {
+                "option": "2.75",
+                "text": "The area is only half of base times height. Double it first. Base times height is twice the area: 2 × 24.75 = 49.5. 49.5 ÷ 9 = 5.5."
+              },
+              {
+                "option": "5.4",
+                "text": "That is 0.1 too little. Base times height is twice the area: 2 × 24.75 = 49.5. 49.5 ÷ 9 = 5.5."
+              }
+            ],
+            "right": "5.5. Base times height is twice the area: 2 × 24.75 = 49.5. 49.5 ÷ 9 = 5.5.",
+            "pic": {
+              "kind": "afig",
+              "polys": [
+                [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      9,
+                      0
+                    ],
+                    [
+                      2.7,
+                      5.5
+                    ]
+                  ],
+                  0
+                ]
+              ],
+              "dims": [
+                {
+                  "a": [
+                    0,
+                    0
+                  ],
+                  "b": [
+                    9,
+                    0
+                  ],
+                  "t": "9 in.",
+                  "at": "s"
+                },
+                {
+                  "a": [
+                    2.7,
+                    5.5
+                  ],
+                  "b": [
+                    2.7,
+                    0
+                  ],
+                  "t": "?",
+                  "at": "e",
+                  "dash": true
+                }
+              ],
+              "rt": [
+                [
+                  [
+                    2.7,
+                    0
+                  ],
+                  [
+                    9,
+                    0
+                  ],
+                  [
+                    2.7,
+                    5.5
+                  ]
+                ]
+              ]
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A triangle is 3 2/5 feet high on a base of 2 1/2 feet. How many square feet is its area?",
+            "answer": "4 1/4",
+            "wrong": [
+              {
+                "option": "3 1/10",
+                "text": "That multiplies the whole numbers and the fractions apart from each other. 2 1/2 × 3 2/5 = 5/2 × 17/5 = 8 1/2. Half of it is 4 1/4."
+              },
+              {
+                "option": "2 1/8",
+                "text": "Take half only once. 2 1/2 × 3 2/5 = 5/2 × 17/5 = 8 1/2. Half of it is 4 1/4."
+              },
+              {
+                "option": "3",
+                "text": "The fractions count too. 2 1/2 × 3 2/5 = 5/2 × 17/5 = 8 1/2. Half of it is 4 1/4."
+              }
+            ],
+            "right": "4 1/4. 2 1/2 × 3 2/5 = 5/2 × 17/5 = 8 1/2. Half of it is 4 1/4."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "What is the red height, in feet?",
+            "answer": "3.36",
+            "wrong": [
+              {
+                "option": "3",
+                "text": "Use the area to find the height. The two short sides make a right angle, so the area is 12 × 3.5 ÷ 2 = 21. With the long side as the base: 2 × 21 ÷ 12.5 = 3.36."
+              },
+              {
+                "option": "1.68",
+                "text": "Double the area before you divide. The two short sides make a right angle, so the area is 12 × 3.5 ÷ 2 = 21. With the long side as the base: 2 × 21 ÷ 12.5 = 3.36."
+              },
+              {
+                "option": "4.36",
+                "text": "Check it with the area again. The two short sides make a right angle, so the area is 12 × 3.5 ÷ 2 = 21. With the long side as the base: 2 × 21 ÷ 12.5 = 3.36."
+              }
+            ],
+            "right": "3.36. The two short sides make a right angle, so the area is 12 × 3.5 ÷ 2 = 21. With the long side as the base: 2 × 21 ÷ 12.5 = 3.36.",
+            "pic": {
+              "kind": "afig",
+              "polys": [
+                [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      12.5,
+                      0
+                    ],
+                    [
+                      11.52,
+                      3.36
+                    ]
+                  ],
+                  0
+                ]
+              ],
+              "dims": [
+                {
+                  "a": [
+                    0,
+                    0
+                  ],
+                  "b": [
+                    12.5,
+                    0
+                  ],
+                  "t": "12.5 ft",
+                  "at": "s"
+                },
+                {
+                  "a": [
+                    0,
+                    0
+                  ],
+                  "b": [
+                    11.52,
+                    3.36
+                  ],
+                  "t": "12 ft",
+                  "at": "w"
+                },
+                {
+                  "a": [
+                    12.5,
+                    0
+                  ],
+                  "b": [
+                    11.52,
+                    3.36
+                  ],
+                  "t": "3.5 ft",
+                  "at": "e"
+                },
+                {
+                  "a": [
+                    11.52,
+                    3.36
+                  ],
+                  "b": [
+                    11.52,
+                    0
+                  ],
+                  "t": "?",
+                  "at": "w",
+                  "dash": true
+                }
+              ],
+              "rt": [
+                [
+                  [
+                    11.52,
+                    3.36
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    12.5,
+                    0
+                  ]
+                ],
+                [
+                  [
+                    11.52,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    11.52,
+                    3.36
+                  ]
+                ]
+              ]
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A triangle has two equal sides of 29 inches and a perimeter of 98 inches. The height to its third side is 21 inches. How many square inches is its area?",
+            "answer": "420",
+            "wrong": [
+              {
+                "option": "41",
+                "text": "Multiply the base and the height, then take half. The third side is 98 − 2 × 29 = 40. The area is 40 × 21 ÷ 2 = 420."
+              },
+              {
+                "option": "1,029",
+                "text": "The base is one side, not the perimeter. The third side is 98 − 2 × 29 = 40. The area is 40 × 21 ÷ 2 = 420."
+              },
+              {
+                "option": "609",
+                "text": "The height does not stand on a side of 29. The third side is 98 − 2 × 29 = 40. The area is 40 × 21 ÷ 2 = 420."
+              }
+            ],
+            "right": "420. The third side is 98 − 2 × 29 = 40. The area is 40 × 21 ÷ 2 = 420."
+          }
+        ]
+      }
+    ]
+  }
+}

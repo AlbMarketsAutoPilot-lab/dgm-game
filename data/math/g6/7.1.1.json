@@ -1,0 +1,480 @@
+{
+  "id": "g6-7.1.1",
+  "number": "7.1.1",
+  "name": "Understanding area of a parallelogram",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "A rectangle in disguise",
+      "text": "Cut a triangle off one side of a parallelogram and move it to the other side. You get a rectangle with the same base and the same height, so the area is base times height. The height is the straight distance between two parallel sides, at a right angle. It is not the slanted side. Any side can be the base, also an upright one, but each side has its own height. If a figure leans more and keeps its base and height, the area stays the same. Its slanted sides get longer, and so does the perimeter."
+    },
+    {
+      "heading": "Example",
+      "text": "A parallelogram with a base of 500 units and a height of 200 units has an area of 100,000 square units."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the area. Each small square is 1 square unit.",
+          "answer": "21",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "Multiply the base and the height. Take the upright side as the base: 3 units. The height goes straight across: 7 units. 3 × 7 = 21."
+            },
+            {
+              "option": "18",
+              "text": "Count the squares from the left side to the right side again. Take the upright side as the base: 3 units. The height goes straight across: 7 units. 3 × 7 = 21."
+            },
+            {
+              "option": "28",
+              "text": "That is the whole rectangle around it. Take the upright side as the base: 3 units. The height goes straight across: 7 units. 3 × 7 = 21."
+            }
+          ],
+          "right": "21. Take the upright side as the base: 3 units. The height goes straight across: 7 units. 3 × 7 = 21.",
+          "pic": {
+            "kind": "afig",
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    4
+                  ],
+                  [
+                    7,
+                    3
+                  ],
+                  [
+                    7,
+                    0
+                  ]
+                ],
+                0
+              ]
+            ],
+            "grid": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Move the orange part to the right. What is the area?",
+          "answer": "72",
+          "wrong": [
+            {
+              "option": "36",
+              "text": "That is only half of it. The new rectangle has the same base and the same height: 3 + 9 = 12 and 6. 12 × 6 = 72."
+            },
+            {
+              "option": "18",
+              "text": "That uses only the base of the orange part. The new rectangle has the same base and the same height: 3 + 9 = 12 and 6. 12 × 6 = 72."
+            },
+            {
+              "option": "78",
+              "text": "The base is one unit too long. The new rectangle has the same base and the same height: 3 + 9 = 12 and 6. 12 × 6 = 72."
+            }
+          ],
+          "right": "72. The new rectangle has the same base and the same height: 3 + 9 = 12 and 6. 12 × 6 = 72.",
+          "pic": {
+            "kind": "afig",
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    6
+                  ]
+                ],
+                1
+              ],
+              [
+                [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    12,
+                    0
+                  ],
+                  [
+                    15,
+                    6
+                  ],
+                  [
+                    3,
+                    6
+                  ]
+                ],
+                0
+              ]
+            ],
+            "dims": [
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  3,
+                  0
+                ],
+                "t": "3",
+                "at": "s"
+              },
+              {
+                "a": [
+                  3,
+                  0
+                ],
+                "b": [
+                  12,
+                  0
+                ],
+                "t": "9",
+                "at": "s"
+              },
+              {
+                "a": [
+                  3,
+                  6
+                ],
+                "b": [
+                  3,
+                  0
+                ],
+                "t": "6",
+                "at": "e",
+                "dash": true
+              }
+            ],
+            "rt": [
+              [
+                [
+                  3,
+                  0
+                ],
+                [
+                  12,
+                  0
+                ],
+                [
+                  3,
+                  6
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The area is 40 × 24. Which product is equal to it?",
+          "answer": "30 × 32",
+          "wrong": [
+            {
+              "option": "30 × 24",
+              "text": "The height 24 belongs to the slanted side. Each side makes a right angle with its own height: 30 with 32, and 40 with 24. Both products are 960."
+            },
+            {
+              "option": "32 × 24",
+              "text": "Those are two heights, and no base. Each side makes a right angle with its own height: 30 with 32, and 40 with 24. Both products are 960."
+            },
+            {
+              "option": "40 × 32",
+              "text": "The height 32 belongs to the bottom side. Each side makes a right angle with its own height: 30 with 32, and 40 with 24. Both products are 960."
+            }
+          ],
+          "right": "30 × 32. Each side makes a right angle with its own height: 30 with 32, and 40 with 24. Both products are 960.",
+          "pic": {
+            "kind": "afig",
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    30,
+                    0
+                  ],
+                  [
+                    54,
+                    32
+                  ],
+                  [
+                    24,
+                    32
+                  ]
+                ],
+                0
+              ]
+            ],
+            "dims": [
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  30,
+                  0
+                ],
+                "t": "30",
+                "at": "s"
+              },
+              {
+                "a": [
+                  30,
+                  32
+                ],
+                "b": [
+                  30,
+                  0
+                ],
+                "t": "32",
+                "at": "e",
+                "dash": true
+              },
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  24,
+                  32
+                ],
+                "t": "40",
+                "at": "w"
+              },
+              {
+                "a": [
+                  30,
+                  0
+                ],
+                "b": [
+                  10.8,
+                  14.4
+                ],
+                "t": "24",
+                "at": "n",
+                "dash": true
+              }
+            ],
+            "rt": [
+              [
+                [
+                  30,
+                  32
+                ],
+                [
+                  24,
+                  32
+                ],
+                [
+                  30,
+                  0
+                ]
+              ],
+              [
+                [
+                  10.8,
+                  14.4
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  30,
+                  0
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A rectangle is 14 units long and 20 units high. Its top side slides to the right, so that it leans. The base and the height do not change. What happens?",
+          "answer": "The area stays the same, the perimeter grows",
+          "wrong": [
+            {
+              "option": "The area gets smaller, the perimeter stays the same",
+              "text": "The base and the height are the same, but the slanted sides are longer. Base times height is the same as before. The two slanted sides are longer than the height."
+            },
+            {
+              "option": "The area and the perimeter stay the same",
+              "text": "The slanted sides get longer. Base times height is the same as before. The two slanted sides are longer than the height."
+            },
+            {
+              "option": "The area and the perimeter grow",
+              "text": "The base and the height are the same. Base times height is the same as before. The two slanted sides are longer than the height."
+            }
+          ],
+          "right": "The area stays the same, the perimeter grows. Base times height is the same as before. The two slanted sides are longer than the height."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A parallelogram has an area of 27 square units. Its base is made 4 times as long, and its height only one third as high. What is the new area, in square units?",
+          "answer": "36",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "The base changes too. First 27 × 4 = 108, then 108 ÷ 3 = 36."
+            },
+            {
+              "option": "27",
+              "text": "Multiply and divide, one step after the other. First 27 × 4 = 108, then 108 ÷ 3 = 36."
+            },
+            {
+              "option": "35",
+              "text": "That is 1 too little. First 27 × 4 = 108, then 108 ÷ 3 = 36."
+            }
+          ],
+          "right": "36. First 27 × 4 = 108, then 108 ÷ 3 = 36."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many square units is the blue parallelogram?",
+          "answer": "99",
+          "wrong": [
+            {
+              "option": "162",
+              "text": "That is the whole rectangle. The base of the blue part is 18 − 7 = 11, and its height is 9. 11 × 9 = 99."
+            },
+            {
+              "option": "108",
+              "text": "The base is one unit too long. The base of the blue part is 18 − 7 = 11, and its height is 9. 11 × 9 = 99."
+            },
+            {
+              "option": "109",
+              "text": "That is 10 too much. The base of the blue part is 18 − 7 = 11, and its height is 9. 11 × 9 = 99."
+            }
+          ],
+          "right": "99. The base of the blue part is 18 − 7 = 11, and its height is 9. 11 × 9 = 99.",
+          "pic": {
+            "kind": "afig",
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    7,
+                    9
+                  ],
+                  [
+                    0,
+                    9
+                  ]
+                ],
+                1
+              ],
+              [
+                [
+                  [
+                    11,
+                    0
+                  ],
+                  [
+                    18,
+                    0
+                  ],
+                  [
+                    18,
+                    9
+                  ]
+                ],
+                1
+              ],
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    11,
+                    0
+                  ],
+                  [
+                    18,
+                    9
+                  ],
+                  [
+                    7,
+                    9
+                  ]
+                ],
+                0
+              ]
+            ],
+            "dims": [
+              {
+                "a": [
+                  0,
+                  9
+                ],
+                "b": [
+                  18,
+                  9
+                ],
+                "t": "18",
+                "at": "n"
+              },
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  0,
+                  9
+                ],
+                "t": "9",
+                "at": "w"
+              },
+              {
+                "a": [
+                  11,
+                  0
+                ],
+                "b": [
+                  18,
+                  0
+                ],
+                "t": "7",
+                "at": "s"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

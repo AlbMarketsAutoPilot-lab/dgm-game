@@ -46,6 +46,7 @@ Only when a step needs it: what a lower grade asks, `grep -n "<word>" docs/promp
 - **Reuse first** (`grep -n 'kind: "' src/render/art-*.ts`). In `art-vol.ts`: `iline` integer line, `quad4` four quadrants,
   `plane` first quadrant and graphs, `para` parallelogram, `prism` boxes, `tdia` tape diagram, `pstrip` percent strip, `rtab` ratio
   table, `tree` names in boxes. Other files: `freq` frequency table, `flplot` line plot, `fgrid` and `mgrid` grids.
+  In `art-area.ts` (Topic 7): `afig` figures and nets drawn to scale with lengths, `solid6` prisms and pyramids.
 - **A new kind only when a chapter needs it** (for example nets, triangles with heights, histograms, box plots): one kind
   with options, not several alike; the look of the others; numbers readable at 844x390 (grids at most 6 spaces high,
   `quad4` 5 across and 3 up); texts in a picture question at most two lines on a phone.

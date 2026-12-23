@@ -3,10 +3,10 @@
 // picture). With one part: length, width, height. With more: the heights of the first and the last part (and of the
 // middle one, inside it); `parts` draws dashed cuts and labels each part's length, without it the whole length stands
 // below and the length of the taller part above it. `ask`: that label is a red question mark ("l", "w", "h", or "hr", the
-// height of the last part). Edges keep their order of size, not their exact scale, so that labels always have room.
+// height of the last part). `t` (Grade 6): the numbers of length, width and height as texts, for fractions. Edges keep their order of size, not their exact scale, so that labels always have room.
 import { C, INK, S, S2 } from "./art-kit";
 
-export type Prism = { kind: "prism"; cols: [number, number][]; w: number; u: string; parts?: true; ask?: "l" | "w" | "h" | "hr" };
+export type Prism = { kind: "prism"; cols: [number, number][]; w: number; u: string; parts?: true; ask?: "l" | "w" | "h" | "hr"; t?: [string, string, string] };
 const f1 = (n: number) => String(Math.round(n * 10) / 10);
 
 export function prism(p: Prism): string {
@@ -14,9 +14,9 @@ export function prism(p: Prism): string {
   const size = (v: number, lo: number, hi: number) => lo + (hi - lo) * (v / mx);
   const n = p.cols.length, fw = one ? size(L, 34, 100) : 66 * n + 14, fh = one ? size(Hm, 34, 100) : 104, d = size(p.w, 22, 52), dx = d, dy = d * 0.58;
   const lens = p.cols.map(([l]) => (one ? fw : 48 + (fw - 48 * n) * (l / L))), hs = p.cols.map(([, h]) => (one ? fh : 24 + (fh - 24) * (h / Hm)));
-  const lab = (v: number) => `${v} ${p.u}`, wide = (t: string) => t.length * FS * 0.56, hl = lab(p.cols[0][1]), hr = lab(p.cols[n - 1][1]);
+  const lab = (v: number, i?: 0 | 1 | 2) => `${p.t && i !== undefined ? p.t[i] : v} ${p.u}`, wide = (t: string) => t.length * FS * 0.56, hl = lab(p.cols[0][1], 2), hr = lab(p.cols[n - 1][1]);
   const x0 = Math.max(wide(hl), 34) + 20, topLab = !one && !p.parts, base = 12 + (topLab ? 24 : 0) + Math.max(...hs) + dy, xr = x0 + fw;
-  const W = xr + Math.max(dx + (one ? 0 : wide(hr) + 12), dx / 2 + 10 + wide(lab(p.w))) + 12, H = base + 34;
+  const W = xr + Math.max(dx + (one ? 0 : wide(hr) + 12), dx / 2 + 10 + wide(lab(p.w, 1))) + 12, H = base + 34;
   const txt = (x: number, y: number, t: string, a = "middle") => `<text x="${f1(x)}" y="${f1(y)}" text-anchor="${a}" font-size="${FS}" font-weight="700" fill="${INK}" stroke="#fffaf0" stroke-width="4" paint-order="stroke" stroke-linejoin="round">${t}</text>`;
   const put = (k: Prism["ask"], x: number, y: number, t: string, a = "middle") => {
     if (p.ask !== k || !k) return txt(x, y, t, a);
@@ -40,7 +40,7 @@ export function prism(p: Prism): string {
     if (i && i < n - 1) late += `<path d="M${f1(x + 10)} ${f1(y + 4)}V${f1(base - 4)}m-4 -6l4 6l4 -6M${f1(x + 6)} ${f1(y + 10)}l4 -6l4 6" fill="none" stroke="${INK}" stroke-width="1.8"/>` + txt(x + l / 2 + 7, base - h / 2 + 7, lab(p.cols[i][1]));
     x += l;
   });
-  s += late + (p.parts ? "" : put("l", x0 + fw / 2, base + 24, lab(L))) + put("h", x0 - 8, base - hs[0] / 2 + 7, hl, "end") + put("w", xr + dx / 2 + 8, base - dy / 2 + 18, lab(p.w), "start");
+  s += late + (p.parts ? "" : put("l", x0 + fw / 2, base + 24, lab(L, 0))) + put("h", x0 - 8, base - hs[0] / 2 + 7, hl, "end") + put("w", xr + dx / 2 + 8, base - dy / 2 + 18, lab(p.w, 1), "start");
   if (!one) s += put("hr", xr + dx + 8, base - dy - hs[n - 1] / 2 + 5, hr, "start");
   const say = p.cols.map(([l, h]) => `${p.ask === "l" ? "?" : l} long and ${h} tall`).join(", ");
   return `<svg class="art qz-count" viewBox="-2 -2 ${f1(W + 6)} ${f1(H + 9)}" role="img" aria-label="${p.ask ? "A prism with one unknown edge" : `${one ? "A rectangular prism" : `A figure of ${n} prisms`}, in ${p.u}: ${say}, ${p.w} wide`}.">${s}</svg>`;

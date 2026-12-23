@@ -1778,7 +1778,21 @@
   things only. No new picture kind: `fgrid`, `dgrid`, `fbar`, `fline`, `tdia` and `pstrip` are used. Seen at 390x844, 360x640 and
   844x390. Repaired on the way: nine kinds that could repeat a Grade 5 question (now with numbers past its range), decimals of
   eightieths that were rounded, estimates that did not go to the nearest ten, and picture questions of 3 lines.
-- **Next:** Grade 6 Topic 7, in a new session, from its card `docs/prompts/MathMode_M9_G6.md`. Both cut-off repairs are on main
+- **Grade 6 Topic 7 "Solve Area, Surface Area, and Volume Problems" (M9, 23 Dec 2026), 20 chapters, 7.1.1 to 7.8.3** (owner's
+  list, 8 lessons; the "Also consider" items 7.5.3 and 7.8.3 are chapters; none created). `src/math/g6/t07.ts`, 120 kinds of
+  questions (6 for each chapter), most with two sentence forms. `checkT7` in `test/g6/check07.ts` works every answer out again:
+  a figure is measured from its corners, and every length written at it must be the drawn one; nets are folded there (a cube is
+  rolled over its six squares); the words have one reader for each kind of question. It goes past Grade 5 (Common Core 6.G.A.1 to
+  A.4; Grade 5 has parallelograms and boxes with whole edges): parallelograms with two pairs of side and height, why the formulas
+  of triangles and trapezoids are true, kites, figures put together or with parts cut out, corners on the coordinate plane,
+  nets, faces, edges and vertices of prisms and pyramids, surface area also backward, volume with fractional edges, small cubes
+  with an edge of 1/2, 1/3 or 1/4, and scaled boxes. **Metric and US:** 7.1.2, 7.2.2, 7.2.3, 7.3.2, 7.3.3, 7.4.1, 7.4.3 and
+  Lessons 7.6 to 7.8; the others count squares, corners or faces. **Two new picture kinds** in `src/render/art-area.ts`: `afig` (a
+  figure or a net drawn to scale, with lengths, right angles, parts in two colors and a white cut-out) and `solid6` (prisms and
+  pyramids with hidden edges dashed, a triangular prism or a square pyramid with lengths); `prism` in `art-vol.ts` can now write
+  edges as fractions. Seen at 390x844, 360x640 and 844x390. Repaired on the way: picture questions of 3 lines, small triangles as
+  answers, labels wider than the triangle they stand in, and a rhombus whose two pairs of side and height were the same numbers.
+- **Next:** Grade 6 Topic 8, in a new session, from its card `docs/prompts/MathMode_M9_G6.md`. Both cut-off repairs are on main
   (pull request #82).
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.
