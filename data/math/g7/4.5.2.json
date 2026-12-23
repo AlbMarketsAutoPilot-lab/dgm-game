@@ -1,0 +1,149 @@
+{
+  "id": "g7-4.5.2",
+  "number": "4.5.2",
+  "name": "Factors of linear expressions",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Pull out a factor",
+      "text": "To factor means to write a sum as a product. Find the greatest common factor of all the terms, divide every term by it, and put the results in parentheses. You can also take out a negative number: then every sign changes. Or take out a fraction: dividing by a fraction is multiplying by its reciprocal. An expression is factored completely if the terms in the parentheses have no common factor but 1. Both parts of the product are factors: the number and the sum."
+    },
+    {
+      "heading": "Example",
+      "text": "130x − 390y + 260: the greatest common factor is 130. **130(x − 3y + 2)**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Take the greatest common factor out of 120x − 144. What do you get?",
+          "answer": "24(5x − 6)",
+          "wrong": [
+            {
+              "option": "3(40x − 48)",
+              "text": "The value is right, but 3 is not the greatest common factor. Check: 24 × 5x = 120x and 24 × (−6) = −144."
+            },
+            {
+              "option": "24(5x − 144)",
+              "text": "The last term is divided by 24 too. Check: 24 × 5x = 120x and 24 × (−6) = −144."
+            },
+            {
+              "option": "24(120x − 6)",
+              "text": "The first term is divided by 24 too. Check: 24 × 5x = 120x and 24 × (−6) = −144."
+            }
+          ],
+          "right": "24(5x − 6). Check: 24 × 5x = 120x and 24 × (−6) = −144."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "28n + 36 is an integer times one of these. Which one?",
+          "answer": "7n + 9",
+          "wrong": [
+            {
+              "option": "7n − 9",
+              "text": "4 times that has the wrong sign at the end. 28n + 36 = 4(7n + 9)."
+            },
+            {
+              "option": "7n + 36",
+              "text": "Only the first term was divided. 28n + 36 = 4(7n + 9)."
+            },
+            {
+              "option": "9n + 7",
+              "text": "The two numbers are switched. 28n + 36 = 4(7n + 9)."
+            }
+          ],
+          "right": "7n + 9. 28n + 36 = 4(7n + 9)."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Factor out −2 from −22p + 6.",
+          "answer": "−2(11p − 3)",
+          "wrong": [
+            {
+              "option": "−2(−22p − 3)",
+              "text": "The first term is divided by −2 too. Check: −2 × 11p = −22p and −2 × (−3) = 6."
+            },
+            {
+              "option": "−2(11p + 3)",
+              "text": "−2 times the last term must give 6. Check: −2 × 11p = −22p and −2 × (−3) = 6."
+            },
+            {
+              "option": "−2(11p + 6)",
+              "text": "The last term is divided by −2 too. Check: −2 × 11p = −22p and −2 × (−3) = 6."
+            }
+          ],
+          "right": "−2(11p − 3). Check: −2 × 11p = −22p and −2 × (−3) = 6."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Write −1 1/3 x − 1/6 as a product with the factor −1/6.",
+          "answer": "−1/6(8x + 1)",
+          "wrong": [
+            {
+              "option": "1/6(8x + 1)",
+              "text": "The factor is −1/6, so the signs would all be wrong. Check: −1/6 × 8x = −1 1/3 x and −1/6 × 1 = −1/6."
+            },
+            {
+              "option": "−1/6(8x − 1)",
+              "text": "−1/6 times the last term must give −1/6. Check: −1/6 × 8x = −1 1/3 x and −1/6 × 1 = −1/6."
+            },
+            {
+              "option": "−1/6(−1 1/3 x + 1)",
+              "text": "The first term is divided by −1/6 too. Check: −1/6 × 8x = −1 1/3 x and −1/6 × 1 = −1/6."
+            }
+          ],
+          "right": "−1/6(8x + 1). Check: −1/6 × 8x = −1 1/3 x and −1/6 × 1 = −1/6."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Factor 90p − 20q + 50. Take out the greatest common factor.",
+          "answer": "10(9p − 2q + 5)",
+          "wrong": [
+            {
+              "option": "5(18p − 4q + 10)",
+              "text": "The value is right, but 5 is not the greatest common factor. Check: 10 × 9p = 90p, 10 × (−2q) = −20q, and 10 × 5 = 50."
+            },
+            {
+              "option": "10(90p − 2q + 5)",
+              "text": "The first term is divided by 10 too. Check: 10 × 9p = 90p, 10 × (−2q) = −20q, and 10 × 5 = 50."
+            },
+            {
+              "option": "10(9p − 2q + 50)",
+              "text": "The last term is divided by 10 too. Check: 10 × 9p = 90p, 10 × (−2q) = −20q, and 10 × 5 = 50."
+            }
+          ],
+          "right": "10(9p − 2q + 5). Check: 10 × 9p = 90p, 10 × (−2q) = −20q, and 10 × 5 = 50."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "All four products are equal to 196a − 84b. Which one cannot be factored any more?",
+          "answer": "28(7a − 3b)",
+          "wrong": [
+            {
+              "option": "4(49a − 21b)",
+              "text": "The terms in the parentheses still have the common factor 7. 7 and 3 have no common factor but 1."
+            },
+            {
+              "option": "14(14a − 6b)",
+              "text": "The terms in the parentheses still have the common factor 2. 7 and 3 have no common factor but 1."
+            },
+            {
+              "option": "7(28a − 12b)",
+              "text": "The terms in the parentheses still have the common factor 4. 7 and 3 have no common factor but 1."
+            }
+          ],
+          "right": "28(7a − 3b). 7 and 3 have no common factor but 1."
+        }
+      ]
+    }
+  ]
+}

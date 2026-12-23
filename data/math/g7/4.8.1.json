@@ -1,0 +1,149 @@
+{
+  "id": "g7-4.8.1",
+  "number": "4.8.1",
+  "name": "Identify equivalent linear expressions: word problems",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two ways to say it",
+      "text": "The same amount can be written in different ways, and each way tells something else. The price and 8% of it is the same as 1.08 times the price, because the price is 100% of itself. A price less 8% is 0.92 times the price. If many people each pay for two things, you can add first and then multiply, or multiply each and then add. To check two expressions, expand them and put like terms together. If a second percent is taken later, multiply the factors."
+    },
+    {
+      "heading": "Example",
+      "text": "A price p with 8% tax: p + 0.08p = **1.08p**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A trip costs t dollars. With a student discount of 16%, Kai pays t − 0.16t. Which expression shows the same amount?",
+          "answer": "0.84t",
+          "wrong": [
+            {
+              "option": "t − 16",
+              "text": "16% is not the number 16. t is 1t, and 1 − 0.16 = 0.84."
+            },
+            {
+              "option": "0.16t",
+              "text": "That is only the part that is taken off. t is 1t, and 1 − 0.16 = 0.84."
+            },
+            {
+              "option": "t − 0.16",
+              "text": "0.16 must be multiplied by t. t is 1t, and 1 − 0.16 = 0.84."
+            }
+          ],
+          "right": "0.84t. t is 1t, and 1 − 0.16 = 0.84."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Each of 8 tickets costs t dollars, and a coupon takes $2 off every ticket. Ana writes 8(t − 2) for the total. Which expression is equivalent?",
+          "answer": "8t − 16",
+          "wrong": [
+            {
+              "option": "8t − 10",
+              "text": "Multiply 2 by 8, do not add. 8 × t = 8t and 8 × 2 = 16."
+            },
+            {
+              "option": "t − 16",
+              "text": "Here t dollars count 8 times too. 8 × t = 8t and 8 × 2 = 16."
+            },
+            {
+              "option": "8t + 16",
+              "text": "This amount is taken off, not added. 8 × t = 8t and 8 × 2 = 16."
+            }
+          ],
+          "right": "8t − 16. 8 × t = 8t and 8 × 2 = 16."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A frame is x wide and 5x − 4 high. Which expression is not its perimeter?",
+          "answer": "10x − 8",
+          "wrong": [
+            {
+              "option": "2(6x − 4)",
+              "text": "This is the perimeter: it can be written as 12x − 8. In 10x − 8, the two widths are missing."
+            },
+            {
+              "option": "12x − 8",
+              "text": "This is the perimeter: it can be written as 12x − 8. In 10x − 8, the two widths are missing."
+            },
+            {
+              "option": "x + x + 10x − 8",
+              "text": "This is the perimeter: it can be written as 12x − 8. In 10x − 8, the two widths are missing."
+            }
+          ],
+          "right": "10x − 8. In 10x − 8, the two widths are missing."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A drum cost r dollars. Now it costs 0.86r dollars. How has the price changed?",
+          "answer": "14% less than before",
+          "wrong": [
+            {
+              "option": "14% more than before",
+              "text": "0.86r is less than r. 0.86r = r − 0.14r."
+            },
+            {
+              "option": "86% less than before",
+              "text": "The new price is 86% of the old one. The change is 14%. 0.86r = r − 0.14r."
+            },
+            {
+              "option": "86% more than before",
+              "text": "The factor is less than 1, so the price went down. 0.86r = r − 0.14r."
+            }
+          ],
+          "right": "14% less than before. 0.86r = r − 0.14r."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A club buys n shirts for $14 each, pays $3 for the print on each shirt, and gets $6 off the total. Sam writes 17(n − 6), Lea writes 14n + 3n − 6. Who has the right cost?",
+          "answer": "Only Lea",
+          "wrong": [
+            {
+              "option": "Only Sam",
+              "text": "Sam is wrong: $6 is taken off only once. The cost is 17n − 6. $6 is taken off only once."
+            },
+            {
+              "option": "Both of them",
+              "text": "Sam is wrong: $6 is taken off only once. The cost is 17n − 6. $6 is taken off only once."
+            },
+            {
+              "option": "Neither of them",
+              "text": "Lea is right: 14n + 3n − 6 is the same as 17n − 6. The cost is 17n − 6. $6 is taken off only once."
+            }
+          ],
+          "right": "Only Lea. The cost is 17n − 6. $6 is taken off only once."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A store buys a coat for d dollars and adds 55%. Later it takes 20% off that price. Which expression is the price now?",
+          "answer": "1.24d",
+          "wrong": [
+            {
+              "option": "1.55d",
+              "text": "That is the price before the 20% off. 1.55 × 0.8 = 1.24."
+            },
+            {
+              "option": "1.86d",
+              "text": "The 20% is taken off, not added. 1.55 × 0.8 = 1.24."
+            },
+            {
+              "option": "0.44d",
+              "text": "The price before was 1.55d, not 0.55d. 1.55 × 0.8 = 1.24."
+            }
+          ],
+          "right": "1.24d. 1.55 × 0.8 = 1.24."
+        }
+      ]
+    }
+  ]
+}

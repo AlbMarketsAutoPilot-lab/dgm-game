@@ -281,16 +281,16 @@ export function amod(p: AMod): string {
   return card17(W, H, `A rectangle in ${n} parts: side ${nm(p.side)}; lengths ${p.tops.map(nm).join(", ")}; areas ${p.parts.map(nm).join(", ")}.`, s);
 }
 // Rows of boxes in one strip each: a box is a letter ("x", "2y") or a number ("1", "6"), as wide as its kind; `names` stand
-// on the left. "?" is a red question mark.
+// on the left. "?" is a red question mark. Algebra tiles (Grade 7 Topic 4): "−x" and "−1" are red boxes.
 export type XBar = { kind: "xbar"; rows: string[][]; names?: string[] };
 export function xbar(p: XBar): string {
-  const FS = 24, nw = p.names ? Math.max(...p.names.map((t) => t.length)) * FS * 0.56 + 22 : 12, bh = 40, gap = 12, wd = (t: string) => (/[a-z]/.test(t) ? (t.includes("y") ? 72 : 56) : t === "1" ? 27 : t === "?" ? 46 : 42);
+  const FS = 24, nw = p.names ? Math.max(...p.names.map((t) => t.length)) * FS * 0.56 + 22 : 12, bh = 40, gap = 12, wd = (t: string) => (/[a-z]/.test(t) ? (t.includes("y") ? 72 : 56) : t === "1" ? 27 : t === "−1" ? 40 : t === "?" ? 46 : 42);
   const W = nw + Math.max(...p.rows.map((r) => r.reduce((a, t) => a + wd(t), 0))) + 14, H = 12 + p.rows.length * (bh + gap);
   let s = "";
   p.rows.forEach((r, i) => {
     const y = 12 + i * (bh + gap); let x = nw;
     if (p.names) s += t17(nw - 10, y + 28, p.names[i], "end", FS);
-    for (const t of r) { const k = wd(t); s += `<rect x="${f1(x)}" y="${y}" width="${k}" height="${bh}" fill="${t === "?" ? "#ffffff" : AREA6[/[a-z]/.test(t) ? (t.includes("y") ? 2 : 0) : 1]}" ${S2}/>` + mark6(x + k / 2, y + 28, t); x += k; }
+    for (const t of r) { const k = wd(t); s += `<rect x="${f1(x)}" y="${y}" width="${k}" height="${bh}" fill="${t === "?" ? "#ffffff" : t.startsWith("−") ? "#f3b9b0" : AREA6[/[a-z]/.test(t) ? (t.includes("y") ? 2 : 0) : 1]}" ${S2}/>` + mark6(x + k / 2, y + 28, t); x += k; }
   });
   return card17(W, H, `${p.rows.length === 1 ? "A strip" : "Strips"} of boxes: ${p.rows.map((r, i) => `${p.names ? `${p.names[i]}: ` : ""}${r.map((t) => (t === "?" ? "unknown" : t)).join(", ")}`).join("; ")}.`, s);
 }

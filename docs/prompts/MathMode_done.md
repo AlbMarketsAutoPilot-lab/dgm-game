@@ -1845,7 +1845,18 @@
   every answer again; an estimate must be near the exact value and every other option clearly farther. **Metric and US:** 3.4.3;
   the other stories use money and counted things. Pictures: no new kind, `pstrip` and `tdia` in 3.1.3. The small helpers of
   `t02.ts` (`nd`, `nm`, `pickQ`, `retry`, `names`, `some`, `at`, `Q6`) are exported now.
-- **Next:** Grade 7 Topic 4, in a new session (medium effort), from its card `docs/prompts/MathMode_M9_G7.md`, which ends with the
+- **Grade 7 Topic 4 "Generate Equivalent Expressions" (M9, 23 Dec 2026), 17 chapters, 4.1.1 to 4.8.1** (owner's list, 8
+  lessons; the "Also consider" items are chapters; none created). `src/math/g7/t04.ts`, 103 question makers (Common Core 7.EE.A.1,
+  7.EE.A.2): values for negative letters, also with two letters and backwards; expressions for stories with fixed amounts, percents and
+  balances below 0; equivalent or not, and why one equal value is not enough; the properties with negative numbers, and what is not a
+  property; algebra tiles with zero pairs; like terms with decimals and fractions; negative, decimal and fraction factors, expanded and
+  factored out; which expressions are factors; sums and differences, also with a missing expression; two ways to write one amount
+  (p + 0.08p = 1.08p). A linear expression is a list of terms there (`cmb`, `mulT`, `prod`), and `eqv` leaves out every wrong option
+  that is equivalent to the answer. `test/g7/check04.ts` has its own reader of expressions and works out every answer and every "=" of
+  a correction again. No measurement units. Pictures: no new kind; `xbar` shows algebra tiles (red "−x" and "−1"), `amod` takes signs,
+  decimals and fractions; seen at 390x844, 360x640 and 844x390. Repaired on the way: near numbers used as wrong options where they
+  could also be right (`pickN` takes real mistakes only), and common factors that Grade 6 asks with the same numbers.
+- **Next:** Grade 7 Topic 5, in a new session (medium effort), from its card `docs/prompts/MathMode_M9_G7.md`, which ends with the
   prompts to paste.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

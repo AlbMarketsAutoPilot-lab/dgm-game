@@ -1,0 +1,267 @@
+{
+  "id": "g7-4.3.1",
+  "number": "4.3.1",
+  "name": "Simplify expressions by combining like terms: with algebra tiles",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Tiles that cancel out",
+      "text": "A blue tile stands for x, a yellow one for 1. Red tiles are their opposites: −x and −1. A tile and its opposite make 0, so you can take away such a zero pair, and the value stays the same. Always take away both tiles of a pair. Tiles with x never make a pair with tiles with 1. What is left shows the simplest form: count the tiles with x first, then the small ones. Red tiles give a minus sign. To add two groups, put all tiles together."
+    },
+    {
+      "heading": "Example",
+      "text": "10 tiles with x, 12 with −1 and 1 with 1: one zero pair goes away. **10x − 11** is left."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Count the tiles. Which expression is it?",
+          "answer": "−3x − 4",
+          "wrong": [
+            {
+              "option": "−3x + 4",
+              "text": "The small tiles that count here are red, so they stand for −1. There are 3 tiles with −x and 4 tiles with −1."
+            },
+            {
+              "option": "3x + 4",
+              "text": "Both signs are wrong. Red tiles are negative. There are 3 tiles with −x and 4 tiles with −1."
+            },
+            {
+              "option": "−4x − 3",
+              "text": "The numbers of long and small tiles are switched. There are 3 tiles with −x and 4 tiles with −1."
+            }
+          ],
+          "right": "−3x − 4. There are 3 tiles with −x and 4 tiles with −1.",
+          "pic": {
+            "kind": "xbar",
+            "rows": [
+              [
+                "−x",
+                "−x",
+                "−x"
+              ],
+              [
+                "−1",
+                "−1",
+                "−1",
+                "−1"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A 1 and a −1 make 0. Which expression is left?",
+          "answer": "3x − 2",
+          "wrong": [
+            {
+              "option": "3x + 2",
+              "text": "The small tiles that count here are red, so they stand for −1. 2 − 4 = −2, and the tiles with x are 3x."
+            },
+            {
+              "option": "−3x − 2",
+              "text": "The tiles with x are blue: they count x. 2 − 4 = −2, and the tiles with x are 3x."
+            },
+            {
+              "option": "3x + 6",
+              "text": "A 1 and a −1 make 0, not 2. 2 − 4 = −2, and the tiles with x are 3x."
+            }
+          ],
+          "right": "3x − 2. 2 − 4 = −2, and the tiles with x are 3x.",
+          "pic": {
+            "kind": "xbar",
+            "rows": [
+              [
+                "x",
+                "x",
+                "x"
+              ],
+              [
+                "1",
+                "1",
+                "−1",
+                "−1",
+                "−1",
+                "−1"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Take away all zero pairs. Which expression is left?",
+          "answer": "x − 4",
+          "wrong": [
+            {
+              "option": "5x − 4",
+              "text": "A tile with x and a tile with −x make 0. 3x − 2x = x and 1 − 5 = −4."
+            },
+            {
+              "option": "x + 4",
+              "text": "The small tiles that count here are red, so they stand for −1. 3x − 2x = x and 1 − 5 = −4."
+            },
+            {
+              "option": "x + 6",
+              "text": "A 1 and a −1 make 0, not 2. 3x − 2x = x and 1 − 5 = −4."
+            }
+          ],
+          "right": "x − 4. 3x − 2x = x and 1 − 5 = −4.",
+          "pic": {
+            "kind": "xbar",
+            "rows": [
+              [
+                "−x",
+                "x",
+                "−x",
+                "x",
+                "x"
+              ],
+              [
+                "−1",
+                "−1",
+                "−1",
+                "1",
+                "−1",
+                "−1"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Take away all zero pairs. How many tiles are left?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "The tiles with x that are left count too. The zero pairs are 3 × 2 = 6 tiles, and 13 − 6 = 7."
+            },
+            {
+              "option": "10",
+              "text": "Every zero pair takes away 2 tiles, not 1. The zero pairs are 3 × 2 = 6 tiles, and 13 − 6 = 7."
+            },
+            {
+              "option": "13",
+              "text": "Those are all tiles, before the zero pairs are taken away. The zero pairs are 3 × 2 = 6 tiles, and 13 − 6 = 7."
+            }
+          ],
+          "right": "7. The zero pairs are 3 × 2 = 6 tiles, and 13 − 6 = 7.",
+          "pic": {
+            "kind": "xbar",
+            "rows": [
+              [
+                "x",
+                "x",
+                "−x",
+                "x",
+                "−x",
+                "x"
+              ],
+              [
+                "−1",
+                "−1",
+                "−1",
+                "1",
+                "−1",
+                "−1",
+                "−1"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Add A and B. Which expression is the sum in simplest form?",
+          "answer": "2x + 4",
+          "wrong": [
+            {
+              "option": "6x + 4",
+              "text": "Red tiles with −x count as negative. A is −2x + 3 and B is 4x + 1. −2x + 4x = 2x and 3 + 1 = 4."
+            },
+            {
+              "option": "−2x + 4",
+              "text": "The term with x has the wrong sign. A is −2x + 3 and B is 4x + 1. −2x + 4x = 2x and 3 + 1 = 4."
+            },
+            {
+              "option": "−6x + 2",
+              "text": "That is A minus B. Add the tiles. A is −2x + 3 and B is 4x + 1. −2x + 4x = 2x and 3 + 1 = 4."
+            }
+          ],
+          "right": "2x + 4. A is −2x + 3 and B is 4x + 1. −2x + 4x = 2x and 3 + 1 = 4.",
+          "pic": {
+            "kind": "xbar",
+            "rows": [
+              [
+                "−x",
+                "−x",
+                "1",
+                "1",
+                "1"
+              ],
+              [
+                "x",
+                "x",
+                "x",
+                "x",
+                "1"
+              ]
+            ],
+            "names": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which tiles must be added to get 3x + 5?",
+          "answer": "7x + 11",
+          "wrong": [
+            {
+              "option": "7x − 11",
+              "text": "The number without a letter has the wrong sign. The tiles show −4x − 6. From −4x to 3x it is 7x, and from −6 to 5 it is 11."
+            },
+            {
+              "option": "3x + 5",
+              "text": "That is the goal. Some tiles are there already. The tiles show −4x − 6. From −4x to 3x it is 7x, and from −6 to 5 it is 11."
+            },
+            {
+              "option": "−x − 1",
+              "text": "That adds the two expressions. Look for the difference. The tiles show −4x − 6. From −4x to 3x it is 7x, and from −6 to 5 it is 11."
+            }
+          ],
+          "right": "7x + 11. The tiles show −4x − 6. From −4x to 3x it is 7x, and from −6 to 5 it is 11.",
+          "pic": {
+            "kind": "xbar",
+            "rows": [
+              [
+                "−x",
+                "−x",
+                "−x",
+                "−x"
+              ],
+              [
+                "−1",
+                "−1",
+                "−1",
+                "−1",
+                "−1",
+                "−1"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

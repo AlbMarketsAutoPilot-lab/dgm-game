@@ -63,6 +63,8 @@ nearest Topic alone (table below).
   In `art-area.ts` (Grade 6 Topic 7): `afig` figures and nets drawn to scale with lengths, `solid6` prisms and pyramids.
   In `art-stat.ts` (Grade 6 Topic 8): `dplot` dot plot, `bplot` box plots, `hist` histogram (`sm: true` when the picture is an answer).
   `iline` carries arrows with `jp` (sums, differences and equal jumps; Grade 7 Topic 1).
+  `xbar` also shows algebra tiles ("x", "1", red "−x", "−1"), and `amod` signs, decimals and fractions (Grade 7 Topic 4; the
+  lists of terms `cmb`, `mulT`, `prod`, `eqv` for linear expressions are in `t04.ts`).
 - **A new kind only when a chapter needs it** (for example circles, crossing lines with angles, spinners, tree diagrams of outcomes): one kind
   with options, not several alike; the look of the others; numbers readable at 844x390 (grids at most 6 spaces high,
   `quad4` 5 across and 3 up); texts in a picture question at most two lines on a phone.

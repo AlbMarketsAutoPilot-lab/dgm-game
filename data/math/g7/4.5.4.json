@@ -1,0 +1,149 @@
+{
+  "id": "g7-4.5.4",
+  "number": "4.5.4",
+  "name": "Sort factors of variable expressions",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Does it go in?",
+      "text": "A factor of a term goes into it without a remainder. Check two things: the number must go into the number, and each letter must be in the term often enough. So 1, single letters, and products of them can be factors. A sum has factors too: a number is a factor of a sum if it goes into every term. If you write the sum as a number times parentheses, the sum in the parentheses is also a factor. A letter that is not in every term is not one."
+    },
+    {
+      "heading": "Example",
+      "text": "100x has the factors 4, 25x and 50, but not 200. **100x + 300 has the factor x + 3.**"
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which term goes into 56s without a remainder?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "56st",
+              "text": "56s does not have the factor t. 2 × 28s = 56s."
+            },
+            {
+              "option": "14s²",
+              "text": "56s does not have that many factors s. 2 × 28s = 56s."
+            },
+            {
+              "option": "3",
+              "text": "3 does not go into 56. 2 × 28s = 56s."
+            }
+          ],
+          "right": "2. 2 × 28s = 56s."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Three of these are factors of 50st. Which one is not?",
+          "answer": "26",
+          "wrong": [
+            {
+              "option": "10s",
+              "text": "It is a factor: 10s × 5t = 50st. 26 does not go into 50."
+            },
+            {
+              "option": "25st",
+              "text": "It is a factor: 25st × 2 = 50st. 26 does not go into 50."
+            },
+            {
+              "option": "25t",
+              "text": "It is a factor: 25t × 2s = 50st. 26 does not go into 50."
+            }
+          ],
+          "right": "26. 26 does not go into 50."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which term is a common factor of 42a and 30ab?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "42",
+              "text": "It is a factor of only one of them. 42 does not go into 30. 6 × 7a = 42a. 6 × 5ab = 30ab."
+            },
+            {
+              "option": "15a",
+              "text": "It is a factor of only one of them. 15 does not go into 42. 6 × 7a = 42a. 6 × 5ab = 30ab."
+            },
+            {
+              "option": "30a",
+              "text": "It is a factor of only one of them. 30 does not go into 42. 6 × 7a = 42a. 6 × 5ab = 30ab."
+            }
+          ],
+          "right": "6. 6 × 7a = 42a. 6 × 5ab = 30ab."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "In which list is everything a factor of 18k − 162?",
+          "answer": "3, 6, k − 9",
+          "wrong": [
+            {
+              "option": "3, 6, k − 162",
+              "text": "18 multiplies both terms: the factor is k − 9. 18k − 162 = 18(k − 9), so all factors of 18 and k − 9 are factors."
+            },
+            {
+              "option": "2, 7, k − 9",
+              "text": "7 does not go into 18k. 18k − 162 = 18(k − 9), so all factors of 18 and k − 9 are factors."
+            },
+            {
+              "option": "2, 18, k + 9",
+              "text": "The factor in parentheses is k − 9. Look at the sign. 18k − 162 = 18(k − 9), so all factors of 18 and k − 9 are factors."
+            }
+          ],
+          "right": "3, 6, k − 9. 18k − 162 = 18(k − 9), so all factors of 18 and k − 9 are factors."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many of these terms go into 63pq: 63p, 9pq, 9, 21pq, p, 126pq?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "That is how many are not factors. The factors are 21pq, 9, 9pq, 63p, p."
+            },
+            {
+              "option": "4",
+              "text": "One more goes in. Check the numbers and the letters. The factors are 21pq, 9, 9pq, 63p, p."
+            },
+            {
+              "option": "3",
+              "text": "That is 2 too little. The factors are 21pq, 9, 9pq, 63p, p."
+            }
+          ],
+          "right": "5. The factors are 21pq, 9, 9pq, 63p, p."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number is a factor of −63p + 42, but not of 36p − 24?",
+          "answer": "21",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "8 is a factor of neither of them. The greatest common factor of the terms is 21 in the first and 12 in the second. 21 goes into 21, but not into 12."
+            },
+            {
+              "option": "3",
+              "text": "3 is a factor of both expressions. The greatest common factor of the terms is 21 in the first and 12 in the second. 21 goes into 21, but not into 12."
+            },
+            {
+              "option": "11",
+              "text": "11 is a factor of neither of them. The greatest common factor of the terms is 21 in the first and 12 in the second. 21 goes into 21, but not into 12."
+            }
+          ],
+          "right": "21. The greatest common factor of the terms is 21 in the first and 12 in the second. 21 goes into 21, but not into 12."
+        }
+      ]
+    }
+  ]
+}

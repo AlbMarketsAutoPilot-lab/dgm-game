@@ -1,0 +1,149 @@
+{
+  "id": "g7-4.1.1",
+  "number": "4.1.1",
+  "name": "Evaluate linear expressions",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Put the number in",
+      "text": "To find the value of an expression, write the number in place of the letter. A letter right after a number means “times”. If the number is negative, put it in parentheses, so that its sign does not get lost. Then follow the usual order: parentheses first, then multiply, and add or subtract at the end. Subtracting a negative number is the same as adding its opposite. If the factor in front of the letter is negative, a greater number gives a smaller value."
+    },
+    {
+      "heading": "Example",
+      "text": "60x − 45 for x = −20: 60 × (−20) − 45 = −1,200 − 45 = **−1,245**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the value of 3t + 39 for t = −8?",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "−15",
+              "text": "The number is right, but its sign is wrong. 3 × (−8) + 39 = −24 + 39 = 15."
+            },
+            {
+              "option": "63",
+              "text": "The value of t is −8, not 8. 3 × (−8) + 39 = −24 + 39 = 15."
+            },
+            {
+              "option": "93",
+              "text": "Multiply first, then add or subtract. 3 × (−8) + 39 = −24 + 39 = 15."
+            }
+          ],
+          "right": "15. 3 × (−8) + 39 = −24 + 39 = 15."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the value of −11 − 7k for k = −7?",
+          "answer": "38",
+          "wrong": [
+            {
+              "option": "−38",
+              "text": "The number is right, but its sign is wrong. −11 − 7 × (−7) = −11 − (−49) = 38."
+            },
+            {
+              "option": "−60",
+              "text": "The last part is subtracted. Look at the signs again. −11 − 7 × (−7) = −11 − (−49) = 38."
+            },
+            {
+              "option": "−11",
+              "text": "7k means 7 times k, not 7 plus k. −11 − 7 × (−7) = −11 − (−49) = 38."
+            }
+          ],
+          "right": "38. −11 − 7 × (−7) = −11 − (−49) = 38."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the value of −2.7n + 5.1 for n = −6?",
+          "answer": "21.3",
+          "wrong": [
+            {
+              "option": "−21.3",
+              "text": "The number is right, but its sign is wrong. −2.7 × (−6) + 5.1 = 16.2 + 5.1 = 21.3."
+            },
+            {
+              "option": "−11.1",
+              "text": "The value of n is −6, not 6. −2.7 × (−6) + 5.1 = 16.2 + 5.1 = 21.3."
+            },
+            {
+              "option": "21.4",
+              "text": "That is 0.1 too much. −2.7 × (−6) + 5.1 = 16.2 + 5.1 = 21.3."
+            }
+          ],
+          "right": "21.3. −2.7 × (−6) + 5.1 = 16.2 + 5.1 = 21.3."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Work out −5/6 n − 5 1/6 for n = −10.",
+          "answer": "3 1/6",
+          "wrong": [
+            {
+              "option": "−3 1/6",
+              "text": "The number is right, but its sign is wrong. −5/6 × (−10) − 5 1/6 = 8 1/3 − 5 1/6 = 3 1/6."
+            },
+            {
+              "option": "−13 1/2",
+              "text": "The value of n is −10, not 10. −5/6 × (−10) − 5 1/6 = 8 1/3 − 5 1/6 = 3 1/6."
+            },
+            {
+              "option": "3",
+              "text": "That is 1/6 too little. −5/6 × (−10) − 5 1/6 = 8 1/3 − 5 1/6 = 3 1/6."
+            }
+          ],
+          "right": "3 1/6. −5/6 × (−10) − 5 1/6 = 8 1/3 − 5 1/6 = 3 1/6."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Work out 3(m + 9) − 15 for m = 12.",
+          "answer": "48",
+          "wrong": [
+            {
+              "option": "−48",
+              "text": "The number is right, but its sign is wrong. 12 + 9 = 21, then 3 × 21 = 63, and 63 − 15 = 48."
+            },
+            {
+              "option": "30",
+              "text": "Work out the parentheses first: 3 multiplies all of it. 12 + 9 = 21, then 3 × 21 = 63, and 63 − 15 = 48."
+            },
+            {
+              "option": "−78",
+              "text": "The factor in front is 3, not −3. 12 + 9 = 21, then 3 × 21 = 63, and 63 − 15 = 48."
+            }
+          ],
+          "right": "48. 12 + 9 = 21, then 3 × 21 = 63, and 63 − 15 = 48."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The value of −11y + 10 is −155. Which number is y?",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "−15",
+              "text": "For y = −15 the value is 175, not −155. −11 × 15 + 10 = −165 + 10 = −155."
+            },
+            {
+              "option": "14",
+              "text": "For y = 14 the value is −144, not −155. −11 × 15 + 10 = −165 + 10 = −155."
+            },
+            {
+              "option": "13",
+              "text": "For y = 13 the value is −133, not −155. −11 × 15 + 10 = −165 + 10 = −155."
+            }
+          ],
+          "right": "15. −11 × 15 + 10 = −165 + 10 = −155."
+        }
+      ]
+    }
+  ]
+}

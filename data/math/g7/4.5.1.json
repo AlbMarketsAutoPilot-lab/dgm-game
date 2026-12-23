@@ -1,0 +1,223 @@
+{
+  "id": "g7-4.5.1",
+  "number": "4.5.1",
+  "name": "Factor linear expressions: area models",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "From the parts to the product",
+      "text": "Now the parts are known, and you go back to the side and the tops. Every part is side times top, so divide a part by the side to find its top, or divide a part by its top to find the side. Look at the signs: a negative side changes them all. If only the parts are given, look for the greatest common factor of the numbers and use it as the side. Then write the side in front of the sum of the tops. Multiply again to check."
+    },
+    {
+      "heading": "Example",
+      "text": "Parts −150x and 390, side −30: the tops are 5x and −13. The product is **−30(5x − 13)**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Every part is side × top. Which top is missing?",
+          "answer": "−12",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "Look at the sign of the part: 3 times the top gives −36. −36 ÷ 3 = −12."
+            },
+            {
+              "option": "−36",
+              "text": "That is the part. Divide it by the side. −36 ÷ 3 = −12."
+            },
+            {
+              "option": "−12t",
+              "text": "This part has no t. −36 ÷ 3 = −12."
+            }
+          ],
+          "right": "−12. −36 ÷ 3 = −12.",
+          "pic": {
+            "kind": "amod",
+            "side": "3",
+            "tops": [
+              "6t",
+              "?"
+            ],
+            "parts": [
+              "18t",
+              "−36"
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Every part is side × top. Which number is the side?",
+          "answer": "−7",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "The number is right, but its sign is wrong. −7 × 3p = −21p and −7 × (−4) = 28."
+            },
+            {
+              "option": "−6",
+              "text": "−6 × 3p would be −18p. −7 × 3p = −21p and −7 × (−4) = 28."
+            },
+            {
+              "option": "−4",
+              "text": "That is a top, not the side. −7 × 3p = −21p and −7 × (−4) = 28."
+            }
+          ],
+          "right": "−7. −7 × 3p = −21p and −7 × (−4) = 28.",
+          "pic": {
+            "kind": "amod",
+            "side": "?",
+            "tops": [
+              "3p",
+              "−4"
+            ],
+            "parts": [
+              "−21p",
+              "28"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Take out the greatest common factor. Which product fits?",
+          "answer": "4(9n − 4)",
+          "wrong": [
+            {
+              "option": "2(18n − 8)",
+              "text": "The value is right, but 2 is not the greatest common factor. Check: 4 × 9n = 36n and 4 × (−4) = −16."
+            },
+            {
+              "option": "4(9n + 4)",
+              "text": "4 times the last term must give −16. Check: 4 × 9n = 36n and 4 × (−4) = −16."
+            },
+            {
+              "option": "4(9n − 16)",
+              "text": "The last term is divided by 4 too. Check: 4 × 9n = 36n and 4 × (−4) = −16."
+            }
+          ],
+          "right": "4(9n − 4). Check: 4 × 9n = 36n and 4 × (−4) = −16.",
+          "pic": {
+            "kind": "amod",
+            "side": "?",
+            "tops": [
+              "?",
+              "?"
+            ],
+            "parts": [
+              "36n",
+              "−16"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The side is negative. Which product do the two parts make?",
+          "answer": "−12(5y − 6)",
+          "wrong": [
+            {
+              "option": "−12(5y + 6)",
+              "text": "−12 times the last term must give 72. Check: −12 × 5y = −60y and −12 × (−6) = 72."
+            },
+            {
+              "option": "−12(5y + 72)",
+              "text": "The last term is divided by −12 too. Check: −12 × 5y = −60y and −12 × (−6) = 72."
+            },
+            {
+              "option": "12(5y − 6)",
+              "text": "The factor is −12, so the signs would all be wrong. Check: −12 × 5y = −60y and −12 × (−6) = 72."
+            }
+          ],
+          "right": "−12(5y − 6). Check: −12 × 5y = −60y and −12 × (−6) = 72.",
+          "pic": {
+            "kind": "amod",
+            "side": "−12",
+            "tops": [
+              "?",
+              "?"
+            ],
+            "parts": [
+              "−60y",
+              "72"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Take out 2/3 from both parts. What do you get?",
+          "answer": "2/3(p − 2)",
+          "wrong": [
+            {
+              "option": "2/3(2/3 p − 2)",
+              "text": "The first term is divided by 2/3 too. Check: 2/3 × p = 2/3 p and 2/3 × (−2) = −1 1/3."
+            },
+            {
+              "option": "2/3(p + 2)",
+              "text": "2/3 times the last term must give −1 1/3. Check: 2/3 × p = 2/3 p and 2/3 × (−2) = −1 1/3."
+            },
+            {
+              "option": "2/3(p − 1 1/3)",
+              "text": "The last term is divided by 2/3 too. Check: 2/3 × p = 2/3 p and 2/3 × (−2) = −1 1/3."
+            }
+          ],
+          "right": "2/3(p − 2). Check: 2/3 × p = 2/3 p and 2/3 × (−2) = −1 1/3.",
+          "pic": {
+            "kind": "amod",
+            "side": "2/3",
+            "tops": [
+              "?",
+              "?"
+            ],
+            "parts": [
+              "2/3 p",
+              "−1 1/3"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Divide each part by the side. What do the three tops make?",
+          "answer": "3m + 9n − 12",
+          "wrong": [
+            {
+              "option": "3m − 9n − 12",
+              "text": "−81n ÷ (−9) is 9n. −27m ÷ (−9) = 3m, −81n ÷ (−9) = 9n, 108 ÷ (−9) = −12."
+            },
+            {
+              "option": "3m + 9n + 12",
+              "text": "108 ÷ (−9) is −12. −27m ÷ (−9) = 3m, −81n ÷ (−9) = 9n, 108 ÷ (−9) = −12."
+            },
+            {
+              "option": "−3m − 9n + 12",
+              "text": "The side is negative: −27m ÷ (−9) = 3m. −27m ÷ (−9) = 3m, −81n ÷ (−9) = 9n, 108 ÷ (−9) = −12."
+            }
+          ],
+          "right": "3m + 9n − 12. −27m ÷ (−9) = 3m, −81n ÷ (−9) = 9n, 108 ÷ (−9) = −12.",
+          "pic": {
+            "kind": "amod",
+            "side": "−9",
+            "tops": [
+              "?",
+              "?",
+              "?"
+            ],
+            "parts": [
+              "−27m",
+              "−81n",
+              "108"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
