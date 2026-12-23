@@ -1,0 +1,345 @@
+{
+  "id": "g7-8.8.2",
+  "number": "8.8.2",
+  "name": "Surface area of prisms and pyramids",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Bases and sides",
+      "text": "The surface area is the area of all faces together. A prism has two equal bases. Its side faces are rectangles, and together they are as long as the perimeter of the base and as high as the prism. So take two times the base, and add the perimeter times the height. A pyramid has only one base, and its side faces are triangles. Each triangle is half of base times height. A hole through a solid takes away two pieces outside, but it adds the walls inside."
+    },
+    {
+      "heading": "Example",
+      "text": "Base area 900, perimeter 200, height 100: 1,800 + 20,000 = **21,800**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many square centimeters cover this whole prism?",
+          "answer": "620",
+          "wrong": [
+            {
+              "option": "500",
+              "text": "The two triangles are missing. Two triangles: 2 × 15 × 8 ÷ 2 = 120. Around: (15 + 8 + 17) × 12.5 = 40 × 12.5 = 500. 120 + 500 = 620."
+            },
+            {
+              "option": "750",
+              "text": "That is the volume. Two triangles: 2 × 15 × 8 ÷ 2 = 120. Around: (15 + 8 + 17) × 12.5 = 40 × 12.5 = 500. 120 + 500 = 620."
+            },
+            {
+              "option": "740",
+              "text": "Take half for the triangles. Two triangles: 2 × 15 × 8 ÷ 2 = 120. Around: (15 + 8 + 17) × 12.5 = 40 × 12.5 = 500. 120 + 500 = 620."
+            }
+          ],
+          "right": "620. Two triangles: 2 × 15 × 8 ÷ 2 = 120. Around: (15 + 8 + 17) × 12.5 = 40 × 12.5 = 500. 120 + 500 = 620.",
+          "pic": {
+            "kind": "solid6",
+            "s": "wedge",
+            "b": 15,
+            "h": 8,
+            "k": 0,
+            "L": 12.5,
+            "lab": {
+              "b": "15 cm",
+              "h": "8 cm",
+              "r": "17 cm",
+              "L": "12.5 cm"
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many square meters cover this whole pyramid?",
+          "answer": "161.25",
+          "wrong": [
+            {
+              "option": "105",
+              "text": "The square at the bottom is missing. Square: 7.5 × 7.5 = 56.25. Four triangles: 4 × 7.5 × 7 ÷ 2 = 105. 56.25 + 105 = 161.25."
+            },
+            {
+              "option": "56.25",
+              "text": "That is only the square. Square: 7.5 × 7.5 = 56.25. Four triangles: 4 × 7.5 × 7 ÷ 2 = 105. 56.25 + 105 = 161.25."
+            },
+            {
+              "option": "393.75",
+              "text": "That multiplies three lengths. A surface is an area. Square: 7.5 × 7.5 = 56.25. Four triangles: 4 × 7.5 × 7 ÷ 2 = 105. 56.25 + 105 = 161.25."
+            }
+          ],
+          "right": "161.25. Square: 7.5 × 7.5 = 56.25. Four triangles: 4 × 7.5 × 7 ÷ 2 = 105. 56.25 + 105 = 161.25.",
+          "pic": {
+            "kind": "solid6",
+            "s": "spyr",
+            "b": 7.5,
+            "h": 7,
+            "k": 0,
+            "L": 0,
+            "lab": {
+              "b": "7.5 m",
+              "h": "7 m"
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The base of a prism is a regular pentagon with sides of 2 meters and an area of 6.9 square meters. The prism is 26 meters high. What is its surface area, in square meters?",
+          "answer": "273.8",
+          "wrong": [
+            {
+              "option": "65.8",
+              "text": "There are 5 side faces, not one. Two bases: 2 × 6.9 = 13.8. Sides: 5 × 2 × 26 = 260. 13.8 + 260 = 273.8."
+            },
+            {
+              "option": "266.9",
+              "text": "There are two bases, at the top and at the bottom. Two bases: 2 × 6.9 = 13.8. Sides: 5 × 2 × 26 = 260. 13.8 + 260 = 273.8."
+            },
+            {
+              "option": "49.8",
+              "text": "Multiply the perimeter by the height. Two bases: 2 × 6.9 = 13.8. Sides: 5 × 2 × 26 = 260. 13.8 + 260 = 273.8."
+            }
+          ],
+          "right": "273.8. Two bases: 2 × 6.9 = 13.8. Sides: 5 × 2 × 26 = 260. 13.8 + 260 = 273.8."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The base of a pyramid is a regular octagon with sides of 11 meters and an area of 584.2 square meters. Each side face is a triangle 27 meters high. What is the surface area, in square meters?",
+          "answer": "1,772.2",
+          "wrong": [
+            {
+              "option": "1,188",
+              "text": "The base is missing. 8 triangles: 8 × 11 × 27 ÷ 2 = 1,188. With the base: 1,188 + 584.2 = 1,772.2."
+            },
+            {
+              "option": "1,623.7",
+              "text": "There are 8 triangles, not 7. 8 triangles: 8 × 11 × 27 ÷ 2 = 1,188. With the base: 1,188 + 584.2 = 1,772.2."
+            },
+            {
+              "option": "732.7",
+              "text": "There are 8 triangles, not one. 8 triangles: 8 × 11 × 27 ÷ 2 = 1,188. With the base: 1,188 + 584.2 = 1,772.2."
+            }
+          ],
+          "right": "1,772.2. 8 triangles: 8 × 11 × 27 ÷ 2 = 1,188. With the base: 1,188 + 584.2 = 1,772.2."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The base of a prism has an area of 82 square meters and a perimeter of 35 meters. The surface area of the prism is 1,004 square meters. What is its height, in meters?",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "23",
+              "text": "Check: 2 × 82 + 35 × 23 = 969. 1,004 − 2 × 82 = 840 is the area of the sides. 840 ÷ 35 = 24."
+            },
+            {
+              "option": "12",
+              "text": "That is only half of the height. 1,004 − 2 × 82 = 840 is the area of the sides. 840 ÷ 35 = 24."
+            },
+            {
+              "option": "25",
+              "text": "Check: 2 × 82 + 35 × 25 = 1,039. 1,004 − 2 × 82 = 840 is the area of the sides. 840 ÷ 35 = 24."
+            }
+          ],
+          "right": "24. 1,004 − 2 × 82 = 840 is the area of the sides. 840 ÷ 35 = 24."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A square hole with sides of 3 meters is cut lengthwise through a block. The front of the block is 20 by 8 meters, and the block is 21 meters long. How many square meters must be painted if the hole is painted inside, too?",
+          "answer": "1,730",
+          "wrong": [
+            {
+              "option": "1,428",
+              "text": "The front and the back are missing. Front and back: 2 × (20 × 8 − 3 × 3) = 302. Outside: 2 × (20 + 8) × 21 = 1,176. In the hole: 4 × 3 × 21 = 252. Together 302 + 1,176 + 252 = 1,730."
+            },
+            {
+              "option": "1,739",
+              "text": "The hole takes away two squares, not one. Front and back: 2 × (20 × 8 − 3 × 3) = 302. Outside: 2 × (20 + 8) × 21 = 1,176. In the hole: 4 × 3 × 21 = 252. Together 302 + 1,176 + 252 = 1,730."
+            },
+            {
+              "option": "3,171",
+              "text": "That is the volume of the wood. Front and back: 2 × (20 × 8 − 3 × 3) = 302. Outside: 2 × (20 + 8) × 21 = 1,176. In the hole: 4 × 3 × 21 = 252. Together 302 + 1,176 + 252 = 1,730."
+            }
+          ],
+          "right": "1,730. Front and back: 2 × (20 × 8 − 3 × 3) = 302. Outside: 2 × (20 + 8) × 21 = 1,176. In the hole: 4 × 3 × 21 = 252. Together 302 + 1,176 + 252 = 1,730."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Bases and sides",
+        "text": "The surface area is the area of all faces together. A prism has two equal bases. Its side faces are rectangles, and together they are as long as the perimeter of the base and as high as the prism. So take two times the base, and add the perimeter times the height. A pyramid has only one base, and its side faces are triangles. Each triangle is half of base times height. A hole through a solid takes away two pieces outside, but it adds the walls inside."
+      },
+      {
+        "heading": "Example",
+        "text": "Base area 900, perimeter 200, height 100: 1,800 + 20,000 = **21,800**."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "How many square inches cover this whole prism?",
+            "answer": "300",
+            "wrong": [
+              {
+                "option": "180",
+                "text": "One of the three rectangles is missing. Two triangles: 2 × 4 × 3 ÷ 2 = 12. Around: (4 + 3 + 5) × 24 = 12 × 24 = 288. 12 + 288 = 300."
+              },
+              {
+                "option": "312",
+                "text": "Take half for the triangles. Two triangles: 2 × 4 × 3 ÷ 2 = 12. Around: (4 + 3 + 5) × 24 = 12 × 24 = 288. 12 + 288 = 300."
+              },
+              {
+                "option": "310",
+                "text": "That is 10 too much. Two triangles: 2 × 4 × 3 ÷ 2 = 12. Around: (4 + 3 + 5) × 24 = 12 × 24 = 288. 12 + 288 = 300."
+              }
+            ],
+            "right": "300. Two triangles: 2 × 4 × 3 ÷ 2 = 12. Around: (4 + 3 + 5) × 24 = 12 × 24 = 288. 12 + 288 = 300.",
+            "pic": {
+              "kind": "solid6",
+              "s": "wedge",
+              "b": 4,
+              "h": 3,
+              "k": 0,
+              "L": 24,
+              "lab": {
+                "b": "4 in.",
+                "h": "3 in.",
+                "r": "5 in.",
+                "L": "24 in."
+              }
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Find the surface area of this pyramid in square feet.",
+            "answer": "1,674",
+            "wrong": [
+              {
+                "option": "12,757.5",
+                "text": "That multiplies three lengths. A surface is an area. Square: 27 × 27 = 729. Four triangles: 4 × 27 × 17.5 ÷ 2 = 945. 729 + 945 = 1,674."
+              },
+              {
+                "option": "2,619",
+                "text": "Take half for the triangles. Square: 27 × 27 = 729. Four triangles: 4 × 27 × 17.5 ÷ 2 = 945. 729 + 945 = 1,674."
+              },
+              {
+                "option": "1,684",
+                "text": "That is 10 too much. Square: 27 × 27 = 729. Four triangles: 4 × 27 × 17.5 ÷ 2 = 945. 729 + 945 = 1,674."
+              }
+            ],
+            "right": "1,674. Square: 27 × 27 = 729. Four triangles: 4 × 27 × 17.5 ÷ 2 = 945. 729 + 945 = 1,674.",
+            "pic": {
+              "kind": "solid6",
+              "s": "spyr",
+              "b": 27,
+              "h": 17.5,
+              "k": 0,
+              "L": 0,
+              "lab": {
+                "b": "27 ft",
+                "h": "17.5 ft"
+              }
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A prism is 21 feet high. Its base has 8 equal sides of 4 feet and an area of 77.3 square feet. How many square feet is its surface area?",
+            "answer": "826.6",
+            "wrong": [
+              {
+                "option": "238.6",
+                "text": "There are 8 side faces, not one. Two bases: 2 × 77.3 = 154.6. Sides: 8 × 4 × 21 = 672. 154.6 + 672 = 826.6."
+              },
+              {
+                "option": "742.6",
+                "text": "There are 8 side faces, not 7. Two bases: 2 × 77.3 = 154.6. Sides: 8 × 4 × 21 = 672. 154.6 + 672 = 826.6."
+              },
+              {
+                "option": "1,623.3",
+                "text": "That is the volume. Two bases: 2 × 77.3 = 154.6. Sides: 8 × 4 × 21 = 672. 154.6 + 672 = 826.6."
+              }
+            ],
+            "right": "826.6. Two bases: 2 × 77.3 = 154.6. Sides: 8 × 4 × 21 = 672. 154.6 + 672 = 826.6."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The base of a pyramid is an equilateral triangle with sides of 3 inches and an area of 3.9 square inches. Each side face is a triangle 22 inches high. What is the surface area, in square inches?",
+            "answer": "102.9",
+            "wrong": [
+              {
+                "option": "36.9",
+                "text": "There are 3 triangles, not one. 3 triangles: 3 × 3 × 22 ÷ 2 = 99. With the base: 99 + 3.9 = 102.9."
+              },
+              {
+                "option": "69.9",
+                "text": "There are 3 triangles, not 2. 3 triangles: 3 × 3 × 22 ÷ 2 = 99. With the base: 99 + 3.9 = 102.9."
+              },
+              {
+                "option": "99",
+                "text": "The base is missing. 3 triangles: 3 × 3 × 22 ÷ 2 = 99. With the base: 99 + 3.9 = 102.9."
+              }
+            ],
+            "right": "102.9. 3 triangles: 3 × 3 × 22 ÷ 2 = 99. With the base: 99 + 3.9 = 102.9."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The base of a prism has an area of 131 square feet and a perimeter of 50 feet. The surface area of the prism is 1,562 square feet. What is its height, in feet?",
+            "answer": "26",
+            "wrong": [
+              {
+                "option": "13",
+                "text": "That is only half of the height. 1,562 − 2 × 131 = 1,300 is the area of the sides. 1,300 ÷ 50 = 26."
+              },
+              {
+                "option": "25",
+                "text": "Check: 2 × 131 + 50 × 25 = 1,512. 1,562 − 2 × 131 = 1,300 is the area of the sides. 1,300 ÷ 50 = 26."
+              },
+              {
+                "option": "24",
+                "text": "That is 2 too little. 1,562 − 2 × 131 = 1,300 is the area of the sides. 1,300 ÷ 50 = 26."
+              }
+            ],
+            "right": "26. 1,562 − 2 × 131 = 1,300 is the area of the sides. 1,300 ÷ 50 = 26."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A wooden block is 38 inches long. Its front is 18 by 12 inches. A square hole, 3 by 3 inches, goes straight through from the front to the back. What is the whole surface area with the inside of the hole, in square inches?",
+            "answer": "3,150",
+            "wrong": [
+              {
+                "option": "2,922",
+                "text": "The hole has four walls inside, not two. Front and back: 2 × (18 × 12 − 3 × 3) = 414. Outside: 2 × (18 + 12) × 38 = 2,280. In the hole: 4 × 3 × 38 = 456. Together 414 + 2,280 + 456 = 3,150."
+              },
+              {
+                "option": "2,736",
+                "text": "The front and the back are missing. Front and back: 2 × (18 × 12 − 3 × 3) = 414. Outside: 2 × (18 + 12) × 38 = 2,280. In the hole: 4 × 3 × 38 = 456. Together 414 + 2,280 + 456 = 3,150."
+              },
+              {
+                "option": "7,866",
+                "text": "That is the volume of the wood. Front and back: 2 × (18 × 12 − 3 × 3) = 414. Outside: 2 × (18 + 12) × 38 = 2,280. In the hole: 4 × 3 × 38 = 456. Together 414 + 2,280 + 456 = 3,150."
+              }
+            ],
+            "right": "3,150. Front and back: 2 × (18 × 12 − 3 × 3) = 414. Outside: 2 × (18 + 12) × 38 = 2,280. In the hole: 4 × 3 × 38 = 456. Together 414 + 2,280 + 456 = 3,150."
+          }
+        ]
+      }
+    ]
+  }
+}

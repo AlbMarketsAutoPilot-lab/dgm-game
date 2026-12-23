@@ -1,0 +1,293 @@
+{
+  "id": "g7-8.6.2",
+  "number": "8.6.2",
+  "name": "Circles: word problems",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Around it or over it?",
+      "text": "First decide what the story asks for. The way around a circle, a fence, a ribbon, or one turn of a wheel is the circumference: π times the diameter. Covering a circle with grass, paint, or cloth takes its area: π times the radius times the radius. Then check whether the story gives the radius or the diameter. A path around a circle is a ring: add its width to the radius, and subtract the inner circle. If the radius grows by a factor, the area grows by this factor twice."
+    },
+    {
+      "heading": "Example",
+      "text": "If the radius is multiplied by 0.1, the area is multiplied by 0.1 × 0.1 = **0.01**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A sprinkler turns in a full circle and reaches 26 meters far. What area does it water, in square meters? Use 3.14 for π.",
+          "answer": "2,122.64",
+          "wrong": [
+            {
+              "option": "163.28",
+              "text": "That is the circumference. The length given is the radius. 3.14 × 26 × 26 = 2,122.64."
+            },
+            {
+              "option": "81.64",
+              "text": "Multiply the radius by itself first. The length given is the radius. 3.14 × 26 × 26 = 2,122.64."
+            },
+            {
+              "option": "4,245.28",
+              "text": "That is twice the area. The length given is the radius. 3.14 × 26 × 26 = 2,122.64."
+            }
+          ],
+          "right": "2,122.64. The length given is the radius. 3.14 × 26 × 26 = 2,122.64."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A low fence goes once around a round flower bed with a diameter of 5 meters. How many meters long is it? Use 3.14 for π.",
+          "answer": "15.7",
+          "wrong": [
+            {
+              "option": "1.57",
+              "text": "The decimal point is one place too far to the left. The length is the circumference: 3.14 × 5 = 15.7."
+            },
+            {
+              "option": "7.85",
+              "text": "The diameter is given, so do not halve it. The length is the circumference: 3.14 × 5 = 15.7."
+            },
+            {
+              "option": "15.6",
+              "text": "That is 0.1 too little. The length is the circumference: 3.14 × 5 = 15.7."
+            }
+          ],
+          "right": "15.7. The length is the circumference: 3.14 × 5 = 15.7."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "For which question do you need the area of a circle?",
+          "answer": "How much cloth covers a round table top?",
+          "wrong": [
+            {
+              "option": "How long is a fence around a round pond?",
+              "text": "That asks for the circumference. Covering a circle takes its area."
+            },
+            {
+              "option": "Does a round tray fit through a door?",
+              "text": "That asks for the diameter. Covering a circle takes its area."
+            },
+            {
+              "option": "How much sand fits in a round bucket?",
+              "text": "How much fills a solid thing is a volume, not only a circle. Covering a circle takes its area."
+            }
+          ],
+          "right": "How much cloth covers a round table top?. Covering a circle takes its area."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Carpet costs $30 per square meter. How much is it for a round hall with a radius of 7 meters? Use 3.14 for π.",
+          "answer": "$4,615.80",
+          "wrong": [
+            {
+              "option": "$1,318.80",
+              "text": "The price goes with the area, not with the circumference. The area is 3.14 × 7 × 7 = 153.86. 153.86 × 30 = 4,615.8."
+            },
+            {
+              "option": "$1,470",
+              "text": "The factor π is missing. The area is 3.14 × 7 × 7 = 153.86. 153.86 × 30 = 4,615.8."
+            },
+            {
+              "option": "$153.86",
+              "text": "That is the area. Multiply it by $30. The area is 3.14 × 7 × 7 = 153.86. 153.86 × 30 = 4,615.8."
+            }
+          ],
+          "right": "$4,615.80. The area is 3.14 × 7 × 7 = 153.86. 153.86 × 30 = 4,615.8."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A round pond has a radius of 6 meters. A path around it is 3 meters wide. What is the area of the path, in square meters? Use 3.14 for π.",
+          "answer": "141.3",
+          "wrong": [
+            {
+              "option": "113.04",
+              "text": "That is the pond. The outer radius is 6 + 3 = 9. 3.14 × 9 × 9 = 254.34, and 3.14 × 6 × 6 = 113.04. 254.34 − 113.04 = 141.3."
+            },
+            {
+              "option": "28.26",
+              "text": "Square each radius first, and then subtract. The outer radius is 6 + 3 = 9. 3.14 × 9 × 9 = 254.34, and 3.14 × 6 × 6 = 113.04. 254.34 − 113.04 = 141.3."
+            },
+            {
+              "option": "63.585",
+              "text": "The path makes the radius 3 longer, not only the diameter. The outer radius is 6 + 3 = 9. 3.14 × 9 × 9 = 254.34, and 3.14 × 6 × 6 = 113.04. 254.34 − 113.04 = 141.3."
+            }
+          ],
+          "right": "141.3. The outer radius is 6 + 3 = 9. 3.14 × 9 × 9 = 254.34, and 3.14 × 6 × 6 = 113.04. 254.34 − 113.04 = 141.3."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The area of a circle is 68 square centimeters. Its radius is made 6 times as long. What is the new area, in square centimeters?",
+          "answer": "2,448",
+          "wrong": [
+            {
+              "option": "14,688",
+              "text": "The factor counts twice, not three times. The area grows by 6 × 6 = 36. 68 × 36 = 2,448."
+            },
+            {
+              "option": "2,516",
+              "text": "Do not add the old circle to the new one. The area grows by 6 × 6 = 36. 68 × 36 = 2,448."
+            },
+            {
+              "option": "2,458",
+              "text": "That is 10 too much. The area grows by 6 × 6 = 36. 68 × 36 = 2,448."
+            }
+          ],
+          "right": "2,448. The area grows by 6 × 6 = 36. 68 × 36 = 2,448."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Around it or over it?",
+        "text": "First decide what the story asks for. The way around a circle, a fence, a ribbon, or one turn of a wheel is the circumference: π times the diameter. Covering a circle with grass, paint, or cloth takes its area: π times the radius times the radius. Then check whether the story gives the radius or the diameter. A path around a circle is a ring: add its width to the radius, and subtract the inner circle. If the radius grows by a factor, the area grows by this factor twice."
+      },
+      {
+        "heading": "Example",
+        "text": "If the radius is multiplied by 0.1, the area is multiplied by 0.1 × 0.1 = **0.01**."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A goat is tied to a post in a field with a rope of 40 feet. On how many square feet can it eat grass? Use 3.14 for π.",
+            "answer": "5,024",
+            "wrong": [
+              {
+                "option": "1,600",
+                "text": "The factor π is missing. The length given is the radius. 3.14 × 40 × 40 = 5,024."
+              },
+              {
+                "option": "502.4",
+                "text": "The decimal point is one place too far to the left. The length given is the radius. 3.14 × 40 × 40 = 5,024."
+              },
+              {
+                "option": "251.2",
+                "text": "That is the circumference. The length given is the radius. 3.14 × 40 × 40 = 5,024."
+              }
+            ],
+            "right": "5,024. The length given is the radius. 3.14 × 40 × 40 = 5,024."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A round pool is 30 feet wide. A rope runs along its edge. What is its length, in feet? Use 3.14 for π.",
+            "answer": "94.2",
+            "wrong": [
+              {
+                "option": "47.1",
+                "text": "The diameter is given, so do not halve it. The length is the circumference: 3.14 × 30 = 94.2."
+              },
+              {
+                "option": "120",
+                "text": "That is the way around a square. The length is the circumference: 3.14 × 30 = 94.2."
+              },
+              {
+                "option": "706.5",
+                "text": "That is the area of the pool. The length is the circumference: 3.14 × 30 = 94.2."
+              }
+            ],
+            "right": "94.2. The length is the circumference: 3.14 × 30 = 94.2."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "For which question do you need the area of a circle?",
+            "answer": "How much cloth covers a round table top?",
+            "wrong": [
+              {
+                "option": "How long is a fence around a round pond?",
+                "text": "That asks for the circumference. Covering a circle takes its area."
+              },
+              {
+                "option": "How wide is a round pool from side to side?",
+                "text": "That asks for the diameter. Covering a circle takes its area."
+              },
+              {
+                "option": "How much sand fits in a round bucket?",
+                "text": "How much fills a solid thing is a volume, not only a circle. Covering a circle takes its area."
+              }
+            ],
+            "right": "How much cloth covers a round table top?. Covering a circle takes its area."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A round lawn has a radius of 20 feet. New grass for it costs $30 per square foot. How much does it cost in all? Use 3.14 for π.",
+            "answer": "$37,680",
+            "wrong": [
+              {
+                "option": "$18,840",
+                "text": "That is only half of the circle. The area is 3.14 × 20 × 20 = 1,256. 1,256 × 30 = 37,680."
+              },
+              {
+                "option": "$3,768",
+                "text": "The price goes with the area, not with the circumference. The area is 3.14 × 20 × 20 = 1,256. 1,256 × 30 = 37,680."
+              },
+              {
+                "option": "$12,000",
+                "text": "The factor π is missing. The area is 3.14 × 20 × 20 = 1,256. 1,256 × 30 = 37,680."
+              }
+            ],
+            "right": "$37,680. The area is 3.14 × 20 × 20 = 1,256. 1,256 × 30 = 37,680."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A ring of flowers runs around a round fountain. It is 7 feet wide everywhere, and the fountain has a diameter of 20 feet. How many square feet does the ring of flowers cover? Use 3.14 for π.",
+            "answer": "593.46",
+            "wrong": [
+              {
+                "option": "907.46",
+                "text": "That is the ring of flowers with the fountain. The outer radius is 10 + 7 = 17. 3.14 × 17 × 17 = 907.46, and 3.14 × 10 × 10 = 314. 907.46 − 314 = 593.46."
+              },
+              {
+                "option": "1,221.46",
+                "text": "Subtract the two areas, do not add them. The outer radius is 10 + 7 = 17. 3.14 × 17 × 17 = 907.46, and 3.14 × 10 × 10 = 314. 907.46 − 314 = 593.46."
+              },
+              {
+                "option": "1,033.06",
+                "text": "Use the radius, not the diameter. The outer radius is 10 + 7 = 17. 3.14 × 17 × 17 = 907.46, and 3.14 × 10 × 10 = 314. 907.46 − 314 = 593.46."
+              }
+            ],
+            "right": "593.46. The outer radius is 10 + 7 = 17. 3.14 × 17 × 17 = 907.46, and 3.14 × 10 × 10 = 314. 907.46 − 314 = 593.46."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The area of a circle is 54 square feet. Its radius is made twice as long. What is the new area, in square feet?",
+            "answer": "216",
+            "wrong": [
+              {
+                "option": "108",
+                "text": "The radius is multiplied by itself, so the factor counts twice. The area grows by 2 × 2 = 4. 54 × 4 = 216."
+              },
+              {
+                "option": "432",
+                "text": "The factor counts twice, not three times. The area grows by 2 × 2 = 4. 54 × 4 = 216."
+              },
+              {
+                "option": "270",
+                "text": "Do not add the old circle to the new one. The area grows by 2 × 2 = 4. 54 × 4 = 216."
+              }
+            ],
+            "right": "216. The area grows by 2 × 2 = 4. 54 × 4 = 216."
+          }
+        ]
+      }
+    ]
+  }
+}

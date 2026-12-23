@@ -1,0 +1,149 @@
+{
+  "id": "g7-8.3.1",
+  "number": "8.3.1",
+  "name": "Triangle inequality",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Do the short sides meet?",
+      "text": "Three lengths make a triangle only if the two shorter ones together are longer than the longest one. If they are just as long, they lie flat on it. If two sides are known, the third side is greater than their difference and less than their sum. The three angles of a triangle always make 180°. Three possible sides fix exactly one triangle. Three angles fix the form but not the size, so many triangles fit. An isosceles triangle has two equal sides: test which side can come twice."
+    },
+    {
+      "heading": "Example",
+      "text": "Two sides are 100 and 60: the third is greater than 100 − 60 = 40 and less than 100 + 60 = 160."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "With which three side lengths can you draw a triangle?",
+          "answer": "24, 18, 32",
+          "wrong": [
+            {
+              "option": "7, 7, 19",
+              "text": "7 + 7 = 14, and that is less than 19, so the two short sides do not meet above the long one. Add the two shorter sides: 24 + 18 = 42, and that is greater than 32."
+            },
+            {
+              "option": "18, 28, 10",
+              "text": "10 + 18 = 28, and that is equal to 28, so the two short sides do not meet above the long one. Add the two shorter sides: 24 + 18 = 42, and that is greater than 32."
+            },
+            {
+              "option": "26, 19, 6",
+              "text": "6 + 19 = 25, and that is less than 26, so the two short sides do not meet above the long one. Add the two shorter sides: 24 + 18 = 42, and that is greater than 32."
+            }
+          ],
+          "right": "24, 18, 32. Add the two shorter sides: 24 + 18 = 42, and that is greater than 32."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which three lengths can NOT be the sides of a triangle?",
+          "answer": "24, 17, 5",
+          "wrong": [
+            {
+              "option": "24, 29, 7",
+              "text": "24 + 7 = 31, and that is greater than 29, so this triangle is possible. Add the two shorter sides: 5 + 17 = 22, and that is less than 24."
+            },
+            {
+              "option": "22, 23, 5",
+              "text": "22 + 5 = 27, and that is greater than 23, so this triangle is possible. Add the two shorter sides: 5 + 17 = 22, and that is less than 24."
+            },
+            {
+              "option": "21, 31, 11",
+              "text": "21 + 11 = 32, and that is greater than 31, so this triangle is possible. Add the two shorter sides: 5 + 17 = 22, and that is less than 24."
+            }
+          ],
+          "right": "24, 17, 5. Add the two shorter sides: 5 + 17 = 22, and that is less than 24."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Two sides of a triangle are 6 and 5 units long. What is the greatest whole number that the third side can be?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "The difference is 1: then the triangle is only a flat line. The third side must be less than 6 + 5 = 11."
+            },
+            {
+              "option": "2",
+              "text": "That is the least length. The third side must be less than 6 + 5 = 11."
+            },
+            {
+              "option": "6",
+              "text": "The third side can be longer or shorter than the given ones. The third side must be less than 6 + 5 = 11."
+            }
+          ],
+          "right": "10. The third side must be less than 6 + 5 = 11."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Two sides of a triangle are 13 and 10 units long, the third is x units long. Which inequality fits?",
+          "answer": "3 < x < 23",
+          "wrong": [
+            {
+              "option": "0 < x < 23",
+              "text": "Here x must be greater than 13 − 10 = 3. x is greater than the difference 13 − 10 = 3 and less than the sum 13 + 10 = 23."
+            },
+            {
+              "option": "x < 23",
+              "text": "Here x must also be greater than 3, or the sides do not meet. x is greater than the difference 13 − 10 = 3 and less than the sum 13 + 10 = 23."
+            },
+            {
+              "option": "3 < x < 13",
+              "text": "Here x can be longer than 13, up to 13 + 10 = 23. x is greater than the difference 13 − 10 = 3 and less than the sum 13 + 10 = 23."
+            }
+          ],
+          "right": "3 < x < 23. x is greater than the difference 13 − 10 = 3 and less than the sum 13 + 10 = 23."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many whole numbers can be the length of the third side if two sides of a triangle are 33 and 23 units long?",
+          "answer": "45",
+          "wrong": [
+            {
+              "option": "23",
+              "text": "That is only one of the given sides. It is between 33 − 23 = 10 and 33 + 23 = 56: from 11 to 55. That makes 55 − 10 = 45 numbers."
+            },
+            {
+              "option": "47",
+              "text": "The two ends make only a flat line. It is between 33 − 23 = 10 and 33 + 23 = 56: from 11 to 55. That makes 55 − 10 = 45 numbers."
+            },
+            {
+              "option": "46",
+              "text": "Count the numbers between the two ends, not the steps. It is between 33 − 23 = 10 and 33 + 23 = 56: from 11 to 55. That makes 55 − 10 = 45 numbers."
+            }
+          ],
+          "right": "45. It is between 33 − 23 = 10 and 33 + 23 = 56: from 11 to 55. That makes 55 − 10 = 45 numbers."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many different triangles can you draw with sides of 24, 16, and 45 units?",
+          "answer": "None",
+          "wrong": [
+            {
+              "option": "Exactly one",
+              "text": "No figure can fit all these conditions. 24 + 16 = 40, and that is less than 45. The short sides do not meet."
+            },
+            {
+              "option": "Exactly two",
+              "text": "No figure can fit all these conditions. 24 + 16 = 40, and that is less than 45. The short sides do not meet."
+            },
+            {
+              "option": "More than two",
+              "text": "No figure can fit all these conditions. 24 + 16 = 40, and that is less than 45. The short sides do not meet."
+            }
+          ],
+          "right": "None. 24 + 16 = 40, and that is less than 45. The short sides do not meet."
+        }
+      ]
+    }
+  ]
+}

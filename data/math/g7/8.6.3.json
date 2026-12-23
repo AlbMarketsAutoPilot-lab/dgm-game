@@ -1,0 +1,293 @@
+{
+  "id": "g7-8.6.3",
+  "number": "8.6.3",
+  "name": "Find the area of a circle given the circumference",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Around first, then over",
+      "text": "You can find the area of a circle from the distance around it. Go through the radius. First divide the circumference by π: that is the diameter. Take half of it: that is the radius. Then multiply π by the radius and again by the radius. If the circumference is written with π, just leave π out to see the diameter. You can also go back from the area to the circumference: divide by π, find the radius, double it, and multiply by π."
+    },
+    {
+      "heading": "Example",
+      "text": "Circumference 200π units: the diameter is 200, the radius 100, and the area **10,000π** square units."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The circumference of a circle is 40π centimeters. What is its exact area, in square centimeters?",
+          "answer": "400π",
+          "wrong": [
+            {
+              "option": "1,600π",
+              "text": "40 is the diameter. Square the radius. The diameter is 40, so the radius is 40 ÷ 2 = 20. 20 × 20 = 400, so the area is 400π."
+            },
+            {
+              "option": "800π",
+              "text": "Multiply the radius by itself, and do not double the result. The diameter is 40, so the radius is 40 ÷ 2 = 20. 20 × 20 = 400, so the area is 400π."
+            },
+            {
+              "option": "410π",
+              "text": "That is 10 too much. The diameter is 40, so the radius is 40 ÷ 2 = 20. 20 × 20 = 400, so the area is 400π."
+            }
+          ],
+          "right": "400π. The diameter is 40, so the radius is 40 ÷ 2 = 20. 20 × 20 = 400, so the area is 400π."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A circle has a circumference of 62.8 meters. Which product gives its area? Use 3.14 for π.",
+          "answer": "3.14 × 10 × 10",
+          "wrong": [
+            {
+              "option": "3.14 × 31.4 × 2",
+              "text": "Divide the circumference by π first. 62.8 ÷ 3.14 = 20 is the diameter, and 20 ÷ 2 = 10 is the radius."
+            },
+            {
+              "option": "3.14 × 20",
+              "text": "That gives the circumference again. 62.8 ÷ 3.14 = 20 is the diameter, and 20 ÷ 2 = 10 is the radius."
+            },
+            {
+              "option": "3.14 × 20 × 20",
+              "text": "20 is the diameter. Multiply the radius by itself. 62.8 ÷ 3.14 = 20 is the diameter, and 20 ÷ 2 = 10 is the radius."
+            }
+          ],
+          "right": "3.14 × 10 × 10. 62.8 ÷ 3.14 = 20 is the diameter, and 20 ÷ 2 = 10 is the radius."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The circumference of a circle is 150.72 meters. What is its area, in square meters? Use 3.14 for π.",
+          "answer": "1,808.64",
+          "wrong": [
+            {
+              "option": "576",
+              "text": "The factor π is missing. The diameter is 150.72 ÷ 3.14 = 48, and the radius is 48 ÷ 2 = 24. The area is 3.14 × 24 × 24 = 1,808.64."
+            },
+            {
+              "option": "452.16",
+              "text": "That halves the radius twice. The diameter is 150.72 ÷ 3.14 = 48, and the radius is 48 ÷ 2 = 24. The area is 3.14 × 24 × 24 = 1,808.64."
+            },
+            {
+              "option": "7,234.56",
+              "text": "That uses the diameter instead of the radius. The diameter is 150.72 ÷ 3.14 = 48, and the radius is 48 ÷ 2 = 24. The area is 3.14 × 24 × 24 = 1,808.64."
+            }
+          ],
+          "right": "1,808.64. The diameter is 150.72 ÷ 3.14 = 48, and the radius is 48 ÷ 2 = 24. The area is 3.14 × 24 × 24 = 1,808.64."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A rope of 175.84 meters is laid on the ground as a circle. How many square meters does it enclose? Use 3.14 for π.",
+          "answer": "2,461.76",
+          "wrong": [
+            {
+              "option": "4,923.52",
+              "text": "That is twice the area. The diameter is 175.84 ÷ 3.14 = 56, and the radius is 56 ÷ 2 = 28. The area is 3.14 × 28 × 28 = 2,461.76."
+            },
+            {
+              "option": "9,847.04",
+              "text": "That uses the diameter instead of the radius. The diameter is 175.84 ÷ 3.14 = 56, and the radius is 56 ÷ 2 = 28. The area is 3.14 × 28 × 28 = 2,461.76."
+            },
+            {
+              "option": "2,461.77",
+              "text": "That is 0.01 too much. The diameter is 175.84 ÷ 3.14 = 56, and the radius is 56 ÷ 2 = 28. The area is 3.14 × 28 × 28 = 2,461.76."
+            }
+          ],
+          "right": "2,461.76. The diameter is 175.84 ÷ 3.14 = 56, and the radius is 56 ÷ 2 = 28. The area is 3.14 × 28 × 28 = 2,461.76."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A circle covers 36π square centimeters. Write its circumference in centimeters with π.",
+          "answer": "12π",
+          "wrong": [
+            {
+              "option": "6π",
+              "text": "That is the radius. The circumference needs the diameter. 6 × 6 = 36, so the radius is 6. 2 × 6 = 12, so the circumference is 12π."
+            },
+            {
+              "option": "11π",
+              "text": "That is 1 too little. 6 × 6 = 36, so the radius is 6. 2 × 6 = 12, so the circumference is 12π."
+            },
+            {
+              "option": "24π",
+              "text": "Double the radius only once. 6 × 6 = 36, so the radius is 6. 2 × 6 = 12, so the circumference is 12π."
+            }
+          ],
+          "right": "12π. 6 × 6 = 36, so the radius is 6. 2 × 6 = 12, so the circumference is 12π."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The inner edge of a round path is 37.68 meters long, and the outer edge is 81.64 meters long. What is the area of the path, in square meters? Use 3.14 for π.",
+          "answer": "417.62",
+          "wrong": [
+            {
+              "option": "153.86",
+              "text": "Square each radius first, and then subtract. 37.68 ÷ 3.14 ÷ 2 = 6 and 81.64 ÷ 3.14 ÷ 2 = 13 are the radii. 3.14 × 13 × 13 = 530.66, and 3.14 × 6 × 6 = 113.04. 530.66 − 113.04 = 417.62."
+            },
+            {
+              "option": "208.81",
+              "text": "That is only half of the area. 37.68 ÷ 3.14 ÷ 2 = 6 and 81.64 ÷ 3.14 ÷ 2 = 13 are the radii. 3.14 × 13 × 13 = 530.66, and 3.14 × 6 × 6 = 113.04. 530.66 − 113.04 = 417.62."
+            },
+            {
+              "option": "133",
+              "text": "The factor π is missing. 37.68 ÷ 3.14 ÷ 2 = 6 and 81.64 ÷ 3.14 ÷ 2 = 13 are the radii. 3.14 × 13 × 13 = 530.66, and 3.14 × 6 × 6 = 113.04. 530.66 − 113.04 = 417.62."
+            }
+          ],
+          "right": "417.62. 37.68 ÷ 3.14 ÷ 2 = 6 and 81.64 ÷ 3.14 ÷ 2 = 13 are the radii. 3.14 × 13 × 13 = 530.66, and 3.14 × 6 × 6 = 113.04. 530.66 − 113.04 = 417.62."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Around first, then over",
+        "text": "You can find the area of a circle from the distance around it. Go through the radius. First divide the circumference by π: that is the diameter. Take half of it: that is the radius. Then multiply π by the radius and again by the radius. If the circumference is written with π, just leave π out to see the diameter. You can also go back from the area to the circumference: divide by π, find the radius, double it, and multiply by π."
+      },
+      {
+        "heading": "Example",
+        "text": "Circumference 200π units: the diameter is 200, the radius 100, and the area **10,000π** square units."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The circumference of a circle is 40π feet. What is its exact area, in square feet?",
+            "answer": "400π",
+            "wrong": [
+              {
+                "option": "20π",
+                "text": "That is the radius. Multiply it by itself. The diameter is 40, so the radius is 40 ÷ 2 = 20. 20 × 20 = 400, so the area is 400π."
+              },
+              {
+                "option": "200π",
+                "text": "That is only half of the circle. The diameter is 40, so the radius is 40 ÷ 2 = 20. 20 × 20 = 400, so the area is 400π."
+              },
+              {
+                "option": "1,600π",
+                "text": "40 is the diameter. Square the radius. The diameter is 40, so the radius is 40 ÷ 2 = 20. 20 × 20 = 400, so the area is 400π."
+              }
+            ],
+            "right": "400π. The diameter is 40, so the radius is 40 ÷ 2 = 20. 20 × 20 = 400, so the area is 400π."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "It is 87.92 feet around a circle. How do you get its area? Use 3.14 for π.",
+            "answer": "3.14 × 14 × 14",
+            "wrong": [
+              {
+                "option": "3.14 × 87.92 × 87.92",
+                "text": "The circumference is not the radius. 87.92 ÷ 3.14 = 28 is the diameter, and 28 ÷ 2 = 14 is the radius."
+              },
+              {
+                "option": "3.14 × 2 × 14",
+                "text": "That gives the circumference again. 87.92 ÷ 3.14 = 28 is the diameter, and 28 ÷ 2 = 14 is the radius."
+              },
+              {
+                "option": "3.14 × 28 × 28",
+                "text": "28 is the diameter. Multiply the radius by itself. 87.92 ÷ 3.14 = 28 is the diameter, and 28 ÷ 2 = 14 is the radius."
+              }
+            ],
+            "right": "3.14 × 14 × 14. 87.92 ÷ 3.14 = 28 is the diameter, and 28 ÷ 2 = 14 is the radius."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "What is the area of a circle, in square feet, if its circumference is 75.36 feet? Use 3.14 for π.",
+            "answer": "452.16",
+            "wrong": [
+              {
+                "option": "226.08",
+                "text": "That is only half of the circle. The diameter is 75.36 ÷ 3.14 = 24, and the radius is 24 ÷ 2 = 12. The area is 3.14 × 12 × 12 = 452.16."
+              },
+              {
+                "option": "1,808.64",
+                "text": "That uses the diameter instead of the radius. The diameter is 75.36 ÷ 3.14 = 24, and the radius is 24 ÷ 2 = 12. The area is 3.14 × 12 × 12 = 452.16."
+              },
+              {
+                "option": "904.32",
+                "text": "That is twice the area. The diameter is 75.36 ÷ 3.14 = 24, and the radius is 24 ÷ 2 = 12. The area is 3.14 × 12 × 12 = 452.16."
+              }
+            ],
+            "right": "452.16. The diameter is 75.36 ÷ 3.14 = 24, and the radius is 24 ÷ 2 = 12. The area is 3.14 × 12 × 12 = 452.16."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A rope of 238.64 feet is laid on the ground as a circle. How many square feet does it enclose? Use 3.14 for π.",
+            "answer": "4,534.16",
+            "wrong": [
+              {
+                "option": "477.28",
+                "text": "Find the radius first, and then the area. The diameter is 238.64 ÷ 3.14 = 76, and the radius is 76 ÷ 2 = 38. The area is 3.14 × 38 × 38 = 4,534.16."
+              },
+              {
+                "option": "9,068.32",
+                "text": "That is twice the area. The diameter is 238.64 ÷ 3.14 = 76, and the radius is 76 ÷ 2 = 38. The area is 3.14 × 38 × 38 = 4,534.16."
+              },
+              {
+                "option": "18,136.64",
+                "text": "That uses the diameter instead of the radius. The diameter is 238.64 ÷ 3.14 = 76, and the radius is 76 ÷ 2 = 38. The area is 3.14 × 38 × 38 = 4,534.16."
+              }
+            ],
+            "right": "4,534.16. The diameter is 238.64 ÷ 3.14 = 76, and the radius is 76 ÷ 2 = 38. The area is 3.14 × 38 × 38 = 4,534.16."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A circle covers 576π square inches. Write its circumference in inches with π.",
+            "answer": "48π",
+            "wrong": [
+              {
+                "option": "24π",
+                "text": "That is the radius. The circumference needs the diameter. 24 × 24 = 576, so the radius is 24. 2 × 24 = 48, so the circumference is 48π."
+              },
+              {
+                "option": "47π",
+                "text": "That is 1 too little. 24 × 24 = 576, so the radius is 24. 2 × 24 = 48, so the circumference is 48π."
+              },
+              {
+                "option": "288π",
+                "text": "Do not take half: look for the number that is multiplied by itself. 24 × 24 = 576, so the radius is 24. 2 × 24 = 48, so the circumference is 48π."
+              }
+            ],
+            "right": "48π. 24 × 24 = 576, so the radius is 24. 2 × 24 = 48, so the circumference is 48π."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A wire of 188.4 feet is bent into a circle. An equal wire is bent into a square. By how many square feet is the area of the circle greater? Use 3.14 for π.",
+            "answer": "607.59",
+            "wrong": [
+              {
+                "option": "2,218.41",
+                "text": "That is the area of the square. The radius is 30, so the circle is 3.14 × 30 × 30 = 2,826. A side of the square is 188.4 ÷ 4 = 47.1, and 47.1 × 47.1 = 2,218.41. 2,826 − 2,218.41 = 607.59."
+              },
+              {
+                "option": "1,215.18",
+                "text": "That is twice as much. The radius is 30, so the circle is 3.14 × 30 × 30 = 2,826. A side of the square is 188.4 ÷ 4 = 47.1, and 47.1 × 47.1 = 2,218.41. 2,826 − 2,218.41 = 607.59."
+              },
+              {
+                "option": "2,826",
+                "text": "That is the area of the circle. The radius is 30, so the circle is 3.14 × 30 × 30 = 2,826. A side of the square is 188.4 ÷ 4 = 47.1, and 47.1 × 47.1 = 2,218.41. 2,826 − 2,218.41 = 607.59."
+              }
+            ],
+            "right": "607.59. The radius is 30, so the circle is 3.14 × 30 × 30 = 2,826. A side of the square is 188.4 ÷ 4 = 47.1, and 47.1 × 47.1 = 2,218.41. 2,826 − 2,218.41 = 607.59."
+          }
+        ]
+      }
+    ]
+  }
+}

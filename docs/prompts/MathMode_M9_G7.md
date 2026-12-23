@@ -71,7 +71,10 @@ nearest Topic alone (table below).
   `t06.ts`, and the measures of a list are exported by `g6/t08.ts`).
   In `art-prob.ts` (Grade 7 Topic 7): `spin` one or two spinners (`sm: true` as an answer), `otree` tree diagram, `ogrid` table of sums
   or products; probabilities as fractions with every option under 1 are `pf` in `t07.ts`.
-- **A new kind only when a chapter needs it** (for example circles, crossing lines with angles): one kind
+  In `art-round.ts` (Grade 7 Topic 8): `circ` circles with lengths (half, quarter, ring, in a square, window, cone), `parts` a circle
+  with named points and segments, `rays` angles at one point (mark every right angle with `rt`), `slice` solids with a cut;
+  answers with ° and π are `dg` and `pi` in `t08.ts`.
+- **A new kind only when a chapter needs it**: one kind
   with options, not several alike; the look of the others; numbers readable at 844x390 (grids at most 6 spaces high,
   `quad4` 5 across and 3 up); texts in a picture question at most two lines on a phone.
 - Answers of any length now fit the screen, but short ones keep the picture large: 13 letters at most for two columns.

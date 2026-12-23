@@ -1889,8 +1889,18 @@
   US:** none, as no chapter has a measurement unit. **Pictures:** `spin` (one or two spinners, `sm` as an answer), `otree` (tree
   diagram) and `ogrid` (table of sums or products) in the new `src/render/art-prob.ts`; seen at 390x844, 360x640 and 844x390.
   Repaired on the way: numbers on spinners too small, a probability model too wide for a phone (now a column).
-- **Next:** Grade 7 Topic 8, in a new session (medium effort), from its card `docs/prompts/MathMode_M9_G7.md`, which ends with the
-  prompts to paste.
+- **Grade 7 Topic 8 "Solve Problems Involving Geometry" (M9, 23 Dec 2026), 19 chapters, 8.1.1 to 8.9.3** (owner's list, 9
+  lessons; the "Also consider" item is chapter 8.6.4; none created). `src/math/g7/t08.ts` (Common Core 7.G.A.1 to 7.G.B.6): scale
+  drawings both ways, a second drawing, areas and scale factors; figures from conditions (one, many or none), parallelograms on a
+  grid; which three lengths make a triangle, how long the third side can be; complementary, supplementary, vertical and adjacent
+  angles, their measures and equations with x; parts of a circle, circumference and area with 3.14, 22/7 or an exact π, rings, half
+  and quarter circles, area from the circumference; cross sections; figures with triangles; surface area and volume of prisms and
+  pyramids, water, holes, roofs and open boxes. `test/g7/check08.ts` measures figures and angles from the pictures and solves the
+  equations again. **Metric and US:** the 12 chapters with a unit have both. **Pictures:** `circ`, `parts`, `rays` and `slice` in the new
+  `src/render/art-round.ts`; seen at 390x844, 360x640 and 844x390. Repaired on the way: right angles that were not marked, letters
+  and lengths inside a circle too close together, rounded sums written as exact.
+- **Next:** Grade 7 Topic 9 in a new session (medium effort) if the owner's list has one, or the end of the grade; the card
+  `docs/prompts/MathMode_M9_G7.md` holds both, and ends with the prompts to paste.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

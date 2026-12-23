@@ -1,0 +1,337 @@
+{
+  "id": "g7-8.5.2",
+  "number": "8.5.2",
+  "name": "Circumference of circles",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "A little more than three times",
+      "text": "The distance around a circle is its circumference. It is always the same number of times as long as the diameter: π times, about 3.14 or 22/7. So multiply the diameter by π. If you know the radius, double it first. An exact answer keeps the sign π. To go back, divide the circumference by π and get the diameter. In one turn, a wheel rolls its circumference. For a half circle, take half of the way around, and add the straight side if you go all around it."
+    },
+    {
+      "heading": "Example",
+      "text": "Diameter 9,000 units: 3.14 × 9,000 = **28,260** units, or exactly 9,000π units."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many centimeters is the circumference? Use 3.14 for π.",
+          "answer": "157",
+          "wrong": [
+            {
+              "option": "15.7",
+              "text": "The decimal point is one place too far to the left. The diameter is 2 × 25 = 50. 3.14 × 50 = 157."
+            },
+            {
+              "option": "1,962.5",
+              "text": "That is the area. The diameter is 2 × 25 = 50. 3.14 × 50 = 157."
+            },
+            {
+              "option": "1,570",
+              "text": "The decimal point is one place too far to the right. The diameter is 2 × 25 = 50. 3.14 × 50 = 157."
+            }
+          ],
+          "right": "157. The diameter is 2 × 25 = 50. 3.14 × 50 = 157.",
+          "pic": {
+            "kind": "circ",
+            "s": "full",
+            "q": [
+              25
+            ],
+            "t": [
+              "25 cm"
+            ],
+            "by": "r"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The diameter of a circle is 36 meters. Write its circumference in meters with π.",
+          "answer": "36π",
+          "wrong": [
+            {
+              "option": "18π",
+              "text": "Do not halve the diameter. Circumference = π × diameter, so it is 36π."
+            },
+            {
+              "option": "35π",
+              "text": "That is 1 too little. Circumference = π × diameter, so it is 36π."
+            },
+            {
+              "option": "38π",
+              "text": "Multiply, do not add. Circumference = π × diameter, so it is 36π."
+            }
+          ],
+          "right": "36π. Circumference = π × diameter, so it is 36π."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The radius of a clock is 21 centimeters. What is its circumference, in centimeters? Use 22/7 for π.",
+          "answer": "132",
+          "wrong": [
+            {
+              "option": "121",
+              "text": "Check your division by 7. The diameter is 2 × 21 = 42. 42 ÷ 7 = 6, and 22 × 6 = 132."
+            },
+            {
+              "option": "1,386",
+              "text": "That is the area. The diameter is 2 × 21 = 42. 42 ÷ 7 = 6, and 22 × 6 = 132."
+            },
+            {
+              "option": "264",
+              "text": "That doubles the radius twice. The diameter is 2 × 21 = 42. 42 ÷ 7 = 6, and 22 × 6 = 132."
+            }
+          ],
+          "right": "132. The diameter is 2 × 21 = 42. 42 ÷ 7 = 6, and 22 × 6 = 132."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A tire has a diameter of 0.5 meters. How many meters does it roll in 10 turns? Use 3.14 for π.",
+          "answer": "15.7",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "In one turn it rolls its circumference, not its diameter. One turn is 3.14 × 0.5 = 1.57. 1.57 × 10 = 15.7."
+            },
+            {
+              "option": "1.57",
+              "text": "That is only one turn. One turn is 3.14 × 0.5 = 1.57. 1.57 × 10 = 15.7."
+            },
+            {
+              "option": "7.85",
+              "text": "The diameter is given, so do not halve it. One turn is 3.14 × 0.5 = 1.57. 1.57 × 10 = 15.7."
+            }
+          ],
+          "right": "15.7. One turn is 3.14 × 0.5 = 1.57. 1.57 × 10 = 15.7."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many centimeters is it all around? Use 3.14 for π.",
+          "answer": "48.83",
+          "wrong": [
+            {
+              "option": "33.915",
+              "text": "That is only a quarter of the circumference. Half of the circumference is 3.14 × 19 ÷ 2 = 29.83. With the straight side: 29.83 + 19 = 48.83."
+            },
+            {
+              "option": "39.33",
+              "text": "The straight side is the whole diameter. Half of the circumference is 3.14 × 19 ÷ 2 = 29.83. With the straight side: 29.83 + 19 = 48.83."
+            },
+            {
+              "option": "29.83",
+              "text": "The straight side belongs to the perimeter, too. Half of the circumference is 3.14 × 19 ÷ 2 = 29.83. With the straight side: 29.83 + 19 = 48.83."
+            }
+          ],
+          "right": "48.83. Half of the circumference is 3.14 × 19 ÷ 2 = 29.83. With the straight side: 29.83 + 19 = 48.83.",
+          "pic": {
+            "kind": "circ",
+            "s": "half",
+            "q": [
+              9.5
+            ],
+            "t": [
+              "9.5 cm"
+            ],
+            "by": "r"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Two half circles with a diameter of 70 meters and two straight parts of 104 meters make an ice rink. How many meters is it around? Use 3.14 for π.",
+          "answer": "427.8",
+          "wrong": [
+            {
+              "option": "348",
+              "text": "The ends are half circles, not straight sides. The two half circles make one circle: 3.14 × 70 = 219.8. The straight sides are 2 × 104 = 208. 219.8 + 208 = 427.8."
+            },
+            {
+              "option": "219.8",
+              "text": "The straight sides are missing. The two half circles make one circle: 3.14 × 70 = 219.8. The straight sides are 2 × 104 = 208. 219.8 + 208 = 427.8."
+            },
+            {
+              "option": "323.8",
+              "text": "There are two straight sides. The two half circles make one circle: 3.14 × 70 = 219.8. The straight sides are 2 × 104 = 208. 219.8 + 208 = 427.8."
+            }
+          ],
+          "right": "427.8. The two half circles make one circle: 3.14 × 70 = 219.8. The straight sides are 2 × 104 = 208. 219.8 + 208 = 427.8."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "A little more than three times",
+        "text": "The distance around a circle is its circumference. It is always the same number of times as long as the diameter: π times, about 3.14 or 22/7. So multiply the diameter by π. If you know the radius, double it first. An exact answer keeps the sign π. To go back, divide the circumference by π and get the diameter. In one turn, a wheel rolls its circumference. For a half circle, take half of the way around, and add the straight side if you go all around it."
+      },
+      {
+        "heading": "Example",
+        "text": "Diameter 9,000 units: 3.14 × 9,000 = **28,260** units, or exactly 9,000π units."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "How many inches is the circumference? Use 3.14 for π.",
+            "answer": "18.84",
+            "wrong": [
+              {
+                "option": "6.14",
+                "text": "Multiply by π, do not add it. The diameter is 2 × 3 = 6. 3.14 × 6 = 18.84."
+              },
+              {
+                "option": "9.42",
+                "text": "Take the diameter, twice the radius. The diameter is 2 × 3 = 6. 3.14 × 6 = 18.84."
+              },
+              {
+                "option": "1.884",
+                "text": "The decimal point is one place too far to the left. The diameter is 2 × 3 = 6. 3.14 × 6 = 18.84."
+              }
+            ],
+            "right": "18.84. The diameter is 2 × 3 = 6. 3.14 × 6 = 18.84.",
+            "pic": {
+              "kind": "circ",
+              "s": "full",
+              "q": [
+                3
+              ],
+              "t": [
+                "3 in."
+              ],
+              "by": "r"
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The radius of a circle is 36 inches. Write its circumference in inches with π.",
+            "answer": "72π",
+            "wrong": [
+              {
+                "option": "18π",
+                "text": "Double the radius, do not halve it. Circumference = 2 × π × radius: 2 × 36 = 72, so it is 72π."
+              },
+              {
+                "option": "36π",
+                "text": "Take the diameter, twice the radius. Circumference = 2 × π × radius: 2 × 36 = 72, so it is 72π."
+              },
+              {
+                "option": "38π",
+                "text": "Double the radius, do not add 2. Circumference = 2 × π × radius: 2 × 36 = 72, so it is 72π."
+              }
+            ],
+            "right": "72π. Circumference = 2 × π × radius: 2 × 36 = 72, so it is 72π."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The circumference of a circle is 244.92 feet. How long is its radius, in feet? Use 3.14 for π.",
+            "answer": "39",
+            "wrong": [
+              {
+                "option": "19.5",
+                "text": "That is only half as long. 244.92 ÷ 3.14 = 78 is the diameter, and 78 ÷ 2 = 39."
+              },
+              {
+                "option": "38",
+                "text": "That is 1 too little. 244.92 ÷ 3.14 = 78 is the diameter, and 78 ÷ 2 = 39."
+              },
+              {
+                "option": "78",
+                "text": "That is twice as long. 244.92 ÷ 3.14 = 78 is the diameter, and 78 ÷ 2 = 39."
+              }
+            ],
+            "right": "39. 244.92 ÷ 3.14 = 78 is the diameter, and 78 ÷ 2 = 39."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A tire has a diameter of 2 feet. How many feet does it roll in 150 turns? Use 3.14 for π.",
+            "answer": "942",
+            "wrong": [
+              {
+                "option": "94.2",
+                "text": "The decimal point is one place too far to the left. One turn is 3.14 × 2 = 6.28. 6.28 × 150 = 942."
+              },
+              {
+                "option": "300",
+                "text": "In one turn it rolls its circumference, not its diameter. One turn is 3.14 × 2 = 6.28. 6.28 × 150 = 942."
+              },
+              {
+                "option": "471",
+                "text": "The diameter is given, so do not halve it. One turn is 3.14 × 2 = 6.28. 6.28 × 150 = 942."
+              }
+            ],
+            "right": "942. One turn is 3.14 × 2 = 6.28. 6.28 × 150 = 942."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "How many feet is it all around? Use 3.14 for π.",
+            "answer": "25.7",
+            "wrong": [
+              {
+                "option": "20.7",
+                "text": "The straight side is the whole diameter. Half of the circumference is 3.14 × 10 ÷ 2 = 15.7. With the straight side: 15.7 + 10 = 25.7."
+              },
+              {
+                "option": "17.85",
+                "text": "That is only a quarter of the circumference. Half of the circumference is 3.14 × 10 ÷ 2 = 15.7. With the straight side: 15.7 + 10 = 25.7."
+              },
+              {
+                "option": "15.7",
+                "text": "The straight side belongs to the perimeter, too. Half of the circumference is 3.14 × 10 ÷ 2 = 15.7. With the straight side: 15.7 + 10 = 25.7."
+              }
+            ],
+            "right": "25.7. Half of the circumference is 3.14 × 10 ÷ 2 = 15.7. With the straight side: 15.7 + 10 = 25.7.",
+            "pic": {
+              "kind": "circ",
+              "s": "half",
+              "q": [
+                5
+              ],
+              "t": [
+                "5 ft"
+              ],
+              "by": "r"
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A running track has two straight sides of 60 feet and a half circle with a diameter of 78 feet at each end. How many feet is one lap? Use 3.14 for π.",
+            "answer": "364.92",
+            "wrong": [
+              {
+                "option": "304.92",
+                "text": "There are two straight sides. The two half circles make one circle: 3.14 × 78 = 244.92. The straight sides are 2 × 60 = 120. 244.92 + 120 = 364.92."
+              },
+              {
+                "option": "244.92",
+                "text": "The straight sides are missing. The two half circles make one circle: 3.14 × 78 = 244.92. The straight sides are 2 × 60 = 120. 244.92 + 120 = 364.92."
+              },
+              {
+                "option": "276",
+                "text": "The ends are half circles, not straight sides. The two half circles make one circle: 3.14 × 78 = 244.92. The straight sides are 2 × 60 = 120. 244.92 + 120 = 364.92."
+              }
+            ],
+            "right": "364.92. The two half circles make one circle: 3.14 × 78 = 244.92. The straight sides are 2 × 60 = 120. 244.92 + 120 = 364.92."
+          }
+        ]
+      }
+    ]
+  }
+}

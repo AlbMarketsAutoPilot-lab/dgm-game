@@ -1,0 +1,238 @@
+{
+  "id": "g7-8.5.1",
+  "number": "8.5.1",
+  "name": "Parts of a circle",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Center, radius, diameter",
+      "text": "All points of a circle have the same distance from its center. A segment from the center to the circle is a radius. A chord joins two points on the circle. A chord through the center is a diameter, the longest chord. The diameter is twice as long as the radius, and all radii of a circle are equal. The circumference is the distance around. An arc is a part of the circle. On a grid, count the steps from the center to find the radius."
+    },
+    {
+      "heading": "Example",
+      "text": "A radius of 150 units belongs to a diameter of 2 × 150 = **300** units."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "O is the center. Which segment is a radius?",
+          "answer": "OG",
+          "wrong": [
+            {
+              "option": "HE",
+              "text": "It goes through the center from one side to the other, so it is a diameter. It goes from the center to the circle, so it is a radius."
+            },
+            {
+              "option": "AC",
+              "text": "Only one end is on the circle, and the other end is not the center. It goes from the center to the circle, so it is a radius."
+            },
+            {
+              "option": "FK",
+              "text": "Both ends are on the circle, but it misses the center, so it is a chord. It goes from the center to the circle, so it is a radius."
+            }
+          ],
+          "right": "OG. It goes from the center to the circle, so it is a radius.",
+          "pic": {
+            "kind": "parts",
+            "pts": [
+              [
+                "H",
+                255,
+                1
+              ],
+              [
+                "E",
+                75,
+                1
+              ],
+              [
+                "G",
+                303,
+                1
+              ],
+              [
+                "F",
+                349,
+                1
+              ],
+              [
+                "K",
+                48,
+                1
+              ],
+              [
+                "A",
+                126,
+                1
+              ],
+              [
+                "C",
+                203,
+                0.55
+              ]
+            ],
+            "seg": [
+              [
+                "O",
+                "G"
+              ],
+              [
+                "H",
+                "E"
+              ],
+              [
+                "F",
+                "K"
+              ],
+              [
+                "A",
+                "C"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The diameter of a circle is 7.5 units. How many units is its radius?",
+          "answer": "3.75",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "The radius is half of the diameter, not twice as long. The radius is half of the diameter: 7.5 ÷ 2 = 3.75."
+            },
+            {
+              "option": "9.5",
+              "text": "Double or halve, do not add 2. The radius is half of the diameter: 7.5 ÷ 2 = 3.75."
+            },
+            {
+              "option": "56.25",
+              "text": "Do not multiply it by itself. The radius is half of the diameter: 7.5 ÷ 2 = 3.75."
+            }
+          ],
+          "right": "3.75. The radius is half of the diameter: 7.5 ÷ 2 = 3.75."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "O is the center. What is the perimeter of triangle BOC?",
+          "answer": "72",
+          "wrong": [
+            {
+              "option": "60",
+              "text": "BC is a chord, not a radius. OB and OC are radii, 20 units each. 20 + 20 + 32 = 72."
+            },
+            {
+              "option": "40",
+              "text": "The chord BC is missing. OB and OC are radii, 20 units each. 20 + 20 + 32 = 72."
+            },
+            {
+              "option": "52",
+              "text": "OC is a radius, too, so it is 20 units long. OB and OC are radii, 20 units each. 20 + 20 + 32 = 72."
+            }
+          ],
+          "right": "72. OB and OC are radii, 20 units each. 20 + 20 + 32 = 72.",
+          "pic": {
+            "kind": "parts",
+            "pts": [
+              [
+                "B",
+                0,
+                1
+              ],
+              [
+                "C",
+                107,
+                1
+              ]
+            ],
+            "seg": [
+              [
+                "O",
+                "B",
+                "20"
+              ],
+              [
+                "O",
+                "C"
+              ],
+              [
+                "B",
+                "C",
+                "32"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which word means “the distance around the circle”?",
+          "answer": "Circumference",
+          "wrong": [
+            {
+              "option": "Center",
+              "text": "The center is the point in the middle. The circumference is the distance around the circle."
+            },
+            {
+              "option": "Diameter",
+              "text": "A diameter goes from one side to the other through the center. The circumference is the distance around the circle."
+            },
+            {
+              "option": "Chord",
+              "text": "A chord joins two points on the circle, and it can miss the center. The circumference is the distance around the circle."
+            }
+          ],
+          "right": "Circumference. The circumference is the distance around the circle."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "3 equal round cookies lie in a straight row, each touching the next one. The row is 66 units long. What is the diameter of each one, in units?",
+          "answer": "22",
+          "wrong": [
+            {
+              "option": "16.5",
+              "text": "There are 3 of them in the row, not 4. Each one is 66 ÷ 3 = 22 units wide."
+            },
+            {
+              "option": "11",
+              "text": "That is the radius. Each one is 66 ÷ 3 = 22 units wide."
+            },
+            {
+              "option": "21.5",
+              "text": "Then the row is 64.5 units long. Each one is 66 ÷ 3 = 22 units wide."
+            }
+          ],
+          "right": "22. Each one is 66 ÷ 3 = 22 units wide."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The center of a circle is (−1, 4), and (−1, −4) is a point on the circle. Which other point is on the circle?",
+          "answer": "(−9, 4)",
+          "wrong": [
+            {
+              "option": "(7, 12)",
+              "text": "It is 8 to the side and 8 up or down from the center, so its distance is not 8. The radius is 8, and this point is also 8 units from the center."
+            },
+            {
+              "option": "(−9, −4)",
+              "text": "It is 8 to the side and 8 up or down from the center, so its distance is not 8. The radius is 8, and this point is also 8 units from the center."
+            },
+            {
+              "option": "(−1, 11)",
+              "text": "Its distance from the center is 7, not 8. The radius is 8, and this point is also 8 units from the center."
+            }
+          ],
+          "right": "(−9, 4). The radius is 8, and this point is also 8 units from the center."
+        }
+      ]
+    }
+  ]
+}
