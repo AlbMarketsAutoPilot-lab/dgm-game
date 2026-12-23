@@ -1804,7 +1804,13 @@
   `bplot` (one or more box plots over one number line), `hist` (histogram); `sm` is the narrow, high form for pictures that are
   answers. Seen at 390x844, 360x640 and 844x390. Repaired on the way: pictures as answers far too small, distances from a mean
   that cannot exist, a "skewed" dot plot whose mean and median were equal, questions of 3 lines beside a picture.
-- **Next:** Topic 8 was the last one of Grade 6 (owner, 23 Dec 2026): the end-of-grade checks, then the merge to main.
+- **Grade 6 end-of-grade checks (owner, 23 Dec 2026: Topic 8 was the last one):** Grade 6 is complete (Topics 1-8, 190 chapters).
+  Unit tests on every chapter of every grade: 35 files, 250 tests passed, rules log empty. They ran in parts, 4 at a time, in
+  about 35 minutes: `MATH_ALL=1` for Kindergarten to Grade 4, one file each, and for the other files; Grade 5 by `G5_TOPIC` 1 to
+  17, Grade 6 by `G6_TOPIC` 1 to 7, and Topic 8 by its own long check just before. Browser checks: 35 of 35 passed, with no change.
+  Merged to main at the owner's request.
+- **Next:** Grade 7 Topic 1, in a new session (high effort; medium for the later Topics), from its card
+  `docs/prompts/MathMode_M9_G7.md`, which ends with the prompts to paste.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),
