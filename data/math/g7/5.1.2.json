@@ -1,0 +1,149 @@
+{
+  "id": "g7-5.1.2",
+  "number": "5.1.2",
+  "name": "Write an equation from words",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "From words to signs",
+      "text": "Read the sentence in parts. “Is” stands for the equals sign. “Times” and “product” mean multiply, “quotient” means divide. “More than” and “less than” change the order: 60 less than a number means the number minus 60. But “the difference of 60 and a number” keeps the order: 60 minus the number. If a sum or a difference is multiplied, it stands in parentheses. A sum is the result of adding, a difference the result of subtracting."
+    },
+    {
+      "heading": "Example",
+      "text": "“60 less than 40 times n is 180” is **40n − 60 = 180**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "“19 more than 4 times t is 39.” Which equation says this?",
+          "answer": "4t + 19 = 39",
+          "wrong": [
+            {
+              "option": "4t − 19 = 39",
+              "text": "The 19 is added, not subtracted. “4 times t” is 4t, and 19 is added."
+            },
+            {
+              "option": "4(t + 19) = 39",
+              "text": "Only t is multiplied by 4. “4 times t” is 4t, and 19 is added."
+            },
+            {
+              "option": "4t + 19t = 39",
+              "text": "The 19 stands alone, without t. “4 times t” is 4t, and 19 is added."
+            }
+          ],
+          "right": "4t + 19 = 39. “4 times t” is 4t, and 19 is added."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "“7 less than 8 times k is 17.” Which equation says this?",
+          "answer": "8k − 7 = 17",
+          "wrong": [
+            {
+              "option": "8(k − 7) = 17",
+              "text": "Only k is multiplied by 8. “8 times k” is 8k, and 7 is subtracted from it."
+            },
+            {
+              "option": "7 − 8k = 17",
+              "text": "The 7 is taken away from 8k, so it stands behind. “8 times k” is 8k, and 7 is subtracted from it."
+            },
+            {
+              "option": "8k + 7 = 17",
+              "text": "The 7 is subtracted, not added. “8 times k” is 8k, and 7 is subtracted from it."
+            }
+          ],
+          "right": "8k − 7 = 17. “8 times k” is 8k, and 7 is subtracted from it."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "“4 more than the quotient of y and 3 is 13.” Which equation says this?",
+          "answer": "y ÷ 3 + 4 = 13",
+          "wrong": [
+            {
+              "option": "3y + 4 = 13",
+              "text": "A quotient is the result of a division. The quotient is y ÷ 3, and 4 is added."
+            },
+            {
+              "option": "(y + 4) ÷ 3 = 13",
+              "text": "Only y is divided by 3. The quotient is y ÷ 3, and 4 is added."
+            },
+            {
+              "option": "y ÷ 4 + 3 = 13",
+              "text": "Here y is divided by 3, not by 4. The quotient is y ÷ 3, and 4 is added."
+            }
+          ],
+          "right": "y ÷ 3 + 4 = 13. The quotient is y ÷ 3, and 4 is added."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "“The product of 4 and the difference of x and 14 is −28.” Which equation says this?",
+          "answer": "4(x − 14) = −28",
+          "wrong": [
+            {
+              "option": "4(x + 14) = −28",
+              "text": "“Difference” means that 14 is subtracted. The difference is x − 14, and it is multiplied by 4."
+            },
+            {
+              "option": "14(x − 4) = −28",
+              "text": "The factor is 4, not 14. The difference is x − 14, and it is multiplied by 4."
+            },
+            {
+              "option": "x − 56 = −28",
+              "text": "Here x is multiplied by 4, too. The difference is x − 14, and it is multiplied by 4."
+            }
+          ],
+          "right": "4(x − 14) = −28. The difference is x − 14, and it is multiplied by 4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which equation means: 6 minus the product of 11 and x is −27?",
+          "answer": "6 − 11x = −27",
+          "wrong": [
+            {
+              "option": "6x − 11 = −27",
+              "text": "The 11 belongs to x, and the 6 comes first. The 6 comes first, and 11x is subtracted."
+            },
+            {
+              "option": "6 + 11x = −27",
+              "text": "11x is subtracted, not added. The 6 comes first, and 11x is subtracted."
+            },
+            {
+              "option": "6 − 11 − x = −27",
+              "text": "11 times x is 11x. The 6 comes first, and 11x is subtracted."
+            }
+          ],
+          "right": "6 − 11x = −27. The 6 comes first, and 11x is subtracted."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Read 6x − 13 = 35. Which sentence means the same?",
+          "answer": "13 less than 6 times x is 35",
+          "wrong": [
+            {
+              "option": "13 more than 6 times x is 35",
+              "text": "That is 6x + 13 = 35. 6x comes first, and 13 is taken away from it."
+            },
+            {
+              "option": "6 times the difference of x and 13 is 35",
+              "text": "That is 6(x − 13) = 35. 6x comes first, and 13 is taken away from it."
+            },
+            {
+              "option": "6 times x less than 13 is 35",
+              "text": "That is 13 − 6x = 35. 6x comes first, and 13 is taken away from it."
+            }
+          ],
+          "right": "13 less than 6 times x is 35. 6x comes first, and 13 is taken away from it."
+        }
+      ]
+    }
+  ]
+}

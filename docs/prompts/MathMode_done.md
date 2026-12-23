@@ -1856,7 +1856,19 @@
   a correction again. No measurement units. Pictures: no new kind; `xbar` shows algebra tiles (red "−x" and "−1"), `amod` takes signs,
   decimals and fractions; seen at 390x844, 360x640 and 844x390. Repaired on the way: near numbers used as wrong options where they
   could also be right (`pickN` takes real mistakes only), and common factors that Grade 6 asks with the same numbers.
-- **Next:** Grade 7 Topic 5, in a new session (medium effort), from its card `docs/prompts/MathMode_M9_G7.md`, which ends with the
+- **Grade 7 Topic 5 "Solve Problems Using Equations and Inequalities" (M9, 23 Dec 2026), 22 chapters, 5.1.1 to 5.7.2** (owner's
+  list, 7 lessons; the "Also consider" items are chapters; none created). `src/math/g7/t05.ts`, about 140 question makers (Common Core
+  7.EE.B.3, 7.EE.B.4a, 7.EE.B.4b): two-step equations px + q = r and p(x + q) = r with numbers with a sign, decimals and fractions,
+  from stories (14 kinds, also below 0) and from words, with algebra tiles, with a gap or a mistake in the steps; inequalities with one,
+  two and more steps, where a negative factor turns the sign around; their graphs, also halves, thirds and quarters; stories with "at
+  least" and "at most", rounded up or down. The letter stays on one side (both sides: Grade 8). An equation or inequality is built from
+  its solution (`line`, `quo`, `par`, `pdq`, `like`, `mult`), so text, slips and correction come from the same numbers; `iQ`, `gQ`,
+  `pQ`, `eQ`, `nQ`, `intQ`, `wQ` and `gapQ` turn each into a question; `solve` reads a text back and leaves out every wrong equation with
+  the right solution. `test/g7/check05.ts` solves every equation and inequality on its own, reads stories, words, tiles and graphs, and
+  checks each line of a correction to have the same solutions. No measurement units. Pictures: no new kind (`xbar` with the rows "Left"
+  and "Right", `ray`); seen at 390x844, 360x640 and 844x390. Repaired on the way: a missing divisor that could be 0, sign slips that were
+  no integers (numbers now chosen so that they are), reciprocals written as mixed numbers, and picture questions of 3 lines.
+- **Next:** Grade 7 Topic 6, in a new session (medium effort), from its card `docs/prompts/MathMode_M9_G7.md`, which ends with the
   prompts to paste.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

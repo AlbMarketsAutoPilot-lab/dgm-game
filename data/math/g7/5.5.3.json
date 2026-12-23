@@ -1,0 +1,149 @@
+{
+  "id": "g7-5.5.3",
+  "number": "5.5.3",
+  "name": "One-step inequalities: word problems",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "At least, at most",
+      "text": "Name the unknown number and write what the story says. “At least” means greater than or equal to, “at most” means less than or equal to. “More than”, “below” and “fewer than” leave the number out. Then solve the inequality. If something falls or gets lost, the factor is negative, and the sign turns around when you divide by it. For things that you can only count, such as buses or tickets, think about the story: do you round up or down?"
+    },
+    {
+      "heading": "Example",
+      "text": "One box holds 200 pens. For 900 pens, 200b ≥ 900, so b ≥ 4.5: **5 boxes**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A ticket costs $12. Ana wants to spend at most $96. Which numbers of tickets, t, are possible?",
+          "answer": "t ≤ 8",
+          "wrong": [
+            {
+              "option": "t ≤ 84",
+              "text": "Divide 96 by 12, do not subtract. 12t ≤ 96. Divide by 12: t ≤ 8."
+            },
+            {
+              "option": "t ≥ 84",
+              "text": "Divide 96 by 12, do not subtract. 12t ≤ 96. Divide by 12: t ≤ 8."
+            },
+            {
+              "option": "t ≥ 8",
+              "text": "Try a number: the lesser ones fit the story. 12t ≤ 96. Divide by 12: t ≤ 8."
+            }
+          ],
+          "right": "t ≤ 8. 12t ≤ 96. Divide by 12: t ≤ 8."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Mei puts c cards into 9 equal piles. Each pile must have fewer than 22 cards. Which numbers of cards, c, are possible?",
+          "answer": "c < 198",
+          "wrong": [
+            {
+              "option": "c > 198",
+              "text": "Try a number: the lesser ones fit the story. c ÷ 9 < 22. Multiply by 9: c < 198."
+            },
+            {
+              "option": "c < 31",
+              "text": "The whole amount is 9 times one share, so multiply. c ÷ 9 < 22. Multiply by 9: c < 198."
+            },
+            {
+              "option": "c ≤ 198",
+              "text": "With exactly 198 it does not fit yet. c ÷ 9 < 22. Multiply by 9: c < 198."
+            }
+          ],
+          "right": "c < 198. c ÷ 9 < 22. Multiply by 9: c < 198."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai has −60 points and needs at least 89 points to win. Which numbers of points, p, must still be scored?",
+          "answer": "p ≥ 149",
+          "wrong": [
+            {
+              "option": "p ≥ 29",
+              "text": "The start is below 0, so the way to 89 is longer. p − 60 ≥ 89. Add 60 to both sides: p ≥ 149."
+            },
+            {
+              "option": "p ≤ 149",
+              "text": "Try a number: the greater ones fit the story. p − 60 ≥ 89. Add 60 to both sides: p ≥ 149."
+            },
+            {
+              "option": "p ≤ 29",
+              "text": "The start is below 0, so the way to 89 is longer. p − 60 ≥ 89. Add 60 to both sides: p ≥ 149."
+            }
+          ],
+          "right": "p ≥ 149. p − 60 ≥ 89. Add 60 to both sides: p ≥ 149."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A shelf holds 56 books. A library has 590 new books. At least how many shelves does it need?",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "Divide by 56 itself, not by a rounded number. 56n ≥ 590, and 590 ÷ 56 is between 10 and 11. Round up, so that all have a place."
+            },
+            {
+              "option": "9",
+              "text": "That is 2 too little. 56n ≥ 590, and 590 ÷ 56 is between 10 and 11. Round up, so that all have a place."
+            },
+            {
+              "option": "8",
+              "text": "That is 3 too little. 56n ≥ 590, and 590 ÷ 56 is between 10 and 11. Round up, so that all have a place."
+            }
+          ],
+          "right": "11. 56n ≥ 590, and 590 ÷ 56 is between 10 and 11. Round up, so that all have a place."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "An account at $0 pays $3 every day. Its balance must be −$9 or more. For which numbers of days, d, is this true?",
+          "answer": "d ≤ 3",
+          "wrong": [
+            {
+              "option": "d ≥ 3",
+              "text": "Try a number: the lesser ones fit the story. −3d ≥ −9. Divide by −3 and turn the sign around: d ≤ 3."
+            },
+            {
+              "option": "d ≤ 6",
+              "text": "Divide −9 by −3, do not subtract. −3d ≥ −9. Divide by −3 and turn the sign around: d ≤ 3."
+            },
+            {
+              "option": "d < 3",
+              "text": "With exactly 3 it fits already. −3d ≥ −9. Divide by −3 and turn the sign around: d ≤ 3."
+            }
+          ],
+          "right": "d ≤ 3. −3d ≥ −9. Divide by −3 and turn the sign around: d ≤ 3."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "One video uses 1.6% of a battery. At most 90% may be used. How many videos are possible?",
+          "answer": "56",
+          "wrong": [
+            {
+              "option": "55",
+              "text": "One more is possible: 56 × 1.6 = 89.6. 1.6n ≤ 90, and 56 × 1.6 = 89.6, but 57 × 1.6 = 91.2."
+            },
+            {
+              "option": "144",
+              "text": "Divide 90 by 1.6, do not multiply. 1.6n ≤ 90, and 56 × 1.6 = 89.6, but 57 × 1.6 = 91.2."
+            },
+            {
+              "option": "57",
+              "text": "57 are too many: 57 × 1.6 = 91.2. 1.6n ≤ 90, and 56 × 1.6 = 89.6, but 57 × 1.6 = 91.2."
+            }
+          ],
+          "right": "56. 1.6n ≤ 90, and 56 × 1.6 = 89.6, but 57 × 1.6 = 91.2."
+        }
+      ]
+    }
+  ]
+}

@@ -65,6 +65,8 @@ nearest Topic alone (table below).
   `iline` carries arrows with `jp` (sums, differences and equal jumps; Grade 7 Topic 1).
   `xbar` also shows algebra tiles ("x", "1", red "−x", "−1"), and `amod` signs, decimals and fractions (Grade 7 Topic 4; the
   lists of terms `cmb`, `mulT`, `prod`, `eqv` for linear expressions are in `t04.ts`).
+  `xbar` with the rows "Left" and "Right" shows an equation with tiles; `ray` also halves, thirds and quarters (Grade 7 Topic 5;
+  equations and inequalities with their steps, `line`, `par`, `quo` and `solve`, are in `t05.ts`).
 - **A new kind only when a chapter needs it** (for example circles, crossing lines with angles, spinners, tree diagrams of outcomes): one kind
   with options, not several alike; the look of the others; numbers readable at 844x390 (grids at most 6 spaces high,
   `quad4` 5 across and 3 up); texts in a picture question at most two lines on a phone.

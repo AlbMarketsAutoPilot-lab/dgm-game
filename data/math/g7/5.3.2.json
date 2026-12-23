@@ -1,0 +1,149 @@
+{
+  "id": "g7-5.3.2",
+  "number": "5.3.2",
+  "name": "Solve equations: complete the solution",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Every line follows",
+      "text": "A solution is a chain of equations that all have the same solution. From one line to the next, the same thing is done to both sides. To fill a gap, look at the line before it and the line after it, and ask what was done. If parentheses are expanded, every term gets the factor. If you know the solution, you can put it into any line and check it. A mistake in one line goes on in all the lines after it, so look for the first line that does not fit."
+    },
+    {
+      "heading": "Example",
+      "text": "50x + 80 = 430; 50x = ___; x = 7. Subtract 80 from both sides: the gap is **350**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "−4m − 24 = 8; −4m = ___; m = −8. What belongs in the gap?",
+          "answer": "32",
+          "wrong": [
+            {
+              "option": "−32",
+              "text": "The number is right, but its sign is wrong. Add 24 to both sides: 8 + 24 = 32."
+            },
+            {
+              "option": "8",
+              "text": "The right side changes in this step, too. Add 24 to both sides: 8 + 24 = 32."
+            },
+            {
+              "option": "−24",
+              "text": "The 24 goes away here. Add 24 to both sides: 8 + 24 = 32."
+            }
+          ],
+          "right": "32. Add 24 to both sides: 8 + 24 = 32."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "−3(n − 5) = 45; n − 5 = ___; n = −10. What belongs in the gap?",
+          "answer": "−15",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "The number is right, but its sign is wrong. Divide both sides by −3: 45 ÷ (−3) = −15."
+            },
+            {
+              "option": "−135",
+              "text": "Divide by −3, do not multiply. Divide both sides by −3: 45 ÷ (−3) = −15."
+            },
+            {
+              "option": "−16",
+              "text": "That is 1 too little. Divide both sides by −3: 45 ÷ (−3) = −15."
+            }
+          ],
+          "right": "−15. Divide both sides by −3: 45 ÷ (−3) = −15."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which step leads from −4(m − 20) = 116 to m − 20 = −29?",
+          "answer": "Divide by −4",
+          "wrong": [
+            {
+              "option": "Subtract 20",
+              "text": "The 20 does not change in this step. The factor −4 is undone by dividing both sides by −4."
+            },
+            {
+              "option": "Add 20",
+              "text": "The 20 does not change in this step. The factor −4 is undone by dividing both sides by −4."
+            },
+            {
+              "option": "Multiply by −4",
+              "text": "The factor −4 goes away by dividing. The factor −4 is undone by dividing both sides by −4."
+            }
+          ],
+          "right": "Divide by −4. The factor −4 is undone by dividing both sides by −4."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "3(x + 8) = 45; 3x + ___ = 45; 3x = 21; x = 7. Which number is missing?",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "−24",
+              "text": "The number is right, but its sign is wrong. Expand: 3 × 8 = 24."
+            },
+            {
+              "option": "8",
+              "text": "The 8 is multiplied by 3, too. Expand: 3 × 8 = 24."
+            },
+            {
+              "option": "11",
+              "text": "Multiply 3 and 8, do not add them. Expand: 3 × 8 = 24."
+            }
+          ],
+          "right": "24. Expand: 3 × 8 = 24."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao solves 4(x + 5) = 60. Step 1: 4x + 20 = 60. Step 2: 4x = 40. Step 3: x = 36. In which step is the first mistake?",
+          "answer": "Step 3",
+          "wrong": [
+            {
+              "option": "Step 1",
+              "text": "Step 1 is right: 4 × 5 = 20. Divide by 4, do not subtract: 40 ÷ 4 = 10."
+            },
+            {
+              "option": "Step 2",
+              "text": "Step 2 is right: it clears the 20 on the left. Divide by 4, do not subtract: 40 ÷ 4 = 10."
+            },
+            {
+              "option": "No step is wrong",
+              "text": "Look again: one of the steps has a mistake. Divide by 4, do not subtract: 40 ÷ 4 = 10."
+            }
+          ],
+          "right": "Step 3. Divide by 4, do not subtract: 40 ÷ 4 = 10."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "−2k + ___ = −36; −2k = −22; k = 11. Which number is missing?",
+          "answer": "−14",
+          "wrong": [
+            {
+              "option": "14",
+              "text": "That was done to both sides. The gap is its opposite. −2k is −22, and −22 + (−14) = −36."
+            },
+            {
+              "option": "−13",
+              "text": "That is 1 too much. −2k is −22, and −22 + (−14) = −36."
+            },
+            {
+              "option": "−22",
+              "text": "That is −2k, not the number in the gap. −2k is −22, and −22 + (−14) = −36."
+            }
+          ],
+          "right": "−14. −2k is −22, and −22 + (−14) = −36."
+        }
+      ]
+    }
+  ]
+}

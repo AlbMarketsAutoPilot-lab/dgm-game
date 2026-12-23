@@ -1,0 +1,149 @@
+{
+  "id": "g7-5.1.1",
+  "number": "5.1.1",
+  "name": "Choose two-step equations: word problems",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Find the two steps",
+      "text": "Look for the unknown number first and give it a letter. Then ask what happens to it. An amount that repeats, such as “per visit” or “each”, is multiplied by the letter. An amount that counts only once is added or subtracted. If something is shared equally, divide. If each of several people or things has the same two parts, write the parts in parentheses and multiply them all. If a number goes down, start with the first number and subtract. The result stands on the other side."
+    },
+    {
+      "heading": "Example",
+      "text": "A car costs $70 per day and $95 once for insurance. Kai pays $655: **70d + 95 = 655**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Sam buys 9 tickets for the same price and a poster for $11, and pays $353 in all. Let t be the price of a ticket in dollars. Which equation is right?",
+          "answer": "9t + 11 = 353",
+          "wrong": [
+            {
+              "option": "11t + 9 = 353",
+              "text": "The 11 counts only once, and the 9 belongs to t. 9t is the part that repeats, and 11 is added once."
+            },
+            {
+              "option": "20t = 353",
+              "text": "The 11 counts only once, so it does not belong to t. 9t is the part that repeats, and 11 is added once."
+            },
+            {
+              "option": "9t − 11 = 353",
+              "text": "The 11 is added here, not subtracted. 9t is the part that repeats, and 11 is added once."
+            }
+          ],
+          "right": "9t + 11 = 353. 9t is the part that repeats, and 11 is added once."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Ana has $30 and buys 5 notebooks for the same price. Then $10 are left. Which equation gives the price of a notebook in dollars, c?",
+          "answer": "30 − 5c = 10",
+          "wrong": [
+            {
+              "option": "25c = 10",
+              "text": "The 30 does not belong to c. The start is 30, and 5c is taken away."
+            },
+            {
+              "option": "5 − 30c = 10",
+              "text": "The 5 belongs to c, not the 30. The start is 30, and 5c is taken away."
+            },
+            {
+              "option": "5c − 30 = 10",
+              "text": "5c is taken from the 30, not the other way around. The start is 30, and 5c is taken away."
+            }
+          ],
+          "right": "30 − 5c = 10. The start is 30, and 5c is taken away."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "5 friends share the price of a gift equally. Each of them also pays $6 for a card, so everyone pays $25. Which equation gives the price of the gift in dollars, g?",
+          "answer": "g ÷ 5 + 6 = 25",
+          "wrong": [
+            {
+              "option": "g ÷ 6 + 5 = 25",
+              "text": "Here g is shared by 5, not by 6. One share is g ÷ 5, and 6 is added to it."
+            },
+            {
+              "option": "g ÷ 5 − 6 = 25",
+              "text": "The 6 is added, not subtracted. One share is g ÷ 5, and 6 is added to it."
+            },
+            {
+              "option": "5g + 6 = 25",
+              "text": "Sharing equally means that g is divided by 5. One share is g ÷ 5, and 6 is added to it."
+            }
+          ],
+          "right": "g ÷ 5 + 6 = 25. One share is g ÷ 5, and 6 is added to it."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "10 equal gift bags hold 8 pencils and some stickers each. That makes 220 things in all. Which equation gives the number of stickers in a bag, s?",
+          "answer": "10(s + 8) = 220",
+          "wrong": [
+            {
+              "option": "10(s − 8) = 220",
+              "text": "The 8 is added, not subtracted. One of them is s + 8, and there are 10 of them."
+            },
+            {
+              "option": "8(s + 10) = 220",
+              "text": "The 10 counts how often, and the 8 stands beside s. One of them is s + 8, and there are 10 of them."
+            },
+            {
+              "option": "10s + 8 = 220",
+              "text": "The 8 counts 10 times, so it belongs in the parentheses. One of them is s + 8, and there are 10 of them."
+            }
+          ],
+          "right": "10(s + 8) = 220. One of them is s + 8, and there are 10 of them."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The balance of an account is −$41. Every week $40 are paid in. Now the balance is $119. Which equation gives the number of weeks, w?",
+          "answer": "−41 + 40w = 119",
+          "wrong": [
+            {
+              "option": "40 − 41w = 119",
+              "text": "The 40 dollars belong to w, the weeks. The start is −41, then 40w is added, and the end is 119."
+            },
+            {
+              "option": "41 − 40w = 119",
+              "text": "Both signs are switched here. The start is −41, then 40w is added, and the end is 119."
+            },
+            {
+              "option": "41 + 40w = 119",
+              "text": "The balance at the start is below 0: it is −41. The start is −41, then 40w is added, and the end is 119."
+            }
+          ],
+          "right": "−41 + 40w = 119. The start is −41, then 40w is added, and the end is 119."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Let t be the price of a ticket. Which story fits 6t − 8 = 142?",
+          "answer": "6 tickets cost $142 with $8 off the total",
+          "wrong": [
+            {
+              "option": "6 tickets and one poster for $8 cost $142",
+              "text": "This story is 6t + 8 = 142. The 6 tickets cost 6t, and 8 is taken away once."
+            },
+            {
+              "option": "6 tickets, each with a poster for $8, cost $142",
+              "text": "This story is 6(t + 8) = 142. The 6 tickets cost 6t, and 8 is taken away once."
+            },
+            {
+              "option": "8 tickets and one poster for $6 cost $142",
+              "text": "This story is 8t + 6 = 142. The 6 tickets cost 6t, and 8 is taken away once."
+            }
+          ],
+          "right": "6 tickets cost $142 with $8 off the total. The 6 tickets cost 6t, and 8 is taken away once."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "g7-5.2.2",
+  "number": "5.2.2",
+  "name": "Solve equations of the form px + q = r with fractions",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Fractions follow the rules",
+      "text": "The steps are the same with fractions: first clear the number that is added or subtracted, then the number at the letter. To undo a multiplication by a fraction, multiply by its reciprocal, and keep the sign. You can also clear all fractions at the start: multiply every part on both sides by a common denominator. Do not forget the parts without the letter. In stories, a fraction of the whole is that fraction times the unknown number."
+    },
+    {
+      "heading": "Example",
+      "text": "2/9 x + 40 = 60: subtract 40, so 2/9 x = 20. Multiply by 9/2: **x = 90**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the solution of 1/6 k − 5 = −3?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "−12",
+              "text": "The number is right, but its sign is wrong. Add 5 to both sides: 1/6 k = 2. Then multiply by 6: k = 12."
+            },
+            {
+              "option": "−13",
+              "text": "Add 5 to both sides before you multiply by 6. Add 5 to both sides: 1/6 k = 2. Then multiply by 6: k = 12."
+            },
+            {
+              "option": "1/3",
+              "text": "Multiply by the reciprocal 6, not by 1/6. Add 5 to both sides: 1/6 k = 2. Then multiply by 6: k = 12."
+            }
+          ],
+          "right": "12. Add 5 to both sides: 1/6 k = 2. Then multiply by 6: k = 12."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the solution of 2x − 2 3/5 = −3?",
+          "answer": "−1/5",
+          "wrong": [
+            {
+              "option": "1/5",
+              "text": "The number is right, but its sign is wrong. Add 2 3/5 to both sides: 2x = −2/5. Then divide by 2: x = −1/5."
+            },
+            {
+              "option": "1 1/10",
+              "text": "Add 2 3/5 to both sides before you divide by 2. Add 2 3/5 to both sides: 2x = −2/5. Then divide by 2: x = −1/5."
+            },
+            {
+              "option": "0",
+              "text": "That is 1/5 too much. Add 2 3/5 to both sides: 2x = −2/5. Then divide by 2: x = −1/5."
+            }
+          ],
+          "right": "−1/5. Add 2 3/5 to both sides: 2x = −2/5. Then divide by 2: x = −1/5."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Solve −2/5 x + 1 1/2 = −2 1/10. What is x?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "−9",
+              "text": "The number is right, but its sign is wrong. Subtract 1 1/2 from both sides: −2/5 x = −3 3/5. Then multiply by −5/2: x = 9."
+            },
+            {
+              "option": "−3 1/5",
+              "text": "−2/5 x means −2/5 times x, so subtracting −2/5 does not help. Subtract 1 1/2 from both sides: −2/5 x = −3 3/5. Then multiply by −5/2: x = 9."
+            },
+            {
+              "option": "−3 3/5",
+              "text": "That is −2/5 x. One more step is needed. Subtract 1 1/2 from both sides: −2/5 x = −3 3/5. Then multiply by −5/2: x = 9."
+            }
+          ],
+          "right": "9. Subtract 1 1/2 from both sides: −2/5 x = −3 3/5. Then multiply by −5/2: x = 9."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Multiply both sides of 1/6 n + 1/3 = −1 5/6 by 6. Which equation do you get?",
+          "answer": "n + 2 = −11",
+          "wrong": [
+            {
+              "option": "n − 2 = −11",
+              "text": "The sign in the middle does not change. Every part is multiplied by 6, and then no fraction is left."
+            },
+            {
+              "option": "1/6 n + 2 = −11",
+              "text": "The part with n is multiplied, too. Every part is multiplied by 6, and then no fraction is left."
+            },
+            {
+              "option": "n + 2 = −1 5/6",
+              "text": "The other side is multiplied, too. Every part is multiplied by 6, and then no fraction is left."
+            }
+          ],
+          "right": "n + 2 = −11. Every part is multiplied by 6, and then no fraction is left."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is the solution of −1/3 n + 1 = 4/9?",
+          "answer": "1 2/3",
+          "wrong": [
+            {
+              "option": "−1 2/3",
+              "text": "The number is right, but its sign is wrong. Subtract 1 from both sides: −1/3 n = −5/9. Then multiply by −3: n = 1 2/3."
+            },
+            {
+              "option": "5/27",
+              "text": "Multiply by the reciprocal −3, not by −1/3. Subtract 1 from both sides: −1/3 n = −5/9. Then multiply by −3: n = 1 2/3."
+            },
+            {
+              "option": "−2/9",
+              "text": "−1/3 n means −1/3 times n, so subtracting −1/3 does not help. Subtract 1 from both sides: −1/3 n = −5/9. Then multiply by −3: n = 1 2/3."
+            }
+          ],
+          "right": "1 2/3. Subtract 1 from both sides: −1/3 n = −5/9. Then multiply by −3: n = 1 2/3."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "In a hall, 1/3 of the seats are taken. Then 7 more people sit down, and 14 seats are taken. How many seats does the hall have?",
+          "answer": "21",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "That is 1/3 x. One more step is needed. 1/3 x + 7 = 14. Subtract 7 from both sides: 1/3 x = 7. Then multiply by 3: x = 21."
+            },
+            {
+              "option": "14",
+              "text": "Those are the parts together, not the whole. 1/3 x + 7 = 14. Subtract 7 from both sides: 1/3 x = 7. Then multiply by 3: x = 21."
+            },
+            {
+              "option": "20",
+              "text": "That is 1 too little. 1/3 x + 7 = 14. Subtract 7 from both sides: 1/3 x = 7. Then multiply by 3: x = 21."
+            }
+          ],
+          "right": "21. 1/3 x + 7 = 14. Subtract 7 from both sides: 1/3 x = 7. Then multiply by 3: x = 21."
+        }
+      ]
+    }
+  ]
+}

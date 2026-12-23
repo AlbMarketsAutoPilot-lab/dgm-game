@@ -16,12 +16,12 @@ import { type Ex, names, pickQ, Q6, retry, some } from "./t02";
 // ---- small helpers: a linear expression is a list of terms [coefficient, letter] ----
 const VS = ["x", "n", "a", "k", "m", "t", "y", "p"], LET: [string, string][] = [["x", "y"], ["a", "b"], ["m", "n"], ["p", "q"], ["s", "t"]];
 const rr = (c: number | R): R => (typeof c === "number" ? [c, 1] : nrm(c));
-const zn = (r: Rnd, lo: number, hi: number) => zi(r, lo, hi)[0];
+export const zn = (r: Rnd, lo: number, hi: number) => zi(r, lo, hi)[0];
 /** n different whole numbers from lo to hi */
-const dst = (r: Rnd, n: number, lo: number, hi: number) => some(r, Array.from({ length: hi - lo + 1 }, (_, i) => lo + i), n);
+export const dst = (r: Rnd, n: number, lo: number, hi: number) => some(r, Array.from({ length: hi - lo + 1 }, (_, i) => lo + i), n);
 /** like terms put together, the number last */
-const cmb = (l: Tm[]): Tm[] => { const vs = [...new Set(l.map((t) => t[1]))]; return [...vs.filter(Boolean), ...(vs.includes("") ? [""] : [])].map((v): Tm => [plus(...l.filter((t) => t[1] === v).map((t) => rr(t[0]))), v]); };
-const mulT = (k: number | R, l: Tm[]): Tm[] => l.map(([c, v]): Tm => [times(rr(k), rr(c)), v]);
+export const cmb = (l: Tm[]): Tm[] => { const vs = [...new Set(l.map((t) => t[1]))]; return [...vs.filter(Boolean), ...(vs.includes("") ? [""] : [])].map((v): Tm => [plus(...l.filter((t) => t[1] === v).map((t) => rr(t[0]))), v]); };
+export const mulT = (k: number | R, l: Tm[]): Tm[] => l.map(([c, v]): Tm => [times(rr(k), rr(c)), v]);
 const negT = (l: Tm[]) => mulT(-1, l);
 /** the work: "5x − 9x = −4x and 3 − 8 = −5." */
 const cwk = (l: Tm[], d: boolean) => { const g = [...new Set(l.map((t) => t[1]))].map((v) => l.filter((t) => t[1] === v)).filter((x) => x.length > 1).map((x) => `${nb(po(x, d))} = ${po(cmb(x), d)}`); return `${g.length > 2 ? `${g.slice(0, -1).join(", ")}, and ${g[g.length - 1]}` : g.join(" and ")}.`; };
@@ -52,7 +52,7 @@ const dS = (k: number | R, l: Tm[], d: boolean): TCand[] => {
 /** the work of k(…): "−4 × 3x = −12x and −4 × (−7) = 28." */
 const dwk = (k: number | R, l: Tm[], d: boolean) => { const f = po([[k, ""]], d), w = l.map((t) => { const s = po([t], d); return `${nb(`${f} ${X} ${s.startsWith(M) ? `(${s})` : s}`)} = ${po(mulT(k, [t]), d)}`; }); return `${w.slice(0, -1).join(", ")}${l.length > 2 ? "," : ""} and ${w[w.length - 1]}.`; };
 /** k(…) as text; −1 is only a minus sign */
-const prod = (k: number | R, l: Tm[], d = false) => { const x = rr(k), f = x[0] === -1 && x[1] === 1 ? M : po([[x, ""]], d); return `${f}(${po(l, d)})`; };
+export const prod = (k: number | R, l: Tm[], d = false) => { const x = rr(k), f = x[0] === -1 && x[1] === 1 ? M : po([[x, ""]], d); return `${f}(${po(l, d)})`; };
 const isZ = (l: Tm[]) => l.some((t) => rr(t[0])[0] === 0);
 const askEq = (r: Rnd, e: string) => form(r, `Which expression is equivalent to ${nb(e)}?`, `Which expression always has the same value as ${nb(e)}?`);
 
@@ -218,8 +218,8 @@ const prF: Gen = retry((r, l) => {
 });
 
 // ======================= 4.3.1 algebra tiles =======================
-const tl = (n: number, t: string) => Array.from({ length: Math.abs(n) }, () => (n < 0 ? M : "") + t);
-const TP = (rows: string[][], ns?: string[]): Ex => ({ pic: { kind: "xbar", rows, ...(ns ? { names: ns } : {}) } });
+export const tl = (n: number, t: string) => Array.from({ length: Math.abs(n) }, () => (n < 0 ? M : "") + t);
+export const TP = (rows: string[][], ns?: string[]): Ex => ({ pic: { kind: "xbar", rows, ...(ns ? { names: ns } : {}) } });
 const L2 = (a: number, b: number): Tm[] => [[a, "x"], [b, ""]];
 const tlS = (a: number, b: number): TCand[] => [[po(L2(-a, b)), `${a < 0 ? "The tiles with x are red: they count −x." : "The tiles with x are blue: they count x."}`], [po(L2(a, -b)), `${b < 0 ? "The small tiles that count here are red, so they stand for −1." : "The small tiles that count here are yellow, so they stand for 1."}`]];
 const tlM = (a: number, b: number): TCand[] => [[po(L2(-a, -b)), "Both signs are wrong. Red tiles are negative."], [po(L2(b, a)), "The numbers of long and small tiles are switched."], [po([[a + b, "x"]]), "Tiles with x and tiles with 1 cannot be counted together."]];

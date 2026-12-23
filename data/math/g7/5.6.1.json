@@ -1,0 +1,149 @@
+{
+  "id": "g7-5.6.1",
+  "number": "5.6.1",
+  "name": "Solve two-step inequalities",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two steps and one rule",
+      "text": "Solve it like a two-step equation. First clear the number that stands alone, by adding or subtracting. The sign stays. Then divide or multiply to get the letter alone. If that number is negative, turn the sign around. With parentheses, you can undo the factor first. If you look for the greatest or the least integer, see whether the number itself fits, and go to the next integer if it does not. In stories, test your answer and the next number."
+    },
+    {
+      "heading": "Example",
+      "text": "−5x + 40 ≤ 790: subtract 40, so −5x ≤ 750. Divide by −5: **x ≥ −150**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What are the solutions of 5x + 24 ≥ 9?",
+          "answer": "x ≥ −3",
+          "wrong": [
+            {
+              "option": "x > −3",
+              "text": "The sign is ≥, so −3 is a solution, too. Subtract 24 from both sides: 5x ≥ −15. Then divide by 5: x ≥ −3."
+            },
+            {
+              "option": "x < −3",
+              "text": "The sign turns only if you multiply or divide by a negative number. Subtract 24 from both sides: 5x ≥ −15. Then divide by 5: x ≥ −3."
+            },
+            {
+              "option": "x ≤ −3",
+              "text": "The sign turns only if you multiply or divide by a negative number. Subtract 24 from both sides: 5x ≥ −15. Then divide by 5: x ≥ −3."
+            }
+          ],
+          "right": "x ≥ −3. Subtract 24 from both sides: 5x ≥ −15. Then divide by 5: x ≥ −3."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Solve −6n + 6 > −60. Which solutions are right?",
+          "answer": "n < 11",
+          "wrong": [
+            {
+              "option": "n > 11",
+              "text": "You divide or multiply by a negative number, so the sign turns around. Subtract 6 from both sides: −6n > −66. Then divide by −6 and turn the sign around: n < 11."
+            },
+            {
+              "option": "n ≤ 11",
+              "text": "The sign is >, so 11 is not a solution. Subtract 6 from both sides: −6n > −66. Then divide by −6 and turn the sign around: n < 11."
+            },
+            {
+              "option": "n ≥ 11",
+              "text": "You divide or multiply by a negative number, so the sign turns around. Subtract 6 from both sides: −6n > −66. Then divide by −6 and turn the sign around: n < 11."
+            }
+          ],
+          "right": "n < 11. Subtract 6 from both sides: −6n > −66. Then divide by −6 and turn the sign around: n < 11."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which numbers n make −16 + n ÷ 6 > −12 true?",
+          "answer": "n > 24",
+          "wrong": [
+            {
+              "option": "n < 24",
+              "text": "The sign turns only for a negative factor, not because the other side is negative. Add 16 to both sides: n ÷ 6 > 4. Then multiply by 6: n > 24."
+            },
+            {
+              "option": "n ≥ 24",
+              "text": "The sign is >, so 24 is not a solution. Add 16 to both sides: n ÷ 6 > 4. Then multiply by 6: n > 24."
+            },
+            {
+              "option": "n ≤ 24",
+              "text": "The sign turns only for a negative factor, not because the other side is negative. Add 16 to both sides: n ÷ 6 > 4. Then multiply by 6: n > 24."
+            }
+          ],
+          "right": "n > 24. Add 16 to both sides: n ÷ 6 > 4. Then multiply by 6: n > 24."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What are the solutions of 1/4 y + 2 ≥ −2?",
+          "answer": "y ≥ −16",
+          "wrong": [
+            {
+              "option": "y ≤ −4 1/4",
+              "text": "1/4 y means 1/4 times y, so subtracting 1/4 does not help. Subtract 2 from both sides: 1/4 y ≥ −4. Then multiply by 4: y ≥ −16."
+            },
+            {
+              "option": "y ≤ −16",
+              "text": "The sign turns only for a negative factor, not because the other side is negative. Subtract 2 from both sides: 1/4 y ≥ −4. Then multiply by 4: y ≥ −16."
+            },
+            {
+              "option": "y ≥ −4 1/4",
+              "text": "1/4 y means 1/4 times y, so subtracting 1/4 does not help. Subtract 2 from both sides: 1/4 y ≥ −4. Then multiply by 4: y ≥ −16."
+            }
+          ],
+          "right": "y ≥ −16. Subtract 2 from both sides: 1/4 y ≥ −4. Then multiply by 4: y ≥ −16."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Solve −7(x − 15) < 210. Which solutions are right?",
+          "answer": "x > −15",
+          "wrong": [
+            {
+              "option": "x < −15",
+              "text": "You divide or multiply by a negative number, so the sign turns around. Divide by −7 and turn the sign around: x − 15 > −30. Then add 15 to both sides: x > −15."
+            },
+            {
+              "option": "x < 225",
+              "text": "The factor −7 must be undone too: divide by −7. Divide by −7 and turn the sign around: x − 15 > −30. Then add 15 to both sides: x > −15."
+            },
+            {
+              "option": "x > 225",
+              "text": "The factor −7 must be undone too: divide by −7. Divide by −7 and turn the sign around: x − 15 > −30. Then add 15 to both sides: x > −15."
+            }
+          ],
+          "right": "x > −15. Divide by −7 and turn the sign around: x − 15 > −30. Then add 15 to both sides: x > −15."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is the least integer that makes 4t + 2 > −4 true?",
+          "answer": "−1",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "Look at the signs again: t is greater than −1 1/2. Subtract 2 from both sides: 4t > −6. Then divide by 4: t > −1 1/2. The least integer that fits is −1."
+            },
+            {
+              "option": "0",
+              "text": "0 is a solution, but −1 is less and fits, too. Subtract 2 from both sides: 4t > −6. Then divide by 4: t > −1 1/2. The least integer that fits is −1."
+            },
+            {
+              "option": "2",
+              "text": "That is 3 too much. Subtract 2 from both sides: 4t > −6. Then divide by 4: t > −1 1/2. The least integer that fits is −1."
+            }
+          ],
+          "right": "−1. Subtract 2 from both sides: 4t > −6. Then divide by 4: t > −1 1/2. The least integer that fits is −1."
+        }
+      ]
+    }
+  ]
+}
