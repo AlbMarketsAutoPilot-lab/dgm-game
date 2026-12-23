@@ -1,0 +1,149 @@
+{
+  "id": "g8-1.6.1",
+  "number": "1.6.1",
+  "name": "Multiply powers: integer bases",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Count the factors",
+      "text": "In a product of powers with the same base, count all factors: keep the base and add the exponents. A number without an exponent has the exponent 1. For a missing exponent, subtract. If the bases differ, look for a common one: 4 is 2², 27 is 3³. If the bases differ but the exponents are equal, multiply the bases and keep the exponent. In a sum, the exponents are not added. But equal powers can be counted: three times a power of 3 is one more factor 3."
+    },
+    {
+      "heading": "Example",
+      "text": "20³ × 20 × 20⁶: 3 + 1 + 6 = 10, so it is **20¹⁰**. And 3⁴⁰ + 3⁴⁰ + 3⁴⁰ is 3 times 3⁴⁰, or **3⁴¹**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which power is equal to 15⁹ × 15³?",
+          "answer": "15¹²",
+          "wrong": [
+            {
+              "option": "15²⁷",
+              "text": "Add the exponents, do not multiply them. 9 factors and 3 more factors 15 make 9 + 3 = 12 factors."
+            },
+            {
+              "option": "15⁶",
+              "text": "Subtracting the exponents belongs to a quotient. 9 factors and 3 more factors 15 make 9 + 3 = 12 factors."
+            },
+            {
+              "option": "225¹²",
+              "text": "The base stays the same; only the exponents are added. 9 factors and 3 more factors 15 make 9 + 3 = 12 factors."
+            }
+          ],
+          "right": "15¹². 9 factors and 3 more factors 15 make 9 + 3 = 12 factors."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Write (−4)⁶ × (−4)⁸ as one power.",
+          "answer": "(−4)¹⁴",
+          "wrong": [
+            {
+              "option": "(−4)⁴⁸",
+              "text": "Add the exponents, do not multiply them. The base −4 stays, and 6 + 8 = 14."
+            },
+            {
+              "option": "16¹⁴",
+              "text": "The base stays the same; only the exponents are added. The base −4 stays, and 6 + 8 = 14."
+            },
+            {
+              "option": "(−8)¹⁴",
+              "text": "Do not add the bases. The base stays the same. The base −4 stays, and 6 + 8 = 14."
+            }
+          ],
+          "right": "(−4)¹⁴. The base −4 stays, and 6 + 8 = 14."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which power is equal to 7⁸ × 7 × 7⁴?",
+          "answer": "7¹³",
+          "wrong": [
+            {
+              "option": "7³³",
+              "text": "Add all three exponents: 8 + 1 + 4. 7 = 7¹, so the exponent is 8 + 1 + 4 = 13."
+            },
+            {
+              "option": "7¹²",
+              "text": "7 alone is 7¹: one more factor. 7 = 7¹, so the exponent is 8 + 1 + 4 = 13."
+            },
+            {
+              "option": "343¹³",
+              "text": "The base stays the same; only the exponents are added. 7 = 7¹, so the exponent is 8 + 1 + 4 = 13."
+            }
+          ],
+          "right": "7¹³. 7 = 7¹, so the exponent is 8 + 1 + 4 = 13."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find n: 7ⁿ × 7ⁿ × 7⁹ = 7¹⁷.",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "That is 1 too little. 2n + 9 = 17, so 2n = 8 and n = 4."
+            },
+            {
+              "option": "26",
+              "text": "Subtract the known exponent, do not add it. 2n + 9 = 17, so 2n = 8 and n = 4."
+            },
+            {
+              "option": "13",
+              "text": "Subtract 9, then divide by 2. 2n + 9 = 17, so 2n = 8 and n = 4."
+            }
+          ],
+          "right": "4. 2n + 9 = 17, so 2n = 8 and n = 4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Write 25⁶ × 5⁴ as a power of 5.",
+          "answer": "5¹⁶",
+          "wrong": [
+            {
+              "option": "5¹⁵",
+              "text": "One factor is missing. 25 = 5², so 25⁶ = 5¹², and 12 + 4 = 16."
+            },
+            {
+              "option": "5¹²",
+              "text": "5² is repeated 6 times: the exponent is 2 × 6. 25 = 5², so 25⁶ = 5¹², and 12 + 4 = 16."
+            },
+            {
+              "option": "5⁴⁸",
+              "text": "Add the exponents of the two factors, do not multiply them. 25 = 5², so 25⁶ = 5¹², and 12 + 4 = 16."
+            }
+          ],
+          "right": "5¹⁶. 25 = 5², so 25⁶ = 5¹², and 12 + 4 = 16."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which power is equal to 2⁹ + 2⁹?",
+          "answer": "2¹⁰",
+          "wrong": [
+            {
+              "option": "2¹⁸",
+              "text": "Exponents are added in a product, not in a sum. The sum is 2 × 2⁹, and that is 2¹⁰."
+            },
+            {
+              "option": "4¹⁸",
+              "text": "In a sum, neither the bases nor the exponents are added. The sum is 2 × 2⁹, and that is 2¹⁰."
+            },
+            {
+              "option": "2¹¹",
+              "text": "The sum is 2 times 2⁹, and 2 is 2¹. The sum is 2 × 2⁹, and that is 2¹⁰."
+            }
+          ],
+          "right": "2¹⁰. The sum is 2 × 2⁹, and that is 2¹⁰."
+        }
+      ]
+    }
+  ]
+}

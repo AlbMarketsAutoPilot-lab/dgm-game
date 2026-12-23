@@ -87,6 +87,7 @@ const CODE: Record<string, () => Promise<GkChapter[]>> = {
   g5: () => import("./g5").then((m) => m.G5),
   g6: () => import("./g6").then((m) => m.G6),
   g7: () => import("./g7").then((m) => m.G7),
+  g8: () => import("./g8").then((m) => m.G8),
 };
 const texts: Record<string, Chapter> = {};
 

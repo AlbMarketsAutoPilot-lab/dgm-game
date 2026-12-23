@@ -13,6 +13,7 @@ import { bars, freq, lplot, table } from "./art-data";
 import { type AMod, amod, type Plane, plane, type ILine, iline, type Nest, nest, type Para, para, type Prism, prism, type PStrip, pstrip, type Quad4, quad4, type RTab, rtab, type TDia, tdia, type Tree, tree, type XBar, xbar, type Ray, ray, type Bal, bal, type EBar, ebar } from "./art-vol";
 import { type AFig, afig, type Solid6, solid6 } from "./art-area";
 import { type BPlot, bplot, type DPlot, dplot, type Hist, hist } from "./art-stat";
+import { type Calc, calc } from "./art-calc";
 import { type OGrid, ogrid, type OTree, otree, type Spin, spin } from "./art-prob";
 import { type Circ, circ, type Parts, parts, type Rays, rays, type Slice, slice } from "./art-round";
 import { area, type Fig, figs, mtable, type Rlab, rlab, sbars, strip, tally3 } from "./art-g3";
@@ -144,6 +145,7 @@ export type CountPic =
   | BPlot
   | Spin
   | OTree
+  | Calc
   | OGrid
   | Circ
   | Parts
@@ -913,6 +915,7 @@ export function countPic(p: CountPic): string {
     case "rays": return rays(p);
     case "slice": return slice(p);
     case "otree": return otree(p);
+    case "calc": return calc(p);
     case "ogrid": return ogrid(p);
     case "hist": return hist(p);
     case "solid6": return solid6(p);

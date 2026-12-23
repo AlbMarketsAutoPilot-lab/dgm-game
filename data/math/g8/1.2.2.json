@@ -1,0 +1,149 @@
+{
+  "id": "g8-1.2.2",
+  "number": "1.2.2",
+  "name": "Identify rational and irrational square roots",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Is it a square number?",
+      "text": "The square root of a whole number is rational only if the number is a square number, such as 1, 4, 9, 16 or 25. If it lies between two square numbers, its root is irrational. For a fraction, simplify first; then the numerator and the denominator must both be square numbers. Write a decimal as a fraction: hundredths work, tenths do not, because 10 is not a square number. For a product, multiply first. To make a square number, every prime factor must come up an even number of times."
+    },
+    {
+      "heading": "Example",
+      "text": "√(27/48): in simplest form it is 9/16, and the root is 3/4, so it is **rational**. √(27/50) is irrational."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which square root is rational?",
+          "answer": "√625",
+          "wrong": [
+            {
+              "option": "√4,410",
+              "text": "4,410 is 10 times a square number, and 10 is not a square number. 25 × 25 = 625, so √625 = 25."
+            },
+            {
+              "option": "√171",
+              "text": "171 is between 13² = 169 and 14² = 196. 25 × 25 = 625, so √625 = 25."
+            },
+            {
+              "option": "√67",
+              "text": "67 is between 8² = 64 and 9² = 81. 25 × 25 = 625, so √625 = 25."
+            }
+          ],
+          "right": "√625. 25 × 25 = 625, so √625 = 25."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Three of these roots are whole numbers. Which one is irrational?",
+          "answer": "√490",
+          "wrong": [
+            {
+              "option": "√256",
+              "text": "16 × 16 = 256, so it is 16. 490 is between 22² = 484 and 23² = 529."
+            },
+            {
+              "option": "√529",
+              "text": "23 × 23 = 529, so it is 23. 490 is between 22² = 484 and 23² = 529."
+            },
+            {
+              "option": "√225",
+              "text": "15 × 15 = 225, so it is 15. 490 is between 22² = 484 and 23² = 529."
+            }
+          ],
+          "right": "√490. 490 is between 22² = 484 and 23² = 529."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which of these decimals has a rational square root?",
+          "answer": "√2.89",
+          "wrong": [
+            {
+              "option": "√12.1",
+              "text": "12.1 = 121/10, and 10 is not a square number. 2.89 = 1.7 × 1.7."
+            },
+            {
+              "option": "√0.049",
+              "text": "0.049 = 49/1,000, and 1,000 is not a square number. 2.89 = 1.7 × 1.7."
+            },
+            {
+              "option": "√2.5",
+              "text": "2.5 = 25/10, and 10 is not a square number. 2.89 = 1.7 × 1.7."
+            }
+          ],
+          "right": "√2.89. 2.89 = 1.7 × 1.7."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many of the roots √84, √85, √86, …, √152 are rational?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "One square number is missing. The square numbers from 84 to 152 are 100, 121, 144."
+            },
+            {
+              "option": "1",
+              "text": "That is 2 too little. The square numbers from 84 to 152 are 100, 121, 144."
+            },
+            {
+              "option": "4",
+              "text": "One number too many: count only the square numbers in the list. The square numbers from 84 to 152 are 100, 121, 144."
+            }
+          ],
+          "right": "3. The square numbers from 84 to 152 are 100, 121, 144."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Work out the product first. Which root is rational?",
+          "answer": "√(20 × 45)",
+          "wrong": [
+            {
+              "option": "√(22 × 29)",
+              "text": "22 × 29 = 638. 638 is between 25² = 625 and 26² = 676. 20 × 45 = 900 = 30²."
+            },
+            {
+              "option": "√(5 × 8)",
+              "text": "5 × 8 = 40. 40 is between 6² = 36 and 7² = 49. 20 × 45 = 900 = 30²."
+            },
+            {
+              "option": "√(26 × 38)",
+              "text": "26 × 38 = 988. 988 is between 31² = 961 and 32² = 1,024. 20 × 45 = 900 = 30²."
+            }
+          ],
+          "right": "√(20 × 45). 20 × 45 = 900 = 30²."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "√(252n) is a whole number. What is the least n > 0 for which that is true?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "252 × 6 = 1,512 is not a square number. 252 = 6² × 7, so 252 × 7 = (6 × 7)² = 42²."
+            },
+            {
+              "option": "5",
+              "text": "That is 2 too little. 252 = 6² × 7, so 252 × 7 = (6 × 7)² = 42²."
+            },
+            {
+              "option": "28",
+              "text": "That works, but 7 is smaller. 252 = 6² × 7, so 252 × 7 = (6 × 7)² = 42²."
+            }
+          ],
+          "right": "7. 252 = 6² × 7, so 252 × 7 = (6 × 7)² = 42²."
+        }
+      ]
+    }
+  ]
+}

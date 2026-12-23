@@ -1,0 +1,149 @@
+{
+  "id": "g8-1.7.3",
+  "number": "1.7.3",
+  "name": "Evaluate expressions using properties of exponents",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Simplify first, then calculate",
+      "text": "Long powers become short ones if you use the rules first. The same base in a product: add the exponents. In a quotient: subtract them. A power of a power: multiply them. The rules also hold for negative exponents, so watch the signs. Evaluate only at the end: a positive exponent gives a whole number, a negative one a fraction. If the bases differ, look for a common base, or for equal exponents and multiply the bases."
+    },
+    {
+      "heading": "Example",
+      "text": "(20³)⁴ × 20⁻¹⁴: the exponents are 12 and −14, so it is 20⁻², or **1/400**. Without the rules, you would need numbers with 16 digits."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the value of 12⁴ × 12⁻²?",
+          "answer": "144",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "4 + (−2) is 2. Add the exponents: 4 + (−2) = 2. 12² = 144."
+            },
+            {
+              "option": "−144",
+              "text": "The value is positive. Add the exponents: 4 + (−2) = 2. 12² = 144."
+            },
+            {
+              "option": "1,728",
+              "text": "The exponent is 2: check the sum. Add the exponents: 4 + (−2) = 2. 12² = 144."
+            }
+          ],
+          "right": "144. Add the exponents: 4 + (−2) = 2. 12² = 144."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the value of 5⁷ ÷ 5⁹?",
+          "answer": "1/25",
+          "wrong": [
+            {
+              "option": "25",
+              "text": "The exponent is 7 − 9, not 9 − 7. Subtract the exponents: 7 − 9 = −2. 5⁻² = 1/5² = 1/25."
+            },
+            {
+              "option": "−25",
+              "text": "The value is positive. Subtract the exponents: 7 − 9 = −2. 5⁻² = 1/5² = 1/25."
+            },
+            {
+              "option": "1/5",
+              "text": "The exponent is −2: check the sum. Subtract the exponents: 7 − 9 = −2. 5⁻² = 1/5² = 1/25."
+            }
+          ],
+          "right": "1/25. Subtract the exponents: 7 − 9 = −2. 5⁻² = 1/5² = 1/25."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Simplify first, then evaluate (6⁴)² ÷ 6⁴.",
+          "answer": "1,296",
+          "wrong": [
+            {
+              "option": "36",
+              "text": "In (6⁴)², multiply the exponents. 4 × 2 − 4 = 4. 6⁴ = 1,296."
+            },
+            {
+              "option": "24",
+              "text": "An exponent counts factors; it is not a factor. 4 × 2 − 4 = 4. 6⁴ = 1,296."
+            },
+            {
+              "option": "−1,296",
+              "text": "The value is positive. 4 × 2 − 4 = 4. 6⁴ = 1,296."
+            }
+          ],
+          "right": "1,296. 4 × 2 − 4 = 4. 6⁴ = 1,296."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the value of (6⁻⁵ × 6⁷) ÷ 6³?",
+          "answer": "1/6",
+          "wrong": [
+            {
+              "option": "7,776",
+              "text": "The division subtracts 3; it does not add it. −5 + 7 − 3 = −1. 6⁻¹ = 1/6¹ = 1/6."
+            },
+            {
+              "option": "6",
+              "text": "The exponent is negative, so the value is a fraction. −5 + 7 − 3 = −1. 6⁻¹ = 1/6¹ = 1/6."
+            },
+            {
+              "option": "1",
+              "text": "The exponent is −1: check the sum. −5 + 7 − 3 = −1. 6⁻¹ = 1/6¹ = 1/6."
+            }
+          ],
+          "right": "1/6. −5 + 7 − 3 = −1. 6⁻¹ = 1/6¹ = 1/6."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Simplify first, then evaluate (6⁻²)² × 6⁶.",
+          "answer": "36",
+          "wrong": [
+            {
+              "option": "1/36",
+              "text": "Watch the signs of the exponents. The first power has the exponent −4, and −4 + 6 = 2. 6² = 36."
+            },
+            {
+              "option": "216",
+              "text": "The exponent is 2: check the sum. The first power has the exponent −4, and −4 + 6 = 2. 6² = 36."
+            },
+            {
+              "option": "−36",
+              "text": "The value is positive. The first power has the exponent −4, and −4 + 6 = 2. 6² = 36."
+            }
+          ],
+          "right": "36. The first power has the exponent −4, and −4 + 6 = 2. 6² = 36."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is the value of 16⁴ × 2⁻¹⁴?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "16 − 14 is 2, not 1. 16⁴ = 2¹⁶, and 16 − 14 = 2. So the value is 2² = 4."
+            },
+            {
+              "option": "8",
+              "text": "16 − 14 is 2, not 3. 16⁴ = 2¹⁶, and 16 − 14 = 2. So the value is 2² = 4."
+            },
+            {
+              "option": "32",
+              "text": "First write 16 as 2⁴. 16⁴ = 2¹⁶, and 16 − 14 = 2. So the value is 2² = 4."
+            }
+          ],
+          "right": "4. 16⁴ = 2¹⁶, and 16 − 14 = 2. So the value is 2² = 4."
+        }
+      ]
+    }
+  ]
+}

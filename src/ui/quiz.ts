@@ -94,8 +94,16 @@ export interface QuizResult {
 const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
 /** a minus sign never stands alone at the end of a line: −(−74), −|5| (word joiner after it) */
 const joined = (t: string) => t.replace(/−(?=[(|])/g, "−\u2060");
-/** Mixed numbers (2 3/8) stay on one line. */
-const m = (t: string) => joined(esc(t)).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (d) => `<sup>${[...d].map((c) => SUP.indexOf(c)).join("")}</sup>`).replace(/\b(\d+ \d+\/\d+)\b/g, '<span class="qz-nb">$1</span>');
+/** Grade 8: √ and ∛ with a bar over what stands under them: a number or a letter (√45, √x), or a group in parentheses, which the
+ * bar replaces: √(9/16), ∛(−27), √((−5)²). */
+const RADICAL = '<svg viewBox="0 0 12 20" preserveAspectRatio="none" aria-hidden="true"><path d="M.8 12.4l2.3-1.3 3.3 7.4L11.6.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>';
+const roots = (t: string): string => t.replace(/([√∛])(?:\(((?:[^()]|\([^()]*\))*)\)|(\d[\d.,]*\d|\d|[a-z]))/g, (_, s: string, a?: string, b?: string) => `<span class="qz-root${s === "∛" ? " cube" : ""}"><span class="sr">${s}</span>${s === "∛" ? '<i aria-hidden="true">3</i>' : ""}${RADICAL}<span>${roots(a ?? b!)}</span></span>`);
+/** The length of an answer as it is seen: bars over digits and the parentheses under a root take no room. */
+const seen = (o: string) => o.replace(/[\u0305\u2060]/g, "").replace(/([√∛])\(([^()]*)\)/g, "$1$2").length;
+/** Mixed numbers (2 3/8) stay on one line; digits that repeat (0.2\u0305) get one bar. A root or a
+ * decimal with a bar stays on one line with the sign before it and the period after it. */
+const WHOLE = /[^\s*√∛]*(?:[√∛](?:\((?:[^()]|\([^()]*\))*\)|[\d.,]*\d|[a-z])[^\s*√∛]*)+|[^\s*]*\d\u0305[^\s*]*/g;
+const m = (t: string) => roots(joined(esc(t)).replace(WHOLE, '<span class="qz-nb">$&</span>')).replace(/(?:\d\u0305)+/g, (d) => `<span class="qz-rep">${d.replace(/\u0305/g, "")}</span>`).replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ]+/g, (d) => `\u2060<sup>${[...d].map((c) => (c === "⁻" ? "−" : c === "ⁿ" ? "n" : SUP.indexOf(c))).join("")}</sup>`).replace(/\b(\d+ \d+\/\d+)\b/g, '<span class="qz-nb">$1</span>');
 /** Plain text → HTML: a new line is a line break, **…** is bold. */
 const rich = (t: string) => m(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
 /** The game's own pictures (the Lantern Festival's lanterns): Math mode is part of the game (owner, 29 Nov 2026). */
@@ -259,7 +267,7 @@ export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { rnd
       const opts = s.options.map((o, k) => pics?.[o] ? `<button class="qz-opt qz-optpic" data-k="${k}" aria-label="${esc(o)}">${countPic(pics[o])}</button>` : `<button class="qz-opt" data-k="${k}">${m(o)}</button>`).join("");
       frame(`<span class="sr">${esc(QT.level[s.q.level])} · ${esc(pts(s.q.points))}</span>
         <div class="qz-qwrap"><div class="qz-qtext"><h2 class="qz-q">${s.q.say ? speaker() : ""}${m(s.q.question)}</h2>${s.q.pic ? `<div class="qz-qpic">${countPic(s.q.pic)}</div>` : ""}</div></div>
-        <div class="qz-opts${!pics && s.options.some((o) => o.length > 14 || (o.includes("___") && o.length > 10) || (!s.q.pic && o.includes(" = ") && o.length > 12)) ? " one-col" : ""}">${opts}</div>`,
+        <div class="qz-opts${!pics && s.options.some((o) => seen(o) > 14 || (o.includes("___") && o.length > 10) || (!s.q.pic && o.includes(" = ") && o.length > 12)) ? " one-col" : ""}">${opts}</div>`,
         `<button class="qz-intro-again">${esc(QT.seeIntro)}</button>`, s.q.pic || pics ? `qz-ask pic${pics ? " pics" : ""}${pics && s.q.pic ? " qpic" : ""}${pics && s.q.pic?.kind === "digital" ? " flat" : ""}${pics && Object.values(pics).every((p) => p.kind === "graph" || p.kind === "bar" || p.kind === "barCmp" || p.kind === "lplot" || p.kind === "bars" || p.kind === "sbars" || p.kind === "pgraph" || p.kind === "fbar" || p.kind === "fline" || p.kind === "ray" || p.kind === "ebar" || p.kind === "rtab" || p.kind === "tdia" || (p.kind === "blocks" && p.tens >= 6)) ? " wide" : ""}${pics && !s.q.pic && Object.values(pics).every((p) => p.kind === "bar" || p.kind === "barCmp" || p.kind === "lplot" || p.kind === "bars" || p.kind === "sbars" || p.kind === "pgraph" || p.kind === "ebar" || p.kind === "ray" || p.kind === "rtab" || p.kind === "tdia") ? " side" : ""}` : "qz-ask"); // always with the other buttons (owner, 29 Nov 2026)
       on(".qz-intro-again", () => intro(false, () => question(i)));
       on(".qz-say", () => say(s.q.say!));

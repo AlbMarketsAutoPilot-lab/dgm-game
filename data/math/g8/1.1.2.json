@@ -1,0 +1,149 @@
+{
+  "id": "g8-1.1.2",
+  "number": "1.1.2",
+  "name": "Convert between decimals and fractions or mixed numbers",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The part after the point",
+      "text": "For a decimal that ends, read the digits as tenths, hundredths, thousandths or ten-thousandths, and simplify. The whole number stays in front. For a mixed number, divide only the fraction part: numerator ÷ denominator. If a remainder comes back, the digits repeat, and only these digits get a bar. To compare or subtract a repeating and an ending decimal, write both as fractions. To find a digit far behind the point, divide its place by the length of the group that repeats."
+    },
+    {
+      "heading": "Example",
+      "text": "9 3/64: 3 ÷ 64 = 0.046875, so the decimal is **9.046875**. And 7/110 = 0.06̅3̅: only the 6 and the 3 repeat."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "5.9375 is written as a mixed number in simplest form. What is it?",
+          "answer": "5 15/16",
+          "wrong": [
+            {
+              "option": "6 15/16",
+              "text": "The whole number is 5. 0.9375 = 9,375/10,000 = 15/16, so 5.9375 = 5 15/16."
+            },
+            {
+              "option": "6",
+              "text": "That is 1/16 too much. 0.9375 = 9,375/10,000 = 15/16, so 5.9375 = 5 15/16."
+            },
+            {
+              "option": "5 1/16",
+              "text": "1/16 is 0.0625, not 0.9375. 0.9375 = 9,375/10,000 = 15/16, so 5.9375 = 5 15/16."
+            }
+          ],
+          "right": "5 15/16. 0.9375 = 9,375/10,000 = 15/16, so 5.9375 = 5 15/16."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Write the mixed number 7 3/16 as a decimal.",
+          "answer": "7.1875",
+          "wrong": [
+            {
+              "option": "7.16",
+              "text": "The denominator 16 tells how to divide; it is not the decimal part. 3 ÷ 16 = 0.1875, so 7 3/16 = 7.1875."
+            },
+            {
+              "option": "7.01875",
+              "text": "3 ÷ 16 is 0.1875: there is one 0 too many. 3 ÷ 16 = 0.1875, so 7 3/16 = 7.1875."
+            },
+            {
+              "option": "7.8125",
+              "text": "That is 7 and 13/16. 3 ÷ 16 = 0.1875, so 7 3/16 = 7.1875."
+            }
+          ],
+          "right": "7.1875. 3 ÷ 16 = 0.1875, so 7 3/16 = 7.1875."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Write −151/55 as a decimal.",
+          "answer": "−2.74̅5̅",
+          "wrong": [
+            {
+              "option": "−2.745",
+              "text": "The division never ends, so there must be a bar. 151 ÷ 55 = 2 with the remainder 41, and 41 ÷ 55 = 0.74̅5̅. The minus sign stays."
+            },
+            {
+              "option": "−2.074̅5̅",
+              "text": "41 ÷ 55 is 0.74̅5̅: there is one 0 too many. 151 ÷ 55 = 2 with the remainder 41, and 41 ÷ 55 = 0.74̅5̅. The minus sign stays."
+            },
+            {
+              "option": "−2.7̅4̅5̅",
+              "text": "Only the 45 repeats, not the 7. 151 ÷ 55 = 2 with the remainder 41, and 41 ÷ 55 = 0.74̅5̅. The minus sign stays."
+            }
+          ],
+          "right": "−2.74̅5̅. 151 ÷ 55 = 2 with the remainder 41, and 41 ÷ 55 = 0.74̅5̅. The minus sign stays."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Three of these numbers are equal to 3.9̅6̅. Which one is not?",
+          "answer": "396/100",
+          "wrong": [
+            {
+              "option": "131/33",
+              "text": "It is equal: 131 ÷ 33 = 3.9̅6̅. 396/100 is 3.96, and that decimal ends."
+            },
+            {
+              "option": "3 32/33",
+              "text": "It is equal: 32 ÷ 33 = 0.9̅6̅. 396/100 is 3.96, and that decimal ends."
+            },
+            {
+              "option": "524/132",
+              "text": "It is equal: in simplest form it is 131/33. 396/100 is 3.96, and that decimal ends."
+            }
+          ],
+          "right": "396/100. 396/100 is 3.96, and that decimal ends."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "By how much is 0.55 greater than 0.3̅6̅? Give a fraction.",
+          "answer": "41/220",
+          "wrong": [
+            {
+              "option": "1/110",
+              "text": "Subtract the numerators, too. 0.55 = 11/20 and 0.3̅6̅ = 4/11. 11/20 − 4/11 = 41/220."
+            },
+            {
+              "option": "2/11",
+              "text": "That is 1/220 too little. 0.55 = 11/20 and 0.3̅6̅ = 4/11. 11/20 − 4/11 = 41/220."
+            },
+            {
+              "option": "39/220",
+              "text": "That is 1/110 too little. 0.55 = 11/20 and 0.3̅6̅ = 4/11. 11/20 − 4/11 = 41/220."
+            }
+          ],
+          "right": "41/220. 0.55 = 11/20 and 0.3̅6̅ = 4/11. 11/20 − 4/11 = 41/220."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is the 28th digit after the decimal point of 5/27?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "The digit 2 is not in the group 185. 5/27 = 0.1̅8̅5̅, a group of 3 digits. 28 ÷ 3 leaves the remainder 1, so it is digit 1 of the group."
+            },
+            {
+              "option": "8",
+              "text": "That is the 2nd digit of the group. 5/27 = 0.1̅8̅5̅, a group of 3 digits. 28 ÷ 3 leaves the remainder 1, so it is digit 1 of the group."
+            },
+            {
+              "option": "5",
+              "text": "That is the 3rd digit of the group. 5/27 = 0.1̅8̅5̅, a group of 3 digits. 28 ÷ 3 leaves the remainder 1, so it is digit 1 of the group."
+            }
+          ],
+          "right": "1. 5/27 = 0.1̅8̅5̅, a group of 3 digits. 28 ÷ 3 leaves the remainder 1, so it is digit 1 of the group."
+        }
+      ]
+    }
+  ]
+}

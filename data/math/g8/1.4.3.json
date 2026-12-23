@@ -1,0 +1,149 @@
+{
+  "id": "g8-1.4.3",
+  "number": "1.4.3",
+  "name": "Relationship between squares and square roots",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "One undoes the other",
+      "text": "Squaring and taking the square root undo each other for positive numbers. The side of a square is the square root of its area, also when the root is irrational. So √n times √n is n. If a negative number is squared, the root of the square is the positive number, because the root sign always means the positive root. If you know the root of x, square it to find x. A factor under the root comes out as its own root."
+    },
+    {
+      "heading": "Example",
+      "text": "√x + 9 = 109: √x is 100, so x is **10,000**. And if √n = 100, then √(36n) is 6 times 100, or **600**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is √95 × √95?",
+          "answer": "95",
+          "wrong": [
+            {
+              "option": "86",
+              "text": "A root times itself is the number under the root. √95 is the number whose square is 95."
+            },
+            {
+              "option": "85",
+              "text": "That is 10 too little. √95 is the number whose square is 95."
+            },
+            {
+              "option": "75",
+              "text": "That is 20 too little. √95 is the number whose square is 95."
+            }
+          ],
+          "right": "95. √95 is the number whose square is 95."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which equation says the same as √784 = 28?",
+          "answer": "28² = 784",
+          "wrong": [
+            {
+              "option": "784² = 28",
+              "text": "The two numbers are switched. 28 is the number whose square is 784."
+            },
+            {
+              "option": "2 × 28 = 784",
+              "text": "Squaring is not doubling. 28 is the number whose square is 784."
+            },
+            {
+              "option": "√28 = 784",
+              "text": "The root is 28; the number under the root is 784. 28 is the number whose square is 784."
+            }
+          ],
+          "right": "28² = 784. 28 is the number whose square is 784."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Each side of a square is √54 units long. What is its area?",
+          "answer": "54 square units",
+          "wrong": [
+            {
+              "option": "2,916 square units",
+              "text": "Multiply √54 by √54, not 54 by 54. √54 × √54 = 54."
+            },
+            {
+              "option": "108 square units",
+              "text": "Squaring is not doubling. √54 × √54 = 54."
+            },
+            {
+              "option": "216 square units",
+              "text": "Four sides belong to the perimeter, not to the area. √54 × √54 = 54."
+            }
+          ],
+          "right": "54 square units. √54 × √54 = 54."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is √((−50)²)?",
+          "answer": "50",
+          "wrong": [
+            {
+              "option": "−50",
+              "text": "The number is right, but its sign is wrong. (−50)² = 2,500, and the root sign means the positive root: √2,500 = 50."
+            },
+            {
+              "option": "25",
+              "text": "The square and the root undo each other up to the sign. (−50)² = 2,500, and the root sign means the positive root: √2,500 = 50."
+            },
+            {
+              "option": "49",
+              "text": "That is 1 too little. (−50)² = 2,500, and the root sign means the positive root: √2,500 = 50."
+            }
+          ],
+          "right": "50. (−50)² = 2,500, and the root sign means the positive root: √2,500 = 50."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Find x: √x + 3 = 7.",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "100",
+              "text": "Subtract 3, do not add it. √x = 7 − 3 = 4, so x = 4² = 16."
+            },
+            {
+              "option": "46",
+              "text": "Subtract 3 before you square. √x = 7 − 3 = 4, so x = 4² = 16."
+            },
+            {
+              "option": "49",
+              "text": "First subtract 3 on both sides. √x = 7 − 3 = 4, so x = 4² = 16."
+            }
+          ],
+          "right": "16. √x = 7 − 3 = 4, so x = 4² = 16."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "√n = 27. What is √(9n)?",
+          "answer": "81",
+          "wrong": [
+            {
+              "option": "243",
+              "text": "9 is under the root, too: √9 = 3. √(9n) = √9 × √n = 3 × 27 = 81."
+            },
+            {
+              "option": "6,561",
+              "text": "That is 9n, not its root. √(9n) = √9 × √n = 3 × 27 = 81."
+            },
+            {
+              "option": "91",
+              "text": "That is 10 too much. √(9n) = √9 × √n = 3 × 27 = 81."
+            }
+          ],
+          "right": "81. √(9n) = √9 × √n = 3 × 27 = 81."
+        }
+      ]
+    }
+  ]
+}

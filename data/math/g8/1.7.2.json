@@ -1,0 +1,149 @@
+{
+  "id": "g8-1.7.2",
+  "number": "1.7.2",
+  "name": "Evaluate powers with negative or zero exponents",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Reciprocal first",
+      "text": "Any number except 0 has the value 1 with the exponent 0. A minus sign in front of a power without parentheses is not part of the base, so it stays. For a negative exponent, take the reciprocal: 1 divided by the power, or the fraction turned around. For a negative base, count the factors: an even number gives a positive result, an odd number a negative one. In a sum, find each value and a common denominator. Multiplying by a power with a negative exponent means dividing."
+    },
+    {
+      "heading": "Example",
+      "text": "(−20)⁻³ = 1/(−20)³ = **−1/8,000**. 20⁻² × 6,000 is 6,000 divided by 400, or 15."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 6⁻²?",
+          "answer": "1/36",
+          "wrong": [
+            {
+              "option": "−1/36",
+              "text": "The value is positive: only the exponent is negative. 6⁻² = 1/6² = 1/36."
+            },
+            {
+              "option": "−36",
+              "text": "A negative exponent does not make the number negative. 6⁻² = 1/6² = 1/36."
+            },
+            {
+              "option": "−12",
+              "text": "An exponent counts factors; it is not a factor. 6⁻² = 1/6² = 1/36."
+            }
+          ],
+          "right": "1/36. 6⁻² = 1/6² = 1/36."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 14 × 68⁰?",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "0",
+              "text": "68⁰ is 1, not 0. 68⁰ = 1, and 14 × 1 = 14."
+            },
+            {
+              "option": "1",
+              "text": "Only 68 has the exponent 0, not 14. 68⁰ = 1, and 14 × 1 = 14."
+            },
+            {
+              "option": "952",
+              "text": "That is 14 × 68¹. 68⁰ = 1, and 14 × 1 = 14."
+            }
+          ],
+          "right": "14. 68⁰ = 1, and 14 × 1 = 14."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Evaluate (2/7)⁻².",
+          "answer": "49/4",
+          "wrong": [
+            {
+              "option": "−4/49",
+              "text": "A negative exponent does not make the value negative. (2/7)⁻² = (7/2)² = 49/4."
+            },
+            {
+              "option": "−49/4",
+              "text": "The value is positive. (2/7)⁻² = (7/2)² = 49/4."
+            },
+            {
+              "option": "14/4",
+              "text": "The exponent 2 counts factors; it does not multiply. (2/7)⁻² = (7/2)² = 49/4."
+            }
+          ],
+          "right": "49/4. (2/7)⁻² = (7/2)² = 49/4."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is (−6)⁻²?",
+          "answer": "1/36",
+          "wrong": [
+            {
+              "option": "1/12",
+              "text": "An exponent counts factors; it is not a factor. (−6)² = 36, and its reciprocal is 1/36."
+            },
+            {
+              "option": "36",
+              "text": "Take the reciprocal: the exponent is negative. (−6)² = 36, and its reciprocal is 1/36."
+            },
+            {
+              "option": "−36",
+              "text": "Take the reciprocal: the exponent is negative. (−6)² = 36, and its reciprocal is 1/36."
+            }
+          ],
+          "right": "1/36. (−6)² = 36, and its reciprocal is 1/36."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is 20⁰ + 4⁻¹?",
+          "answer": "1 1/4",
+          "wrong": [
+            {
+              "option": "1/4",
+              "text": "A power with the exponent 0 is 1, not 0. 1 + 1/4 = 1 1/4."
+            },
+            {
+              "option": "5",
+              "text": "4⁻¹ is 1/4, not 4. 1 + 1/4 = 1 1/4."
+            },
+            {
+              "option": "1 1/2",
+              "text": "That is 1/4 too much. 1 + 1/4 = 1 1/4."
+            }
+          ],
+          "right": "1 1/4. 1 + 1/4 = 1 1/4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Evaluate 9 ÷ 4⁻³.",
+          "answer": "576",
+          "wrong": [
+            {
+              "option": "108",
+              "text": "4³ is 64, not 4 × 3. 4⁻³ = 1/64, and 9 ÷ 1/64 = 9 × 64 = 576."
+            },
+            {
+              "option": "36",
+              "text": "Multiply by 4 3 times, not only once. 4⁻³ = 1/64, and 9 ÷ 1/64 = 9 × 64 = 576."
+            },
+            {
+              "option": "586",
+              "text": "That is 10 too much. 4⁻³ = 1/64, and 9 ÷ 1/64 = 9 × 64 = 576."
+            }
+          ],
+          "right": "576. 4⁻³ = 1/64, and 9 ÷ 1/64 = 9 × 64 = 576."
+        }
+      ]
+    }
+  ]
+}

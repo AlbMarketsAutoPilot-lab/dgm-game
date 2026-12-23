@@ -1829,7 +1829,8 @@
   23 Dec 2026): 13 starts with Grade 8 and goes up like every age; 14 and older (before: from Grade 6) have Grade 8 and
   Algebra 1 both open from the start (`adult`), and games offer them the next 2 chapters of each (`offerFor`), with the
   grade on each chapter card; the Records page shows "Grade 8 and Algebra 1" under their nickname (`gradeLine`). Until these
-  grades have chapters, 13 and older get the sample lesson, and every chapter up to Grade 7 is open to them on the Quizzes page.
+  grades have chapters, 13 and older get the sample lesson, and every chapter up to Grade 7 is open to them on the Quizzes page
+  (Grade 8 has chapters now, see below).
 - **Grade 7 Topic 2 "Analyze and Use Proportional Relationships" (M9, 23 Dec 2026), 19 chapters, 2.1.1 to 2.6.1**
   `src/math/g7/t02.ts`, 114 question makers (Common Core 7.RP.A.1 to A.3): unit rates and unit prices, also with fractions, rates to
   compare, equivalent ratios, proportions to test and to solve, the constant of proportionality from equations, tables and graphs,
@@ -1899,6 +1900,23 @@
   equations again. **Metric and US:** the 12 chapters with a unit have both. **Pictures:** `circ`, `parts`, `rays` and `slice` in the new
   `src/render/art-round.ts`; seen at 390x844, 360x640 and 844x390. Repaired on the way: right angles that were not marked, letters
   and lengths inside a circle too close together, rounded sums written as exact.
+- **Grade 8 set up, and Grade 8 Topic 1 "Real Numbers" (M9, 23 Dec 2026), 30 chapters, 1.1.1 to 1.10.4** (owner's list, 10
+  lessons; the "Also consider" items are chapters; Lesson 1-8 had no chapters in the list, so 1.8.1 "Use Powers of 10 to Estimate
+  Quantities" is created; the 5 "Checkpoint opportunity" lines are no chapters). Set-up as for Grade 7: `src/math/g8.ts` (`G8`),
+  `src/math/g8/shared.ts`, `g8` in `CODE` of `src/math/course.ts`, Grade 8 in `data/math/course.json`, make-gk,
+  `tools/math/dev/all.ts`, the probe's number limit, `test/math-place.test.ts`, the count line in `test/math-quiz.test.ts`, and
+  `test/math-g8.test.ts` (`G8_TOPIC`, `G8_RUNS`, `RULES_LOG`; no repeats of Grades 7 and 6) with `checkT1` in `test/g8/check01.ts`.
+  **New in Grade 8's shared file:** powers (`ex`, `pw`), roots (`rt`, `cb`), decimals with a bar (`rep`, `dx`), the value of any such text
+  (`N`, letters too), `vp` (a question answered by a text; options with the value of the answer or of each other are left out),
+  exact numbers in scientific notation (`SN`: `sci`, `std`, `at`, `sAdd sSub sMul sDiv`, `scq`), and a `nu` that puts the right whole number
+  in each of the 4 places equally often. `src/math/g8/t01.ts`, 180 question makers (Common Core 8.NS.A.1, A.2, 8.EE.A.1 to A.4): repeating
+  decimals as fractions, irrational numbers, square roots to estimate, place and compare, square and cube roots, x² = p and x³ = p,
+  the laws of exponents, estimates with powers of 10, scientific notation, calculator displays, + − × ÷ in scientific notation.
+  **Metric and US:** 1.10.4 only. **The quiz screen** (`src/ui/quiz.ts`, `quiz.css`, for every grade) draws √45, √(9/16) and ∛(−27) with a
+  bar over the number (the parentheses are not seen), and one bar over digits with U+0305; both stay on one line with the sign
+  before and the period after them. Pictures: a new kind `calc`, a calculator with the display "4.7E8" (`src/render/art-calc.ts`);
+  `iline` with points between the marks; `afig` for the square; seen at 390x844, 360x640 and 844x390. Who is offered Grade 8
+  (`test/math-play.test.ts`): players of 13, and players of 14 and older until Algebra 1 has chapters, from 1.1.1.
 - **Grade 7 end-of-grade checks (owner, 23 Dec 2026: Topic 8 was the last one):** Grade 7 is complete (Topics 1-8, 154 chapters).
   Unit tests on every chapter of every grade passed, rules log empty. They ran in 37 parts, 4 at a time, in 49 minutes:
   `MATH_ALL=1` for Kindergarten to Grade 4, Grades 5, 6 and 7 by Topic; Grade 7 Topic 8 by its own long check and the other files by

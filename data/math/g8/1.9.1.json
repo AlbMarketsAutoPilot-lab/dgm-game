@@ -1,0 +1,149 @@
+{
+  "id": "g8-1.9.1",
+  "number": "1.9.1",
+  "name": "Convert between standard and scientific notation",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "A factor from 1 to 10",
+      "text": "In scientific notation, a number is a product: the first factor is at least 1 and less than 10, the second is a power of 10. Move the decimal point behind the first digit that is not 0, and count the places. A large number gets a positive exponent, a number less than 1 a negative one. Back to standard form, move the point the other way and fill in zeros. If the first factor is too great or too small, move its point and change the exponent, too."
+    },
+    {
+      "heading": "Example",
+      "text": "7,350,000,000,000 = **7.35 × 10¹²**. 0.00000000000735 is 7.35 × 10⁻¹². And 73.5 × 10¹⁴ is 7.35 × 10¹⁵."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Write 5,390,000,000 in scientific notation.",
+          "answer": "5.39 × 10⁹",
+          "wrong": [
+            {
+              "option": "0.539 × 10¹⁰",
+              "text": "The value is right, but the first factor must be at least 1. The point moves 9 places to the left, behind the 5."
+            },
+            {
+              "option": "5.39 × 10⁸",
+              "text": "The point moves 9 places, not 8. The point moves 9 places to the left, behind the 5."
+            },
+            {
+              "option": "5.39 × 10¹⁰",
+              "text": "The point moves 9 places, not 10. The point moves 9 places to the left, behind the 5."
+            }
+          ],
+          "right": "5.39 × 10⁹. The point moves 9 places to the left, behind the 5."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number is 7.09 × 10⁴?",
+          "answer": "70,900",
+          "wrong": [
+            {
+              "option": "0.000709",
+              "text": "A positive exponent makes the number greater. The point moves 4 places to the right."
+            },
+            {
+              "option": "7,090,000",
+              "text": "Move the point 4 places; do not just add 4 zeros. The point moves 4 places to the right."
+            },
+            {
+              "option": "7,090",
+              "text": "That is 7.09 × 10³. The point moves 4 places to the right."
+            }
+          ],
+          "right": "70,900. The point moves 4 places to the right."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Write 0.00016 in scientific notation.",
+          "answer": "1.6 × 10⁻⁴",
+          "wrong": [
+            {
+              "option": "1.6 × 10⁻⁵",
+              "text": "The point moves 4 places, not 5. The point moves 4 places to the right, behind the 1."
+            },
+            {
+              "option": "16 × 10⁻⁵",
+              "text": "The value is right, but the first factor must be less than 10. The point moves 4 places to the right, behind the 1."
+            },
+            {
+              "option": "1.6 × 10⁻³",
+              "text": "The point moves 4 places. There are 3 zeros right after it, and one place more. The point moves 4 places to the right, behind the 1."
+            }
+          ],
+          "right": "1.6 × 10⁻⁴. The point moves 4 places to the right, behind the 1."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Write 8.8 × 10⁻⁶ in standard form.",
+          "answer": "0.0000088",
+          "wrong": [
+            {
+              "option": "0.000088",
+              "text": "Move the point 6 places, starting behind the 8. The point moves 6 places to the left."
+            },
+            {
+              "option": "8,800,000",
+              "text": "A negative exponent makes the number smaller. The point moves 6 places to the left."
+            },
+            {
+              "option": "0.00000088",
+              "text": "Then there are 6 zeros after the point; only 5 belong there. The point moves 6 places to the left."
+            }
+          ],
+          "right": "0.0000088. The point moves 6 places to the left."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Write 0.0319 × 10⁶ in scientific notation.",
+          "answer": "3.19 × 10⁴",
+          "wrong": [
+            {
+              "option": "3.19 × 10⁶",
+              "text": "The first factor changes, so the exponent must change, too. 0.0319 = 3.19 × 10⁻², and −2 + 6 = 4."
+            },
+            {
+              "option": "3.19 × 10⁸",
+              "text": "The exponent changes in the other direction. 0.0319 = 3.19 × 10⁻², and −2 + 6 = 4."
+            },
+            {
+              "option": "3.19 × 10³",
+              "text": "The point moves 2 places, so the exponent changes by 2. 0.0319 = 3.19 × 10⁻², and −2 + 6 = 4."
+            }
+          ],
+          "right": "3.19 × 10⁴. 0.0319 = 3.19 × 10⁻², and −2 + 6 = 4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Only one of these is in scientific notation. Which one?",
+          "answer": "8.3 × 10⁷",
+          "wrong": [
+            {
+              "option": "16.4 × 10⁶",
+              "text": "The first factor must be less than 10. 8.3 is at least 1 and less than 10, and it is multiplied by a power of 10."
+            },
+            {
+              "option": "0.33 × 10⁻³",
+              "text": "The first factor must be at least 1. 8.3 is at least 1 and less than 10, and it is multiplied by a power of 10."
+            },
+            {
+              "option": "6.2 + 10³",
+              "text": "It must be a product, not a sum. 8.3 is at least 1 and less than 10, and it is multiplied by a power of 10."
+            }
+          ],
+          "right": "8.3 × 10⁷. 8.3 is at least 1 and less than 10, and it is multiplied by a power of 10."
+        }
+      ]
+    }
+  ]
+}

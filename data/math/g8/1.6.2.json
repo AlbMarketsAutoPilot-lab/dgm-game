@@ -1,0 +1,149 @@
+{
+  "id": "g8-1.6.2",
+  "number": "1.6.2",
+  "name": "Divide powers: integer bases",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Equal factors cancel",
+      "text": "In a quotient of powers with the same base, equal factors cancel: keep the base and subtract the exponents. A fraction bar means the same as ÷. With a product in the numerator, first add, then subtract. For a missing exponent, ask which number makes the difference right. If one base is a power of the other, write both with the smaller base first. How many times does a small amount fit in a large one? Divide, too."
+    },
+    {
+      "heading": "Example",
+      "text": "20⁹ ÷ 20³ = **20⁶**. And 64³ ÷ 2⁵: 64 is 2⁶, so 64³ is 2¹⁸, and the quotient is 2¹³."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Write 6⁶ ÷ 6⁴ as one power.",
+          "answer": "6²",
+          "wrong": [
+            {
+              "option": "1²",
+              "text": "The base stays the same; do not divide the bases. 4 of the 6 factors 6 cancel, so 6 − 4 = 2 are left."
+            },
+            {
+              "option": "6¹⁰",
+              "text": "Adding the exponents belongs to a product. 4 of the 6 factors 6 cancel, so 6 − 4 = 2 are left."
+            },
+            {
+              "option": "6⁴",
+              "text": "4 factors are taken away, not left. 4 of the 6 factors 6 cancel, so 6 − 4 = 2 are left."
+            }
+          ],
+          "right": "6². 4 of the 6 factors 6 cancel, so 6 − 4 = 2 are left."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Write the fraction (−2)¹²/(−2)⁴ as one power.",
+          "answer": "(−2)⁸",
+          "wrong": [
+            {
+              "option": "(−2)¹⁶",
+              "text": "Adding the exponents belongs to a product. 4 factors cancel, so 12 − 4 = 8 factors −2 are left."
+            },
+            {
+              "option": "(−2)⁹",
+              "text": "12 − 4 is 8. 4 factors cancel, so 12 − 4 = 8 factors −2 are left."
+            },
+            {
+              "option": "(−2)³",
+              "text": "Subtract the exponents, do not divide them. 4 factors cancel, so 12 − 4 = 8 factors −2 are left."
+            }
+          ],
+          "right": "(−2)⁸. 4 factors cancel, so 12 − 4 = 8 factors −2 are left."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which power is equal to (4³ × 4⁹) ÷ 4⁸?",
+          "answer": "4⁴",
+          "wrong": [
+            {
+              "option": "4¹⁹",
+              "text": "Add the exponents of a product, do not multiply them. 3 + 9 − 8 = 4."
+            },
+            {
+              "option": "4⁵",
+              "text": "3 + 9 − 8 is 4. 3 + 9 − 8 = 4."
+            },
+            {
+              "option": "4²⁰",
+              "text": "Subtract 8: it is the exponent of the divisor. 3 + 9 − 8 = 4."
+            }
+          ],
+          "right": "4⁴. 3 + 9 − 8 = 4."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find n: 13⁷ ÷ 13ⁿ = 13³.",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "That is the exponent of the result. 7 − n = 3, so n = 7 − 3 = 4."
+            },
+            {
+              "option": "2",
+              "text": "That is 2 too little. 7 − n = 3, so n = 7 − 3 = 4."
+            },
+            {
+              "option": "1",
+              "text": "That is 3 too little. 7 − n = 3, so n = 7 − 3 = 4."
+            }
+          ],
+          "right": "4. 7 − n = 3, so n = 7 − 3 = 4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Write 25⁸ ÷ 5³ as a power of 5.",
+          "answer": "5¹³",
+          "wrong": [
+            {
+              "option": "5⁵",
+              "text": "First write 25 as 5². 25 = 5², so 25⁸ = 5¹⁶, and 16 − 3 = 13."
+            },
+            {
+              "option": "5¹⁹",
+              "text": "Subtract the exponents in a division. 25 = 5², so 25⁸ = 5¹⁶, and 16 − 3 = 13."
+            },
+            {
+              "option": "5⁷",
+              "text": "5² is repeated 8 times: the exponent is 2 × 8. 25 = 5², so 25⁸ = 5¹⁶, and 16 − 3 = 13."
+            }
+          ],
+          "right": "5¹³. 25 = 5², so 25⁸ = 5¹⁶, and 16 − 3 = 13."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Files of 2²⁰ bytes each are saved on a disk with 2³⁰ bytes. How many of them fill the disk?",
+          "answer": "2¹⁰",
+          "wrong": [
+            {
+              "option": "2⁹",
+              "text": "30 − 20 is 10. 2³⁰ ÷ 2²⁰: 30 − 20 = 10."
+            },
+            {
+              "option": "1¹⁰",
+              "text": "The base stays the same; do not divide the bases. 2³⁰ ÷ 2²⁰: 30 − 20 = 10."
+            },
+            {
+              "option": "2²⁰",
+              "text": "That is how many belong to one part. 2³⁰ ÷ 2²⁰: 30 − 20 = 10."
+            }
+          ],
+          "right": "2¹⁰. 2³⁰ ÷ 2²⁰: 30 − 20 = 10."
+        }
+      ]
+    }
+  ]
+}

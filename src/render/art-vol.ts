@@ -140,7 +140,7 @@ const z17 = (n: number) => (n < 0 ? `−${-n}` : String(n));
 // turns around goes on one row higher.
 export type ILine = { kind: "iline"; lo: number; hi: number; st: number; lab: number; up?: true; den?: number; pts: [number, string][]; jp?: XY[] };
 export function iline(p: ILine): string {
-  const n = (p.hi - p.lo) / p.st, e = p.den ?? 1, f = (v: number) => (v % e === 0 ? z17(v / e) : `${z17(v)}/${e}`), say = `A number line ${p.up ? "going up" : "going across"} from ${f(p.lo)} to ${f(p.hi)}, a mark every ${f(p.st)}${p.pts.map(([v, l]) => `, ${l} at ${f(v)}`).join("")}${(p.jp ?? []).map(([a, b]) => `, an arrow from ${f(a)} to ${f(b)}`).join("")}.`;
+  const n = (p.hi - p.lo) / p.st, e = p.den ?? 1, f = (v: number) => (v % e === 0 ? z17(v / e) : v % 1 ? z17(Math.round((v / e) * 100) / 100) : `${z17(v)}/${e}`), say = `A number line ${p.up ? "going up" : "going across"} from ${f(p.lo)} to ${f(p.hi)}, a mark every ${f(p.st)}${p.pts.map(([v, l]) => `, ${l} at ${f(v)}`).join("")}${(p.jp ?? []).map(([a, b]) => `, an arrow from ${f(a)} to ${f(b)}`).join("")}.`;
   let s = "";
   if (p.up) {
     const u = 130 / n, H = 130 + 36, W = 150, x = 76, Y = (v: number) => 18 + ((p.hi - v) / p.st) * u;
