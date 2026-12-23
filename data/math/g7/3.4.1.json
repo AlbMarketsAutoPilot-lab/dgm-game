@@ -1,0 +1,149 @@
+{
+  "id": "g7-3.4.1",
+  "number": "3.4.1",
+  "name": "Percent of change",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "How much has it changed?",
+      "text": "The percent of change compares the change with the first number. Subtract to find the change, and divide it by the number at the start, never by the new one. If the number gets greater, it is an increase; if it gets smaller, a decrease. You can also change a number in one step: multiply by 1 plus the percent as a decimal, or by 1 minus it. For two changes, multiply twice, because the second percent is taken from a new number."
+    },
+    {
+      "heading": "Example",
+      "text": "From 1,600 to 1,964 the change is 364. 364 ÷ 1,600 = 0.2275, so it is a **22.75% increase**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the percent of change from 300 to 264?",
+          "answer": "12% decrease",
+          "wrong": [
+            {
+              "option": "88% decrease",
+              "text": "That compares the two numbers. Take only the change. The change is 300 − 264 = 36. 36 ÷ 300 = 0.12 = 12%, and the number gets smaller."
+            },
+            {
+              "option": "22% decrease",
+              "text": "That is 10% too much. The change is 300 − 264 = 36. 36 ÷ 300 = 0.12 = 12%, and the number gets smaller."
+            },
+            {
+              "option": "36% decrease",
+              "text": "36 is the change itself, not the percent. The change is 300 − 264 = 36. 36 ÷ 300 = 0.12 = 12%, and the number gets smaller."
+            }
+          ],
+          "right": "12% decrease. The change is 300 − 264 = 36. 36 ÷ 300 = 0.12 = 12%, and the number gets smaller."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A number grows from 900 to 1,998. What is the percent increase?",
+          "answer": "122%",
+          "wrong": [
+            {
+              "option": "117%",
+              "text": "That is 5% too little. The change is 1,998 − 900 = 1,098. 1,098 ÷ 900 = 1.22 = 122%."
+            },
+            {
+              "option": "12.2%",
+              "text": "The decimal point is one place too far to the left. The change is 1,998 − 900 = 1,098. 1,098 ÷ 900 = 1.22 = 122%."
+            },
+            {
+              "option": "112%",
+              "text": "That is 10% too little. The change is 1,998 − 900 = 1,098. 1,098 ÷ 900 = 1.22 = 122%."
+            }
+          ],
+          "right": "122%. The change is 1,998 − 900 = 1,098. 1,098 ÷ 900 = 1.22 = 122%."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number is 76% greater than 550?",
+          "answer": "968",
+          "wrong": [
+            {
+              "option": "132",
+              "text": "The number must get greater. 100% + 76% = 176%. 176% of 550 = 1.76 × 550 = 968."
+            },
+            {
+              "option": "958",
+              "text": "That is 10 too little. 100% + 76% = 176%. 176% of 550 = 1.76 × 550 = 968."
+            },
+            {
+              "option": "978",
+              "text": "That is 10 too much. 100% + 76% = 176%. 176% of 550 = 1.76 × 550 = 968."
+            }
+          ],
+          "right": "968. 100% + 76% = 176%. 176% of 550 = 1.76 × 550 = 968."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "By which number do you multiply to decrease an amount by 6%?",
+          "answer": "0.94",
+          "wrong": [
+            {
+              "option": "0.094",
+              "text": "The decimal point is one place too far to the left. 100% − 6% = 94%, and as a decimal that is 0.94."
+            },
+            {
+              "option": "0.06",
+              "text": "That gives only the change, 6% of the number. 100% − 6% = 94%, and as a decimal that is 0.94."
+            },
+            {
+              "option": "0.6",
+              "text": "The whole number, 100%, is missing here. 100% − 6% = 94%, and as a decimal that is 0.94."
+            }
+          ],
+          "right": "0.94. 100% − 6% = 94%, and as a decimal that is 0.94."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number grows by the greatest percent?",
+          "answer": "from 200 to 466",
+          "wrong": [
+            {
+              "option": "from 300 to 597",
+              "text": "The change is 297, and that is 99% of 300, less than 133%. The change is 266: 266 ÷ 200 = 1.33 = 133%."
+            },
+            {
+              "option": "from 50 to 80",
+              "text": "The change is 30, and that is 60% of 50, less than 133%. The change is 266: 266 ÷ 200 = 1.33 = 133%."
+            },
+            {
+              "option": "from 305 to 427",
+              "text": "The change is 122, and that is 40% of 305, less than 133%. The change is 266: 266 ÷ 200 = 1.33 = 133%."
+            }
+          ],
+          "right": "from 200 to 466. The change is 266: 266 ÷ 200 = 1.33 = 133%."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A number falls by 15% and then falls by 10%. What is the percent of change in all?",
+          "answer": "23.5% decrease",
+          "wrong": [
+            {
+              "option": "23.5% increase",
+              "text": "The new amount is smaller, so it is a decrease. Start with 100. −15% gives 85, and 90% of 85 = 0.9 × 85 = 76.5. From 100 to 76.5 the decrease is 23.5%."
+            },
+            {
+              "option": "25% decrease",
+              "text": "The two percents cannot be added: the 10% is taken from the new number. Start with 100. −15% gives 85, and 90% of 85 = 0.9 × 85 = 76.5. From 100 to 76.5 the decrease is 23.5%."
+            },
+            {
+              "option": "10% decrease",
+              "text": "That is only the second change. Start with 100. −15% gives 85, and 90% of 85 = 0.9 × 85 = 76.5. From 100 to 76.5 the decrease is 23.5%."
+            }
+          ],
+          "right": "23.5% decrease. Start with 100. −15% gives 85, and 90% of 85 = 0.9 × 85 = 76.5. From 100 to 76.5 the decrease is 23.5%."
+        }
+      ]
+    }
+  ]
+}

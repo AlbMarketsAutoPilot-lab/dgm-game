@@ -14,24 +14,24 @@ import { dSlips, dWhy } from "../g6/shared";
 import { $, cap, co, F, half, isInt, type NC, nu, Q6 as q5 } from "../g6/t05";
 
 // ---- small helpers ----
-type Ex = Partial<Question>;
+export type Ex = Partial<Question>;
 type XY = [number, number];
-const Q6 = (...f: Gen[]) => { const g = q5(...f); return (r: Rnd): Question[] => g(r).map((q) => ({ ...q, question: tidy(q.question), answer: tidy(q.answer), right: tidy(q.right), wrong: q.wrong.map((w) => ({ ...w, option: tidy(w.option), text: tidy(w.text) })) })); };
+export const Q6 = (...f: Gen[]) => { const g = q5(...f); return (r: Rnd): Question[] => g(r).map((q) => ({ ...q, question: tidy(q.question), answer: tidy(q.answer), right: tidy(q.right), wrong: q.wrong.map((w) => ({ ...w, option: tidy(w.option), text: tidy(w.text) })) })); };
 /** a number: decimals beside a whole answer are allowed */
-const nd = (r: Rnd, l: Level, q: string, v: number, c: NC[], why: string, ex?: Ex) => nu(r, l, q, v, c, why, { d: true, ...(ex ? { ex } : {}) });
-const nm = (r: Rnd, l: Level, q: string, v: number, c: NC[], why: string) => nu(r, l, q, v, c, why, { m: true });
+export const nd = (r: Rnd, l: Level, q: string, v: number, c: NC[], why: string, ex?: Ex) => nu(r, l, q, v, c, why, { d: true, ...(ex ? { ex } : {}) });
+export const nm = (r: Rnd, l: Level, q: string, v: number, c: NC[], why: string) => nu(r, l, q, v, c, why, { m: true });
 /** a fraction as the answer */
 const nf = (r: Rnd, l: Level, q: string, v: R, c: RC[], why: string, ex?: Ex) => sq(r, l, q, v, c, why, "f", { pos: true, dmax: 36, ...(ex ? { ex } : {}) });
-const at = (v: number, p = 2) => isInt(v * 10 ** p);
-const some = <T>(r: Rnd, l: readonly T[], n: number): T[] => shuffled(r, [...l]).slice(0, n);
+export const at = (v: number, p = 2) => isInt(v * 10 ** p);
+export const some = <T>(r: Rnd, l: readonly T[], n: number): T[] => shuffled(r, [...l]).slice(0, n);
 const P = ([x, y]: XY) => `(${F(x)},${NB}${F(y)})`;
 /** numbers that multiply a ratio, none a multiple of another one */
 const mult = (r: Rnd, n: number, lo: number, hi: number): number[] => re(() => { const m = Array.from({ length: n }, () => int(r, lo, hi)); return m.every((a, i) => m.every((b, j) => i === j || a % b)) ? m : undefined; });
-const names = (r: Rnd, n: number) => some(r, ["Ana", "Tao", "Kai", "Lea", "Mei", "Sam"], n);
+export const names = (r: Rnd, n: number) => some(r, ["Ana", "Tao", "Kai", "Lea", "Mei", "Sam"], n);
 /** the options after the right one, one for each text */
-const opts = (r: Rnd, a: string, c: TCand[]): TCand[] => { const s = new Set([a]); return shuffled(r, c).filter(([o]) => !s.has(o) && !!s.add(o)); };
-const pickQ = (r: Rnd, l: Level, q: string, a: string, c: TCand[], why: string, ex: Ex = {}) => { const w = opts(r, a, c); return w.length < 3 ? undefined : tq(l, q, a, w.slice(0, 3), why, ex); };
-const retry = (f: (r: Rnd, l: Level) => Question | undefined): Gen => (r, l) => re(() => f(r, l));
+export const opts = (r: Rnd, a: string, c: TCand[]): TCand[] => { const s = new Set([a]); return shuffled(r, c).filter(([o]) => !s.has(o) && !!s.add(o)); };
+export const pickQ = (r: Rnd, l: Level, q: string, a: string, c: TCand[], why: string, ex: Ex = {}) => { const w = opts(r, a, c); return w.length < 3 ? undefined : tq(l, q, a, w.slice(0, 3), why, ex); };
+export const retry = (f: (r: Rnd, l: Level) => Question | undefined): Gen => (r, l) => re(() => f(r, l));
 
 const km = () => u("kilometers", "miles"), li = () => u("liters", "gallons"), kg = () => u("kilograms", "pounds"), me = () => u("meters", "yards"), ce = () => u("centimeters", "inches");
 const one = (s: string) => (s === "inches" ? "inch" : s === "boxes" ? "box" : s === "feet" ? "foot" : s.replace(/s$/, ""));

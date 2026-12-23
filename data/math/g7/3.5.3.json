@@ -1,0 +1,149 @@
+{
+  "id": "g7-3.5.3",
+  "number": "3.5.3",
+  "name": "Percent of a number: tax, discount, and more",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Find the amount in dollars",
+      "text": "Write the percent as a decimal and multiply it by the price. Then read the question again: does it ask for the tax, for what you save, or for what you pay? A discount is taken off, tax and shipping are added. If two percents are taken from the same amount, you may add them. If the second is taken from the new amount, you may not. Sometimes a percent counts only for a part of the price, so find this part first."
+    },
+    {
+      "heading": "Example",
+      "text": "The tax on a boat for $9,300 is 5.25%. 0.0525 × $9,300 = **$488.25**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A coupon takes 62.5% off a jacket that costs $232. How many dollars is that?",
+          "answer": "$145",
+          "wrong": [
+            {
+              "option": "$87",
+              "text": "That is what you still pay. 62.5% of $232 = 0.625 × $232 = $145."
+            },
+            {
+              "option": "$143.84",
+              "text": "That is 62%, a little too little. 62.5% of $232 = 0.625 × $232 = $145."
+            },
+            {
+              "option": "$1,450",
+              "text": "The decimal point is one place too far to the right. 62.5% of $232 = 0.625 × $232 = $145."
+            }
+          ],
+          "right": "$145. 62.5% of $232 = 0.625 × $232 = $145."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "You buy a poster for $46.40 and a cap for $105.60. The sales tax is 9%. How many dollars of tax do you pay in all?",
+          "answer": "$13.68",
+          "wrong": [
+            {
+              "option": "$9.50",
+              "text": "That is the tax for the cap only. Both cost $46.40 + $105.60 = $152. 9% of $152 = 0.09 × $152 = $13.68."
+            },
+            {
+              "option": "$165.68",
+              "text": "That is the total, not the tax. Both cost $46.40 + $105.60 = $152. 9% of $152 = 0.09 × $152 = $13.68."
+            },
+            {
+              "option": "$136.80",
+              "text": "The decimal point is one place too far to the right. Both cost $46.40 + $105.60 = $152. 9% of $152 = 0.09 × $152 = $13.68."
+            }
+          ],
+          "right": "$13.68. Both cost $46.40 + $105.60 = $152. 9% of $152 = 0.09 × $152 = $13.68."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao earns $440. 22% of it goes to taxes and 4% of it to savings. How much can Tao keep?",
+          "answer": "$325.60",
+          "wrong": [
+            {
+              "option": "$305.60",
+              "text": "That is $20 too little. Both percents are of $440: 100% − 22% − 4% = 74%. 74% of $440 = 0.74 × $440 = $325.60."
+            },
+            {
+              "option": "$114.40",
+              "text": "That is what is taken off. Both percents are of $440: 100% − 22% − 4% = 74%. 74% of $440 = 0.74 × $440 = $325.60."
+            },
+            {
+              "option": "$325.10",
+              "text": "That is $0.50 too little. Both percents are of $440: 100% − 22% − 4% = 74%. 74% of $440 = 0.74 × $440 = $325.60."
+            }
+          ],
+          "right": "$325.60. Both percents are of $440: 100% − 22% − 4% = 74%. 74% of $440 = 0.74 × $440 = $325.60."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A box of plants costs $125. You get 10% off, and then $8 is added for shipping. What is the total?",
+          "answer": "$120.50",
+          "wrong": [
+            {
+              "option": "$133",
+              "text": "That leaves out the discount. The order: 90% of $125 = 0.9 × $125 = $112.50. With shipping: $112.50 + $8 = $120.50."
+            },
+            {
+              "option": "$123",
+              "text": "10% is not $10. The order: 90% of $125 = 0.9 × $125 = $112.50. With shipping: $112.50 + $8 = $120.50."
+            },
+            {
+              "option": "$121",
+              "text": "That is $0.50 too much. The order: 90% of $125 = 0.9 × $125 = $112.50. With shipping: $112.50 + $8 = $120.50."
+            }
+          ],
+          "right": "$120.50. The order: 90% of $125 = 0.9 × $125 = $112.50. With shipping: $112.50 + $8 = $120.50."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A lamp costs $470. It is 50% off, and the sales tax is 8%. Does it matter what is worked out first?",
+          "answer": "No, both ways give $253.80",
+          "wrong": [
+            {
+              "option": "No, both ways give $272.60",
+              "text": "The two percents cannot be added: 50% off and 8% more is not 42% off. $470 × 0.5 × 1.08 = $253.80, and the order of the factors does not matter."
+            },
+            {
+              "option": "Yes, by $18.80",
+              "text": "Both ways multiply $470 by the same two numbers, only in another order. $470 × 0.5 × 1.08 = $253.80, and the order of the factors does not matter."
+            },
+            {
+              "option": "Yes, by $37.60",
+              "text": "Both ways multiply $470 by the same two numbers, only in another order. $470 × 0.5 × 1.08 = $253.80, and the order of the factors does not matter."
+            }
+          ],
+          "right": "No, both ways give $253.80. $470 × 0.5 × 1.08 = $253.80, and the order of the factors does not matter."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A state takes no tax on the first $50 of a price and 6% on the rest. What is the total for a coat that costs $95?",
+          "answer": "$97.70",
+          "wrong": [
+            {
+              "option": "$2.70",
+              "text": "That is only the tax. The rest is $95 − $50 = $45. The tax is 6% of $45 = 0.06 × $45 = $2.70, and $95 + $2.70 = $97.70."
+            },
+            {
+              "option": "$98",
+              "text": "The tax is on the rest, not on the first $50. The rest is $95 − $50 = $45. The tax is 6% of $45 = 0.06 × $45 = $2.70, and $95 + $2.70 = $97.70."
+            },
+            {
+              "option": "$100.70",
+              "text": "The first $50 is free of tax. The rest is $95 − $50 = $45. The tax is 6% of $45 = 0.06 × $45 = $2.70, and $95 + $2.70 = $97.70."
+            }
+          ],
+          "right": "$97.70. The rest is $95 − $50 = $45. The tax is 6% of $45 = 0.06 × $45 = $2.70, and $95 + $2.70 = $97.70."
+        }
+      ]
+    }
+  ]
+}

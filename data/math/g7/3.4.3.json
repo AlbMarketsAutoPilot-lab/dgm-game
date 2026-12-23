@@ -1,0 +1,293 @@
+{
+  "id": "g7-3.4.3",
+  "number": "3.4.3",
+  "name": "Percent error: word problems",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "How wrong is it?",
+      "text": "The error is the difference between the measured or estimated value and the real one. It does not matter which one is greater. The percent error compares the error with the real value: divide the error by the real value and write it as a percent. A small error can be a great percent if the thing itself is small. If the percent error is known, take that percent of the real value to see how far the measured one can be away. For an area, compare the two areas."
+    },
+    {
+      "heading": "Example",
+      "text": "A guess is 833, and the real value is 800. The error is 33. 33 ÷ 800 = 0.04125, so the percent error is **4.125%**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Lea estimates that a wall is 28 meters long. Really it is 20 meters long. What is the percent error?",
+          "answer": "40%",
+          "wrong": [
+            {
+              "option": "38%",
+              "text": "That is 2% too little. The error is 28 − 20 = 8. 8 ÷ 20 = 0.4 = 40%."
+            },
+            {
+              "option": "8%",
+              "text": "That is the error in meters, not in percent. The error is 28 − 20 = 8. 8 ÷ 20 = 0.4 = 40%."
+            },
+            {
+              "option": "140%",
+              "text": "That is the estimate in percent, not the error. The error is 28 − 20 = 8. 8 ÷ 20 = 0.4 = 40%."
+            }
+          ],
+          "right": "40%. The error is 28 − 20 = 8. 8 ÷ 20 = 0.4 = 40%."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A scale shows 19.6 kilograms for a weight of exactly 20 kilograms. What is its percent error?",
+          "answer": "2%",
+          "wrong": [
+            {
+              "option": "4%",
+              "text": "That is twice the error. The error is 20 − 19.6 = 0.4. 0.4 ÷ 20 = 0.02 = 2%."
+            },
+            {
+              "option": "20%",
+              "text": "The decimal point is one place too far to the right. The error is 20 − 19.6 = 0.4. 0.4 ÷ 20 = 0.02 = 2%."
+            },
+            {
+              "option": "3%",
+              "text": "That is 1% too much. The error is 20 − 19.6 = 0.4. 0.4 ÷ 20 = 0.02 = 2%."
+            }
+          ],
+          "right": "2%. The error is 20 − 19.6 = 0.4. 0.4 ÷ 20 = 0.02 = 2%."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Four lengths are measured. In which one is the percent error the smallest?",
+          "answer": "192 instead of 200 meters",
+          "wrong": [
+            {
+              "option": "22 instead of 20 meters",
+              "text": "The error is 2, and that is 10% of 20, more than 4%. The error is 8: 8 ÷ 200 = 0.04 = 4%."
+            },
+            {
+              "option": "22 instead of 25 meters",
+              "text": "The error is 3, and that is 12% of 25, more than 4%. The error is 8: 8 ÷ 200 = 0.04 = 4%."
+            },
+            {
+              "option": "20 instead of 16 meters",
+              "text": "The error is 4, and that is 25% of 16, more than 4%. The error is 8: 8 ÷ 200 = 0.04 = 4%."
+            }
+          ],
+          "right": "192 instead of 200 meters. The error is 8: 8 ÷ 200 = 0.04 = 4%."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The percent error of a scale is at most 2.5%. A box really weighs 60 kilograms. Which weight is possible on the scale?",
+          "answer": "58.7 kilograms",
+          "wrong": [
+            {
+              "option": "63 kilograms",
+              "text": "This is 3 kilograms away, but 2.5% of 60 is only 1.5. 2.5% of 60 = 0.025 × 60 = 1.5, so the scale shows from 58.5 to 61.5 kilograms."
+            },
+            {
+              "option": "57.5 kilograms",
+              "text": "This is 2.5 kilograms away, but 2.5% of 60 is only 1.5. 2.5% of 60 = 0.025 × 60 = 1.5, so the scale shows from 58.5 to 61.5 kilograms."
+            },
+            {
+              "option": "62.5 kilograms",
+              "text": "This is 2.5 kilograms away, but 2.5% of 60 is only 1.5. 2.5% of 60 = 0.025 × 60 = 1.5, so the scale shows from 58.5 to 61.5 kilograms."
+            }
+          ],
+          "right": "58.7 kilograms. 2.5% of 60 = 0.025 × 60 = 1.5, so the scale shows from 58.5 to 61.5 kilograms."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kai guesses 146 meters. This is too low, with a percent error of 27%. What is the real length in meters?",
+          "answer": "200",
+          "wrong": [
+            {
+              "option": "173",
+              "text": "27% is not 27 meters. The guess is 100% − 27% = 73% of the real length. 146 ÷ 0.73 = 200."
+            },
+            {
+              "option": "195",
+              "text": "That is 5 meters too little. The guess is 100% − 27% = 73% of the real length. 146 ÷ 0.73 = 200."
+            },
+            {
+              "option": "106.58",
+              "text": "The guess is too low, so the real length is greater. The guess is 100% − 27% = 73% of the real length. 146 ÷ 0.73 = 200."
+            }
+          ],
+          "right": "200. The guess is 100% − 27% = 73% of the real length. 146 ÷ 0.73 = 200."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The side of a square is 50 centimeters, but Mei measures 55. What percent error does this give for the area?",
+          "answer": "21%",
+          "wrong": [
+            {
+              "option": "5%",
+              "text": "The error of the area is greater than that of the side. The areas are 55 × 55 = 3,025 and 50 × 50 = 2,500. The error is 525, and 525 ÷ 2,500 = 0.21 = 21%."
+            },
+            {
+              "option": "10%",
+              "text": "That is the percent error of the side, not of the area. The areas are 55 × 55 = 3,025 and 50 × 50 = 2,500. The error is 525, and 525 ÷ 2,500 = 0.21 = 21%."
+            },
+            {
+              "option": "40%",
+              "text": "That is the change of all four sides. The area is side times side. The areas are 55 × 55 = 3,025 and 50 × 50 = 2,500. The error is 525, and 525 ÷ 2,500 = 0.21 = 21%."
+            }
+          ],
+          "right": "21%. The areas are 55 × 55 = 3,025 and 50 × 50 = 2,500. The error is 525, and 525 ÷ 2,500 = 0.21 = 21%."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "How wrong is it?",
+        "text": "The error is the difference between the measured or estimated value and the real one. It does not matter which one is greater. The percent error compares the error with the real value: divide the error by the real value and write it as a percent. A small error can be a great percent if the thing itself is small. If the percent error is known, take that percent of the real value to see how far the measured one can be away. For an area, compare the two areas."
+      },
+      {
+        "heading": "Example",
+        "text": "A guess is 833, and the real value is 800. The error is 33. 33 ÷ 800 = 0.04125, so the percent error is **4.125%**."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Tao estimates that a bridge is 141 yards long. Really it is 120 yards long. What is the percent error?",
+            "answer": "17.5%",
+            "wrong": [
+              {
+                "option": "35%",
+                "text": "That is twice the error. The error is 141 − 120 = 21. 21 ÷ 120 = 0.175 = 17.5%."
+              },
+              {
+                "option": "117.5%",
+                "text": "That is the estimate in percent, not the error. The error is 141 − 120 = 21. 21 ÷ 120 = 0.175 = 17.5%."
+              },
+              {
+                "option": "22.5%",
+                "text": "That is 5% too much. The error is 141 − 120 = 21. 21 ÷ 120 = 0.175 = 17.5%."
+              }
+            ],
+            "right": "17.5%. The error is 141 − 120 = 21. 21 ÷ 120 = 0.175 = 17.5%."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A scale shows 31.05 pounds for a weight of exactly 30 pounds. What is its percent error?",
+            "answer": "3.5%",
+            "wrong": [
+              {
+                "option": "1.75%",
+                "text": "That is only half of the error. The error is 31.05 − 30 = 1.05. 1.05 ÷ 30 = 0.035 = 3.5%."
+              },
+              {
+                "option": "7%",
+                "text": "That is twice the error. The error is 31.05 − 30 = 1.05. 1.05 ÷ 30 = 0.035 = 3.5%."
+              },
+              {
+                "option": "35%",
+                "text": "The decimal point is one place too far to the right. The error is 31.05 − 30 = 1.05. 1.05 ÷ 30 = 0.035 = 3.5%."
+              }
+            ],
+            "right": "3.5%. The error is 31.05 − 30 = 1.05. 1.05 ÷ 30 = 0.035 = 3.5%."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Four lengths are measured. In which one is the percent error the smallest?",
+            "answer": "168 instead of 210 yards",
+            "wrong": [
+              {
+                "option": "80 instead of 64 yards",
+                "text": "The error is 16, and that is 25% of 64, more than 20%. The error is 42: 42 ÷ 210 = 0.2 = 20%."
+              },
+              {
+                "option": "224 instead of 175 yards",
+                "text": "The error is 49, and that is 28% of 175, more than 20%. The error is 42: 42 ÷ 210 = 0.2 = 20%."
+              },
+              {
+                "option": "21 instead of 30 yards",
+                "text": "The error is 9, and that is 30% of 30, more than 20%. The error is 42: 42 ÷ 210 = 0.2 = 20%."
+              }
+            ],
+            "right": "168 instead of 210 yards. The error is 42: 42 ÷ 210 = 0.2 = 20%."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The percent error of a scale is at most 5%. A box really weighs 52 pounds. Which weight is possible on the scale?",
+            "answer": "53.6 pounds",
+            "wrong": [
+              {
+                "option": "55.6 pounds",
+                "text": "This is 3.6 pounds away, but 5% of 52 is only 2.6. 5% of 52 = 0.05 × 52 = 2.6, so the scale shows from 49.4 to 54.6 pounds."
+              },
+              {
+                "option": "46.8 pounds",
+                "text": "This is 5.2 pounds away, but 5% of 52 is only 2.6. 5% of 52 = 0.05 × 52 = 2.6, so the scale shows from 49.4 to 54.6 pounds."
+              },
+              {
+                "option": "57 pounds",
+                "text": "This is 5 pounds away, but 5% of 52 is only 2.6. 5% of 52 = 0.05 × 52 = 2.6, so the scale shows from 49.4 to 54.6 pounds."
+              }
+            ],
+            "right": "53.6 pounds. 5% of 52 = 0.05 × 52 = 2.6, so the scale shows from 49.4 to 54.6 pounds."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A guess for a length is 273 yards. It is too high, and the percent error is 5%. How many yards is the real length?",
+            "answer": "260",
+            "wrong": [
+              {
+                "option": "255",
+                "text": "That is 5 yards too little. The guess is 100% + 5% = 105% of the real length. 273 ÷ 1.05 = 260."
+              },
+              {
+                "option": "259.35",
+                "text": "The 5% is taken from the real length, not from 273. The guess is 100% + 5% = 105% of the real length. 273 ÷ 1.05 = 260."
+              },
+              {
+                "option": "13",
+                "text": "That is only the error in yards. The guess is 100% + 5% = 105% of the real length. 273 ÷ 1.05 = 260."
+              }
+            ],
+            "right": "260. The guess is 100% + 5% = 105% of the real length. 273 ÷ 1.05 = 260."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The side of a square is 50 inches, but Lea measures 40. What percent error does this give for the area?",
+            "answer": "36%",
+            "wrong": [
+              {
+                "option": "10%",
+                "text": "The error of the area is greater than that of the side. The areas are 40 × 40 = 1,600 and 50 × 50 = 2,500. The error is 900, and 900 ÷ 2,500 = 0.36 = 36%."
+              },
+              {
+                "option": "40%",
+                "text": "The percent error of an area is not exactly twice as great. Work out both areas. The areas are 40 × 40 = 1,600 and 50 × 50 = 2,500. The error is 900, and 900 ÷ 2,500 = 0.36 = 36%."
+              },
+              {
+                "option": "41%",
+                "text": "That is 5% too much. The areas are 40 × 40 = 1,600 and 50 × 50 = 2,500. The error is 900, and 900 ÷ 2,500 = 0.36 = 36%."
+              }
+            ],
+            "right": "36%. The areas are 40 × 40 = 1,600 and 50 × 50 = 2,500. The error is 900, and 900 ÷ 2,500 = 0.36 = 36%."
+          }
+        ]
+      }
+    ]
+  }
+}

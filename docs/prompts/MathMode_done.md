@@ -1836,7 +1836,16 @@
   equations from tables, graphs and stories, what a point such as (1, k) means. `test/g7/check02.ts` works out every answer
   again. **Metric and US:** 2.1.1 to 2.2.1, 2.3.3, 2.3.4, 2.5.4, 2.5.5 and 2.6.1. Pictures: no new kind; `rtab` cells can now hold text such
   as "3/4" (`src/render/art-vol.ts`), `plane` for the graphs, both also as answers; seen at 390x844, 360x640 and 844x390.
-- **Next:** Grade 7 Topic 3, in a new session (medium effort), from its card `docs/prompts/MathMode_M9_G7.md`, which ends with the
+- **Grade 7 Topic 3 "Analyze and Solve Percent Problems" (M9, 23 Dec 2026), 18 chapters, 3.1.1 to 3.6.1** (owner's list, 6
+  lessons; the "Also consider" items are chapters; none created). `src/math/g7/t03.ts`, 109 question makers (Common Core 7.RP.A.3,
+  7.EE.A.2, 7.EE.B.3): percents such as 6 1/4% and 0.6%, percents of two groups together, percent equations and proportions with x in
+  every place, coupons compared, estimates also of the percent and of the whole, tips, tax, commission above a limit, percent of
+  change (also twice, and back again), percent error, amounts before a change, markup and then markdown, one discount for two,
+  original prices behind a tax, simple interest with the rate, the time or the first amount unknown. `test/g7/check03.ts` works out
+  every answer again; an estimate must be near the exact value and every other option clearly farther. **Metric and US:** 3.4.3;
+  the other stories use money and counted things. Pictures: no new kind, `pstrip` and `tdia` in 3.1.3. The small helpers of
+  `t02.ts` (`nd`, `nm`, `pickQ`, `retry`, `names`, `some`, `at`, `Q6`) are exported now.
+- **Next:** Grade 7 Topic 4, in a new session (medium effort), from its card `docs/prompts/MathMode_M9_G7.md`, which ends with the
   prompts to paste.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

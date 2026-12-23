@@ -1,0 +1,149 @@
+{
+  "id": "g7-3.3.1",
+  "number": "3.3.1",
+  "name": "Solve percent equations: word problems",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Write the percent equation",
+      "text": "Part = percent × whole. Read the story and decide what each number is. The whole is what the percent is taken of; it stands after the word “of”. Put a letter where a number is missing and write the percent as a decimal. If the whole is missing, divide the part by the decimal. If the percent is missing, divide the part by the whole. If only the rest is given, subtract the known percents from 100% first, to see which percent belongs to it."
+    },
+    {
+      "heading": "Example",
+      "text": "1,404 of the fans, or 39%, are teens. 1,404 = 0.39n, so n = 1,404 ÷ 0.39 = **3,600**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "56% of the tickets for a play are sold. That is 574 tickets. How many tickets are there in all?",
+          "answer": "1,025",
+          "wrong": [
+            {
+              "option": "630",
+              "text": "A percent cannot be added like a number. 56% of the whole is 574. 574 ÷ 0.56 = 1,025."
+            },
+            {
+              "option": "451",
+              "text": "That is only the rest. 56% of the whole is 574. 574 ÷ 0.56 = 1,025."
+            },
+            {
+              "option": "1,015",
+              "text": "That is 10 too little. 56% of the whole is 574. 574 ÷ 0.56 = 1,025."
+            }
+          ],
+          "right": "1,025. 56% of the whole is 574. 574 ÷ 0.56 = 1,025."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A player hits 81 of 200 throws. What percent is that?",
+          "answer": "40.5%",
+          "wrong": [
+            {
+              "option": "4.05%",
+              "text": "The decimal point is one place too far to the left. The part is the percent times the whole, so the percent is 81 ÷ 200 = 0.405 = 40.5%."
+            },
+            {
+              "option": "40%",
+              "text": "The exact percent is not whole: check 81 ÷ 200. The part is the percent times the whole, so the percent is 81 ÷ 200 = 0.405 = 40.5%."
+            },
+            {
+              "option": "35.5%",
+              "text": "That is 5% too little. The part is the percent times the whole, so the percent is 81 ÷ 200 = 0.405 = 40.5%."
+            }
+          ],
+          "right": "40.5%. The part is the percent times the whole, so the percent is 81 ÷ 200 = 0.405 = 40.5%."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "240 of the 1,600 readers of a magazine are under 18. Which equation gives this part as a decimal d?",
+          "answer": "240 = d × 1,600",
+          "wrong": [
+            {
+              "option": "d = 1,600 ÷ 240",
+              "text": "Divide the part by the whole, not the whole by the part. The part is the percent times the whole. The part is 240, the whole is 1,600, and d is the percent as a decimal."
+            },
+            {
+              "option": "d = 1,600 − 240",
+              "text": "That is the number of the others. The part is the percent times the whole. The part is 240, the whole is 1,600, and d is the percent as a decimal."
+            },
+            {
+              "option": "240 = 1,600 + d",
+              "text": "A percent of the whole is a product, not a sum. The part is the percent times the whole. The part is 240, the whole is 1,600, and d is the percent as a decimal."
+            }
+          ],
+          "right": "240 = d × 1,600. The part is the percent times the whole. The part is 240, the whole is 1,600, and d is the percent as a decimal."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A family pays 32.5% of its income for rent. That is $2,340. What is its income for the same time?",
+          "answer": "$7,200",
+          "wrong": [
+            {
+              "option": "$4,860",
+              "text": "That is only the rest. 32.5% of the whole is $2,340. $2,340 ÷ 0.325 = $7,200."
+            },
+            {
+              "option": "$720",
+              "text": "The decimal point is one place too far to the left. 32.5% of the whole is $2,340. $2,340 ÷ 0.325 = $7,200."
+            },
+            {
+              "option": "$72,000",
+              "text": "The decimal point is one place too far to the right. 32.5% of the whole is $2,340. $2,340 ÷ 0.325 = $7,200."
+            }
+          ],
+          "right": "$7,200. 32.5% of the whole is $2,340. $2,340 ÷ 0.325 = $7,200."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "In a parking garage, 45% of the cars are white and 25% are black. The other 42 are red. How many cars are white?",
+          "answer": "63",
+          "wrong": [
+            {
+              "option": "35",
+              "text": "That is the number for black. The other 42 are 100% − 45% − 25% = 30%. All: 42 ÷ 0.3 = 140. 45% of 140 = 0.45 × 140 = 63."
+            },
+            {
+              "option": "53",
+              "text": "That is 10 too few. The other 42 are 100% − 45% − 25% = 30%. All: 42 ÷ 0.3 = 140. 45% of 140 = 0.45 × 140 = 63."
+            },
+            {
+              "option": "43",
+              "text": "That is 20 too little. The other 42 are 100% − 45% − 25% = 30%. All: 42 ÷ 0.3 = 140. 45% of 140 = 0.45 × 140 = 63."
+            }
+          ],
+          "right": "63. The other 42 are 100% − 45% − 25% = 30%. All: 42 ÷ 0.3 = 140. 45% of 140 = 0.45 × 140 = 63."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "This year 2,550 players sign up for a tournament. That is 136% of last year's number. How many more players are there than last year?",
+          "answer": "675",
+          "wrong": [
+            {
+              "option": "2,550",
+              "text": "That is this year's number. Last year: 2,550 ÷ 1.36 = 1,875. 2,550 − 1,875 = 675."
+            },
+            {
+              "option": "1,875",
+              "text": "That is last year's number. Last year: 2,550 ÷ 1.36 = 1,875. 2,550 − 1,875 = 675."
+            },
+            {
+              "option": "918",
+              "text": "The 36% belongs to last year's number, not to 2,550. Last year: 2,550 ÷ 1.36 = 1,875. 2,550 − 1,875 = 675."
+            }
+          ],
+          "right": "675. Last year: 2,550 ÷ 1.36 = 1,875. 2,550 − 1,875 = 675."
+        }
+      ]
+    }
+  ]
+}

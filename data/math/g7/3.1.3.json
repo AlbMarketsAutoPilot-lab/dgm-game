@@ -1,0 +1,217 @@
+{
+  "id": "g7-3.1.3",
+  "number": "3.1.3",
+  "name": "Solve percent problems using strip models",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "See the change in boxes",
+      "text": "All boxes of a model have the same size. The row you compare with is 100%: divide 100% by its number of boxes to know one box. For a change, count how many boxes there are more or fewer, and multiply. The words tell which row is 100%: the one after “than”, or the one where the change starts. So the way up and the way back have different percents. If you know an amount, find out how many boxes it stands for and divide to get one box."
+    },
+    {
+      "heading": "Example",
+      "text": "Before: 9 boxes. Now: 12 boxes. One box is 1/9 of 100%, and 3 boxes more are 3/9, or **33 1/3% more**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "By what percent did the number fall?",
+          "answer": "40%",
+          "wrong": [
+            {
+              "option": "20%",
+              "text": "One box is 20% of the number before, not 10%. Before, there are 5 boxes, and one box is 100% ÷ 5 = 20%. The change is 2 boxes: 2 × 20% = 40%."
+            },
+            {
+              "option": "39%",
+              "text": "That is 1% too little. Before, there are 5 boxes, and one box is 100% ÷ 5 = 20%. The change is 2 boxes: 2 × 20% = 40%."
+            },
+            {
+              "option": "60%",
+              "text": "That is one box too many. Before, there are 5 boxes, and one box is 100% ÷ 5 = 20%. The change is 2 boxes: 2 × 20% = 40%."
+            }
+          ],
+          "right": "40%. Before, there are 5 boxes, and one box is 100% ÷ 5 = 20%. The change is 2 boxes: 2 × 20% = 40%.",
+          "pic": {
+            "kind": "tdia",
+            "rows": [
+              [
+                "Before",
+                5
+              ],
+              [
+                "Now",
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "You pay the white part, $37.50. How much is blue?",
+          "answer": "$25",
+          "wrong": [
+            {
+              "option": "$12.50",
+              "text": "That is one part too few. The 3 white parts are $37.50, so one part is $37.50 ÷ 3 = $12.50. Blue: 2 × $12.50 = $25."
+            },
+            {
+              "option": "$15",
+              "text": "$37.50 is the white part, not the whole strip. The 3 white parts are $37.50, so one part is $37.50 ÷ 3 = $12.50. Blue: 2 × $12.50 = $25."
+            },
+            {
+              "option": "$37.50",
+              "text": "That is one part too many. The 3 white parts are $37.50, so one part is $37.50 ÷ 3 = $12.50. Blue: 2 × $12.50 = $25."
+            }
+          ],
+          "right": "$25. The 3 white parts are $37.50, so one part is $37.50 ÷ 3 = $12.50. Blue: 2 × $12.50 = $25.",
+          "pic": {
+            "kind": "pstrip",
+            "n": 5,
+            "k": 2,
+            "pct": "40%"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "There are 92 more now. How many were there before?",
+          "answer": "92",
+          "wrong": [
+            {
+              "option": "46",
+              "text": "That is only one box. The rows differ by 2 boxes, so one box is 92 ÷ 2 = 46. 2 × 46 = 92."
+            },
+            {
+              "option": "82",
+              "text": "That is 10 too little. The rows differ by 2 boxes, so one box is 92 ÷ 2 = 46. 2 × 46 = 92."
+            },
+            {
+              "option": "138",
+              "text": "That is one box too many. The rows differ by 2 boxes, so one box is 92 ÷ 2 = 46. 2 × 46 = 92."
+            }
+          ],
+          "right": "92. The rows differ by 2 boxes, so one box is 92 ÷ 2 = 46. 2 × 46 = 92.",
+          "pic": {
+            "kind": "tdia",
+            "rows": [
+              [
+                "Before",
+                2
+              ],
+              [
+                "Now",
+                4
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What percent less does Tao have than Mei?",
+          "answer": "50%",
+          "wrong": [
+            {
+              "option": "25%",
+              "text": "That is for Kai, not for Tao. Mei's 4 boxes are 100%, so one box is 25%. The difference is 2 boxes: 2 × 25% = 50%."
+            },
+            {
+              "option": "75%",
+              "text": "That is one box too many. Mei's 4 boxes are 100%, so one box is 25%. The difference is 2 boxes: 2 × 25% = 50%."
+            },
+            {
+              "option": "100%",
+              "text": "Compare with Mei: Mei's 4 boxes are 100%. Mei's 4 boxes are 100%, so one box is 25%. The difference is 2 boxes: 2 × 25% = 50%."
+            }
+          ],
+          "right": "50%. Mei's 4 boxes are 100%, so one box is 25%. The difference is 2 boxes: 2 × 25% = 50%.",
+          "pic": {
+            "kind": "tdia",
+            "rows": [
+              [
+                "Mei",
+                4
+              ],
+              [
+                "Kai",
+                3
+              ],
+              [
+                "Tao",
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "96 is 80% of the blue part. How much is the strip?",
+          "answer": "320",
+          "wrong": [
+            {
+              "option": "256",
+              "text": "96 is only 80% of the blue part, not all of it. The blue part is 96 ÷ 0.8 = 120. One part is 120 ÷ 3 = 40, and the strip is 8 × 40 = 320."
+            },
+            {
+              "option": "200",
+              "text": "That is only the white part. The blue part is 96 ÷ 0.8 = 120. One part is 120 ÷ 3 = 40, and the strip is 8 × 40 = 320."
+            },
+            {
+              "option": "120",
+              "text": "That is only the blue part. The blue part is 96 ÷ 0.8 = 120. One part is 120 ÷ 3 = 40, and the strip is 8 × 40 = 320."
+            }
+          ],
+          "right": "320. The blue part is 96 ÷ 0.8 = 120. One part is 120 ÷ 3 = 40, and the strip is 8 × 40 = 320.",
+          "pic": {
+            "kind": "pstrip",
+            "n": 8,
+            "k": 3,
+            "pct": "37.5%"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "To get back, by what percent must the number fall?",
+          "answer": "25%",
+          "wrong": [
+            {
+              "option": "75%",
+              "text": "That is the whole old number, not the change. It starts from now, so 8 boxes are 100% and one box is 12.5%. It needs 2 fewer: 2 × 12.5% = 25%."
+            },
+            {
+              "option": "37.5%",
+              "text": "That is one box too many. It starts from now, so 8 boxes are 100% and one box is 12.5%. It needs 2 fewer: 2 × 12.5% = 25%."
+            },
+            {
+              "option": "26%",
+              "text": "That is 1% too much. It starts from now, so 8 boxes are 100% and one box is 12.5%. It needs 2 fewer: 2 × 12.5% = 25%."
+            }
+          ],
+          "right": "25%. It starts from now, so 8 boxes are 100% and one box is 12.5%. It needs 2 fewer: 2 × 12.5% = 25%.",
+          "pic": {
+            "kind": "tdia",
+            "rows": [
+              [
+                "Before",
+                6
+              ],
+              [
+                "Now",
+                8
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
