@@ -1899,8 +1899,12 @@
   equations again. **Metric and US:** the 12 chapters with a unit have both. **Pictures:** `circ`, `parts`, `rays` and `slice` in the new
   `src/render/art-round.ts`; seen at 390x844, 360x640 and 844x390. Repaired on the way: right angles that were not marked, letters
   and lengths inside a circle too close together, rounded sums written as exact.
-- **Next:** Grade 7 Topic 9 in a new session (medium effort) if the owner's list has one, or the end of the grade; the card
-  `docs/prompts/MathMode_M9_G7.md` holds both, and ends with the prompts to paste.
+- **Grade 7 end-of-grade checks (owner, 23 Dec 2026: Topic 8 was the last one):** Grade 7 is complete (Topics 1-8, 154 chapters).
+  Unit tests on every chapter of every grade passed, rules log empty. They ran in 37 parts, 4 at a time, in 49 minutes:
+  `MATH_ALL=1` for Kindergarten to Grade 4, Grades 5, 6 and 7 by Topic; Grade 7 Topic 8 by its own long check and the other files by
+  the full suite just before. Browser checks: 35 of 35 passed, with no change. Merged to main at the owner's request.
+- **Next:** Grade 8 Topic 1, in a new session (high effort), from its card `docs/prompts/MathMode_M9_G8.md`, which ends with the
+  prompts to paste.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),
