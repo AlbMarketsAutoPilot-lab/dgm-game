@@ -1,0 +1,149 @@
+{
+  "id": "g6-6.2.2",
+  "number": "6.2.2",
+  "name": "Convert between percents, fractions, and decimals: word problems",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Choose one form",
+      "text": "In stories, parts can be given as fractions, decimals, percents or ratios. Write them all in one form before you compare, add or subtract; percents often work best. All parts together are 100%. A ratio compares two parts, so add its numbers to get the whole. If a percent is taken from a part, and not from all, multiply the two: a part of a part is smaller than both. At the end, look which form the question wants: percent, decimal or fraction."
+    },
+    {
+      "heading": "Example",
+      "text": "1/1,000 of the lamps are broken. That is 0.001 or 0.1% of all lamps."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "11 of the 25 seats on a bus are taken. What percent is that?",
+          "answer": "44%",
+          "wrong": [
+            {
+              "option": "14%",
+              "text": "That is the number of the others. 11 ÷ 25 = 0.44, and that is 44%."
+            },
+            {
+              "option": "56%",
+              "text": "That is the other part. 11 ÷ 25 = 0.44, and that is 44%."
+            },
+            {
+              "option": "48%",
+              "text": "That is one too many. 11 ÷ 25 = 0.44, and that is 44%."
+            }
+          ],
+          "right": "44%. 11 ÷ 25 = 0.44, and that is 44%."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A phone battery is at 86%. What fraction of the battery is used up?",
+          "answer": "7/50",
+          "wrong": [
+            {
+              "option": "43/50",
+              "text": "That is the 86%, not the rest. The rest is 100% − 86% = 14%, and 14/100 = 7/50. The two numbers were divided by 2."
+            },
+            {
+              "option": "9/50",
+              "text": "Subtract from 100% again. The rest is 100% − 86% = 14%, and 14/100 = 7/50. The two numbers were divided by 2."
+            },
+            {
+              "option": "7/25",
+              "text": "Divide both numbers by the same number. The rest is 100% − 86% = 14%, and 14/100 = 7/50. The two numbers were divided by 2."
+            }
+          ],
+          "right": "7/50. The rest is 100% − 86% = 14%, and 14/100 = 7/50. The two numbers were divided by 2."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Part of all games won: Bears 19/40, Sharks 0.57, Lions 14/25, Wolves 53.2%. Which team is the weakest one?",
+          "answer": "Bears",
+          "wrong": [
+            {
+              "option": "Wolves",
+              "text": "The Wolves won 53.2%. Write all four as percents: 47.5%, 57%, 56%, 53.2%. The smallest is 47.5%."
+            },
+            {
+              "option": "Sharks",
+              "text": "The Sharks won 57%. Write all four as percents: 47.5%, 57%, 56%, 53.2%. The smallest is 47.5%."
+            },
+            {
+              "option": "Lions",
+              "text": "The Lions won 56%. Write all four as percents: 47.5%, 57%, 56%, 53.2%. The smallest is 47.5%."
+            }
+          ],
+          "right": "Bears. Write all four as percents: 47.5%, 57%, 56%, 53.2%. The smallest is 47.5%."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "In a choir, the ratio of girls to boys is 5:11. What percent of the singers are girls?",
+          "answer": "31.25%",
+          "wrong": [
+            {
+              "option": "25%",
+              "text": "That is one part too few. There are 5 + 11 = 16 parts in all, and 5 ÷ 16 = 0.3125. That is 31.25%."
+            },
+            {
+              "option": "5%",
+              "text": "That is 5 out of 100, not out of 16. There are 5 + 11 = 16 parts in all, and 5 ÷ 16 = 0.3125. That is 31.25%."
+            },
+            {
+              "option": "30.25%",
+              "text": "That is 1% too little. There are 5 + 11 = 16 parts in all, and 5 ÷ 16 = 0.3125. That is 31.25%."
+            }
+          ],
+          "right": "31.25%. There are 5 + 11 = 16 parts in all, and 5 ÷ 16 = 0.3125. That is 31.25%."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "3/8 of the students at a school play a sport. 40% of these play soccer. What percent of all students play soccer?",
+          "answer": "15%",
+          "wrong": [
+            {
+              "option": "7.5%",
+              "text": "That is only half as much. Take 40% of 3/8. 3/8 = 0.375, and 0.4 × 0.375 = 0.15. That is 15%."
+            },
+            {
+              "option": "40%",
+              "text": "40% is a part of the first group only, not of all. Take 40% of 3/8. 3/8 = 0.375, and 0.4 × 0.375 = 0.15. That is 15%."
+            },
+            {
+              "option": "22.5%",
+              "text": "That is the rest of the first group. Take 40% of 3/8. 3/8 = 0.375, and 0.4 × 0.375 = 0.15. That is 15%."
+            }
+          ],
+          "right": "15%. Take 40% of 3/8. 3/8 = 0.375, and 0.4 × 0.375 = 0.15. That is 15%."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A salad is 7/20 lettuce, 0.25 tomato, 18% carrot, and the rest is cheese. What fraction of the salad is cheese?",
+          "answer": "11/50",
+          "wrong": [
+            {
+              "option": "39/50",
+              "text": "That is the first three parts together. 7/20 = 35% and 0.25 = 25%. 100% − 35% − 25% − 18% = 22%, and that is 11/50."
+            },
+            {
+              "option": "47/100",
+              "text": "The 0.25 must be subtracted too. 7/20 = 35% and 0.25 = 25%. 100% − 35% − 25% − 18% = 22%, and that is 11/50."
+            },
+            {
+              "option": "8/25",
+              "text": "Check the tens. 7/20 = 35% and 0.25 = 25%. 100% − 35% − 25% − 18% = 22%, and that is 11/50."
+            }
+          ],
+          "right": "11/50. 7/20 = 35% and 0.25 = 25%. 100% − 35% − 25% − 18% = 22%, and that is 11/50."
+        }
+      ]
+    }
+  ]
+}

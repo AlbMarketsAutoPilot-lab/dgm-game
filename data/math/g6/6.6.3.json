@@ -1,0 +1,149 @@
+{
+  "id": "g6-6.6.3",
+  "number": "6.6.3",
+  "name": "Sale prices: find the original price",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Before the sale",
+      "text": "You know the sale price and look for the original price. The original price is 100%. If a thing is 30% off, the sale price is only 70% of it. So divide the sale price by 0.7. Do not add 30% of the sale price: the discount was taken from a greater number. If you know how much was saved, this is the percent of the discount itself. With two discounts, go backward: undo the last one first. You can always check: take the percent off your result."
+    },
+    {
+      "heading": "Example",
+      "text": "A car is 1% off and costs $9,900. That is 99% of the price, so it was $10,000."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A tent is 40% off and costs $108 now. What was the original price?",
+          "answer": "$180",
+          "wrong": [
+            {
+              "option": "$185",
+              "text": "Check it: take the percent off your result. The sale price is 100% − 40% = 60% of the original price. $108 ÷ 0.6 = $180."
+            },
+            {
+              "option": "$190",
+              "text": "Check it: take the percent off your result. The sale price is 100% − 40% = 60% of the original price. $108 ÷ 0.6 = $180."
+            },
+            {
+              "option": "$270",
+              "text": "$108 is 60% of the price, not 40%. The sale price is 100% − 40% = 60% of the original price. $108 ÷ 0.6 = $180."
+            }
+          ],
+          "right": "$180. The sale price is 100% − 40% = 60% of the original price. $108 ÷ 0.6 = $180."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A discount of 20% on a headset is $48. How much did the headset cost before?",
+          "answer": "$240",
+          "wrong": [
+            {
+              "option": "$9.60",
+              "text": "That is 20% of $48. $48 is 20% of the original price. $48 ÷ 0.2 = $240."
+            },
+            {
+              "option": "$288",
+              "text": "The discount is already in the original price. $48 is 20% of the original price. $48 ÷ 0.2 = $240."
+            },
+            {
+              "option": "$245",
+              "text": "Check it: take the percent of your result. $48 is 20% of the original price. $48 ÷ 0.2 = $240."
+            }
+          ],
+          "right": "$240. $48 is 20% of the original price. $48 ÷ 0.2 = $240."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Sam pays $31.85 for a rug that is 65% off. What was the regular price?",
+          "answer": "$91",
+          "wrong": [
+            {
+              "option": "$49",
+              "text": "$31.85 is 35% of the price, not 65%. The sale price is 100% − 65% = 35% of the original price. $31.85 ÷ 0.35 = $91."
+            },
+            {
+              "option": "$86",
+              "text": "Check it: take the percent off your result. The sale price is 100% − 65% = 35% of the original price. $31.85 ÷ 0.35 = $91."
+            },
+            {
+              "option": "$59.15",
+              "text": "That is only the discount. The sale price is 100% − 65% = 35% of the original price. $31.85 ÷ 0.35 = $91."
+            }
+          ],
+          "right": "$91. The sale price is 100% − 65% = 35% of the original price. $31.85 ÷ 0.35 = $91."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A rug is 10% off. With a coupon, Kai gets $10 more off the sale price and pays $98. How much was it before the sale?",
+          "answer": "$120",
+          "wrong": [
+            {
+              "option": "$97.20",
+              "text": "The original price is higher than the sale price. Before the coupon the price was $98 + $10 = $108. The sale price is 100% − 10% = 90% of the original price. $108 ÷ 0.9 = $120."
+            },
+            {
+              "option": "$12",
+              "text": "That is only the discount. Before the coupon the price was $98 + $10 = $108. The sale price is 100% − 10% = 90% of the original price. $108 ÷ 0.9 = $120."
+            },
+            {
+              "option": "$130",
+              "text": "Check it: take the percent off your result. Before the coupon the price was $98 + $10 = $108. The sale price is 100% − 10% = 90% of the original price. $108 ÷ 0.9 = $120."
+            }
+          ],
+          "right": "$120. Before the coupon the price was $98 + $10 = $108. The sale price is 100% − 10% = 90% of the original price. $108 ÷ 0.9 = $120."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A bike lock was 20% off. Then the store took another 5% off the sale price. The price is $95 now. How much was it at the very beginning?",
+          "answer": "$125",
+          "wrong": [
+            {
+              "option": "$118.75",
+              "text": "Undo the 5% too. Go backward. $95 is 95% of the sale price: $95 ÷ 0.95 = $100. $100 is 80% of the original price: $100 ÷ 0.8 = $125."
+            },
+            {
+              "option": "$120",
+              "text": "Check it: take off both percents again. Go backward. $95 is 95% of the sale price: $95 ÷ 0.95 = $100. $100 is 80% of the original price: $100 ÷ 0.8 = $125."
+            },
+            {
+              "option": "$130",
+              "text": "Check it: take off both percents again. Go backward. $95 is 95% of the sale price: $95 ÷ 0.95 = $100. $100 is 80% of the original price: $100 ÷ 0.8 = $125."
+            }
+          ],
+          "right": "$125. Go backward. $95 is 95% of the sale price: $95 ÷ 0.95 = $100. $100 is 80% of the original price: $100 ÷ 0.8 = $125."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A headset costs $84 after 20% off. Sam adds 20% of $84 to find the original price. How much too low is this result?",
+          "answer": "$4.20",
+          "wrong": [
+            {
+              "option": "$21",
+              "text": "That is the whole discount. The original price is $84 ÷ 0.8 = $105. Sam gets $84 + $16.80 = $100.80, and $105 − $100.80 = $4.20."
+            },
+            {
+              "option": "$16.80",
+              "text": "That is what Sam adds. The original price is $84 ÷ 0.8 = $105. Sam gets $84 + $16.80 = $100.80, and $105 − $100.80 = $4.20."
+            },
+            {
+              "option": "$5.20",
+              "text": "Check the original price again. The original price is $84 ÷ 0.8 = $105. Sam gets $84 + $16.80 = $100.80, and $105 − $100.80 = $4.20."
+            }
+          ],
+          "right": "$4.20. The original price is $84 ÷ 0.8 = $105. Sam gets $84 + $16.80 = $100.80, and $105 − $100.80 = $4.20."
+        }
+      ]
+    }
+  ]
+}

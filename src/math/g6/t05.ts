@@ -16,25 +16,25 @@ import { dec, M, Q6 as q6, tq } from "./expr";
 
 // ---- texts: amounts stay beside their units ----
 const UNITS_RE = /(\d) (?=(?:(?:kilo|centi|milli)?(?:meter|gram|liter)|mile|yard|inch|feet|foot|pound|ounce|fluid|ton|gallon|quart|pint|cup|hour|minute|second|day|week|h\b|min\b)s?)/g;
-const nbu = (t: string) => t.replace(/(^|[^\d.,/:$][ \u00a0]|\()1([ \u00a0])(meters|kilometers|liters|kilograms|feet|yards|pounds|gallons)\b/g, (_, p: string, g: string, x: string) => `${p}1${g}${x === "feet" ? "foot" : x.slice(0, -1)}`).replace(/\d+\.\d{6,}/g, (x) => String(Math.round(Number(x) * 1000) / 1000)).replace(UNITS_RE, `$1${NB}`).replace(/(\d) (\d+\/\d+)/g, `$1${NB}$2`);
-const Q6 = (...f: Gen[]) => { const g = q6(...f); return (rnd: Rnd): Question[] => g(rnd).map((q) => ({ ...q, question: nbu(q.question), answer: nbu(q.answer), right: nbu(q.right), wrong: q.wrong.map((w) => ({ ...w, option: nbu(w.option), text: nbu(w.text) })), ...(q.optionPics ? { optionPics: Object.fromEntries(Object.entries(q.optionPics).map(([k, p]) => [nbu(k), p])) } : {}) })); };
-const half = (r: Rnd) => r() < 0.5, cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+export const nbu = (t: string) => t.replace(/(^|[^\d.,/:$][ \u00a0]|\()1([ \u00a0])(meters|kilometers|liters|kilograms|feet|yards|pounds|gallons)\b/g, (_, p: string, g: string, x: string) => `${p}1${g}${x === "feet" ? "foot" : x.slice(0, -1)}`).replace(/\d+\.\d{6,}/g, (x) => String(Math.round(Number(x) * 1000) / 1000)).replace(UNITS_RE, `$1${NB}`).replace(/(\d) (\d+\/\d+)/g, `$1${NB}$2`);
+export const Q6 = (...f: Gen[]) => { const g = q6(...f); return (rnd: Rnd): Question[] => g(rnd).map((q) => ({ ...q, question: nbu(q.question), answer: nbu(q.answer), right: nbu(q.right), wrong: q.wrong.map((w) => ({ ...w, option: nbu(w.option), text: nbu(w.text) })), ...(q.optionPics ? { optionPics: Object.fromEntries(Object.entries(q.optionPics).map(([k, p]) => [nbu(k), p])) } : {}) })); };
+export const half = (r: Rnd) => r() < 0.5, cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 // ---- numbers as answers ----
 /** a decimal of at most 3 places: 2.5, 1,200 */
-const F = (v: number) => dec([Math.round(v * 1000), 1000])!;
+export const F = (v: number) => dec([Math.round(v * 1000), 1000])!;
 /** dollars: $7, $7.50 */
-const $ = (v: number) => { const c = Math.round(v * 100); return `$${cm(Math.floor(c / 100))}${c % 100 ? `.${String(c % 100).padStart(2, "0")}` : ""}`; };
+export const $ = (v: number) => { const c = Math.round(v * 100); return `$${cm(Math.floor(c / 100))}${c % 100 ? `.${String(c % 100).padStart(2, "0")}` : ""}`; };
 /** a number as a fraction with a small denominator */
 const rat = (v: number): R => { for (let n = 1; n <= 48; n++) if (Math.abs(v * n - Math.round(v * n)) < 1e-7) return red([Math.round(v * n), n]); return [Math.round(v * 1000), 1000]; };
 const FR = (v: number) => S(rat(v));
-const isInt = (v: number) => Math.abs(v - Math.round(v)) < 1e-7;
-type NC = [number, string];
-/** a number as the answer: likely mistakes first, in any order, then near numbers. `m` dollars, `f` fractions, `d` decimals beside a whole answer */
-function nu(r: Rnd, l: Level, q: string, v: number, cands: NC[], why: string, o: { m?: true; f?: boolean; d?: true; ex?: Partial<Question> } = {}): Question {
-  const sh = o.m ? $ : o.f ? FR : F, K = o.m ? 100 : 1000, whole = isInt(v);
+export const isInt = (v: number) => Math.abs(v - Math.round(v)) < 1e-7;
+export type NC = [number, string];
+/** a number as the answer: likely mistakes first, in any order, then near numbers. `m` dollars, `p` percents, `f` fractions, `d` decimals beside a whole answer */
+export function nu(r: Rnd, l: Level, q: string, v: number, cands: NC[], why: string, o: { m?: true; f?: boolean; d?: true; p?: true; ex?: Partial<Question> } = {}): Question {
+  const sh = o.p ? (x: number) => `${F(x)}%` : o.m ? $ : o.f ? FR : F, K = o.m ? 100 : 1000, whole = isInt(v);
   const ok = (x: number) => Number.isFinite(x) && x > 0 && x < v * 1100 && (o.f ? rat(x)[1] <= 16 : isInt(x * K)) && (!whole || o.d || o.m || isInt(x));
-  const p = (sh(v).split(".")[1] ?? "").length, st = o.f ? (whole ? 1 : 1 / rat(v)[1]) : o.m ? (whole ? 1 : v > 5 ? 0.5 : 0.1) : whole ? (v >= 60 ? 10 : 1) : 10 ** -p;
+  const p = (sh(v).split(".")[1] ?? "").length, st = o.f ? (whole ? 1 : 1 / rat(v)[1]) : o.m ? (whole ? 1 : v > 5 ? 0.5 : 0.1) : o.p && !whole ? 1 : whole ? (v >= 60 ? 10 : 1) : 10 ** -p;
   const near = [1, -1, 2, -2, 3].map((k): NC => [v + k * st, `That is ${sh(Math.abs(k) * st)} too ${k > 0 ? "much" : "little"}.`]), seen = new Set([sh(v)]), take = (c: NC[]) => c.filter(([x]) => ok(x) && !seen.has(sh(x)) && !!seen.add(sh(x)));
   // the right number stands in each of the 4 places about as often: `low` of the 3 mistakes are smaller, if there are enough on both sides
   const real = take(shuffled(r, cands)), more = take(near), low = pick(r, [0, 1, 2, 3, 3]), side = (c: NC[], b: boolean) => c.filter(([x]) => x < v === b);
@@ -44,11 +44,11 @@ function nu(r: Rnd, l: Level, q: string, v: number, cands: NC[], why: string, o:
 }
 
 // ---- ratios ----
-type V2 = number[];
+export type V2 = number[];
 /** a ratio written "3:5" or "3 to 5" */
 const rs = (a: V2, to = false) => a.map(F).join(to ? " to " : ":");
 const prop = (a: V2, b: V2) => a.length === b.length && a.every((x, i) => Math.abs(x * b[0] - b[i] * a[0]) < 1e-7);
-const simp = ([a, b]: V2): V2 => { const g = gcd(a, b); return [a / g, b / g]; };
+export const simp = ([a, b]: V2): V2 => { const g = gcd(a, b); return [a / g, b / g]; };
 /** a ratio as the answer; no mistake has its value */
 const rq = (r: Rnd, l: Level, q: string, a: V2, cands: [V2, string][], why: string, to: boolean, ex: Partial<Question> = {}) => {
   const bump = (i: number, k: number): [V2, string] => [a.map((x, j) => (i === j ? x + k : x)), `The ${["first", "second", "third"][i]} number is ${Math.abs(k)} too ${k > 0 ? "great" : "small"}.`], out: [V2, string][] = [];
@@ -56,7 +56,7 @@ const rq = (r: Rnd, l: Level, q: string, a: V2, cands: [V2, string][], why: stri
   return tq(l, q, rs(a, to), out.map(([x, t]): TCand => [rs(x, to), t]), why, ex);
 };
 /** two different numbers from lo to hi without a common factor */
-const co = (r: Rnd, lo: number, hi: number): V2 => re(() => { const a = int(r, lo, hi), b = int(r, lo, hi); return a !== b && gcd(a, b) === 1 ? [a, b] : undefined; });
+export const co = (r: Rnd, lo: number, hi: number): V2 => re(() => { const a = int(r, lo, hi), b = int(r, lo, hi); return a !== b && gcd(a, b) === 1 ? [a, b] : undefined; });
 const up2 = (r: Rnd, lo: number, hi: number): V2 => co(r, lo, hi).sort((a, b) => a - b);
 /** two multipliers, neither a multiple of the other */
 const mm = (r: Rnd, lo: number, hi: number): V2 => re(() => { const a = int(r, lo, hi), b = int(r, lo, hi); return a % b && b % a ? [a, b] : undefined; });
@@ -103,8 +103,8 @@ const wrF: Gen = (r, l) => {
 };
 
 // ======================= 5.1.2: tape diagrams =======================
-const TWO: [string, string, string][] = [["Adults", "Kids", "people"], ["Cars", "Vans", "vehicles"], ["Oaks", "Pines", "trees"], ["Goats", "Sheep", "animals"], ["Wins", "Losses", "games"], ["Drums", "Flutes", "instruments"], ["Roses", "Tulips", "flowers"]];
-const low = (s: string) => s.toLowerCase();
+export const TWO: [string, string, string][] = [["Adults", "Kids", "people"], ["Cars", "Vans", "vehicles"], ["Oaks", "Pines", "trees"], ["Goats", "Sheep", "animals"], ["Wins", "Losses", "games"], ["Drums", "Flutes", "instruments"], ["Roses", "Tulips", "flowers"]];
+export const low = (s: string) => s.toLowerCase();
 const td = (rows: [string, number][], more: { vals?: (number | "?" | null)[]; all?: number } = {}): Partial<Question> => ({ pic: { kind: "tdia", rows, ...more } });
 const tdA: Gen = (r, l) => {
   const [x, y] = pick(r, TWO), [a, b] = co(r, 2, 8), e = int(r, 12, 36), sw = half(r), [k, n, kn, ak] = sw ? [b, a, y, x] : [a, b, x, y];
@@ -123,7 +123,7 @@ const tdD: Gen = (r, l) => {
   const [s, w, p] = pick(r, MIX3), n = re(() => { const n = [int(r, 1, 6), int(r, 1, 7), int(r, 2, 8)]; return new Set(n).size === 3 && gcd(gcd(n[0], n[1]), n[2]) === 1 ? n : undefined; }), k = n[0] + n[1] + n[2], e = int(r, 4, 14), i = int(r, 0, 2), [j, h] = [0, 1, 2].filter((x) => x !== i), c = w.split(" ")[0], T = k * e;
   return nu(r, l, `${s} ${p[0]}, ${p[1]}, and ${p[2]} in the ratio ${rs(n)}. ${form(r, `How many ${c} of ${p[i]} are in ${T} ${w}?`, `How many ${c} of ${p[i]} do you need for ${T} ${w}?`)}`, n[i] * e, [[n[j] * e, `That is the ${p[j]}.`], [n[h] * e, `That is the ${p[h]}.`], [e, "That is only one part."], [T / 3, "The three parts are not equal."], [T - n[i] * e, `That is everything without the ${p[i]}.`]], `There are ${n[0]} + ${n[1]} + ${n[2]} = ${k} parts, and one part is ${T} ${D} ${k} = ${e}. Then ${n[i]} ${X} ${e} = ${n[i] * e}.`);
 };
-const three = (r: Rnd): [string, string, string] => { const [a, b] = two(r); return [a, b, re(() => { const c = who(r); return c === a || c === b ? undefined : c; })]; };
+export const three = (r: Rnd): [string, string, string] => { const [a, b] = two(r); return [a, b, re(() => { const c = who(r); return c === a || c === b ? undefined : c; })]; };
 const tdE1: Gen = (r, l) => {
   const [p, q] = two(r), { a, b } = re(() => { const [a, b] = up2(r, 2, 11); return b - a > 1 ? { a, b } : undefined; }), e = int(r, 6, 25), k = b - a, d = k * e, T = (a + b) * e;
   return nu(r, l, `${p} and ${q} share a prize in the ratio ${rs([a, b])}. ${q} gets ${$(d)} more than ${p}. ${form(r, "How much is the whole prize?", "How much money is the prize in all?")}`, T, [[(a + b) * d, `${$(d)} is ${k} parts, not 1 part.`], [b * e, `That is only the money of ${q}.`], [a * e, `That is only the money of ${p}.`], [T + d, `The ${$(d)} are already in the share of ${q}.`], [T - d, `The share of ${q} has ${b} parts.`]], `${q} has ${b} ${M} ${a} = ${k} more parts, so one part is ${$(d)} ${D} ${k} = ${$(e)}. All ${a + b} parts: ${a + b} ${X} ${$(e)} = ${$(T)}.`, { m: true });

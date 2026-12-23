@@ -1,0 +1,203 @@
+{
+  "id": "g6-6.6.2",
+  "number": "6.6.2",
+  "name": "Solve percent problems using strip models",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Draw the strip",
+      "text": "A strip shows a percent problem at one look. Percents stand above, amounts below. 100% is at the end, with the whole amount. First count the equal parts. Then ask which parts the number of the story stands for: the blue ones, the white ones, or all. Divide to find one part, and multiply for what you need. If this year is more than last year, use two rows of boxes: last year is 100%, and the longer row is more than 100%."
+    },
+    {
+      "heading": "Example",
+      "text": "The strip has 5 parts, and 1 part is 3,000. The whole is 15,000."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "177 of 236 seats are taken. What percent is that?",
+          "answer": "75%",
+          "wrong": [
+            {
+              "option": "15%",
+              "text": "One part is 25%, not 5%. One of the 4 parts is 100% ÷ 4 = 25%, and 3 × 25% = 75%."
+            },
+            {
+              "option": "25%",
+              "text": "That is the white part. One of the 4 parts is 100% ÷ 4 = 25%, and 3 × 25% = 75%."
+            },
+            {
+              "option": "3%",
+              "text": "That is the number of blue parts. One of the 4 parts is 100% ÷ 4 = 25%, and 3 × 25% = 75%."
+            }
+          ],
+          "right": "75%. One of the 4 parts is 100% ÷ 4 = 25%, and 3 × 25% = 75%.",
+          "pic": {
+            "kind": "pstrip",
+            "n": 4,
+            "k": 3,
+            "pct": "?",
+            "part": 177,
+            "whole": 236
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "192 songs are saved. How many songs are there in all?",
+          "answer": "256",
+          "wrong": [
+            {
+              "option": "64",
+              "text": "That is only the white part. 3 blue parts are 192, so one part is 192 ÷ 3 = 64. The whole strip is 4 × 64 = 256."
+            },
+            {
+              "option": "192",
+              "text": "That is one part too few. 3 blue parts are 192, so one part is 192 ÷ 3 = 64. The whole strip is 4 × 64 = 256."
+            },
+            {
+              "option": "246",
+              "text": "That is 10 too little. 3 blue parts are 192, so one part is 192 ÷ 3 = 64. The whole strip is 4 × 64 = 256."
+            }
+          ],
+          "right": "256. 3 blue parts are 192, so one part is 192 ÷ 3 = 64. The whole strip is 4 × 64 = 256.",
+          "pic": {
+            "kind": "pstrip",
+            "n": 4,
+            "k": 3,
+            "pct": "75%",
+            "part": 192,
+            "whole": "?"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Blue is used. 50 stickers are left. How many were there?",
+          "answer": "75",
+          "wrong": [
+            {
+              "option": "50",
+              "text": "That is one part too few. The 2 white parts are 50, so one part is 50 ÷ 2 = 25. The whole strip is 3 × 25 = 75."
+            },
+            {
+              "option": "150",
+              "text": "50 is 2 parts, not only one. The 2 white parts are 50, so one part is 50 ÷ 2 = 25. The whole strip is 3 × 25 = 75."
+            },
+            {
+              "option": "125",
+              "text": "The white part is already in the whole strip. The 2 white parts are 50, so one part is 50 ÷ 2 = 25. The whole strip is 3 × 25 = 75."
+            }
+          ],
+          "right": "75. The 2 white parts are 50, so one part is 50 ÷ 2 = 25. The whole strip is 3 × 25 = 75.",
+          "pic": {
+            "kind": "pstrip",
+            "n": 3,
+            "k": 1,
+            "pct": "33 1/3%"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "240 is 160% of last year's number. What was that?",
+          "answer": "150",
+          "wrong": [
+            {
+              "option": "120",
+              "text": "Last year has 5 boxes. This year has 8 boxes, so one box is 240 ÷ 8 = 30. Last year: 5 × 30 = 150."
+            },
+            {
+              "option": "30",
+              "text": "That is only one box. This year has 8 boxes, so one box is 240 ÷ 8 = 30. Last year: 5 × 30 = 150."
+            },
+            {
+              "option": "90",
+              "text": "That is only what came on top. This year has 8 boxes, so one box is 240 ÷ 8 = 30. Last year: 5 × 30 = 150."
+            }
+          ],
+          "right": "150. This year has 8 boxes, so one box is 240 ÷ 8 = 30. Last year: 5 × 30 = 150.",
+          "pic": {
+            "kind": "tdia",
+            "rows": [
+              [
+                "Last year",
+                5
+              ],
+              [
+                "This year",
+                8
+              ]
+            ],
+            "vals": [
+              "?",
+              240
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Blue is also 25% of a new strip. How much is it all?",
+          "answer": "592",
+          "wrong": [
+            {
+              "option": "148",
+              "text": "That is only the blue part. One part is 185 ÷ 5 = 37, so blue is 4 × 37 = 148. The new strip: 4 × 148 = 592."
+            },
+            {
+              "option": "444",
+              "text": "That is only the rest of the new strip. One part is 185 ÷ 5 = 37, so blue is 4 × 37 = 148. The new strip: 4 × 148 = 592."
+            },
+            {
+              "option": "185",
+              "text": "That is this strip, not the new one. One part is 185 ÷ 5 = 37, so blue is 4 × 37 = 148. The new strip: 4 × 148 = 592."
+            }
+          ],
+          "right": "592. One part is 185 ÷ 5 = 37, so blue is 4 × 37 = 148. The new strip: 4 × 148 = 592.",
+          "pic": {
+            "kind": "pstrip",
+            "n": 5,
+            "k": 4,
+            "pct": "80%",
+            "whole": 185
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei has $12 for a trip. How much more makes 60%?",
+          "answer": "$24",
+          "wrong": [
+            {
+              "option": "$48",
+              "text": "That is what is missing to 100%. One part is $12. 60% has 3 parts, and 3 − 1 = 2. 2 × $12 = $24."
+            },
+            {
+              "option": "$36",
+              "text": "That is 60% of the price, but a part is there already. One part is $12. 60% has 3 parts, and 3 − 1 = 2. 2 × $12 = $24."
+            },
+            {
+              "option": "$40",
+              "text": "That is a number of percents, not of dollars. One part is $12. 60% has 3 parts, and 3 − 1 = 2. 2 × $12 = $24."
+            }
+          ],
+          "right": "$24. One part is $12. 60% has 3 parts, and 3 − 1 = 2. 2 × $12 = $24.",
+          "pic": {
+            "kind": "pstrip",
+            "n": 5,
+            "k": 1,
+            "pct": "20%",
+            "part": 12,
+            "whole": "?"
+          }
+        }
+      ]
+    }
+  ]
+}

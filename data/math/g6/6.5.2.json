@@ -1,0 +1,149 @@
+{
+  "id": "g6-6.5.2",
+  "number": "6.5.2",
+  "name": "Find what percent one number is of another",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Part over whole",
+      "text": "The number after the word of is the whole, or 100%. The other number is compared with it. Write the part over the whole, simplify if you can, and change the fraction into a percent. Or divide the part by the whole and multiply by 100. The part can be greater than the whole: then the percent is more than 100%. If the two amounts have different units, such as hours and minutes, change them into the same unit first."
+    },
+    {
+      "heading": "Example",
+      "text": "What percent of 5,000 is 50? 50/5,000 is 1/100, so it is 1%."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What percent of 120 is 18?",
+          "answer": "15%",
+          "wrong": [
+            {
+              "option": "5%",
+              "text": "Check the division: that is 10% too little. 18 ÷ 120 = 0.15, and that is 15%."
+            },
+            {
+              "option": "25%",
+              "text": "Check the division: that is 10% too much. 18 ÷ 120 = 0.15, and that is 15%."
+            },
+            {
+              "option": "102%",
+              "text": "The difference is not the percent. 18 ÷ 120 = 0.15, and that is 15%."
+            }
+          ],
+          "right": "15%. 18 ÷ 120 = 0.15, and that is 15%."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What percent of 175 is 147?",
+          "answer": "84%",
+          "wrong": [
+            {
+              "option": "74%",
+              "text": "Check the division: that is 10% too little. 147/175 = 21/25, because both numbers can be divided by 7. And 21/25 = 84%."
+            },
+            {
+              "option": "28%",
+              "text": "The difference is not the percent. 147/175 = 21/25, because both numbers can be divided by 7. And 21/25 = 84%."
+            },
+            {
+              "option": "16%",
+              "text": "That is the rest up to 100%. 147/175 = 21/25, because both numbers can be divided by 7. And 21/25 = 84%."
+            }
+          ],
+          "right": "84%. 147/175 = 21/25, because both numbers can be divided by 7. And 21/25 = 84%."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "168 is what percent of 160?",
+          "answer": "105%",
+          "wrong": [
+            {
+              "option": "8%",
+              "text": "The difference is not the percent. 168 ÷ 160 = 1.05, and that is 105%."
+            },
+            {
+              "option": "95%",
+              "text": "Check the division: that is 10% too little. 168 ÷ 160 = 1.05, and that is 105%."
+            },
+            {
+              "option": "205%",
+              "text": "The first 100% is counted twice. 168 ÷ 160 = 1.05, and that is 105%."
+            }
+          ],
+          "right": "105%. 168 ÷ 160 = 1.05, and that is 105%."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "1.5 is what percent of 2.5?",
+          "answer": "60%",
+          "wrong": [
+            {
+              "option": "600%",
+              "text": "Multiply the decimal by 100, not by 1,000. 1.5 ÷ 2.5 = 0.6, and that is 60%."
+            },
+            {
+              "option": "70%",
+              "text": "Check the division: that is 10% too much. 1.5 ÷ 2.5 = 0.6, and that is 60%."
+            },
+            {
+              "option": "80%",
+              "text": "That is 20% too much. 1.5 ÷ 2.5 = 0.6, and that is 60%."
+            }
+          ],
+          "right": "60%. 1.5 ÷ 2.5 = 0.6, and that is 60%."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What percent of 160 is 68?",
+          "answer": "42.5%",
+          "wrong": [
+            {
+              "option": "43%",
+              "text": "That is rounded, not exact. 68/160 = 17/40, because both numbers can be divided by 4. Take 17/40 of 100%: 1,700/40 = 42.5."
+            },
+            {
+              "option": "68%",
+              "text": "That is the number itself, not the percent. 68/160 = 17/40, because both numbers can be divided by 4. Take 17/40 of 100%: 1,700/40 = 42.5."
+            },
+            {
+              "option": "45%",
+              "text": "68/160 is 17/40. 68/160 = 17/40, because both numbers can be divided by 4. Take 17/40 of 100%: 1,700/40 = 42.5."
+            }
+          ],
+          "right": "42.5%. 68/160 = 17/40, because both numbers can be divided by 4. Take 17/40 of 100%: 1,700/40 = 42.5."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Four players count their goals and shots. Who scores with the greatest percent of the shots?",
+          "answer": "27 of 30",
+          "wrong": [
+            {
+              "option": "8 of 10",
+              "text": "8 of 10 is 80%. 27 ÷ 30 = 0.9, or 90%. That is more than the others."
+            },
+            {
+              "option": "49 of 70",
+              "text": "49 of 70 is 70%. 27 ÷ 30 = 0.9, or 90%. That is more than the others."
+            },
+            {
+              "option": "6 of 8",
+              "text": "6 of 8 is 75%. 27 ÷ 30 = 0.9, or 90%. That is more than the others."
+            }
+          ],
+          "right": "27 of 30. 27 ÷ 30 = 0.9, or 90%. That is more than the others."
+        }
+      ]
+    }
+  ]
+}

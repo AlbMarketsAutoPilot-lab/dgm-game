@@ -1,0 +1,241 @@
+{
+  "id": "g6-6.1.1",
+  "number": "6.1.1",
+  "name": "What percentage is illustrated?",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "First find one part",
+      "text": "Percent means out of 100, and the whole is always 100%. A picture may have any number of equal parts. Count all of them and divide 100% by this number: that is one part. Then multiply by the parts you want. Boxes in rows work the same way: all the rows together are the whole. If the number 1, or one square, is the whole, more than that is more than 100%. And if you know which percent a few parts are, find out how many parts make 100%."
+    },
+    {
+      "heading": "Example",
+      "text": "A strip has 500 equal parts, and 1 part is blue. One part is 0.2%, so 0.2% is blue and 99.8% is white."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What percent of the square is the blue rectangle?",
+          "answer": "12%",
+          "wrong": [
+            {
+              "option": "6%",
+              "text": "6 is the number of blue parts, not the percent. 6 of 50 parts are blue. One part is 100% ÷ 50 = 2%, and 6 × 2% = 12%."
+            },
+            {
+              "option": "11%",
+              "text": "That is 1% too little. 6 of 50 parts are blue. One part is 100% ÷ 50 = 2%, and 6 × 2% = 12%."
+            },
+            {
+              "option": "44%",
+              "text": "That is the number of white parts. 6 of 50 parts are blue. One part is 100% ÷ 50 = 2%, and 6 × 2% = 12%."
+            }
+          ],
+          "right": "12%. 6 of 50 parts are blue. One part is 100% ÷ 50 = 2%, and 6 × 2% = 12%.",
+          "pic": {
+            "kind": "fgrid",
+            "a": 2,
+            "n": 10,
+            "b": 3,
+            "m": 5
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What percent of the animals are goats?",
+          "answer": "20%",
+          "wrong": [
+            {
+              "option": "1%",
+              "text": "That is the number of boxes. There are 1 + 4 = 5 boxes, and one box is 100% ÷ 5 = 20%. So 1 × 20% = 20%."
+            },
+            {
+              "option": "40%",
+              "text": "That is one box too many. There are 1 + 4 = 5 boxes, and one box is 100% ÷ 5 = 20%. So 1 × 20% = 20%."
+            },
+            {
+              "option": "25%",
+              "text": "That compares the goats with the sheep, not with all. There are 1 + 4 = 5 boxes, and one box is 100% ÷ 5 = 20%. So 1 × 20% = 20%."
+            }
+          ],
+          "right": "20%. There are 1 + 4 = 5 boxes, and one box is 100% ÷ 5 = 20%. So 1 × 20% = 20%.",
+          "pic": {
+            "kind": "tdia",
+            "rows": [
+              [
+                "Goats",
+                1
+              ],
+              [
+                "Sheep",
+                4
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "1 big square is the whole. What percent is blue in total?",
+          "answer": "120%",
+          "wrong": [
+            {
+              "option": "45%",
+              "text": "That is only the first square. The first square shows 45% and the second 75%: 45% + 75% = 120%."
+            },
+            {
+              "option": "130%",
+              "text": "Count the full columns again: each is 10%. The first square shows 45% and the second 75%: 45% + 75% = 120%."
+            },
+            {
+              "option": "140%",
+              "text": "That is 20% too much. The first square shows 45% and the second 75%: 45% + 75% = 120%."
+            }
+          ],
+          "right": "120%. The first square shows 45% and the second 75%: 45% + 75% = 120%.",
+          "pic": {
+            "kind": "dgrid",
+            "n": 100,
+            "ks": [
+              45,
+              75
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "In which strip are 40% of the parts blue?",
+          "answer": "2 of 5 parts are blue",
+          "wrong": [
+            {
+              "option": "2 of 10 parts are blue",
+              "text": "Here 2 of 10 parts are blue, and that is less than 40%. 2/5 = 0.4 = 40%."
+            },
+            {
+              "option": "3 of 12 parts are blue",
+              "text": "Here 3 of 12 parts are blue, and that is less than 40%. 2/5 = 0.4 = 40%."
+            },
+            {
+              "option": "2 of 4 parts are blue",
+              "text": "Here 2 of 4 parts are blue, and that is more than 40%. 2/5 = 0.4 = 40%."
+            }
+          ],
+          "right": "2 of 5 parts are blue. 2/5 = 0.4 = 40%.",
+          "optionPics": {
+            "2 of 5 parts are blue": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 5,
+                  "k": 2
+                }
+              ]
+            },
+            "2 of 10 parts are blue": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 10,
+                  "k": 2
+                }
+              ]
+            },
+            "3 of 12 parts are blue": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 12,
+                  "k": 3
+                }
+              ]
+            },
+            "2 of 4 parts are blue": {
+              "kind": "fbar",
+              "bars": [
+                {
+                  "n": 4,
+                  "k": 2
+                }
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "These 6 parts are 20% of a strip. How many make 100%?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "That would be right for 50%. 20% is 6 parts. 100% is 5 times as much: 5 × 6 = 30 parts."
+            },
+            {
+              "option": "24",
+              "text": "Those are only the missing parts. 20% is 6 parts. 100% is 5 times as much: 5 × 6 = 30 parts."
+            },
+            {
+              "option": "86",
+              "text": "A percent is not a number of parts. 20% is 6 parts. 100% is 5 times as much: 5 × 6 = 30 parts."
+            }
+          ],
+          "right": "30. 20% is 6 parts. 100% is 5 times as much: 5 × 6 = 30 parts.",
+          "pic": {
+            "kind": "fbar",
+            "bars": [
+              {
+                "n": 6,
+                "k": 6
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which percent of all songs are not pop?",
+          "answer": "50%",
+          "wrong": [
+            {
+              "option": "40%",
+              "text": "That is one box too few. 3 + 2 = 5 of 10 boxes, and one box is 100% ÷ 10 = 10%. So 5 × 10% = 50%."
+            },
+            {
+              "option": "20%",
+              "text": "That is only the jazz. 3 + 2 = 5 of 10 boxes, and one box is 100% ÷ 10 = 10%. So 5 × 10% = 50%."
+            },
+            {
+              "option": "60%",
+              "text": "That is one box too many. 3 + 2 = 5 of 10 boxes, and one box is 100% ÷ 10 = 10%. So 5 × 10% = 50%."
+            }
+          ],
+          "right": "50%. 3 + 2 = 5 of 10 boxes, and one box is 100% ÷ 10 = 10%. So 5 × 10% = 50%.",
+          "pic": {
+            "kind": "tdia",
+            "rows": [
+              [
+                "Rock",
+                3
+              ],
+              [
+                "Jazz",
+                2
+              ],
+              [
+                "Pop",
+                5
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

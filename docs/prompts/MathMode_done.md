@@ -1766,7 +1766,19 @@
   390x844, 360x640 and 844x390. Repaired on the way: corrections that went on with a rounded number (3.333 × 6 = 20), a chapter
   that could hang (quarters of a yard in 5.9.1), "1 feet", picture questions of 3 lines, wrong answers that were only the
   next numbers, and the right number standing too rarely last (`nu` now chooses how many mistakes are smaller).
-- **Next:** Grade 6 Topic 6, in a new session, from its card `docs/prompts/MathMode_M9_G6.md`. Both cut-off repairs are on main
+- **Grade 6 Topic 6 "Understand and Use Percent" (M9, 23 Dec 2026), 16 chapters, 6.1.1 to 6.6.3** (owner's list, 6 lessons; the
+  "Also consider" items are chapters; none created). `src/math/g6/t06.ts`, 99 question makers, most with two sentence forms;
+  numbers as answers come from `nu` of Topic 5 (now also with a percent sign). `checkT6` in `test/g6/check06.ts` works every
+  answer out again from the words and the picture, one reader for each kind of question, and every line of a correction, with
+  35% read as 0.35. It goes past Grade 5 Topic 17 (Common Core 6.RP.A.3c): percents from boxes, number lines and squares of 20 to
+  80 parts; the whole, the rest or another percent from one part of a strip; percents with a decimal or a fraction both ways;
+  percents greater than 100% and, in one question of 6.3.1, less than 1% (the lesson's title names them); estimates, and whether
+  they are too high; any percent of a number, which percent it is, the whole from a part; percents of percents; tax, tip,
+  mark-up, commission, sale prices, two discounts, original prices. **Metric and US:** none, the stories use money and counted
+  things only. No new picture kind: `fgrid`, `dgrid`, `fbar`, `fline`, `tdia` and `pstrip` are used. Seen at 390x844, 360x640 and
+  844x390. Repaired on the way: nine kinds that could repeat a Grade 5 question (now with numbers past its range), decimals of
+  eightieths that were rounded, estimates that did not go to the nearest ten, and picture questions of 3 lines.
+- **Next:** Grade 6 Topic 7, in a new session, from its card `docs/prompts/MathMode_M9_G6.md`. Both cut-off repairs are on main
   (pull request #82).
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

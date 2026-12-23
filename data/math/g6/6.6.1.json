@@ -1,0 +1,149 @@
+{
+  "id": "g6-6.6.1",
+  "number": "6.6.1",
+  "name": "Find the total given a part and a percent",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Back to 100%",
+      "text": "Here you know a part and its percent, and you look for the whole. The whole times the percent is the part, so divide the part by the percent, written as a decimal. Or go through an easy step: find 10%, 5% or 1% first, and then 100%. If the percent is less than 100%, the whole is greater than the part. If it is more than 100%, the whole is smaller. In a story, check first which percent belongs to the number you know: it can be the rest."
+    },
+    {
+      "heading": "Example",
+      "text": "2% of a number is 180. So 1% is 90, and the number is 9,000."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "95% of a number is 342. What is the number?",
+          "answer": "360",
+          "wrong": [
+            {
+              "option": "370",
+              "text": "Check it: take the percent of your result. 5% is 342 ÷ 19 = 18, and 100% is 20 times as much: 20 × 18 = 360."
+            },
+            {
+              "option": "3,600",
+              "text": "That is 10 times too much. 5% is 342 ÷ 19 = 18, and 100% is 20 times as much: 20 × 18 = 360."
+            },
+            {
+              "option": "437",
+              "text": "A percent is not added like a number. 5% is 342 ÷ 19 = 18, and 100% is 20 times as much: 20 × 18 = 360."
+            }
+          ],
+          "right": "360. 5% is 342 ÷ 19 = 18, and 100% is 20 times as much: 20 × 18 = 360."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "52% of a number is 182. What is the number?",
+          "answer": "350",
+          "wrong": [
+            {
+              "option": "3,500",
+              "text": "That is 10 times too much. The whole times 0.52 is 182, so 182 ÷ 0.52 = 350."
+            },
+            {
+              "option": "360",
+              "text": "Check it: take the percent of your result. The whole times 0.52 is 182, so 182 ÷ 0.52 = 350."
+            },
+            {
+              "option": "532",
+              "text": "The part is already in the whole. The whole times 0.52 is 182, so 182 ÷ 0.52 = 350."
+            }
+          ],
+          "right": "350. The whole times 0.52 is 182, so 182 ÷ 0.52 = 350."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "80% of a number is 63.2. What is the number?",
+          "answer": "79",
+          "wrong": [
+            {
+              "option": "7.9",
+              "text": "That is 10 times too little. The whole times 0.8 is 63.2, so 63.2 ÷ 0.8 = 79."
+            },
+            {
+              "option": "69",
+              "text": "Check it: take the percent of your result. The whole times 0.8 is 63.2, so 63.2 ÷ 0.8 = 79."
+            },
+            {
+              "option": "15.8",
+              "text": "That is only the rest. The whole times 0.8 is 63.2, so 63.2 ÷ 0.8 = 79."
+            }
+          ],
+          "right": "79. The whole times 0.8 is 63.2, so 63.2 ÷ 0.8 = 79."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "931 is 245% of what number?",
+          "answer": "380",
+          "wrong": [
+            {
+              "option": "370",
+              "text": "Check it: take the percent of your result. The whole times 2.45 is 931, so 931 ÷ 2.45 = 380."
+            },
+            {
+              "option": "360",
+              "text": "That is 20 too little. The whole times 2.45 is 931, so 931 ÷ 2.45 = 380."
+            },
+            {
+              "option": "1,076",
+              "text": "A percent is not added like a number. The whole times 2.45 is 931, so 931 ÷ 2.45 = 380."
+            }
+          ],
+          "right": "380. The whole times 2.45 is 931, so 931 ÷ 2.45 = 380."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "87.5% of a number is 420. What is the number?",
+          "answer": "480",
+          "wrong": [
+            {
+              "option": "60",
+              "text": "That is only the rest. The whole times 0.875 is 420, so 420 ÷ 0.875 = 480."
+            },
+            {
+              "option": "490",
+              "text": "Check it: take the percent of your result. The whole times 0.875 is 420, so 420 ÷ 0.875 = 480."
+            },
+            {
+              "option": "900",
+              "text": "The part is already in the whole. The whole times 0.875 is 420, so 420 ÷ 0.875 = 480."
+            }
+          ],
+          "right": "480. The whole times 0.875 is 420, so 420 ÷ 0.875 = 480."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "406 students, or 35% of a school, are in a club. How many students of the school are not in a club?",
+          "answer": "754",
+          "wrong": [
+            {
+              "option": "744",
+              "text": "Check it with the percent. 406 is 35%, so 100% is 406 ÷ 0.35 = 1,160. 1,160 − 406 = 754."
+            },
+            {
+              "option": "441",
+              "text": "A percent is not a number of things. 406 is 35%, so 100% is 406 ÷ 0.35 = 1,160. 1,160 − 406 = 754."
+            },
+            {
+              "option": "142",
+              "text": "First find 100%. 406 is 35%, so 100% is 406 ÷ 0.35 = 1,160. 1,160 − 406 = 754."
+            }
+          ],
+          "right": "754. 406 is 35%, so 100% is 406 ÷ 0.35 = 1,160. 1,160 − 406 = 754."
+        }
+      ]
+    }
+  ]
+}
