@@ -92,8 +92,10 @@ export interface QuizResult {
 
 /** Text → HTML with exponents drawn as raised digits (the game's handwriting font has no ² ³ … of its own). */
 const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+/** a minus sign never stands alone at the end of a line: −(−74), −|5| (word joiner after it) */
+const joined = (t: string) => t.replace(/−(?=[(|])/g, "−\u2060");
 /** Mixed numbers (2 3/8) stay on one line. */
-const m = (t: string) => esc(t).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (d) => `<sup>${[...d].map((c) => SUP.indexOf(c)).join("")}</sup>`).replace(/\b(\d+ \d+\/\d+)\b/g, '<span class="qz-nb">$1</span>');
+const m = (t: string) => joined(esc(t)).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (d) => `<sup>${[...d].map((c) => SUP.indexOf(c)).join("")}</sup>`).replace(/\b(\d+ \d+\/\d+)\b/g, '<span class="qz-nb">$1</span>');
 /** Plain text → HTML: a new line is a line break, **…** is bold. */
 const rich = (t: string) => m(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
 /** The game's own pictures (the Lantern Festival's lanterns): Math mode is part of the game (owner, 29 Nov 2026). */

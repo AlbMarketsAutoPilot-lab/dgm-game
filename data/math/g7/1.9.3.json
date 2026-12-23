@@ -1,0 +1,149 @@
+{
+  "id": "g7-1.9.3",
+  "number": "1.9.3",
+  "name": "Multiply and divide rational numbers",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "From left to right",
+      "text": "Products and quotients of rational numbers follow one rule for signs: an even count of negative numbers gives a positive result, an odd count a negative one. Work from left to right, one step at a time. With decimals, count the places. With fractions, multiply by the reciprocal to divide. If a decimal and a fraction come together, write both as decimals or both as fractions. For a missing factor, divide the product by the known factor."
+    },
+    {
+      "heading": "Example",
+      "text": "−30.4 × 5 ÷ (−20) = −152 ÷ (−20) = **7.6**. Two of the numbers are negative, so the result is positive."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find 2.5 × (−9.5).",
+          "answer": "−23.75",
+          "wrong": [
+            {
+              "option": "23.75",
+              "text": "An odd count of negative factors makes the product negative. One negative number makes the product negative: 2.5 × 9.5 = 23.75, so the product is −23.75."
+            },
+            {
+              "option": "−237.5",
+              "text": "The decimal point is one place too far to the right. One negative number makes the product negative: 2.5 × 9.5 = 23.75, so the product is −23.75."
+            },
+            {
+              "option": "−23.76",
+              "text": "That is 0.01 too little. One negative number makes the product negative: 2.5 × 9.5 = 23.75, so the product is −23.75."
+            }
+          ],
+          "right": "−23.75. One negative number makes the product negative: 2.5 × 9.5 = 23.75, so the product is −23.75."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is −11/12 ÷ 2/9?",
+          "answer": "−4 1/8",
+          "wrong": [
+            {
+              "option": "4 1/8",
+              "text": "The signs are different, so the quotient is negative. One negative number makes the quotient negative: 11/12 ÷ 2/9 = 11/12 × 9/2 = 99/24 = 4 1/8, so the quotient is −4 1/8."
+            },
+            {
+              "option": "−11/54",
+              "text": "That multiplies by 2/9, not by its reciprocal. One negative number makes the quotient negative: 11/12 ÷ 2/9 = 11/12 × 9/2 = 99/24 = 4 1/8, so the quotient is −4 1/8."
+            },
+            {
+              "option": "−8/33",
+              "text": "That turns the first number around, not the second. One negative number makes the quotient negative: 11/12 ÷ 2/9 = 11/12 × 9/2 = 99/24 = 4 1/8, so the quotient is −4 1/8."
+            }
+          ],
+          "right": "−4 1/8. One negative number makes the quotient negative: 11/12 ÷ 2/9 = 11/12 × 9/2 = 99/24 = 4 1/8, so the quotient is −4 1/8."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is −1.2 × (−6) ÷ (−1.8)?",
+          "answer": "−4",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "The number is right, but its sign is wrong. First −1.2 × (−6) = 7.2, then 7.2 ÷ (−1.8) = −4."
+            },
+            {
+              "option": "−0.4",
+              "text": "Check the place of the decimal point. First −1.2 × (−6) = 7.2, then 7.2 ÷ (−1.8) = −4."
+            },
+            {
+              "option": "7.2",
+              "text": "The division by −1.8 is missing. First −1.2 × (−6) = 7.2, then 7.2 ÷ (−1.8) = −4."
+            }
+          ],
+          "right": "−4. First −1.2 × (−6) = 7.2, then 7.2 ÷ (−1.8) = −4."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "m = −3.1 and n = 1/2. What is m × n? Give a decimal.",
+          "answer": "−1.55",
+          "wrong": [
+            {
+              "option": "1.55",
+              "text": "An odd count of negative factors makes the product negative. 1/2 = 0.5. One negative number makes the product negative: 3.1 × 0.5 = 1.55, so the product is −1.55."
+            },
+            {
+              "option": "−15.5",
+              "text": "The decimal point is one place too far to the right. 1/2 = 0.5. One negative number makes the product negative: 3.1 × 0.5 = 1.55, so the product is −1.55."
+            },
+            {
+              "option": "−2.6",
+              "text": "That adds the numbers instead of multiplying them. 1/2 = 0.5. One negative number makes the product negative: 3.1 × 0.5 = 1.55, so the product is −1.55."
+            }
+          ],
+          "right": "−1.55. 1/2 = 0.5. One negative number makes the product negative: 3.1 × 0.5 = 1.55, so the product is −1.55."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number makes −2.6 × ___ = 11.96 true?",
+          "answer": "−4.6",
+          "wrong": [
+            {
+              "option": "4.6",
+              "text": "The signs are different, so the quotient is negative. Check: −2.6 × (−4.6) = 11.96."
+            },
+            {
+              "option": "−46",
+              "text": "The decimal point is one place too far to the right. Check: −2.6 × (−4.6) = 11.96."
+            },
+            {
+              "option": "−4.7",
+              "text": "That is 0.1 too little. Check: −2.6 × (−4.6) = 11.96."
+            }
+          ],
+          "right": "−4.6. Check: −2.6 × (−4.6) = 11.96."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Work out −1 2/5 ÷ 1 3/4 × (−1/4).",
+          "answer": "1/5",
+          "wrong": [
+            {
+              "option": "−1/5",
+              "text": "The number is right, but its sign is wrong. First −1 2/5 ÷ 1 3/4 = −4/5, then −4/5 × (−1/4) = 1/5."
+            },
+            {
+              "option": "3 1/5",
+              "text": "Go from left to right: divide first, then multiply. First −1 2/5 ÷ 1 3/4 = −4/5, then −4/5 × (−1/4) = 1/5."
+            },
+            {
+              "option": "2/5",
+              "text": "That is 1/5 too much. First −1 2/5 ÷ 1 3/4 = −4/5, then −4/5 × (−1/4) = 1/5."
+            }
+          ],
+          "right": "1/5. First −1 2/5 ÷ 1 3/4 = −4/5, then −4/5 × (−1/4) = 1/5."
+        }
+      ]
+    }
+  ]
+}

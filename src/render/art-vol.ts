@@ -136,10 +136,11 @@ const t17 = (x: number, y: number, t: string, a = "middle", f = 19, fill = INK) 
 const z17 = (n: number) => (n < 0 ? `−${-n}` : String(n));
 // A number line of integers from `lo` to `hi`, a mark every `st`, a number at every `lab`-th mark counted from 0; `up`: it
 // stands upright. `pts`: integers with a letter. `den` (Grade 6): all numbers count parts of 1 whole (den 4: 5 is 5/4), so `lab`
-// equal to `den` writes the whole numbers only.
-export type ILine = { kind: "iline"; lo: number; hi: number; st: number; lab: number; up?: true; den?: number; pts: [number, string][] };
+// equal to `den` writes the whole numbers only. `jp` (Grade 7): arrows above a line going across, [start, end] each; an arrow that
+// turns around goes on one row higher.
+export type ILine = { kind: "iline"; lo: number; hi: number; st: number; lab: number; up?: true; den?: number; pts: [number, string][]; jp?: XY[] };
 export function iline(p: ILine): string {
-  const n = (p.hi - p.lo) / p.st, e = p.den ?? 1, f = (v: number) => (v % e === 0 ? z17(v / e) : `${z17(v)}/${e}`), say = `A number line ${p.up ? "going up" : "going across"} from ${f(p.lo)} to ${f(p.hi)}, a mark every ${f(p.st)}${p.pts.map(([v, l]) => `, ${l} at ${f(v)}`).join("")}.`;
+  const n = (p.hi - p.lo) / p.st, e = p.den ?? 1, f = (v: number) => (v % e === 0 ? z17(v / e) : `${z17(v)}/${e}`), say = `A number line ${p.up ? "going up" : "going across"} from ${f(p.lo)} to ${f(p.hi)}, a mark every ${f(p.st)}${p.pts.map(([v, l]) => `, ${l} at ${f(v)}`).join("")}${(p.jp ?? []).map(([a, b]) => `, an arrow from ${f(a)} to ${f(b)}`).join("")}.`;
   let s = "";
   if (p.up) {
     const u = 130 / n, H = 130 + 36, W = 150, x = 76, Y = (v: number) => 18 + ((p.hi - v) / p.st) * u;
@@ -148,9 +149,15 @@ export function iline(p: ILine): string {
     for (const [v, l] of p.pts) s += `<circle cx="${x}" cy="${f1(Y(v))}" r="5.8" fill="${C.deep}" stroke="#ffffff" stroke-width="1.6"/>` + t17(x + 15, Y(v) + 7, l, "start", 21, C.deep);
     return card17(W, H, say, s);
   }
-  const u = 420 / n, W = 472, H = 82, y = 40, X = (v: number) => 26 + ((v - p.lo) / p.st) * u;
+  const jp = p.jp ?? [], row: number[] = []; jp.forEach(([a, b], i) => row.push(i === 0 ? 0 : row[i - 1] + ((b > a) === (jp[i - 1][1] > jp[i - 1][0]) ? 0 : 1)));
+  const u = 420 / n, W = 472, up = jp.length ? row[row.length - 1] * 23 + 4 : 0, H = 82 + up, y = 40 + up, X = (v: number) => 26 + ((v - p.lo) / p.st) * u;
   s += `<path d="M7 ${y}H${W - 7}M14 ${y - 5}l-7 5l7 5M${W - 14} ${y - 5}l7 5l-7 5" fill="none" ${S2}/>`;
   for (let i = 0; i <= n; i++) { const v = p.lo + i * p.st, big = (v / p.st) % p.lab === 0; s += `<path d="M${f1(X(v))} ${y - (big ? 9 : 6)}V${y + (big ? 9 : 6)}" stroke="${INK}" stroke-width="${v === 0 ? 3.4 : big ? 2.2 : 1.5}"/>`; if (big) s += t17(X(v), y + 31, z17(v / e), "middle", 21); }
+  jp.forEach(([a, b], i) => {
+    const c = [C.deep, C.red][i % 2], h = y - 21 - row[i] * 23, d = b > a ? 1 : -1, e2 = X(b) - d * 2;
+    s += `<path d="M${f1(X(a))} ${row[i] && row[i] !== row[i - 1] ? h + 23 : y - 7}V${h}" stroke="${INK}" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M${f1(X(b))} ${h}V${y - 7}" stroke="${INK}" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+    s += `<path d="M${f1(X(a) + d * 2)} ${h}H${f1(e2 - d * 7)}" stroke="${c}" stroke-width="4.6" fill="none"/><path d="M${f1(e2)} ${h}l${-d * 12} -7.5v15z" fill="${c}"/>`;
+  });
   for (const [v, l] of p.pts) s += `<circle cx="${f1(X(v))}" cy="${y}" r="6.2" fill="${C.deep}" stroke="#ffffff" stroke-width="1.6"/>` + t17(X(v), y - 13, l, "middle", 22, C.deep);
   return card17(W, H, say, s);
 }

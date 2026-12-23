@@ -1809,8 +1809,26 @@
   about 35 minutes: `MATH_ALL=1` for Kindergarten to Grade 4, one file each, and for the other files; Grade 5 by `G5_TOPIC` 1 to
   17, Grade 6 by `G6_TOPIC` 1 to 7, and Topic 8 by its own long check just before. Browser checks: 35 of 35 passed, with no change.
   Merged to main at the owner's request.
-- **Next:** Grade 7 Topic 1, in a new session (high effort; medium for the later Topics), from its card
-  `docs/prompts/MathMode_M9_G7.md`, which ends with the prompts to paste.
+- **Grade 7 set up, and Grade 7 Topic 1 "Integers and Rational Numbers" (M9, 23 Dec 2026), 39 chapters, 1.1.1 to 1.10.4**
+  (owner's list, 10 lessons; the "Also consider" items are chapters; none created). Set-up as for Grade 6: `src/math/g7.ts` (`G7`),
+  `src/math/g7/shared.ts`, `g7` in `CODE` of `src/math/course.ts`, Grade 7 in `data/math/course.json`, make-gk, `tools/math/dev/all.ts`,
+  the probe's number limit, `test/math-place.test.ts` (it reads negative integers for Grade 7), the count line in
+  `test/math-quiz.test.ts`, and `test/math-g7.test.ts` (`G7_TOPIC`, `G7_RUNS`, `RULES_LOG`; no repeats of Grades 6 and 5) with
+  `checkT1` in `test/g7/check01.ts`. `makers` of Grade 6 now takes the chapter maker `C`, so the switch between Metric and US stays in one
+  file. **New in Grade 7's shared file:** numbers with a sign as exact fractions (`R`), written as integer, decimal, fraction or dollars
+  (`sg`, `pn`: a negative number after an operation in parentheses; `xp`, `val`); `sq`, a question answered by such a number, with the sign
+  slip always among the mistakes and the right number equally often in each of the 4 places; the slips (`aS sS mS qS`) and the
+  worked rules (`aW sW mW qW`) of + − × ÷. `src/math/g7/t01.ts`, 234 question makers, most with two sentence forms (Common Core
+  7.NS.A.1 to A.3): opposites and charges that make 0, distances as |a − b|, + − × ÷ of integers, decimals, fractions and mixed numbers
+  with signs, missing numbers and missing signs, rules for signs with letters, terminating and repeating decimals and numbers that are not
+  rational, a finished calculation to judge, complex fractions, and word problems with several steps. **Metric and US:** 1.1.2, 1.4.3
+  and 1.10.1 to 1.10.4. Pictures: `iline` can carry arrows (`jp`: sums, differences and equal jumps; a turn goes one row
+  higher); seen at 390x844, 360x640 and 844x390. Repaired on the way: a minus sign alone at the end of a line before "(" or "|"
+  (`src/ui/quiz.ts`, for every grade), too few right numbers in the greatest place, results of introductions that were also answers.
+  Who is offered Grade 7 (`courseFor`, `test/math-play.test.ts`): players of 12, from 1.1.1; players of 14 and older start with
+  Grade 6 and go on to Grade 7; players of 13 (Grade 8) still get the sample lesson, as Grade 8 has no chapters.
+- **Next:** Grade 7 Topic 2, in a new session (medium effort), from its card `docs/prompts/MathMode_M9_G7.md`, which ends with the
+  prompts to paste.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

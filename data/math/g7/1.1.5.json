@@ -1,0 +1,239 @@
+{
+  "id": "g7-1.1.5",
+  "number": "1.1.5",
+  "name": "Graph integers on horizontal and vertical number lines",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Up and down, left and right",
+      "text": "On a vertical number line, greater integers are higher. On a horizontal one, they are farther to the right. Before you graph a number, find the step from mark to mark: divide the length of the line by the number of spaces. If a line goes from a negative to a positive number, its length is the sum of both distances from 0. When a point moves, multiply the number of marks by the step. A sign like −|x| means: first the absolute value, then its opposite."
+    },
+    {
+      "heading": "Example",
+      "text": "A line from −7,200 to 4,800 is 12,000 long. With 5 equal spaces, one space is **2,400** units. The first mark after −7,200 is −4,800."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which point is below 60 and above 0?",
+          "answer": "Point C",
+          "wrong": [
+            {
+              "option": "Point A",
+              "text": "That point is at 120. Each mark is 30, and this point is at 30."
+            },
+            {
+              "option": "Point B",
+              "text": "That point is at −120. Each mark is 30, and this point is at 30."
+            },
+            {
+              "option": "Point D",
+              "text": "That point is at −60. Each mark is 30, and this point is at 30."
+            }
+          ],
+          "right": "Point C. Each mark is 30, and this point is at 30.",
+          "pic": {
+            "kind": "iline",
+            "lo": -150,
+            "hi": 150,
+            "st": 30,
+            "lab": 2,
+            "up": true,
+            "pts": [
+              [
+                120,
+                "A"
+              ],
+              [
+                -120,
+                "B"
+              ],
+              [
+                30,
+                "C"
+              ],
+              [
+                -60,
+                "D"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "You draw a number line from −20 to 32 with 13 equal spaces. How many units does one space stand for?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "That is 1 too little. From −20 to 32 it is 20 + 32 = 52, and 52 ÷ 13 = 4."
+            },
+            {
+              "option": "13",
+              "text": "That is the number of spaces. From −20 to 32 it is 20 + 32 = 52, and 52 ÷ 13 = 4."
+            },
+            {
+              "option": "8",
+              "text": "That is two spaces. From −20 to 32 it is 20 + 32 = 52, and 52 ÷ 13 = 4."
+            }
+          ],
+          "right": "4. From −20 to 32 it is 20 + 32 = 52, and 52 ÷ 13 = 4."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Where is |−15| on the number line?",
+          "answer": "Point B",
+          "wrong": [
+            {
+              "option": "Point C",
+              "text": "The bars make the number positive; a minus sign in front takes the opposite. |−15| = 15, and each mark is 3."
+            },
+            {
+              "option": "Point D",
+              "text": "That point is at −3. |−15| = 15, and each mark is 3."
+            },
+            {
+              "option": "Point A",
+              "text": "That point is at 3. |−15| = 15, and each mark is 3."
+            }
+          ],
+          "right": "Point B. |−15| = 15, and each mark is 3.",
+          "pic": {
+            "kind": "iline",
+            "lo": -18,
+            "hi": 18,
+            "st": 3,
+            "lab": 2,
+            "pts": [
+              [
+                3,
+                "A"
+              ],
+              [
+                15,
+                "B"
+              ],
+              [
+                -15,
+                "C"
+              ],
+              [
+                -3,
+                "D"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The marks of a vertical number line count by 8. From Q at 56, go 6 marks down to P. Which integer is P?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "−8",
+              "text": "The number is right, but its sign is wrong. 6 marks are 48 units. 56 − 48 = 8."
+            },
+            {
+              "option": "−48",
+              "text": "Count from 56, not from 0. 6 marks are 48 units. 56 − 48 = 8."
+            },
+            {
+              "option": "7",
+              "text": "That is 1 too little. 6 marks are 48 units. 56 − 48 = 8."
+            }
+          ],
+          "right": "8. 6 marks are 48 units. 56 − 48 = 8."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Point A moves 5 marks down. Where is it then?",
+          "answer": "−6",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "The number is right, but its sign is wrong. Point A is at 24, and 5 marks are 30 units."
+            },
+            {
+              "option": "19",
+              "text": "Each mark is 6, not 1. Point A is at 24, and 5 marks are 30 units."
+            },
+            {
+              "option": "54",
+              "text": "That goes up. Point A is at 24, and 5 marks are 30 units."
+            }
+          ],
+          "right": "−6. Point A is at 24, and 5 marks are 30 units.",
+          "pic": {
+            "kind": "iline",
+            "lo": -30,
+            "hi": 30,
+            "st": 6,
+            "lab": 2,
+            "up": true,
+            "pts": [
+              [
+                24,
+                "A"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which two points are 175 units apart?",
+          "answer": "A and C",
+          "wrong": [
+            {
+              "option": "C and D",
+              "text": "These are 50 units apart. They are at −125 and 50: 7 spaces of 25."
+            },
+            {
+              "option": "B and C",
+              "text": "These are 75 units apart. They are at −125 and 50: 7 spaces of 25."
+            },
+            {
+              "option": "B and D",
+              "text": "These are 125 units apart. They are at −125 and 50: 7 spaces of 25."
+            }
+          ],
+          "right": "A and C. They are at −125 and 50: 7 spaces of 25.",
+          "pic": {
+            "kind": "iline",
+            "lo": -150,
+            "hi": 150,
+            "st": 25,
+            "lab": 2,
+            "pts": [
+              [
+                -125,
+                "A"
+              ],
+              [
+                -25,
+                "B"
+              ],
+              [
+                50,
+                "C"
+              ],
+              [
+                100,
+                "D"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

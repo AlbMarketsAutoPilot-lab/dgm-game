@@ -1,0 +1,149 @@
+{
+  "id": "g7-1.4.4",
+  "number": "1.4.4",
+  "name": "Integer subtraction rules",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Rules of a difference",
+      "text": "a − b is the same as a + (−b): only the second number changes its sign. The difference is positive when the first number is greater, and negative when it is less. With two negative numbers it depends on which is farther to the right. If you swap the numbers, the difference changes its sign: b − a = −(a − b). Subtracting a negative number makes a number greater; subtracting a positive one makes it less."
+    },
+    {
+      "heading": "Example",
+      "text": "−640 − 710 = −640 + (−710). And if a − b = −1,350, then b − a = **1,350**. Subtracting −710 from a number makes it 710 greater."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How do you write 24 − (−89) as an addition?",
+          "answer": "24 + 89",
+          "wrong": [
+            {
+              "option": "−24 + 89",
+              "text": "The first number stays 24. To subtract −89, add its opposite, 89."
+            },
+            {
+              "option": "−24 + (−89)",
+              "text": "Change only the second number into its opposite, not the first one. To subtract −89, add its opposite, 89."
+            },
+            {
+              "option": "24 + (−89)",
+              "text": "Change −89 into its opposite, too. To subtract −89, add its opposite, 89."
+            }
+          ],
+          "right": "24 + 89. To subtract −89, add its opposite, 89."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which of these differences is less than 0?",
+          "answer": "−97 − 76",
+          "wrong": [
+            {
+              "option": "95 − (−72)",
+              "text": "Its value is 167. Its value is −173. The first number is less than the second."
+            },
+            {
+              "option": "34 − (−27)",
+              "text": "Its value is 61. Its value is −173. The first number is less than the second."
+            },
+            {
+              "option": "−43 − (−95)",
+              "text": "Its value is 52. Its value is −173. The first number is less than the second."
+            }
+          ],
+          "right": "−97 − 76. Its value is −173. The first number is less than the second."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "m and n are both negative. What do you know about the difference m − n?",
+          "answer": "You cannot know the sign",
+          "wrong": [
+            {
+              "option": "It is positive",
+              "text": "That can happen, but it is not always so. It depends on which of them is greater: −2 − (−5) = 3, but −5 − (−2) = −3."
+            },
+            {
+              "option": "It is 0",
+              "text": "That can happen, but it is not always so. It depends on which of them is greater: −2 − (−5) = 3, but −5 − (−2) = −3."
+            },
+            {
+              "option": "It is negative",
+              "text": "That can happen, but it is not always so. It depends on which of them is greater: −2 − (−5) = 3, but −5 − (−2) = −3."
+            }
+          ],
+          "right": "You cannot know the sign. It depends on which of them is greater: −2 − (−5) = 3, but −5 − (−2) = −3."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "You know that x − y = 48. Find y − x.",
+          "answer": "−48",
+          "wrong": [
+            {
+              "option": "48",
+              "text": "Swapping the numbers changes the sign of the difference. y − x is the opposite of x − y."
+            },
+            {
+              "option": "96",
+              "text": "The distance between the numbers stays the same. y − x is the opposite of x − y."
+            },
+            {
+              "option": "0",
+              "text": "Only equal numbers have the difference 0. y − x is the opposite of x − y."
+            }
+          ],
+          "right": "−48. y − x is the opposite of x − y."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei writes −37 − (−64) = −27. Which sentence is true?",
+          "answer": "The two numbers were swapped",
+          "wrong": [
+            {
+              "option": "The second number was added, not subtracted",
+              "text": "Then the result would be −101. −64 − (−37) = −27. The difference is 27."
+            },
+            {
+              "option": "The first number got the wrong sign",
+              "text": "Then the result would be 101. −64 − (−37) = −27. The difference is 27."
+            },
+            {
+              "option": "Nothing is wrong",
+              "text": "The result should be 27. −64 − (−37) = −27. The difference is 27."
+            }
+          ],
+          "right": "The two numbers were swapped. −64 − (−37) = −27. The difference is 27."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "When is x − y less than x?",
+          "answer": "Only when y is positive",
+          "wrong": [
+            {
+              "option": "Only when y is negative",
+              "text": "Try y = −5: that move goes to the right. Subtracting a positive number goes to the left on the number line."
+            },
+            {
+              "option": "Only when y is 0",
+              "text": "Then x − y is equal to x. Subtracting a positive number goes to the left on the number line."
+            },
+            {
+              "option": "For every integer y",
+              "text": "Try y = 0: then x − y is equal to x. Subtracting a positive number goes to the left on the number line."
+            }
+          ],
+          "right": "Only when y is positive. Subtracting a positive number goes to the left on the number line."
+        }
+      ]
+    }
+  ]
+}

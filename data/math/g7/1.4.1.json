@@ -1,0 +1,240 @@
+{
+  "id": "g7-1.4.1",
+  "number": "1.4.1",
+  "name": "Subtract integers using number lines",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Subtract the other way",
+      "text": "Subtracting goes the opposite way of adding. To subtract a positive number, go to the left. To subtract a negative number, go to the right. In a picture with two arrows, the first one ends at the first number, and the second one takes the other number away. A − B is negative when A is to the left of B. The distance between two points is the absolute value of their difference, so it is never negative."
+    },
+    {
+      "heading": "Example",
+      "text": "300 − (−400): start at 300 and go 400 to the right, to **700**. 300 − 800 goes 800 to the left, to −500."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "You subtract 35 − (−53) on a number line. You stand at 35. How do you move?",
+          "answer": "53 units to the right",
+          "wrong": [
+            {
+              "option": "35 units to the right",
+              "text": "35 is the start, not the move. Subtracting −53 is adding 53, so go 53 units to the right."
+            },
+            {
+              "option": "35 units to the left",
+              "text": "35 is the start, not the number that you subtract. Subtracting −53 is adding 53, so go 53 units to the right."
+            },
+            {
+              "option": "53 units to the left",
+              "text": "That move adds −53. Subtracting goes the opposite way. Subtracting −53 is adding 53, so go 53 units to the right."
+            }
+          ],
+          "right": "53 units to the right. Subtracting −53 is adding 53, so go 53 units to the right."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which difference belongs to the two arrows?",
+          "answer": "−4 − 7",
+          "wrong": [
+            {
+              "option": "7 − (−4)",
+              "text": "The numbers are the other way around: the first arrow shows the first number. The first arrow ends at −4. The second one goes 7 units to the left, so it subtracts 7."
+            },
+            {
+              "option": "4 − 7",
+              "text": "The first arrow goes to the left, to −4. The first arrow ends at −4. The second one goes 7 units to the left, so it subtracts 7."
+            },
+            {
+              "option": "−4 − (−11)",
+              "text": "−11 is where the second arrow ends. The first arrow ends at −4. The second one goes 7 units to the left, so it subtracts 7."
+            }
+          ],
+          "right": "−4 − 7. The first arrow ends at −4. The second one goes 7 units to the left, so it subtracts 7.",
+          "pic": {
+            "kind": "iline",
+            "lo": -12,
+            "hi": 1,
+            "st": 1,
+            "lab": 2,
+            "pts": [],
+            "jp": [
+              [
+                0,
+                -4
+              ],
+              [
+                -4,
+                -11
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Subtract the number at B from the number at A.",
+          "answer": "−6",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "That is −3 − (−9), the other way around. Add the opposite: −9 + 3 = −6."
+            },
+            {
+              "option": "−12",
+              "text": "That adds −3. To subtract it, add its opposite. Add the opposite: −9 + 3 = −6."
+            },
+            {
+              "option": "−7",
+              "text": "That is 1 too little. Add the opposite: −9 + 3 = −6."
+            }
+          ],
+          "right": "−6. Add the opposite: −9 + 3 = −6.",
+          "pic": {
+            "kind": "iline",
+            "lo": -18,
+            "hi": 18,
+            "st": 3,
+            "lab": 2,
+            "pts": [
+              [
+                -9,
+                "A"
+              ],
+              [
+                -3,
+                "B"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Each mark is 7. Which number does the red arrow subtract?",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "−14",
+              "text": "The arrow goes opposite to the number that is subtracted. The red arrow goes 14 units to the left: 7 − 14 = −7."
+            },
+            {
+              "option": "2",
+              "text": "Each mark is 7, not 1. The red arrow goes 14 units to the left: 7 − 14 = −7."
+            },
+            {
+              "option": "−7",
+              "text": "That is where the red arrow ends. The red arrow goes 14 units to the left: 7 − 14 = −7."
+            }
+          ],
+          "right": "14. The red arrow goes 14 units to the left: 7 − 14 = −7.",
+          "pic": {
+            "kind": "iline",
+            "lo": -14,
+            "hi": 14,
+            "st": 7,
+            "lab": 99,
+            "pts": [],
+            "jp": [
+              [
+                0,
+                7
+              ],
+              [
+                7,
+                -7
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which expression tells how far A is from B?",
+          "answer": "|18 − (−6)|",
+          "wrong": [
+            {
+              "option": "|18 + (−6)|",
+              "text": "The distance is the absolute value of the difference, not of the sum. The distance is the absolute value of the difference: 24."
+            },
+            {
+              "option": "−6 − 18",
+              "text": "That is −24, and a distance is never negative. The distance is the absolute value of the difference: 24."
+            },
+            {
+              "option": "|−18 − (−6)|",
+              "text": "The point is at 18, not at −18. The distance is the absolute value of the difference: 24."
+            }
+          ],
+          "right": "|18 − (−6)|. The distance is the absolute value of the difference: 24.",
+          "pic": {
+            "kind": "iline",
+            "lo": -18,
+            "hi": 18,
+            "st": 3,
+            "lab": 2,
+            "pts": [
+              [
+                -6,
+                "B"
+              ],
+              [
+                18,
+                "A"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Read the three numbers. What is A − (B − C)?",
+          "answer": "−36",
+          "wrong": [
+            {
+              "option": "36",
+              "text": "The number is right, but its sign is wrong. B − C = 12 − (−15) = 27, and −9 − 27 = −36."
+            },
+            {
+              "option": "−37",
+              "text": "That is 1 too little. B − C = 12 − (−15) = 27, and −9 − 27 = −36."
+            },
+            {
+              "option": "−6",
+              "text": "First find B − C = 27, then subtract it. B − C = 12 − (−15) = 27, and −9 − 27 = −36."
+            }
+          ],
+          "right": "−36. B − C = 12 − (−15) = 27, and −9 − 27 = −36.",
+          "pic": {
+            "kind": "iline",
+            "lo": -18,
+            "hi": 18,
+            "st": 3,
+            "lab": 2,
+            "pts": [
+              [
+                -9,
+                "A"
+              ],
+              [
+                12,
+                "B"
+              ],
+              [
+                -15,
+                "C"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "g7-1.7.2",
+  "number": "1.7.2",
+  "name": "Multiply positive and negative decimals",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Places and signs",
+      "text": "Multiply as if there were no decimal points and no signs. Then put the point in: the product has as many decimal places as the factors have together. At the end look at the signs: two negative factors make a positive product, and one makes it negative. A quick estimate shows if the point is in the right place. If the same amount leaves an account every month, multiply the negative amount by the number of months."
+    },
+    {
+      "heading": "Example",
+      "text": "−1.5 × 10.3: 15 × 103 = 1,545, and the factors have two decimal places together. One factor is negative, so the product is **−15.45**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Work out 4.1 × (−5).",
+          "answer": "−20.5",
+          "wrong": [
+            {
+              "option": "20.5",
+              "text": "An odd count of negative factors makes the product negative. One negative number makes the product negative: 4.1 × 5 = 20.5, so the product is −20.5."
+            },
+            {
+              "option": "−205",
+              "text": "The decimal point is one place too far to the right. One negative number makes the product negative: 4.1 × 5 = 20.5, so the product is −20.5."
+            },
+            {
+              "option": "205",
+              "text": "Check the sign and the place of the decimal point. One negative number makes the product negative: 4.1 × 5 = 20.5, so the product is −20.5."
+            }
+          ],
+          "right": "−20.5. One negative number makes the product negative: 4.1 × 5 = 20.5, so the product is −20.5."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is −0.5 × (−3.6)?",
+          "answer": "1.8",
+          "wrong": [
+            {
+              "option": "−1.8",
+              "text": "An even count of negative factors makes the product positive. Two negative numbers make the product positive: 0.5 × 3.6 = 1.8."
+            },
+            {
+              "option": "−18",
+              "text": "Check the sign and the place of the decimal point. Two negative numbers make the product positive: 0.5 × 3.6 = 1.8."
+            },
+            {
+              "option": "18",
+              "text": "The decimal point is one place too far to the right. Two negative numbers make the product positive: 0.5 × 3.6 = 1.8."
+            }
+          ],
+          "right": "1.8. Two negative numbers make the product positive: 0.5 × 3.6 = 1.8."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "58 × 73 = 4,234. What is −58 × 7.3?",
+          "answer": "−423.4",
+          "wrong": [
+            {
+              "option": "423.4",
+              "text": "An odd count of negative factors makes the product negative. The factors have 1 decimal place together, and one negative factor makes the product negative."
+            },
+            {
+              "option": "−42.34",
+              "text": "The decimal point is one place too far to the left. The factors have 1 decimal place together, and one negative factor makes the product negative."
+            },
+            {
+              "option": "4,234",
+              "text": "Check the sign and the place of the decimal point. The factors have 1 decimal place together, and one negative factor makes the product negative."
+            }
+          ],
+          "right": "−423.4. The factors have 1 decimal place together, and one negative factor makes the product negative."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A game club takes $12.19 from Sam's account every month. What is the change of the account in 8 months?",
+          "answer": "−$97.52",
+          "wrong": [
+            {
+              "option": "$97.52",
+              "text": "Money goes out of the account, so the change is negative. 8 × (−$12.19) = −$97.52."
+            },
+            {
+              "option": "−$85.33",
+              "text": "One month is missing. 8 × (−$12.19) = −$97.52."
+            },
+            {
+              "option": "−$20.19",
+              "text": "Multiply by the number of months, do not add it. 8 × (−$12.19) = −$97.52."
+            }
+          ],
+          "right": "−$97.52. 8 × (−$12.19) = −$97.52."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Look at the signs first. Which product is the greatest?",
+          "answer": "2.2 × 5.9",
+          "wrong": [
+            {
+              "option": "−0.6 × (−3.8)",
+              "text": "Its value is 2.28. Its value is 12.98. Products with an odd count of negative factors are less than 0."
+            },
+            {
+              "option": "3.4 × (−2.2)",
+              "text": "Its value is −7.48. Its value is 12.98. Products with an odd count of negative factors are less than 0."
+            },
+            {
+              "option": "2.6 × (−8)",
+              "text": "Its value is −20.8. Its value is 12.98. Products with an odd count of negative factors are less than 0."
+            }
+          ],
+          "right": "2.2 × 5.9. Its value is 12.98. Products with an odd count of negative factors are less than 0."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is −0.7 × (−4) × (−0.7)?",
+          "answer": "−1.96",
+          "wrong": [
+            {
+              "option": "1.96",
+              "text": "An odd count of negative factors makes the product negative. First −0.7 × (−4) = 2.8, then 2.8 × (−0.7) = −1.96."
+            },
+            {
+              "option": "−0.196",
+              "text": "The decimal point is one place too far to the left. First −0.7 × (−4) = 2.8, then 2.8 × (−0.7) = −1.96."
+            },
+            {
+              "option": "19.6",
+              "text": "Check the sign and the place of the decimal point. First −0.7 × (−4) = 2.8, then 2.8 × (−0.7) = −1.96."
+            }
+          ],
+          "right": "−1.96. First −0.7 × (−4) = 2.8, then 2.8 × (−0.7) = −1.96."
+        }
+      ]
+    }
+  ]
+}

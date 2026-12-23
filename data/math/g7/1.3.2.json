@@ -1,0 +1,149 @@
+{
+  "id": "g7-1.3.2",
+  "number": "1.3.2",
+  "name": "Add integers",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Same signs, different signs",
+      "text": "Two negative integers: add the absolute values, and the sum is negative. Different signs: subtract the smaller absolute value from the greater one, and take the sign of the number farther from 0. To find a missing number of a sum, add the opposite of the known number to the sum, and then check. If a letter comes twice, put its number in twice. To compare sums, find every value first; the greatest is farthest to the right."
+    },
+    {
+      "heading": "Example",
+      "text": "−9,000 + 6,500: the signs are different, 9,000 − 6,500 = 2,500, and −9,000 is farther from 0. The sum is **−2,500**. And −9,000 + (−6,500) is **−15,500**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find −98 + (−81).",
+          "answer": "−179",
+          "wrong": [
+            {
+              "option": "179",
+              "text": "The sum of two negative numbers is negative. Both numbers are negative: 98 + 81 = 179, so the sum is −179."
+            },
+            {
+              "option": "−180",
+              "text": "That is 1 too little. Both numbers are negative: 98 + 81 = 179, so the sum is −179."
+            },
+            {
+              "option": "−17",
+              "text": "The signs are the same, so add the absolute values. Both numbers are negative: 98 + 81 = 179, so the sum is −179."
+            }
+          ],
+          "right": "−179. Both numbers are negative: 98 + 81 = 179, so the sum is −179."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Work out 76 + (−47).",
+          "answer": "29",
+          "wrong": [
+            {
+              "option": "−29",
+              "text": "The sum has the sign of 76, the number farther from 0. The signs are different: 76 − 47 = 29, and 76 is farther from 0, so the sum is 29."
+            },
+            {
+              "option": "−123",
+              "text": "The signs are different, so subtract the absolute values. The signs are different: 76 − 47 = 29, and 76 is farther from 0, so the sum is 29."
+            },
+            {
+              "option": "28",
+              "text": "That is 1 too little. The signs are different: 76 − 47 = 29, and 76 is farther from 0, so the sum is 29."
+            }
+          ],
+          "right": "29. The signs are different: 76 − 47 = 29, and 76 is farther from 0, so the sum is 29."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Work out 557 + (−505).",
+          "answer": "52",
+          "wrong": [
+            {
+              "option": "−52",
+              "text": "The sum has the sign of 557, the number farther from 0. The signs are different: 557 − 505 = 52, and 557 is farther from 0, so the sum is 52."
+            },
+            {
+              "option": "1,062",
+              "text": "The signs are different, so subtract the absolute values. The signs are different: 557 − 505 = 52, and 557 is farther from 0, so the sum is 52."
+            },
+            {
+              "option": "53",
+              "text": "That is 1 too much. The signs are different: 557 − 505 = 52, and 557 is farther from 0, so the sum is 52."
+            }
+          ],
+          "right": "52. The signs are different: 557 − 505 = 52, and 557 is farther from 0, so the sum is 52."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "71 + y = −48. What is y?",
+          "answer": "−119",
+          "wrong": [
+            {
+              "option": "119",
+              "text": "Check it: put the number into the equation. Check: 71 + (−119) = −48."
+            },
+            {
+              "option": "−23",
+              "text": "−48 is the sum, and its sign counts, too. Check: 71 + (−119) = −48."
+            },
+            {
+              "option": "23",
+              "text": "Add the opposite of 71 to −48. Check: 71 + (−119) = −48."
+            }
+          ],
+          "right": "−119. Check: 71 + (−119) = −48."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which of these sums has the greatest value?",
+          "answer": "−94 + 74",
+          "wrong": [
+            {
+              "option": "−46 + (−76)",
+              "text": "Its value is −122. Its value is −20. On the number line it is farthest to the right."
+            },
+            {
+              "option": "−95 + 54",
+              "text": "Its value is −41. Its value is −20. On the number line it is farthest to the right."
+            },
+            {
+              "option": "−42 + 21",
+              "text": "Its value is −21. Its value is −20. On the number line it is farthest to the right."
+            }
+          ],
+          "right": "−94 + 74. Its value is −20. On the number line it is farthest to the right."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Find a + b + a for a = −72 and b = 104.",
+          "answer": "−40",
+          "wrong": [
+            {
+              "option": "40",
+              "text": "The number is right, but its sign is wrong. First −72 + 104 = 32, then 32 + (−72) = −40."
+            },
+            {
+              "option": "−248",
+              "text": "Here b is 104, not −104. First −72 + 104 = 32, then 32 + (−72) = −40."
+            },
+            {
+              "option": "−41",
+              "text": "That is 1 too little. First −72 + 104 = 32, then 32 + (−72) = −40."
+            }
+          ],
+          "right": "−40. First −72 + 104 = 32, then 32 + (−72) = −40."
+        }
+      ]
+    }
+  ]
+}

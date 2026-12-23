@@ -1,0 +1,293 @@
+{
+  "id": "g7-1.10.3",
+  "number": "1.10.3",
+  "name": "Add and subtract positive rational numbers: word problems",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Add, subtract or go backward?",
+      "text": "Taking out, being less and what is left need a subtraction. Putting in, being more and altogether need an addition. If you know the end and look for the start, go backward and undo each step with the opposite operation. If a total and some of its parts are known, take these parts away from the total. Write fractions as decimals, or decimals as fractions, before you calculate, and line up the decimal points."
+    },
+    {
+      "heading": "Example",
+      "text": "After a gain of 30 1/2 there are 90.8. Before it, there were 90.8 − 30.5 = **60.3**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A backpack weighs 5 1/5 kilograms. Tao takes out a book of 0.8 kilograms. How many kilograms does the backpack weigh now?",
+          "answer": "4.4",
+          "wrong": [
+            {
+              "option": "4.3",
+              "text": "1/5 is 0.2, not 0.1. 5 1/5 = 5.2, and 5.2 − 0.8 = 4.4."
+            },
+            {
+              "option": "5.4",
+              "text": "Check the whole numbers again. 5 1/5 = 5.2, and 5.2 − 0.8 = 4.4."
+            },
+            {
+              "option": "6",
+              "text": "Take the smaller weight away, do not add it. 5 1/5 = 5.2, and 5.2 − 0.8 = 4.4."
+            }
+          ],
+          "right": "4.4. 5 1/5 = 5.2, and 5.2 − 0.8 = 4.4."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A tomato plant grows 4 1/2 centimeters in one week. Then it is 17.7 centimeters high. How many centimeters high was it before?",
+          "answer": "13.2",
+          "wrong": [
+            {
+              "option": "12.2",
+              "text": "Check the whole numbers again. 4 1/2 = 4.5, and 17.7 − 4.5 = 13.2."
+            },
+            {
+              "option": "13.1",
+              "text": "That is 0.1 too little. 4 1/2 = 4.5, and 17.7 − 4.5 = 13.2."
+            },
+            {
+              "option": "13",
+              "text": "That is 0.2 too little. 4 1/2 = 4.5, and 17.7 − 4.5 = 13.2."
+            }
+          ],
+          "right": "13.2. 4 1/2 = 4.5, and 17.7 − 4.5 = 13.2."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao wants to ride 22 kilometers. After 1 1/4 kilometers there is a break, and then Tao rides 1.8 kilometers more. How many kilometers are left?",
+          "answer": "18.95",
+          "wrong": [
+            {
+              "option": "20.75",
+              "text": "The 1.8 kilometers are done, too. 1.25 + 1.8 = 3.05, and 22 − 3.05 = 18.95."
+            },
+            {
+              "option": "20.2",
+              "text": "The 1 1/4 kilometers are done, too. 1.25 + 1.8 = 3.05, and 22 − 3.05 = 18.95."
+            },
+            {
+              "option": "22.55",
+              "text": "Both parts are done, so take both away. 1.25 + 1.8 = 3.05, and 22 − 3.05 = 18.95."
+            }
+          ],
+          "right": "18.95. 1.25 + 1.8 = 3.05, and 22 − 3.05 = 18.95."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A flower bed has the shape of a triangle. Its perimeter is 21.81 meters. Two sides are 6 1/4 meters and 8.4 meters long. How many meters long is the third side?",
+          "answer": "7.16",
+          "wrong": [
+            {
+              "option": "7.15",
+              "text": "That is 0.01 too little. 6.25 + 8.4 = 14.65, and 21.81 − 14.65 = 7.16."
+            },
+            {
+              "option": "15.56",
+              "text": "Take away both known sides. 6.25 + 8.4 = 14.65, and 21.81 − 14.65 = 7.16."
+            },
+            {
+              "option": "13.41",
+              "text": "Take away both known sides. 6.25 + 8.4 = 14.65, and 21.81 − 14.65 = 7.16."
+            }
+          ],
+          "right": "7.16. 6.25 + 8.4 = 14.65, and 21.81 − 14.65 = 7.16."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "In the long jump, Mei reaches 4.22 meters. Kai reaches 1/2 meter less, and Tao reaches 0.4 meters more than Kai. How many meters does Tao reach?",
+          "answer": "4.12",
+          "wrong": [
+            {
+              "option": "5.12",
+              "text": "Kai jumps less than Mei, so subtract. 4.22 − 0.5 = 3.72, and 3.72 + 0.4 = 4.12."
+            },
+            {
+              "option": "4.62",
+              "text": "Tao is compared with Kai, not with Mei. 4.22 − 0.5 = 3.72, and 3.72 + 0.4 = 4.12."
+            },
+            {
+              "option": "4.13",
+              "text": "That is 0.01 too much. 4.22 − 0.5 = 3.72, and 3.72 + 0.4 = 4.12."
+            }
+          ],
+          "right": "4.12. 4.22 − 0.5 = 3.72, and 3.72 + 0.4 = 4.12."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Someone takes 6 2/5 liters out of a barrel and then pours 3.16 liters in. Now there are 25.5 liters in it. How many liters were in the barrel at the start?",
+          "answer": "28.74",
+          "wrong": [
+            {
+              "option": "15.94",
+              "text": "What was taken out must be added again when you go backward. Go backward: 25.5 − 3.16 = 22.34, and 22.34 + 6.4 = 28.74."
+            },
+            {
+              "option": "22.26",
+              "text": "Go backward: undo each step with the opposite operation. Go backward: 25.5 − 3.16 = 22.34, and 22.34 + 6.4 = 28.74."
+            },
+            {
+              "option": "28.73",
+              "text": "That is 0.01 too little. Go backward: 25.5 − 3.16 = 22.34, and 22.34 + 6.4 = 28.74."
+            }
+          ],
+          "right": "28.74. Go backward: 25.5 − 3.16 = 22.34, and 22.34 + 6.4 = 28.74."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Add, subtract or go backward?",
+        "text": "Taking out, being less and what is left need a subtraction. Putting in, being more and altogether need an addition. If you know the end and look for the start, go backward and undo each step with the opposite operation. If a total and some of its parts are known, take these parts away from the total. Write fractions as decimals, or decimals as fractions, before you calculate, and line up the decimal points."
+      },
+      {
+        "heading": "Example",
+        "text": "After a gain of 30 1/2 there are 90.8. Before it, there were 90.8 − 30.5 = **60.3**."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A backpack weighs 20 1/4 pounds. Tao takes out a book of 2.2 pounds. How many pounds does the backpack weigh now?",
+            "answer": "18.05",
+            "wrong": [
+              {
+                "option": "17.05",
+                "text": "Check the whole numbers again. 20 1/4 = 20.25, and 20.25 − 2.2 = 18.05."
+              },
+              {
+                "option": "17.9",
+                "text": "1/4 is 0.25, not 0.1. 20 1/4 = 20.25, and 20.25 − 2.2 = 18.05."
+              },
+              {
+                "option": "18.04",
+                "text": "That is 0.01 too little. 20 1/4 = 20.25, and 20.25 − 2.2 = 18.05."
+              }
+            ],
+            "right": "18.05. 20 1/4 = 20.25, and 20.25 − 2.2 = 18.05."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "After growing 2 4/5 inches, a sunflower is 26.8 inches high. How high was it before, in inches?",
+            "answer": "24",
+            "wrong": [
+              {
+                "option": "24.4",
+                "text": "4/5 is 0.8, not 0.4. 2 4/5 = 2.8, and 26.8 − 2.8 = 24."
+              },
+              {
+                "option": "29.6",
+                "text": "It was smaller before, so subtract. 2 4/5 = 2.8, and 26.8 − 2.8 = 24."
+              },
+              {
+                "option": "25",
+                "text": "Check the whole numbers again. 2 4/5 = 2.8, and 26.8 − 2.8 = 24."
+              }
+            ],
+            "right": "24. 2 4/5 = 2.8, and 26.8 − 2.8 = 24."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Sam wants to ride 22 miles. After 4 1/2 miles there is a break, and then Sam rides 1.9 miles more. How many miles are left?",
+            "answer": "15.6",
+            "wrong": [
+              {
+                "option": "6.4",
+                "text": "That is the distance that is done, not the distance that is left. 4.5 + 1.9 = 6.4, and 22 − 6.4 = 15.6."
+              },
+              {
+                "option": "15.5",
+                "text": "That is 0.1 too little. 4.5 + 1.9 = 6.4, and 22 − 6.4 = 15.6."
+              },
+              {
+                "option": "15.4",
+                "text": "That is 0.2 too little. 4.5 + 1.9 = 6.4, and 22 − 6.4 = 15.6."
+              }
+            ],
+            "right": "15.6. 4.5 + 1.9 = 6.4, and 22 − 6.4 = 15.6."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A triangle has a perimeter of 16.92 yards. One side is 5 1/2 yards long, and another is 4.3 yards long. How long is the third side, in yards?",
+            "answer": "7.12",
+            "wrong": [
+              {
+                "option": "7.11",
+                "text": "That is 0.01 too little. 5.5 + 4.3 = 9.8, and 16.92 − 9.8 = 7.12."
+              },
+              {
+                "option": "9.8",
+                "text": "That is the length of the two known sides together. 5.5 + 4.3 = 9.8, and 16.92 − 9.8 = 7.12."
+              },
+              {
+                "option": "12.62",
+                "text": "Take away both known sides. 5.5 + 4.3 = 9.8, and 16.92 − 9.8 = 7.12."
+              }
+            ],
+            "right": "7.12. 5.5 + 4.3 = 9.8, and 16.92 − 9.8 = 7.12."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Sam jumps 11.4 feet. Tao jumps 1/2 foot less than Sam, and Ana jumps 1.9 feet farther than Tao. How many feet does Ana jump?",
+            "answer": "12.8",
+            "wrong": [
+              {
+                "option": "13.8",
+                "text": "Tao jumps less than Sam, so subtract. 11.4 − 0.5 = 10.9, and 10.9 + 1.9 = 12.8."
+              },
+              {
+                "option": "13.3",
+                "text": "Ana is compared with Tao, not with Sam. 11.4 − 0.5 = 10.9, and 10.9 + 1.9 = 12.8."
+              },
+              {
+                "option": "12.9",
+                "text": "That is 0.1 too much. 11.4 − 0.5 = 10.9, and 10.9 + 1.9 = 12.8."
+              }
+            ],
+            "right": "12.8. 11.4 − 0.5 = 10.9, and 10.9 + 1.9 = 12.8."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Someone takes 5 1/4 gallons out of a barrel and then pours 3.86 gallons in. Now there are 18.3 gallons in it. How many gallons were in the barrel at the start?",
+            "answer": "19.69",
+            "wrong": [
+              {
+                "option": "23.55",
+                "text": "The step with the water that was poured in is missing. Go backward: 18.3 − 3.86 = 14.44, and 14.44 + 5.25 = 19.69."
+              },
+              {
+                "option": "27.41",
+                "text": "What was poured in must be taken away again when you go backward. Go backward: 18.3 − 3.86 = 14.44, and 14.44 + 5.25 = 19.69."
+              },
+              {
+                "option": "19.7",
+                "text": "That is 0.01 too much. Go backward: 18.3 − 3.86 = 14.44, and 14.44 + 5.25 = 19.69."
+              }
+            ],
+            "right": "19.69. Go backward: 18.3 − 3.86 = 14.44, and 14.44 + 5.25 = 19.69."
+          }
+        ]
+      }
+    ]
+  }
+}

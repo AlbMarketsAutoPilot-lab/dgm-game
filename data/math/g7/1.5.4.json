@@ -1,0 +1,149 @@
+{
+  "id": "g7-1.5.4",
+  "number": "1.5.4",
+  "name": "Add and subtract positive and negative decimals",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Point under point",
+      "text": "First decide on the sign, then calculate with the absolute values. Write a subtraction as an addition of the opposite. Then line up the decimal points, and fill empty places with 0. With the same signs, add. With different signs, subtract the smaller absolute value from the greater one, and take the sign of the number farther from 0. In an account, money that is paid is negative, and money that comes in is positive."
+    },
+    {
+      "heading": "Example",
+      "text": "−64.5 + 70.25: 70.25 − 64.50 = 5.75, and 70.25 is farther from 0. The sum is **5.75**. And −64.5 − 70.25 is −134.75."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is −9.9 + (−5.4)?",
+          "answer": "−15.3",
+          "wrong": [
+            {
+              "option": "15.3",
+              "text": "The sum of two negative numbers is negative. Both numbers are negative: 9.9 + 5.4 = 15.3, so the sum is −15.3."
+            },
+            {
+              "option": "−4.5",
+              "text": "The signs are the same, so add the absolute values. Both numbers are negative: 9.9 + 5.4 = 15.3, so the sum is −15.3."
+            },
+            {
+              "option": "4.5",
+              "text": "The signs are the same, so add the absolute values. Both numbers are negative: 9.9 + 5.4 = 15.3, so the sum is −15.3."
+            }
+          ],
+          "right": "−15.3. Both numbers are negative: 9.9 + 5.4 = 15.3, so the sum is −15.3."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is −1.6 − (−7.9)?",
+          "answer": "6.3",
+          "wrong": [
+            {
+              "option": "−6.3",
+              "text": "That is −7.9 − (−1.6), the other way around. Add the opposite: −1.6 + 7.9 = 6.3."
+            },
+            {
+              "option": "−9.5",
+              "text": "That adds −7.9. To subtract it, add its opposite. Add the opposite: −1.6 + 7.9 = 6.3."
+            },
+            {
+              "option": "6.2",
+              "text": "That is 0.1 too little. Add the opposite: −1.6 + 7.9 = 6.3."
+            }
+          ],
+          "right": "6.3. Add the opposite: −1.6 + 7.9 = 6.3."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Work out −9.6 − 40.55.",
+          "answer": "−50.15",
+          "wrong": [
+            {
+              "option": "50.15",
+              "text": "That is 40.55 − (−9.6), the other way around. Add the opposite: −9.6 + (−40.55) = −50.15."
+            },
+            {
+              "option": "−30.95",
+              "text": "Change only the number that is subtracted into its opposite, not the first one. Add the opposite: −9.6 + (−40.55) = −50.15."
+            },
+            {
+              "option": "30.95",
+              "text": "That adds 40.55. To subtract it, add its opposite. Add the opposite: −9.6 + (−40.55) = −50.15."
+            }
+          ],
+          "right": "−50.15. Add the opposite: −9.6 + (−40.55) = −50.15."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number makes ___ + 18.91 = −14.7 true?",
+          "answer": "−33.61",
+          "wrong": [
+            {
+              "option": "33.61",
+              "text": "Check the signs: put the number into the blank. Check: −33.61 + 18.91 = −14.7."
+            },
+            {
+              "option": "−14.7",
+              "text": "That is the result, not the missing number. Check: −33.61 + 18.91 = −14.7."
+            },
+            {
+              "option": "4.21",
+              "text": "Undo the operation: put your number into the blank to check it. Check: −33.61 + 18.91 = −14.7."
+            }
+          ],
+          "right": "−33.61. Check: −33.61 + 18.91 = −14.7."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao's account shows −$45.76. Tao pays in $58 and buys shoes for $14.61. What does the account show then?",
+          "answer": "−$2.37",
+          "wrong": [
+            {
+              "option": "$2.37",
+              "text": "The number is right, but its sign is wrong. First −$45.76 + $58 = $12.24, then $12.24 − $14.61 = −$2.37."
+            },
+            {
+              "option": "−$89.15",
+              "text": "Money that comes in makes the number greater. First −$45.76 + $58 = $12.24, then $12.24 − $14.61 = −$2.37."
+            },
+            {
+              "option": "−$3.37",
+              "text": "That is $1 too little. First −$45.76 + $58 = $12.24, then $12.24 − $14.61 = −$2.37."
+            }
+          ],
+          "right": "−$2.37. First −$45.76 + $58 = $12.24, then $12.24 − $14.61 = −$2.37."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which result is closest to 0?",
+          "answer": "−5.7 + 8.14",
+          "wrong": [
+            {
+              "option": "−7.6 − (−11.16)",
+              "text": "Its value is 3.56. Its value is 2.44. The other results are farther from 0."
+            },
+            {
+              "option": "−3.3 + 8.11",
+              "text": "Its value is 4.81. Its value is 2.44. The other results are farther from 0."
+            },
+            {
+              "option": "8.1 − (−1.77)",
+              "text": "Its value is 9.87. Its value is 2.44. The other results are farther from 0."
+            }
+          ],
+          "right": "−5.7 + 8.14. Its value is 2.44. The other results are farther from 0."
+        }
+      ]
+    }
+  ]
+}

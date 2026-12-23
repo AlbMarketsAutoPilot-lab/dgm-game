@@ -1,0 +1,149 @@
+{
+  "id": "g7-1.3.3",
+  "number": "1.3.3",
+  "name": "Integer addition rules",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two rules for the sign",
+      "text": "Rule 1: if both signs are the same, add the absolute values and keep the sign. Rule 2: if the signs are different, subtract the absolute values and take the sign of the number farther from 0. So the sum of a positive and a negative number can be positive, negative or 0: it depends on their distances from 0. Two opposites always make 0. When you check a calculation, look at two things: was the right operation used, and is the sign right?"
+    },
+    {
+      "heading": "Example",
+      "text": "−900 + 750 = −(900 − 750), because −900 is farther from 0. But −900 + (−750) = −(900 + 750). And −900 + 900 is **0**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How can you find 63 + (−96)? Choose the right expression.",
+          "answer": "−(96 − 63)",
+          "wrong": [
+            {
+              "option": "96 + 63",
+              "text": "The signs are different, so subtract the absolute values. The signs are different: subtract the absolute values, and take the sign of the number farther from 0."
+            },
+            {
+              "option": "−(96 + 63)",
+              "text": "The signs are different, so subtract the absolute values. The signs are different: subtract the absolute values, and take the sign of the number farther from 0."
+            },
+            {
+              "option": "96 − 63",
+              "text": "The sum has the sign of −96, so it is negative. The signs are different: subtract the absolute values, and take the sign of the number farther from 0."
+            }
+          ],
+          "right": "−(96 − 63). The signs are different: subtract the absolute values, and take the sign of the number farther from 0."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which sum is positive?",
+          "answer": "67 + (−54)",
+          "wrong": [
+            {
+              "option": "37 + (−72)",
+              "text": "−72 is farther from 0, so the sum is negative. 67 is farther from 0, so the sum has its sign."
+            },
+            {
+              "option": "36 + (−77)",
+              "text": "−77 is farther from 0, so the sum is negative. 67 is farther from 0, so the sum has its sign."
+            },
+            {
+              "option": "−98 + 39",
+              "text": "−98 is farther from 0, so the sum is negative. 67 is farther from 0, so the sum has its sign."
+            }
+          ],
+          "right": "67 + (−54). 67 is farther from 0, so the sum has its sign."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "m is positive, n is negative, and |m| > |n|. What is true about m + n?",
+          "answer": "It is positive",
+          "wrong": [
+            {
+              "option": "It is negative",
+              "text": "That does not fit the rule of signs. m is farther from 0, so the sum has its sign."
+            },
+            {
+              "option": "It is 0",
+              "text": "That does not fit the rule of signs. m is farther from 0, so the sum has its sign."
+            },
+            {
+              "option": "You cannot know the sign",
+              "text": "The signs and sizes tell enough here. m is farther from 0, so the sum has its sign."
+            }
+          ],
+          "right": "It is positive. m is farther from 0, so the sum has its sign."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which sum is 0?",
+          "answer": "|−45| + (−45)",
+          "wrong": [
+            {
+              "option": "−(−45) + 45",
+              "text": "Its value is 90. The two numbers are opposites, and opposites add up to 0."
+            },
+            {
+              "option": "−45 + (−45)",
+              "text": "Its value is −90. The two numbers are opposites, and opposites add up to 0."
+            },
+            {
+              "option": "−|−45| + (−45)",
+              "text": "Its value is −90. The two numbers are opposites, and opposites add up to 0."
+            }
+          ],
+          "right": "|−45| + (−45). The two numbers are opposites, and opposites add up to 0."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Check Kai's work: −95 + (−75) = −170. Which sentence fits?",
+          "answer": "Nothing is wrong",
+          "wrong": [
+            {
+              "option": "The signs are different: subtract, do not add",
+              "text": "The signs are the same here. Both numbers are negative: 95 + 75 = 170, so the sum is −170."
+            },
+            {
+              "option": "The signs are the same: add, do not subtract",
+              "text": "That was done: 95 + 75 = 170. Both numbers are negative: 95 + 75 = 170, so the sum is −170."
+            },
+            {
+              "option": "The size is right, but the sign is wrong",
+              "text": "Look which number is farther from 0: the sign is right. Both numbers are negative: 95 + 75 = 170, so the sum is −170."
+            }
+          ],
+          "right": "Nothing is wrong. Both numbers are negative: 95 + 75 = 170, so the sum is −170."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Two integers have a positive sum. Which sentence can NOT be true?",
+          "answer": "Both integers are negative",
+          "wrong": [
+            {
+              "option": "One integer is 0",
+              "text": "5 + 0 = 5 is positive. Two negative integers have a negative sum."
+            },
+            {
+              "option": "The two integers are equal",
+              "text": "5 + 5 = 10 is positive. Two negative integers have a negative sum."
+            },
+            {
+              "option": "One integer is negative",
+              "text": "5 + (−2) = 3 is positive. Two negative integers have a negative sum."
+            }
+          ],
+          "right": "Both integers are negative. Two negative integers have a negative sum."
+        }
+      ]
+    }
+  ]
+}

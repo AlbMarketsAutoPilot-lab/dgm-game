@@ -13,7 +13,8 @@ export { add as dAdd, type DC, dd, type Dn, dq, F as dF, M as usd, md, mq, mul a
 export { add as fAdd, ans, calc, chain, F as frac, gcd, grid, how, K, line, M as mixed, mul as fMul, type R, raw, type RC, red, S, SF, slips, sub as fSub, two, v as val } from "../g5/t08";
 export { alt, NB } from "../g5/t14";
 
-export const C = (id: string, intro: GkChapter["intro"], quiz: GkChapter["quiz"]): GkChapter => ({ ...C5(id, intro, quiz), id: `g6-${id}` });
+const C6 = (id: string, intro: GkChapter["intro"], quiz: GkChapter["quiz"]): GkChapter => ({ ...C5(id, intro, quiz), id: `g6-${id}` });
+export { C6 as C };
 
 // ---- Metric and US ----
 let US = false;
@@ -29,8 +30,8 @@ export const many = (k: UnitKey) => UNIT[k][US ? 3 : 1];
 export const am = (n: string, k: UnitKey) => `${n}${NB}${/^(1|\d+\/\d+)$/.test(n) ? one(k) : many(k)}`;
 
 /** The chapters of a Topic from its quizzes and introductions: CH plain, CU with a Metric and a US version. Every chapter
- * reads the seed with its own stride. */
-export const makers = <T extends string>(quiz: Record<T, GkChapter["quiz"]>, intro: Record<T, IntroPart[]>) => {
+ * reads the seed with its own stride. `C`: the maker of a chapter, so that the grades above write their own ids. */
+export const makers = <T extends string>(quiz: Record<T, GkChapter["quiz"]>, intro: Record<T, IntroPart[]>, C = C6) => {
   let j = 0;
   const CH = (id: string, k: T): GkChapter => { j = (j % 10) + 1; return C(id, intro[k], noBan(intro[k], by(j, quiz[k]))); };
   const CU = (id: string, k: T): GkChapter => { const c = CH(id, k); return { ...c, us: { intro: c.intro, quiz: C(id, c.intro, usQuiz(noBan(c.intro, by(j + 3, quiz[k])))).quiz } }; };
