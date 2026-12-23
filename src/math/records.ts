@@ -58,6 +58,10 @@ export function gradeOf(p: MathPerson, course: ChapterEntry[] = COURSE): string 
   return grades[grades.length - 1];
 }
 
+/** The grade under a nickname on the Records page: its grade now; 14 and older: "Grade 8 and Algebra 1" (owner, 23 Dec 2026). */
+export const gradeLine = (p: MathPerson, course: ChapterEntry[] = COURSE): string =>
+  adult(p.age) ? courseFor(p.age).map((g) => GRADE_NAMES[g]).join(" and ") : GRADE_NAMES[gradeOf(p, course)];
+
 /**
  * A chapter on the Quizzes page (owner, 30 Nov 2026): "done" (open to try again: the best result is kept); "open": one of
  * the next 4 chapters of the nickname's course not yet done (the same ones games offer), or any chapter of a grade below

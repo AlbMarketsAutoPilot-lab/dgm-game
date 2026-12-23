@@ -28,7 +28,7 @@ import { clearGame, newGame, replay, saveGame, type DestinationId, type SavedGam
 import { TIPS, Tips, type TipId } from "./tips";
 import { standingWords } from "./standing";
 import { boatNeed, finishFace, needTag, needsSix, plainThrow, reachFace } from "./turn-info";
-import { blockFor, findPerson, mathOn, updatePerson } from "../math/progress";
+import { adult, blockFor, findPerson, mathOn, updatePerson } from "../math/progress";
 import { COURSE, loadChapter, loadGrades } from "../math/course";
 import { afterQuiz, offerFor } from "../math/play";
 import { askQuizForArea, askQuizToReceive, askQuizToUse, inviteMathMode, marketGift } from "./math-mode";
@@ -499,7 +499,7 @@ export class GameScreen {
     const kind = (id: string) => { const e = COURSE.find((c) => c.id === id), ch = e ? loadChapter(e) : null; return ch?.kind ?? "number"; };
     const offered = offerFor(p);
     await loadGrades(offered);
-    const r = await showQuiz(this.screen, offered, { block: (id) => blockFor(p, id),
+    const r = await showQuiz(this.screen, offered, { grades: adult(p.age), block: (id) => blockFor(p, id),
       gifts: (x) => newGifts(p, withGifts(afterQuiz(p, x, kind(x.chapter)))).map((g) => g.id) }); // M7: "You unlocked a gift!"
     if (!r?.done) return false;
     const after = withGifts(afterQuiz(p, r, kind(r.chapter))); // M7: the gifts its points now reach are kept

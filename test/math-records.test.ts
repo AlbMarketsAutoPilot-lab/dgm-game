@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import { COURSE } from "../src/math/course";
-import { CHAPTER_TOTAL, GRADE_NAMES, LEVELS, chapterPoints, chapterState, gradeOf, halvesLit, scoreOf } from "../src/math/records";
+import { CHAPTER_TOTAL, GRADE_NAMES, LEVELS, chapterPoints, chapterState, gradeLine, gradeOf, halvesLit, scoreOf } from "../src/math/records";
 import type { ChapterEntry } from "../src/math/course";
 import { GRADES } from "../src/math/progress";
 import type { MathPerson } from "../src/math/progress";
@@ -48,6 +48,7 @@ describe("the Records", () => {
     expect(gradeOf({ ...person({}), age: 5 })).toBe("gk");
     expect(gradeOf({ ...person({ "g5-1.1.3": "111111" }), age: 13 })).toBe("g8"); // a lower grade's chapter: never back
     expect(GRADES.every((g) => GRADE_NAMES[g])).toBe(true);
+    expect([10, 13, 14].map((age) => gradeLine({ ...person({}), age }))).toEqual(["Grade 5", "Grade 8", "Grade 8 and Algebra 1"]);
   });
   it("Quizzes page: done chapters, the next 4, and lower grades are open; the rest is locked", () => {
     const g5 = COURSE.find((e) => e.id === "g5-1.1.1")!;

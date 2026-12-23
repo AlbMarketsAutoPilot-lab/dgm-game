@@ -100,7 +100,8 @@
 - **Choosing:** each quiz first shows **4 chapters**: the next 4 not yet done, in course order. A chapter done in a game
   is never offered again in games (it can be practiced from the Records). Example, first quiz: 1.1.1–1.1.4; after doing
   1.1.2 the next quiz offers 1.1.1, 1.1.3, 1.1.4 and 1.2.1. **14 and older** (owner, 23 Dec 2026): the next 2 of Grade 8
-  and the next 2 of Algebra 1; when one has fewer than 2 left, the other fills up the 4.
+  and the next 2 of Algebra 1; when one has fewer than 2 left, the other fills up the 4. Their chapter cards also name the grade
+  ("Grade 8 · Lesson 1.1 · …"), as both grades have a 1.1.1.
 - **A chapter has 6 questions:** 2 easy (1 point each), 2 medium (3 points each), 2 hard (6 points each); 20 points in
   all. The person picks them in any order. Each has **4 answer buttons**.
 - **Introduction** before the questions: the concept in brief and an example (useful to parents who forgot).
@@ -420,7 +421,8 @@ Quizzes, a game within the game.
   switch Math mode on in the game (the game still invites at "Use Bonus card").
 - **The age chooses the grade** (owner: grades are American, so people never pick one): 5 = Kindergarten … 13 = Grade 8.
   From there everyone goes up grade by grade, so every age can reach Algebra 1. **14 and older** (14 to 100; owner, 23 Dec
-  2026) follow no school grade: Grade 8 and Algebra 1 are both open from the start. A nickname's grade is the first grade of its course not all done (or with no chapters
+  2026) follow no school grade: Grade 8 and Algebra 1 are both open from the start, and the Records page shows
+  "Grade 8 and Algebra 1" under their nickname. A nickname's grade is the first grade of its course not all done (or with no chapters
   yet); games serve that grade's chapters and never go back.
 - **Open chapters (Quizzes page):** the next 4 chapters not done of the nickname's course (the same ones games offer),
   every chapter already done (to improve it), and every chapter of a grade below the one the age starts at; for 14 and older, every chapter. Every other

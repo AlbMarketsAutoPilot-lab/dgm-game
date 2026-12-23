@@ -5,7 +5,7 @@
 import { newGifts, withGifts } from "../math/gifts";
 import { esc } from "../render/html";
 import { loadPeople, type MathPerson } from "../math/progress";
-import { GRADE_NAMES, LEVELS, POINTS, chapterPoints, chapterState, gradeOf, scoreOf } from "../math/records";
+import { GRADE_NAMES, LEVELS, POINTS, chapterPoints, chapterState, gradeLine, gradeOf, scoreOf } from "../math/records";
 import { GRADES, blockFor, deletePerson, findPerson, updatePerson } from "../math/progress";
 import { afterQuiz } from "../math/play";
 import { COURSE, hasTexts, loadChapter, loadGrades, type ChapterEntry } from "../math/course";
@@ -116,7 +116,7 @@ const inSavedGame = (nick: string): boolean =>
  * instead), and "Quizzes". */
 function card(p: MathPerson, i: number): string {
   const sc = scoreOf(p), any = sc.chapters.length > 0;
-  return `<article class="r-card r-nick"><h3>${esc(p.nick)}</h3><p class="r-grade-now">${esc(GRADE_NAMES[gradeOf(p)])}</p>`
+  return `<article class="r-card r-nick"><h3>${esc(p.nick)}</h3><p class="r-grade-now">${esc(gradeLine(p))}</p>`
     + (any ? summary(sc) : `${lanternRow(0)}<p class="r-nothing">${esc(RT.nothing)}</p>`)
     + `<div class="r-btns"><button class="r-details primary" data-i="${i}">${esc(RT.quizzes)}</button>`
     + `<button class="r-gifts primary" data-i="${i}">${esc(GT.button)}</button></div></article>`; // M7: that player's gifts
