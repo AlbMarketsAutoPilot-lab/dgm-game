@@ -2,7 +2,7 @@
 // kept after a quiz. No DOM, no game engine. Owner, 29 Nov 2026: a quiz dismissed before its 6th answer keeps nothing
 // (no bonus, nothing in Math Quizzes) and its chapter is offered again, from the beginning.
 import { COURSE, hasTexts, type ChapterEntry } from "./course";
-import { courseFor, nextBlock, type MathPerson } from "./progress";
+import { adult, courseFor, nextBlock, type MathPerson } from "./progress";
 import { chapterPoints } from "./records";
 
 /** How many chapters a quiz offers (§4). */
@@ -12,11 +12,17 @@ export const OFFER = 4;
  * questions yet (owner, 29 Nov 2026: test only, removed in M9). */
 export const SAMPLE = "g5-1.1.3";
 
-/** The next 4 chapters of the person's course not yet done in a game, in course order (never out of it). When none of
- * them has its questions yet: the lesson of the sample chapter (test only, until M9). */
+/** The next 4 chapters of the person's course not yet done in a game, in course order (never out of it). 14 and older
+ * (owner, 23 Dec 2026): the next 2 of Grade 8 and the next 2 of Algebra 1; when one has fewer left, the other fills up
+ * the 4. When none of them has its questions yet: the lesson of the sample chapter (test only, until M9). */
 export function offerFor(p: MathPerson, course: ChapterEntry[] = COURSE): ChapterEntry[] {
   const grades = courseFor(p.age);
-  const next = course.filter((e) => grades.includes(e.grade.id) && !(e.id in p.done)).slice(0, OFFER);
+  const left = course.filter((e) => grades.includes(e.grade.id) && !(e.id in p.done));
+  let next = left.slice(0, OFFER);
+  if (adult(p.age)) {
+    const [a, b] = grades.map((g) => left.filter((e) => e.grade.id === g)), half = OFFER / 2;
+    next = [...a.slice(0, Math.max(half, OFFER - b.length)), ...b.slice(0, Math.max(half, OFFER - a.length))];
+  }
   if (next.some(hasTexts)) return next;
   const s = course.find((e) => e.id === SAMPLE);
   return s ? course.filter((e) => e.grade.id === s.grade.id && e.lesson.number === s.lesson.number).slice(0, OFFER) : next;

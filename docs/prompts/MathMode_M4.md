@@ -28,7 +28,7 @@ STEP M4 (agreed plan, docs/prompts/MathMode.md, "Plan": nicknames and activation
 2. Activating: age and nickname (two people on one device never share a nickname; the screen says it should not be your real name; every popup that asks explains why: to show the right math questions and to keep the math progress).
 3. After the first time: each new game, every person picks their nickname (or plays without Math mode).
 4. Mid-game activation: the popups for a person who refused at the start (age and nickname asked then, with the same explanation).
-5. The math progress kept on the device per nickname, as section 7 says, plus the next block of each word/idea chapter (blocks in turn, after block 5 back to block 1). The age chooses the course (age 10 = Grade 5; 13 and older Grade 8, then Algebra 1).
+5. The math progress kept on the device per nickname, as section 7 says, plus the next block of each word/idea chapter (blocks in turn, after block 5 back to block 1). The age chooses the course (age 10 = Grade 5; 13 = Grade 8; 14 and older Grade 8 and Algebra 1, both open).
 
 FIRST TASK: read the files, then propose (short): the screens and popups in order, where each one appears, and every text word for word, plus how the per-nickname progress is stored. No code and no files before I approve the plan and the texts. Then build one screen at a time, each shown to me before the next.
 ```

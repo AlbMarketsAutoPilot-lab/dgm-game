@@ -1825,9 +1825,10 @@
   and 1.10.1 to 1.10.4. Pictures: `iline` can carry arrows (`jp`: sums, differences and equal jumps; a turn goes one row
   higher); seen at 390x844, 360x640 and 844x390. Repaired on the way: a minus sign alone at the end of a line before "(" or "|"
   (`src/ui/quiz.ts`, for every grade), too few right numbers in the greatest place, results of introductions that were also answers.
-  Who is offered Grade 7 (`courseFor`, `test/math-play.test.ts`): players of 12, from 1.1.1. Players of 13 and
-  older start with Grade 8 and finish with Algebra 1 (owner, 23 Dec 2026; before, 14 and older started with Grade 6); until
-  Grade 8 has chapters, they get the sample lesson, and every chapter up to Grade 7 is open to them on the Quizzes page.
+  Who is offered Grade 7 (`courseFor`, `test/math-play.test.ts`): players of 12, from 1.1.1. **Ages** (owner,
+  23 Dec 2026): 13 starts with Grade 8 and goes up like every age; 14 and older (before: from Grade 6) have Grade 8 and
+  Algebra 1 both open from the start (`adult`), and games offer them the next 2 chapters of each (`offerFor`). Until these
+  grades have chapters, 13 and older get the sample lesson, and every chapter up to Grade 7 is open to them on the Quizzes page.
 - **Next:** Grade 7 Topic 2, in a new session (medium effort), from its card `docs/prompts/MathMode_M9_G7.md`, which ends with the
   prompts to paste.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own

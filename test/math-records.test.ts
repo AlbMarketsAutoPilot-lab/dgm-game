@@ -44,7 +44,7 @@ describe("the Records", () => {
     expect(gradeOf({ ...person({}), age: 10 })).toBe("g5");
     expect(gradeOf({ ...person({ "g5-1.1.3": "111111" }), age: 10 })).toBe("g5");
     expect(gradeOf({ ...person(Object.fromEntries(g5.map((e) => [e.id, "101010"]))), age: 10 })).toBe("g6");
-    expect(gradeOf({ ...person({}), age: 14 })).toBe("g8"); // 13 and older start at Grade 8
+    expect(gradeOf({ ...person({}), age: 14 })).toBe("g8"); // Grade 8 first, Algebra 1 when it is all done
     expect(gradeOf({ ...person({}), age: 5 })).toBe("gk");
     expect(gradeOf({ ...person({ "g5-1.1.3": "111111" }), age: 13 })).toBe("g8"); // a lower grade's chapter: never back
     expect(GRADES.every((g) => GRADE_NAMES[g])).toBe(true);
@@ -55,7 +55,10 @@ describe("the Records", () => {
     const course = [ch("g4", 1), ...[1, 2, 3, 4, 5, 6].map((n) => ch("g5", n)), ch("g6", 1)];
     const tiger = { ...person({ "g5-1.1.2": "111111" }), age: 10 };
     expect(course.map((e) => chapterState(tiger, e, course))).toEqual(["open", "open", "done", "open", "open", "open", "locked", "locked"]);
-    const grown = { ...person({}), age: 14 }; // starts at Grade 8: the grades below are open to practice
+    const grown = { ...person({}), age: 14 }; // every grade is open, Grade 8 and Algebra 1 too
     expect(course.map((e) => chapterState(grown, e, course))).toEqual(["open", "open", "open", "open", "open", "open", "open", "open"]);
+    const high = ["g8", "alg1"].flatMap((g) => [1, 2, 3, 4, 5].map((n) => ch(g, n)));
+    expect(high.every((e) => chapterState(grown, e, high) === "open")).toBe(true);
+    expect(high.map((e) => chapterState({ ...person({}), age: 13 }, e, high) === "open")).toEqual([true, true, true, true, ...Array(6).fill(false)]);
   });
 });
