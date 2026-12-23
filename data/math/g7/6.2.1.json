@@ -1,0 +1,199 @@
+{
+  "id": "g7-6.2.1",
+  "number": "6.2.1",
+  "name": "Make an estimate from sample data",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "From the sample to all",
+      "text": "A random sample is like the population, only smaller. So the parts are about the same. Divide the population by the sample to see how many times larger it is, and multiply the number in the sample by it. Or find the percent in the sample, and take the same percent of the population. If the sample has a list of numbers, find the mean first, and multiply it by the number of all. Never add or subtract the difference between sample and population. The result is an estimate."
+    },
+    {
+      "heading": "Example",
+      "text": "18 of 200 people in a sample have a boat. The state has 500,000 people, 2,500 times as many: 2,500 × 18 = **45,000**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "In a random sample of 25 of the 200 books in a library, 8 are novels. About how many of all the books are novels?",
+          "answer": "64",
+          "wrong": [
+            {
+              "option": "56",
+              "text": "Multiply 8 by 8. 200 ÷ 25 = 8, so the population is 8 times the sample: 8 × 8 = 64."
+            },
+            {
+              "option": "54",
+              "text": "That is 10 too little. 200 ÷ 25 = 8, so the population is 8 times the sample: 8 × 8 = 64."
+            },
+            {
+              "option": "183",
+              "text": "The difference does not stay the same. Multiply instead. 200 ÷ 25 = 8, so the population is 8 times the sample: 8 × 8 = 64."
+            }
+          ],
+          "right": "64. 200 ÷ 25 = 8, so the population is 8 times the sample: 8 × 8 = 64."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "In a random sample of 25 of the 500 students of a school, 84% walk to school. About how many of all the students walk to school?",
+          "answer": "420",
+          "wrong": [
+            {
+              "option": "470",
+              "text": "That takes 94%. 84% of 500: 0.84 × 500 = 420."
+            },
+            {
+              "option": "441",
+              "text": "The sample belongs to the population. Do not add it. 84% of 500: 0.84 × 500 = 420."
+            },
+            {
+              "option": "430",
+              "text": "That is 10 too much. 84% of 500: 0.84 × 500 = 420."
+            }
+          ],
+          "right": "420. 84% of 500: 0.84 × 500 = 420."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "In a random sample of 6 classes of a school, there are 6, 5, 8, 0, 2, and 0 left-handed students. The school has 70 classes. About how many left-handed students are there in all?",
+          "answer": "245",
+          "wrong": [
+            {
+              "option": "1,470",
+              "text": "That is the sum of all 6 numbers for each of the classes. Use the mean. The mean is 21 ÷ 6 = 3.5. For 70 classes: 3.5 × 70 = 245."
+            },
+            {
+              "option": "560",
+              "text": "That uses the greatest number of the sample. The mean is 21 ÷ 6 = 3.5. For 70 classes: 3.5 × 70 = 245."
+            },
+            {
+              "option": "315",
+              "text": "The mean is 3.5, not 4.5. The mean is 21 ÷ 6 = 3.5. For 70 classes: 3.5 × 70 = 245."
+            }
+          ],
+          "right": "245. The mean is 21 ÷ 6 = 3.5. For 70 classes: 3.5 × 70 = 245."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "About how many of all 1,100 students take the bike?",
+          "answer": "400",
+          "wrong": [
+            {
+              "option": "700",
+              "text": "Those are all the other students. The sample has 3 + 20 + 17 + 15 = 55 students, and 1,100 ÷ 55 = 20. So 20 × 20 = 400."
+            },
+            {
+              "option": "410",
+              "text": "That is 10 too much. The sample has 3 + 20 + 17 + 15 = 55 students, and 1,100 ÷ 55 = 20. So 20 × 20 = 400."
+            },
+            {
+              "option": "275",
+              "text": "The four groups are not equally large. The sample has 3 + 20 + 17 + 15 = 55 students, and 1,100 ÷ 55 = 20. So 20 × 20 = 400."
+            }
+          ],
+          "right": "400. The sample has 3 + 20 + 17 + 15 = 55 students, and 1,100 ÷ 55 = 20. So 20 × 20 = 400.",
+          "pic": {
+            "kind": "freq",
+            "head": [
+              "Way",
+              "In the sample"
+            ],
+            "rows": [
+              [
+                "Bus",
+                3
+              ],
+              [
+                "Bike",
+                20
+              ],
+              [
+                "Car",
+                17
+              ],
+              [
+                "Train",
+                15
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "1,680 students: about how many more choose judo than soccer?",
+          "answer": "504",
+          "wrong": [
+            {
+              "option": "180",
+              "text": "The population is 28 times the sample, not 10 times. In the sample, it is 21 − 3 = 18 more. 1,680 ÷ 60 = 28, and 28 × 18 = 504."
+            },
+            {
+              "option": "532",
+              "text": "Check the difference in the sample. In the sample, it is 21 − 3 = 18 more. 1,680 ÷ 60 = 28, and 28 × 18 = 504."
+            },
+            {
+              "option": "672",
+              "text": "That adds the two groups. Subtract them. In the sample, it is 21 − 3 = 18 more. 1,680 ÷ 60 = 28, and 28 × 18 = 504."
+            }
+          ],
+          "right": "504. In the sample, it is 21 − 3 = 18 more. 1,680 ÷ 60 = 28, and 28 × 18 = 504.",
+          "pic": {
+            "kind": "freq",
+            "head": [
+              "Sport",
+              "In the sample"
+            ],
+            "rows": [
+              [
+                "Soccer",
+                3
+              ],
+              [
+                "Tennis",
+                17
+              ],
+              [
+                "Judo",
+                21
+              ],
+              [
+                "Hockey",
+                19
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "In a random sample of 80 cups, 7 have a crack. A café needs 1,679 good cups. About how many cups should be ordered?",
+          "answer": "1,840",
+          "wrong": [
+            {
+              "option": "1,518",
+              "text": "Order more than 1,679, not fewer. 73 of 80 are good. 1,679 ÷ 73 = 23, and 23 × 80 = 1,840."
+            },
+            {
+              "option": "1,686",
+              "text": "The sample has 7 bad ones, but the order has more. 73 of 80 are good. 1,679 ÷ 73 = 23, and 23 × 80 = 1,840."
+            },
+            {
+              "option": "1,759",
+              "text": "Do not add the sample. Look at the part that is good. 73 of 80 are good. 1,679 ÷ 73 = 23, and 23 × 80 = 1,840."
+            }
+          ],
+          "right": "1,840. 73 of 80 are good. 1,679 ÷ 73 = 23, and 23 × 80 = 1,840."
+        }
+      ]
+    }
+  ]
+}

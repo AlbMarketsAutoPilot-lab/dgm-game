@@ -1,0 +1,149 @@
+{
+  "id": "g7-6.1.1",
+  "number": "6.1.1",
+  "name": "Populations and samples",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The whole and a part",
+      "text": "The population is the whole group that you want to know about. It can be people, but also books, trees or bulbs. A sample is a part of the population that you really ask, count or test. You use a sample when the population is very large, or when a test spoils the things. A small group you can ask as a whole. What you see in a sample is an estimate for the population, never a sure result. To see how large a sample is, divide it by the population and write a percent."
+    },
+    {
+      "heading": "Example",
+      "text": "A town has 90,000 people, and 450 of them are asked. The sample is 450 ÷ 90,000 = 0.005 of the population, or **0.5%**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Kai opens 20 of the 500 melons on a truck to see if they are ripe. What is the sample?",
+          "answer": "The 20 melons picked by Kai",
+          "wrong": [
+            {
+              "option": "All 500 melons on the truck",
+              "text": "That is the whole population. The sample is the part of the population that is really studied."
+            },
+            {
+              "option": "All melons in the world",
+              "text": "The question is only about the melons on the truck. The sample is the part of the population that is really studied."
+            },
+            {
+              "option": "The other 480 melons on the truck",
+              "text": "Those are the melons that were not picked. The sample is the part of the population that is really studied."
+            }
+          ],
+          "right": "The 20 melons picked by Kai. The sample is the part of the population that is really studied."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Ana checks 80 of the 13,520 trees in a forest for insects. Why is it good to take a sample here?",
+          "answer": "It takes too long with all 13,520",
+          "wrong": [
+            {
+              "option": "The trees that are left are all the same",
+              "text": "If they were all the same, one of the trees would be enough. A sample of 80 is quick, and it can tell a lot about all 13,520."
+            },
+            {
+              "option": "A sample is always exactly right",
+              "text": "A sample gives an estimate, not the exact result. A sample of 80 is quick, and it can tell a lot about all 13,520."
+            },
+            {
+              "option": "A sample has more data than the population",
+              "text": "A sample is a part, so it has less data. A sample of 80 is quick, and it can tell a lot about all 13,520."
+            }
+          ],
+          "right": "It takes too long with all 13,520. A sample of 80 is quick, and it can tell a lot about all 13,520."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana tests 27 of the 1,350 bulbs from a factory until they burn out. The sample is what percent of the population?",
+          "answer": "2%",
+          "wrong": [
+            {
+              "option": "1%",
+              "text": "That is only half of it. 27 ÷ 1,350 = 0.02, and that is 2%."
+            },
+            {
+              "option": "50%",
+              "text": "That divides the population by the sample. 27 ÷ 1,350 = 0.02, and that is 2%."
+            },
+            {
+              "option": "4%",
+              "text": "That is twice too much. 27 ÷ 1,350 = 0.02, and that is 2%."
+            }
+          ],
+          "right": "2%. 27 ÷ 1,350 = 0.02, and that is 2%."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The population is the 1,560 bulbs from a factory. Which group is a sample of it?",
+          "answer": "60 of the bulbs from the factory",
+          "wrong": [
+            {
+              "option": "60 workers of the factory",
+              "text": "The population has only bulbs. A sample is a part of the population."
+            },
+            {
+              "option": "60 bulbs from another factory",
+              "text": "These bulbs do not belong to the population. A sample is a part of the population."
+            },
+            {
+              "option": "All 1,560 bulbs from the factory",
+              "text": "That is the whole population, not a part of it. A sample is a part of the population."
+            }
+          ],
+          "right": "60 of the bulbs from the factory. A sample is a part of the population."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which question does not need a sample?",
+          "answer": "At what time do the 7 people in our office start?",
+          "wrong": [
+            {
+              "option": "Which songs do the teenagers of a country like?",
+              "text": "This population is too large, so take a sample. This group is small, so everyone can be in the study."
+            },
+            {
+              "option": "How many emails do the 9,000 workers of a company get?",
+              "text": "This population is too large, so take a sample. This group is small, so everyone can be in the study."
+            },
+            {
+              "option": "How often do the people of a country go to the movies?",
+              "text": "This population is too large, so take a sample. This group is small, so everyone can be in the study."
+            }
+          ],
+          "right": "At what time do the 7 people in our office start? This group is small, so everyone can be in the study."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "In a sample of 25 of the 400 phones from a factory, 6 have a scratch. Which sentence must be true?",
+          "answer": "At least 6 of all the phones have a scratch",
+          "wrong": [
+            {
+              "option": "Exactly 6 of all the phones have a scratch",
+              "text": "There can be more of them outside the sample. The 6 in the sample belong to the population, so there are at least 6."
+            },
+            {
+              "option": "Exactly 96 of all the phones have a scratch",
+              "text": "That is a good estimate, but it is not sure. The 6 in the sample belong to the population, so there are at least 6."
+            },
+            {
+              "option": "At most 6 of all the phones have a scratch",
+              "text": "There can be more of them outside the sample. The 6 in the sample belong to the population, so there are at least 6."
+            }
+          ],
+          "right": "At least 6 of all the phones have a scratch. The 6 in the sample belong to the population, so there are at least 6."
+        }
+      ]
+    }
+  ]
+}

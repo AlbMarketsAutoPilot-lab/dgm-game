@@ -712,3 +712,5 @@ export const CHAPTERS: GkChapter[] = [
   CH("8.3.1", "cq"), CU("8.3.2", "bp"), CH("8.4.1", "ft"), CH("8.4.2", "cf"), CU("8.4.3", "ih"), CH("8.4.4", "cg"),
   CU("8.5.1", "ma"), CH("8.5.2", "iq"), CU("8.5.3", "ic"), CH("8.6.1", "cs"), CU("8.6.2", "ou"), CH("8.7.1", "dd"),
 ];
+// used again by Grade 7 Topic 6
+export { and, big, bx, type Box, type Cx, dp, dots, five, J, list, mad, mean, meanW, med, medW, mix, mode, OPS, other, span, srt, sum, uniq, W5 };

@@ -1868,7 +1868,17 @@
   checks each line of a correction to have the same solutions. No measurement units. Pictures: no new kind (`xbar` with the rows "Left"
   and "Right", `ray`); seen at 390x844, 360x640 and 844x390. Repaired on the way: a missing divisor that could be 0, sign slips that were
   no integers (numbers now chosen so that they are), reciprocals written as mixed numbers, and picture questions of 3 lines.
-- **Next:** Grade 7 Topic 6, in a new session (medium effort), from its card `docs/prompts/MathMode_M9_G7.md`, which ends with the
+- **Grade 7 Topic 6 "Use Sampling to Draw Inferences About Populations" (M9, 23 Dec 2026), 9 chapters, 6.1.1 to 6.4.1** (owner's
+  list, 4 lessons; the "Also consider" item is chapter 6.2.5; none created). `src/math/g7/t06.ts`, 58 question makers (Common Core
+  7.SP.A.1, 7.SP.A.2, 7.SP.B.3, 7.SP.B.4): population and sample, what a sample can say for sure; random, representative and biased
+  samples, and to which side a biased one leads; estimates from a sample, a table and several samples, also of different sizes; measures
+  read from bars, dot plots and tables, with a missing bar; box plots as samples of a population; animals marked and caught again; two
+  populations compared by center and spread, the difference measured in interquartile ranges and in mean absolute deviations (MAD). The
+  measures and box plots of Grade 6 Topic 8 are used again (exported at the end of `g6/t08.ts`). `test/g7/check06.ts` works every answer
+  out on its own; plans for samples are judged by whom they ask. **Metric and US:** 6.2.3, 6.3.1 and 6.4.1. Pictures: no new kind;
+  `dplot` has `two`, a second plot B under A over the same numbers; seen at 390x844, 360x640 and 844x390. Repaired on the way: a
+  condition that could never be met (it hung 6.3.1), double dot plots too small on a phone held sideways, a sentence of Grade 6.
+- **Next:** Grade 7 Topic 7, in a new session (medium effort), from its card `docs/prompts/MathMode_M9_G7.md`, which ends with the
   prompts to paste.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

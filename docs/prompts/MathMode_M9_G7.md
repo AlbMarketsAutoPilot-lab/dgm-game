@@ -67,6 +67,8 @@ nearest Topic alone (table below).
   lists of terms `cmb`, `mulT`, `prod`, `eqv` for linear expressions are in `t04.ts`).
   `xbar` with the rows "Left" and "Right" shows an equation with tiles; `ray` also halves, thirds and quarters (Grade 7 Topic 5;
   equations and inequalities with their steps, `line`, `par`, `quo` and `solve`, are in `t05.ts`).
+  `dplot` with `two` shows two dot plots, A and B, over the same numbers (Grade 7 Topic 6; box plots and plans for samples are in
+  `t06.ts`, and the measures of a list are exported by `g6/t08.ts`).
 - **A new kind only when a chapter needs it** (for example circles, crossing lines with angles, spinners, tree diagrams of outcomes): one kind
   with options, not several alike; the look of the others; numbers readable at 844x390 (grids at most 6 spaces high,
   `quad4` 5 across and 3 up); texts in a picture question at most two lines on a phone.

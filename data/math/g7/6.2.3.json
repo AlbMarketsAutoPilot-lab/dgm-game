@@ -1,0 +1,473 @@
+{
+  "id": "g7-6.2.3",
+  "number": "6.2.3",
+  "name": "Box plots",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "A sample in five numbers",
+      "text": "A box plot shows the least number, the first quartile, the median, the third quartile, and the greatest number of a sample. They cut the sample into four parts with about one quarter of the data each. If the sample is random, the same is true for the population: about one quarter of all lies in each part. The box is the middle half, and its length is the interquartile range. A box plot does not show how many numbers there are, and it does not show the mean."
+    },
+    {
+      "heading": "Example",
+      "text": "If the box of a sample goes from 300 to 437, the interquartile range is 437 − 300 = **137**, and about half of all lie between these numbers."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How long is the box, from its left end to its right end?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "That goes only from the median to the right end of the box. The interquartile range is the length of the box: 36 − 30 = 6."
+            },
+            {
+              "option": "4",
+              "text": "That goes only from the left end of the box to the median. The interquartile range is the length of the box: 36 − 30 = 6."
+            },
+            {
+              "option": "5",
+              "text": "That is 1 too little. The interquartile range is the length of the box: 36 − 30 = 6."
+            }
+          ],
+          "right": "6. The interquartile range is the length of the box: 36 − 30 = 6.",
+          "pic": {
+            "kind": "bplot",
+            "from": 20,
+            "st": 1,
+            "boxes": [
+              [
+                25,
+                30,
+                34,
+                36,
+                38
+              ]
+            ],
+            "t": "Length of a rope (m)"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Between which two numbers does the middle half lie?",
+          "answer": "18 and 27",
+          "wrong": [
+            {
+              "option": "23 and 30",
+              "text": "That is the upper half of the data. The box holds the middle half. It goes from 18 to 27."
+            },
+            {
+              "option": "23 and 27",
+              "text": "That is only one quarter of the data. The box holds the middle half. It goes from 18 to 27."
+            },
+            {
+              "option": "16 and 23",
+              "text": "That is the lower half of the data. The box holds the middle half. It goes from 18 to 27."
+            }
+          ],
+          "right": "18 and 27. The box holds the middle half. It goes from 18 to 27.",
+          "pic": {
+            "kind": "bplot",
+            "from": 15,
+            "st": 1,
+            "boxes": [
+              [
+                16,
+                18,
+                23,
+                27,
+                30
+              ]
+            ],
+            "t": "Songs on a playlist"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Of 2,300 games, about how many have under 33 points?",
+          "answer": "575",
+          "wrong": [
+            {
+              "option": "460",
+              "text": "The five numbers cut the data into four parts, not five. The first quartile is 33. One quarter of the sample is on this side, and 25% of 2,300 is 575."
+            },
+            {
+              "option": "2,300",
+              "text": "Those are all the games. The first quartile is 33. One quarter of the sample is on this side, and 25% of 2,300 is 575."
+            },
+            {
+              "option": "1,150",
+              "text": "Count the parts of the box plot on this side. The first quartile is 33. One quarter of the sample is on this side, and 25% of 2,300 is 575."
+            }
+          ],
+          "right": "575. The first quartile is 33. One quarter of the sample is on this side, and 25% of 2,300 is 575.",
+          "pic": {
+            "kind": "bplot",
+            "from": 25,
+            "st": 1,
+            "boxes": [
+              [
+                28,
+                33,
+                36,
+                38,
+                41
+              ]
+            ],
+            "t": "Points in a game"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which numbers give this box plot?",
+          "answer": "30, 32, 34, 36, 38, 42, 44",
+          "wrong": [
+            {
+              "option": "30, 32, 34, 36, 38, 40, 44",
+              "text": "The third quartile of these numbers is another one. The median is the 4th number, 36. The quartiles are the 2nd number, 32, and the 6th number, 42."
+            },
+            {
+              "option": "30, 32, 34, 37, 38, 42, 44",
+              "text": "The median of these numbers is another one. The median is the 4th number, 36. The quartiles are the 2nd number, 32, and the 6th number, 42."
+            },
+            {
+              "option": "28, 32, 34, 36, 38, 42, 44",
+              "text": "The lines reach to the least and the greatest number. The median is the 4th number, 36. The quartiles are the 2nd number, 32, and the 6th number, 42."
+            }
+          ],
+          "right": "30, 32, 34, 36, 38, 42, 44. The median is the 4th number, 36. The quartiles are the 2nd number, 32, and the 6th number, 42.",
+          "pic": {
+            "kind": "bplot",
+            "from": 25,
+            "st": 1,
+            "boxes": [
+              [
+                30,
+                32,
+                36,
+                42,
+                44
+              ]
+            ],
+            "t": "Songs on a playlist"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What does this box plot NOT tell you?",
+          "answer": "The number of fish",
+          "wrong": [
+            {
+              "option": "The range",
+              "text": "It goes from end to end: 78 − 52 = 26. Each part holds one quarter, but nobody knows of how many."
+            },
+            {
+              "option": "The third quartile",
+              "text": "The box ends there: 74. Each part holds one quarter, but nobody knows of how many."
+            },
+            {
+              "option": "The median",
+              "text": "It is the red line in the box: 64. Each part holds one quarter, but nobody knows of how many."
+            }
+          ],
+          "right": "The number of fish. Each part holds one quarter, but nobody knows of how many.",
+          "pic": {
+            "kind": "bplot",
+            "from": 40,
+            "st": 2,
+            "boxes": [
+              [
+                52,
+                58,
+                64,
+                74,
+                78
+              ]
+            ],
+            "t": "Length of a fish (cm)"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The greatest number was wrong. It is 62. What changes?",
+          "answer": "Only the range",
+          "wrong": [
+            {
+              "option": "The range and the interquartile range",
+              "text": "The quartiles stay where they are, and so does the box. Only one end moves, and the box stays. The new range is 62 − 6 = 56."
+            },
+            {
+              "option": "The range and the median",
+              "text": "The median stays in the middle of the ordered data. Only one end moves, and the box stays. The new range is 62 − 6 = 56."
+            },
+            {
+              "option": "Only the median",
+              "text": "The median stays in the middle of the ordered data. Only one end moves, and the box stays. The new range is 62 − 6 = 56."
+            }
+          ],
+          "right": "Only the range. Only one end moves, and the box stays. The new range is 62 − 6 = 56.",
+          "pic": {
+            "kind": "bplot",
+            "from": 0,
+            "st": 2,
+            "boxes": [
+              [
+                6,
+                10,
+                26,
+                30,
+                38
+              ]
+            ],
+            "t": "Weight of a parcel (kg)"
+          }
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "A sample in five numbers",
+        "text": "A box plot shows the least number, the first quartile, the median, the third quartile, and the greatest number of a sample. They cut the sample into four parts with about one quarter of the data each. If the sample is random, the same is true for the population: about one quarter of all lies in each part. The box is the middle half, and its length is the interquartile range. A box plot does not show how many numbers there are, and it does not show the mean."
+      },
+      {
+        "heading": "Example",
+        "text": "If the box of a sample goes from 300 to 437, the interquartile range is 437 − 300 = **137**, and about half of all lie between these numbers."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "How long is the box, from its left end to its right end?",
+            "answer": "10",
+            "wrong": [
+              {
+                "option": "6",
+                "text": "That goes only from the median to the right end of the box. The interquartile range is the length of the box: 26 − 16 = 10."
+              },
+              {
+                "option": "4",
+                "text": "That goes only from the left end of the box to the median. The interquartile range is the length of the box: 26 − 16 = 10."
+              },
+              {
+                "option": "9",
+                "text": "That is 1 too little. The interquartile range is the length of the box: 26 − 16 = 10."
+              }
+            ],
+            "right": "10. The interquartile range is the length of the box: 26 − 16 = 10.",
+            "pic": {
+              "kind": "bplot",
+              "from": 10,
+              "st": 2,
+              "boxes": [
+                [
+                  12,
+                  16,
+                  20,
+                  26,
+                  40
+                ]
+              ],
+              "t": "Length of a fish (in.)"
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Between which two numbers does the middle half lie?",
+            "answer": "8 and 28",
+            "wrong": [
+              {
+                "option": "2 and 36",
+                "text": "Those are all the data. The box holds the middle half. It goes from 8 to 28."
+              },
+              {
+                "option": "12 and 28",
+                "text": "That is only one quarter of the data. The box holds the middle half. It goes from 8 to 28."
+              },
+              {
+                "option": "12 and 36",
+                "text": "That is the upper half of the data. The box holds the middle half. It goes from 8 to 28."
+              }
+            ],
+            "right": "8 and 28. The box holds the middle half. It goes from 8 to 28.",
+            "pic": {
+              "kind": "bplot",
+              "from": 0,
+              "st": 2,
+              "boxes": [
+                [
+                  2,
+                  8,
+                  12,
+                  28,
+                  36
+                ]
+              ],
+              "t": "Weight of a parcel (lb)"
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Of 2,000 ropes, about how many measure over 12 yards?",
+            "answer": "1,500",
+            "wrong": [
+              {
+                "option": "200",
+                "text": "Each part stands for 25%, not 10%. The first quartile is 12. Three quarters of the sample is on this side, and 75% of 2,000 is 1,500."
+              },
+              {
+                "option": "1,000",
+                "text": "Count the parts of the box plot on this side. The first quartile is 12. Three quarters of the sample is on this side, and 75% of 2,000 is 1,500."
+              },
+              {
+                "option": "2,000",
+                "text": "Those are all the ropes. The first quartile is 12. Three quarters of the sample is on this side, and 75% of 2,000 is 1,500."
+              }
+            ],
+            "right": "1,500. The first quartile is 12. Three quarters of the sample is on this side, and 75% of 2,000 is 1,500.",
+            "pic": {
+              "kind": "bplot",
+              "from": 0,
+              "st": 2,
+              "boxes": [
+                [
+                  2,
+                  12,
+                  18,
+                  26,
+                  32
+                ]
+              ],
+              "t": "Length of a rope (yd)"
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Which numbers give this box plot?",
+            "answer": "11, 19, 20, 22, 24, 26, 29",
+            "wrong": [
+              {
+                "option": "11, 19, 20, 22, 24, 26, 27",
+                "text": "The lines reach to the least and the greatest number. The median is the 4th number, 22. The quartiles are the 2nd number, 19, and the 6th number, 26."
+              },
+              {
+                "option": "11, 17, 20, 22, 24, 26, 29",
+                "text": "The first quartile of these numbers is another one. The median is the 4th number, 22. The quartiles are the 2nd number, 19, and the 6th number, 26."
+              },
+              {
+                "option": "11, 19, 20, 23, 24, 26, 29",
+                "text": "The median of these numbers is another one. The median is the 4th number, 22. The quartiles are the 2nd number, 19, and the 6th number, 26."
+              }
+            ],
+            "right": "11, 19, 20, 22, 24, 26, 29. The median is the 4th number, 22. The quartiles are the 2nd number, 19, and the 6th number, 26.",
+            "pic": {
+              "kind": "bplot",
+              "from": 10,
+              "st": 1,
+              "boxes": [
+                [
+                  11,
+                  19,
+                  22,
+                  26,
+                  29
+                ]
+              ],
+              "t": "Pages in a chapter"
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "What can you NOT read from this box plot?",
+            "answer": "The number of fish",
+            "wrong": [
+              {
+                "option": "The median",
+                "text": "It is the red line in the box: 21. Each part holds one quarter, but nobody knows of how many."
+              },
+              {
+                "option": "The range",
+                "text": "It goes from end to end: 25 − 11 = 14. Each part holds one quarter, but nobody knows of how many."
+              },
+              {
+                "option": "The interquartile range",
+                "text": "It is the length of the box: 23 − 13 = 10. Each part holds one quarter, but nobody knows of how many."
+              }
+            ],
+            "right": "The number of fish. Each part holds one quarter, but nobody knows of how many.",
+            "pic": {
+              "kind": "bplot",
+              "from": 10,
+              "st": 1,
+              "boxes": [
+                [
+                  11,
+                  13,
+                  21,
+                  23,
+                  25
+                ]
+              ],
+              "t": "Length of a fish (in.)"
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "20 ropes measure under 35 yards. Estimate the sample size.",
+            "answer": "80",
+            "wrong": [
+              {
+                "option": "20",
+                "text": "That is one quarter of the sample. 20 is one quarter. 4 × 20 = 80."
+              },
+              {
+                "option": "100",
+                "text": "The sample has four quarters. 20 is one quarter. 4 × 20 = 80."
+              },
+              {
+                "option": "90",
+                "text": "That is 10 too much. 20 is one quarter. 4 × 20 = 80."
+              }
+            ],
+            "right": "80. 20 is one quarter. 4 × 20 = 80.",
+            "pic": {
+              "kind": "bplot",
+              "from": 0,
+              "st": 5,
+              "boxes": [
+                [
+                  15,
+                  35,
+                  55,
+                  70,
+                  95
+                ]
+              ],
+              "t": "Length of a rope (yd)"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

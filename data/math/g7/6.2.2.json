@@ -1,0 +1,264 @@
+{
+  "id": "g7-6.2.2",
+  "number": "6.2.2",
+  "name": "Interpret charts and graphs to find mean, median, mode, and range",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Read first, then calculate",
+      "text": "A chart shows the data, and you find the numbers in it. Read each bar at the scale. In a dot plot, every dot is one number. In a frequency table, the second row tells how often each number comes. Then use the numbers: the mean is the sum divided by how many there are, the median is the middle one in order, the mode comes most often, and the range is the greatest minus the least. If a bar is missing and you know the mean, find the sum of all bars first."
+    },
+    {
+      "heading": "Example",
+      "text": "Four bars of 100, 120, 150, and 190 have the sum 560, so the mean is 560 ÷ 4 = **140**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The bars show rides. What is the median?",
+          "answer": "18",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "That is only the second number in order. In order: 4, 10, 18, 19, 25. The middle number is 18."
+            },
+            {
+              "option": "4",
+              "text": "That is the bar in the middle. Put the numbers in order first. In order: 4, 10, 18, 19, 25. The middle number is 18."
+            },
+            {
+              "option": "17",
+              "text": "That is 1 too little. In order: 4, 10, 18, 19, 25. The middle number is 18."
+            }
+          ],
+          "right": "18. In order: 4, 10, 18, 19, 25. The middle number is 18.",
+          "pic": {
+            "kind": "bars",
+            "labels": [
+              "Mon",
+              "Tue",
+              "Wed",
+              "Thu",
+              "Fri"
+            ],
+            "vals": [
+              10,
+              19,
+              4,
+              25,
+              18
+            ],
+            "max": 25,
+            "by": 5
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The dot plot shows a sample. What is its range?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "31",
+              "text": "That is the least number. 38 − 31 = 7."
+            },
+            {
+              "option": "32",
+              "text": "That is the mode, the number with the most dots. 38 − 31 = 7."
+            },
+            {
+              "option": "34",
+              "text": "That is the median, the number in the middle. 38 − 31 = 7."
+            }
+          ],
+          "right": "7. 38 − 31 = 7.",
+          "pic": {
+            "kind": "dplot",
+            "from": 31,
+            "xs": [
+              1,
+              4,
+              0,
+              2,
+              2,
+              2,
+              1,
+              1
+            ],
+            "t": "Pages in a chapter"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The bars show visitors. What is the mean for a day?",
+          "answer": "8.2",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "That is the median. 7 + 11 + 16 + 4 + 3 = 41, and 41 ÷ 5 = 8.2."
+            },
+            {
+              "option": "8.1",
+              "text": "That is 0.1 too little. 7 + 11 + 16 + 4 + 3 = 41, and 41 ÷ 5 = 8.2."
+            },
+            {
+              "option": "9.5",
+              "text": "That uses only the highest and the lowest bar. 7 + 11 + 16 + 4 + 3 = 41, and 41 ÷ 5 = 8.2."
+            }
+          ],
+          "right": "8.2. 7 + 11 + 16 + 4 + 3 = 41, and 41 ÷ 5 = 8.2.",
+          "pic": {
+            "kind": "bars",
+            "labels": [
+              "Mon",
+              "Tue",
+              "Wed",
+              "Thu",
+              "Fri"
+            ],
+            "vals": [
+              7,
+              11,
+              16,
+              4,
+              3
+            ],
+            "max": 16,
+            "by": 4
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many letters on a day are there on average?",
+          "answer": "4.4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "That is the number that comes most often. Multiply and add: 3 × 9 + 4 × 7 + 5 × 2 + 6 × 4 + 7 × 3 = 110, and 110 ÷ 25 = 4.4."
+            },
+            {
+              "option": "4",
+              "text": "That is the median. Multiply and add: 3 × 9 + 4 × 7 + 5 × 2 + 6 × 4 + 7 × 3 = 110, and 110 ÷ 25 = 4.4."
+            },
+            {
+              "option": "4.3",
+              "text": "That is 0.1 too little. Multiply and add: 3 × 9 + 4 × 7 + 5 × 2 + 6 × 4 + 7 × 3 = 110, and 110 ÷ 25 = 4.4."
+            }
+          ],
+          "right": "4.4. Multiply and add: 3 × 9 + 4 × 7 + 5 × 2 + 6 × 4 + 7 × 3 = 110, and 110 ÷ 25 = 4.4.",
+          "pic": {
+            "kind": "freq",
+            "head": [
+              "Letters",
+              "Days"
+            ],
+            "rows": [
+              [
+                "3",
+                9
+              ],
+              [
+                "4",
+                7
+              ],
+              [
+                "5",
+                2
+              ],
+              [
+                "6",
+                4
+              ],
+              [
+                "7",
+                3
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "With the missing bar, the mean is 13. How high is it?",
+          "answer": "18",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "Check the sum of the four bars. All 5 bars have the sum 5 × 13 = 65. The four bars have 8 + 18 + 12 + 9 = 47, and 65 − 47 = 18."
+            },
+            {
+              "option": "47",
+              "text": "That is the sum of the four bars you see. All 5 bars have the sum 5 × 13 = 65. The four bars have 8 + 18 + 12 + 9 = 47, and 65 − 47 = 18."
+            },
+            {
+              "option": "23",
+              "text": "Check the sum of the four bars. All 5 bars have the sum 5 × 13 = 65. The four bars have 8 + 18 + 12 + 9 = 47, and 65 − 47 = 18."
+            }
+          ],
+          "right": "18. All 5 bars have the sum 5 × 13 = 65. The four bars have 8 + 18 + 12 + 9 = 47, and 65 − 47 = 18.",
+          "pic": {
+            "kind": "bars",
+            "labels": [
+              "Wk 1",
+              "Wk 2",
+              "Wk 3",
+              "Wk 4",
+              "Wk 5"
+            ],
+            "vals": [
+              18,
+              8,
+              18,
+              12,
+              9
+            ],
+            "max": 20,
+            "by": 5,
+            "ask": 0
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mean, median, mode: which order is right, greatest first?",
+          "answer": "Mean, median, mode",
+          "wrong": [
+            {
+              "option": "Median, mean, mode",
+              "text": "Find the three measures first. The mean is 31.8, the median 31.5, and the mode 30."
+            },
+            {
+              "option": "Mode, mean, median",
+              "text": "Find the three measures first. The mean is 31.8, the median 31.5, and the mode 30."
+            },
+            {
+              "option": "Mean, mode, median",
+              "text": "Find the three measures first. The mean is 31.8, the median 31.5, and the mode 30."
+            }
+          ],
+          "right": "Mean, median, mode. The mean is 31.8, the median 31.5, and the mode 30.",
+          "pic": {
+            "kind": "dplot",
+            "from": 30,
+            "xs": [
+              4,
+              1,
+              1,
+              2,
+              1,
+              1
+            ],
+            "t": "Points in a game"
+          }
+        }
+      ]
+    }
+  ]
+}

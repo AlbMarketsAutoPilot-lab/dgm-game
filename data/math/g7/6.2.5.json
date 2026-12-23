@@ -1,0 +1,149 @@
+{
+  "id": "g7-6.2.5",
+  "number": "6.2.5",
+  "name": "Estimate population size using proportions",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Count what you cannot count",
+      "text": "How many fish live in a lake? Catch some, mark them, and let them go. When they have mixed with the others, catch some again. The part with a mark is about the same in the second catch and in the whole lake. That gives a proportion: marked over all in the lake equals marked over all in the catch. The same way works for beans in a jar. It is only a good estimate if the marks stay on, and if all have the same chance to be caught."
+    },
+    {
+      "heading": "Example",
+      "text": "150 fish are marked. Later, 5 of 200 have a mark, that is one of 40. So there are about 40 × 150 = **6,000** fish."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A ranger marks 36 frogs at a pond and lets them go. Later, the ranger catches 35 frogs, and 7 of them have a mark. Estimate the number of all frogs at the pond.",
+          "answer": "180",
+          "wrong": [
+            {
+              "option": "216",
+              "text": "The marked frogs are counted twice. 35 is 5 times 7, so there are 5 times 36 in all: 5 × 36 = 180."
+            },
+            {
+              "option": "252",
+              "text": "Multiply by 5, not by 7: 35 ÷ 7 = 5. 35 is 5 times 7, so there are 5 times 36 in all: 5 × 36 = 180."
+            },
+            {
+              "option": "190",
+              "text": "That is 10 too much. 35 is 5 times 7, so there are 5 times 36 in all: 5 × 36 = 180."
+            }
+          ],
+          "right": "180. 35 is 5 times 7, so there are 5 times 36 in all: 5 × 36 = 180."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "68 turtles on an island have a mark. Of 35 turtles caught later, 5 have a mark. Which proportion gives x, the number of all the turtles?",
+          "answer": "x/68 = 35/5",
+          "wrong": [
+            {
+              "option": "5/68 = x/35",
+              "text": "The 35 are only the turtles caught later. x belongs to the 68 marked ones. Compare marked with all, or all with marked, on both sides in the same way. Then x = 476."
+            },
+            {
+              "option": "x/68 = 5/35",
+              "text": "One of the two fractions is upside down. Compare marked with all, or all with marked, on both sides in the same way. Then x = 476."
+            },
+            {
+              "option": "68/35 = 5/x",
+              "text": "The 35 are only the turtles caught later. x belongs to the 68 marked ones. Compare marked with all, or all with marked, on both sides in the same way. Then x = 476."
+            }
+          ],
+          "right": "x/68 = 35/5. Compare marked with all, or all with marked, on both sides in the same way. Then x = 476."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A bowl is full of clear marbles. Tao mixes 29 black marbles into it. A scoop of 80 marbles then has 8 black marbles. About how many clear marbles are in the bowl?",
+          "answer": "261",
+          "wrong": [
+            {
+              "option": "72",
+              "text": "Those are only the clear marbles in the sample. 80 is 10 times 8, so there are 10 times 29 in all: 10 × 29 = 290. Without the black marbles: 290 − 29 = 261."
+            },
+            {
+              "option": "800",
+              "text": "Multiply the 29 black marbles by 10, not the 80. 80 is 10 times 8, so there are 10 times 29 in all: 10 × 29 = 290. Without the black marbles: 290 − 29 = 261."
+            },
+            {
+              "option": "319",
+              "text": "Take the 29 black marbles away. Do not add them. 80 is 10 times 8, so there are 10 times 29 in all: 10 × 29 = 290. Without the black marbles: 290 − 29 = 261."
+            }
+          ],
+          "right": "261. 80 is 10 times 8, so there are 10 times 29 in all: 10 × 29 = 290. Without the black marbles: 290 − 29 = 261."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "90 fish in a lake have a mark. On each of three days, a ranger catches 36 fish and lets them go again: 9, 8, and 10 of them have a mark. Estimate the number of all the fish from the three days.",
+          "answer": "360",
+          "wrong": [
+            {
+              "option": "270",
+              "text": "Compare the 9 with all 36, not with those that have no mark. The mean of the three days is 27 ÷ 3 = 9. 36 is 4 times 9, so there are 4 times 90 in all: 4 × 90 = 360."
+            },
+            {
+              "option": "120",
+              "text": "Divide only the marked ones by 3, not the result. The mean of the three days is 27 ÷ 3 = 9. 36 is 4 times 9, so there are 4 times 90 in all: 4 × 90 = 360."
+            },
+            {
+              "option": "198",
+              "text": "That only adds the fish that were caught. The mean of the three days is 27 ÷ 3 = 9. 36 is 4 times 9, so there are 4 times 90 in all: 4 × 90 = 360."
+            }
+          ],
+          "right": "360. The mean of the three days is 27 ÷ 3 = 9. 36 is 4 times 9, so there are 4 times 90 in all: 4 × 90 = 360."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Last year, about 404 frogs lived at a pond. This year, a ranger marks 94 frogs. Later, 4 of 24 caught frogs have a mark. By about how much has the number grown?",
+          "answer": "160",
+          "wrong": [
+            {
+              "option": "150",
+              "text": "Check the subtraction. 24 is 6 times 4, so there are 6 times 94 in all: 6 × 94 = 564. 564 − 404 = 160."
+            },
+            {
+              "option": "140",
+              "text": "That is 20 too little. 24 is 6 times 4, so there are 6 times 94 in all: 6 × 94 = 564. 564 − 404 = 160."
+            },
+            {
+              "option": "310",
+              "text": "The 94 are only the marked ones, not all frogs of this year. 24 is 6 times 4, so there are 6 times 94 in all: 6 × 94 = 564. 564 − 404 = 160."
+            }
+          ],
+          "right": "160. 24 is 6 times 4, so there are 6 times 94 in all: 6 × 94 = 564. 564 − 404 = 160."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "To estimate the number of fish in a lake, a ranger marks some and makes a second catch. Marked and other fish mix well and are caught by chance. How will the estimate be?",
+          "answer": "Probably about right",
+          "wrong": [
+            {
+              "option": "Probably too high",
+              "text": "Nothing pulls this estimate to one side. Then the part with a mark is about the same in the catch and in all."
+            },
+            {
+              "option": "Probably too low",
+              "text": "Nothing pulls this estimate to one side. Then the part with a mark is about the same in the catch and in all."
+            },
+            {
+              "option": "Exactly right for sure",
+              "text": "No sample gives the exact number for sure. Then the part with a mark is about the same in the catch and in all."
+            }
+          ],
+          "right": "Probably about right. Then the part with a mark is about the same in the catch and in all."
+        }
+      ]
+    }
+  ]
+}

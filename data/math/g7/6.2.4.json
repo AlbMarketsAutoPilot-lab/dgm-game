@@ -1,0 +1,161 @@
+{
+  "id": "g7-6.2.4",
+  "number": "6.2.4",
+  "name": "Make inferences from multiple samples",
+  "description": "Grade 7 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 7 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g7/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g7/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "More samples, better estimates",
+      "text": "Two random samples of the same population are almost never the same: chance picks others each time. So one sample can be a little off. Take several, and see how far apart their results are. If they lie close together, you can trust them. For the best estimate, use all of them. If the samples are equally large, take the mean of their results. If they are not, put them together into one large sample first. Large samples vary less than small ones, but only if they are random."
+    },
+    {
+      "heading": "Example",
+      "text": "Samples of 4,000 people have 2,100, 2,300, and 2,500 yes answers. The mean is 6,900 ÷ 3 = **2,300**, so about 57.5% say yes."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Five random samples of 20 boxes each have the means 24, 19, 18, 26, and 19 good eggs. What mean of all boxes do these samples give together?",
+          "answer": "21.2",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "That is only the least mean. Use all the samples. The samples are equally large, so take the mean of their means: 24 + 19 + 18 + 26 + 19 = 106, and 106 ÷ 5 = 21.2."
+            },
+            {
+              "option": "26",
+              "text": "That is only the greatest mean. Use all the samples. The samples are equally large, so take the mean of their means: 24 + 19 + 18 + 26 + 19 = 106, and 106 ÷ 5 = 21.2."
+            },
+            {
+              "option": "106",
+              "text": "That is the sum. Divide it by 5. The samples are equally large, so take the mean of their means: 24 + 19 + 18 + 26 + 19 = 106, and 106 ÷ 5 = 21.2."
+            }
+          ],
+          "right": "21.2. The samples are equally large, so take the mean of their means: 24 + 19 + 18 + 26 + 19 = 106, and 106 ÷ 5 = 21.2."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Two random samples of 75 of the 1,350 students of a school are taken. In the first one 25 walk to school, in the second one 17. By how much do the estimates for all the students differ?",
+          "answer": "144",
+          "wrong": [
+            {
+              "option": "306",
+              "text": "That is one of the two estimates. The estimates are 18 × 25 = 450 and 18 × 17 = 306. 450 − 306 = 144."
+            },
+            {
+              "option": "162",
+              "text": "Check the difference of the samples. The estimates are 18 × 25 = 450 and 18 × 17 = 306. 450 − 306 = 144."
+            },
+            {
+              "option": "450",
+              "text": "That is one of the two estimates. The estimates are 18 × 25 = 450 and 18 × 17 = 306. 450 − 306 = 144."
+            }
+          ],
+          "right": "144. The estimates are 18 × 25 = 450 and 18 × 17 = 306. 450 − 306 = 144."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Three random samples of 50 of the 1,450 members of a sports club are taken. In them, 36, 35, and 40 members play tennis. Estimate from all three samples how many of all the members play tennis.",
+          "answer": "1,073",
+          "wrong": [
+            {
+              "option": "1,015",
+              "text": "That uses only the sample with 35. The mean of the samples is 111 ÷ 3 = 37. 1,450 ÷ 50 = 29, and 29 × 37 = 1,073."
+            },
+            {
+              "option": "1,160",
+              "text": "That uses only the sample with 40. The mean of the samples is 111 ÷ 3 = 37. 1,450 ÷ 50 = 29, and 29 × 37 = 1,073."
+            },
+            {
+              "option": "3,219",
+              "text": "That adds the three estimates. Take their mean. The mean of the samples is 111 ÷ 3 = 37. 1,450 ÷ 50 = 29, and 29 × 37 = 1,073."
+            }
+          ],
+          "right": "1,073. The mean of the samples is 111 ÷ 3 = 37. 1,450 ÷ 50 = 29, and 29 × 37 = 1,073."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Means of 20 students each: estimate the mean of all.",
+          "answer": "43",
+          "wrong": [
+            {
+              "option": "49",
+              "text": "No sample has such a mean. The means of the samples lie around 43, and most dots stand there."
+            },
+            {
+              "option": "47",
+              "text": "No sample has such a mean. The means of the samples lie around 43, and most dots stand there."
+            },
+            {
+              "option": "45",
+              "text": "Only the last samples have such a mean, not most of them. The means of the samples lie around 43, and most dots stand there."
+            }
+          ],
+          "right": "43. The means of the samples lie around 43, and most dots stand there.",
+          "pic": {
+            "kind": "dplot",
+            "from": 41,
+            "xs": [
+              1,
+              2,
+              5,
+              2,
+              1
+            ],
+            "t": "Mean of a sample"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "In a random sample of 60 members of a sports club, 48 play tennis. In a second one of 100 members, 64 play tennis. Use both samples as one. Estimate the percent of all the members that play tennis.",
+          "answer": "70%",
+          "wrong": [
+            {
+              "option": "64%",
+              "text": "That is the second sample only. 48 + 64 = 112 of 60 + 100 = 160, and 112 ÷ 160 = 0.7, that is 70%."
+            },
+            {
+              "option": "80%",
+              "text": "That is the first sample only. 48 + 64 = 112 of 60 + 100 = 160, and 112 ÷ 160 = 0.7, that is 70%."
+            },
+            {
+              "option": "72%",
+              "text": "The samples are not equally large, so do not take the middle of the two percents. 48 + 64 = 112 of 60 + 100 = 160, and 112 ÷ 160 = 0.7, that is 70%."
+            }
+          ],
+          "right": "70%. 48 + 64 = 112 of 60 + 100 = 160, and 112 ÷ 160 = 0.7, that is 70%."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Three random samples of 100 customers have 57%, 51%, and 54% yes answers. Why are the results different?",
+          "answer": "Chance picks other customers each time",
+          "wrong": [
+            {
+              "option": "The population changes each time",
+              "text": "The population stays the same. Only the sample changes. Random samples vary a little around the result of the population."
+            },
+            {
+              "option": "One result is right, and two are mistakes",
+              "text": "All three are good estimates, and they lie close together. Random samples vary a little around the result of the population."
+            },
+            {
+              "option": "Two of the samples must be biased",
+              "text": "They are random samples, so they are not biased. Random samples vary a little around the result of the population."
+            }
+          ],
+          "right": "Chance picks other customers each time. Random samples vary a little around the result of the population."
+        }
+      ]
+    }
+  ]
+}
