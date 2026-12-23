@@ -81,6 +81,11 @@ nearest Topic alone (table below).
   with named points and segments, `rays` angles at one point (mark every right angle with `rt`), `slice` solids with a cut;
   answers with ° and π are `dg` and `pi` in `t08.ts`.
   `rays`, `parts` and `circ` are the models for lines crossing parallel lines, and `quad4`, `plane` and `afig` for transformations and graphs.
+  `quad4` with `lns: [{ p: [[0, 1], [2, 3]], n: "A" }]` draws a whole line through the dots `p` (Grade 8 Topic 2; the second line is red and
+  dashed; it also works as an answer, 4 across and 4 up). `plane` with `lns` does the same in the first quadrant, with `xl` and `yl` as names.
+  From `g8/t02.ts` (exported at its end): equations as lists of parts `T` (a term) and `B` (parentheses) with `txt`, `sol`, `work` (the solution
+  line by line), `slips` (solutions with a real mistake) and `lines` (numbered lines); lines with `pt`, `ln` (the text of y = mx + b), `lnO`
+  (four equations as answers), `l4` and `q4` (a line and its picture), `tab` (its table), `slQ` and `slS` (slope and its slips).
 - **A new kind only when a chapter needs it**: one kind
   with options, not several alike; the look of the others; numbers readable at 844x390 (grids at most 6 spaces high,
   `quad4` 5 across and 3 up); texts in a picture question at most two lines on a phone.
@@ -147,6 +152,12 @@ Do as Grade 7 Topic 1 did, with g8. The model is its commit (print it without th
 - `vitest` hides `console.log`: a check of your own writes its notes to a file in the scratchpad.
 - A command that ends in `| tail` always reports success: read the "Tests ... passed" line, not the exit code.
 - A sum in a correction must be exact: no rounded quotient (1.167) behind "=".
+- The filler options of `sq` and `nu` ("1 too much", "10 too little") can be right by chance when a question has a second solution (x² + 17x = −72):
+  keep the other solution far away, and let the check file try every option in the equation.
+- The comparison with lower grades sees only words and numbers, not pictures: "Which equation does this line have?" needs other words.
+- In a question, `\n` starts a new line ("Line 1: …"); at most 6 such lines of about 24 letters. With them, answers of 14 letters at most
+  stay in two columns.
+- `check02.ts` has readers for equations and lines (`root`, `lin`, `line`, `through`, `sameLine`): export them there, do not copy them.
 - A right angle or an equal length that a question needs must be marked in its picture or said in its words.
 - Quartiles (settled in Grade 6 Topic 8): with an odd count of numbers the median belongs to neither half.
 

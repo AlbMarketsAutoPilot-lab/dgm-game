@@ -1,0 +1,149 @@
+{
+  "id": "g8-2.1.2",
+  "number": "2.1.2",
+  "name": "Which x satisfies an equation?",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Put the number in",
+      "text": "A number satisfies an equation if both sides have the same value when you put it in for x. Put it in at every place where x stands, and use parentheses for a negative number. Then find each side on its own and compare. If the sides differ, the number is not a solution. You can test the numbers one after the other, or solve the equation and look for your result."
+    },
+    {
+      "heading": "Example",
+      "text": "Is 50 a solution of 200x − 900 = 180x + 100? The left side is **9,100**, and the right side is 9,100, too. So 50 satisfies the equation."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number makes −7x + 3 = 4x + 47 true?",
+          "answer": "−4",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "Check it: for x = 4, the left side is −25, and the right side is 63. Add 7x: 3 = 11x + 47. Subtract 47: −44 = 11x. Divide by 11: x = −4."
+            },
+            {
+              "option": "−1",
+              "text": "Check it: for x = −1, the left side is 10, and the right side is 43. Add 7x: 3 = 11x + 47. Subtract 47: −44 = 11x. Divide by 11: x = −4."
+            },
+            {
+              "option": "−2",
+              "text": "Check it: for x = −2, the left side is 17, and the right side is 39. Add 7x: 3 = 11x + 47. Subtract 47: −44 = 11x. Divide by 11: x = −4."
+            }
+          ],
+          "right": "−4. Add 7x: 3 = 11x + 47. Subtract 47: −44 = 11x. Divide by 11: x = −4."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "m = −3 is the solution of one of these equations. Which one is it?",
+          "answer": "2m − 17 = −2m − 29",
+          "wrong": [
+            {
+              "option": "−4m + 3 = 7m − 30",
+              "text": "For m = −3, the left side is 15, and the right side is −51. Both sides are −23 for m = −3."
+            },
+            {
+              "option": "−2m + 18 = 3m + 3",
+              "text": "For m = −3, the left side is 24, and the right side is −6. Both sides are −23 for m = −3."
+            },
+            {
+              "option": "−7m − 3 = 7m + 43",
+              "text": "For m = −3, the left side is 18, and the right side is 22. Both sides are −23 for m = −3."
+            }
+          ],
+          "right": "2m − 17 = −2m − 29. Both sides are −23 for m = −3."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which value of k satisfies −2(k − 5) = −7k − 40?",
+          "answer": "−10",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "Check it: for k = 10, the left side is −10, and the right side is −110. Multiply out: −2k + 10 = −7k − 40. Add 7k: 5k + 10 = −40. Subtract 10: 5k = −50. Divide by 5: k = −10."
+            },
+            {
+              "option": "−8",
+              "text": "Check it: for k = −8, the left side is 26, and the right side is 16. Multiply out: −2k + 10 = −7k − 40. Add 7k: 5k + 10 = −40. Subtract 10: 5k = −50. Divide by 5: k = −10."
+            },
+            {
+              "option": "−9",
+              "text": "Check it: for k = −9, the left side is 28, and the right side is 23. Multiply out: −2k + 10 = −7k − 40. Add 7k: 5k + 10 = −40. Subtract 10: 5k = −50. Divide by 5: k = −10."
+            }
+          ],
+          "right": "−10. Multiply out: −2k + 10 = −7k − 40. Add 7k: 5k + 10 = −40. Subtract 10: 5k = −50. Divide by 5: k = −10."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Does m = 2 satisfy 3(m + 7) = −m + 34?",
+          "answer": "No, the sides are 27 and 32",
+          "wrong": [
+            {
+              "option": "No, the sides are −15 and 32",
+              "text": "The left side is 27. Watch the signs. For m = 2, the left side is 27 and the right side is 32."
+            },
+            {
+              "option": "Yes, both sides are 32",
+              "text": "The left side is 27. Watch the signs. For m = 2, the left side is 27 and the right side is 32."
+            },
+            {
+              "option": "No, the sides are 27 and −36",
+              "text": "The right side is 32. Watch the signs. For m = 2, the left side is 27 and the right side is 32."
+            }
+          ],
+          "right": "No, the sides are 27 and 32. For m = 2, the left side is 27 and the right side is 32."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Put each number into x² − 9x = −8. Which one makes it true?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "−8",
+              "text": "For x = −8, the left side is 136, not −8. For x = 8, x² is 64, and the left side is −8."
+            },
+            {
+              "option": "−9",
+              "text": "For x = −9, the left side is 162, not −8. For x = 8, x² is 64, and the left side is −8."
+            },
+            {
+              "option": "−1",
+              "text": "For x = −1, the left side is 10, not −8. For x = 8, x² is 64, and the left side is −8."
+            }
+          ],
+          "right": "8. For x = 8, x² is 64, and the left side is −8."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "For which number k is n = −5 the solution of −3n + k = 6n + 16?",
+          "answer": "−29",
+          "wrong": [
+            {
+              "option": "29",
+              "text": "The number is right, but its sign is wrong. The right side is −14, and −3n is 15. So k = −14 − 15 = −29."
+            },
+            {
+              "option": "−14",
+              "text": "That is the whole right side. Take 15 away. The right side is −14, and −3n is 15. So k = −14 − 15 = −29."
+            },
+            {
+              "option": "31",
+              "text": "6n is −30 here. The right side is −14, and −3n is 15. So k = −14 − 15 = −29."
+            }
+          ],
+          "right": "−29. The right side is −14, and −3n is 15. So k = −14 − 15 = −29."
+        }
+      ]
+    }
+  ]
+}

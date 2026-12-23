@@ -251,3 +251,5 @@ export function checkT1(q0: Question, id: string): boolean | null {
   }
   return null;
 }
+
+export { clean, ev, gcd, holds, isInt, near, same, simplest, worked, CHAIN };

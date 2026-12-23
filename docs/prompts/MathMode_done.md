@@ -1917,11 +1917,23 @@
   before and the period after them. Pictures: a new kind `calc`, a calculator with the display "4.7E8" (`src/render/art-calc.ts`);
   `iline` with points between the marks; `afig` for the square; seen at 390x844, 360x640 and 844x390. Who is offered Grade 8
   (`test/math-play.test.ts`): players of 13, and players of 14 and older until Algebra 1 has chapters, from 1.1.1.
+- **Grade 8 Topic 2 "Analyze and Solve Linear Equations" (M9, 23 Dec 2026), 31 chapters, 2.1.1 to 2.9.6** (owner's list, 9 lessons;
+  no chapter created; the list ends at 2.6.4 and 2.9.6 as confirmed by the owner). `src/math/g8/t02.ts`, 186 question makers (Common Core
+  8.EE.B.5 and B.6, 8.EE.C.7, 8.F.B.4): like terms, the letter on both sides, parentheses, fractions, complete solutions with a gap
+  or a mistake, no solution or infinitely many; proportional relationships in different ways, unit rates, slope from graphs, tables and two
+  points (also 0 and undefined), a missing coordinate, y = mx, the y-intercept, y = mx + b. **Two engines:** an equation is a list of
+  parts on each side, solved line by line, and its wrong options are solutions with a real mistake; a line is a slope and a
+  y-intercept, with its points, graph and text. **Metric and US:** 2.2.3, 2.5.1, 2.5.2, 2.7.4, 2.8.1, 2.9.1. **Tests:** `checkT2` in
+  `test/g8/check02.ts` solves every equation by trying numbers, reads lines from their points, and checks that each equation in a
+  correction has the same solution. **Pictures:** no new kind; `quad4` draws whole lines (`lns`), also as answers. **The quiz screen**
+  (every grade): the lines of a question after its first one ("Line 1: …", "A: …") each stand on their own, with narrower answer buttons,
+  and equations of more than 12 letters are one below the other also when no-break spaces hold them together. Seen at 390x844,
+  360x640 and 844x390.
 - **Grade 7 end-of-grade checks (owner, 23 Dec 2026: Topic 8 was the last one):** Grade 7 is complete (Topics 1-8, 154 chapters).
   Unit tests on every chapter of every grade passed, rules log empty. They ran in 37 parts, 4 at a time, in 49 minutes:
   `MATH_ALL=1` for Kindergarten to Grade 4, Grades 5, 6 and 7 by Topic; Grade 7 Topic 8 by its own long check and the other files by
   the full suite just before. Browser checks: 35 of 35 passed, with no change. Merged to main at the owner's request.
-- **Next:** Grade 8 Topic 1, in a new session (high effort), from its card `docs/prompts/MathMode_M9_G8.md`, which ends with the
+- **Next:** Grade 8 Topic 3, in a new session (medium effort), from its card `docs/prompts/MathMode_M9_G8.md`, which ends with the
   prompts to paste.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

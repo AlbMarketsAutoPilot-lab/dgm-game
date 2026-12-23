@@ -1,0 +1,149 @@
+{
+  "id": "g8-2.6.3",
+  "number": "2.6.3",
+  "name": "Find the slope from two points",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The change of y over the change of x",
+      "text": "For the slope of a line through two points, subtract the y-coordinates: this is the rise. Subtract the x-coordinates in the same order: this is the run. Then divide the rise by the run. Subtracting a negative number means adding. If the two y-coordinates are equal, the line is horizontal, and its slope is 0. If the two x-coordinates are equal, the line is vertical: the run is 0, and the slope is undefined."
+    },
+    {
+      "heading": "Example",
+      "text": "(100, 300) and (120, 1,120): the rise is 1,120 − 300 = 820, and the run is 120 − 100 = 20. The slope is **41**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the slope of the line through (15, 11) and (13, 3)?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "−4",
+              "text": "The line goes up from left to right, so its slope is positive. The rise is 3 − 11 = −8, and the run is 13 − 15 = −2. The slope is 4."
+            },
+            {
+              "option": "1/4",
+              "text": "That is the run over the rise. The slope is the rise over the run. The rise is 3 − 11 = −8, and the run is 13 − 15 = −2. The slope is 4."
+            },
+            {
+              "option": "−8",
+              "text": "That is only the difference of the y-coordinates. The rise is 3 − 11 = −8, and the run is 13 − 15 = −2. The slope is 4."
+            }
+          ],
+          "right": "4. The rise is 3 − 11 = −8, and the run is 13 − 15 = −2. The slope is 4."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A line goes through (17, 16) and (5, 25). What is its slope?",
+          "answer": "−3/4",
+          "wrong": [
+            {
+              "option": "3/4",
+              "text": "The line goes down from left to right, so its slope is negative. The rise is 25 − 16 = 9, and the run is 5 − 17 = −12. The slope is −3/4."
+            },
+            {
+              "option": "41/22",
+              "text": "Subtract the coordinates, do not add them. The rise is 25 − 16 = 9, and the run is 5 − 17 = −12. The slope is −3/4."
+            },
+            {
+              "option": "4/3",
+              "text": "The slope is the rise over the run, with the right sign. The rise is 25 − 16 = 9, and the run is 5 − 17 = −12. The slope is −3/4."
+            }
+          ],
+          "right": "−3/4. The rise is 25 − 16 = 9, and the run is 5 − 17 = −12. The slope is −3/4."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the slope of the line through (13, 5) and (14, −1)?",
+          "answer": "−6",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "The line goes down from left to right, so its slope is negative. The rise is −1 − 5 = −6, and the run is 14 − 13 = 1. The slope is −6."
+            },
+            {
+              "option": "1/6",
+              "text": "The slope is the rise over the run, with the right sign. The rise is −1 − 5 = −6, and the run is 14 − 13 = 1. The slope is −6."
+            },
+            {
+              "option": "−9/14",
+              "text": "Subtract y from y, and x from x. The rise is −1 − 5 = −6, and the run is 14 − 13 = 1. The slope is −6."
+            }
+          ],
+          "right": "−6. The rise is −1 − 5 = −6, and the run is 14 − 13 = 1. The slope is −6."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A line goes through (15, 8) and (15, 7). What is its slope?",
+          "answer": "Undefined",
+          "wrong": [
+            {
+              "option": "−1",
+              "text": "That is the rise. The run is 0. Both x-coordinates are 15: the line is vertical, and its run is 0."
+            },
+            {
+              "option": "15",
+              "text": "That is the x-coordinate of both points. Both x-coordinates are 15: the line is vertical, and its run is 0."
+            },
+            {
+              "option": "0",
+              "text": "The run is 0, not the rise. It is not possible to divide by 0. Both x-coordinates are 15: the line is vertical, and its run is 0."
+            }
+          ],
+          "right": "Undefined. Both x-coordinates are 15: the line is vertical, and its run is 0."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A line goes through (−1/2, −1) and (−1/4, −2). What is its slope?",
+          "answer": "−4",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "The line goes down from left to right, so its slope is negative. The rise is −2 − (−1) = −1, and the run is −1/4 − (−1/2) = 1/4. The slope is −4."
+            },
+            {
+              "option": "1/4",
+              "text": "The slope is the rise over the run, with the right sign. The rise is −2 − (−1) = −1, and the run is −1/4 − (−1/2) = 1/4. The slope is −4."
+            },
+            {
+              "option": "−1/4",
+              "text": "That is the run over the rise. The slope is the rise over the run. The rise is −2 − (−1) = −1, and the run is −1/4 − (−1/2) = 1/4. The slope is −4."
+            }
+          ],
+          "right": "−4. The rise is −2 − (−1) = −1, and the run is −1/4 − (−1/2) = 1/4. The slope is −4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The slope is 4/3. Through which two points can the line go?",
+          "answer": "(−5, −7) and (1, 1)",
+          "wrong": [
+            {
+              "option": "(−4, 1) and (−7, 5)",
+              "text": "This slope is −4/3. The rise is 1 − (−7) = 8, and the run is 1 − (−5) = 6. The slope is 4/3."
+            },
+            {
+              "option": "(11, 11) and (7, 8)",
+              "text": "This slope is 3/4. The rise is 1 − (−7) = 8, and the run is 1 − (−5) = 6. The slope is 4/3."
+            },
+            {
+              "option": "(−10, −2) and (2, −11)",
+              "text": "This slope is −3/4. The rise is 1 − (−7) = 8, and the run is 1 − (−5) = 6. The slope is 4/3."
+            }
+          ],
+          "right": "(−5, −7) and (1, 1). The rise is 1 − (−7) = 8, and the run is 1 − (−5) = 6. The slope is 4/3."
+        }
+      ]
+    }
+  ]
+}

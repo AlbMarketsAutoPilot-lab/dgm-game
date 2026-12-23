@@ -24,7 +24,7 @@ for (const ch of G2) {
       if (!q.right.startsWith(q.answer)) note(ch.id, `${tag} right does not start with answer`);
       for (const w of q.wrong) if (w.text.length <= 15 || w.text[0] !== w.text[0].toUpperCase()) note(ch.id, `${tag} short/lowercase correction: ${w.text}`);
       const all = JSON.stringify(q);
-      if (/undefined|NaN|null,|Infinity/.test(all.replace(/"pic":\{[^}]*\}/g, ""))) note(ch.id, `${tag} undefined/NaN: ${q.question}`);
+      if (/(?<!slope (?:is |of a vertical line is ))undefined(?! slope)|NaN|null,|Infinity/.test(all.replace(/"pic":\{[^}]*\}/g, ""))) note(ch.id, `${tag} undefined/NaN: ${q.question}`);
       for (const o of opts) if (/(^|[^\d])-\d/.test(o) || (!["g5-7.1.1", "g6-3.6.3"].includes(ch.id) && /(^|[^\d.])0 [+−]|[+−] 0(?![.\d])/.test(o))) /* 0 is a benchmark in 7.1.1, and 3.6.3 has the identity property */ note(ch.id, `${tag} negative or zero term: ${o} :: ${q.question}`);
       if (q.say || q.speak) note(ch.id, `${tag} has audio`);
       const has = (e: string, t: string, start = false) => new RegExp(`${start ? "^" : "(?:^|[^\\d])"}${e.replace(/[+]/g, "\\+")}(?!\\d)`).test(t); // whole numbers only

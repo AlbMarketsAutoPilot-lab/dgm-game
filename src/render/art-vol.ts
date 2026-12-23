@@ -164,8 +164,9 @@ export function iline(p: ILine): string {
 // A coordinate plane with four quadrants, `x` spaces to each side of the origin and `y` up and down, a line for every
 // unit, numbers at every unit (every 2nd across). `pts`: points with a letter, also between the lines. Grade 6: `sc`, what a
 // space stands for (points and corners still count spaces); a point may have a word; `loop`, the corners of a
-// figure; `note`, a line below the plane (the scale of a map).
-export type Quad4 = { kind: "quad4"; x: number; y: number; pts: [number, number, string][]; sc?: number; loop?: XY[]; note?: string };
+// figure; `note`, a line below the plane (the scale of a map). Grade 8 Topic 2: `lns`, straight lines through the dots `p`, drawn
+// to the edges of the plane, with a name at one end; the second line is red and dashed.
+export type Quad4 = { kind: "quad4"; x: number; y: number; pts: [number, number, string][]; sc?: number; loop?: XY[]; note?: string; lns?: { p: XY[]; n?: string }[] };
 export function quad4(p: Quad4): string {
   const cw = 29, ch = 25, W = p.x * 2 * cw + 44, H = p.y * 2 * ch + 40, ox = W / 2, oy = H / 2, X = (v: number) => ox + v * cw, Y = (v: number) => oy - v * ch, sc = p.sc ?? 1;
   let g = "", s = "";
@@ -174,13 +175,21 @@ export function quad4(p: Quad4): string {
   s += `<rect x="${X(-p.x)}" y="${Y(p.y)}" width="${2 * p.x * cw}" height="${2 * p.y * ch}" fill="#ffffff"/><path d="${g}" stroke="#b7c6dc" stroke-width="1.3" fill="none"/>`;
   s += `<path d="M${X(-p.x) - 10} ${oy}H${X(p.x) + 10}m-6 -5l6 5l-6 5M${X(-p.x) - 4} ${oy - 5}l-6 5l6 5M${ox} ${Y(-p.y) + 10}V${Y(p.y) - 10}m-5 6l5 -6l5 6M${ox - 5} ${Y(-p.y) + 4}l5 6l5 -6" fill="none" ${S2}/>`;
   if (p.loop) s += `<path d="M${p.loop.map(([x, y]) => `${f1(X(x))} ${f1(Y(y))}`).join("L")}z" fill="#a4cbec66" stroke="${C.deep}" stroke-width="2.6" stroke-linejoin="round"/>`;
+  let dots = "";
+  (p.lns ?? []).forEach((l, i) => {
+    const [x0, y0] = l.p[0], [x1, y1] = l.p[l.p.length - 1], dx = x1 - x0, dy = y1 - y0, c = i ? C.red : C.deep, EX = p.x + 0.35, EY = p.y + 0.35, ts = [dx ? (-EX - x0) / dx : NaN, dx ? (EX - x0) / dx : NaN, dy ? (-EY - y0) / dy : NaN, dy ? (EY - y0) / dy : NaN].filter((t) => Math.abs(x0 + t * dx) <= EX + 1e-6 && Math.abs(y0 + t * dy) <= EY + 1e-6), lo = Math.min(...ts), hi = Math.max(...ts), at = (t: number): XY => [x0 + t * dx, y0 + t * dy], a = at(lo), b = at(hi);
+    s += `<path d="M${f1(X(a[0]))} ${f1(Y(a[1]))}L${f1(X(b[0]))} ${f1(Y(b[1]))}" fill="none" stroke="${c}" stroke-width="2.8" stroke-linecap="round"${i ? ` stroke-dasharray="7 4"` : ""}/>`;
+    for (const [x, y] of l.p) dots += `<circle cx="${f1(X(x))}" cy="${f1(Y(y))}" r="5.4" fill="${c}" stroke="#ffffff" stroke-width="1.6"/>`;
+    if (l.n) { const e = b[0] >= a[0] ? b : a, up = dy * dx >= 0; dots += t17(X(e[0]) + (Math.abs(e[1]) > p.y ? 13 : -10), Y(e[1]) + (Math.abs(e[1]) > p.y ? (up ? 18 : -6) : up ? -10 : 24), l.n, "middle", 21, c); }
+  });
   for (let i = -p.x; i <= p.x; i++) if (i && i % 2 === 0) s += t17(X(i), oy + 19, z17(i * sc), "middle", 19);
   for (let i = -p.y; i <= p.y; i++) if (i && i % 2 === 0) s += t17(ox - 5, Y(i) + 6, z17(i * sc), "end", 19);
   s += t17(X(p.x) + 13, oy - 8, "x", "middle", 18) + t17(ox + 13, Y(p.y) - 1, "y", "middle", 18);
   let lab = "";
   for (const [x, y, l] of p.pts) { const word = l.length > 1, left = word && Math.abs(x) > 2 ? x > 0 : x < 0, below = Math.abs(y) === p.y ? y > 0 : y < 0; s += `<circle cx="${f1(X(x))}" cy="${f1(Y(y))}" r="5.4" fill="${C.deep}" stroke="#ffffff" stroke-width="1.6"/>`; lab += t17(X(x) + (left ? -7 : 7), Y(y) + (below ? 18 : -6), l, left ? "end" : "start", 21, C.deep); }
+  s += dots;
   if (p.note) s += t17(ox, H + 14, p.note, "middle", 21);
-  return card17(W, H + (p.note ? 24 : 0), `A coordinate plane with four quadrants${p.note ? `, ${p.note}` : ""}${p.loop ? `, a figure with corners ${p.loop.map(([x, y]) => `(${z17(x * sc)}, ${z17(y * sc)})`).join(", ")}` : ""}${p.pts.map(([x, y, l]) => `, ${l} at (${z17(x * sc)}, ${z17(y * sc)})`).join("")}.`, s + lab);
+  return card17(W, H + (p.note ? 24 : 0), `A coordinate plane with four quadrants${p.note ? `, ${p.note}` : ""}${(p.lns ?? []).map((l) => `, a line ${l.n ?? ""} through ${l.p.map(([x, y]) => `(${z17(x * sc)}, ${z17(y * sc)})`).join(" and ")}`).join("")}${p.loop ? `, a figure with corners ${p.loop.map(([x, y]) => `(${z17(x * sc)}, ${z17(y * sc)})`).join(", ")}` : ""}${p.pts.map(([x, y, l]) => `, ${l} at (${z17(x * sc)}, ${z17(y * sc)})`).join("")}.`, s + lab);
 }
 // ---- Math mode M9 (Grade 6 Topic 2): three groups of numbers, one inside the other ----
 // `names`: of the outer, the middle and the inner box ("?" is a red box). `items`: a number or a letter with its box (0 is

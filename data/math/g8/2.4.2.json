@@ -1,0 +1,149 @@
+{
+  "id": "g8-2.4.2",
+  "number": "2.4.2",
+  "name": "Create equations with no solutions or infinitely many solutions",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Compare both sides",
+      "text": "First simplify both sides. For infinitely many solutions, make both sides the same: the same number in front of x, and the same number without x. For no solution, use the same number in front of x, but different numbers without x. If the numbers in front of x differ, there is exactly one solution. When a letter such as k stands for a missing number, choose it so that the sides match in the way you need."
+    },
+    {
+      "heading": "Example",
+      "text": "kx + 900 = 400(x + 2): the right side is 400x + 800. With k = **400**, the letters cancel and 900 = 800 is false: no solution."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "For which number k does kx + 15 = 14x − 10 have no solution?",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "−14",
+              "text": "The number is right, but its sign is wrong. With k = 14, the terms with x cancel, and 15 = −10 is never true."
+            },
+            {
+              "option": "4",
+              "text": "Do not add the numbers of a side. With k = 14, the terms with x cancel, and 15 = −10 is never true."
+            },
+            {
+              "option": "−25",
+              "text": "Compare the factors of x, not the 15 and the 10. With k = 14, the terms with x cancel, and 15 = −10 is never true."
+            }
+          ],
+          "right": "14. With k = 14, the terms with x cancel, and 15 = −10 is never true."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "For which number k does 8(2x − 4) = 16x + k have infinitely many solutions?",
+          "answer": "−32",
+          "wrong": [
+            {
+              "option": "32",
+              "text": "The number is right, but its sign is wrong. The left side is 16x − 32. Both sides are the same for k = −32."
+            },
+            {
+              "option": "4",
+              "text": "8 and −4 are multiplied, not added. The left side is 16x − 32. Both sides are the same for k = −32."
+            },
+            {
+              "option": "−4",
+              "text": "Multiply the 4 by 8, too. The left side is 16x − 32. Both sides are the same for k = −32."
+            }
+          ],
+          "right": "−32. The left side is 16x − 32. Both sides are the same for k = −32."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "5(x − 9) = ___ Which right side makes this true for every x?",
+          "answer": "5x − 45",
+          "wrong": [
+            {
+              "option": "−5x − 45",
+              "text": "The factor of x is different, so there is exactly one solution. The left side is 5x − 45, and both sides must be the same."
+            },
+            {
+              "option": "5x − 9",
+              "text": "Then the terms with x cancel, and what is left is never true: no solution. The left side is 5x − 45, and both sides must be the same."
+            },
+            {
+              "option": "−45x + 5",
+              "text": "The factor of x is different, so there is exactly one solution. The left side is 5x − 45, and both sides must be the same."
+            }
+          ],
+          "right": "5x − 45. The left side is 5x − 45, and both sides must be the same."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number k makes k(5x − 2) + 4x = 34x − 12 true for every x?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "−6",
+              "text": "The number is right, but its sign is wrong. The factors of x must be equal: 5k + 4 = 34, so k = 6."
+            },
+            {
+              "option": "−12",
+              "text": "That is the number without x on the right side. The factors of x must be equal: 5k + 4 = 34, so k = 6."
+            },
+            {
+              "option": "5",
+              "text": "That is 1 too little. The factors of x must be equal: 5k + 4 = 34, so k = 6."
+            }
+          ],
+          "right": "6. The factors of x must be equal: 5k + 4 = 34, so k = 6."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number k gives −2x + 11 + kx = −3x + 8 no solution?",
+          "answer": "−1",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "The number is right, but its sign is wrong. The factors of x must be equal: −2 + k = −3, so k = −1."
+            },
+            {
+              "option": "−5",
+              "text": "Subtract −2 from −3, do not add it. The factors of x must be equal: −2 + k = −3, so k = −1."
+            },
+            {
+              "option": "−3",
+              "text": "The left side already has −2x. The factors of x must be equal: −2 + k = −3, so k = −1."
+            }
+          ],
+          "right": "−1. The factors of x must be equal: −2 + k = −3, so k = −1."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "For which a and b does −2x + b = a(x − 8) have infinitely many solutions?",
+          "answer": "a = −2, b = 16",
+          "wrong": [
+            {
+              "option": "a = −2, b = −16",
+              "text": "Watch the sign: −2 times −8 is 16. a = −2 makes the factors of x equal. Then a times −8 is 16, so b = 16."
+            },
+            {
+              "option": "a = −2, b = −10",
+              "text": "The 8 is multiplied by a, not added. a = −2 makes the factors of x equal. Then a times −8 is 16, so b = 16."
+            },
+            {
+              "option": "a = −2, b = −8",
+              "text": "Multiply the 8 by a, too. a = −2 makes the factors of x equal. Then a times −8 is 16, so b = 16."
+            }
+          ],
+          "right": "a = −2, b = 16. a = −2 makes the factors of x equal. Then a times −8 is 16, so b = 16."
+        }
+      ]
+    }
+  ]
+}

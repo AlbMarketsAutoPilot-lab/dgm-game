@@ -1,0 +1,297 @@
+{
+  "id": "g8-2.9.3",
+  "number": "2.9.3",
+  "name": "Write a linear equation from a graph",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Read b, then find m",
+      "text": "To write the equation of a line, first look where it crosses the y-axis: this number is b. Then find a second point that you can read well. From the first point, count the way to the right, the run, and the way up or down, the rise. The rise divided by the run is the slope m. If the line goes down, m is negative. Put both numbers into y = mx + b. Lines with the same slope never meet: only b is different."
+    },
+    {
+      "heading": "Example",
+      "text": "A line crosses the y-axis at 70 and goes through (30, 1,270). The rise is 1,200, so m = 40 and **y = 40x + 70**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the equation of this line?",
+          "answer": "y = 1/2 x + 1",
+          "wrong": [
+            {
+              "option": "y = 1/2 x − 1",
+              "text": "The line crosses the y-axis at 1. The y-intercept is 1. To (4, 3), the rise is 2 and the run is 4: the slope is 1/2."
+            },
+            {
+              "option": "y = 1/2 x",
+              "text": "The line crosses the y-axis at 1, not at 0. The y-intercept is 1. To (4, 3), the rise is 2 and the run is 4: the slope is 1/2."
+            },
+            {
+              "option": "y = 2x + 1",
+              "text": "The rise and the run are switched. The y-intercept is 1. To (4, 3), the rise is 2 and the run is 4: the slope is 1/2."
+            }
+          ],
+          "right": "y = 1/2 x + 1. The y-intercept is 1. To (4, 3), the rise is 2 and the run is 4: the slope is 1/2.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sx": 4,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    8,
+                    5
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the equation of this line?",
+          "answer": "y = 2x − 2",
+          "wrong": [
+            {
+              "option": "y = −2x + 2",
+              "text": "−2 is the y-intercept, not the slope. The line crosses the y-axis at −2. From there, it goes 1 right, 2 up: the slope is 2."
+            },
+            {
+              "option": "y = 2x",
+              "text": "The line crosses the y-axis at −2, not at 0. The line crosses the y-axis at −2. From there, it goes 1 right, 2 up: the slope is 2."
+            },
+            {
+              "option": "y = 1/2 x − 2",
+              "text": "The rise and the run are switched. The line crosses the y-axis at −2. From there, it goes 1 right, 2 up: the slope is 2."
+            }
+          ],
+          "right": "y = 2x − 2. The line crosses the y-axis at −2. From there, it goes 1 right, 2 up: the slope is 2.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    -2
+                  ],
+                  [
+                    2,
+                    2
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the equation of this line?",
+          "answer": "y = −1/4 x + 1",
+          "wrong": [
+            {
+              "option": "y = 1/4 x + 1",
+              "text": "The line goes down from left to right, so its slope is negative. The line crosses the y-axis at 1. From there, it goes 4 right, 1 down: the slope is −1/4."
+            },
+            {
+              "option": "y = −1/4 x",
+              "text": "The line crosses the y-axis at 1, not at 0. The line crosses the y-axis at 1. From there, it goes 4 right, 1 down: the slope is −1/4."
+            },
+            {
+              "option": "y = x − 1/4",
+              "text": "1 is the y-intercept, not the slope. The line crosses the y-axis at 1. From there, it goes 4 right, 1 down: the slope is −1/4."
+            }
+          ],
+          "right": "y = −1/4 x + 1. The line crosses the y-axis at 1. From there, it goes 4 right, 1 down: the slope is −1/4.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "lns": [
+              {
+                "p": [
+                  [
+                    -4,
+                    2
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "h counts the hours, p the pages. Which equation fits?",
+          "answer": "p = 10h + 60",
+          "wrong": [
+            {
+              "option": "p = 60h + 10",
+              "text": "60 is the start, not the change. The start is 60. In 2 hours, it changes by 20, so the slope is 10."
+            },
+            {
+              "option": "p = 20h + 60",
+              "text": "20 is the change for 2 hours, not for 1. The start is 60. In 2 hours, it changes by 20, so the slope is 10."
+            },
+            {
+              "option": "p = 10h + 80",
+              "text": "80 is the value for h = 2, not for 0. The start is 60. In 2 hours, it changes by 20, so the slope is 10."
+            }
+          ],
+          "right": "p = 10h + 60. The start is 60. In 2 hours, it changes by 20, so the slope is 10.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sy": 20,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    60
+                  ],
+                  [
+                    2,
+                    80
+                  ],
+                  [
+                    4,
+                    100
+                  ],
+                  [
+                    6,
+                    120
+                  ]
+                ]
+              }
+            ],
+            "xl": "hours",
+            "yl": "pages"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Write the equation of line B. Which one is it?",
+          "answer": "y = −3/2 x + 1",
+          "wrong": [
+            {
+              "option": "y = 2/3 x + 2",
+              "text": "That is the equation of line A. Line B crosses the y-axis at 1. From there, it goes 2 right, 3 down: the slope is −3/2."
+            },
+            {
+              "option": "y = −3/2 x + 2",
+              "text": "The y-intercept belongs to line A. Line B crosses the y-axis at 1. From there, it goes 2 right, 3 down: the slope is −3/2."
+            },
+            {
+              "option": "y = −2/3 x + 1",
+              "text": "The rise and the run are switched. Line B crosses the y-axis at 1. From there, it goes 2 right, 3 down: the slope is −3/2."
+            }
+          ],
+          "right": "y = −3/2 x + 1. Line B crosses the y-axis at 1. From there, it goes 2 right, 3 down: the slope is −3/2.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "lns": [
+              {
+                "p": [
+                  [
+                    -3,
+                    0
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                "n": "A"
+              },
+              {
+                "p": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    -2
+                  ]
+                ],
+                "n": "B"
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Move this line to go through (0, 11). Which one is it?",
+          "answer": "y = −1/4 x + 11",
+          "wrong": [
+            {
+              "option": "y = −4x + 11",
+              "text": "The rise and the run are switched. The slope stays −1/4, and the new y-intercept is 11."
+            },
+            {
+              "option": "y = −1/4 x − 2",
+              "text": "That is the line in the picture. The slope stays −1/4, and the new y-intercept is 11."
+            },
+            {
+              "option": "y = 1/4 x + 11",
+              "text": "The slope stays the same, with its sign. The slope stays −1/4, and the new y-intercept is 11."
+            }
+          ],
+          "right": "y = −1/4 x + 11. The slope stays −1/4, and the new y-intercept is 11.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "lns": [
+              {
+                "p": [
+                  [
+                    -4,
+                    -1
+                  ],
+                  [
+                    0,
+                    -2
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

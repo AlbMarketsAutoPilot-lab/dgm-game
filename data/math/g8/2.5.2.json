@@ -1,0 +1,293 @@
+{
+  "id": "g8-2.5.2",
+  "number": "2.5.2",
+  "name": "Unit rates",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The amount for one",
+      "text": "A unit rate tells the amount for one: for one hour, one piece or one person. Divide the amount by the number of units. Which number comes first depends on the question: pieces per minute and minutes per piece are different rates. With fractions, dividing means multiplying by the reciprocal. If the units change, for example from seconds to hours, change them step by step. To compare prices, find the price of one piece in each pack."
+    },
+    {
+      "heading": "Example",
+      "text": "A machine cuts 7/2 boards in 1/9 of an hour: 7/2 ÷ 1/9 = 7/2 × 9 = **31.5** boards per hour."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A bakery bakes 216 rolls in 8 minutes. At this rate, how many is that in one hour?",
+          "answer": "1,620",
+          "wrong": [
+            {
+              "option": "810",
+              "text": "That is the amount for half an hour. 216 ÷ 8 = 27 a minute, and 27 × 60 = 1,620 an hour."
+            },
+            {
+              "option": "12,960",
+              "text": "216 is for 8 minutes, not for one minute. 216 ÷ 8 = 27 a minute, and 27 × 60 = 1,620 an hour."
+            },
+            {
+              "option": "1,728",
+              "text": "Divide by the minutes to get the rate for one minute. 216 ÷ 8 = 27 a minute, and 27 × 60 = 1,620 an hour."
+            }
+          ],
+          "right": "1,620. 216 ÷ 8 = 27 a minute, and 27 × 60 = 1,620 an hour."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Kai skates 25/4 kilometers in 5/4 hours. How many kilometers per hour is that?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "20",
+              "text": "That is the way in 4 hours. 25/4 ÷ 5/4 = 25/4 × 4/5 = 5."
+            },
+            {
+              "option": "25",
+              "text": "That is the way in 5 hours. 25/4 ÷ 5/4 = 25/4 × 4/5 = 5."
+            },
+            {
+              "option": "9",
+              "text": "Multiply by the reciprocal of the time. 25/4 ÷ 5/4 = 25/4 × 4/5 = 5."
+            }
+          ],
+          "right": "5. 25/4 ÷ 5/4 = 25/4 × 4/5 = 5."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A printer prints 120 pages in 4 minutes. How many seconds does one page take?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "Check it: 120 × 1 seconds is less than 4 minutes. 4 minutes are 240 seconds, and 240 ÷ 120 = 2."
+            },
+            {
+              "option": "300",
+              "text": "One minute has 60 seconds, not 100. 4 minutes are 240 seconds, and 240 ÷ 120 = 2."
+            },
+            {
+              "option": "240",
+              "text": "That is the time for all 120. 4 minutes are 240 seconds, and 240 ÷ 120 = 2."
+            }
+          ],
+          "right": "2. 4 minutes are 240 seconds, and 240 ÷ 120 = 2."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which pack of batteries has the highest price per piece?",
+          "answer": "5 for $7.30",
+          "wrong": [
+            {
+              "option": "20 for $22.80",
+              "text": "One costs $22.80 ÷ 20 = $1.14. One costs $7.30 ÷ 5 = $1.46. In the other packs one costs $1.37, $1.19, $1.14."
+            },
+            {
+              "option": "6 for $8.22",
+              "text": "One costs $8.22 ÷ 6 = $1.37. One costs $7.30 ÷ 5 = $1.46. In the other packs one costs $1.37, $1.19, $1.14."
+            },
+            {
+              "option": "15 for $17.85",
+              "text": "One costs $17.85 ÷ 15 = $1.19. One costs $7.30 ÷ 5 = $1.46. In the other packs one costs $1.37, $1.19, $1.14."
+            }
+          ],
+          "right": "5 for $7.30. One costs $7.30 ÷ 5 = $1.46. In the other packs one costs $1.37, $1.19, $1.14."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A drone flies 15 meters per second. What is this speed in kilometers per hour? (1 kilometer is 1,000 meters.)",
+          "answer": "54",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "Change the seconds to hours, and the meters to kilometers. 15 × 3,600 = 54,000 meters an hour, and 54,000 ÷ 1,000 = 54."
+            },
+            {
+              "option": "45",
+              "text": "Check it: multiply by 3,600, then divide by 1,000. 15 × 3,600 = 54,000 meters an hour, and 54,000 ÷ 1,000 = 54."
+            },
+            {
+              "option": "53",
+              "text": "That is 1 too little. 15 × 3,600 = 54,000 meters an hour, and 54,000 ÷ 1,000 = 54."
+            }
+          ],
+          "right": "54. 15 × 3,600 = 54,000 meters an hour, and 54,000 ÷ 1,000 = 54."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "One machine makes 84 bottles in 4 minutes, another one 88 in 8 minutes. How many do both make in 9 minutes?",
+          "answer": "288",
+          "wrong": [
+            {
+              "option": "320",
+              "text": "That is one minute too long. 84 ÷ 4 = 21, and 88 ÷ 8 = 11. Together 32 a minute: 32 × 9 = 288."
+            },
+            {
+              "option": "1,548",
+              "text": "Find what each one makes in one minute first. 84 ÷ 4 = 21, and 88 ÷ 8 = 11. Together 32 a minute: 32 × 9 = 288."
+            },
+            {
+              "option": "298",
+              "text": "That is 10 too much. 84 ÷ 4 = 21, and 88 ÷ 8 = 11. Together 32 a minute: 32 × 9 = 288."
+            }
+          ],
+          "right": "288. 84 ÷ 4 = 21, and 88 ÷ 8 = 11. Together 32 a minute: 32 × 9 = 288."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "The amount for one",
+        "text": "A unit rate tells the amount for one: for one hour, one piece or one person. Divide the amount by the number of units. Which number comes first depends on the question: pieces per minute and minutes per piece are different rates. With fractions, dividing means multiplying by the reciprocal. If the units change, for example from seconds to hours, change them step by step. To compare prices, find the price of one piece in each pack."
+      },
+      {
+        "heading": "Example",
+        "text": "A machine cuts 7/2 boards in 1/9 of an hour: 7/2 ÷ 1/9 = 7/2 × 9 = **31.5** boards per hour."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A robot packs 95 boxes in 5 minutes. At this rate, how many is that in one hour?",
+            "answer": "1,140",
+            "wrong": [
+              {
+                "option": "570",
+                "text": "That is the amount for half an hour. 95 ÷ 5 = 19 a minute, and 19 × 60 = 1,140 an hour."
+              },
+              {
+                "option": "19",
+                "text": "That is the rate for one minute. 95 ÷ 5 = 19 a minute, and 19 × 60 = 1,140 an hour."
+              },
+              {
+                "option": "1,900",
+                "text": "One hour has 60 minutes, not 100. 95 ÷ 5 = 19 a minute, and 19 × 60 = 1,140 an hour."
+              }
+            ],
+            "right": "1,140. 95 ÷ 5 = 19 a minute, and 19 × 60 = 1,140 an hour."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Tao skates 10/3 miles in 5/6 of an hour. What is the speed in miles per hour?",
+            "answer": "4",
+            "wrong": [
+              {
+                "option": "3",
+                "text": "Check it: 3 × 5/6 is not 10/3. 10/3 ÷ 5/6 = 10/3 × 6/5 = 4."
+              },
+              {
+                "option": "10",
+                "text": "Multiply by the reciprocal of the time. 10/3 ÷ 5/6 = 10/3 × 6/5 = 4."
+              },
+              {
+                "option": "24",
+                "text": "That is the way in 6 hours. 10/3 ÷ 5/6 = 10/3 × 6/5 = 4."
+              }
+            ],
+            "right": "4. 10/3 ÷ 5/6 = 10/3 × 6/5 = 4."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A printer prints 330 pages in 11 minutes. How many seconds is that for each page?",
+            "answer": "2",
+            "wrong": [
+              {
+                "option": "1",
+                "text": "Check it: 330 × 1 seconds is less than 11 minutes. 11 minutes are 660 seconds, and 660 ÷ 330 = 2."
+              },
+              {
+                "option": "4",
+                "text": "Check it: 330 × 4 seconds is more than 11 minutes. 11 minutes are 660 seconds, and 660 ÷ 330 = 2."
+              },
+              {
+                "option": "13",
+                "text": "Change the minutes to seconds, then divide. 11 minutes are 660 seconds, and 660 ÷ 330 = 2."
+              }
+            ],
+            "right": "2. 11 minutes are 660 seconds, and 660 ÷ 330 = 2."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Compare the unit prices of these packs of notebooks. Where does one cost the most?",
+            "answer": "12 for $10.80",
+            "wrong": [
+              {
+                "option": "10 for $6.40",
+                "text": "One costs $6.40 ÷ 10 = $0.64. One costs $10.80 ÷ 12 = $0.90. In the other packs one costs $0.86, $0.76, $0.64."
+              },
+              {
+                "option": "15 for $12.90",
+                "text": "One costs $12.90 ÷ 15 = $0.86. One costs $10.80 ÷ 12 = $0.90. In the other packs one costs $0.86, $0.76, $0.64."
+              },
+              {
+                "option": "5 for $3.80",
+                "text": "One costs $3.80 ÷ 5 = $0.76. One costs $10.80 ÷ 12 = $0.90. In the other packs one costs $0.86, $0.76, $0.64."
+              }
+            ],
+            "right": "12 for $10.80. One costs $10.80 ÷ 12 = $0.90. In the other packs one costs $0.86, $0.76, $0.64."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A train moves 154 feet per second. How many miles per hour is that? (1 mile is 5,280 feet.)",
+            "answer": "105",
+            "wrong": [
+              {
+                "option": "1,050",
+                "text": "The decimal point is one place too far to the right. 154 × 3,600 = 554,400 feet an hour, and 554,400 ÷ 5,280 = 105."
+              },
+              {
+                "option": "110",
+                "text": "Check it: multiply by 3,600, then divide by 5,280. 154 × 3,600 = 554,400 feet an hour, and 554,400 ÷ 5,280 = 105."
+              },
+              {
+                "option": "462",
+                "text": "One hour has 60 times 60 seconds. 154 × 3,600 = 554,400 feet an hour, and 554,400 ÷ 5,280 = 105."
+              }
+            ],
+            "right": "105. 154 × 3,600 = 554,400 feet an hour, and 554,400 ÷ 5,280 = 105."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "One machine makes 51 bottles in 3 minutes, another one 44 in 4 minutes. How many do both make in 10 minutes?",
+            "answer": "280",
+            "wrong": [
+              {
+                "option": "308",
+                "text": "That is one minute too long. 51 ÷ 3 = 17, and 44 ÷ 4 = 11. Together 28 a minute: 28 × 10 = 280."
+              },
+              {
+                "option": "950",
+                "text": "Find what each one makes in one minute first. 51 ÷ 3 = 17, and 44 ÷ 4 = 11. Together 28 a minute: 28 × 10 = 280."
+              },
+              {
+                "option": "290",
+                "text": "That is 10 too much. 51 ÷ 3 = 17, and 44 ÷ 4 = 11. Together 28 a minute: 28 × 10 = 280."
+              }
+            ],
+            "right": "280. 51 ÷ 3 = 17, and 44 ÷ 4 = 11. Together 28 a minute: 28 × 10 = 280."
+          }
+        ]
+      }
+    ]
+  }
+}

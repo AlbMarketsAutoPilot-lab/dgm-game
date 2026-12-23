@@ -1,0 +1,149 @@
+{
+  "id": "g8-2.3.2",
+  "number": "2.3.2",
+  "name": "Solve multi-step equations",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Always the same order",
+      "text": "Long equations get short in four steps. First, multiply out the parentheses. Second, combine like terms on each side. Third, bring all terms with x to one side and all numbers to the other side. Fourth, divide by the number in front of x. Write each step on its own line, and check each sign. At the end, put your number into the first equation: both sides must be equal."
+    },
+    {
+      "heading": "Example",
+      "text": "40(x + 10) − 10x = 20x + 1,440: 30x + 400 = 20x + 1,440, so 10x = 1,040 and x = **104**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the solution of 4(m + 7) + 10m = −14.",
+          "answer": "−3",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "The number is right, but its sign is wrong. Multiply out: 4m + 28 + 10m = −14. Combine like terms: 14m + 28 = −14. Subtract 28: 14m = −42. Divide by 14: m = −3."
+            },
+            {
+              "option": "−2",
+              "text": "Check it: for m = −2, the left side is 0, and the right side is −14. Multiply out: 4m + 28 + 10m = −14. Combine like terms: 14m + 28 = −14. Subtract 28: 14m = −42. Divide by 14: m = −3."
+            },
+            {
+              "option": "−1",
+              "text": "Check it: for m = −1, the left side is 14, and the right side is −14. Multiply out: 4m + 28 + 10m = −14. Combine like terms: 14m + 28 = −14. Subtract 28: 14m = −42. Divide by 14: m = −3."
+            }
+          ],
+          "right": "−3. Multiply out: 4m + 28 + 10m = −14. Combine like terms: 14m + 28 = −14. Subtract 28: 14m = −42. Divide by 14: m = −3."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which equation is −6(t + 7) + 4t = 14t − 10 when each side is simplified?",
+          "answer": "−2t − 42 = 14t − 10",
+          "wrong": [
+            {
+              "option": "−24t − 42 = 14t − 10",
+              "text": "Add −6t and 4t, do not multiply them. Multiply out: −6t − 42 + 4t = 14t − 10. Combine like terms: −2t − 42 = 14t − 10."
+            },
+            {
+              "option": "−10t − 42 = 14t − 10",
+              "text": "Watch the signs when you combine −6t + 4t. Multiply out: −6t − 42 + 4t = 14t − 10. Combine like terms: −2t − 42 = 14t − 10."
+            },
+            {
+              "option": "−2t + 42 = 14t − 10",
+              "text": "Watch the signs: −6 times 7 is −42. Multiply out: −6t − 42 + 4t = 14t − 10. Combine like terms: −2t − 42 = 14t − 10."
+            }
+          ],
+          "right": "−2t − 42 = 14t − 10. Multiply out: −6t − 42 + 4t = 14t − 10. Combine like terms: −2t − 42 = 14t − 10."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number is m in 2(m + 7) − 10m = −3m − 21?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "−7",
+              "text": "The number is right, but its sign is wrong. Multiply out: 2m + 14 − 10m = −3m − 21. Combine like terms: −8m + 14 = −3m − 21. Add 8m: 14 = 5m − 21. Add 21: 35 = 5m. Divide by 5: m = 7."
+            },
+            {
+              "option": "6",
+              "text": "Check it: for m = 6, the left side is −34, and the right side is −39. Multiply out: 2m + 14 − 10m = −3m − 21. Combine like terms: −8m + 14 = −3m − 21. Add 8m: 14 = 5m − 21. Add 21: 35 = 5m. Divide by 5: m = 7."
+            },
+            {
+              "option": "4",
+              "text": "Check it: for m = 4, the left side is −18, and the right side is −33. Multiply out: 2m + 14 − 10m = −3m − 21. Combine like terms: −8m + 14 = −3m − 21. Add 8m: 14 = 5m − 21. Add 21: 35 = 5m. Divide by 5: m = 7."
+            }
+          ],
+          "right": "7. Multiply out: 2m + 14 − 10m = −3m − 21. Combine like terms: −8m + 14 = −3m − 21. Add 8m: 14 = 5m − 21. Add 21: 35 = 5m. Divide by 5: m = 7."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the solution of 1.3(y − 6) = −3.9y − 18.2.",
+          "answer": "−2",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "The number is right, but its sign is wrong. Multiply out: 1.3y − 7.8 = −3.9y − 18.2. Add 3.9y: 5.2y − 7.8 = −18.2. Add 7.8: 5.2y = −10.4. Divide by 5.2: y = −2."
+            },
+            {
+              "option": "−1",
+              "text": "Check it: for y = −1, the left side is −9.1, and the right side is −14.3. Multiply out: 1.3y − 7.8 = −3.9y − 18.2. Add 3.9y: 5.2y − 7.8 = −18.2. Add 7.8: 5.2y = −10.4. Divide by 5.2: y = −2."
+            },
+            {
+              "option": "0",
+              "text": "Check it: for y = 0, the left side is −7.8, and the right side is −18.2. Multiply out: 1.3y − 7.8 = −3.9y − 18.2. Add 3.9y: 5.2y − 7.8 = −18.2. Add 7.8: 5.2y = −10.4. Divide by 5.2: y = −2."
+            }
+          ],
+          "right": "−2. Multiply out: 1.3y − 7.8 = −3.9y − 18.2. Add 3.9y: 5.2y − 7.8 = −18.2. Add 7.8: 5.2y = −10.4. Divide by 5.2: y = −2."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number is n in 3(2n + 1) − 7(n + 8) = −6n − 98?",
+          "answer": "−9",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "The number is right, but its sign is wrong. Multiply out: 6n + 3 − 7n − 56 = −6n − 98. Combine like terms: −n − 53 = −6n − 98. Add 6n: 5n − 53 = −98. Add 53: 5n = −45. Divide by 5: n = −9."
+            },
+            {
+              "option": "−50",
+              "text": "5n is a product: divide by 5, do not subtract it. Multiply out: 6n + 3 − 7n − 56 = −6n − 98. Combine like terms: −n − 53 = −6n − 98. Add 6n: 5n − 53 = −98. Add 53: 5n = −45. Divide by 5: n = −9."
+            },
+            {
+              "option": "−7",
+              "text": "Check it: for n = −7, the left side is −46, and the right side is −56. Multiply out: 6n + 3 − 7n − 56 = −6n − 98. Combine like terms: −n − 53 = −6n − 98. Add 6n: 5n − 53 = −98. Add 53: 5n = −45. Divide by 5: n = −9."
+            }
+          ],
+          "right": "−9. Multiply out: 6n + 3 − 7n − 56 = −6n − 98. Combine like terms: −n − 53 = −6n − 98. Add 6n: 5n − 53 = −98. Add 53: 5n = −45. Divide by 5: n = −9."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "First solve −4(m − 1) + 9m = −8m − 22. What is 2m + 11 then?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "−7",
+              "text": "The number is right, but its sign is wrong. Multiply out: −4m + 4 + 9m = −8m − 22. Combine like terms: 5m + 4 = −8m − 22. Add 8m: 13m + 4 = −22. Subtract 4: 13m = −26. Divide by 13: m = −2. Then 2m + 11 is −4 + 11, or 7."
+            },
+            {
+              "option": "−4",
+              "text": "That is 2m. The 11 is missing. Multiply out: −4m + 4 + 9m = −8m − 22. Combine like terms: 5m + 4 = −8m − 22. Add 8m: 13m + 4 = −22. Subtract 4: 13m = −26. Divide by 13: m = −2. Then 2m + 11 is −4 + 11, or 7."
+            },
+            {
+              "option": "11",
+              "text": "2m means 2 times m. Multiply out: −4m + 4 + 9m = −8m − 22. Combine like terms: 5m + 4 = −8m − 22. Add 8m: 13m + 4 = −22. Subtract 4: 13m = −26. Divide by 13: m = −2. Then 2m + 11 is −4 + 11, or 7."
+            }
+          ],
+          "right": "7. Multiply out: −4m + 4 + 9m = −8m − 22. Combine like terms: 5m + 4 = −8m − 22. Add 8m: 13m + 4 = −22. Subtract 4: 13m = −26. Divide by 13: m = −2. Then 2m + 11 is −4 + 11, or 7."
+        }
+      ]
+    }
+  ]
+}

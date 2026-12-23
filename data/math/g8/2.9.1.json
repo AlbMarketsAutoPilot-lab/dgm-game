@@ -1,0 +1,293 @@
+{
+  "id": "g8-2.9.1",
+  "number": "2.9.1",
+  "name": "Write a linear equation from a scenario",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Start plus change times x",
+      "text": "To write an equation y = mx + b for a story, look for two numbers. The change for each hour, day or week is m; it belongs to x. The amount at the start is b; it stands alone. If the amount gets less, m is negative. If you know two times and their amounts, find m first: divide the change of the amount by the change of the time. Then go back to the start. At the end, check your equation with the numbers of the story."
+    },
+    {
+      "heading": "Example",
+      "text": "After 10 days, a club has 1,500 cards, and it gets 90 more each day. The start is 1,500 − 900 = 600, so **y = 90x + 600**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A savings jar holds $52, and $5 is added every week. A is the amount in the jar in dollars, and w is the number of weeks. Which equation fits?",
+          "answer": "A = 5w + 52",
+          "wrong": [
+            {
+              "option": "A = −5w + 52",
+              "text": "The amount grows, so the slope is positive. The start is 52, and 5 is added for each 1 of w."
+            },
+            {
+              "option": "A = 52w + 5",
+              "text": "The change belongs to w, and the start stands alone. The start is 52, and 5 is added for each 1 of w."
+            },
+            {
+              "option": "A = 57w",
+              "text": "The 52 is there only once, at the start. The start is 52, and 5 is added for each 1 of w."
+            }
+          ],
+          "right": "A = 5w + 52. The start is 52, and 5 is added for each 1 of w."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A candle is 42 centimeters long and burns down 5 centimeters an hour. L is the length of the candle in centimeters, and h is the number of hours. Which equation fits?",
+          "answer": "L = −5h + 42",
+          "wrong": [
+            {
+              "option": "L = 5h + 42",
+              "text": "The amount gets less, so the slope is negative. The start is 42, and 5 is taken away for each 1 of h."
+            },
+            {
+              "option": "L = 37h",
+              "text": "The 42 is there only once, at the start. The start is 42, and 5 is taken away for each 1 of h."
+            },
+            {
+              "option": "L = 42h − 5",
+              "text": "The change belongs to h, and the start stands alone. The start is 42, and 5 is taken away for each 1 of h."
+            }
+          ],
+          "right": "L = −5h + 42. The start is 42, and 5 is taken away for each 1 of h."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The amount in the tank falls by 13 liters every minute. After 9 minutes, it is 219 liters. V is the amount in the tank in liters, and m is the number of minutes. Which equation describes this?",
+          "answer": "V = −13m + 336",
+          "wrong": [
+            {
+              "option": "V = −13m + 219",
+              "text": "219 is the value after 9 minutes, not at the start. The slope is −13. Back to the start: 219 + 13 × 9 = 336."
+            },
+            {
+              "option": "V = 13m + 336",
+              "text": "The amount gets less, so the slope is negative. The slope is −13. Back to the start: 219 + 13 × 9 = 336."
+            },
+            {
+              "option": "V = −13m + 102",
+              "text": "Go back to the start: 219 + 13 × 9. The slope is −13. Back to the start: 219 + 13 × 9 = 336."
+            }
+          ],
+          "right": "V = −13m + 336. The slope is −13. Back to the start: 219 + 13 × 9 = 336."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The amount in the tank changes steadily. At the start it is 44 liters, and after 5 minutes it is 179 liters. V is the amount in the tank in liters, and m is the number of minutes. Which equation fits?",
+          "answer": "V = 27m + 44",
+          "wrong": [
+            {
+              "option": "V = 135m + 44",
+              "text": "135 is the change in 5 minutes, not in one. The change is 135 in 5 minutes, so 27 each minute."
+            },
+            {
+              "option": "V = −27m + 44",
+              "text": "The amount grows, so the slope is positive. The change is 135 in 5 minutes, so 27 each minute."
+            },
+            {
+              "option": "V = 27m + 179",
+              "text": "For m = 0, V must be 44. The change is 135 in 5 minutes, so 27 each minute."
+            }
+          ],
+          "right": "V = 27m + 44. The change is 135 in 5 minutes, so 27 each minute."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The amount in the tank changes steadily: it is 185 liters after 6 minutes and 305 liters after 11 minutes. V is the amount in the tank in liters, and m is the number of minutes. Which equation describes this?",
+          "answer": "V = 24m + 41",
+          "wrong": [
+            {
+              "option": "V = −24m + 329",
+              "text": "The amount grows, so the slope is positive. The change is 120 in 5 minutes, so 24 each minute. The start is 185 − 24 × 6 = 41."
+            },
+            {
+              "option": "V = 120m + 41",
+              "text": "120 is the change in 5 minutes, not in one. The change is 120 in 5 minutes, so 24 each minute. The start is 185 − 24 × 6 = 41."
+            },
+            {
+              "option": "V = 24m + 329",
+              "text": "Go back to the start, not forward. The change is 120 in 5 minutes, so 24 each minute. The start is 185 − 24 × 6 = 41."
+            }
+          ],
+          "right": "V = 24m + 41. The change is 120 in 5 minutes, so 24 each minute. The start is 185 − 24 × 6 = 41."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A savings jar holds $44, and $20 is added every week. After how many weeks is it $564?",
+          "answer": "26",
+          "wrong": [
+            {
+              "option": "24",
+              "text": "Check it: 44 + 20 × 24 = 524. 44 + 20w = 564, so 20w = 520 and w = 26."
+            },
+            {
+              "option": "27",
+              "text": "Check it: 44 + 20 × 27 = 584. 44 + 20w = 564, so 20w = 520 and w = 26."
+            },
+            {
+              "option": "520",
+              "text": "Then divide by 20, too. 44 + 20w = 564, so 20w = 520 and w = 26."
+            }
+          ],
+          "right": "26. 44 + 20w = 564, so 20w = 520 and w = 26."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Start plus change times x",
+        "text": "To write an equation y = mx + b for a story, look for two numbers. The change for each hour, day or week is m; it belongs to x. The amount at the start is b; it stands alone. If the amount gets less, m is negative. If you know two times and their amounts, find m first: divide the change of the amount by the change of the time. Then go back to the start. At the end, check your equation with the numbers of the story."
+      },
+      {
+        "heading": "Example",
+        "text": "After 10 days, a club has 1,500 cards, and it gets 90 more each day. The start is 1,500 − 900 = 600, so **y = 90x + 600**."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A savings jar holds $20, and $10 is added every week. A is the amount in the jar in dollars, and w is the number of weeks. Which equation describes this?",
+            "answer": "A = 10w + 20",
+            "wrong": [
+              {
+                "option": "A = 30w",
+                "text": "The 20 is there only once, at the start. The start is 20, and 10 is added for each 1 of w."
+              },
+              {
+                "option": "A = 20w + 10",
+                "text": "The change belongs to w, and the start stands alone. The start is 20, and 10 is added for each 1 of w."
+              },
+              {
+                "option": "A = −10w + 20",
+                "text": "The amount grows, so the slope is positive. The start is 20, and 10 is added for each 1 of w."
+              }
+            ],
+            "right": "A = 10w + 20. The start is 20, and 10 is added for each 1 of w."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A tank holds 149 gallons, and 9 gallons flow out every minute. V is the amount in the tank in gallons, and m is the number of minutes. Which equation fits?",
+            "answer": "V = −9m + 149",
+            "wrong": [
+              {
+                "option": "V = 9m + 149",
+                "text": "The amount gets less, so the slope is negative. The start is 149, and 9 is taken away for each 1 of m."
+              },
+              {
+                "option": "V = 149m − 9",
+                "text": "The change belongs to m, and the start stands alone. The start is 149, and 9 is taken away for each 1 of m."
+              },
+              {
+                "option": "V = −9m − 149",
+                "text": "For m = 0, V must be 149. The start is 149, and 9 is taken away for each 1 of m."
+              }
+            ],
+            "right": "V = −9m + 149. The start is 149, and 9 is taken away for each 1 of m."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The amount in the tank grows by 6 gallons every minute. After 4 minutes, it is 38 gallons. V is the amount in the tank in gallons, and m is the number of minutes. Which equation fits?",
+            "answer": "V = 6m + 14",
+            "wrong": [
+              {
+                "option": "V = −6m + 14",
+                "text": "The amount grows, so the slope is positive. The slope is 6. Back to the start: 38 − 6 × 4 = 14."
+              },
+              {
+                "option": "V = 6m + 62",
+                "text": "Go back to the start: 38 − 6 × 4. The slope is 6. Back to the start: 38 − 6 × 4 = 14."
+              },
+              {
+                "option": "V = 6m + 38",
+                "text": "38 is the value after 4 minutes, not at the start. The slope is 6. Back to the start: 38 − 6 × 4 = 14."
+              }
+            ],
+            "right": "V = 6m + 14. The slope is 6. Back to the start: 38 − 6 × 4 = 14."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The amount on the card changes steadily. At the start it is $133, and after 8 weeks it is $21. A is the amount on the card in dollars, and w is the number of weeks. Which equation describes this?",
+            "answer": "A = −14w + 133",
+            "wrong": [
+              {
+                "option": "A = 133w − 14",
+                "text": "The change belongs to w, and the start stands alone. The change is −112 in 8 weeks, so −14 each week."
+              },
+              {
+                "option": "A = −14w + 21",
+                "text": "For w = 0, A must be 133. The change is −112 in 8 weeks, so −14 each week."
+              },
+              {
+                "option": "A = 14w + 133",
+                "text": "The amount gets less, so the slope is negative. The change is −112 in 8 weeks, so −14 each week."
+              }
+            ],
+            "right": "A = −14w + 133. The change is −112 in 8 weeks, so −14 each week."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The amount in the jar changes steadily: it is $122 after 3 weeks and $154 after 5 weeks. A is the amount in the jar in dollars, and w is the number of weeks. Which equation fits?",
+            "answer": "A = 16w + 74",
+            "wrong": [
+              {
+                "option": "A = 32w + 74",
+                "text": "32 is the change in 2 weeks, not in one. The change is 32 in 2 weeks, so 16 each week. The start is 122 − 16 × 3 = 74."
+              },
+              {
+                "option": "A = 16w + 170",
+                "text": "Go back to the start, not forward. The change is 32 in 2 weeks, so 16 each week. The start is 122 − 16 × 3 = 74."
+              },
+              {
+                "option": "A = 16w + 122",
+                "text": "122 is the value after 3 weeks, not at the start. The change is 32 in 2 weeks, so 16 each week. The start is 122 − 16 × 3 = 74."
+              }
+            ],
+            "right": "A = 16w + 74. The change is 32 in 2 weeks, so 16 each week. The start is 122 − 16 × 3 = 74."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A taxi ride costs $8 plus $4 per mile. How many dollars is a ride of 21 miles?",
+            "answer": "92",
+            "wrong": [
+              {
+                "option": "96",
+                "text": "That is one step too many. 8 + 4 × 21 = 8 + 84 = 92."
+              },
+              {
+                "option": "172",
+                "text": "The start and the change are mixed up. 8 + 4 × 21 = 8 + 84 = 92."
+              },
+              {
+                "option": "252",
+                "text": "The 8 are there only once, at the start. 8 + 4 × 21 = 8 + 84 = 92."
+              }
+            ],
+            "right": "92. 8 + 4 × 21 = 8 + 84 = 92."
+          }
+        ]
+      }
+    ]
+  }
+}

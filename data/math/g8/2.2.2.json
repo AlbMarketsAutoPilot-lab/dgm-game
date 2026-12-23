@@ -1,0 +1,149 @@
+{
+  "id": "g8-2.2.2",
+  "number": "2.2.2",
+  "name": "Solve equations with variables on both sides: fractional coefficients",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Clear the fractions first",
+      "text": "Fractions in front of x are easier to handle if you multiply every term on both sides by a common denominator. Then only whole numbers are left. Do not forget the terms without a fraction. You can also keep the fractions: subtract the smaller term with x, and then multiply by the reciprocal of what is left. Both ways give the same solution."
+    },
+    {
+      "heading": "Example",
+      "text": "7/8 x + 100 = 3/8 x + 180: subtract 3/8 x on both sides, and 1/2 x + 100 = 180. So 1/2 x = 80 and x = **160**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the solution of 3/8 t + 5 = 7/8 t + 13.",
+          "answer": "−16",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "The number is right, but its sign is wrong. Multiply by 8: 3t + 40 = 7t + 104. Subtract 3t: 40 = 4t + 104. Subtract 104: −64 = 4t. Divide by 4: t = −16."
+            },
+            {
+              "option": "−18",
+              "text": "Check it: for t = −18, the left side is −7/4, and the right side is −11/4. Multiply by 8: 3t + 40 = 7t + 104. Subtract 3t: 40 = 4t + 104. Subtract 104: −64 = 4t. Divide by 4: t = −16."
+            },
+            {
+              "option": "−8",
+              "text": "That is 1/2 t. Divide by 1/2, too. Multiply by 8: 3t + 40 = 7t + 104. Subtract 3t: 40 = 4t + 104. Subtract 104: −64 = 4t. Divide by 4: t = −16."
+            }
+          ],
+          "right": "−16. Multiply by 8: 3t + 40 = 7t + 104. Subtract 3t: 40 = 4t + 104. Subtract 104: −64 = 4t. Divide by 4: t = −16."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "You clear the fractions in 2/3 y + 3 = 1/4 y + 18 by multiplying by 12. What is the new equation?",
+          "answer": "8y + 36 = 3y + 216",
+          "wrong": [
+            {
+              "option": "8y + 3 = 3y + 216",
+              "text": "Multiply 3 by 12, too. Every term is multiplied by 12: 12 × 2/3 = 8, and 12 × 1/4 = 3."
+            },
+            {
+              "option": "8y + 36 = 3y + 18",
+              "text": "Multiply 18 by 12, too. Every term is multiplied by 12: 12 × 2/3 = 8, and 12 × 1/4 = 3."
+            },
+            {
+              "option": "8y + 3 = 3y + 18",
+              "text": "The numbers without y must be multiplied by 12, too. Every term is multiplied by 12: 12 × 2/3 = 8, and 12 × 1/4 = 3."
+            }
+          ],
+          "right": "8y + 36 = 3y + 216. Every term is multiplied by 12: 12 × 2/3 = 8, and 12 × 1/4 = 3."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number is t in 1/6 t + 17 = 5/3 t + 53?",
+          "answer": "−24",
+          "wrong": [
+            {
+              "option": "24",
+              "text": "The number is right, but its sign is wrong. Multiply by 6: t + 102 = 10t + 318. Subtract t: 102 = 9t + 318. Subtract 318: −216 = 9t. Divide by 9: t = −24."
+            },
+            {
+              "option": "−23",
+              "text": "Check it: for t = −23, the left side is 79/6, and the right side is 44/3. Multiply by 6: t + 102 = 10t + 318. Subtract t: 102 = 9t + 318. Subtract 318: −216 = 9t. Divide by 9: t = −24."
+            },
+            {
+              "option": "−21",
+              "text": "Check it: for t = −21, the left side is 27/2, and the right side is 18. Multiply by 6: t + 102 = 10t + 318. Subtract t: 102 = 9t + 318. Subtract 318: −216 = 9t. Divide by 9: t = −24."
+            }
+          ],
+          "right": "−24. Multiply by 6: t + 102 = 10t + 318. Subtract t: 102 = 9t + 318. Subtract 318: −216 = 9t. Divide by 9: t = −24."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the smallest number that clears all fractions in 7/6 x − 1/12 = 14/9 x + 3 when you multiply both sides by it?",
+          "answer": "36",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "12 is not a multiple of every denominator. The least common multiple of 6, 12, and 9 is 36."
+            },
+            {
+              "option": "648",
+              "text": "That works, but a smaller number does, too. The least common multiple of 6, 12, and 9 is 36."
+            },
+            {
+              "option": "72",
+              "text": "That works, but half of it does, too. The least common multiple of 6, 12, and 9 is 36."
+            }
+          ],
+          "right": "36. The least common multiple of 6, 12, and 9 is 36."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number is x in 3 − 2/3 x = 1/3 x + 9?",
+          "answer": "−6",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "The number is right, but its sign is wrong. Multiply by 3: 9 − 2x = x + 27. Add 2x: 9 = 3x + 27. Subtract 27: −18 = 3x. Divide by 3: x = −6."
+            },
+            {
+              "option": "−18",
+              "text": "There is + 1/3 x on the right, so subtract 1/3 x on both sides. Multiply by 3: 9 − 2x = x + 27. Add 2x: 9 = 3x + 27. Subtract 27: −18 = 3x. Divide by 3: x = −6."
+            },
+            {
+              "option": "−4",
+              "text": "Check it: for x = −4, the left side is 17/3, and the right side is 23/3. Multiply by 3: 9 − 2x = x + 27. Add 2x: 9 = 3x + 27. Subtract 27: −18 = 3x. Divide by 3: x = −6."
+            }
+          ],
+          "right": "−6. Multiply by 3: 9 − 2x = x + 27. Add 2x: 9 = 3x + 27. Subtract 27: −18 = 3x. Divide by 3: x = −6."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Solve 7/6 k + 3/2 = 5/6 k + 11/10. What is k?",
+          "answer": "−6/5",
+          "wrong": [
+            {
+              "option": "6/5",
+              "text": "The number is right, but its sign is wrong. Multiply by 30: 35k + 45 = 25k + 33. Subtract 25k: 10k + 45 = 33. Subtract 45: 10k = −12. Divide by 10: k = −6/5."
+            },
+            {
+              "option": "−8/5",
+              "text": "Check it: for k = −8/5, the left side is −11/30, and the right side is −7/30. Multiply by 30: 35k + 45 = 25k + 33. Subtract 25k: 10k + 45 = 33. Subtract 45: 10k = −12. Divide by 10: k = −6/5."
+            },
+            {
+              "option": "−9/5",
+              "text": "Check it: for k = −9/5, the left side is −3/5, and the right side is −2/5. Multiply by 30: 35k + 45 = 25k + 33. Subtract 25k: 10k + 45 = 33. Subtract 45: 10k = −12. Divide by 10: k = −6/5."
+            }
+          ],
+          "right": "−6/5. Multiply by 30: 35k + 45 = 25k + 33. Subtract 25k: 10k + 45 = 33. Subtract 45: 10k = −12. Divide by 10: k = −6/5."
+        }
+      ]
+    }
+  ]
+}

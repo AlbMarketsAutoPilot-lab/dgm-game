@@ -1,0 +1,297 @@
+{
+  "id": "g8-2.9.4",
+  "number": "2.9.4",
+  "name": "Find the slope from a graph",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two points on the line",
+      "text": "To find the slope from a graph, choose two points where the line crosses the corners of the grid. Go from the left point to the right point: the run is the way to the right, and the rise is the way up or down. Divide the rise by the run. A line that goes down has a negative slope. A horizontal line has the slope 0. A vertical line has no run, so its slope is undefined. Look at the numbers at the axes before you count."
+    },
+    {
+      "heading": "Example",
+      "text": "A line goes through (20, 100) and (50, 12,730). The rise is 12,630 and the run is 30: the slope is **421**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the slope of the line.",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "−3",
+              "text": "The line goes up from left to right, so its slope is positive. From (0, −2) to (1, 1): The rise is 3 and the run is 1, so the slope is 3."
+            },
+            {
+              "option": "1",
+              "text": "That is only the run. From (0, −2) to (1, 1): The rise is 3 and the run is 1, so the slope is 3."
+            },
+            {
+              "option": "−2",
+              "text": "That is the y-intercept. From (0, −2) to (1, 1): The rise is 3 and the run is 1, so the slope is 3."
+            }
+          ],
+          "right": "3. From (0, −2) to (1, 1): The rise is 3 and the run is 1, so the slope is 3.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    -2
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the slope of this line?",
+          "answer": "Undefined",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "The line crosses the x-axis at −3, but that is not the slope. The line is vertical: its run is 0, and it is not possible to divide by 0."
+            },
+            {
+              "option": "−3",
+              "text": "That is the x-coordinate of every point. The line is vertical: its run is 0, and it is not possible to divide by 0."
+            },
+            {
+              "option": "0",
+              "text": "The run is 0, not the rise. It is not possible to divide by 0. The line is vertical: its run is 0, and it is not possible to divide by 0."
+            }
+          ],
+          "right": "Undefined. The line is vertical: its run is 0, and it is not possible to divide by 0.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "lns": [
+              {
+                "p": [
+                  [
+                    -3,
+                    -2
+                  ],
+                  [
+                    -3,
+                    1
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the slope of the line.",
+          "answer": "−1/3",
+          "wrong": [
+            {
+              "option": "1/3",
+              "text": "The line goes down from left to right, so its slope is negative. From (0, −1) to (3, −2): The rise is −1 and the run is 3, so the slope is −1/3."
+            },
+            {
+              "option": "3",
+              "text": "The slope is the rise over the run, with the right sign. From (0, −1) to (3, −2): The rise is −1 and the run is 3, so the slope is −1/3."
+            },
+            {
+              "option": "0",
+              "text": "That is 1/3 too much. From (0, −1) to (3, −2): The rise is −1 and the run is 3, so the slope is −1/3."
+            }
+          ],
+          "right": "−1/3. From (0, −1) to (3, −2): The rise is −1 and the run is 3, so the slope is −1/3.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    -1
+                  ],
+                  [
+                    3,
+                    -2
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the slope of the line.",
+          "answer": "25/2",
+          "wrong": [
+            {
+              "option": "−25/2",
+              "text": "The line goes up from left to right, so its slope is positive. From (0, 50) to (2, 75): The rise is 25 and the run is 2, so the slope is 25/2."
+            },
+            {
+              "option": "2",
+              "text": "That is only the run. From (0, 50) to (2, 75): The rise is 25 and the run is 2, so the slope is 25/2."
+            },
+            {
+              "option": "−2/25",
+              "text": "The slope is the rise over the run, with the right sign. From (0, 50) to (2, 75): The rise is 25 and the run is 2, so the slope is 25/2."
+            }
+          ],
+          "right": "25/2. From (0, 50) to (2, 75): The rise is 25 and the run is 2, so the slope is 25/2.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sx": 2,
+            "sy": 25,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    50
+                  ],
+                  [
+                    2,
+                    75
+                  ],
+                  [
+                    4,
+                    100
+                  ],
+                  [
+                    6,
+                    125
+                  ],
+                  [
+                    8,
+                    150
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which line is steeper, and what is its slope?",
+          "answer": "Line A, slope 2",
+          "wrong": [
+            {
+              "option": "Line B, slope 1/3",
+              "text": "Line B is less steep: without the signs, 1/3 is less than 2. Line A has the slope 2, line B 1/3. Line A is steeper."
+            },
+            {
+              "option": "Line B, slope −1/3",
+              "text": "Line B is less steep. Line A has the slope 2, line B 1/3. Line A is steeper."
+            },
+            {
+              "option": "Line A, slope −2",
+              "text": "The line goes up from left to right, so its slope is positive. Line A has the slope 2, line B 1/3. Line A is steeper."
+            }
+          ],
+          "right": "Line A, slope 2. Line A has the slope 2, line B 1/3. Line A is steeper.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    -1
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ],
+                "n": "A"
+              },
+              {
+                "p": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    3,
+                    2
+                  ]
+                ],
+                "n": "B"
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "x grows by 44 on this line. By how much does y change?",
+          "answer": "−11",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "The line goes down from left to right, so its slope is negative. The slope is −1/4, and −1/4 × 44 = −11."
+            },
+            {
+              "option": "−44",
+              "text": "Divide by 4, too. The slope is −1/4, and −1/4 × 44 = −11."
+            },
+            {
+              "option": "−176",
+              "text": "The rise and the run are mixed up. The slope is −1/4, and −1/4 × 44 = −11."
+            }
+          ],
+          "right": "−11. The slope is −1/4, and −1/4 × 44 = −11.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "sc": 10,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    4,
+                    1
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

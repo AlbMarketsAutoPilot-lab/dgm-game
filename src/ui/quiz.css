@@ -194,6 +194,7 @@
 /* ---- the question's layout (owner, 29 Nov 2026): the answers always in view, long texts scroll on their own ---- */
 .qz-qwrap { position: relative; padding-bottom: 2.75em; }
 .qz-ask .qz-q { margin: 0; }
+.qz-lines { display: block; width: fit-content; margin: .3em auto 0; text-align: left; } .qz-lines > span { display: block; line-height: 1.3; }
 .qz-opts.one-col { grid-template-columns: minmax(0, 1fr); }
 /* a long question: its text gets the room left by the answers, smaller first (--qf), then scrolling with a paper fade */
 .qz-ask.long { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: .75em; overflow: hidden; align-items: stretch; }
@@ -205,6 +206,7 @@
 .qz-qtext.more { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 3em), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 3em), transparent); }
 .qz-ask.long .qz-opts { max-width: none; }
 .qz-ask.long:not(.cols) .qz-opt { min-height: 2.6em; }
+.qz-ask.long:not(.cols):has(.qz-lines) .qz-opts { gap: .375em; } .qz-ask.long:not(.cols):has(.qz-lines) .qz-opt { min-height: 2.1em; padding-block: .2em; }
 /* long answers that do not fit (fitAnswers): buttons as high as their text, then half of the width, then smaller letters (--af) */
 .qz-ask.snug .qz-opts { font-size: calc(var(--af, 1) * 1em); }
 /* wider than tall: the question on the left, the answers stacked on the right */

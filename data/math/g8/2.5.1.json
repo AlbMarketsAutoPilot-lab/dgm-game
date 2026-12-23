@@ -1,0 +1,460 @@
+{
+  "id": "g8-2.5.1",
+  "number": "2.5.1",
+  "name": "Compare proportional relationships represented in different ways",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Find each unit rate",
+      "text": "Two proportional relationships can be shown in different ways: as a table, a graph, an equation or a sentence. To compare them, find the unit rate of each one. In a table, divide y by x. On a graph, take a point on the line and divide its second number by its first. In an equation y = kx, the unit rate is k. In a sentence, divide the amounts. The greater unit rate grows faster, and its line is steeper."
+    },
+    {
+      "heading": "Example",
+      "text": "Machine A: y = 210x. Machine B makes 921 parts in 4 minutes, so 230.25 a minute. B is faster by **20.25** parts a minute."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A is the line, B is y = 5x. Which grows faster per 1 of x?",
+          "answer": "B, by 2",
+          "wrong": [
+            {
+              "option": "A, by 7",
+              "text": "12 is y for x = 4. Divide it by 4. The line goes through (4, 12), so A grows by 3 for every 1 of x. B grows by 5."
+            },
+            {
+              "option": "A, by 2",
+              "text": "The difference is right, but B has the greater unit rate. The line goes through (4, 12), so A grows by 3 for every 1 of x. B grows by 5."
+            },
+            {
+              "option": "B, by 7",
+              "text": "12 is y for x = 4. Divide it by 4. The line goes through (4, 12), so A grows by 3 for every 1 of x. B grows by 5."
+            }
+          ],
+          "right": "B, by 2. The line goes through (4, 12), so A grows by 3 for every 1 of x. B grows by 5.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sx": 2,
+            "sy": 4,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    4,
+                    12
+                  ],
+                  [
+                    8,
+                    24
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Table A or B: y = 11x? Which grows faster?",
+          "answer": "A, by 1",
+          "wrong": [
+            {
+              "option": "B, by 1",
+              "text": "The difference is right, but A has the greater unit rate. In the table, 24 ÷ 2 = 12, so A has the unit rate 12. B has 11."
+            },
+            {
+              "option": "A, by 13",
+              "text": "24 is y for x = 2, not for x = 1. In the table, 24 ÷ 2 = 12, so A has the unit rate 12. B has 11."
+            },
+            {
+              "option": "B, by 13",
+              "text": "24 is y for x = 2, not for x = 1. In the table, 24 ÷ 2 = 12, so A has the unit rate 12. B has 11."
+            }
+          ],
+          "right": "A, by 1. In the table, 24 ÷ 2 = 12, so A has the unit rate 12. B has 11.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                "2",
+                "3",
+                "4",
+                "12"
+              ],
+              [
+                "24",
+                "36",
+                "48",
+                "144"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei cycles 51 kilometers in 3 hours, always at the same speed. Kai's distance is d = 12h: d kilometers after h hours. Who cycles faster?",
+          "answer": "Mei, by 5 kilometers an hour",
+          "wrong": [
+            {
+              "option": "Kai, by 5 kilometers an hour",
+              "text": "Kai has the smaller unit rate. Mei: 51 ÷ 3 = 17. Kai: 12, the number before h."
+            },
+            {
+              "option": "Kai, by 8 kilometers an hour",
+              "text": "Kai has the smaller unit rate. Mei: 51 ÷ 3 = 17. Kai: 12, the number before h."
+            },
+            {
+              "option": "Mei, by 8 kilometers an hour",
+              "text": "Subtract the two speeds. Mei: 51 ÷ 3 = 17. Kai: 12, the number before h."
+            }
+          ],
+          "right": "Mei, by 5 kilometers an hour. Mei: 51 ÷ 3 = 17. Kai: 12, the number before h."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Four proportional relationships: which one has the greatest unit rate?",
+          "answer": "48 of y for every 6 of x",
+          "wrong": [
+            {
+              "option": "A line through (0, 0) and (10, 65)",
+              "text": "Its unit rate is 65 ÷ 10 = 6.5. Its unit rate is 48 ÷ 6 = 8. The others have 6.5, 6, 4."
+            },
+            {
+              "option": "y = 4x",
+              "text": "Its unit rate is 4. Its unit rate is 48 ÷ 6 = 8. The others have 6.5, 6, 4."
+            },
+            {
+              "option": "x: 6, 7; y: 36, 42",
+              "text": "Its unit rate is 36 ÷ 6 = 6. Its unit rate is 48 ÷ 6 = 8. The others have 6.5, 6, 4."
+            }
+          ],
+          "right": "48 of y for every 6 of x. Its unit rate is 48 ÷ 6 = 8. The others have 6.5, 6, 4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Line A and B: y = 7x. What is their difference for x = 40?",
+          "answer": "160",
+          "wrong": [
+            {
+              "option": "40",
+              "text": "6 is y for x = 2 on the line, not for x = 1. A has the unit rate 3, so y = 120 for x = 40. B gives 7 × 40 = 280."
+            },
+            {
+              "option": "4",
+              "text": "That is the difference for x = 1. A has the unit rate 3, so y = 120 for x = 40. B gives 7 × 40 = 280."
+            },
+            {
+              "option": "120",
+              "text": "That is y on line A for x = 40. A has the unit rate 3, so y = 120 for x = 40. B gives 7 × 40 = 280."
+            }
+          ],
+          "right": "160. A has the unit rate 3, so y = 120 for x = 40. B gives 7 × 40 = 280.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sx": 2,
+            "sy": 6,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    6
+                  ],
+                  [
+                    4,
+                    12
+                  ],
+                  [
+                    6,
+                    18
+                  ],
+                  [
+                    8,
+                    24
+                  ],
+                  [
+                    10,
+                    30
+                  ],
+                  [
+                    12,
+                    36
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Pump A moves 210 liters in 7 minutes. Pump B moves y liters in x minutes, with y = 25x. How many liters more does pump A move in 19 minutes?",
+          "answer": "95",
+          "wrong": [
+            {
+              "option": "475",
+              "text": "That is what pump B moves in this time. Pump A moves 210 ÷ 7 = 30 a minute, pump B 25. The difference is 5 a minute, and 5 × 19 = 95."
+            },
+            {
+              "option": "570",
+              "text": "That is what pump A moves in this time. Pump A moves 210 ÷ 7 = 30 a minute, pump B 25. The difference is 5 a minute, and 5 × 19 = 95."
+            },
+            {
+              "option": "114",
+              "text": "That is one minute's rate too much. Pump A moves 210 ÷ 7 = 30 a minute, pump B 25. The difference is 5 a minute, and 5 × 19 = 95."
+            }
+          ],
+          "right": "95. Pump A moves 210 ÷ 7 = 30 a minute, pump B 25. The difference is 5 a minute, and 5 × 19 = 95."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Find each unit rate",
+        "text": "Two proportional relationships can be shown in different ways: as a table, a graph, an equation or a sentence. To compare them, find the unit rate of each one. In a table, divide y by x. On a graph, take a point on the line and divide its second number by its first. In an equation y = kx, the unit rate is k. In a sentence, divide the amounts. The greater unit rate grows faster, and its line is steeper."
+      },
+      {
+        "heading": "Example",
+        "text": "Machine A: y = 210x. Machine B makes 921 parts in 4 minutes, so 230.25 a minute. B is faster by **20.25** parts a minute."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Line A or B: y = 3.5x? Which unit rate is greater?",
+            "answer": "B, by 1",
+            "wrong": [
+              {
+                "option": "A, by 16.5",
+                "text": "20 is y for x = 8. Divide it by 8. The line goes through (8, 20), so A grows by 2.5 for every 1 of x. B grows by 3.5."
+              },
+              {
+                "option": "B, by 16.5",
+                "text": "20 is y for x = 8. Divide it by 8. The line goes through (8, 20), so A grows by 2.5 for every 1 of x. B grows by 3.5."
+              },
+              {
+                "option": "A, by 1",
+                "text": "The difference is right, but B has the greater unit rate. The line goes through (8, 20), so A grows by 2.5 for every 1 of x. B grows by 3.5."
+              }
+            ],
+            "right": "B, by 1. The line goes through (8, 20), so A grows by 2.5 for every 1 of x. B grows by 3.5.",
+            "pic": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sx": 4,
+              "sy": 20,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      8,
+                      20
+                    ],
+                    [
+                      16,
+                      40
+                    ],
+                    [
+                      24,
+                      60
+                    ]
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Table A or B: y = 10x? Which grows faster?",
+            "answer": "B, by 7",
+            "wrong": [
+              {
+                "option": "A, by 4",
+                "text": "6 is y for x = 2, not for x = 1. In the table, 6 ÷ 2 = 3, so A has the unit rate 3. B has 10."
+              },
+              {
+                "option": "A, by 7",
+                "text": "The difference is right, but B has the greater unit rate. In the table, 6 ÷ 2 = 3, so A has the unit rate 3. B has 10."
+              },
+              {
+                "option": "B, by 4",
+                "text": "6 is y for x = 2, not for x = 1. In the table, 6 ÷ 2 = 3, so A has the unit rate 3. B has 10."
+              }
+            ],
+            "right": "B, by 7. In the table, 6 ÷ 2 = 3, so A has the unit rate 3. B has 10.",
+            "pic": {
+              "kind": "rtab",
+              "heads": [
+                "x",
+                "y"
+              ],
+              "rows": [
+                [
+                  "2",
+                  "4",
+                  "6",
+                  "11"
+                ],
+                [
+                  "6",
+                  "12",
+                  "18",
+                  "33"
+                ]
+              ],
+              "xy": true
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Tao cycles 108 miles in 6 hours, always at the same speed. Sam's distance is d = 15h: d miles after h hours. Who cycles faster?",
+            "answer": "Tao, by 3 miles an hour",
+            "wrong": [
+              {
+                "option": "Sam, by 3 miles an hour",
+                "text": "Sam has the smaller unit rate. Tao: 108 ÷ 6 = 18. Sam: 15, the number before h."
+              },
+              {
+                "option": "Tao, by 4 miles an hour",
+                "text": "Subtract the two speeds. Tao: 108 ÷ 6 = 18. Sam: 15, the number before h."
+              },
+              {
+                "option": "Sam, by 4 miles an hour",
+                "text": "Sam has the smaller unit rate. Tao: 108 ÷ 6 = 18. Sam: 15, the number before h."
+              }
+            ],
+            "right": "Tao, by 3 miles an hour. Tao: 108 ÷ 6 = 18. Sam: 15, the number before h."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Four proportional relationships: which one has the smallest unit rate?",
+            "answer": "x: 4, 6; y: 8, 12",
+            "wrong": [
+              {
+                "option": "65 of y for every 10 of x",
+                "text": "Its unit rate is 65 ÷ 10 = 6.5. Its unit rate is 8 ÷ 4 = 2. The others have 3.5, 6.5, 9."
+              },
+              {
+                "option": "A line through (0, 0) and (6, 21)",
+                "text": "Its unit rate is 21 ÷ 6 = 3.5. Its unit rate is 8 ÷ 4 = 2. The others have 3.5, 6.5, 9."
+              },
+              {
+                "option": "y = 9x",
+                "text": "Its unit rate is 9. Its unit rate is 8 ÷ 4 = 2. The others have 3.5, 6.5, 9."
+              }
+            ],
+            "right": "x: 4, 6; y: 8, 12. Its unit rate is 8 ÷ 4 = 2. The others have 3.5, 6.5, 9."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Line A and B: y = 5x. How far apart are they at x = 26?",
+            "answer": "117",
+            "wrong": [
+              {
+                "option": "13",
+                "text": "That is y on line A for x = 26. A has the unit rate 0.5, so y = 13 for x = 26. B gives 5 × 26 = 130."
+              },
+              {
+                "option": "130",
+                "text": "That is y of B for x = 26. A has the unit rate 0.5, so y = 13 for x = 26. B gives 5 × 26 = 130."
+              },
+              {
+                "option": "143",
+                "text": "Subtract the two values, do not add them. A has the unit rate 0.5, so y = 13 for x = 26. B gives 5 × 26 = 130."
+              }
+            ],
+            "right": "117. A has the unit rate 0.5, so y = 13 for x = 26. B gives 5 × 26 = 130.",
+            "pic": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sx": 4,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      4,
+                      2
+                    ],
+                    [
+                      8,
+                      4
+                    ],
+                    [
+                      12,
+                      6
+                    ]
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Pump A moves 72 gallons in 6 minutes. Pump B moves y gallons in x minutes, with y = 8x. How many gallons more does pump A move in 28 minutes?",
+            "answer": "112",
+            "wrong": [
+              {
+                "option": "24",
+                "text": "That is the difference after 6 minutes. Pump A moves 72 ÷ 6 = 12 a minute, pump B 8. The difference is 4 a minute, and 4 × 28 = 112."
+              },
+              {
+                "option": "4",
+                "text": "That is the difference for one minute. Pump A moves 72 ÷ 6 = 12 a minute, pump B 8. The difference is 4 a minute, and 4 × 28 = 112."
+              },
+              {
+                "option": "224",
+                "text": "That is what pump B moves in this time. Pump A moves 72 ÷ 6 = 12 a minute, pump B 8. The difference is 4 a minute, and 4 × 28 = 112."
+              }
+            ],
+            "right": "112. Pump A moves 72 ÷ 6 = 12 a minute, pump B 8. The difference is 4 a minute, and 4 × 28 = 112."
+          }
+        ]
+      }
+    ]
+  }
+}
