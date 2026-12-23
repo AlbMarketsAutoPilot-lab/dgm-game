@@ -1792,8 +1792,19 @@
   pyramids with hidden edges dashed, a triangular prism or a square pyramid with lengths); `prism` in `art-vol.ts` can now write
   edges as fractions. Seen at 390x844, 360x640 and 844x390. Repaired on the way: picture questions of 3 lines, small triangles as
   answers, labels wider than the triangle they stand in, and a rhombus whose two pairs of side and height were the same numbers.
-- **Next:** Grade 6 Topic 8, in a new session, from its card `docs/prompts/MathMode_M9_G6.md`. Both cut-off repairs are on main
-  (pull request #82).
+- **Grade 6 Topic 8 "Display, Describe, and Summarize Data" (M9, 23 Dec 2026), 18 chapters, 8.1.1 to 8.7.1** (owner's list, 7
+  lessons, none created). One file, `src/math/g6/t08.ts`; `test/g6/check08.ts` works every answer out again from the list, the
+  words or the picture, and checks every worked sum. Grade 5 Topic 10 reads and makes line plots and frequency tables, so Topic 8
+  goes on (Common Core 6.SP): statistical questions; dot plots with percents, ratios and mistakes to find; mean, median, mode and
+  range, also from a table, backward, and after one number changes; quartiles and box plots; groups, what a table or a histogram
+  cannot tell, joined groups; mean absolute deviation and interquartile range; which measures fit, outliers, shapes.
+  **Quartiles:** with an odd count of numbers the median belongs to neither half; the other custom's value is never offered as a
+  wrong answer. **Metric and US:** 8.2.1, 8.2.3, 8.3.2, 8.4.3, 8.5.1, 8.5.3 and 8.6.2 (centimeters, meters, kilograms / inches,
+  yards, pounds); the others use counts such as points or pages. New pictures in `src/render/art-stat.ts`: `dplot` (dot plot),
+  `bplot` (one or more box plots over one number line), `hist` (histogram); `sm` is the narrow, high form for pictures that are
+  answers. Seen at 390x844, 360x640 and 844x390. Repaired on the way: pictures as answers far too small, distances from a mean
+  that cannot exist, a "skewed" dot plot whose mean and median were equal, questions of 3 lines beside a picture.
+- **Next:** Topic 8 was the last one of Grade 6 (owner, 23 Dec 2026): the end-of-grade checks, then the merge to main.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

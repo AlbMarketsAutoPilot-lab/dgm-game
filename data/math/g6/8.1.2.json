@@ -1,0 +1,232 @@
+{
+  "id": "g6-8.1.2",
+  "number": "8.1.2",
+  "name": "Interpret dot plots",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Every dot counts",
+      "text": "In a dot plot, each dot stands for one thing that was counted: one game, one nest, one student. The number under the dot is its value. So count the dots to find how many, and read the line to find how much. Take care with the words: \"more than\" and \"fewer than\" leave out the number itself, \"at least\" and \"at most\" take it in. For a percent, divide the dots that fit by all the dots. For a ratio, compare two groups of dots, and write it in simplest form."
+    },
+    {
+      "heading": "Example",
+      "text": "If 300 of 400 dots fit, that is 75 of every 100 dots."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many tables were counted for the dot plot?",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "14",
+              "text": "Count the dots column by column. Each dot is one table: 2 + 5 + 4 + 1 + 3 + 1 = 16."
+            },
+            {
+              "option": "5",
+              "text": "That is only the highest column. Each dot is one table: 2 + 5 + 4 + 1 + 3 + 1 = 16."
+            },
+            {
+              "option": "10",
+              "text": "That is the greatest number under the line. Each dot is one table: 2 + 5 + 4 + 1 + 3 + 1 = 16."
+            }
+          ],
+          "right": "16. Each dot is one table: 2 + 5 + 4 + 1 + 3 + 1 = 16.",
+          "pic": {
+            "kind": "dplot",
+            "from": 5,
+            "xs": [
+              2,
+              5,
+              4,
+              1,
+              3,
+              1
+            ],
+            "t": "Chairs at a table"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many games have at most 28 points?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "14",
+              "text": "Those are all the dots. Count the dots left of 28 and above 28. There are 6."
+            },
+            {
+              "option": "8",
+              "text": "Those are the other dots. Count the dots left of 28 and above 28. There are 6."
+            },
+            {
+              "option": "7",
+              "text": "That is 1 too much. Count the dots left of 28 and above 28. There are 6."
+            }
+          ],
+          "right": "6. Count the dots left of 28 and above 28. There are 6.",
+          "pic": {
+            "kind": "dplot",
+            "from": 26,
+            "xs": [
+              3,
+              2,
+              1,
+              1,
+              3,
+              4
+            ],
+            "t": "Points in a game"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What percent of the days have at most 19 emails?",
+          "answer": "40%",
+          "wrong": [
+            {
+              "option": "15%",
+              "text": "That uses only the dots above 19. There are 20 dots, and 8 of them fit. 8 ÷ 20 = 0.4, and that is 40%."
+            },
+            {
+              "option": "8%",
+              "text": "That is the number of days, not the percent. There are 20 dots, and 8 of them fit. 8 ÷ 20 = 0.4, and that is 40%."
+            },
+            {
+              "option": "35%",
+              "text": "Count the dots again. There are 20 dots, and 8 of them fit. 8 ÷ 20 = 0.4, and that is 40%."
+            }
+          ],
+          "right": "40%. There are 20 dots, and 8 of them fit. 8 ÷ 20 = 0.4, and that is 40%.",
+          "pic": {
+            "kind": "dplot",
+            "from": 17,
+            "xs": [
+              3,
+              2,
+              3,
+              1,
+              4,
+              3,
+              3,
+              1
+            ],
+            "t": "Emails in a day"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What does the dot plot show?",
+          "answer": "No game has 26 points",
+          "wrong": [
+            {
+              "option": "No game has 30 points",
+              "text": "There are dots above 30. Each dot is one game. The numbers of points are under the line."
+            },
+            {
+              "option": "7 games have more than 28 points",
+              "text": "That counts the dots above 28, too. Each dot is one game. The numbers of points are under the line."
+            },
+            {
+              "option": "The greatest number of points is 5",
+              "text": "That is the height of the highest column. Each dot is one game. The numbers of points are under the line."
+            }
+          ],
+          "right": "No game has 26 points. Each dot is one game. The numbers of points are under the line.",
+          "pic": {
+            "kind": "dplot",
+            "from": 25,
+            "xs": [
+              5,
+              0,
+              0,
+              1,
+              3,
+              2,
+              1
+            ],
+            "t": "Points in a game"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Under 10 to over 10 push-ups: what is the ratio?",
+          "answer": "2:5",
+          "wrong": [
+            {
+              "option": "5:2",
+              "text": "That is the other order. There are 4 dots left of 10 and 10 dots right of 10. 4:10 is the same as 2:5."
+            },
+            {
+              "option": "4:5",
+              "text": "The dots above 10 do not count. There are 4 dots left of 10 and 10 dots right of 10. 4:10 is the same as 2:5."
+            },
+            {
+              "option": "2:7",
+              "text": "The dots above 10 do not count. There are 4 dots left of 10 and 10 dots right of 10. 4:10 is the same as 2:5."
+            }
+          ],
+          "right": "2:5. There are 4 dots left of 10 and 10 dots right of 10. 4:10 is the same as 2:5.",
+          "pic": {
+            "kind": "dplot",
+            "from": 8,
+            "xs": [
+              2,
+              2,
+              4,
+              5,
+              3,
+              2
+            ],
+            "t": "Push-ups of a student"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Add games with 11 points until they are half: how many?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "Check: both halves must be equal. 7 games have another number, so you need 7 with 11. There are 4 now: 7 − 4 = 3."
+            },
+            {
+              "option": "1",
+              "text": "That is 2 too little. 7 games have another number, so you need 7 with 11. There are 4 now: 7 − 4 = 3."
+            },
+            {
+              "option": "4",
+              "text": "Check: both halves must be equal. 7 games have another number, so you need 7 with 11. There are 4 now: 7 − 4 = 3."
+            }
+          ],
+          "right": "3. 7 games have another number, so you need 7 with 11. There are 4 now: 7 − 4 = 3.",
+          "pic": {
+            "kind": "dplot",
+            "from": 8,
+            "xs": [
+              1,
+              2,
+              0,
+              4,
+              1,
+              0,
+              1,
+              2
+            ],
+            "t": "Points in a game"
+          }
+        }
+      ]
+    }
+  ]
+}

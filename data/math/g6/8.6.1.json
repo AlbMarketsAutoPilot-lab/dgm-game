@@ -1,0 +1,163 @@
+{
+  "id": "g6-8.6.1",
+  "number": "8.6.1",
+  "name": "Choose appropriate measures of center and variation",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Which measure fits?",
+      "text": "Look at the data first. If they lie evenly around their middle, use the mean and the mean absolute deviation: both use every number. If one number lies far away from the others, it pulls the mean to it. Then use the median and the interquartile range, because they do not follow a single number. The mode answers what is most common, and the range shows the distance between the two ends. A good summary has one measure of center and one measure of variation."
+    },
+    {
+      "heading": "Example",
+      "text": "In 200, 210, 220, 230, and 990, the 990 lies far away. The median, 220, is typical, and the mean, 370, is not."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Emails each day: 32, 24, 26, 82, 28, 27. Which measure of center fits best?",
+          "answer": "The median",
+          "wrong": [
+            {
+              "option": "The mean",
+              "text": "The 82 lies far away and pulls the mean to it. The median stays in the middle. The 82 lies far away and pulls the mean to it. The median stays in the middle."
+            },
+            {
+              "option": "The range",
+              "text": "The range tells how far the data spread, not where their center is. The 82 lies far away and pulls the mean to it. The median stays in the middle."
+            },
+            {
+              "option": "The interquartile range",
+              "text": "It tells how far the data spread, not where their center is. The 82 lies far away and pulls the mean to it. The median stays in the middle."
+            }
+          ],
+          "right": "The median. The 82 lies far away and pulls the mean to it. The median stays in the middle."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A judge wants to know the difference between the best and the worst score. Which measure helps?",
+          "answer": "The range",
+          "wrong": [
+            {
+              "option": "The median",
+              "text": "The median is the middle number, with half of the data on each side. The range is the difference of the greatest and the least number."
+            },
+            {
+              "option": "The mean",
+              "text": "The mean shares the total equally. The range is the difference of the greatest and the least number."
+            },
+            {
+              "option": "The mode",
+              "text": "The mode is the number that comes most often. The range is the difference of the greatest and the least number."
+            }
+          ],
+          "right": "The range. The range is the difference of the greatest and the least number."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which measures of center and variation fit best?",
+          "answer": "Mean and mean absolute deviation",
+          "wrong": [
+            {
+              "option": "Median and interquartile range",
+              "text": "The dots lie evenly around their middle, so the mean uses all of them well. The dots lie evenly around their middle, and none is far away."
+            },
+            {
+              "option": "Range and interquartile range",
+              "text": "Both tell how far the data spread. A center is missing. The dots lie evenly around their middle, and none is far away."
+            },
+            {
+              "option": "Mean and median",
+              "text": "Both are measures of center. The variation is missing. The dots lie evenly around their middle, and none is far away."
+            }
+          ],
+          "right": "Mean and mean absolute deviation. The dots lie evenly around their middle, and none is far away.",
+          "pic": {
+            "kind": "dplot",
+            "from": 20,
+            "xs": [
+              1,
+              2,
+              3,
+              4,
+              3,
+              2,
+              1
+            ],
+            "t": "Points in a game"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Songs on each playlist: 69, 54, 51, 66, 63, 57. Why is the mean a good measure of center here?",
+          "answer": "The numbers lie evenly around their middle",
+          "wrong": [
+            {
+              "option": "There are 6 numbers",
+              "text": "You can find both measures for any count of numbers. None is far away, so the mean fits well."
+            },
+            {
+              "option": "The list is not in order",
+              "text": "The order of the list changes neither the mean nor the median. None is far away, so the mean fits well."
+            },
+            {
+              "option": "One number lies far away from the others",
+              "text": "No number is far away here. None is far away, so the mean fits well."
+            }
+          ],
+          "right": "The numbers lie evenly around their middle. None is far away, so the mean fits well."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Songs on each playlist: 85, 41, 37, 40, 39, 37. Which number describes the center of the data best?",
+          "answer": "39.5",
+          "wrong": [
+            {
+              "option": "37",
+              "text": "That is not the middle. The 85 lies far away, so take the median. In order: 37, 37, 39, 40, 41, 85. The two middle numbers give (39 + 40) ÷ 2 = 39.5."
+            },
+            {
+              "option": "85",
+              "text": "That is the greatest number. The 85 lies far away, so take the median. In order: 37, 37, 39, 40, 41, 85. The two middle numbers give (39 + 40) ÷ 2 = 39.5."
+            },
+            {
+              "option": "40",
+              "text": "Put the numbers in order first. The 85 lies far away, so take the median. In order: 37, 37, 39, 40, 41, 85. The two middle numbers give (39 + 40) ÷ 2 = 39.5."
+            }
+          ],
+          "right": "39.5. The 85 lies far away, so take the median. In order: 37, 37, 39, 40, 41, 85. The two middle numbers give (39 + 40) ÷ 2 = 39.5."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Five people earn $18, $20, $91, $19, and $17 an hour. What is the best way to describe the typical pay?",
+          "answer": "The median, $19, because the $91 is far away",
+          "wrong": [
+            {
+              "option": "The mean, $19, because it is in the middle",
+              "text": "The middle number is the median. The mean is $33. In order: $17, $18, $19, $20, $91. The middle number is $19."
+            },
+            {
+              "option": "The greatest number, $91, because it is far away",
+              "text": "Only one of the five earns so much. In order: $17, $18, $19, $20, $91. The middle number is $19."
+            },
+            {
+              "option": "The mean, $33, because it uses all the numbers",
+              "text": "Four of the five earn less than $33. In order: $17, $18, $19, $20, $91. The middle number is $19."
+            }
+          ],
+          "right": "The median, $19, because the $91 is far away. In order: $17, $18, $19, $20, $91. The middle number is $19."
+        }
+      ]
+    }
+  ]
+}

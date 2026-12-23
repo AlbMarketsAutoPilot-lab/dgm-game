@@ -1,0 +1,325 @@
+{
+  "id": "g6-8.6.2",
+  "number": "8.6.2",
+  "name": "Identify an outlier",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Far away from the rest",
+      "text": "An outlier is a number that lies far away from the other numbers. It can be much greater or much less. In a dot plot, you see a wide gap between it and the rest. The least or the greatest number is not always an outlier: it must be far away. An outlier pulls the mean to its side and makes the range great, but the median hardly moves. To see its effect, find the mean with it and without it. Without it, the count of numbers is one less, too."
+    },
+    {
+      "heading": "Example",
+      "text": "In 200, 210, 220, 230, and 900, the outlier is 900."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Heights of plants, in centimeters: 21, 25, 22, 82, 23, 20, 21. Which number is the outlier?",
+          "answer": "82",
+          "wrong": [
+            {
+              "option": "22",
+              "text": "The numbers from 20 to 25 lie close together. The others go from 20 to 25. The 82 lies far away from them."
+            },
+            {
+              "option": "25",
+              "text": "The numbers from 20 to 25 lie close together. The others go from 20 to 25. The 82 lies far away from them."
+            },
+            {
+              "option": "20",
+              "text": "The numbers from 20 to 25 lie close together. The others go from 20 to 25. The 82 lies far away from them."
+            }
+          ],
+          "right": "82. The others go from 20 to 25. The 82 lies far away from them."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number is the outlier?",
+          "answer": "51",
+          "wrong": [
+            {
+              "option": "44",
+              "text": "The dots there stand close together. The other dots stand from 43 to 46. The dot above 51 is far away."
+            },
+            {
+              "option": "46",
+              "text": "The dots there stand close together. The other dots stand from 43 to 46. The dot above 51 is far away."
+            },
+            {
+              "option": "52",
+              "text": "That is 1 too much. The other dots stand from 43 to 46. The dot above 51 is far away."
+            }
+          ],
+          "right": "51. The other dots stand from 43 to 46. The dot above 51 is far away.",
+          "pic": {
+            "kind": "dplot",
+            "from": 43,
+            "xs": [
+              3,
+              4,
+              3,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "t": "Songs on a playlist"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which data have an outlier?",
+          "answer": "35, 40, 38, 34, 3, 37",
+          "wrong": [
+            {
+              "option": "17, 18, 22, 19, 21, 19",
+              "text": "All numbers lie close together, from 17 to 22. The 3 lies far away from the others."
+            },
+            {
+              "option": "51, 48, 45, 44, 47, 52",
+              "text": "All numbers lie close together, from 44 to 52. The 3 lies far away from the others."
+            },
+            {
+              "option": "44, 36, 44, 43, 41, 38",
+              "text": "All numbers lie close together, from 36 to 44. The 3 lies far away from the others."
+            }
+          ],
+          "right": "35, 40, 38, 34, 3, 37. The 3 lies far away from the others."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Weights of parcels, in kilograms: 19, 20, 85, 22, 19. Take the outlier out. What is the mean of the others?",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "19",
+              "text": "That is the least of the others. The outlier is 85. The others: 19 + 20 + 22 + 19 = 80, and 80 ÷ 4 = 20."
+            },
+            {
+              "option": "16",
+              "text": "Without the outlier there are only 4 numbers. The outlier is 85. The others: 19 + 20 + 22 + 19 = 80, and 80 ÷ 4 = 20."
+            },
+            {
+              "option": "85",
+              "text": "That is the outlier itself. The outlier is 85. The others: 19 + 20 + 22 + 19 = 80, and 80 ÷ 4 = 20."
+            }
+          ],
+          "right": "20. The outlier is 85. The others: 19 + 20 + 22 + 19 = 80, and 80 ÷ 4 = 20."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Songs on each playlist: 27, 27, 28, 26, 87. How much greater is the mean with the outlier than without it?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "Compare the two means again. With the 87: 195 ÷ 5 = 39. Without it: 108 ÷ 4 = 27. 39 − 27 = 12."
+            },
+            {
+              "option": "14",
+              "text": "Compare the two means again. With the 87: 195 ÷ 5 = 39. Without it: 108 ÷ 4 = 27. 39 − 27 = 12."
+            },
+            {
+              "option": "39",
+              "text": "That is the mean with the outlier. With the 87: 195 ÷ 5 = 39. Without it: 108 ÷ 4 = 27. 39 − 27 = 12."
+            }
+          ],
+          "right": "12. With the 87: 195 ÷ 5 = 39. Without it: 108 ÷ 4 = 27. 39 − 27 = 12."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The quartiles are 58 and 64. A number is an outlier if it is farther from the box than 1.5 times the interquartile range. Which number is an outlier?",
+          "answer": "76",
+          "wrong": [
+            {
+              "option": "69",
+              "text": "It is only 5 away from the box. The interquartile range is 64 − 58 = 6, and 1.5 × 6 = 9. Outliers are less than 49 or greater than 73."
+            },
+            {
+              "option": "51",
+              "text": "It is only 7 away from the box. The interquartile range is 64 − 58 = 6, and 1.5 × 6 = 9. Outliers are less than 49 or greater than 73."
+            },
+            {
+              "option": "53",
+              "text": "It is only 5 away from the box. The interquartile range is 64 − 58 = 6, and 1.5 × 6 = 9. Outliers are less than 49 or greater than 73."
+            }
+          ],
+          "right": "76. The interquartile range is 64 − 58 = 6, and 1.5 × 6 = 9. Outliers are less than 49 or greater than 73."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Far away from the rest",
+        "text": "An outlier is a number that lies far away from the other numbers. It can be much greater or much less. In a dot plot, you see a wide gap between it and the rest. The least or the greatest number is not always an outlier: it must be far away. An outlier pulls the mean to its side and makes the range great, but the median hardly moves. To see its effect, find the mean with it and without it. Without it, the count of numbers is one less, too."
+      },
+      {
+        "heading": "Example",
+        "text": "In 200, 210, 220, 230, and 900, the outlier is 900."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Lengths of ropes, in yards: 38, 41, 41, 45, 44, 2, 43, 40. Which number is the outlier?",
+            "answer": "2",
+            "wrong": [
+              {
+                "option": "45",
+                "text": "The numbers from 38 to 45 lie close together. The others go from 38 to 45. The 2 lies far away from them."
+              },
+              {
+                "option": "38",
+                "text": "The numbers from 38 to 45 lie close together. The others go from 38 to 45. The 2 lies far away from them."
+              },
+              {
+                "option": "43",
+                "text": "The numbers from 38 to 45 lie close together. The others go from 38 to 45. The 2 lies far away from them."
+              }
+            ],
+            "right": "2. The others go from 38 to 45. The 2 lies far away from them."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Above which number is the outlier?",
+            "answer": "28",
+            "wrong": [
+              {
+                "option": "12",
+                "text": "That is the number of dots. The other dots stand from 33 to 36. The dot above 28 is far away."
+              },
+              {
+                "option": "27",
+                "text": "That is 1 too little. The other dots stand from 33 to 36. The dot above 28 is far away."
+              },
+              {
+                "option": "35",
+                "text": "That is the mode, the highest column. The other dots stand from 33 to 36. The dot above 28 is far away."
+              }
+            ],
+            "right": "28. The other dots stand from 33 to 36. The dot above 28 is far away.",
+            "pic": {
+              "kind": "dplot",
+              "from": 28,
+              "xs": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                2,
+                5,
+                3
+              ],
+              "t": "Points in a game"
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "In which list is there an outlier?",
+            "answer": "24, 24, 28, 30, 25, 98",
+            "wrong": [
+              {
+                "option": "67, 70, 68, 74, 73, 69",
+                "text": "All numbers lie close together, from 67 to 74. The 98 lies far away from the others."
+              },
+              {
+                "option": "14, 16, 16, 20, 17, 21",
+                "text": "All numbers lie close together, from 14 to 21. The 98 lies far away from the others."
+              },
+              {
+                "option": "43, 44, 41, 48, 42, 45",
+                "text": "All numbers lie close together, from 41 to 48. The 98 lies far away from the others."
+              }
+            ],
+            "right": "24, 24, 28, 30, 25, 98. The 98 lies far away from the others."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Lengths of ropes, in yards: 44, 39, 39, 38, 5. What is the mean without the outlier?",
+            "answer": "40",
+            "wrong": [
+              {
+                "option": "39",
+                "text": "That is the median without the outlier. The outlier is 5. The others: 44 + 39 + 39 + 38 = 160, and 160 ÷ 4 = 40."
+              },
+              {
+                "option": "5",
+                "text": "That is the outlier itself. The outlier is 5. The others: 44 + 39 + 39 + 38 = 160, and 160 ÷ 4 = 40."
+              },
+              {
+                "option": "33",
+                "text": "That is the mean with the outlier. The outlier is 5. The others: 44 + 39 + 39 + 38 = 160, and 160 ÷ 4 = 40."
+              }
+            ],
+            "right": "40. The outlier is 5. The others: 44 + 39 + 39 + 38 = 160, and 160 ÷ 4 = 40."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Heights of plants, in inches: 33, 31, 33, 32, 26, 115. How much greater is the mean with the outlier than without it?",
+            "answer": "14",
+            "wrong": [
+              {
+                "option": "7",
+                "text": "That is the range of the others. With the 115: 270 ÷ 6 = 45. Without it: 155 ÷ 5 = 31. 45 − 31 = 14."
+              },
+              {
+                "option": "13",
+                "text": "Compare the two means again. With the 115: 270 ÷ 6 = 45. Without it: 155 ÷ 5 = 31. 45 − 31 = 14."
+              },
+              {
+                "option": "12",
+                "text": "That is 2 too little. With the 115: 270 ÷ 6 = 45. Without it: 155 ÷ 5 = 31. 45 − 31 = 14."
+              }
+            ],
+            "right": "14. With the 115: 270 ÷ 6 = 45. Without it: 155 ÷ 5 = 31. 45 − 31 = 14."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The quartiles are 24 and 32. A number is an outlier if it is farther from the box than 1.5 times the interquartile range. Which number is an outlier?",
+            "answer": "7",
+            "wrong": [
+              {
+                "option": "16",
+                "text": "It is only 8 away from the box. The interquartile range is 32 − 24 = 8, and 1.5 × 8 = 12. Outliers are less than 12 or greater than 44."
+              },
+              {
+                "option": "13",
+                "text": "It is only 11 away from the box. The interquartile range is 32 − 24 = 8, and 1.5 × 8 = 12. Outliers are less than 12 or greater than 44."
+              },
+              {
+                "option": "20",
+                "text": "It is only 4 away from the box. The interquartile range is 32 − 24 = 8, and 1.5 × 8 = 12. Outliers are less than 12 or greater than 44."
+              }
+            ],
+            "right": "7. The interquartile range is 32 − 24 = 8, and 1.5 × 8 = 12. Outliers are less than 12 or greater than 44."
+          }
+        ]
+      }
+    ]
+  }
+}

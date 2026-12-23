@@ -1,0 +1,345 @@
+{
+  "id": "g6-8.2.3",
+  "number": "8.2.3",
+  "name": "Mean, median, mode, and range: find the missing number",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Work backward",
+      "text": "You know a measure, and one number is missing. For the mean, start with the sum: the mean times the count gives the sum of all the numbers. Subtract the numbers you know. For the range, start at one end: add the range to the least number, or subtract it from the greatest one. For a median between two middle numbers, double the median and subtract the middle number you know. In a frequency table, the distances below the mean and above the mean must balance. At the end, put your number in and check."
+    },
+    {
+      "heading": "Example",
+      "text": "Three numbers with a mean of 200 have the sum 600. If two of them are 100 and 150, the third is 350."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Push-ups of each student: 9, 26, ?, 21. The mean is 27. Find the missing number.",
+          "answer": "52",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "Check: the sum must fit the mean. All the numbers together are 4 × 27 = 108. The known ones are 9 + 26 + 21 = 56, and 108 − 56 = 52."
+            },
+            {
+              "option": "25",
+              "text": "The missing number counts, too: the sum is 4 × 27. All the numbers together are 4 × 27 = 108. The known ones are 9 + 26 + 21 = 56, and 108 − 56 = 52."
+            },
+            {
+              "option": "4",
+              "text": "Subtract the known numbers from the whole sum. All the numbers together are 4 × 27 = 108. The known ones are 9 + 26 + 21 = 56, and 108 − 56 = 52."
+            }
+          ],
+          "right": "52. All the numbers together are 4 × 27 = 108. The known ones are 9 + 26 + 21 = 56, and 108 − 56 = 52."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Points in each game: 19, 54, ?, 51, 36, 10. The missing number is the greatest one, and the range is 46. Find it.",
+          "answer": "56",
+          "wrong": [
+            {
+              "option": "55",
+              "text": "Calculate again. The least number is 10, and 10 + 46 = 56."
+            },
+            {
+              "option": "10",
+              "text": "That is the least number. The least number is 10, and 10 + 46 = 56."
+            },
+            {
+              "option": "36",
+              "text": "The missing number is the greatest one. The least number is 10, and 10 + 46 = 56."
+            }
+          ],
+          "right": "56. The least number is 10, and 10 + 46 = 56."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "From least to greatest: 15, 19, 34, ?, 44, 52, 56, 60. The median is 40. What is the missing number?",
+          "answer": "36",
+          "wrong": [
+            {
+              "option": "35",
+              "text": "Check: the two middle numbers must give the median. The two middle numbers together are 2 × 40 = 80, and 80 − 44 = 36."
+            },
+            {
+              "option": "4",
+              "text": "That is only the distance from 44 to the median. The two middle numbers together are 2 × 40 = 80, and 80 − 44 = 36."
+            },
+            {
+              "option": "34",
+              "text": "That is 2 too little. The two middle numbers together are 2 × 40 = 80, and 80 − 44 = 36."
+            }
+          ],
+          "right": "36. The two middle numbers together are 2 × 40 = 80, and 80 − 44 = 36."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana has 5 plants with a mean of 40 centimeters. A new plant raises the mean to 43 centimeters. How many centimeters does it measure?",
+          "answer": "58",
+          "wrong": [
+            {
+              "option": "46",
+              "text": "The old mean counts 5 times. New sum: 6 × 43 = 258. Old sum: 5 × 40 = 200. The difference is 258 − 200 = 58."
+            },
+            {
+              "option": "43",
+              "text": "That is the new mean, not the new number. New sum: 6 × 43 = 258. Old sum: 5 × 40 = 200. The difference is 258 − 200 = 58."
+            },
+            {
+              "option": "258",
+              "text": "That is the new sum. Subtract the old sum. New sum: 6 × 43 = 258. Old sum: 5 × 40 = 200. The difference is 258 − 200 = 58."
+            }
+          ],
+          "right": "58. New sum: 6 × 43 = 258. Old sum: 5 × 40 = 200. The difference is 258 − 200 = 58."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The mean is 4 chairs. Which frequency is missing?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "That is a number of chairs, not a frequency. The distances from the mean must balance. The known ones are 4 below and 10 above, so 6 below is missing. Each table with 2 gives 2: 6 ÷ 2 = 3."
+            },
+            {
+              "option": "1",
+              "text": "That is 2 too little. The distances from the mean must balance. The known ones are 4 below and 10 above, so 6 below is missing. Each table with 2 gives 2: 6 ÷ 2 = 3."
+            },
+            {
+              "option": "4",
+              "text": "That is the mean, not a frequency. The distances from the mean must balance. The known ones are 4 below and 10 above, so 6 below is missing. Each table with 2 gives 2: 6 ÷ 2 = 3."
+            }
+          ],
+          "right": "3. The distances from the mean must balance. The known ones are 4 below and 10 above, so 6 below is missing. Each table with 2 gives 2: 6 ÷ 2 = 3.",
+          "pic": {
+            "kind": "freq",
+            "head": [
+              "Chairs",
+              "Tables"
+            ],
+            "rows": [
+              [
+                "2",
+                3
+              ],
+              [
+                "3",
+                4
+              ],
+              [
+                "4",
+                6
+              ],
+              [
+                "5",
+                10
+              ]
+            ],
+            "ask": 0
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Five numbers in order: 19, 21, 33, x, y. Their range is 32 and their mean is 32. Find x.",
+          "answer": "36",
+          "wrong": [
+            {
+              "option": "35",
+              "text": "Check: the sum must fit the mean. The last number is 19 + 32 = 51. The sum is 5 × 32 = 160. The other four are 19 + 21 + 33 + 51 = 124, and 160 − 124 = 36."
+            },
+            {
+              "option": "87",
+              "text": "That is the sum of both missing numbers. The last number is 19 + 32 = 51. The sum is 5 × 32 = 160. The other four are 19 + 21 + 33 + 51 = 124, and 160 − 124 = 36."
+            },
+            {
+              "option": "38",
+              "text": "Check: the sum must fit the mean. The last number is 19 + 32 = 51. The sum is 5 × 32 = 160. The other four are 19 + 21 + 33 + 51 = 124, and 160 − 124 = 36."
+            }
+          ],
+          "right": "36. The last number is 19 + 32 = 51. The sum is 5 × 32 = 160. The other four are 19 + 21 + 33 + 51 = 124, and 160 − 124 = 36."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Work backward",
+        "text": "You know a measure, and one number is missing. For the mean, start with the sum: the mean times the count gives the sum of all the numbers. Subtract the numbers you know. For the range, start at one end: add the range to the least number, or subtract it from the greatest one. For a median between two middle numbers, double the median and subtract the middle number you know. In a frequency table, the distances below the mean and above the mean must balance. At the end, put your number in and check."
+      },
+      {
+        "heading": "Example",
+        "text": "Three numbers with a mean of 200 have the sum 600. If two of them are 100 and 150, the third is 350."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Lengths of fish, in inches: 40, 25, ?, 41. The mean is 32. Find the missing number.",
+            "answer": "22",
+            "wrong": [
+              {
+                "option": "21",
+                "text": "Subtract again. All the numbers together are 4 × 32 = 128. The known ones are 40 + 25 + 41 = 106, and 128 − 106 = 22."
+              },
+              {
+                "option": "10",
+                "text": "The missing number counts, too: the sum is 4 × 32. All the numbers together are 4 × 32 = 128. The known ones are 40 + 25 + 41 = 106, and 128 − 106 = 22."
+              },
+              {
+                "option": "20",
+                "text": "That is 2 too little. All the numbers together are 4 × 32 = 128. The known ones are 40 + 25 + 41 = 106, and 128 − 106 = 22."
+              }
+            ],
+            "right": "22. All the numbers together are 4 × 32 = 128. The known ones are 40 + 25 + 41 = 106, and 128 − 106 = 22."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Weights of parcels, in pounds: 16, 43, 37, ?, 8. The range is 41, and the missing number is the greatest. What is it?",
+            "answer": "49",
+            "wrong": [
+              {
+                "option": "8",
+                "text": "That is the least number. The least number is 8, and 8 + 41 = 49."
+              },
+              {
+                "option": "41",
+                "text": "That is the range, not the missing number. The least number is 8, and 8 + 41 = 49."
+              },
+              {
+                "option": "57",
+                "text": "Start from the least number, not from the first one. The least number is 8, and 8 + 41 = 49."
+              }
+            ],
+            "right": "49. The least number is 8, and 8 + 41 = 49."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "In order: 8, 27, ?, 44, 58, 60. The median is 36.5. What is the missing number?",
+            "answer": "29",
+            "wrong": [
+              {
+                "option": "28",
+                "text": "Check: the two middle numbers must give the median. The two middle numbers together are 2 × 36.5 = 73, and 73 − 44 = 29."
+              },
+              {
+                "option": "30",
+                "text": "Check: the two middle numbers must give the median. The two middle numbers together are 2 × 36.5 = 73, and 73 − 44 = 29."
+              },
+              {
+                "option": "31",
+                "text": "Check: the two middle numbers must give the median. The two middle numbers together are 2 × 36.5 = 73, and 73 − 44 = 29."
+              }
+            ],
+            "right": "29. The two middle numbers together are 2 × 36.5 = 73, and 73 − 44 = 29."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Sam has 4 fish with a mean of 38 inches. A new fish raises the mean to 44 inches. How many inches does it measure?",
+            "answer": "68",
+            "wrong": [
+              {
+                "option": "50",
+                "text": "The old mean counts 4 times. New sum: 5 × 44 = 220. Old sum: 4 × 38 = 152. The difference is 220 − 152 = 68."
+              },
+              {
+                "option": "24",
+                "text": "Now there are 5 fish. New sum: 5 × 44 = 220. Old sum: 4 × 38 = 152. The difference is 220 − 152 = 68."
+              },
+              {
+                "option": "69",
+                "text": "Calculate again. New sum: 5 × 44 = 220. Old sum: 4 × 38 = 152. The difference is 220 − 152 = 68."
+              }
+            ],
+            "right": "68. New sum: 5 × 44 = 220. Old sum: 4 × 38 = 152. The difference is 220 − 152 = 68."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The mean is 5 peas. Which frequency is missing?",
+            "answer": "4",
+            "wrong": [
+              {
+                "option": "3",
+                "text": "Check: both sides of the mean must balance. The distances from the mean must balance. The known ones are 4 below and 0 above, so 4 above is missing. Each pod with 6 gives 1: 4 ÷ 1 = 4."
+              },
+              {
+                "option": "1",
+                "text": "The first and the last frequency do not have to be equal. The distances from the mean must balance. The known ones are 4 below and 0 above, so 4 above is missing. Each pod with 6 gives 1: 4 ÷ 1 = 4."
+              },
+              {
+                "option": "2",
+                "text": "That is 2 too little. The distances from the mean must balance. The known ones are 4 below and 0 above, so 4 above is missing. Each pod with 6 gives 1: 4 ÷ 1 = 4."
+              }
+            ],
+            "right": "4. The distances from the mean must balance. The known ones are 4 below and 0 above, so 4 above is missing. Each pod with 6 gives 1: 4 ÷ 1 = 4.",
+            "pic": {
+              "kind": "freq",
+              "head": [
+                "Peas",
+                "Pods"
+              ],
+              "rows": [
+                [
+                  "3",
+                  1
+                ],
+                [
+                  "4",
+                  2
+                ],
+                [
+                  "5",
+                  7
+                ],
+                [
+                  "6",
+                  4
+                ]
+              ],
+              "ask": 3
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Five numbers in order: 22, 35, 48, x, y. The range is 34, and the mean is 43. Which number is x?",
+            "answer": "54",
+            "wrong": [
+              {
+                "option": "76",
+                "text": "The last number is 22 + 34, not 34. The last number is 22 + 34 = 56. The sum is 5 × 43 = 215. The other four are 22 + 35 + 48 + 56 = 161, and 215 − 161 = 54."
+              },
+              {
+                "option": "56",
+                "text": "That is the last number, 22 + 34. The last number is 22 + 34 = 56. The sum is 5 × 43 = 215. The other four are 22 + 35 + 48 + 56 = 161, and 215 − 161 = 54."
+              },
+              {
+                "option": "110",
+                "text": "That is the sum of both missing numbers. The last number is 22 + 34 = 56. The sum is 5 × 43 = 215. The other four are 22 + 35 + 48 + 56 = 161, and 215 − 161 = 54."
+              }
+            ],
+            "right": "54. The last number is 22 + 34 = 56. The sum is 5 × 43 = 215. The other four are 22 + 35 + 48 + 56 = 161, and 215 − 161 = 54."
+          }
+        ]
+      }
+    ]
+  }
+}

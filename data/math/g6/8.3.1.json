@@ -1,0 +1,163 @@
+{
+  "id": "g6-8.3.1",
+  "number": "8.3.1",
+  "name": "Calculate quartiles",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Cut the data into quarters",
+      "text": "Quartiles cut ordered data into four parts with the same count of numbers. First put the data in order, and find the median. It cuts the data into a lower and an upper half. If the count is odd, the median belongs to neither half. The first quartile is the middle of the lower half, and the third quartile is the middle of the upper half. If a half has two middle numbers, take the number halfway between them. The median itself is the second quartile."
+    },
+    {
+      "heading": "Example",
+      "text": "In 100, 200, 300, 400, 500, 600, 700 the median is 400, the first quartile is 200, and the third quartile is 600."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "In order: 11, 15, 17, 18, 33, 36, 40. What is the first quartile?",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "Look for the middle of the lower half again. In order: 11, 15, 17, 18, 33, 36, 40. In the lower half, 11, 15, 17, the middle number is 15."
+            },
+            {
+              "option": "14",
+              "text": "That is halfway between the ends of this half. In order: 11, 15, 17, 18, 33, 36, 40. In the lower half, 11, 15, 17, the middle number is 15."
+            },
+            {
+              "option": "13",
+              "text": "That is 2 too little. In order: 11, 15, 17, 18, 33, 36, 40. In the lower half, 11, 15, 17, the middle number is 15."
+            }
+          ],
+          "right": "15. In order: 11, 15, 17, 18, 33, 36, 40. In the lower half, 11, 15, 17, the middle number is 15."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "In order: 11, 14, 31, 37, 45, 54. Find the third quartile.",
+          "answer": "45",
+          "wrong": [
+            {
+              "option": "32.5",
+              "text": "Put the numbers in order, and take the middle of a half. In order: 11, 14, 31, 37, 45, 54. In the upper half, 37, 45, 54, the middle number is 45."
+            },
+            {
+              "option": "37",
+              "text": "Look for the middle of the upper half again. In order: 11, 14, 31, 37, 45, 54. In the upper half, 37, 45, 54, the middle number is 45."
+            },
+            {
+              "option": "14",
+              "text": "That is the first quartile. In order: 11, 14, 31, 37, 45, 54. In the upper half, 37, 45, 54, the middle number is 45."
+            }
+          ],
+          "right": "45. In order: 11, 14, 31, 37, 45, 54. In the upper half, 37, 45, 54, the middle number is 45."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Push-ups of each student: 38, 33, 27, 39, 46, 54, 29. Find the third quartile.",
+          "answer": "46",
+          "wrong": [
+            {
+              "option": "54",
+              "text": "Look for the middle of the upper half again. In order: 27, 29, 33, 38, 39, 46, 54. In the upper half, 39, 46, 54, the middle number is 46."
+            },
+            {
+              "option": "46.5",
+              "text": "That is halfway between the ends of this half. In order: 27, 29, 33, 38, 39, 46, 54. In the upper half, 39, 46, 54, the middle number is 46."
+            },
+            {
+              "option": "47",
+              "text": "That is 1 too much. In order: 27, 29, 33, 38, 39, 46, 54. In the upper half, 39, 46, 54, the middle number is 46."
+            }
+          ],
+          "right": "46. In order: 27, 29, 33, 38, 39, 46, 54. In the upper half, 39, 46, 54, the middle number is 46."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "In order: 6, 8, 15, 23, 29, 39, 46. Which three numbers cut the data into four equal parts?",
+          "answer": "8, 23, and 39",
+          "wrong": [
+            {
+              "option": "6, 23, and 46",
+              "text": "Those are the ends and a middle number. The median is 23. The middle of the lower half, 6, 8, 15, is 8. The middle of the upper half, 29, 39, 46, is 39."
+            },
+            {
+              "option": "8, 39, and 46",
+              "text": "The median is missing there. The median is 23. The middle of the lower half, 6, 8, 15, is 8. The middle of the upper half, 29, 39, 46, is 39."
+            },
+            {
+              "option": "16, 26, and 36",
+              "text": "That cuts the number line into equal parts, not the data. The median is 23. The middle of the lower half, 6, 8, 15, is 8. The middle of the upper half, 29, 39, 46, is 39."
+            }
+          ],
+          "right": "8, 23, and 39. The median is 23. The middle of the lower half, 6, 8, 15, is 8. The middle of the upper half, 29, 39, 46, is 39."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is the third quartile?",
+          "answer": "33",
+          "wrong": [
+            {
+              "option": "34",
+              "text": "That is the greatest number. In order: 28, 28, 30, 30, 31, 31, 32, 32, 32, 33, 33, 33, 34, 34. In the upper half, 32, 32, 33, 33, 33, 34, 34, the middle number is 33."
+            },
+            {
+              "option": "35",
+              "text": "That is 2 too much. In order: 28, 28, 30, 30, 31, 31, 32, 32, 32, 33, 33, 33, 34, 34. In the upper half, 32, 32, 33, 33, 33, 34, 34, the middle number is 33."
+            },
+            {
+              "option": "30",
+              "text": "That is the first quartile. In order: 28, 28, 30, 30, 31, 31, 32, 32, 32, 33, 33, 33, 34, 34. In the upper half, 32, 32, 33, 33, 33, 34, 34, the middle number is 33."
+            }
+          ],
+          "right": "33. In order: 28, 28, 30, 30, 31, 31, 32, 32, 32, 33, 33, 33, 34, 34. In the upper half, 32, 32, 33, 33, 33, 34, 34, the middle number is 33.",
+          "pic": {
+            "kind": "dplot",
+            "from": 28,
+            "xs": [
+              2,
+              0,
+              2,
+              2,
+              3,
+              3,
+              2
+            ],
+            "t": "Songs on a playlist"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "In order: 12, 15, ?, 34, 36, 44, 56, 62. The first quartile is 21. What is the missing number?",
+          "answer": "27",
+          "wrong": [
+            {
+              "option": "26",
+              "text": "Check: the two middle numbers of this half must give the quartile. The quartile is halfway between 15 and the missing number. 2 × 21 = 42, and 42 − 15 = 27."
+            },
+            {
+              "option": "21",
+              "text": "That is the quartile. It lies halfway between two numbers. The quartile is halfway between 15 and the missing number. 2 × 21 = 42, and 42 − 15 = 27."
+            },
+            {
+              "option": "6",
+              "text": "That is only the distance from 15 to the quartile. The quartile is halfway between 15 and the missing number. 2 × 21 = 42, and 42 − 15 = 27."
+            }
+          ],
+          "right": "27. The quartile is halfway between 15 and the missing number. 2 × 21 = 42, and 42 − 15 = 27."
+        }
+      ]
+    }
+  ]
+}

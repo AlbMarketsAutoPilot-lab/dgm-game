@@ -1,0 +1,149 @@
+{
+  "id": "g6-8.2.2",
+  "number": "8.2.2",
+  "name": "Changes in mean, median, mode, and range",
+  "description": "Grade 6 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 6 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g6/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g6/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "What moves with the data?",
+      "text": "The mean uses every number. If one number grows, the sum grows, and the change is shared by all. The median looks only at the middle: if the greatest number gets even greater, the median does not move. The range looks only at the two ends. If you add the same amount to every number, the mean, the median, and the mode move with it, but the range stays, because both ends move together. If you multiply every number, all four measures are multiplied. For a new number, find the old sum, add it, and divide by the new count."
+    },
+    {
+      "heading": "Example",
+      "text": "The mean of 4 numbers is 500. With a fifth number, 1,000, the sum is 3,000 and the mean is 600."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A list of 9 numbers has a range of 41. Every number is multiplied by 4. What is the new range?",
+          "answer": "164",
+          "wrong": [
+            {
+              "option": "41",
+              "text": "Every number changes, and the range changes with them. Every number gets 4 times as great, and so does the range: 41 × 4 = 164."
+            },
+            {
+              "option": "369",
+              "text": "The 9 only tells how many numbers there are. Every number gets 4 times as great, and so does the range: 41 × 4 = 164."
+            },
+            {
+              "option": "174",
+              "text": "That is 10 too much. Every number gets 4 times as great, and so does the range: 41 × 4 = 164."
+            }
+          ],
+          "right": "164. Every number gets 4 times as great, and so does the range: 41 × 4 = 164."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Songs on each playlist: 23, 48, 16, 44, 39. The 16 was wrong; it must be 5. What is the right range?",
+          "answer": "43",
+          "wrong": [
+            {
+              "option": "21",
+              "text": "The data spread farther now, not less. Now the numbers go from 5 to 48: 48 − 5 = 43."
+            },
+            {
+              "option": "32",
+              "text": "That is the old range. Now the numbers go from 5 to 48: 48 − 5 = 43."
+            },
+            {
+              "option": "53",
+              "text": "Subtract again. Now the numbers go from 5 to 48: 48 − 5 = 43."
+            }
+          ],
+          "right": "43. Now the numbers go from 5 to 48: 48 − 5 = 43."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The mean of 5 playlists is 12 songs. One more playlist has 30 songs. What is the new mean?",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "42",
+              "text": "Work with the sum of all the numbers. The old sum is 5 × 12 = 60. The new sum is 60 + 30 = 90, and 90 ÷ 6 = 15."
+            },
+            {
+              "option": "21",
+              "text": "The old mean stands for 5 playlists, so it counts 5 times. The old sum is 5 × 12 = 60. The new sum is 60 + 30 = 90, and 90 ÷ 6 = 15."
+            },
+            {
+              "option": "30",
+              "text": "That is only the one playlist. The old sum is 5 × 12 = 60. The new sum is 60 + 30 = 90, and 90 ÷ 6 = 15."
+            }
+          ],
+          "right": "15. The old sum is 5 × 12 = 60. The new sum is 60 + 30 = 90, and 90 ÷ 6 = 15."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Push-ups of each student: 31, 55, 26, 41, 21. A new number, 23, is added. What is the new median?",
+          "answer": "28.5",
+          "wrong": [
+            {
+              "option": "27",
+              "text": "The old median and one number do not give the new median. In order: 21, 23, 26, 31, 41, 55. The two middle numbers give (26 + 31) ÷ 2 = 28.5."
+            },
+            {
+              "option": "31",
+              "text": "That is the old median. In order: 21, 23, 26, 31, 41, 55. The two middle numbers give (26 + 31) ÷ 2 = 28.5."
+            },
+            {
+              "option": "38",
+              "text": "That is halfway between the least and the greatest number. In order: 21, 23, 26, 31, 41, 55. The two middle numbers give (26 + 31) ÷ 2 = 28.5."
+            }
+          ],
+          "right": "28.5. In order: 21, 23, 26, 31, 41, 55. The two middle numbers give (26 + 31) ÷ 2 = 28.5."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A list has 6 numbers. Two numbers each get 30 greater. How much greater is the mean then?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "That is how many numbers there are. The sum changes by 2 × 30 = 60, and 60 ÷ 6 = 10."
+            },
+            {
+              "option": "5",
+              "text": "There are 2 changes of 30. The sum changes by 2 × 30 = 60, and 60 ÷ 6 = 10."
+            },
+            {
+              "option": "9",
+              "text": "Divide again. The sum changes by 2 × 30 = 60, and 60 ÷ 6 = 10."
+            }
+          ],
+          "right": "10. The sum changes by 2 × 30 = 60, and 60 ÷ 6 = 10."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Emails each day: 17, 49, 33, 26, 60. Every number gets 10 greater. What happens to the mean and the median?",
+          "answer": "Both change",
+          "wrong": [
+            {
+              "option": "Neither of them changes",
+              "text": "The sum changes, so the mean changes. The sum goes from 185 to 235, and the middle number from 33 to 43."
+            },
+            {
+              "option": "Only the median changes",
+              "text": "The sum changes, so the mean changes. The sum goes from 185 to 235, and the middle number from 33 to 43."
+            },
+            {
+              "option": "Only the mean changes",
+              "text": "The middle number changes, so the median changes. The sum goes from 185 to 235, and the middle number from 33 to 43."
+            }
+          ],
+          "right": "Both change. The sum goes from 185 to 235, and the middle number from 33 to 43."
+        }
+      ]
+    }
+  ]
+}
