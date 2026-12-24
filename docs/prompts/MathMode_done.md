@@ -2043,6 +2043,14 @@
   `test/alg1/check05.ts` reads rules with bars, conditions, floor and ceiling as functions, and compares every graph with its rule on each half
   step of the grid, with dots and open circles; it was tried out with wrong answers in the place of the right ones and found them all.
   **Pictures:** `quad4` has `sm` for answers: thicker curves, larger dots and open circles. Seen at 390x844, 360x640 and 844x390.
+- **Algebra 1 Topic 6 "Exponents and Exponential Functions" (M9, 24 Dec 2026), 23 chapters, 6.1.1 to 6.5.1** (owner's list, every Lesson has
+  chapters), in `src/math/alg1/t06.ts`, 138 makers. **Standards:** N-RN.A.1, A.2, A-SSE.B.3c, F-IF.C.7e, C.8b, F-BF.A.2, B.3, F-LE.A.1 to A.3,
+  B.5, A-CED.A.1. **Past Grade 8:** fractions as exponents, roots of a root, equations with x in the exponent; exponential functions as rule,
+  table, graph and story, with moves and a level that is not 0; percents each year, half-lives, interest 1, 2, 4 and 12 times a year, the
+  rate for a part of a year; geometric sequences, explicit and recursive, against arithmetic ones. **Metric and US:** 6.3.1. **Tests:**
+  `test/alg1/check06.ts` reads powers, roots, rules, sequences and percents, tries every option in the question, and compares each curve with its
+  rule. **New:** the picture kind `win` (`src/render/art-func.ts`), and in texts a raised exponent of any length, `x^(2/3)`, and roots `⁴√` to
+  `⁹√` (`src/ui/quiz.ts`). Seen at 390x844, 360x640 and 844x390; the screenshots found a wrong answer with a slope that is no whole number.
 - **Next:** Algebra 1, Topic by Topic from the owner's lists: session card `docs/prompts/MathMode_M9_ALG1.md` (24 Dec 2026).
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

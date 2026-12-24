@@ -11,5 +11,6 @@ import { CHAPTERS as T2 } from "./alg1/t02";
 import { CHAPTERS as T3 } from "./alg1/t03";
 import { CHAPTERS as T4 } from "./alg1/t04";
 import { CHAPTERS as T5 } from "./alg1/t05";
+import { CHAPTERS as T6 } from "./alg1/t06";
 
-export const ALG1: GkChapter[] = [...T1, ...T2, ...T3, ...T4, ...T5];
+export const ALG1: GkChapter[] = [...T1, ...T2, ...T3, ...T4, ...T5, ...T6];

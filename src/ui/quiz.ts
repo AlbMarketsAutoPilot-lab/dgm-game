@@ -97,15 +97,17 @@ const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
  * y-intercept and x-axis never break after their letter */
 const joined = (t: string) => t.replace(/−(?=[(|])/g, "−\u2060").replace(/\b([a-z]-)(?=[a-z])/gi, "$1\u2060");
 /** Grade 8: √ and ∛ with a bar over what stands under them: a number or a letter (√45, √x), or a group in parentheses, which the
- * bar replaces: √(9/16), ∛(−27), √((−5)²). */
+ * bar replaces: √(9/16), ∛(−27), √((−5)²). Algebra 1 Topic 6: roots with another number, ⁴√(x³) to ⁹√x. */
 const RADICAL = '<svg viewBox="0 0 12 20" preserveAspectRatio="none" aria-hidden="true"><path d="M.8 12.4l2.3-1.3 3.3 7.4L11.6.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>';
-const roots = (t: string): string => t.replace(/([√∛])(?:\(((?:[^()]|\([^()]*\))*)\)|(\d[\d.,]*\d|\d|[a-z]))/g, (_, s: string, a?: string, b?: string) => `<span class="qz-root${s === "∛" ? " cube" : ""}"><span class="sr">${s}</span>${s === "∛" ? '<i aria-hidden="true">3</i>' : ""}${RADICAL}<span>${roots(a ?? b!)}</span></span>`);
+const roots = (t: string): string => t.replace(/(∛|[⁴-⁹]?√)(?:\(((?:[^()]|\([^()]*\))*)\)|(\d[\d.,]*\d|\d|[a-z]))/g, (_, s: string, a?: string, b?: string) => { const k = s === "∛" ? "3" : s.length > 1 ? String(SUP.indexOf(s[0])) : ""; return `<span class="qz-root${k ? " cube" : ""}"><span class="sr">${k > "3" ? `root ${k} of ` : s}</span>${k ? `<i aria-hidden="true">${k}</i>` : ""}${RADICAL}<span>${roots(a ?? b!)}</span></span>`; });
+/** Algebra 1 Topic 6: exponents that are no whole number, x^(2/3) and 2^(x + 1), as raised texts; they never break. */
+const raised = (t: string) => t.replace(/\^\(([^()]*)\)/g, "\u2060<sup>$1</sup>");
 /** The length of an answer as it is seen: bars over digits and the parentheses under a root take no room. */
-const seen = (o: string) => o.replace(/[\u0305\u2060]/g, "").replace(/([√∛])\(([^()]*)\)/g, "$1$2").length;
+const seen = (o: string) => o.replace(/[\u0305\u2060]/g, "").replace(/\^\(([^()]*)\)/g, "$1").replace(/[⁴-⁹](?=√)/g, "").replace(/([√∛])\(([^()]*)\)/g, "$1$2").length;
 /** Mixed numbers (2 3/8) stay on one line; digits that repeat (0.2\u0305) get one bar. A root or a
  * decimal with a bar stays on one line with the sign before it and the period after it. */
 const WHOLE = /[^\s*√∛]*(?:[√∛](?:\((?:[^()]|\([^()]*\))*\)|[\d.,]*\d|[a-z])[^\s*√∛]*)+|[^\s*]*\d\u0305[^\s*]*/g;
-const m = (t: string) => roots(joined(esc(t)).replace(WHOLE, '<span class="qz-nb">$&</span>')).replace(/(?:\d\u0305)+/g, (d) => `<span class="qz-rep">${d.replace(/\u0305/g, "")}</span>`).replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ]+/g, (d) => `\u2060<sup>${[...d].map((c) => (c === "⁻" ? "−" : c === "ⁿ" ? "n" : SUP.indexOf(c))).join("")}</sup>`).replace(/[₀₁₂₃₄₅₆₇₈₉ₙ₋₊]+/g, (d) => `\u2060<sub>${[...d].map((c) => (c === "₋" ? "−" : c === "₊" ? "+" : c === "ₙ" ? "n" : "₀₁₂₃₄₅₆₇₈₉".indexOf(c))).join("")}</sub>`).replace(/\b(\d+ \d+\/\d+)\b/g, '<span class="qz-nb">$1</span>');
+const m = (t: string) => raised(roots(joined(esc(t)).replace(WHOLE, '<span class="qz-nb">$&</span>')).replace(/(?:\d\u0305)+/g, (d) => `<span class="qz-rep">${d.replace(/\u0305/g, "")}</span>`).replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ]+/g, (d) => `\u2060<sup>${[...d].map((c) => (c === "⁻" ? "−" : c === "ⁿ" ? "n" : SUP.indexOf(c))).join("")}</sup>`).replace(/[₀₁₂₃₄₅₆₇₈₉ₙ₋₊]+/g, (d) => `\u2060<sub>${[...d].map((c) => (c === "₋" ? "−" : c === "₊" ? "+" : c === "ₙ" ? "n" : "₀₁₂₃₄₅₆₇₈₉".indexOf(c))).join("")}</sub>`).replace(/\b(\d+ \d+\/\d+)\b/g, '<span class="qz-nb">$1</span>'));
 /** Plain text → HTML: a new line is a line break, **…** is bold. */
 const rich = (t: string) => m(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
 /** a question; the lines after its first one (a solution line by line, equations A to D) each stand on their own */

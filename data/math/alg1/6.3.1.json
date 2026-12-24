@@ -1,0 +1,293 @@
+{
+  "id": "alg1-6.3.1",
+  "number": "6.3.1",
+  "name": "Exponential growth and decay: word problems",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "A percent of the last number",
+      "text": "If a number grows by 7% each year, 107% of the old number are there after one year. So multiply by 1.07 each year. If it falls by 7%, 93% are left, so multiply by 0.93. The percent is always taken from the last number, not from the first one. A half-life is the time in which half of something goes away. Divide the whole time by the half-life to find how many times you halve. To go back to the start, divide by the factors."
+    },
+    {
+      "heading": "Example",
+      "text": "1,000,000 falls by 1% each year: after one year it is 990,000, and after two years **980,100**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A club has 4,500 members and gains 10% each year. How many members does the club have after 2 years?",
+          "answer": "5,445",
+          "wrong": [
+            {
+              "option": "945",
+              "text": "That is the change. Now find the new number. 4,500 × 1.1 = 4,950, then 4,950 × 1.1 = 5,445."
+            },
+            {
+              "option": "3,645",
+              "text": "The number gets larger. 4,500 × 1.1 = 4,950, then 4,950 × 1.1 = 5,445."
+            },
+            {
+              "option": "5,455",
+              "text": "That is 10 too much. 4,500 × 1.1 = 4,950, then 4,950 × 1.1 = 5,445."
+            }
+          ],
+          "right": "5,445. 4,500 × 1.1 = 4,950, then 4,950 × 1.1 = 5,445."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A magazine has 2,400 readers and loses 40% each month. What is the number of readers after 2 months?",
+          "answer": "864",
+          "wrong": [
+            {
+              "option": "2,320",
+              "text": "40 is a percent, not a number of its own. 60% are left each time: 2,400 × 0.6 = 1,440, then 1,440 × 0.6 = 864."
+            },
+            {
+              "option": "1,536",
+              "text": "That is the change. Now find the new number. 60% are left each time: 2,400 × 0.6 = 1,440, then 1,440 × 0.6 = 864."
+            },
+            {
+              "option": "4,704",
+              "text": "The number gets smaller. 60% are left each time: 2,400 × 0.6 = 1,440, then 1,440 × 0.6 = 864."
+            }
+          ],
+          "right": "864. 60% are left each time: 2,400 × 0.6 = 1,440, then 1,440 × 0.6 = 864."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A game has 8,900 players and gains 9% each week. Which function gives the number of players after t weeks?",
+          "answer": "f(t) = 8,900 × 1.09^(t)",
+          "wrong": [
+            {
+              "option": "f(t) = 8,900 × 0.09^(t)",
+              "text": "That keeps only the 9%. The old 100% stay, too. Each week, 109% of the number before are there. That is the factor 1.09."
+            },
+            {
+              "option": "f(t) = 8,900 × 1.9^(t)",
+              "text": "9% is 0.09. Each week, 109% of the number before are there. That is the factor 1.09."
+            },
+            {
+              "option": "f(t) = 8,900 × 0.91^(t)",
+              "text": "The number gets larger, so the factor is greater than 1. Each week, 109% of the number before are there. That is the factor 1.09."
+            }
+          ],
+          "right": "f(t) = 8,900 × 1.09^(t). Each week, 109% of the number before are there. That is the factor 1.09."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A sample has 160 grams of a substance. Its half-life is 11 hours. How many grams are left after 44 hours?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "44 ÷ 11 = 4, so halve it only 4 times. 44 ÷ 11 = 4 half-lives, and 160 ÷ 16 = 10."
+            },
+            {
+              "option": "9",
+              "text": "That is 1 too little. 44 ÷ 11 = 4 half-lives, and 160 ÷ 16 = 10."
+            },
+            {
+              "option": "8",
+              "text": "That is 2 too little. 44 ÷ 11 = 4 half-lives, and 160 ÷ 16 = 10."
+            }
+          ],
+          "right": "10. 44 ÷ 11 = 4 half-lives, and 160 ÷ 16 = 10."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A tank holds 800 liters. Every 5 minutes, half of the water in it runs out. After how many minutes are 50 liters left?",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "Count the halvings again: 800 ÷ 16 = 50. 800 ÷ 50 = 16 = 2⁴, so it is halved 4 times, and 4 × 5 = 20."
+            },
+            {
+              "option": "4",
+              "text": "That is the number of halvings. Each one takes 5. 800 ÷ 50 = 16 = 2⁴, so it is halved 4 times, and 4 × 5 = 20."
+            },
+            {
+              "option": "25",
+              "text": "Count the halvings again: 800 ÷ 16 = 50. 800 ÷ 50 = 16 = 2⁴, so it is halved 4 times, and 4 × 5 = 20."
+            }
+          ],
+          "right": "20. 800 ÷ 50 = 16 = 2⁴, so it is halved 4 times, and 4 × 5 = 20."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A number of players grew by 20% in each of 2 weeks, to 576. How many players were there at first?",
+          "answer": "400",
+          "wrong": [
+            {
+              "option": "390",
+              "text": "That is 10 too little. Two steps multiply by 1.2 × 1.2 = 1.44, and 576 ÷ 1.44 = 400."
+            },
+            {
+              "option": "480",
+              "text": "That is only one step back. There are two. Two steps multiply by 1.2 × 1.2 = 1.44, and 576 ÷ 1.44 = 400."
+            },
+            {
+              "option": "410",
+              "text": "That is 10 too much. Two steps multiply by 1.2 × 1.2 = 1.44, and 576 ÷ 1.44 = 400."
+            }
+          ],
+          "right": "400. Two steps multiply by 1.2 × 1.2 = 1.44, and 576 ÷ 1.44 = 400."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "A percent of the last number",
+        "text": "If a number grows by 7% each year, 107% of the old number are there after one year. So multiply by 1.07 each year. If it falls by 7%, 93% are left, so multiply by 0.93. The percent is always taken from the last number, not from the first one. A half-life is the time in which half of something goes away. Divide the whole time by the half-life to find how many times you halve. To go back to the start, divide by the factors."
+      },
+      {
+        "heading": "Example",
+        "text": "1,000,000 falls by 1% each year: after one year it is 990,000, and after two years **980,100**."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A channel has 4,000 followers and gains 25% each month. What is the number of followers after 2 months?",
+            "answer": "6,250",
+            "wrong": [
+              {
+                "option": "5,000",
+                "text": "That is the number after only one step. 4,000 × 1.25 = 5,000, then 5,000 × 1.25 = 6,250."
+              },
+              {
+                "option": "2,250",
+                "text": "That is the change. Now find the new number. 4,000 × 1.25 = 5,000, then 5,000 × 1.25 = 6,250."
+              },
+              {
+                "option": "4,050",
+                "text": "25 is a percent, not a number of its own. 4,000 × 1.25 = 5,000, then 5,000 × 1.25 = 6,250."
+              }
+            ],
+            "right": "6,250. 4,000 × 1.25 = 5,000, then 5,000 × 1.25 = 6,250."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A village has 800 people and loses 30% each year. What is the number of people after 2 years?",
+            "answer": "392",
+            "wrong": [
+              {
+                "option": "72",
+                "text": "30% go away, so 70% are left each time. 70% are left each time: 800 × 0.7 = 560, then 560 × 0.7 = 392."
+              },
+              {
+                "option": "1,352",
+                "text": "The number gets smaller. 70% are left each time: 800 × 0.7 = 560, then 560 × 0.7 = 392."
+              },
+              {
+                "option": "560",
+                "text": "That is the number after only one step. 70% are left each time: 800 × 0.7 = 560, then 560 × 0.7 = 392."
+              }
+            ],
+            "right": "392. 70% are left each time: 800 × 0.7 = 560, then 560 × 0.7 = 392."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A car is worth 7,500 dollars and loses 2% each year. Which function gives the number of dollars after t years?",
+            "answer": "f(t) = 7,500 × 0.98^(t)",
+            "wrong": [
+              {
+                "option": "f(t) = 7,500 × 0.8^(t)",
+                "text": "2% is 0.02. Each year, 98% of the number before are there. That is the factor 0.98."
+              },
+              {
+                "option": "f(t) = 7,500 × 0.02^(t)",
+                "text": "That keeps only 2%. In fact, 98% are left. Each year, 98% of the number before are there. That is the factor 0.98."
+              },
+              {
+                "option": "f(t) = 7,500 − 0.02t",
+                "text": "The change is a percent of the number at that time, so each step multiplies. Each year, 98% of the number before are there. That is the factor 0.98."
+              }
+            ],
+            "right": "f(t) = 7,500 × 0.98^(t). Each year, 98% of the number before are there. That is the factor 0.98."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Half of a substance breaks down every 8 hours. At first there are 96 ounces. How many ounces are there after 40 hours?",
+            "answer": "3",
+            "wrong": [
+              {
+                "option": "2",
+                "text": "That is 1 too little. 40 ÷ 8 = 5 half-lives, and 96 ÷ 32 = 3."
+              },
+              {
+                "option": "1",
+                "text": "That is 2 too little. 40 ÷ 8 = 5 half-lives, and 96 ÷ 32 = 3."
+              },
+              {
+                "option": "48",
+                "text": "That is after only 8 hours, one half-life. 40 ÷ 8 = 5 half-lives, and 96 ÷ 32 = 3."
+              }
+            ],
+            "right": "3. 40 ÷ 8 = 5 half-lives, and 96 ÷ 32 = 3."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Every 4 minutes, a tank loses half of its water. It starts with 48 gallons. How many minutes does it take until 12 gallons are left?",
+            "answer": "8",
+            "wrong": [
+              {
+                "option": "2",
+                "text": "That is the number of halvings. Each one takes 4. 48 ÷ 12 = 4 = 2², so it is halved 2 times, and 2 × 4 = 8."
+              },
+              {
+                "option": "4",
+                "text": "Count the halvings again: 48 ÷ 4 = 12. 48 ÷ 12 = 4 = 2², so it is halved 2 times, and 2 × 4 = 8."
+              },
+              {
+                "option": "7",
+                "text": "That is 1 too little. 48 ÷ 12 = 4 = 2², so it is halved 2 times, and 2 × 4 = 8."
+              }
+            ],
+            "right": "8. 48 ÷ 12 = 4 = 2², so it is halved 2 times, and 2 × 4 = 8."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "For 2 years, a number of people fell by 10% each year. Now it is 3,078. What was it at the start?",
+            "answer": "3,800",
+            "wrong": [
+              {
+                "option": "3,420",
+                "text": "That is only one step back. There are two. Two steps multiply by 0.9 × 0.9 = 0.81, and 3,078 ÷ 0.81 = 3,800."
+              },
+              {
+                "option": "3,790",
+                "text": "That is 10 too little. Two steps multiply by 0.9 × 0.9 = 0.81, and 3,078 ÷ 0.81 = 3,800."
+              },
+              {
+                "option": "3,780",
+                "text": "That is 20 too little. Two steps multiply by 0.9 × 0.9 = 0.81, and 3,078 ÷ 0.81 = 3,800."
+              }
+            ],
+            "right": "3,800. Two steps multiply by 0.9 × 0.9 = 0.81, and 3,078 ÷ 0.81 = 3,800."
+          }
+        ]
+      }
+    ]
+  }
+}

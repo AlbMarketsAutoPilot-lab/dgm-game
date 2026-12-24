@@ -1,0 +1,149 @@
+{
+  "id": "alg1-6.1.2",
+  "number": "6.1.2",
+  "name": "Solve exponential equations by rewriting the base",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Make the bases equal",
+      "text": "If two powers with the same base are equal, their exponents are equal, too. So write both sides with the same base first. For example, 8 and 32 are both powers of 2. A number under the line gives a negative exponent. When you change the base, multiply the whole exponent, also the number after x. If a number stands in front of the power, divide by it first. Then solve the equation of the two exponents. The answer can be a fraction."
+    },
+    {
+      "heading": "Example",
+      "text": "100^(x + 30) = 1,000^(x): with the base 10, the exponents are 2x + 60 and 3x. They are equal for **x = 60**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "2^(x + 5) = 64. What is x?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "−1",
+              "text": "The number is right, but its sign is wrong. 64 = 2⁶, so x + 5 = 6."
+            },
+            {
+              "option": "0",
+              "text": "That is 1 too little. 64 = 2⁶, so x + 5 = 6."
+            },
+            {
+              "option": "−2",
+              "text": "That is 3 too little. 64 = 2⁶, so x + 5 = 6."
+            }
+          ],
+          "right": "1. 64 = 2⁶, so x + 5 = 6."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "10^(9x − 2) = 10^(6x + 4). What is x?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "−2",
+              "text": "The number is right, but its sign is wrong. The bases are equal, so the exponents are equal, too: 9x − 2 = 6x + 4. That gives 3x = 6."
+            },
+            {
+              "option": "6",
+              "text": "Divide by 3 at the end. The bases are equal, so the exponents are equal, too: 9x − 2 = 6x + 4. That gives 3x = 6."
+            },
+            {
+              "option": "9",
+              "text": "Work out the last step again: divide. The bases are equal, so the exponents are equal, too: 9x − 2 = 6x + 4. That gives 3x = 6."
+            }
+          ],
+          "right": "2. The bases are equal, so the exponents are equal, too: 9x − 2 = 6x + 4. That gives 3x = 6."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Solve 16^(x) = 128. What is x?",
+          "answer": "7/4",
+          "wrong": [
+            {
+              "option": "4/7",
+              "text": "16 = 2⁴, so the exponent of 2 is 4x. Then 4x = 7. With the base 2, it is 2^(4x) = 2⁷. So 4x = 7."
+            },
+            {
+              "option": "3/2",
+              "text": "That is 1/4 too little. With the base 2, it is 2^(4x) = 2⁷. So 4x = 7."
+            },
+            {
+              "option": "3",
+              "text": "Divide the exponents. Do not subtract them. With the base 2, it is 2^(4x) = 2⁷. So 4x = 7."
+            }
+          ],
+          "right": "7/4. With the base 2, it is 2^(4x) = 2⁷. So 4x = 7."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Solve (1/2)^(x − 1) = 32. What is x?",
+          "answer": "−4",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "Watch the signs in both steps. 1/2 to the power −5 is 32, so x − 1 = −5."
+            },
+            {
+              "option": "6",
+              "text": "1/2 is 2⁻¹, so the exponent is −5, not 5. 1/2 to the power −5 is 32, so x − 1 = −5."
+            },
+            {
+              "option": "−3",
+              "text": "That is 1 too much. 1/2 to the power −5 is 32, so x − 1 = −5."
+            }
+          ],
+          "right": "−4. 1/2 to the power −5 is 32, so x − 1 = −5."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "9^(x − 6) = 3^(x + 7). What is x?",
+          "answer": "19",
+          "wrong": [
+            {
+              "option": "−19",
+              "text": "The number is right, but its sign is wrong. With the base 3, the exponents are 2x − 12 and x + 7. They are equal for x = 19."
+            },
+            {
+              "option": "13",
+              "text": "The exponents are equal only after both sides have the same base. With the base 3, the exponents are 2x − 12 and x + 7. They are equal for x = 19."
+            },
+            {
+              "option": "20",
+              "text": "That is 1 too much. With the base 3, the exponents are 2x − 12 and x + 7. They are equal for x = 19."
+            }
+          ],
+          "right": "19. With the base 3, the exponents are 2x − 12 and x + 7. They are equal for x = 19."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Write both sides of 81^(x + 1) = 27^(4x + 4) with the base 3. What do you get?",
+          "answer": "3^(4x + 4) = 3^(12x + 12)",
+          "wrong": [
+            {
+              "option": "3^(4x + 1) = 3^(12x + 4)",
+              "text": "Multiply the whole exponent, also the number after x. 81 = 3⁴ and 27 = 3³, so multiply the exponents by 4 and by 3."
+            },
+            {
+              "option": "3^(3x + 3) = 3^(16x + 16)",
+              "text": "The two exponents are switched: 81 = 3⁴ and 27 = 3³. 81 = 3⁴ and 27 = 3³, so multiply the exponents by 4 and by 3."
+            },
+            {
+              "option": "3^(x + 1) = 3^(4x + 4)",
+              "text": "The base changes, so the exponents change, too. 81 = 3⁴ and 27 = 3³, so multiply the exponents by 4 and by 3."
+            }
+          ],
+          "right": "3^(4x + 4) = 3^(12x + 12). 81 = 3⁴ and 27 = 3³, so multiply the exponents by 4 and by 3."
+        }
+      ]
+    }
+  ]
+}

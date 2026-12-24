@@ -1,0 +1,149 @@
+{
+  "id": "alg1-6.3.5",
+  "number": "6.3.5",
+  "name": "Write linear and exponential functions: word problems",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "A number or a percent?",
+      "text": "Read the change first. \"300 more each year\" is linear: write start + 300t. \"3% more each year\" is exponential: write start × 1.03^(t). A loss is a minus sign in a linear function, but a factor less than 1 in an exponential one. If two values are given, the words tell you what to do: subtract them for the same number, and divide them for the same percent. If two things grow, write a rule for each and add them."
+    },
+    {
+      "heading": "Example",
+      "text": "A tree is worth 100 dollars and gains 1% each year. After t years, it is worth **100 × 1.01^(t)** dollars."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A village has 3,300 people and loses 100 people each year. What is the number f(t) after t years?",
+          "answer": "f(t) = 3,300 − 100t",
+          "wrong": [
+            {
+              "option": "f(t) = 3,300 × 0.9^(t)",
+              "text": "The change is the same number each year, not a percent. The start is 3,300, and each year subtracts 100."
+            },
+            {
+              "option": "f(t) = 100 − 3,300t",
+              "text": "3,300 is the start, and 100 is the change for each year. The start is 3,300, and each year subtracts 100."
+            },
+            {
+              "option": "f(t) = 3,300 + 100t",
+              "text": "The number gets smaller each year. The start is 3,300, and each year subtracts 100."
+            }
+          ],
+          "right": "f(t) = 3,300 − 100t. The start is 3,300, and each year subtracts 100."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A club has 4,100 members. It gains 4% of them each year. Which function gives the number after t years?",
+          "answer": "f(t) = 4,100 × 1.04^(t)",
+          "wrong": [
+            {
+              "option": "f(t) = 4,100 × 0.96^(t)",
+              "text": "The number gets larger, so the factor is greater than 1. Each year, 104% of the last number are there, so the factor is 1.04."
+            },
+            {
+              "option": "f(t) = 4,100 × 0.04^(t)",
+              "text": "That keeps only the new part. The old 100% stay, too. Each year, 104% of the last number are there, so the factor is 1.04."
+            },
+            {
+              "option": "f(t) = 4,100 + 4t",
+              "text": "4 is a percent, not a number of members. Each year, 104% of the last number are there, so the factor is 1.04."
+            }
+          ],
+          "right": "f(t) = 4,100 × 1.04^(t). Each year, 104% of the last number are there, so the factor is 1.04."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A channel has 480 followers, and one month later 720. It gains the same percent each month. Which function gives the number after t months?",
+          "answer": "f(t) = 480 × 1.5^(t)",
+          "wrong": [
+            {
+              "option": "f(t) = 480 + 240t",
+              "text": "The same percent means the same factor, not the same number. 720 ÷ 480 = 1.5, the factor for each month."
+            },
+            {
+              "option": "f(t) = 480 × 0.5^(t)",
+              "text": "The number gets larger. 720 ÷ 480 = 1.5, the factor for each month."
+            },
+            {
+              "option": "f(t) = 720 × 1.5^(t)",
+              "text": "At t = 0, the number is 480. 720 ÷ 480 = 1.5, the factor for each month."
+            }
+          ],
+          "right": "f(t) = 480 × 1.5^(t). 720 ÷ 480 = 1.5, the factor for each month."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A company starts with 182 orders. Each month, the number rises by 1/7 of the last number. What is the number f(t) after t months?",
+          "answer": "f(t) = 182 × (8/7)^(t)",
+          "wrong": [
+            {
+              "option": "f(t) = 182 × (6/7)^(t)",
+              "text": "It gets larger, so the factor is greater than 1. The factor is 1 + 1/7 = 8/7."
+            },
+            {
+              "option": "f(t) = 182 × 8^(t)",
+              "text": "The factor is 1 + 1/7. The factor is 1 + 1/7 = 8/7."
+            },
+            {
+              "option": "f(t) = 182 + 26t",
+              "text": "1/7 is 26 only in the first month. After that, it is taken from another value. The factor is 1 + 1/7 = 8/7."
+            }
+          ],
+          "right": "f(t) = 182 × (8/7)^(t). The factor is 1 + 1/7 = 8/7."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Club A has 1,650 members and gets 95 more each month. Club B has 1,250 and grows by 13% each month. What is the number f(t) of members in both clubs after t months?",
+          "answer": "f(t) = 1,650 + 95t + 1,250 × 1.13^(t)",
+          "wrong": [
+            {
+              "option": "f(t) = 1,650 × 1.13^(t) + 1,250 + 95t",
+              "text": "The two rules are switched: A gains the same number, and B a percent. A: 1,650 + 95t. B: 1,250 × 1.13^(t). Add the two."
+            },
+            {
+              "option": "f(t) = 1,650 + 95t + 1,250 × 0.13^(t)",
+              "text": "B keeps its 100% and gains 13%, so the factor is 1.13. A: 1,650 + 95t. B: 1,250 × 1.13^(t). Add the two."
+            },
+            {
+              "option": "f(t) = 1,650 + 95t + 1,250 + 162.5t",
+              "text": "A percent of a growing number is no fixed number. B is exponential. A: 1,650 + 95t. B: 1,250 × 1.13^(t). Add the two."
+            }
+          ],
+          "right": "f(t) = 1,650 + 95t + 1,250 × 1.13^(t). A: 1,650 + 95t. B: 1,250 × 1.13^(t). Add the two."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "After 1 year, a website has 2,100 readers, and after 3 years 4,725. The percent of growth is the same each year. What is the number f(t) after t years?",
+          "answer": "f(t) = 1,400 × 1.5^(t)",
+          "wrong": [
+            {
+              "option": "f(t) = 1,400 × 0.5^(t)",
+              "text": "The number gets larger. 4,725 ÷ 2,100 = 2.25 = 1.5 × 1.5. The factor is 1.5, and 2,100 ÷ 1.5 = 1,400."
+            },
+            {
+              "option": "f(t) = 1,400 × 2.25^(t)",
+              "text": "2.25 is the factor for 2 years. 4,725 ÷ 2,100 = 2.25 = 1.5 × 1.5. The factor is 1.5, and 2,100 ÷ 1.5 = 1,400."
+            },
+            {
+              "option": "f(t) = 1,400 + 700t",
+              "text": "The same percent means the same factor, so the function is exponential. 4,725 ÷ 2,100 = 2.25 = 1.5 × 1.5. The factor is 1.5, and 2,100 ÷ 1.5 = 1,400."
+            }
+          ],
+          "right": "f(t) = 1,400 × 1.5^(t). 4,725 ÷ 2,100 = 2.25 = 1.5 × 1.5. The factor is 1.5, and 2,100 ÷ 1.5 = 1,400."
+        }
+      ]
+    }
+  ]
+}

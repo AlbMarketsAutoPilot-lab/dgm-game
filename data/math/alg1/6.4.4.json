@@ -1,0 +1,149 @@
+{
+  "id": "alg1-6.4.4",
+  "number": "6.4.4",
+  "name": "Convert between explicit and recursive formulas: geometric sequences",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The same two numbers",
+      "text": "Both formulas need the first term and the ratio. In aₙ = a₁ × r^(n − 1), they stand in front and as the base. In the recursive formula, they stand in its two parts. If the exponent is only n, put in n = 1 to find the first term: it already has one factor r. To find a far term, the explicit formula is faster, because you need no terms between. If the known term is not the first one, count the steps from its place."
+    },
+    {
+      "heading": "Example",
+      "text": "aₙ = 7 × 10^(n): for n = 1, the term is 70. So the recursive formula is **a₁ = 70, aₙ = 10 × aₙ₋₁**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Write aₙ = 8 × 2^(n − 1) as a recursive formula. Which one is right?",
+          "answer": "a₁ = 8, aₙ = 2 × aₙ₋₁",
+          "wrong": [
+            {
+              "option": "a₁ = 2, aₙ = 8 × aₙ₋₁",
+              "text": "The first term and the ratio are switched. For n = 1, the exponent is 0, so a₁ = 8. The base 2 is the ratio."
+            },
+            {
+              "option": "a₁ = 8, aₙ = aₙ₋₁ + 8",
+              "text": "Only the first step adds 8. Each term is multiplied by the same number. For n = 1, the exponent is 0, so a₁ = 8. The base 2 is the ratio."
+            },
+            {
+              "option": "a₁ = 8, aₙ = 1/2 × aₙ₋₁",
+              "text": "Divide a term by the one before it: 16 ÷ 8. For n = 1, the exponent is 0, so a₁ = 8. The base 2 is the ratio."
+            }
+          ],
+          "right": "a₁ = 8, aₙ = 2 × aₙ₋₁. For n = 1, the exponent is 0, so a₁ = 8. The base 2 is the ratio."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "a₁ = 8, aₙ = 5 × aₙ₋₁. Which explicit formula gives the same sequence?",
+          "answer": "aₙ = 8 × 5^(n − 1)",
+          "wrong": [
+            {
+              "option": "aₙ = 32n − 24",
+              "text": "That is an arithmetic sequence. It fits only the first two terms. The first term is 8, and each term is the one before it times 5."
+            },
+            {
+              "option": "aₙ = 8 × 5^(n)",
+              "text": "For n = 1, the exponent must be 0. Test it: the first term is 8. The first term is 8, and each term is the one before it times 5."
+            },
+            {
+              "option": "aₙ = 40^(n − 1)",
+              "text": "The exponent belongs to the ratio 5 only. The first term is 8, and each term is the one before it times 5."
+            }
+          ],
+          "right": "aₙ = 8 × 5^(n − 1). The first term is 8, and each term is the one before it times 5."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "a₁ = 3, aₙ = −2 × aₙ₋₁. Which explicit formula gives the same sequence?",
+          "answer": "aₙ = 3 × (−2)^(n − 1)",
+          "wrong": [
+            {
+              "option": "aₙ = 3 × (−1/2)^(n − 1)",
+              "text": "The ratio is a term divided by the one before it: −6 ÷ 3. The first term is 3, and each term is the one before it times −2."
+            },
+            {
+              "option": "aₙ = −9n + 12",
+              "text": "That is an arithmetic sequence. It fits only the first two terms. The first term is 3, and each term is the one before it times −2."
+            },
+            {
+              "option": "aₙ = 3 × 2^(n − 1)",
+              "text": "The signs change from term to term, so the ratio is negative. The first term is 3, and each term is the one before it times −2."
+            }
+          ],
+          "right": "aₙ = 3 × (−2)^(n − 1). The first term is 3, and each term is the one before it times −2."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Write aₙ = 2 × 4^(n) as a recursive formula. Which one is right?",
+          "answer": "a₁ = 8, aₙ = 4 × aₙ₋₁",
+          "wrong": [
+            {
+              "option": "a₁ = 2, aₙ = 8 × aₙ₋₁",
+              "text": "The ratio is the base, 4. For n = 1, the term is 2 × 4 = 8. The base 4 is the ratio."
+            },
+            {
+              "option": "a₁ = 4, aₙ = 8 × aₙ₋₁",
+              "text": "The first term and the ratio are switched. For n = 1, the term is 2 × 4 = 8. The base 4 is the ratio."
+            },
+            {
+              "option": "a₁ = 8, aₙ = aₙ₋₁ + 4",
+              "text": "Each step multiplies by 4. It does not add 4. For n = 1, the term is 2 × 4 = 8. The base 4 is the ratio."
+            }
+          ],
+          "right": "a₁ = 8, aₙ = 4 × aₙ₋₁. For n = 1, the term is 2 × 4 = 8. The base 4 is the ratio."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number is a₇ in the sequence a₁ = 3, aₙ = 2 × aₙ₋₁?",
+          "answer": "192",
+          "wrong": [
+            {
+              "option": "−192",
+              "text": "The number is right, but its sign is wrong. aₙ = 3 × 2^(n − 1), so a₇ = 3 × 2⁶ = 192."
+            },
+            {
+              "option": "96",
+              "text": "From a₁ to a₇, there are 6 steps. aₙ = 3 × 2^(n − 1), so a₇ = 3 × 2⁶ = 192."
+            },
+            {
+              "option": "384",
+              "text": "The exponent is n − 1 = 6, because the first term has no factor 2. aₙ = 3 × 2^(n − 1), so a₇ = 3 × 2⁶ = 192."
+            }
+          ],
+          "right": "192. aₙ = 3 × 2^(n − 1), so a₇ = 3 × 2⁶ = 192."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "aₙ = 2 × aₙ₋₁, and a₄ = 64. What is the explicit formula?",
+          "answer": "aₙ = 8 × 2^(n − 1)",
+          "wrong": [
+            {
+              "option": "aₙ = 64 × 2^(n − 1)",
+              "text": "64 is the term for n = 4, not for n = 1. For n = 4, the term is 64. 3 steps back, a₁ is 8. Each step multiplies by 2."
+            },
+            {
+              "option": "aₙ = 8 × 2^(n − 4)",
+              "text": "Test it with n = 4: the term must be 64. For n = 4, the term is 64. 3 steps back, a₁ is 8. Each step multiplies by 2."
+            },
+            {
+              "option": "aₙ = 64 × 2^(n)",
+              "text": "Test it with n = 4: the term must be 64. For n = 4, the term is 64. 3 steps back, a₁ is 8. Each step multiplies by 2."
+            }
+          ],
+          "right": "aₙ = 8 × 2^(n − 1). For n = 4, the term is 64. 3 steps back, a₁ is 8. Each step multiplies by 2."
+        }
+      ]
+    }
+  ]
+}

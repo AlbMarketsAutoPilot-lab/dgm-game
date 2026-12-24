@@ -5,6 +5,9 @@
 //   steeper and steeper, "s" steep at its start and flatter and flatter, "w" flat at both ends. `nx`: a number and a light line
 //   at every whole x.
 //   `names`: a letter for each part. `sm` in both: narrow and high, for a picture that is an answer.
+// - `win` (Algebra 1 Topic 6): a coordinate plane from `x[0]` to `x[1]` and `y[0]` to `y[1]`, with a scale of its own for y (`sy`:
+//   what one space stands for; points and curves are given as values), for curves that grow fast. `crv`: curves (the second one red
+//   and dashed) with their letters `n`; `pts` dots on the first curve, `pt2` on the second one.
 import { C, INK, S } from "./art-kit";
 import { card, f1 } from "./art-area";
 
@@ -48,4 +51,25 @@ export function sketch(p: Sketch): string {
   s += txt(x0 + 10, 21, p.yl, "start", FS) + txt(xe, y0 + (p.nx ? 41 : 24), p.xl, "end", FS);
   const W = Math.max(xe + 12, x0 + 20 + p.yl.length * FS * 0.56), H = y0 + (p.nx ? 50 : 33);
   return card([8, 8, W - 8, H - 8], `A graph of the ${p.yl} over the ${p.xl}: it ${say.join(", then it ")}.`, s);
+}
+
+export type Win = { kind: "win"; x: XY; y: XY; sy?: number; crv: XY[][]; n?: string[]; pts?: XY[]; pt2?: XY[]; sm?: true; low?: true };
+const sgn = (n: number) => (n < 0 ? `−${-n}` : String(n));
+export function win(p: Win): string {
+  const [x0, x1] = p.x, sy = p.sy ?? 1, [y0, y1] = [p.y[0] / sy, p.y[1] / sy], cw = p.sm ? 30 : p.low ? 50 : 38, ch = Math.min(p.sm ? 26 : 25, (p.sm ? 190 : p.low ? 108 : 164) / (y1 - y0)), L = p.low ? 38 : 30, top = 24, X = (v: number) => L + (v - x0) * cw, Y = (v: number) => top + (y1 - v / sy) * ch, ox = X(0), oy = Y(0), R = X(x1), B = Y(p.y[0]);
+  let g = ""; for (let i = x0; i <= x1; i++) if (i) g += `M${f1(X(i))} ${top}V${f1(B)}`; for (let i = y0; i <= y1; i++) if (i) g += `M${L} ${f1(Y(i * sy))}H${f1(R)}`;
+  let s = `<rect x="${L}" y="${top}" width="${f1(R - L)}" height="${f1(B - top)}" fill="#ffffff"/><path d="${g}" stroke="#b7c6dc" stroke-width="1.3" fill="none"/>`;
+  s += `<path d="M${L - 8} ${f1(oy)}H${f1(R + 11)}m-6 -5l6 5l-6 5M${f1(ox)} ${f1(B + (y0 < 0 ? 6 : 0))}V${top - 11}m-5 6l5 -6l5 6" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const ink = (i: number) => (i ? C.red : C.deep), FS = p.sm ? 21 : 19;
+  p.crv.forEach((c, i) => { s += `<path d="M${c.map(([x, y]) => `${f1(X(x))} ${f1(Y(y))}`).join("L")}" fill="none" stroke="${ink(i)}" stroke-width="${p.sm ? 4.6 : 3.4}" stroke-linecap="round" stroke-linejoin="round"${i ? ` stroke-dasharray="8 6"` : ""}/>`; });
+  // numbers: every second one where the spaces are narrow; a number that a curve crosses keeps its light edge
+  const st = ch < 13 ? 4 : 2, xs = x1 - x0 > 7 ? 2 : p.sm ? 2 : 1;
+  for (let i = x0; i <= x1; i++) if (i && i % xs === 0) s += txt(X(i), oy + (y0 < 0 || y1 > 0 ? 18 : -7), sgn(i), "middle", FS);
+  for (let i = y0; i <= y1; i++) if (i && i % st === 0) s += txt(ox - 5, Y(i * sy) + 6, sgn(i * sy), "end", FS);
+  s += txt(R + 14, oy - 9, "x", "middle", 18) + txt(ox + 13, top - 3, "y", "middle", 18);
+  [p.pts ?? [], p.pt2 ?? []].forEach((l, i) => { for (const [x, y] of l) s += `<circle cx="${f1(X(x))}" cy="${f1(Y(y))}" r="${p.sm ? 7.4 : 5.6}" fill="${ink(i)}" stroke="#ffffff" stroke-width="1.6"/>`; });
+  (p.n ?? []).forEach((n, i) => { const c = p.crv[i], a = c[0], b = c[c.length - 1], e = Math.abs(Y(b[1]) - oy) > Math.abs(Y(a[1]) - oy) ? b : a, up = Y(e[1]) < oy; const x = X(e[0]), out = e === b ? 13 : -13, ok = [out, out > 0 ? -18 : 18].filter((d) => x + d > L + 6 && x + d < R - 6);
+    const d = ok.find((v) => x + v < ox - 30 || x + v > ox + 24) ?? ok[0]; s += txt(x + d, Y(e[1]) + (up ? 15 : -3), n, "middle", 22, ink(i)); });
+  const say = p.crv.map((_, i) => `${i ? "; a second curve" : "a curve"} ${p.n?.[i] ?? ""} through ${((i ? p.pt2 : p.pts) ?? []).map(([x, y]) => `(${sgn(x)}, ${sgn(y)})`).join(", ")}`).join("");
+  return card([14, 8, R + 14, B + (y0 < 0 ? 4 : 16)], `A coordinate plane with ${say}.`, s);
 }

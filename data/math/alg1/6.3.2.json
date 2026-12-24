@@ -1,0 +1,149 @@
+{
+  "id": "alg1-6.3.2",
+  "number": "6.3.2",
+  "name": "Compound interest: word problems",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Interest on interest",
+      "text": "With compound interest, the bank adds the interest to the account, and it earns interest, too. At 7% a year, each year multiplies the money by 1.07, so after t years it is P × 1.07^(t). If interest is added n times a year, each time brings only a part of the yearly rate, but it happens more often: P(1 + r/n)^(nt), with r as a decimal. Simple interest is always taken from the first amount, so it brings less."
+    },
+    {
+      "heading": "Example",
+      "text": "$100,000 at 1% for 2 years: simple interest brings $2,000. Compound interest brings $1,000 and then $1,010, so **$2,010**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "You save $6,000 at 10% interest a year. The interest stays in the account. How many dollars are there after 3 years?",
+          "answer": "7,986",
+          "wrong": [
+            {
+              "option": "7,996",
+              "text": "That is 10 too much. 6,000 × 1.1 = 6,600, then 6,600 × 1.1 = 7,260, then 7,260 × 1.1 = 7,986."
+            },
+            {
+              "option": "8,006",
+              "text": "That is 20 too much. 6,000 × 1.1 = 6,600, then 6,600 × 1.1 = 7,260, then 7,260 × 1.1 = 7,986."
+            },
+            {
+              "option": "8,016",
+              "text": "That is 30 too much. 6,000 × 1.1 = 6,600, then 6,600 × 1.1 = 7,260, then 7,260 × 1.1 = 7,986."
+            }
+          ],
+          "right": "7,986. 6,000 × 1.1 = 6,600, then 6,600 × 1.1 = 7,260, then 7,260 × 1.1 = 7,986."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "$7,500 earns 9% interest, added once a year. Which expression gives the dollars after 7 years?",
+          "answer": "7,500 × 1.09⁷",
+          "wrong": [
+            {
+              "option": "7,500 × 0.09⁷",
+              "text": "That keeps only the 9%. The old 100% stay, too. Each year multiplies by 1.09, 7 times."
+            },
+            {
+              "option": "7,500 × 1.63",
+              "text": "That is simple interest. Here the interest earns interest, too. Each year multiplies by 1.09, 7 times."
+            },
+            {
+              "option": "7,500 × 1.09 × 7",
+              "text": "The factor is multiplied 7 times, so 7 is an exponent. Each year multiplies by 1.09, 7 times."
+            }
+          ],
+          "right": "7,500 × 1.09⁷. Each year multiplies by 1.09, 7 times."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A yearly rate of 10% is paid in two parts: 5% after each half year. How many dollars does $20,000 become in 1 year, if the interest stays in the account?",
+          "answer": "22,050",
+          "wrong": [
+            {
+              "option": "22,000",
+              "text": "The first 5% earn interest in the second half year, too. Two times 5%: 20,000 × 1.05 = 21,000, then 21,000 × 1.05 = 22,050."
+            },
+            {
+              "option": "24,200",
+              "text": "Each half year brings only half of the yearly rate, 5%. Two times 5%: 20,000 × 1.05 = 21,000, then 21,000 × 1.05 = 22,050."
+            },
+            {
+              "option": "22,060",
+              "text": "That is 10 too much. Two times 5%: 20,000 × 1.05 = 21,000, then 21,000 × 1.05 = 22,050."
+            }
+          ],
+          "right": "22,050. Two times 5%: 20,000 × 1.05 = 21,000, then 21,000 × 1.05 = 22,050."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "$2,000 is saved at a yearly rate of 5%, compounded every month. Which expression gives the dollars after 6 years?",
+          "answer": "2,000(1 + 0.05/12)⁷²",
+          "wrong": [
+            {
+              "option": "2,000(1 + 0.05)⁷²",
+              "text": "Each time, only a part of the yearly rate is paid: 0.05/12. Each time, it is 0.05/12 of the amount, and that happens 12 × 6 = 72 times."
+            },
+            {
+              "option": "2,000(1 + 0.05)⁶",
+              "text": "That is once a year. Here it is every month. Each time, it is 0.05/12 of the amount, and that happens 12 × 6 = 72 times."
+            },
+            {
+              "option": "2,000(1 + 0.05/12)⁶",
+              "text": "The interest is added 12 times in each of the 6 years, so 72 times. Each time, it is 0.05/12 of the amount, and that happens 12 × 6 = 72 times."
+            }
+          ],
+          "right": "2,000(1 + 0.05/12)⁷². Each time, it is 0.05/12 of the amount, and that happens 12 × 6 = 72 times."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Bank A pays 20% simple interest a year, and bank B 20% compound interest. You save $14,500 for 2 years. How many dollars more does bank B bring?",
+          "answer": "580",
+          "wrong": [
+            {
+              "option": "570",
+              "text": "That is 10 too little. Compound: $20,880. Simple: $20,300. The difference is $580."
+            },
+            {
+              "option": "560",
+              "text": "That is 20 too little. Compound: $20,880. Simple: $20,300. The difference is $580."
+            },
+            {
+              "option": "2,900",
+              "text": "That is the interest of one year. Compound: $20,880. Simple: $20,300. The difference is $580."
+            }
+          ],
+          "right": "580. Compound: $20,880. Simple: $20,300. The difference is $580."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A loan costs 4% interest every half year, and you pay nothing back during the year. By which percent has the debt grown after 1 year?",
+          "answer": "8.16%",
+          "wrong": [
+            {
+              "option": "8.9%",
+              "text": "Multiply the factors: 1.04 × 1.04. 1.04 × 1.04 = 1.0816, so it is 8.16% more."
+            },
+            {
+              "option": "16%",
+              "text": "Percents are not multiplied like that. Multiply the factors: 1.04 × 1.04. 1.04 × 1.04 = 1.0816, so it is 8.16% more."
+            },
+            {
+              "option": "12%",
+              "text": "The interest on the first 4% is much smaller. 1.04 × 1.04 = 1.0816, so it is 8.16% more."
+            }
+          ],
+          "right": "8.16%. 1.04 × 1.04 = 1.0816, so it is 8.16% more."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "id": "alg1-6.4.3",
+  "number": "6.4.3",
+  "name": "Write a recursive formula: geometric sequences",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "From one term to the next",
+      "text": "A recursive formula has two parts: the first term a₁, and a rule that makes each term from the one before it. In aₙ = r × aₙ₋₁, the term before is called aₙ₋₁, and r is the ratio. To find r, divide a term by the one before it. Without the first term, the rule fits many sequences, so you always need both parts. If a₁ is missing, go back: divide by the ratio for each step."
+    },
+    {
+      "heading": "Example",
+      "text": "7, 70, 700: the first term is 7, and each term is 10 times the one before it. The formula is **a₁ = 7, aₙ = 10 × aₙ₋₁**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A sequence starts with 12, 60, 300, 1,500, … What is the recursive formula?",
+          "answer": "a₁ = 12, aₙ = 5 × aₙ₋₁",
+          "wrong": [
+            {
+              "option": "a₁ = 12, aₙ = aₙ₋₁ + 48",
+              "text": "Only the first step adds 48. Each term is multiplied by the same number. The first term is 12, and each term is the one before it times 5."
+            },
+            {
+              "option": "a₁ = 60, aₙ = 5 × aₙ₋₁",
+              "text": "60 is the second term. a₁ is 12. The first term is 12, and each term is the one before it times 5."
+            },
+            {
+              "option": "a₁ = 12, aₙ = 1/5 × aₙ₋₁",
+              "text": "Divide a term by the one before it: 60 ÷ 12. The first term is 12, and each term is the one before it times 5."
+            }
+          ],
+          "right": "a₁ = 12, aₙ = 5 × aₙ₋₁. The first term is 12, and each term is the one before it times 5."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A sequence starts with 162, 108, 72, 48, … What is the recursive formula?",
+          "answer": "a₁ = 162, aₙ = 2/3 × aₙ₋₁",
+          "wrong": [
+            {
+              "option": "a₁ = 2/3, aₙ = 162 × aₙ₋₁",
+              "text": "The first term and the ratio are switched. The first term is 162, and each term is the one before it times 2/3."
+            },
+            {
+              "option": "a₁ = 162, aₙ = aₙ₋₁ − 54",
+              "text": "Only the first step adds −54. Each term is multiplied by the same number. The first term is 162, and each term is the one before it times 2/3."
+            },
+            {
+              "option": "a₁ = 162, aₙ = 3/2 × aₙ₋₁",
+              "text": "Divide a term by the one before it: 108 ÷ 162. The first term is 162, and each term is the one before it times 2/3."
+            }
+          ],
+          "right": "a₁ = 162, aₙ = 2/3 × aₙ₋₁. The first term is 162, and each term is the one before it times 2/3."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A shop sells 34 lamps in month 1, and in each later month 5 times as many as in the month before. Which recursive formula gives the number aₙ in month n?",
+          "answer": "a₁ = 34, aₙ = 5 × aₙ₋₁",
+          "wrong": [
+            {
+              "option": "a₁ = 34, aₙ = 1/5 × aₙ₋₁",
+              "text": "The number grows, so the ratio is greater than 1. It starts with 34, and each term is the one before it times 5."
+            },
+            {
+              "option": "a₁ = 34, aₙ = aₙ₋₁ + 5",
+              "text": "5 times as many means multiplying by 5, not adding 5. It starts with 34, and each term is the one before it times 5."
+            },
+            {
+              "option": "a₁ = 170, aₙ = 5 × aₙ₋₁",
+              "text": "170 is the second term. a₁ is 34. It starts with 34, and each term is the one before it times 5."
+            }
+          ],
+          "right": "a₁ = 34, aₙ = 5 × aₙ₋₁. It starts with 34, and each term is the one before it times 5."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which recursive formula gives this geometric sequence?",
+          "answer": "a₁ = 12, aₙ = 2 × aₙ₋₁",
+          "wrong": [
+            {
+              "option": "a₁ = 24, aₙ = 2 × aₙ₋₁",
+              "text": "24 is the term for n = 2, not for n = 1. The ratio is 48 ÷ 24 = 2. Going back to n = 1 gives 12."
+            },
+            {
+              "option": "a₁ = 12, aₙ = aₙ₋₁ + 12",
+              "text": "The differences are not equal. Each term is multiplied by the same number. The ratio is 48 ÷ 24 = 2. Going back to n = 1 gives 12."
+            },
+            {
+              "option": "a₁ = 48, aₙ = 2 × aₙ₋₁",
+              "text": "Go back to n = 1, not on. The ratio is 48 ÷ 24 = 2. Going back to n = 1 gives 12."
+            }
+          ],
+          "right": "a₁ = 12, aₙ = 2 × aₙ₋₁. The ratio is 48 ÷ 24 = 2. Going back to n = 1 gives 12.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "n",
+              "aₙ"
+            ],
+            "rows": [
+              [
+                "2",
+                "3",
+                "4",
+                "5"
+              ],
+              [
+                "24",
+                "48",
+                "96",
+                "192"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The 2nd term of a geometric sequence is 18, and the 5th term is 486. What is the recursive formula?",
+          "answer": "a₁ = 6, aₙ = 3 × aₙ₋₁",
+          "wrong": [
+            {
+              "option": "a₁ = 18, aₙ = 27 × aₙ₋₁",
+              "text": "27 is the factor for 3 steps, and 18 is the second term. 486 ÷ 18 = 27 = 3³, so the ratio is 3. The first term is 18 ÷ 3 = 6."
+            },
+            {
+              "option": "a₁ = 6, aₙ = −3 × aₙ₋₁",
+              "text": "Three equal factors have a positive product, so the ratio is positive. 486 ÷ 18 = 27 = 3³, so the ratio is 3. The first term is 18 ÷ 3 = 6."
+            },
+            {
+              "option": "a₁ = 18, aₙ = 3 × aₙ₋₁",
+              "text": "18 is the second term. Go back one step. 486 ÷ 18 = 27 = 3³, so the ratio is 3. The first term is 18 ÷ 3 = 6."
+            }
+          ],
+          "right": "a₁ = 6, aₙ = 3 × aₙ₋₁. 486 ÷ 18 = 27 = 3³, so the ratio is 3. The first term is 18 ÷ 3 = 6."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A sequence has a₁ = 2 and aₙ = k × aₙ₋₁. Its term a₄ is 16. What is k?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "−2",
+              "text": "The number is right, but its sign is wrong. 16 ÷ 2 = 8, and that is 2³, for 3 steps."
+            },
+            {
+              "option": "8",
+              "text": "That is the factor for 3 steps together. 16 ÷ 2 = 8, and that is 2³, for 3 steps."
+            },
+            {
+              "option": "3",
+              "text": "Test it: multiply 2 by k, 3 times. 16 ÷ 2 = 8, and that is 2³, for 3 steps."
+            }
+          ],
+          "right": "2. 16 ÷ 2 = 8, and that is 2³, for 3 steps."
+        }
+      ]
+    }
+  ]
+}

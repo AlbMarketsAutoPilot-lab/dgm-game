@@ -110,8 +110,7 @@ helper once, in Algebra 1's shared file, and look at it on a phone in the game's
   In `art-solid.ts` (Grade 8 Topic 8): `rsol` round solids to scale with their lengths: cylinder, its net, pipe, cone, cone in a cylinder,
   sphere, half sphere, balls in a tube, half sphere or cone on a cylinder, half sphere on a cone. In `g8/t08.ts` (add `export` for what you
   need) `pa` is an area or volume as an answer, a number times π written with π or with 3.14, and with its unit.
-- **Not there yet:** `quad4` has the same scale on both axes (`sc`): curves that
-  grow fast (exponential, quadratic) need a scale of its own for y, or small numbers.
+- `quad4` has the same scale on both axes (`sc`): curves that grow fast (exponential, quadratic) use `win` (Topic 6).
 - **A new kind only when a chapter needs it**: one kind
   with options, not several alike; the look of the others; numbers readable at 844x390 (grids at most 6 spaces high,
   `quad4` 5 across and 3 up); texts in a picture question at most two lines on a phone.
@@ -130,6 +129,12 @@ helper once, in Algebra 1's shared file, and look at it on a phone in the game's
 - `quad4` as an answer with dots or open circles: `sm: true` and 3 spaces to each side, or both kinds of circles look alike on a phone.
 - `nb` ties only texts of at most 26 letters together: tie the parts of a longer rule one by one.
 - Pictures as answers need a short question: two lines "A: ..." and "B: ..." above them make them tiny at 844x390. Write both in the sentence.
+- **Powers, curves and sequences (Topic 6):** a text writes `x^(2/3)` or `2^(x + 1)`, and the quiz raises it; roots go up to `⁹√`. Exports of
+  `t06.ts`: `Ef` (a × bˣ⁻ʰ + k, made by `ef`) with `eB` its rule, `eT` "f(x) = …", `eV` a value; `pE` a power as text, `rad` a root; `wB` a graph
+  beside a question, `wG` a graph as an answer; `Gs` a geometric sequence with `gX` its explicit and `gR` its recursive formula.
+  The kind `win` (`art-func.ts`) is a window with its own y scale (`sy`), one or two curves with letters and dots; `sm` for answers, `low` above
+  four wide answers. `check06.ts` has the readers. A slope or quotient in a wrong answer must be a whole number (`isI`), or it
+  shows as a fraction with 13 digits.
 - A picture that is an answer is small on a phone: give the kind a narrow, high form (`sm` in `art-stat.ts`) before the screenshots.
 
 ## Setting up Algebra 1 (once, with Topic 1)

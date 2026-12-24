@@ -14,7 +14,7 @@ import { type AMod, amod, type Plane, plane, type ILine, iline, type Nest, nest,
 import { type AFig, afig, type Solid6, solid6 } from "./art-area";
 import { type BPlot, bplot, type DPlot, dplot, type Hist, hist } from "./art-stat";
 import { type Calc, calc } from "./art-calc";
-import { type Arrows, arrows, type Sketch, sketch } from "./art-func";
+import { type Arrows, arrows, type Sketch, sketch, type Win, win } from "./art-func";
 import { type Angs, angs } from "./art-angle";
 import { type RSol, rsol } from "./art-solid";
 import { type Scat, scat, type TWay, tway } from "./art-biv";
@@ -149,7 +149,7 @@ export type CountPic =
   | BPlot
   | Spin
   | OTree
-  | Calc | Arrows | Sketch | Angs | Scat | TWay | RSol
+  | Calc | Arrows | Sketch | Win | Angs | Scat | TWay | RSol
   | OGrid
   | Circ
   | Parts
@@ -922,6 +922,7 @@ export function countPic(p: CountPic): string {
     case "calc": return calc(p);
     case "arrows": return arrows(p);
     case "sketch": return sketch(p);
+    case "win": return win(p);
     case "angs": return angs(p);
     case "rsol": return rsol(p);
     case "scat": return scat(p);

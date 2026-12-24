@@ -1,7 +1,8 @@
 // Math mode M9, Algebra 1: what several Topics share (one file per Topic, as in Grade 8). The helpers of Grades 7 and 8 are used
 // again from their own files. New here:
 //   W, eqW, wq  the value of a text with small and capital letters and absolute values (|x − 3|); `eqW` compares two texts with
-//               three values for every letter, so that no two expressions agree by chance; `wq` asks for such a text
+//               three values for every letter, so that no two expressions agree by chance; `wq` asks for such a text. Topic 6: also
+//               ∛, ⁴√ to ⁹√, negative exponents, and exponents that are texts, x^(2/3) and 2^(x + 1)
 //   Iq          an inequality from the equations of Grade 8 Topic 2 (terms and parentheses on both sides): its text, its steps
 //               (`iqW`, the sign turns where a negative number divides), its solutions and the slips
 //   Sol         a set of numbers on the number line: rays, a piece with two ends, points, nothing or everything; as text (`sT`), as
@@ -23,7 +24,7 @@ const C = (id: string, intro: GkChapter["intro"], quiz: GkChapter["quiz"]): GkCh
 export const makers = <K extends string>(quiz: Record<K, GkChapter["quiz"]>, intro: Record<K, IntroPart[]>) => makers6(quiz, intro, C);
 
 // ---- the value of a text with letters ----
-const TK = /\d+ \d+\/\d+|\d[\d,]*(?:\.\d+)?|[⁰¹²³⁴⁵⁶⁷⁸⁹]+|[A-Za-zπ√()|+−×÷/]/g, UPS = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+const TK = /\d+ \d+\/\d+|\d[\d,]*(?:\.\d+)?|[⁴⁵⁶⁷⁸⁹]√|⁻?[⁰¹²³⁴⁵⁶⁷⁸⁹]+|[A-Za-zπ√∛()|+−×÷/^]/g, UPS = "⁰¹²³⁴⁵⁶⁷⁸⁹";
 /** each letter has its own value, another one for k = 0, 1 and 2 */
 const letter = (c: string, k: number) => 1.31 + ((c.charCodeAt(0) * (7 + 4 * k)) % 53) * 0.0917 + k * 0.37;
 const known = new Map<string, number>();
@@ -35,18 +36,21 @@ export function W(e0: string, k = 0, x?: Record<string, number>): number {
     const t = l[i++]; if (t === undefined) { bad = true; return NaN; }
     if (t === "(") { const b = bars; bars = 0; const v = sum(); bars = b; if (l[i++] !== ")") bad = true; return v; }
     if (t === "|") { bars++; const v = sum(); bars--; if (l[i++] !== "|") bad = true; return Math.abs(v); }
-    if (t === "√") return Math.sqrt(base()); if (t === "π") return Math.PI; if (/^[A-Za-z]$/.test(t)) return x?.[t] ?? letter(t, k);
+    if (t === "√") return Math.sqrt(base()); if (t === "∛") return Math.cbrt(base()); if (t.endsWith("√")) return base() ** (1 / UPS.indexOf(t[0])); if (t === "π") return Math.PI; if (/^[A-Za-z]$/.test(t)) return x?.[t] ?? letter(t, k);
     const f = /^(\d+) (\d+)\/(\d+)$/.exec(t); if (f) return Number(f[1]) + Number(f[2]) / Number(f[3]); if (/^\d/.test(t)) return Number(t.replace(/,/g, "")); bad = true; return NaN;
   };
-  const pow = (): number => { let v = base(); if (l[i] && UPS.includes(l[i][0])) v **= Number([...l[i++]].map((c) => UPS.indexOf(c)).join("")); return v; };
+  const pow = (): number => {
+    let v = base(); const s = l[i]; if (s && !s.endsWith("√") && (UPS.includes(s[0]) || s[0] === "⁻")) { i++; v **= (s[0] === "⁻" ? -1 : 1) * Number([...s.replace("⁻", "")].map((c) => UPS.indexOf(c)).join("")); }
+    else if (s === "^") { i++; if (l[i] !== "(") bad = true; v **= base(); } return v;
+  };
   const near = (): number => { let v = pow(); while (i < l.length && !/^[+−×÷)]$/.test(l[i]) && !(l[i] === "|" && bars)) { if (l[i] === "/") { i++; v /= pow(); } else v *= pow(); } return v; };
   const prod = (): number => { let v = near(); while (l[i] === "×" || l[i] === "÷") { const o = l[i++], w = near(); v = o === "×" ? v * w : v / w; } return v; };
   const sum = (): number => { let v: number; if (l[i] === M) { i++; v = -prod(); } else v = prod(); while (l[i] === "+" || l[i] === M) { const o = l[i++], w = prod(); v = o === "+" ? v + w : v - w; } return v; };
   const v = l.length ? sum() : NaN, out = bad || i < l.length ? NaN : v; if (known.size > 20000) known.clear(); if (key) known.set(key, out); return out;
 }
 export const turn = (w: Rel) => TURN[w] as Rel, edge = (w: Rel) => EDGE[w] as Rel;
-/** the right side of "h = 2A/b" */
-const right = (t: string) => t.replace(/^[A-Za-z][ \u00a0]=[ \u00a0]/, "");
+/** the right side of "h = 2A/b", "f(x) = 3 × 2^(x)" and "aₙ = 5n" */
+const right = (t: string) => t.replace(/^[A-Za-z](?:\([a-z]\)|ₙ)?[ \u00a0]=[ \u00a0]/, "");
 export const eqW = (a: string, b: string) => a === b || [0, 1, 2].every((k) => { const x = W(right(a), k), y = W(right(b), k); return Math.abs(x - y) <= 1e-9 * Math.max(1, Math.abs(x)); });
 /** a text as the answer; mistakes with the value of the answer or of a mistake before them are left out */
 export const wq = (r: Rnd, l: Level, q: string, a: string, c: TCand[], why: string, x: Partial<Question> = {}, keep = 0): Question | undefined => {

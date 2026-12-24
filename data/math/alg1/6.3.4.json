@@ -1,0 +1,240 @@
+{
+  "id": "alg1-6.3.4",
+  "number": "6.3.4",
+  "name": "Describe linear and exponential growth and decay",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two questions: how and where to?",
+      "text": "First ask how the value changes. If the same number is added or taken away in each step, the change is linear. If it is the same percent, the same part or the same factor, the change is exponential. Then ask where it goes: larger values mean growth, and smaller values mean decay. In a table, test the differences and the quotients. In a graph, a straight line is linear. Look at the time, too: a change can take several years."
+    },
+    {
+      "heading": "Example",
+      "text": "1,000 falls to 900, 810 and 729: each value is 90% of the one before it. That is a decay by **10% in each step**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The rent of a flat goes up by 14% each year. Which words describe this?",
+          "answer": "Exponential growth",
+          "wrong": [
+            {
+              "option": "Linear growth",
+              "text": "The change is not the same number each time. It is the same factor. A percent or a part of the last value means the same factor each time."
+            },
+            {
+              "option": "Linear decay",
+              "text": "The values get larger, and the factor stays the same. A percent or a part of the last value means the same factor each time."
+            },
+            {
+              "option": "Exponential decay",
+              "text": "The values get larger. A percent or a part of the last value means the same factor each time."
+            }
+          ],
+          "right": "Exponential growth. A percent or a part of the last value means the same factor each time."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which words describe these values?",
+          "answer": "Exponential decay",
+          "wrong": [
+            {
+              "option": "Linear decay",
+              "text": "The change is not the same number each time. It is the same factor. Each value is the one before it divided by 2."
+            },
+            {
+              "option": "Exponential growth",
+              "text": "The values get smaller. Each value is the one before it divided by 2."
+            },
+            {
+              "option": "Linear growth",
+              "text": "The values get smaller, and the factor stays the same. Each value is the one before it divided by 2."
+            }
+          ],
+          "right": "Exponential decay. Each value is the one before it divided by 2.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "t",
+              "f(t)"
+            ],
+            "rows": [
+              [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              [
+                "8",
+                "4",
+                "2",
+                "1"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "f(t) = 810 + 11t. How does the value change?",
+          "answer": "It grows by 11 in each step",
+          "wrong": [
+            {
+              "option": "It grows by 810 in each step",
+              "text": "810 is the value at the start. The number in front of t is the change for each step."
+            },
+            {
+              "option": "It falls by 11 in each step",
+              "text": "11t is added. The number in front of t is the change for each step."
+            },
+            {
+              "option": "It grows by 11% in each step",
+              "text": "The same number is added or subtracted each time. That is no percent. The number in front of t is the change for each step."
+            }
+          ],
+          "right": "It grows by 11 in each step. The number in front of t is the change for each step."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What kind of change does the graph show?",
+          "answer": "Linear decay",
+          "wrong": [
+            {
+              "option": "Exponential decay",
+              "text": "The change is the same number each time, not the same factor. The graph is a straight line, and each step subtracts 100."
+            },
+            {
+              "option": "Exponential growth",
+              "text": "The values get smaller, and the difference stays the same. The graph is a straight line, and each step subtracts 100."
+            },
+            {
+              "option": "Linear growth",
+              "text": "The values get smaller. The graph is a straight line, and each step subtracts 100."
+            }
+          ],
+          "right": "Linear decay. The graph is a straight line, and each step subtracts 100.",
+          "pic": {
+            "kind": "win",
+            "low": true,
+            "x": [
+              0,
+              4
+            ],
+            "y": [
+              0,
+              400
+            ],
+            "sy": 50,
+            "crv": [
+              [
+                [
+                  0,
+                  400
+                ],
+                [
+                  4,
+                  0
+                ]
+              ]
+            ],
+            "pts": [
+              [
+                0,
+                400
+              ],
+              [
+                1,
+                300
+              ],
+              [
+                2,
+                200
+              ],
+              [
+                3,
+                100
+              ],
+              [
+                4,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which of these is exponential growth?",
+          "answer": "The number of fans of a band goes up by 13% each month",
+          "wrong": [
+            {
+              "option": "The rent of a flat goes up by $190 each month",
+              "text": "That is linear growth: the same number each time. The same percent each time means the same factor."
+            },
+            {
+              "option": "The number of bees in a hive shrinks by 13% each month",
+              "text": "That is exponential decay. The direction is wrong. The same percent each time means the same factor."
+            },
+            {
+              "option": "The price of a phone falls by $190 each month",
+              "text": "That is linear decay. The same percent each time means the same factor."
+            }
+          ],
+          "right": "The number of fans of a band goes up by 13% each month. The same percent each time means the same factor."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The table shows a value after t hours. Which sentence is true?",
+          "answer": "It is divided by 3 every 5 hours",
+          "wrong": [
+            {
+              "option": "It is multiplied by 3 every 5 hours",
+              "text": "The values get smaller. t grows by 5, and the value is divided by 3 each time."
+            },
+            {
+              "option": "It is divided by 5 every 3 hours",
+              "text": "The columns are 5 hours apart, and each value is divided by 3. t grows by 5, and the value is divided by 3 each time."
+            },
+            {
+              "option": "It falls by 900 every 5 hours",
+              "text": "Only the first change is 900. The others are different. t grows by 5, and the value is divided by 3 each time."
+            }
+          ],
+          "right": "It is divided by 3 every 5 hours. t grows by 5, and the value is divided by 3 each time.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "t",
+              "value"
+            ],
+            "rows": [
+              [
+                "0",
+                "5",
+                "10",
+                "15"
+              ],
+              [
+                "1,350",
+                "450",
+                "150",
+                "50"
+              ]
+            ],
+            "xy": true
+          }
+        }
+      ]
+    }
+  ]
+}
