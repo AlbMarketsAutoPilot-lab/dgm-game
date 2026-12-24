@@ -1,0 +1,704 @@
+{
+  "id": "alg1-5.3.1",
+  "number": "5.3.1",
+  "name": "Step functions",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Flat pieces and jumps",
+      "text": "A step function stays the same for a while and then jumps. floor(x) is the greatest integer that is not greater than x, and ceiling(x) is the least integer that is not less than x. For integers, both change nothing. Be careful with negative numbers: down means farther from 0. Each step has a closed end and an open one. Prices work like steps, too: if a started hour counts in full, round the time up. One price then belongs to many times."
+    },
+    {
+      "heading": "Example",
+      "text": "floor(−70.3) is **−71**, and ceiling(−70.3) is **−70**. If 100 floor(x) = 5,000, then x is from 50 up to 51, without 51 itself."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "floor(x) rounds x down to an integer, and ceiling(x) rounds it up. What is floor(−3.4)?",
+          "answer": "−4",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "The sign of the number stays. −3.4 lies between −4 and −3, and floor takes the lower one."
+            },
+            {
+              "option": "−5",
+              "text": "There is an integer closer to −3.4. −3.4 lies between −4 and −3, and floor takes the lower one."
+            },
+            {
+              "option": "−3",
+              "text": "−3 is greater than −3.4. floor goes down on the number line. −3.4 lies between −4 and −3, and floor takes the lower one."
+            }
+          ],
+          "right": "−4. −3.4 lies between −4 and −3, and floor takes the lower one."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A bike shop rents bikes for $12 for each hour, and a started hour counts as a full one. What do 3 hours 15 minutes cost?",
+          "answer": "$48",
+          "wrong": [
+            {
+              "option": "$39",
+              "text": "Nobody pays for a part of an hour: 15 minutes count as a full one. 3 hours 15 minutes count as 4 hours: 4 × $12 = $48."
+            },
+            {
+              "option": "$60",
+              "text": "Only 4 hours have started. 3 hours 15 minutes count as 4 hours: 4 × $12 = $48."
+            },
+            {
+              "option": "$36",
+              "text": "The 15 minutes start another hour, which is paid in full. 3 hours 15 minutes count as 4 hours: 4 × $12 = $48."
+            }
+          ],
+          "right": "$48. 3 hours 15 minutes count as 4 hours: 4 × $12 = $48."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "This is a step function f. What is f(2)?",
+          "answer": "0",
+          "wrong": [
+            {
+              "option": "−1",
+              "text": "Go straight up or down from x to the dot. At x = 2, the dot has the height 0. The open circle does not count."
+            },
+            {
+              "option": "−2",
+              "text": "That is 2 too little. At x = 2, the dot has the height 0. The open circle does not count."
+            },
+            {
+              "option": "2",
+              "text": "That is x. Read the height of the dot. At x = 2, the dot has the height 0. The open circle does not count."
+            }
+          ],
+          "right": "0. At x = 2, the dot has the height 0. The open circle does not count.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [
+              [
+                -2,
+                -2,
+                ""
+              ],
+              [
+                0,
+                -1,
+                ""
+              ],
+              [
+                2,
+                0,
+                ""
+              ],
+              [
+                4,
+                1,
+                ""
+              ]
+            ],
+            "crv": [
+              [
+                [
+                  -4,
+                  -2
+                ],
+                [
+                  -2,
+                  -2
+                ]
+              ],
+              [
+                [
+                  -2,
+                  -1
+                ],
+                [
+                  0,
+                  -1
+                ]
+              ],
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              [
+                [
+                  2,
+                  1
+                ],
+                [
+                  4,
+                  1
+                ]
+              ]
+            ],
+            "opn": [
+              [
+                -4,
+                -2
+              ],
+              [
+                -2,
+                -1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which graph shows f(x) = −floor(x) + 1?",
+          "answer": "Steps of the length 1 that go down, one from the closed circle at (0, 1) to the open circle at (1, 1)",
+          "wrong": [
+            {
+              "option": "Steps of the length 1 that go up, one from the closed circle at (0, 1) to the open circle at (1, 1)",
+              "text": "For larger x, the steps go down. For x = 0, the value is 1, and for x = 0.5 it is 1."
+            },
+            {
+              "option": "Steps of the length 1 that go down, one from the closed circle at (0, −1) to the open circle at (1, −1)",
+              "text": "For x = 0, the value is 1. For x = 0, the value is 1, and for x = 0.5 it is 1."
+            },
+            {
+              "option": "Steps of the length 1 that go down, one from the open circle at (0, 1) to the closed circle at (1, 1)",
+              "text": "For x = 1, the value is 0. Look at the circles there. For x = 0, the value is 1, and for x = 0.5 it is 1."
+            }
+          ],
+          "right": "Steps of the length 1 that go down, one from the closed circle at (0, 1) to the open circle at (1, 1). For x = 0, the value is 1, and for x = 0.5 it is 1.",
+          "optionPics": {
+            "Steps of the length 1 that go down, one from the closed circle at (0, 1) to the open circle at (1, 1)": {
+              "kind": "quad4",
+              "x": 3,
+              "y": 3,
+              "pts": [
+                [
+                  -2,
+                  3,
+                  ""
+                ],
+                [
+                  -1,
+                  2,
+                  ""
+                ],
+                [
+                  0,
+                  1,
+                  ""
+                ],
+                [
+                  1,
+                  0,
+                  ""
+                ],
+                [
+                  2,
+                  -1,
+                  ""
+                ]
+              ],
+              "crv": [
+                [
+                  [
+                    -2,
+                    3
+                  ],
+                  [
+                    -1,
+                    3
+                  ]
+                ],
+                [
+                  [
+                    -1,
+                    2
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                [
+                  [
+                    2,
+                    -1
+                  ],
+                  [
+                    3,
+                    -1
+                  ]
+                ]
+              ],
+              "opn": [
+                [
+                  -1,
+                  3
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ],
+                [
+                  3,
+                  -1
+                ]
+              ],
+              "sm": true
+            },
+            "Steps of the length 1 that go up, one from the closed circle at (0, 1) to the open circle at (1, 1)": {
+              "kind": "quad4",
+              "x": 3,
+              "y": 3,
+              "pts": [
+                [
+                  -3,
+                  -2,
+                  ""
+                ],
+                [
+                  -2,
+                  -1,
+                  ""
+                ],
+                [
+                  -1,
+                  0,
+                  ""
+                ],
+                [
+                  0,
+                  1,
+                  ""
+                ],
+                [
+                  1,
+                  2,
+                  ""
+                ],
+                [
+                  2,
+                  3,
+                  ""
+                ]
+              ],
+              "crv": [
+                [
+                  [
+                    -3,
+                    -2
+                  ],
+                  [
+                    -2,
+                    -2
+                  ]
+                ],
+                [
+                  [
+                    -2,
+                    -1
+                  ],
+                  [
+                    -1,
+                    -1
+                  ]
+                ],
+                [
+                  [
+                    -1,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                [
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    2
+                  ]
+                ],
+                [
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    3
+                  ]
+                ]
+              ],
+              "opn": [
+                [
+                  -2,
+                  -2
+                ],
+                [
+                  -1,
+                  -1
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "sm": true
+            },
+            "Steps of the length 1 that go down, one from the closed circle at (0, −1) to the open circle at (1, −1)": {
+              "kind": "quad4",
+              "x": 3,
+              "y": 3,
+              "pts": [
+                [
+                  -3,
+                  2,
+                  ""
+                ],
+                [
+                  -2,
+                  1,
+                  ""
+                ],
+                [
+                  -1,
+                  0,
+                  ""
+                ],
+                [
+                  0,
+                  -1,
+                  ""
+                ],
+                [
+                  1,
+                  -2,
+                  ""
+                ],
+                [
+                  2,
+                  -3,
+                  ""
+                ]
+              ],
+              "crv": [
+                [
+                  [
+                    -3,
+                    2
+                  ],
+                  [
+                    -2,
+                    2
+                  ]
+                ],
+                [
+                  [
+                    -2,
+                    1
+                  ],
+                  [
+                    -1,
+                    1
+                  ]
+                ],
+                [
+                  [
+                    -1,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  [
+                    0,
+                    -1
+                  ],
+                  [
+                    1,
+                    -1
+                  ]
+                ],
+                [
+                  [
+                    1,
+                    -2
+                  ],
+                  [
+                    2,
+                    -2
+                  ]
+                ],
+                [
+                  [
+                    2,
+                    -3
+                  ],
+                  [
+                    3,
+                    -3
+                  ]
+                ]
+              ],
+              "opn": [
+                [
+                  -2,
+                  2
+                ],
+                [
+                  -1,
+                  1
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  -1
+                ],
+                [
+                  2,
+                  -2
+                ],
+                [
+                  3,
+                  -3
+                ]
+              ],
+              "sm": true
+            },
+            "Steps of the length 1 that go down, one from the open circle at (0, 1) to the closed circle at (1, 1)": {
+              "kind": "quad4",
+              "x": 3,
+              "y": 3,
+              "pts": [
+                [
+                  -1,
+                  3,
+                  ""
+                ],
+                [
+                  0,
+                  2,
+                  ""
+                ],
+                [
+                  1,
+                  1,
+                  ""
+                ],
+                [
+                  2,
+                  0,
+                  ""
+                ],
+                [
+                  3,
+                  -1,
+                  ""
+                ]
+              ],
+              "crv": [
+                [
+                  [
+                    -2,
+                    3
+                  ],
+                  [
+                    -1,
+                    3
+                  ]
+                ],
+                [
+                  [
+                    -1,
+                    2
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                [
+                  [
+                    2,
+                    -1
+                  ],
+                  [
+                    3,
+                    -1
+                  ]
+                ]
+              ],
+              "opn": [
+                [
+                  -2,
+                  3
+                ],
+                [
+                  -1,
+                  2
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  -1
+                ]
+              ],
+              "sm": true
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A parking garage charges $18 for the first hour and $2 for each further started hour. You pay $26. For how many hours t did you park?",
+          "answer": "4 < t ≤ 5",
+          "wrong": [
+            {
+              "option": "0 < t ≤ 5",
+              "text": "Shorter times are cheaper: 4 hours cost $24. $26 − $18 = $8, and this pays for 4 more hours. So t is more than 4 and at most 5."
+            },
+            {
+              "option": "4 ≤ t < 5",
+              "text": "Exactly 4 hours cost only $24, and exactly 5 hours cost $26. $26 − $18 = $8, and this pays for 4 more hours. So t is more than 4 and at most 5."
+            },
+            {
+              "option": "3 < t ≤ 4",
+              "text": "$8 pays for 4 hours after the first one. $26 − $18 = $8, and this pays for 4 more hours. So t is more than 4 and at most 5."
+            }
+          ],
+          "right": "4 < t ≤ 5. $26 − $18 = $8, and this pays for 4 more hours. So t is more than 4 and at most 5."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "f(x) = −4 × floor(x) − 8. For which x is f(x) = 8?",
+          "answer": "−4 ≤ x < −3",
+          "wrong": [
+            {
+              "option": "x = −4",
+              "text": "−4 is one solution, but other numbers round to −4, too. First, floor(x) = −4. All numbers that round down to −4 are solutions."
+            },
+            {
+              "option": "−4 < x ≤ −3",
+              "text": "Test the ends: floor(−3) is −3. First, floor(x) = −4. All numbers that round down to −4 are solutions."
+            },
+            {
+              "option": "−5 < x ≤ −4",
+              "text": "Here floor(x) rounds down, so x is at least −4. First, floor(x) = −4. All numbers that round down to −4 are solutions."
+            }
+          ],
+          "right": "−4 ≤ x < −3. First, floor(x) = −4. All numbers that round down to −4 are solutions."
+        }
+      ]
+    }
+  ]
+}

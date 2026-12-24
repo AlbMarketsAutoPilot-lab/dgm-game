@@ -171,7 +171,8 @@ export function iline(p: ILine): string {
 // open circles (the point does not belong to the graph); a closed end of a piece of a graph is a point with the letter "".
 // Topic 4: `hp`, half planes (inequalities): the boundary line through `p`, dashed with `d`, shaded above (`s` 1; of a vertical
 // line: on its right) or below; the second one is yellow with a red line, and what both have in common is green.
-export type Quad4 = { kind: "quad4"; x: number; y: number; pts: [number, number, string][]; sc?: number; loop?: XY[]; note?: string; lns?: { p: XY[]; n?: string }[]; crv?: XY[][]; figs?: { p: XY[]; n?: string[]; c?: 1 }[]; mir?: [XY, XY]; opn?: XY[]; hp?: { p: [XY, XY]; s: 1 | -1; d?: 1 }[] };
+// Topic 5: `sm`, a picture that is an answer: thicker curves and larger dots and open circles, so that both kinds of ends can be told apart.
+export type Quad4 = { kind: "quad4"; x: number; y: number; pts: [number, number, string][]; sc?: number; loop?: XY[]; note?: string; lns?: { p: XY[]; n?: string }[]; crv?: XY[][]; figs?: { p: XY[]; n?: string[]; c?: 1 }[]; mir?: [XY, XY]; opn?: XY[]; hp?: { p: [XY, XY]; s: 1 | -1; d?: 1 }[]; sm?: true };
 export function quad4(p: Quad4): string {
   const cw = 29, ch = 25, W = p.x * 2 * cw + 44, H = p.y * 2 * ch + 40, ox = W / 2, oy = H / 2, X = (v: number) => ox + v * cw, Y = (v: number) => oy - v * ch, sc = p.sc ?? 1;
   let g = "", s = "";
@@ -213,13 +214,13 @@ export function quad4(p: Quad4): string {
     for (const [x, y] of l.p) dots += `<circle cx="${f1(X(x))}" cy="${f1(Y(y))}" r="5.4" fill="${c}" stroke="#ffffff" stroke-width="1.6"/>`;
     if (l.n) { const e = b[0] >= a[0] ? b : a, up = dy * dx >= 0; dots += t17(X(e[0]) + (Math.abs(e[1]) > p.y ? 13 : -10), Y(e[1]) + (Math.abs(e[1]) > p.y ? (up ? 18 : -6) : up ? -10 : 24), l.n, "middle", 21, c); }
   });
-  for (const c of p.crv ?? []) s += `<path d="M${c.map(([x, y]) => `${f1(X(x))} ${f1(Y(y))}`).join("L")}" fill="none" stroke="${C.deep}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+  for (const c of p.crv ?? []) s += `<path d="M${c.map(([x, y]) => `${f1(X(x))} ${f1(Y(y))}`).join("L")}" fill="none" stroke="${C.deep}" stroke-width="${p.sm ? 4.6 : 3}" stroke-linecap="round" stroke-linejoin="round"/>`;
   for (let i = -p.x; i <= p.x; i++) if (i && i % 2 === 0 && free(X(i), oy + 12)) s += t17(X(i), oy + 19, z17(i * sc), "middle", 19);
   for (let i = -p.y; i <= p.y; i++) if (i && i % 2 === 0 && free(ox - 11, Y(i))) s += t17(ox - 5, Y(i) + 6, z17(i * sc), "end", 19);
   s += t17(X(p.x) + 13, oy - 8, "x", "middle", 18) + t17(ox + 13, Y(p.y) - 1, "y", "middle", 18);
   let lab = "";
-  p.pts.forEach(([x, y, l], i) => { const word = l.length > 1, left = word && Math.abs(x) > 2 ? x > 0 : x < 0, below = Math.abs(y) === p.y ? y > 0 : y < 0; s += `<circle cx="${f1(X(x))}" cy="${f1(Y(y))}" r="5.4" fill="${C.deep}" stroke="#ffffff" stroke-width="1.6"/>`; lab += spot[i] ? t17(spot[i][0], spot[i][1] + 7, l, "middle", 21, C.deep) : t17(X(x) + (left ? -7 : 7), Y(y) + (below ? 18 : -6), l, left ? "end" : "start", 21, C.deep); });
-  for (const [x, y] of p.opn ?? []) s += `<circle cx="${f1(X(x))}" cy="${f1(Y(y))}" r="5" fill="#ffffff" stroke="${C.deep}" stroke-width="2.8"/>`;
+  p.pts.forEach(([x, y, l], i) => { const word = l.length > 1, left = word && Math.abs(x) > 2 ? x > 0 : x < 0, below = Math.abs(y) === p.y ? y > 0 : y < 0; s += `<circle cx="${f1(X(x))}" cy="${f1(Y(y))}" r="${p.sm ? 8 : 5.4}" fill="${C.deep}" stroke="#ffffff" stroke-width="1.6"/>`; lab += spot[i] ? t17(spot[i][0], spot[i][1] + 7, l, "middle", 21, C.deep) : t17(X(x) + (left ? -7 : 7), Y(y) + (below ? 18 : -6), l, left ? "end" : "start", 21, C.deep); });
+  for (const [x, y] of p.opn ?? []) s += `<circle cx="${f1(X(x))}" cy="${f1(Y(y))}" r="${p.sm ? 6.6 : 5}" fill="#ffffff" stroke="${C.deep}" stroke-width="${p.sm ? 3.4 : 2.8}"/>`;
   s += dots + tips;
   if (p.note) s += t17(ox, H + 14, p.note, "middle", 21);
   return card17(W, H + (p.note ? 24 : 0), `A coordinate plane with four quadrants${p.note ? `, ${p.note}` : ""}${(p.lns ?? []).map((l) => `, a line ${l.n ?? ""} through ${l.p.map(([x, y]) => `(${z17(x * sc)}, ${z17(y * sc)})`).join(" and ")}`).join("")}${p.crv ? `, a curve through ${p.crv.map((c) => c.filter(([x, y]) => x % 1 === 0 && y % 1 === 0).map(([x, y]) => `(${z17(x * sc)}, ${z17(y * sc)})`).join(", ")).join("; ")}` : ""}${p.loop ? `, a figure with corners ${p.loop.map(([x, y]) => `(${z17(x * sc)}, ${z17(y * sc)})`).join(", ")}` : ""}${(p.figs ?? []).map((q) => `, ${q.c ? "an orange" : "a blue"} figure with corners ${q.p.map(([x, y], i) => `${q.n?.[i] ?? ""}(${z17(x * sc)}, ${z17(y * sc)})`).join(", ")}`).join("")}${p.mir ? ", a dashed mirror line" : ""}${(p.hp ?? []).map((h) => `, a ${h.d ? "dashed" : "solid"} line through ${h.p.map(([x, y]) => `(${z17(x)}, ${z17(y)})`).join(" and ")}, shaded ${h.p[0][0] === h.p[1][0] ? (h.s > 0 ? "on its right" : "on its left") : h.s > 0 ? "above" : "below"}`).join("")}${p.pts.map(([x, y, l]) => `, ${l || "a point"} at (${z17(x * sc)}, ${z17(y * sc)})`).join("")}${(p.opn ?? []).map(([x, y]) => `, an open circle at (${z17(x * sc)}, ${z17(y * sc)})`).join("")}.`, s + lab);

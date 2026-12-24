@@ -1,0 +1,359 @@
+{
+  "id": "alg1-5.4.2",
+  "number": "5.4.2",
+  "name": "Graph an absolute value function",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Vertex first, then the arms",
+      "text": "To graph f(x) = a|x − h| + k, mark the vertex (h, k) first: this is the corner of the V. Then go one step to the right and change the height by a. Do the same to the left, and draw both arms. If a is a fraction such as 1/2, go two steps and change the height by 1. To write a rule from a graph, read the vertex, and divide the change of y by the steps. The V crosses the x-axis where f(x) = 0."
+    },
+    {
+      "heading": "Example",
+      "text": "Vertex (50, −60), and the graph goes through (60, 40): y changes by 100 in 10 steps, so a is 10. **f(x) = 10|x − 50| − 60**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which picture is the graph of f(x) = −|x + 2| + 3?",
+          "answer": "V that opens down, corner at (−2, 3), through (−1, 2)",
+          "wrong": [
+            {
+              "option": "V that opens down, corner at (3, −2), through (4, −3)",
+              "text": "The corner is (−2, 3): x + 2 is 0 there. The corner is (−2, 3), and the V opens down."
+            },
+            {
+              "option": "V that opens down, corner at (2, 3), through (3, 2)",
+              "text": "The corner is (−2, 3): x + 2 is 0 there. The corner is (−2, 3), and the V opens down."
+            },
+            {
+              "option": "V that opens down, corner at (−3, −2), through (−2, −3)",
+              "text": "The corner is (−2, 3): x + 2 is 0 there. The corner is (−2, 3), and the V opens down."
+            }
+          ],
+          "right": "V that opens down, corner at (−2, 3), through (−1, 2). The corner is (−2, 3), and the V opens down.",
+          "optionPics": {
+            "V that opens down, corner at (−2, 3), through (−1, 2)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "crv": [
+                [
+                  [
+                    -4.35,
+                    0.65
+                  ],
+                  [
+                    -2,
+                    3
+                  ],
+                  [
+                    4.35,
+                    -3.35
+                  ]
+                ]
+              ],
+              "sm": true
+            },
+            "V that opens down, corner at (3, −2), through (4, −3)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "crv": [
+                [
+                  [
+                    0.65,
+                    -4.35
+                  ],
+                  [
+                    3,
+                    -2
+                  ],
+                  [
+                    4.35,
+                    -3.35
+                  ]
+                ]
+              ],
+              "sm": true
+            },
+            "V that opens down, corner at (2, 3), through (3, 2)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "crv": [
+                [
+                  [
+                    -4.35,
+                    -3.35
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    4.35,
+                    0.65
+                  ]
+                ]
+              ],
+              "sm": true
+            },
+            "V that opens down, corner at (−3, −2), through (−2, −3)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "crv": [
+                [
+                  [
+                    -4.35,
+                    -3.35
+                  ],
+                  [
+                    -3,
+                    -2
+                  ],
+                  [
+                    -0.65,
+                    -4.35
+                  ]
+                ]
+              ],
+              "sm": true
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "You graph f(x) = −11|x + 22| + 38 and start with its vertex. Which point is it?",
+          "answer": "(−22, 38)",
+          "wrong": [
+            {
+              "option": "(−22, 27)",
+              "text": "At the vertex, the part between the bars is 0, so nothing is added to the last number. The part between the bars is 0 for x = −22, and then f(x) is 38."
+            },
+            {
+              "option": "(22, 38)",
+              "text": "Here x + 22 is 0 for x = −22. The part between the bars is 0 for x = −22, and then f(x) is 38."
+            },
+            {
+              "option": "(22, −38)",
+              "text": "Both signs are wrong: only the number between the bars changes its sign. The part between the bars is 0 for x = −22, and then f(x) is 38."
+            }
+          ],
+          "right": "(−22, 38). The part between the bars is 0 for x = −22, and then f(x) is 38."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which graph shows f(x) = −2|x + 2| + 1?",
+          "answer": "V that opens down, corner at (−2, 1), through (−1, −1)",
+          "wrong": [
+            {
+              "option": "V that opens up, corner at (−2, 1), through (−1, 3)",
+              "text": "The number in front of the bars is negative, so the V opens down. The corner is (−2, 1), and one step to the side the graph is 2 lower."
+            },
+            {
+              "option": "V that opens down, corner at (2, 1), through (3, −1)",
+              "text": "The corner is at x = −2, where x + 2 is 0. The corner is (−2, 1), and one step to the side the graph is 2 lower."
+            },
+            {
+              "option": "V that opens down, corner at (−2, 1), through (0, 0)",
+              "text": "From the corner, one step to the side changes f(x) by 2. The corner is (−2, 1), and one step to the side the graph is 2 lower."
+            }
+          ],
+          "right": "V that opens down, corner at (−2, 1), through (−1, −1). The corner is (−2, 1), and one step to the side the graph is 2 lower.",
+          "optionPics": {
+            "V that opens down, corner at (−2, 1), through (−1, −1)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "crv": [
+                [
+                  [
+                    -4.35,
+                    -3.7
+                  ],
+                  [
+                    -2,
+                    1
+                  ],
+                  [
+                    0.675,
+                    -4.35
+                  ]
+                ]
+              ],
+              "sm": true
+            },
+            "V that opens up, corner at (−2, 1), through (−1, 3)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "crv": [
+                [
+                  [
+                    -3.675,
+                    4.35
+                  ],
+                  [
+                    -2,
+                    1
+                  ],
+                  [
+                    -0.325,
+                    4.35
+                  ]
+                ]
+              ],
+              "sm": true
+            },
+            "V that opens down, corner at (2, 1), through (3, −1)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "crv": [
+                [
+                  [
+                    -0.675,
+                    -4.35
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    4.35,
+                    -3.7
+                  ]
+                ]
+              ],
+              "sm": true
+            },
+            "V that opens down, corner at (−2, 1), through (0, 0)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "crv": [
+                [
+                  [
+                    -4.35,
+                    -0.175
+                  ],
+                  [
+                    -2,
+                    1
+                  ],
+                  [
+                    4.35,
+                    -2.175
+                  ]
+                ]
+              ],
+              "sm": true
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which rule belongs to this graph?",
+          "answer": "|x − 1| − 2",
+          "wrong": [
+            {
+              "option": "|x + 2| + 1",
+              "text": "The x of the corner belongs between the bars, its y after them. The corner is (1, −2), and one step to the side the graph is 1 higher."
+            },
+            {
+              "option": "2|x − 1| − 2",
+              "text": "One step from the corner, the graph is 1 higher. The corner is (1, −2), and one step to the side the graph is 1 higher."
+            },
+            {
+              "option": "|x + 1| − 2",
+              "text": "The corner is at x = 1, so there the part between the bars must be 0. The corner is (1, −2), and one step to the side the graph is 1 higher."
+            }
+          ],
+          "right": "|x − 1| − 2. The corner is (1, −2), and one step to the side the graph is 1 higher.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "crv": [
+              [
+                [
+                  -4.35,
+                  3.35
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  5.35,
+                  2.35
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Where does the graph of f(x) = −8|x − 1| + 64 cross the x-axis?",
+          "answer": "x = −7 and x = 9",
+          "wrong": [
+            {
+              "option": "x = −9 and x = 7",
+              "text": "Watch the sign of the 1 between the bars. f(x) = 0 gives |x − 1| = 8. So x is 8 to the left or 8 to the right of 1."
+            },
+            {
+              "option": "x = −63 and x = 65",
+              "text": "Divide 64 by 8 first. f(x) = 0 gives |x − 1| = 8. So x is 8 to the left or 8 to the right of 1."
+            },
+            {
+              "option": "x = −8 and x = 8",
+              "text": "Those are the values of x − 1. Now solve for x. f(x) = 0 gives |x − 1| = 8. So x is 8 to the left or 8 to the right of 1."
+            }
+          ],
+          "right": "x = −7 and x = 9. f(x) = 0 gives |x − 1| = 8. So x is 8 to the left or 8 to the right of 1."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The vertex of a V is (−11, 2), and the graph goes through (−18, −19). Which function is it?",
+          "answer": "f(x) = −3|x + 11| + 2",
+          "wrong": [
+            {
+              "option": "f(x) = −3|x − 2| − 11",
+              "text": "The x of the corner belongs between the bars, its y after them. From x = −11 to x = −18, there are 7 steps, and y changes by −21. −21 ÷ 7 = −3."
+            },
+            {
+              "option": "f(x) = −21|x + 11| + 2",
+              "text": "The change −21 belongs to 7 steps, so divide it by 7. From x = −11 to x = −18, there are 7 steps, and y changes by −21. −21 ÷ 7 = −3."
+            },
+            {
+              "option": "f(x) = −1/3 |x + 11| + 2",
+              "text": "Test x = −18: the value must be −19. Divide the change of y by the change of x. From x = −11 to x = −18, there are 7 steps, and y changes by −21. −21 ÷ 7 = −3."
+            }
+          ],
+          "right": "f(x) = −3|x + 11| + 2. From x = −11 to x = −18, there are 7 steps, and y changes by −21. −21 ÷ 7 = −3."
+        }
+      ]
+    }
+  ]
+}

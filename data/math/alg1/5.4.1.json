@@ -1,0 +1,171 @@
+{
+  "id": "alg1-5.4.1",
+  "number": "5.4.1",
+  "name": "Transformations of absolute value functions: translations, reflections, and dilations",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Move, reflect, stretch",
+      "text": "In g(x) = a|x − h| + k, each number changes the V of |x|. h moves it left or right: x − 3 means 3 to the right, and x + 3 means 3 to the left. k moves it up or down. a multiplies every height: more than 1 stretches the V, between 0 and 1 shrinks it, and a minus sign reflects it over the x-axis. Do the same with any f: in g(x) = a f(x − h) + k, first multiply the height by a, and then add k."
+    },
+    {
+      "heading": "Example",
+      "text": "(10, 20) is on the graph of f. For g(x) = 5f(x − 100) + 7, x becomes 110, and the height becomes 5 × 20 + 7. The new point is **(110, 107)**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The graph of f(x) = |x| becomes the graph of g(x) = |x − 2| + 15. Which move is it?",
+          "answer": "2 right and 15 up",
+          "wrong": [
+            {
+              "option": "2 left and 15 down",
+              "text": "Both directions are wrong. |x − 2| is 0 for x = 2, so the V moves to the right. The corner moves from (0, 0) to (2, 15)."
+            },
+            {
+              "option": "15 right and 2 up",
+              "text": "The number between the bars moves the V left or right, the one after them up or down. The corner moves from (0, 0) to (2, 15)."
+            },
+            {
+              "option": "2 left and 15 up",
+              "text": "|x − 2| is 0 for x = 2, so the V moves to the right. The corner moves from (0, 0) to (2, 15)."
+            }
+          ],
+          "right": "2 right and 15 up. The corner moves from (0, 0) to (2, 15)."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Move the graph of f(x) = |x| 17 units left and 18 units up. What is the rule of g?",
+          "answer": "g(x) = |x + 17| + 18",
+          "wrong": [
+            {
+              "option": "g(x) = |x + 18| − 17",
+              "text": "Left and right belong between the bars, up and down after them. The new corner is (−17, 18)."
+            },
+            {
+              "option": "g(x) = |x − 18| − 17",
+              "text": "Left and right belong between the bars, up and down after them. The new corner is (−17, 18)."
+            },
+            {
+              "option": "g(x) = |x − 17| + 18",
+              "text": "The new corner is at x = −17, and there the part between the bars must be 0. The new corner is (−17, 18)."
+            }
+          ],
+          "right": "g(x) = |x + 17| + 18. The new corner is (−17, 18)."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "f(x) = |x|: its graph is reflected over the x-axis, stretched vertically by the factor 6 and then moved 13 units up. Which function g is it?",
+          "answer": "g(x) = −6|x| + 13",
+          "wrong": [
+            {
+              "option": "g(x) = −6|x + 13|",
+              "text": "Up and down belong after the bars, not between them. −6 stands in front of the bars, and the 13 after them moves the graph up."
+            },
+            {
+              "option": "g(x) = −1/6 |x| + 13",
+              "text": "Each y-value is multiplied by 6. −6 stands in front of the bars, and the 13 after them moves the graph up."
+            },
+            {
+              "option": "g(x) = 6|x| + 13",
+              "text": "A reflection over the x-axis needs a minus sign in front of the bars. −6 stands in front of the bars, and the 13 after them moves the graph up."
+            }
+          ],
+          "right": "g(x) = −6|x| + 13. −6 stands in front of the bars, and the 13 after them moves the graph up."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "This is f, and g(x) = f(x − 5) − 3. Where is the corner of g?",
+          "answer": "(4, −1)",
+          "wrong": [
+            {
+              "option": "(4, 5)",
+              "text": "−3 moves the graph down. The corner of f is (−1, 2). Then it moves 5 right and 3 down."
+            },
+            {
+              "option": "(5, −3)",
+              "text": "The corner of f is (−1, 2), not (0, 0). The corner of f is (−1, 2). Then it moves 5 right and 3 down."
+            },
+            {
+              "option": "(−6, −1)",
+              "text": "Here f(x − 5) moves the graph 5 units to the right. The corner of f is (−1, 2). Then it moves 5 right and 3 down."
+            }
+          ],
+          "right": "(4, −1). The corner of f is (−1, 2). Then it moves 5 right and 3 down.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "crv": [
+              [
+                [
+                  -5.35,
+                  -2.35
+                ],
+                [
+                  -1,
+                  2
+                ],
+                [
+                  4.35,
+                  -3.35
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The graph of f(x) = 5|x − 5| − 4 moves 8 units right and 6 units down. What is the rule of g?",
+          "answer": "g(x) = 5|x − 13| − 10",
+          "wrong": [
+            {
+              "option": "g(x) = 5|x + 3| − 10",
+              "text": "The corner moves to the right, from x = 5 to x = 13. The corner moves from (5, −4) to (13, −10), and 5 stays."
+            },
+            {
+              "option": "g(x) = −|x − 13| − 4",
+              "text": "A move does not change the 5 in front of the bars. The corner moves from (5, −4) to (13, −10), and 5 stays."
+            },
+            {
+              "option": "g(x) = 5|x − 13| + 2",
+              "text": "The corner moves down, from y = −4 to y = −10. The corner moves from (5, −4) to (13, −10), and 5 stays."
+            }
+          ],
+          "right": "g(x) = 5|x − 13| − 10. The corner moves from (5, −4) to (13, −10), and 5 stays."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The graph of f goes through (−8, −7). Through which point does the graph of g(x) = −4f(x + 3) + 10 go?",
+          "answer": "(−11, 38)",
+          "wrong": [
+            {
+              "option": "(−11, 3)",
+              "text": "Multiply −7 by −4, too. For x = −11, x + 3 is −8. The value is −4 × (−7) + 10 = 38."
+            },
+            {
+              "option": "(−11, −12)",
+              "text": "First multiply by −4, and then add 10. For x = −11, x + 3 is −8. The value is −4 × (−7) + 10 = 38."
+            },
+            {
+              "option": "(29, 38)",
+              "text": "−4 multiplies the value f(x), not x. For x = −11, x + 3 is −8. The value is −4 × (−7) + 10 = 38."
+            }
+          ],
+          "right": "(−11, 38). For x = −11, x + 3 is −8. The value is −4 × (−7) + 10 = 38."
+        }
+      ]
+    }
+  ]
+}

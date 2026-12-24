@@ -110,8 +110,7 @@ helper once, in Algebra 1's shared file, and look at it on a phone in the game's
   In `art-solid.ts` (Grade 8 Topic 8): `rsol` round solids to scale with their lengths: cylinder, its net, pipe, cone, cone in a cylinder,
   sphere, half sphere, balls in a tube, half sphere or cone on a cylinder, half sphere on a cone. In `g8/t08.ts` (add `export` for what you
   need) `pa` is an area or volume as an answer, a number times π written with π or with 3.14, and with its unit.
-- **Not there yet:** a union or a piece of a number line with two ends, open and
-  closed ends of pieces of a graph. Extend `quad4` and `ray` with an option when a chapter needs one. `quad4` has the same scale on both axes (`sc`): curves that
+- **Not there yet:** `quad4` has the same scale on both axes (`sc`): curves that
   grow fast (exponential, quadratic) need a scale of its own for y, or small numbers.
 - **A new kind only when a chapter needs it**: one kind
   with options, not several alike; the look of the others; numbers readable at 844x390 (grids at most 6 spaces high,
@@ -125,6 +124,11 @@ helper once, in Algebra 1's shared file, and look at it on a phone in the game's
 - Inequalities in x and y (Topic 4, `alg1/t04.ts`): `H` is ax + by < c (`hS` standard form, `hO` from slope and intercept, `hQ` one as the
   answer, `hB` a slip of it), `hPic` its graph, `cr2` two that cross at a grid point; half planes are `hp: [{ p, s: 1 | -1, d?: 1 }]` of `quad4`.
   `test/alg1/check04.ts`: `ineq` (any form), `planes` (from a picture), `solveN` (a system with 2 or 3 letters).
+- |x| functions and functions in pieces (Topic 5, `alg1/t05.ts`): `Av` is a|x − h| + k (`aT` its text, `aQ` one as the answer, `vC` and `vG` its graph, `wA`
+  the worked steps), `Pc` one piece with its ends (`mkP` makes a list, `rules` its lines, `pG` the graph with closed and open circles).
+  `test/alg1/check05.ts`: `vee` (a rule with bars), `pw` (rules with conditions), `at` and `shows` (a graph read point by point, compared with a rule).
+- `quad4` as an answer with dots or open circles: `sm: true` and 3 spaces to each side, or both kinds of circles look alike on a phone.
+- `nb` ties only texts of at most 26 letters together: tie the parts of a longer rule one by one.
 - Pictures as answers need a short question: two lines "A: ..." and "B: ..." above them make them tiny at 844x390. Write both in the sentence.
 - A picture that is an answer is small on a phone: give the kind a narrow, high form (`sm` in `art-stat.ts`) before the screenshots.
 

@@ -2035,6 +2035,14 @@
   **Metric and US:** 4.1.3, 4.2.2, 4.3.2, 4.3.3 and 4.4.2. **Tests:** `test/alg1/check04.ts` solves every system again with determinants, reads an
   inequality in any form as a side of a line, reads the shading from the pictures, and tries every option out. **Pictures:** `quad4` can show
   half planes (`hp`): the first is blue, the second yellow, and what both have in common is green. Seen at 390x844, 360x640 and 844x390.
+- **Algebra 1 Topic 5 "Piecewise Functions" (M9, 24 Dec 2026), 10 chapters, 5.1.1 to 5.4.2** (owner's list, 9 chapters; Lesson 5-3 "Step Functions" has none
+  there, so 5.3.1 "Step functions" is our own), in `src/math/alg1/t05.ts`, 60 makers. **Standards:** F-IF.A.2, B.4, B.5, B.6, C.7b, F-BF.B.3. **Past Grade 8:** the V of
+  a|x − h| + k as graph, table and rule, its domain and range, also with ends and after a change of f; average rates over several pieces of a
+  graph; functions with two or three rules, their circles, k without a jump, |x| without bars, f(f(x)), f(x) = a number; floor and ceiling,
+  prices for each started hour; moves, reflections and stretches of the V and of a point. **Metric and US:** 5.1.5. **Tests:**
+  `test/alg1/check05.ts` reads rules with bars, conditions, floor and ceiling as functions, and compares every graph with its rule on each half
+  step of the grid, with dots and open circles; it was tried out with wrong answers in the place of the right ones and found them all.
+  **Pictures:** `quad4` has `sm` for answers: thicker curves, larger dots and open circles. Seen at 390x844, 360x640 and 844x390.
 - **Next:** Algebra 1, Topic by Topic from the owner's lists: session card `docs/prompts/MathMode_M9_ALG1.md` (24 Dec 2026).
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

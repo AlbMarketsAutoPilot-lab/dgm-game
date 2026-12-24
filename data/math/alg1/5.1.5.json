@@ -1,0 +1,677 @@
+{
+  "id": "alg1-5.1.5",
+  "number": "5.1.5",
+  "name": "Find rate of change from a line graph",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Change per step",
+      "text": "The rate of change tells how much a value changes in one hour, one week or one step of x. Subtract the first value from the last one, and divide by the time between them. If the graph goes up, the rate is positive. If it goes down, it is negative. The steepest piece has the fastest change, even if a longer piece changes more in all. For an average rate over several pieces, only the start and the end count."
+    },
+    {
+      "heading": "Example",
+      "text": "A value goes from 900 at hour 10 to 300 at hour 30: the change is −600 in 20 hours. The average rate is **−30 per hour**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Money saved: change per week from week 2 to 5?",
+          "answer": "−100",
+          "wrong": [
+            {
+              "option": "100",
+              "text": "The line goes down, so the rate is negative. The value goes from 500 to 200, and the time from 2 to 5: −300 ÷ 3 = −100."
+            },
+            {
+              "option": "40",
+              "text": "Use both points: subtract the value and the time at the start. The value goes from 500 to 200, and the time from 2 to 5: −300 ÷ 3 = −100."
+            },
+            {
+              "option": "−60",
+              "text": "The time starts at 2, so it is 3, not 5. The value goes from 500 to 200, and the time from 2 to 5: −300 ÷ 3 = −100."
+            }
+          ],
+          "right": "−100. The value goes from 500 to 200, and the time from 2 to 5: −300 ÷ 3 = −100.",
+          "pic": {
+            "kind": "plane",
+            "x": 8,
+            "y": 6,
+            "sy": 100,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    300
+                  ],
+                  [
+                    2,
+                    500
+                  ],
+                  [
+                    5,
+                    200
+                  ],
+                  [
+                    6,
+                    400
+                  ],
+                  [
+                    8,
+                    600
+                  ]
+                ]
+              }
+            ],
+            "xl": "weeks",
+            "yl": "dollars"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A hiker's height: when does the graph fall the fastest?",
+          "answer": "From hour 0 to 1",
+          "wrong": [
+            {
+              "option": "From hour 7 to 8",
+              "text": "The graph rises there. The rate is −50 per hour there."
+            },
+            {
+              "option": "From hour 1 to 2",
+              "text": "The graph rises there. The rate is −50 per hour there."
+            },
+            {
+              "option": "From hour 2 to 7",
+              "text": "The change is larger there, but it takes more time: −40 per hour. The rate is −50 per hour there."
+            }
+          ],
+          "right": "From hour 0 to 1. The rate is −50 per hour there.",
+          "pic": {
+            "kind": "plane",
+            "x": 8,
+            "y": 6,
+            "sy": 50,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    200
+                  ],
+                  [
+                    1,
+                    150
+                  ],
+                  [
+                    2,
+                    250
+                  ],
+                  [
+                    7,
+                    50
+                  ],
+                  [
+                    8,
+                    200
+                  ]
+                ]
+              }
+            ],
+            "xl": "hours",
+            "yl": "meters"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A hiker's height: average change per hour from hour 0 to 8?",
+          "answer": "25",
+          "wrong": [
+            {
+              "option": "−25",
+              "text": "Subtract the start from the end: 200. Only the start and the end count. The value goes from 100 to 300, and the time from 0 to 8: 200 ÷ 8 = 25."
+            },
+            {
+              "option": "−50",
+              "text": "That is the rate of the first part only. Only the start and the end count. The value goes from 100 to 300, and the time from 0 to 8: 200 ÷ 8 = 25."
+            },
+            {
+              "option": "24",
+              "text": "That is 1 too little. Only the start and the end count. The value goes from 100 to 300, and the time from 0 to 8: 200 ÷ 8 = 25."
+            }
+          ],
+          "right": "25. Only the start and the end count. The value goes from 100 to 300, and the time from 0 to 8: 200 ÷ 8 = 25.",
+          "pic": {
+            "kind": "plane",
+            "x": 8,
+            "y": 6,
+            "sy": 50,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    100
+                  ],
+                  [
+                    1,
+                    50
+                  ],
+                  [
+                    6,
+                    0
+                  ],
+                  [
+                    7,
+                    100
+                  ],
+                  [
+                    8,
+                    300
+                  ]
+                ]
+              }
+            ],
+            "xl": "hours",
+            "yl": "meters"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the average rate of change from x = −3 to x = 5?",
+          "answer": "1/4",
+          "wrong": [
+            {
+              "option": "−1/4",
+              "text": "Here f(x) goes up from −3 to −1, so the rate is positive. f(−3) = −3 and f(5) = −1. The change of y is 2, and the change of x is 8."
+            },
+            {
+              "option": "−1",
+              "text": "That is the slope of the right arm only. f(−3) = −3 and f(5) = −1. The change of y is 2, and the change of x is 8."
+            },
+            {
+              "option": "0",
+              "text": "That is 1/4 too little. f(−3) = −3 and f(5) = −1. The change of y is 2, and the change of x is 8."
+            }
+          ],
+          "right": "1/4. f(−3) = −3 and f(5) = −1. The change of y is 2, and the change of x is 8.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "crv": [
+              [
+                [
+                  -3.35,
+                  -3.35
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  5.35,
+                  -1.35
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A trip from home: when is there no change on the whole?",
+          "answer": "From hour 1 to 8",
+          "wrong": [
+            {
+              "option": "From hour 0 to 1",
+              "text": "The value goes from 180 to 30 there. At both times, the value is 30. What it gains in between, it loses again."
+            },
+            {
+              "option": "From hour 2 to 8",
+              "text": "The value goes from 90 to 30 there. At both times, the value is 30. What it gains in between, it loses again."
+            },
+            {
+              "option": "From hour 1 to 3",
+              "text": "The value goes from 30 to 0 there. At both times, the value is 30. What it gains in between, it loses again."
+            }
+          ],
+          "right": "From hour 1 to 8. At both times, the value is 30. What it gains in between, it loses again.",
+          "pic": {
+            "kind": "plane",
+            "x": 8,
+            "y": 6,
+            "sy": 30,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    180
+                  ],
+                  [
+                    1,
+                    30
+                  ],
+                  [
+                    2,
+                    90
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    8,
+                    30
+                  ]
+                ]
+              }
+            ],
+            "xl": "hours",
+            "yl": "kilometers"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The last line goes on. Find the value at minute 13.",
+          "answer": "105",
+          "wrong": [
+            {
+              "option": "−105",
+              "text": "The number is right, but its sign is wrong. The last rate is 15 per minute: 30 + 5 × 15 = 105."
+            },
+            {
+              "option": "45",
+              "text": "That is the value one minute later, not 5. The last rate is 15 per minute: 30 + 5 × 15 = 105."
+            },
+            {
+              "option": "60",
+              "text": "The change 30 belongs to 2 minutes. Find the rate for one minute first. The last rate is 15 per minute: 30 + 5 × 15 = 105."
+            }
+          ],
+          "right": "105. The last rate is 15 per minute: 30 + 5 × 15 = 105.",
+          "pic": {
+            "kind": "plane",
+            "x": 8,
+            "y": 6,
+            "sy": 10,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    30
+                  ],
+                  [
+                    2,
+                    60
+                  ],
+                  [
+                    3,
+                    30
+                  ],
+                  [
+                    6,
+                    0
+                  ],
+                  [
+                    8,
+                    30
+                  ]
+                ]
+              }
+            ],
+            "xl": "minutes",
+            "yl": "fans"
+          }
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Change per step",
+        "text": "The rate of change tells how much a value changes in one hour, one week or one step of x. Subtract the first value from the last one, and divide by the time between them. If the graph goes up, the rate is positive. If it goes down, it is negative. The steepest piece has the fastest change, even if a longer piece changes more in all. For an average rate over several pieces, only the start and the end count."
+      },
+      {
+        "heading": "Example",
+        "text": "A value goes from 900 at hour 10 to 300 at hour 30: the change is −600 in 20 hours. The average rate is **−30 per hour**."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Money saved: rate of change from week 5 to 8?",
+            "answer": "−10",
+            "wrong": [
+              {
+                "option": "10",
+                "text": "The line goes down, so the rate is negative. The value goes from 50 to 20, and the time from 5 to 8: −30 ÷ 3 = −10."
+              },
+              {
+                "option": "−9",
+                "text": "That is 1 too much. The value goes from 50 to 20, and the time from 5 to 8: −30 ÷ 3 = −10."
+              },
+              {
+                "option": "−30",
+                "text": "That is the whole change. Divide by the time, 3. The value goes from 50 to 20, and the time from 5 to 8: −30 ÷ 3 = −10."
+              }
+            ],
+            "right": "−10. The value goes from 50 to 20, and the time from 5 to 8: −30 ÷ 3 = −10.",
+            "pic": {
+              "kind": "plane",
+              "x": 8,
+              "y": 6,
+              "sy": 10,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      20
+                    ],
+                    [
+                      2,
+                      30
+                    ],
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      5,
+                      50
+                    ],
+                    [
+                      8,
+                      20
+                    ]
+                  ]
+                }
+              ],
+              "xl": "weeks",
+              "yl": "dollars"
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Money saved: when does the graph rise the fastest?",
+            "answer": "From week 6 to 7",
+            "wrong": [
+              {
+                "option": "From week 5 to 6",
+                "text": "The graph falls there. The rate is 10 per week there."
+              },
+              {
+                "option": "From week 0 to 5",
+                "text": "The change is larger there, but it takes more time: 4 per week. The rate is 10 per week there."
+              },
+              {
+                "option": "From week 7 to 8",
+                "text": "The graph falls there. The rate is 10 per week there."
+              }
+            ],
+            "right": "From week 6 to 7. The rate is 10 per week there.",
+            "pic": {
+              "kind": "plane",
+              "x": 8,
+              "y": 6,
+              "sy": 10,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      40
+                    ],
+                    [
+                      5,
+                      60
+                    ],
+                    [
+                      6,
+                      30
+                    ],
+                    [
+                      7,
+                      40
+                    ],
+                    [
+                      8,
+                      0
+                    ]
+                  ]
+                }
+              ],
+              "xl": "weeks",
+              "yl": "dollars"
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Water in a tank: average change per hour from hour 0 to 5?",
+            "answer": "2",
+            "wrong": [
+              {
+                "option": "−2",
+                "text": "Subtract the start from the end: 10. Only the start and the end count. The value goes from 20 to 30, and the time from 0 to 5: 10 ÷ 5 = 2."
+              },
+              {
+                "option": "−10",
+                "text": "The parts take different times, so their rates have no simple average. Only the start and the end count. The value goes from 20 to 30, and the time from 0 to 5: 10 ÷ 5 = 2."
+              },
+              {
+                "option": "−30",
+                "text": "That is the rate of the last part only. Only the start and the end count. The value goes from 20 to 30, and the time from 0 to 5: 10 ÷ 5 = 2."
+              }
+            ],
+            "right": "2. Only the start and the end count. The value goes from 20 to 30, and the time from 0 to 5: 10 ÷ 5 = 2.",
+            "pic": {
+              "kind": "plane",
+              "x": 8,
+              "y": 6,
+              "sy": 10,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      20
+                    ],
+                    [
+                      4,
+                      60
+                    ],
+                    [
+                      5,
+                      30
+                    ],
+                    [
+                      6,
+                      60
+                    ],
+                    [
+                      8,
+                      20
+                    ]
+                  ]
+                }
+              ],
+              "xl": "hours",
+              "yl": "gallons"
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Find the average rate of change from x = −5 to x = 1.",
+            "answer": "1/3",
+            "wrong": [
+              {
+                "option": "−1/3",
+                "text": "Here f(x) goes up from −1 to 1, so the rate is positive. f(−5) = −1 and f(1) = 1. The change of y is 2, and the change of x is 6."
+              },
+              {
+                "option": "−1",
+                "text": "That is the slope of the right arm only. f(−5) = −1 and f(1) = 1. The change of y is 2, and the change of x is 6."
+              },
+              {
+                "option": "0",
+                "text": "That is 1/3 too little. f(−5) = −1 and f(1) = 1. The change of y is 2, and the change of x is 6."
+              }
+            ],
+            "right": "1/3. f(−5) = −1 and f(1) = 1. The change of y is 2, and the change of x is 6.",
+            "pic": {
+              "kind": "quad4",
+              "x": 5,
+              "y": 3,
+              "pts": [],
+              "crv": [
+                [
+                  [
+                    -5.35,
+                    -1.35
+                  ],
+                  [
+                    -1,
+                    3
+                  ],
+                  [
+                    5.35,
+                    -3.35
+                  ]
+                ]
+              ]
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A hiker's height: when is the average rate of change 0?",
+            "answer": "From hour 0 to 8",
+            "wrong": [
+              {
+                "option": "From hour 0 to 5",
+                "text": "The value goes from 450 to 300 there. At both times, the value is 450. What it gains in between, it loses again."
+              },
+              {
+                "option": "From hour 0 to 2",
+                "text": "The value goes from 450 to 150 there. At both times, the value is 450. What it gains in between, it loses again."
+              },
+              {
+                "option": "From hour 2 to 8",
+                "text": "The value goes from 150 to 450 there. At both times, the value is 450. What it gains in between, it loses again."
+              }
+            ],
+            "right": "From hour 0 to 8. At both times, the value is 450. What it gains in between, it loses again.",
+            "pic": {
+              "kind": "plane",
+              "x": 8,
+              "y": 6,
+              "sy": 150,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      450
+                    ],
+                    [
+                      2,
+                      150
+                    ],
+                    [
+                      3,
+                      750
+                    ],
+                    [
+                      5,
+                      300
+                    ],
+                    [
+                      8,
+                      450
+                    ]
+                  ]
+                }
+              ],
+              "xl": "hours",
+              "yl": "feet"
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The last rate goes on. What is the value at minute 11?",
+            "answer": "5,500",
+            "wrong": [
+              {
+                "option": "−5,500",
+                "text": "The number is right, but its sign is wrong. The last rate is 1,000 per minute: 2,500 + 3 × 1,000 = 5,500."
+              },
+              {
+                "option": "5,501",
+                "text": "That is 1 too much. The last rate is 1,000 per minute: 2,500 + 3 × 1,000 = 5,500."
+              },
+              {
+                "option": "−500",
+                "text": "The last line goes up. The last rate is 1,000 per minute: 2,500 + 3 × 1,000 = 5,500."
+              }
+            ],
+            "right": "5,500. The last rate is 1,000 per minute: 2,500 + 3 × 1,000 = 5,500.",
+            "pic": {
+              "kind": "plane",
+              "x": 8,
+              "y": 6,
+              "sy": 500,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      2,
+                      1500
+                    ],
+                    [
+                      4,
+                      1000
+                    ],
+                    [
+                      6,
+                      500
+                    ],
+                    [
+                      8,
+                      2500
+                    ]
+                  ]
+                }
+              ],
+              "xl": "minutes",
+              "yl": "pounds"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
