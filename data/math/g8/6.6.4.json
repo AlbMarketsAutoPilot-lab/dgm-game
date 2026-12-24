@@ -1,0 +1,200 @@
+{
+  "id": "g8-6.6.4",
+  "number": "6.6.4",
+  "name": "Dilations: write the rule",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "One number for both",
+      "text": "A dilation from the origin multiplies both coordinates by the same number k. Its rule is (x, y) → (kx, ky). To find k, divide a coordinate of the image by the same coordinate of the point, and check it with the other one. If only one coordinate is multiplied, or if a number is added, it is no dilation. Two dilations in a row make one dilation: multiply the two scale factors."
+    },
+    {
+      "heading": "Example",
+      "text": "P(−60, 90) goes to P′(−70, 105). −70 ÷ −60 is 7/6, and 105 ÷ 90 is 7/6, too. The scale factor is **7/6**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which rule takes KLM to K′L′M′? (x, y) → ?",
+          "answer": "(1/2 x, 1/2 y)",
+          "wrong": [
+            {
+              "option": "(1/3 x, 1/3 y)",
+              "text": "That divides by 3. The scale factor is 1/2. Look at K: (4, −2) goes to (2, −1). The other corners move the same way."
+            },
+            {
+              "option": "(1/2 x, y)",
+              "text": "Only x is multiplied. Multiply y, too. Look at K: (4, −2) goes to (2, −1). The other corners move the same way."
+            },
+            {
+              "option": "(x, 1/2 y)",
+              "text": "Only y is multiplied. Multiply x, too. Look at K: (4, −2) goes to (2, −1). The other corners move the same way."
+            }
+          ],
+          "right": "(1/2 x, 1/2 y). Look at K: (4, −2) goes to (2, −1). The other corners move the same way.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "figs": [
+              {
+                "p": [
+                  [
+                    4,
+                    -2
+                  ],
+                  [
+                    -2,
+                    -2
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                "n": [
+                  "K",
+                  "L",
+                  "M"
+                ]
+              },
+              {
+                "p": [
+                  [
+                    2,
+                    -1
+                  ],
+                  [
+                    -1,
+                    -1
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "n": [
+                  "K′",
+                  "L′",
+                  "M′"
+                ],
+                "c": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the rule of the dilation by the scale factor 1/4? (x, y) → ?",
+          "answer": "(1/4 x, 1/4 y)",
+          "wrong": [
+            {
+              "option": "(4x, 4y)",
+              "text": "That multiplies by 4. The scale factor is 1/4. Multiply both coordinates by 1/4: 1/4 × 4 = 1 and 1/4 × (−8) = −2."
+            },
+            {
+              "option": "(1/5 x, 1/5 y)",
+              "text": "That divides by 5. The scale factor is 1/4. Multiply both coordinates by 1/4: 1/4 × 4 = 1 and 1/4 × (−8) = −2."
+            },
+            {
+              "option": "(x, 1/4 y)",
+              "text": "Only y is multiplied. Multiply x, too. Multiply both coordinates by 1/4: 1/4 × 4 = 1 and 1/4 × (−8) = −2."
+            }
+          ],
+          "right": "(1/4 x, 1/4 y). Multiply both coordinates by 1/4: 1/4 × 4 = 1 and 1/4 × (−8) = −2."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A dilation with the center at the origin takes A(4, 8) to A′(1, 2). What is its rule? (x, y) → ?",
+          "answer": "(1/4 x, 1/4 y)",
+          "wrong": [
+            {
+              "option": "(1/5 x, 1/5 y)",
+              "text": "That divides by 5. The scale factor is 1/4. Multiply both coordinates by 1/4: 1/4 × 4 = 1 and 1/4 × 8 = 2."
+            },
+            {
+              "option": "(4x, 4y)",
+              "text": "That multiplies by 4. The scale factor is 1/4. Multiply both coordinates by 1/4: 1/4 × 4 = 1 and 1/4 × 8 = 2."
+            },
+            {
+              "option": "(x − 4, y − 4)",
+              "text": "A dilation multiplies. It does not subtract. Multiply both coordinates by 1/4: 1/4 × 4 = 1 and 1/4 × 8 = 2."
+            }
+          ],
+          "right": "(1/4 x, 1/4 y). Multiply both coordinates by 1/4: 1/4 × 4 = 1 and 1/4 × 8 = 2."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A figure moves by the rule (x, y) → (1/2 x, 1/2 y). Which words fit?",
+          "answer": "Dilation by the scale factor 1/2",
+          "wrong": [
+            {
+              "option": "Translation 2 units left and 2 units down",
+              "text": "A dilation multiplies. It does not subtract. Multiply both coordinates by 1/2: 1/2 × (−6) = −3 and 1/2 × 10 = 5."
+            },
+            {
+              "option": "Dilation by the scale factor 2",
+              "text": "That multiplies by 2. The scale factor is 1/2. Multiply both coordinates by 1/2: 1/2 × (−6) = −3 and 1/2 × 10 = 5."
+            },
+            {
+              "option": "Stretch up and down only, by 1/2",
+              "text": "Only y is multiplied. Multiply x, too. Multiply both coordinates by 1/2: 1/2 × (−6) = −3 and 1/2 × 10 = 5."
+            }
+          ],
+          "right": "Dilation by the scale factor 1/2. Multiply both coordinates by 1/2: 1/2 × (−6) = −3 and 1/2 × 10 = 5."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A figure is dilated by 1/3 and then by 4, both from the origin. Which one rule does the same? (x, y) → ?",
+          "answer": "(4/3 x, 4/3 y)",
+          "wrong": [
+            {
+              "option": "(1/3 x, 1/3 y)",
+              "text": "The second dilation is missing. 1/3 × 4 = 4/3."
+            },
+            {
+              "option": "(4x, 4y)",
+              "text": "The first dilation is missing. 1/3 × 4 = 4/3."
+            },
+            {
+              "option": "(3/4 x, 3/4 y)",
+              "text": "That is the way back. 1/3 × 4 = 4/3."
+            }
+          ],
+          "right": "(4/3 x, 4/3 y). 1/3 × 4 = 4/3."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which pair belongs to the rule (x, y) → (1/2 x, 1/2 y)?",
+          "answer": "(−8, 6) → (−4, 3)",
+          "wrong": [
+            {
+              "option": "(−4, 12) → (−4, 6)",
+              "text": "Only y is multiplied. Multiply x, too. (−4, 12) goes to (−2, 6). Multiply both coordinates by 1/2: 1/2 × (−8) = −4 and 1/2 × 6 = 3."
+            },
+            {
+              "option": "(−4, 8) → (−6, 6)",
+              "text": "A dilation multiplies. It does not subtract. (−4, 8) goes to (−2, 4). Multiply both coordinates by 1/2: 1/2 × (−8) = −4 and 1/2 × 6 = 3."
+            },
+            {
+              "option": "(2, −12) → (4, −24)",
+              "text": "That multiplies by 2. The scale factor is 1/2. (2, −12) goes to (1, −6). Multiply both coordinates by 1/2: 1/2 × (−8) = −4 and 1/2 × 6 = 3."
+            }
+          ],
+          "right": "(−8, 6) → (−4, 3). Multiply both coordinates by 1/2: 1/2 × (−8) = −4 and 1/2 × 6 = 3."
+        }
+      ]
+    }
+  ]
+}

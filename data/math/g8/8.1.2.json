@@ -1,0 +1,377 @@
+{
+  "id": "g8-8.1.2",
+  "number": "8.1.2",
+  "name": "Surface area of cones",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "A circle and a curved side",
+      "text": "A cone has one base, a circle, and one curved side. The slanted side l runs from the edge of the base to the tip. The curved side has the area π × r × l, so the surface area is π × r² + π × r × l. The height goes straight up from the center, and it is shorter than the slanted side. Radius, height and slanted side make a right triangle: r² + h² = l². Hats and paper cups have no base. If two solids are put together, count only what you can see and touch from outside."
+    },
+    {
+      "heading": "Example",
+      "text": "The radius is 60 and the height is 80. 3,600 + 6,400 = 10,000, so the slanted side is 100. The base is 3,600π, and the curved side is 6,000π. Together they are **9,600π**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the surface area in terms of π?",
+          "answer": "176π m²",
+          "wrong": [
+            {
+              "option": "120π m²",
+              "text": "The base is an area, so square the radius. Base: π × 8² = 64π. Curved side: π × 8 × 14 = 112π. Together: 176π."
+            },
+            {
+              "option": "480π m²",
+              "text": "That uses the diameter instead of the radius. Base: π × 8² = 64π. Curved side: π × 8 × 14 = 112π. Together: 176π."
+            },
+            {
+              "option": "240π m²",
+              "text": "A cone has only one base. Base: π × 8² = 64π. Curved side: π × 8 × 14 = 112π. Together: 176π."
+            }
+          ],
+          "right": "176π m². Base: π × 8² = 64π. Curved side: π × 8 × 14 = 112π. Together: 176π.",
+          "pic": {
+            "kind": "rsol",
+            "s": "cone",
+            "r": 8,
+            "h": 11.489125,
+            "t": {
+              "r": "8 m",
+              "l": "14 m"
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A cone has a diameter of 28 cm and a slanted side of 38 cm. How large is its curved side alone? Give it in terms of π.",
+          "answer": "532π cm²",
+          "wrong": [
+            {
+              "option": "1,064π cm²",
+              "text": "Use the radius, half of the diameter. The radius is 28 ÷ 2 = 14. Only the curved side counts: π × 14 × 38 = 532π."
+            },
+            {
+              "option": "7,448π cm²",
+              "text": "Do not square the radius here: that is no area. The radius is 28 ÷ 2 = 14. Only the curved side counts: π × 14 × 38 = 532π."
+            },
+            {
+              "option": "728π cm²",
+              "text": "The base does not count. The radius is 28 ÷ 2 = 14. Only the curved side counts: π × 14 × 38 = 532π."
+            }
+          ],
+          "right": "532π cm². The radius is 28 ÷ 2 = 14. Only the curved side counts: π × 14 × 38 = 532π."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the surface area. Use 3.14 for π.",
+          "answer": "678.24 cm²",
+          "wrong": [
+            {
+              "option": "216 cm²",
+              "text": "The factor π is missing. The radius is 18 ÷ 2 = 9. Base: π × 9² = 81π. Curved side: π × 9 × 15 = 135π. Together: 216π. 216 × 3.14 = 678.24."
+            },
+            {
+              "option": "254.34 cm²",
+              "text": "That is only the base. The radius is 18 ÷ 2 = 9. Base: π × 9² = 81π. Curved side: π × 9 × 15 = 135π. Together: 216π. 216 × 3.14 = 678.24."
+            },
+            {
+              "option": "932.58 cm²",
+              "text": "A cone has only one base. The radius is 18 ÷ 2 = 9. Base: π × 9² = 81π. Curved side: π × 9 × 15 = 135π. Together: 216π. 216 × 3.14 = 678.24."
+            }
+          ],
+          "right": "678.24 cm². The radius is 18 ÷ 2 = 9. Base: π × 9² = 81π. Curved side: π × 9 × 15 = 135π. Together: 216π. 216 × 3.14 = 678.24.",
+          "pic": {
+            "kind": "rsol",
+            "s": "cone",
+            "r": 9,
+            "h": 12,
+            "t": {
+              "d": "18 cm",
+              "l": "15 cm"
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the exact surface area, with π.",
+          "answer": "216π m²",
+          "wrong": [
+            {
+              "option": "135π m²",
+              "text": "That is only the curved side. Add the base. The radius is 18 ÷ 2 = 9. The slanted side is √(9² + 12²) = √225 = 15. Base: π × 9² = 81π. Curved side: π × 9 × 15 = 135π. Together: 216π."
+            },
+            {
+              "option": "594π m²",
+              "text": "That uses the diameter instead of the radius. The radius is 18 ÷ 2 = 9. The slanted side is √(9² + 12²) = √225 = 15. Base: π × 9² = 81π. Curved side: π × 9 × 15 = 135π. Together: 216π."
+            },
+            {
+              "option": "270π m²",
+              "text": "The slanted side is not the sum of radius and height. The radius is 18 ÷ 2 = 9. The slanted side is √(9² + 12²) = √225 = 15. Base: π × 9² = 81π. Curved side: π × 9 × 15 = 135π. Together: 216π."
+            }
+          ],
+          "right": "216π m². The radius is 18 ÷ 2 = 9. The slanted side is √(9² + 12²) = √225 = 15. Base: π × 9² = 81π. Curved side: π × 9 × 15 = 135π. Together: 216π.",
+          "pic": {
+            "kind": "rsol",
+            "s": "cone",
+            "r": 9,
+            "h": 12,
+            "t": {
+              "d": "18 m",
+              "h": "12 m"
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A cone has a surface area of 588π cm² and a radius of 12 cm. How high is it?",
+          "answer": "35 cm",
+          "wrong": [
+            {
+              "option": "25 cm",
+              "text": "The lengths are only subtracted. Subtract their squares. Base: π × 12² = 144π. Curved side: 588π − 144π = 444π, so the slanted side is 444 ÷ 12 = 37. The height is √(37² − 12²) = √1,225 = 35."
+            },
+            {
+              "option": "17.5 cm",
+              "text": "That is half of the height. Base: π × 12² = 144π. Curved side: 588π − 144π = 444π, so the slanted side is 444 ÷ 12 = 37. The height is √(37² − 12²) = √1,225 = 35."
+            },
+            {
+              "option": "24.5 cm",
+              "text": "Subtract the base, and divide by the radius. Base: π × 12² = 144π. Curved side: 588π − 144π = 444π, so the slanted side is 444 ÷ 12 = 37. The height is √(37² − 12²) = √1,225 = 35."
+            }
+          ],
+          "right": "35 cm. Base: π × 12² = 144π. Curved side: 588π − 144π = 444π, so the slanted side is 444 ÷ 12 = 37. The height is √(37² − 12²) = √1,225 = 35."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A cone on a cylinder: surface area? Answer with π.",
+          "answer": "1,376π m²",
+          "wrong": [
+            {
+              "option": "1,120π m²",
+              "text": "The bottom of the cylinder is missing. The radius is 32 ÷ 2 = 16. The slanted side is √(16² + 30²) = √1,156 = 34. Bottom: π × 16² = 256π. Side of the cylinder: 2 × π × 16 × 18 = 576π. Side of the cone: π × 16 × 34 = 544π. Together: 1,376π."
+            },
+            {
+              "option": "1,632π m²",
+              "text": "The circle between the two parts does not show. Only the bottom counts. The radius is 32 ÷ 2 = 16. The slanted side is √(16² + 30²) = √1,156 = 34. Bottom: π × 16² = 256π. Side of the cylinder: 2 × π × 16 × 18 = 576π. Side of the cone: π × 16 × 34 = 544π. Together: 1,376π."
+            },
+            {
+              "option": "1,888π m²",
+              "text": "The two circles between the parts do not show. The radius is 32 ÷ 2 = 16. The slanted side is √(16² + 30²) = √1,156 = 34. Bottom: π × 16² = 256π. Side of the cylinder: 2 × π × 16 × 18 = 576π. Side of the cone: π × 16 × 34 = 544π. Together: 1,376π."
+            }
+          ],
+          "right": "1,376π m². The radius is 32 ÷ 2 = 16. The slanted side is √(16² + 30²) = √1,156 = 34. Bottom: π × 16² = 256π. Side of the cylinder: 2 × π × 16 × 18 = 576π. Side of the cone: π × 16 × 34 = 544π. Together: 1,376π.",
+          "pic": {
+            "kind": "rsol",
+            "s": "twin",
+            "r": 16,
+            "h": 18,
+            "t": {
+              "d": "32 m",
+              "h": "18 m",
+              "k": "30 m"
+            },
+            "k": 30
+          }
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "A circle and a curved side",
+        "text": "A cone has one base, a circle, and one curved side. The slanted side l runs from the edge of the base to the tip. The curved side has the area π × r × l, so the surface area is π × r² + π × r × l. The height goes straight up from the center, and it is shorter than the slanted side. Radius, height and slanted side make a right triangle: r² + h² = l². Hats and paper cups have no base. If two solids are put together, count only what you can see and touch from outside."
+      },
+      {
+        "heading": "Example",
+        "text": "The radius is 60 and the height is 80. 3,600 + 6,400 = 10,000, so the slanted side is 100. The base is 3,600π, and the curved side is 6,000π. Together they are **9,600π**."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Find the exact surface area, with π.",
+            "answer": "288π ft²",
+            "wrong": [
+              {
+                "option": "369π ft²",
+                "text": "A cone has only one base. Base: π × 9² = 81π. Curved side: π × 9 × 23 = 207π. Together: 288π."
+              },
+              {
+                "option": "738π ft²",
+                "text": "That uses the diameter instead of the radius. Base: π × 9² = 81π. Curved side: π × 9 × 23 = 207π. Together: 288π."
+              },
+              {
+                "option": "495π ft²",
+                "text": "The curved side of a cone is π × r × l, without the factor 2. Base: π × 9² = 81π. Curved side: π × 9 × 23 = 207π. Together: 288π."
+              }
+            ],
+            "right": "288π ft². Base: π × 9² = 81π. Curved side: π × 9 × 23 = 207π. Together: 288π.",
+            "pic": {
+              "kind": "rsol",
+              "s": "cone",
+              "r": 9,
+              "h": 21.16601,
+              "t": {
+                "r": "9 ft",
+                "l": "23 ft"
+              }
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Only the curved side of a cone is painted. The cone has a diameter of 4 in. and a slanted side of 5 in. How large is the painted area? Use 3.14 for π.",
+            "answer": "31.4 in.²",
+            "wrong": [
+              {
+                "option": "62.8 in.²",
+                "text": "Use the radius, half of the diameter. The radius is 4 ÷ 2 = 2. Only the curved side counts: π × 2 × 5 = 10π. 10 × 3.14 = 31.4."
+              },
+              {
+                "option": "43.96 in.²",
+                "text": "The base does not count. The radius is 4 ÷ 2 = 2. Only the curved side counts: π × 2 × 5 = 10π. 10 × 3.14 = 31.4."
+              },
+              {
+                "option": "40.82 in.²",
+                "text": "That is 9.42 too much. The radius is 4 ÷ 2 = 2. Only the curved side counts: π × 2 × 5 = 10π. 10 × 3.14 = 31.4."
+              }
+            ],
+            "right": "31.4 in.². The radius is 4 ÷ 2 = 2. Only the curved side counts: π × 2 × 5 = 10π. 10 × 3.14 = 31.4."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Find the surface area. Use 3.14 for π.",
+            "answer": "2,888.8 in.²",
+            "wrong": [
+              {
+                "option": "1,256 in.²",
+                "text": "That is only the base. The radius is 40 ÷ 2 = 20. Base: π × 20² = 400π. Curved side: π × 20 × 26 = 520π. Together: 920π. 920 × 3.14 = 2,888.8."
+              },
+              {
+                "option": "1,695.6 in.²",
+                "text": "The base is an area, so square the radius. The radius is 40 ÷ 2 = 20. Base: π × 20² = 400π. Curved side: π × 20 × 26 = 520π. Together: 920π. 920 × 3.14 = 2,888.8."
+              },
+              {
+                "option": "920 in.²",
+                "text": "The factor π is missing. The radius is 40 ÷ 2 = 20. Base: π × 20² = 400π. Curved side: π × 20 × 26 = 520π. Together: 920π. 920 × 3.14 = 2,888.8."
+              }
+            ],
+            "right": "2,888.8 in.². The radius is 40 ÷ 2 = 20. Base: π × 20² = 400π. Curved side: π × 20 × 26 = 520π. Together: 920π. 920 × 3.14 = 2,888.8.",
+            "pic": {
+              "kind": "rsol",
+              "s": "cone",
+              "r": 20,
+              "h": 16.613248,
+              "t": {
+                "d": "40 in.",
+                "l": "26 in."
+              }
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Find the exact surface area, with π.",
+            "answer": "36π in.²",
+            "wrong": [
+              {
+                "option": "16π in.²",
+                "text": "That is the volume. The slanted side is √(4² + 3²) = √25 = 5. Base: π × 4² = 16π. Curved side: π × 4 × 5 = 20π. Together: 36π."
+              },
+              {
+                "option": "28π in.²",
+                "text": "The height is not the slanted side. Find the slanted side first. The slanted side is √(4² + 3²) = √25 = 5. Base: π × 4² = 16π. Curved side: π × 4 × 5 = 20π. Together: 36π."
+              },
+              {
+                "option": "20π in.²",
+                "text": "That is only the curved side. Add the base. The slanted side is √(4² + 3²) = √25 = 5. Base: π × 4² = 16π. Curved side: π × 4 × 5 = 20π. Together: 36π."
+              }
+            ],
+            "right": "36π in.². The slanted side is √(4² + 3²) = √25 = 5. Base: π × 4² = 16π. Curved side: π × 4 × 5 = 20π. Together: 36π.",
+            "pic": {
+              "kind": "rsol",
+              "s": "cone",
+              "r": 4,
+              "h": 3,
+              "t": {
+                "r": "4 in.",
+                "h": "3 in."
+              }
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A cone has a surface area of 800π ft² and a radius of 16 ft. How high is it?",
+            "answer": "30 ft",
+            "wrong": [
+              {
+                "option": "15 ft",
+                "text": "That is half of the height. Base: π × 16² = 256π. Curved side: 800π − 256π = 544π, so the slanted side is 544 ÷ 16 = 34. The height is √(34² − 16²) = √900 = 30."
+              },
+              {
+                "option": "25 ft",
+                "text": "Subtract the base, and divide by the radius. Base: π × 16² = 256π. Curved side: 800π − 256π = 544π, so the slanted side is 544 ÷ 16 = 34. The height is √(34² − 16²) = √900 = 30."
+              },
+              {
+                "option": "50 ft",
+                "text": "Subtract the base first. Base: π × 16² = 256π. Curved side: 800π − 256π = 544π, so the slanted side is 544 ÷ 16 = 34. The height is √(34² − 16²) = √900 = 30."
+              }
+            ],
+            "right": "30 ft. Base: π × 16² = 256π. Curved side: 800π − 256π = 544π, so the slanted side is 544 ÷ 16 = 34. The height is √(34² − 16²) = √900 = 30."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A cone on a cylinder: surface area? Use 3.14 for π.",
+            "answer": "7,850 in.²",
+            "wrong": [
+              {
+                "option": "2,500 in.²",
+                "text": "The factor π is missing. The radius is 40 ÷ 2 = 20. The slanted side is √(20² + 21²) = √841 = 29. Bottom: π × 20² = 400π. Side of the cylinder: 2 × π × 20 × 38 = 1,520π. Side of the cone: π × 20 × 29 = 580π. Together: 2,500π. 2,500 × 3.14 = 7,850."
+              },
+              {
+                "option": "7,347.6 in.²",
+                "text": "The height of the cone is not its slanted side. The radius is 40 ÷ 2 = 20. The slanted side is √(20² + 21²) = √841 = 29. Bottom: π × 20² = 400π. Side of the cylinder: 2 × π × 20 × 38 = 1,520π. Side of the cone: π × 20 × 29 = 580π. Together: 2,500π. 2,500 × 3.14 = 7,850."
+              },
+              {
+                "option": "9,671.2 in.²",
+                "text": "The cone's side is π × r × l, without the factor 2. The radius is 40 ÷ 2 = 20. The slanted side is √(20² + 21²) = √841 = 29. Bottom: π × 20² = 400π. Side of the cylinder: 2 × π × 20 × 38 = 1,520π. Side of the cone: π × 20 × 29 = 580π. Together: 2,500π. 2,500 × 3.14 = 7,850."
+              }
+            ],
+            "right": "7,850 in.². The radius is 40 ÷ 2 = 20. The slanted side is √(20² + 21²) = √841 = 29. Bottom: π × 20² = 400π. Side of the cylinder: 2 × π × 20 × 38 = 1,520π. Side of the cone: π × 20 × 29 = 580π. Together: 2,500π. 2,500 × 3.14 = 7,850.",
+            "pic": {
+              "kind": "rsol",
+              "s": "twin",
+              "r": 20,
+              "h": 38,
+              "t": {
+                "d": "40 in.",
+                "h": "38 in.",
+                "k": "21 in."
+              },
+              "k": 21
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

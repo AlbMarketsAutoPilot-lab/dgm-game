@@ -1,0 +1,293 @@
+{
+  "id": "g8-2.2.3",
+  "number": "2.2.3",
+  "name": "Solve equations with variables on both sides: word problems",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "When are two amounts equal?",
+      "text": "Two plans, two tanks or two runners: each one has an amount at the start and a change for each hour, day or week. Write one side of the equation for each of them: start plus change times x. If an amount gets less, subtract. Set both sides equal and solve. Then read the question again: does it ask for x, or for the amount at that time? For the amount, put x into one of the sides."
+    },
+    {
+      "heading": "Example",
+      "text": "Plan A costs $9,030 and $20 a day, plan B $1,000 and $30 a day. 9,030 + 20x = 1,000 + 30x, so 8,030 = 10x and x = **803** days."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Tao has 12 followers and gets 24 new ones a day. Sam has 100 followers and gets 16 new ones a day. After how many days do they have the same number?",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "14",
+              "text": "Subtract the starting amounts, do not add them. 24d + 12 = 16d + 100. Subtract 16d: 8d + 12 = 100. Subtract 12: 8d = 88. Divide by 8: d = 11."
+            },
+            {
+              "option": "13",
+              "text": "Check it: for d = 13, the left side is 324, and the right side is 308. 24d + 12 = 16d + 100. Subtract 16d: 8d + 12 = 100. Subtract 12: 8d = 88. Divide by 8: d = 11."
+            },
+            {
+              "option": "12",
+              "text": "That is 1 too much. 24d + 12 = 16d + 100. Subtract 16d: 8d + 12 = 100. Subtract 12: 8d = 88. Divide by 8: d = 11."
+            }
+          ],
+          "right": "11. 24d + 12 = 16d + 100. Subtract 16d: 8d + 12 = 100. Subtract 12: 8d = 88. Divide by 8: d = 11."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "One printer costs $10, and each poster costs $9 to print. Another one costs $30, and each poster $7. Which equation tells when they are equal? p counts the posters.",
+          "answer": "10 + 9p = 30 + 7p",
+          "wrong": [
+            {
+              "option": "10 + 7p = 30 + 9p",
+              "text": "The starting amounts and the rates are mixed up. The first printer: 10 + 9p. The other printer: 30 + 7p. Set them equal."
+            },
+            {
+              "option": "9 + 10p = 7 + 30p",
+              "text": "The amount per poster is multiplied by p, not the starting amount. The first printer: 10 + 9p. The other printer: 30 + 7p. Set them equal."
+            },
+            {
+              "option": "10 + 9p = 30 − 7p",
+              "text": "Both amounts grow, so both rates are added. The first printer: 10 + 9p. The other printer: 30 + 7p. Set them equal."
+            }
+          ],
+          "right": "10 + 9p = 30 + 7p. The first printer: 10 + 9p. The other printer: 30 + 7p. Set them equal."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Ana has $574 and spends $9 a week. Lea has $80 and saves $29 a week. After how many weeks do they have the same amount?",
+          "answer": "13",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "Check it: for w = 12, the left side is 466, and the right side is 428. 574 − 9w = 80 + 29w. Add 9w: 574 = 38w + 80. Subtract 80: 494 = 38w. Divide by 38: w = 13."
+            },
+            {
+              "option": "17",
+              "text": "Subtract the starting amounts, do not add them. 574 − 9w = 80 + 29w. Add 9w: 574 = 38w + 80. Subtract 80: 494 = 38w. Divide by 38: w = 13."
+            },
+            {
+              "option": "14",
+              "text": "Check it: for w = 14, the left side is 448, and the right side is 486. 574 − 9w = 80 + 29w. Add 9w: 574 = 38w + 80. Subtract 80: 494 = 38w. Divide by 38: w = 13."
+            }
+          ],
+          "right": "13. 574 − 9w = 80 + 29w. Add 9w: 574 = 38w + 80. Subtract 80: 494 = 38w. Divide by 38: w = 13."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tank A holds 1,680 liters and loses 38 liters a minute. Tank B holds 30 liters and gains 37 liters a minute. When are the two amounts equal, in minutes?",
+          "answer": "22",
+          "wrong": [
+            {
+              "option": "75",
+              "text": "That is by how much the difference changes in one minute. 1,680 − 38t = 30 + 37t. Add 38t: 1,680 = 75t + 30. Subtract 30: 1,650 = 75t. Divide by 75: t = 22."
+            },
+            {
+              "option": "24",
+              "text": "Check it: for t = 24, the left side is 768, and the right side is 918. 1,680 − 38t = 30 + 37t. Add 38t: 1,680 = 75t + 30. Subtract 30: 1,650 = 75t. Divide by 75: t = 22."
+            },
+            {
+              "option": "23",
+              "text": "That is 1 too much. 1,680 − 38t = 30 + 37t. Add 38t: 1,680 = 75t + 30. Subtract 30: 1,650 = 75t. Divide by 75: t = 22."
+            }
+          ],
+          "right": "22. 1,680 − 38t = 30 + 37t. Add 38t: 1,680 = 75t + 30. Subtract 30: 1,650 = 75t. Divide by 75: t = 22."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei has $12 and saves $10 a week. Sam has $40 and saves $3 a week. At some time both have the same amount. How many dollars is it?",
+          "answer": "52",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "The 40 from the start are missing. 10w + 12 = 3w + 40 gives w = 4. Then each has 12 + 10 × 4 = 52."
+            },
+            {
+              "option": "80",
+              "text": "The starting amounts are mixed up. 10w + 12 = 3w + 40 gives w = 4. Then each has 12 + 10 × 4 = 52."
+            },
+            {
+              "option": "53",
+              "text": "That is 1 too much. 10w + 12 = 3w + 40 gives w = 4. Then each has 12 + 10 × 4 = 52."
+            }
+          ],
+          "right": "52. 10w + 12 = 3w + 40 gives w = 4. Then each has 12 + 10 × 4 = 52."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam is 3 times as old as Lea. In 13 years, Sam will be twice as old as Lea. How old is Lea now?",
+          "answer": "13",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "That is 1 too little. Lea is a years old: 3a + 13 = 2(a + 13). Multiply out: 3a + 13 = 2a + 26. Subtract 2a: a + 13 = 26. Subtract 13: a = 13."
+            },
+            {
+              "option": "11",
+              "text": "That is 2 too little. Lea is a years old: 3a + 13 = 2(a + 13). Multiply out: 3a + 13 = 2a + 26. Subtract 2a: a + 13 = 26. Subtract 13: a = 13."
+            },
+            {
+              "option": "10",
+              "text": "That is 3 too little. Lea is a years old: 3a + 13 = 2(a + 13). Multiply out: 3a + 13 = 2a + 26. Subtract 2a: a + 13 = 26. Subtract 13: a = 13."
+            }
+          ],
+          "right": "13. Lea is a years old: 3a + 13 = 2(a + 13). Multiply out: 3a + 13 = 2a + 26. Subtract 2a: a + 13 = 26. Subtract 13: a = 13."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "When are two amounts equal?",
+        "text": "Two plans, two tanks or two runners: each one has an amount at the start and a change for each hour, day or week. Write one side of the equation for each of them: start plus change times x. If an amount gets less, subtract. Set both sides equal and solve. Then read the question again: does it ask for x, or for the amount at that time? For the amount, put x into one of the sides."
+      },
+      {
+        "heading": "Example",
+        "text": "Plan A costs $9,030 and $20 a day, plan B $1,000 and $30 a day. 9,030 + 20x = 1,000 + 30x, so 8,030 = 10x and x = **803** days."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "One printer costs $68, and each poster costs $16 to print. Another one costs $80, and each poster $14. For how many posters are the total costs equal?",
+            "answer": "6",
+            "wrong": [
+              {
+                "option": "4",
+                "text": "Check it: for p = 4, the left side is 132, and the right side is 136. 16p + 68 = 14p + 80. Subtract 14p: 2p + 68 = 80. Subtract 68: 2p = 12. Divide by 2: p = 6."
+              },
+              {
+                "option": "74",
+                "text": "Subtract the starting amounts, do not add them. 16p + 68 = 14p + 80. Subtract 14p: 2p + 68 = 80. Subtract 68: 2p = 12. Divide by 2: p = 6."
+              },
+              {
+                "option": "8",
+                "text": "Check it: for p = 8, the left side is 196, and the right side is 192. 16p + 68 = 14p + 80. Subtract 14p: 2p + 68 = 80. Subtract 68: 2p = 12. Divide by 2: p = 6."
+              }
+            ],
+            "right": "6. 16p + 68 = 14p + 80. Subtract 14p: 2p + 68 = 80. Subtract 68: 2p = 12. Divide by 2: p = 6."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Kai has 79 followers and gets 8 new ones a day. Tao has 105 followers and gets 6 new ones a day. d is the number of days. Which equation tells when both are equal?",
+            "answer": "79 + 8d = 105 + 6d",
+            "wrong": [
+              {
+                "option": "8d + 6d = 79 + 105",
+                "text": "Write one side for each of the two. Kai: 79 + 8d. Tao: 105 + 6d. Set them equal."
+              },
+              {
+                "option": "8 + 79d = 6 + 105d",
+                "text": "The amount per day is multiplied by d, not the starting amount. Kai: 79 + 8d. Tao: 105 + 6d. Set them equal."
+              },
+              {
+                "option": "79 + 6d = 105 + 8d",
+                "text": "The starting amounts and the rates are mixed up. Kai: 79 + 8d. Tao: 105 + 6d. Set them equal."
+              }
+            ],
+            "right": "79 + 8d = 105 + 6d. Kai: 79 + 8d. Tao: 105 + 6d. Set them equal."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Ana has $652 and spends $33 a week. Lea has $120 and saves $5 a week. After how many weeks do they have the same amount?",
+            "answer": "14",
+            "wrong": [
+              {
+                "option": "13",
+                "text": "Check it: for w = 13, the left side is 223, and the right side is 185. 652 − 33w = 120 + 5w. Add 33w: 652 = 38w + 120. Subtract 120: 532 = 38w. Divide by 38: w = 14."
+              },
+              {
+                "option": "20",
+                "text": "Subtract the starting amounts, do not add them. 652 − 33w = 120 + 5w. Add 33w: 652 = 38w + 120. Subtract 120: 532 = 38w. Divide by 38: w = 14."
+              },
+              {
+                "option": "15",
+                "text": "Check it: for w = 15, the left side is 157, and the right side is 195. 652 − 33w = 120 + 5w. Add 33w: 652 = 38w + 120. Subtract 120: 532 = 38w. Divide by 38: w = 14."
+              }
+            ],
+            "right": "14. 652 − 33w = 120 + 5w. Add 33w: 652 = 38w + 120. Subtract 120: 532 = 38w. Divide by 38: w = 14."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Tank A holds 1,210 gallons and loses 18 gallons a minute. Tank B holds 300 gallons and gains 17 gallons a minute. When are the two amounts equal, in minutes?",
+            "answer": "26",
+            "wrong": [
+              {
+                "option": "24",
+                "text": "Check it: for t = 24, the left side is 778, and the right side is 708. 1,210 − 18t = 300 + 17t. Add 18t: 1,210 = 35t + 300. Subtract 300: 910 = 35t. Divide by 35: t = 26."
+              },
+              {
+                "option": "28",
+                "text": "Check it: for t = 28, the left side is 706, and the right side is 776. 1,210 − 18t = 300 + 17t. Add 18t: 1,210 = 35t + 300. Subtract 300: 910 = 35t. Divide by 35: t = 26."
+              },
+              {
+                "option": "35",
+                "text": "That is by how much the difference changes in one minute. 1,210 − 18t = 300 + 17t. Add 18t: 1,210 = 35t + 300. Subtract 300: 910 = 35t. Divide by 35: t = 26."
+              }
+            ],
+            "right": "26. 1,210 − 18t = 300 + 17t. Add 18t: 1,210 = 35t + 300. Subtract 300: 910 = 35t. Divide by 35: t = 26."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Kai has $101 and saves $23 a week. Lea has $155 and saves $17 a week. At some time both have the same amount. How many dollars is it?",
+            "answer": "308",
+            "wrong": [
+              {
+                "option": "153",
+                "text": "The 155 from the start are missing. 23w + 101 = 17w + 155 gives w = 9. Then each has 101 + 23 × 9 = 308."
+              },
+              {
+                "option": "9",
+                "text": "That is the number of weeks. The question asks for the amount. 23w + 101 = 17w + 155 gives w = 9. Then each has 101 + 23 × 9 = 308."
+              },
+              {
+                "option": "207",
+                "text": "The 101 from the start are missing. 23w + 101 = 17w + 155 gives w = 9. Then each has 101 + 23 × 9 = 308."
+              }
+            ],
+            "right": "308. 23w + 101 = 17w + 155 gives w = 9. Then each has 101 + 23 × 9 = 308."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Sam is 4 times as old as Tao. In 30 years, Sam will be twice as old as Tao. How old is Sam now?",
+            "answer": "60",
+            "wrong": [
+              {
+                "option": "45",
+                "text": "That is Tao's age in 30 years. Tao is a years old: 4a + 30 = 2(a + 30). Multiply out: 4a + 30 = 2a + 60. Subtract 2a: 2a + 30 = 60. Subtract 30: 2a = 30. Divide by 2: a = 15. So Sam is 4 × 15 = 60."
+              },
+              {
+                "option": "30",
+                "text": "Twice as old is true only in 30 years. Tao is a years old: 4a + 30 = 2(a + 30). Multiply out: 4a + 30 = 2a + 60. Subtract 2a: 2a + 30 = 60. Subtract 30: 2a = 30. Divide by 2: a = 15. So Sam is 4 × 15 = 60."
+              },
+              {
+                "option": "90",
+                "text": "That is Sam's age in 30 years. Tao is a years old: 4a + 30 = 2(a + 30). Multiply out: 4a + 30 = 2a + 60. Subtract 2a: 2a + 30 = 60. Subtract 30: 2a = 30. Divide by 2: a = 15. So Sam is 4 × 15 = 60."
+              }
+            ],
+            "right": "60. Tao is a years old: 4a + 30 = 2(a + 30). Multiply out: 4a + 30 = 2a + 60. Subtract 2a: 2a + 30 = 60. Subtract 30: 2a = 30. Divide by 2: a = 15. So Sam is 4 × 15 = 60."
+          }
+        ]
+      }
+    ]
+  }
+}

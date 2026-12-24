@@ -1,0 +1,600 @@
+{
+  "id": "g8-4.1.2",
+  "number": "4.1.2",
+  "name": "Describe scatter plots",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Look for the direction",
+      "text": "Look at the dots from left to right. If they rise, the association is positive: more of one goes with more of the other. If they fall, it is negative: more of one goes with less of the other. If they have no direction, there is no association. A group of dots close together is a cluster, and an empty part between dots is a gap. To count dots, find the number on its axis, and look only at the dots on the right side of it."
+    },
+    {
+      "heading": "Example",
+      "text": "Older laptops cost less: the dots fall from (1, 900) to (8, 150). The association is **negative**. A cluster near (3, 650) shows many laptops of about 3 years."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How are the two variables associated here?",
+          "answer": "Positive association",
+          "wrong": [
+            {
+              "option": "No association",
+              "text": "The dots would have no direction at all. The dots rise from left to right."
+            },
+            {
+              "option": "Negative association",
+              "text": "The dots would fall all the way. The dots rise from left to right."
+            },
+            {
+              "option": "Positive, then negative",
+              "text": "The dots would rise first and fall later. The dots rise from left to right."
+            }
+          ],
+          "right": "Positive association. The dots rise from left to right.",
+          "pic": {
+            "kind": "scat",
+            "nx": 10,
+            "ny": 6,
+            "sx": 2,
+            "sy": 50,
+            "pts": [
+              [
+                3,
+                63
+              ],
+              [
+                4,
+                88
+              ],
+              [
+                6,
+                116
+              ],
+              [
+                7,
+                94
+              ],
+              [
+                8,
+                129
+              ],
+              [
+                9,
+                157
+              ],
+              [
+                10,
+                135
+              ],
+              [
+                11,
+                173
+              ],
+              [
+                15,
+                214
+              ],
+              [
+                16,
+                244
+              ],
+              [
+                18,
+                239
+              ]
+            ],
+            "xl": "ads",
+            "yl": "customers",
+            "bare": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "In which scatter plot do you see no association?",
+          "answer": "Dots without a direction",
+          "wrong": [
+            {
+              "option": "Dots that rise",
+              "text": "The dots rise from left to right. The dots are spread without any direction."
+            },
+            {
+              "option": "Dots that fall",
+              "text": "The dots fall from left to right. The dots are spread without any direction."
+            },
+            {
+              "option": "Dots that rise, then fall",
+              "text": "The dots rise first and fall later. The dots are spread without any direction."
+            }
+          ],
+          "right": "Dots without a direction. The dots are spread without any direction.",
+          "optionPics": {
+            "Dots without a direction": {
+              "kind": "scat",
+              "nx": 10,
+              "ny": 6,
+              "sx": 1,
+              "sy": 1,
+              "pts": [
+                [
+                  2,
+                  2.6
+                ],
+                [
+                  2.5,
+                  5.2
+                ],
+                [
+                  3,
+                  2.8
+                ],
+                [
+                  4,
+                  3.1
+                ],
+                [
+                  4.5,
+                  1.1
+                ],
+                [
+                  5,
+                  2.4
+                ],
+                [
+                  6,
+                  5
+                ],
+                [
+                  6.5,
+                  3.3
+                ],
+                [
+                  8,
+                  2.9
+                ],
+                [
+                  8.5,
+                  4.7
+                ],
+                [
+                  9,
+                  0.8
+                ]
+              ],
+              "bare": true,
+              "sm": true
+            },
+            "Dots that rise": {
+              "kind": "scat",
+              "nx": 10,
+              "ny": 6,
+              "sx": 1,
+              "sy": 1,
+              "pts": [
+                [
+                  1,
+                  0.5
+                ],
+                [
+                  1.5,
+                  1.5
+                ],
+                [
+                  2,
+                  1.1
+                ],
+                [
+                  3.5,
+                  2.5
+                ],
+                [
+                  4,
+                  2.1
+                ],
+                [
+                  5,
+                  2.6
+                ],
+                [
+                  6,
+                  3.6
+                ],
+                [
+                  7.5,
+                  4.5
+                ],
+                [
+                  8,
+                  4.9
+                ],
+                [
+                  8.5,
+                  4.5
+                ],
+                [
+                  9,
+                  5.4
+                ]
+              ],
+              "bare": true,
+              "sm": true
+            },
+            "Dots that fall": {
+              "kind": "scat",
+              "nx": 10,
+              "ny": 6,
+              "sx": 1,
+              "sy": 1,
+              "pts": [
+                [
+                  1,
+                  4.7
+                ],
+                [
+                  1.5,
+                  5.1
+                ],
+                [
+                  2,
+                  4.2
+                ],
+                [
+                  2.5,
+                  4.6
+                ],
+                [
+                  3,
+                  3.8
+                ],
+                [
+                  4,
+                  3.6
+                ],
+                [
+                  5,
+                  2.9
+                ],
+                [
+                  6,
+                  2.3
+                ],
+                [
+                  7,
+                  1.6
+                ],
+                [
+                  7.5,
+                  2
+                ],
+                [
+                  8.5,
+                  1.2
+                ]
+              ],
+              "bare": true,
+              "sm": true
+            },
+            "Dots that rise, then fall": {
+              "kind": "scat",
+              "nx": 10,
+              "ny": 6,
+              "sx": 1,
+              "sy": 1,
+              "pts": [
+                [
+                  1,
+                  1.1
+                ],
+                [
+                  1.5,
+                  2.2
+                ],
+                [
+                  2,
+                  2.8
+                ],
+                [
+                  2.5,
+                  3.5
+                ],
+                [
+                  3,
+                  4.3
+                ],
+                [
+                  3.5,
+                  4.9
+                ],
+                [
+                  4,
+                  5.3
+                ],
+                [
+                  5,
+                  5.6
+                ],
+                [
+                  7,
+                  4.4
+                ],
+                [
+                  7.5,
+                  3.5
+                ],
+                [
+                  8.5,
+                  2
+                ]
+              ],
+              "bare": true,
+              "sm": true
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many dots have fewer than 100 customers?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "Read customers on the axis that goes up. Count the dots below the height of 100."
+            },
+            {
+              "option": "12",
+              "text": "That is the number of all dots. Count the dots below the height of 100."
+            },
+            {
+              "option": "8",
+              "text": "These are the dots with more than 100 customers. Count the dots below the height of 100."
+            }
+          ],
+          "right": "4. Count the dots below the height of 100.",
+          "pic": {
+            "kind": "scat",
+            "nx": 10,
+            "ny": 6,
+            "sx": 2,
+            "sy": 50,
+            "pts": [
+              [
+                3,
+                69
+              ],
+              [
+                4,
+                117
+              ],
+              [
+                6,
+                72
+              ],
+              [
+                7,
+                51
+              ],
+              [
+                8,
+                113
+              ],
+              [
+                9,
+                190
+              ],
+              [
+                10,
+                75
+              ],
+              [
+                11,
+                200
+              ],
+              [
+                12,
+                241
+              ],
+              [
+                13,
+                161
+              ],
+              [
+                16,
+                176
+              ],
+              [
+                17,
+                236
+              ]
+            ],
+            "xl": "ads",
+            "yl": "customers"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Speed and travel time have a negative association. What does this tell you?",
+          "answer": "A higher speed goes with a shorter trip",
+          "wrong": [
+            {
+              "option": "One of them must be the cause of the other",
+              "text": "A scatter plot shows what goes together, not what causes it. The dots fall from left to right."
+            },
+            {
+              "option": "One does not help to predict the other",
+              "text": "With an association, one does help to predict the other. The dots fall from left to right."
+            },
+            {
+              "option": "A higher speed goes with a longer trip",
+              "text": "With a positive association both grow together. The dots fall from left to right."
+            }
+          ],
+          "right": "A higher speed goes with a shorter trip. The dots fall from left to right."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Between which numbers of months is there a gap?",
+          "answer": "From 12 to 24",
+          "wrong": [
+            {
+              "option": "From 8 to 20",
+              "text": "This part is half filled with dots. No dot stands between 12 and 24 months."
+            },
+            {
+              "option": "From 4 to 12",
+              "text": "There are dots in this part. No dot stands between 12 and 24 months."
+            },
+            {
+              "option": "From 24 to 32",
+              "text": "There are dots in this part. No dot stands between 12 and 24 months."
+            }
+          ],
+          "right": "From 12 to 24. No dot stands between 12 and 24 months.",
+          "pic": {
+            "kind": "scat",
+            "nx": 10,
+            "ny": 6,
+            "sx": 4,
+            "sy": 100,
+            "pts": [
+              [
+                2,
+                49
+              ],
+              [
+                6,
+                111
+              ],
+              [
+                8,
+                170
+              ],
+              [
+                10,
+                223
+              ],
+              [
+                12,
+                188
+              ],
+              [
+                24,
+                324
+              ],
+              [
+                28,
+                434
+              ],
+              [
+                30,
+                398
+              ],
+              [
+                34,
+                482
+              ],
+              [
+                38,
+                521
+              ]
+            ],
+            "xl": "months",
+            "yl": "dollars"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many dots show over 8 songs and over 30 minutes?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "Look at the other side of 30 minutes. Look only at the part right of 8 and above 30."
+            },
+            {
+              "option": "2",
+              "text": "That is 2 too little. Look only at the part right of 8 and above 30."
+            },
+            {
+              "option": "8",
+              "text": "Both must be true for a dot, not just one of them. Look only at the part right of 8 and above 30."
+            }
+          ],
+          "right": "4. Look only at the part right of 8 and above 30.",
+          "pic": {
+            "kind": "scat",
+            "nx": 10,
+            "ny": 6,
+            "sx": 2,
+            "sy": 10,
+            "pts": [
+              [
+                2,
+                5
+              ],
+              [
+                3,
+                24
+              ],
+              [
+                4,
+                33
+              ],
+              [
+                5,
+                10
+              ],
+              [
+                6,
+                6
+              ],
+              [
+                7,
+                17
+              ],
+              [
+                9,
+                23
+              ],
+              [
+                10,
+                18
+              ],
+              [
+                12,
+                50
+              ],
+              [
+                14,
+                54
+              ],
+              [
+                16,
+                25
+              ],
+              [
+                17,
+                54
+              ],
+              [
+                18,
+                40
+              ]
+            ],
+            "xl": "songs",
+            "yl": "minutes"
+          }
+        }
+      ]
+    }
+  ]
+}

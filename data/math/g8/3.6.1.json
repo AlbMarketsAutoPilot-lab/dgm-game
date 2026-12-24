@@ -1,0 +1,599 @@
+{
+  "id": "g8-3.6.1",
+  "number": "3.6.1",
+  "name": "Identify graphs: word problems",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The story as a line",
+      "text": "A graph can tell a story without numbers. Time goes from left to right. Go through the story part by part: if the amount grows, the line rises; if it gets less, the line falls; if nothing changes, it is level. A steep line means a fast change, a flat one a slow change. If the change gets faster and faster, the line bends and gets steeper. Read the name of the vertical axis first: a level distance means standing still."
+    },
+    {
+      "heading": "Example",
+      "text": "A bus drives for 200 minutes, waits, and drives back. Its distance from the station **rises, stays level, falls**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "An airplane flies level, goes down, and flies level again. Which graph shows this?",
+          "answer": "Stays level, then falls, then stays level",
+          "wrong": [
+            {
+              "option": "Stays level, then rises, then stays level",
+              "text": "Part 2 of this graph rises, but the height falls in this part. Follow the story from left to right, part by part."
+            },
+            {
+              "option": "Stays level, then falls, then rises",
+              "text": "Part 3 of this graph rises, but the height stays level in this part. Follow the story from left to right, part by part."
+            },
+            {
+              "option": "Rises, then falls, then stays level",
+              "text": "Part 1 of this graph rises, but the height stays level in this part. Follow the story from left to right, part by part."
+            }
+          ],
+          "right": "Stays level, then falls, then stays level. Follow the story from left to right, part by part.",
+          "optionPics": {
+            "Stays level, then falls, then stays level": {
+              "kind": "sketch",
+              "xl": "time",
+              "yl": "height",
+              "p": [
+                [
+                  0,
+                  9
+                ],
+                [
+                  1.5,
+                  9
+                ],
+                [
+                  3,
+                  1.5
+                ],
+                [
+                  4.5,
+                  1.5
+                ]
+              ],
+              "b": "lll",
+              "sm": true
+            },
+            "Stays level, then rises, then stays level": {
+              "kind": "sketch",
+              "xl": "time",
+              "yl": "height",
+              "p": [
+                [
+                  0,
+                  1.5
+                ],
+                [
+                  1.5,
+                  1.5
+                ],
+                [
+                  3,
+                  9
+                ],
+                [
+                  4.5,
+                  9
+                ]
+              ],
+              "b": "lll",
+              "sm": true
+            },
+            "Stays level, then falls, then rises": {
+              "kind": "sketch",
+              "xl": "time",
+              "yl": "height",
+              "p": [
+                [
+                  0,
+                  9
+                ],
+                [
+                  1.5,
+                  9
+                ],
+                [
+                  3,
+                  1.5
+                ],
+                [
+                  4.5,
+                  9
+                ]
+              ],
+              "b": "lll",
+              "sm": true
+            },
+            "Rises, then falls, then stays level": {
+              "kind": "sketch",
+              "xl": "time",
+              "yl": "height",
+              "p": [
+                [
+                  0,
+                  1.5
+                ],
+                [
+                  1.5,
+                  9
+                ],
+                [
+                  3,
+                  1.5
+                ],
+                [
+                  4.5,
+                  1.5
+                ]
+              ],
+              "b": "lll",
+              "sm": true
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which words describe this graph, from left to right?",
+          "answer": "Stays level, then falls, then rises",
+          "wrong": [
+            {
+              "option": "Stays level, then rises, then falls",
+              "text": "Look at part 2: there the graph falls. A line that goes up rises, a flat one stays level, and a steep one is fast."
+            },
+            {
+              "option": "Stays level, then rises, then stays level",
+              "text": "Look at part 2: there the graph falls. A line that goes up rises, a flat one stays level, and a steep one is fast."
+            },
+            {
+              "option": "Rises, then falls, then rises",
+              "text": "Look at part 1: there the graph stays level. A line that goes up rises, a flat one stays level, and a steep one is fast."
+            }
+          ],
+          "right": "Stays level, then falls, then rises. A line that goes up rises, a flat one stays level, and a steep one is fast.",
+          "pic": {
+            "kind": "sketch",
+            "xl": "time",
+            "yl": "speed",
+            "p": [
+              [
+                0,
+                9
+              ],
+              [
+                1.5,
+                9
+              ],
+              [
+                3,
+                1.5
+              ],
+              [
+                4.5,
+                9
+              ]
+            ],
+            "b": "lll"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A tank is filled, stays full, loses half of its water, and is filled up again. Which graph fits?",
+          "answer": "Rises, then stays level, then falls, then rises",
+          "wrong": [
+            {
+              "option": "Falls, then stays level, then rises, then falls",
+              "text": "Part 1 of this graph falls, but the water rises in this part. Follow the story from left to right, part by part."
+            },
+            {
+              "option": "Falls, then stays level, then falls, then rises",
+              "text": "Part 1 of this graph falls, but the water rises in this part. Follow the story from left to right, part by part."
+            },
+            {
+              "option": "Rises, then stays level, then falls, then stays level",
+              "text": "Part 4 of this graph stays level, but the water rises in this part. Follow the story from left to right, part by part."
+            }
+          ],
+          "right": "Rises, then stays level, then falls, then rises. Follow the story from left to right, part by part.",
+          "optionPics": {
+            "Rises, then stays level, then falls, then rises": {
+              "kind": "sketch",
+              "xl": "time",
+              "yl": "water",
+              "p": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1.5,
+                  9
+                ],
+                [
+                  3,
+                  9
+                ],
+                [
+                  4.5,
+                  4.5
+                ],
+                [
+                  6,
+                  9
+                ]
+              ],
+              "b": "llll",
+              "sm": true
+            },
+            "Falls, then stays level, then rises, then falls": {
+              "kind": "sketch",
+              "xl": "time",
+              "yl": "water",
+              "p": [
+                [
+                  0,
+                  9
+                ],
+                [
+                  1.5,
+                  0
+                ],
+                [
+                  3,
+                  0
+                ],
+                [
+                  4.5,
+                  9
+                ],
+                [
+                  6,
+                  0
+                ]
+              ],
+              "b": "llll",
+              "sm": true
+            },
+            "Falls, then stays level, then falls, then rises": {
+              "kind": "sketch",
+              "xl": "time",
+              "yl": "water",
+              "p": [
+                [
+                  0,
+                  9.5
+                ],
+                [
+                  1.5,
+                  3.17
+                ],
+                [
+                  3,
+                  3.17
+                ],
+                [
+                  4.5,
+                  0
+                ],
+                [
+                  6,
+                  3.17
+                ]
+              ],
+              "b": "llll",
+              "sm": true
+            },
+            "Rises, then stays level, then falls, then stays level": {
+              "kind": "sketch",
+              "xl": "time",
+              "yl": "water",
+              "p": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1.5,
+                  9
+                ],
+                [
+                  3,
+                  9
+                ],
+                [
+                  4.5,
+                  4.5
+                ],
+                [
+                  6,
+                  4.5
+                ]
+              ],
+              "b": "llll",
+              "sm": true
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The distance of Mei from home. When does Mei stay in one place?",
+          "answer": "Part C",
+          "wrong": [
+            {
+              "option": "Part A",
+              "text": "In part A, it rises slowly: the distance grows slowly. There, it is level: the distance stays the same."
+            },
+            {
+              "option": "Part B",
+              "text": "In part B, it rises fast: the distance grows fast. There, it is level: the distance stays the same."
+            },
+            {
+              "option": "Part D",
+              "text": "In part D, it falls: the distance gets smaller. There, it is level: the distance stays the same."
+            }
+          ],
+          "right": "Part C. There, it is level: the distance stays the same.",
+          "pic": {
+            "kind": "sketch",
+            "xl": "time",
+            "yl": "distance",
+            "p": [
+              [
+                0,
+                0
+              ],
+              [
+                2.6,
+                4.75
+              ],
+              [
+                3.6,
+                9.5
+              ],
+              [
+                5,
+                9.5
+              ],
+              [
+                6,
+                4.75
+              ]
+            ],
+            "b": "llll",
+            "names": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A pool loses the same amount of water every minute. Which graph fits?",
+          "answer": "Falls steadily",
+          "wrong": [
+            {
+              "option": "Falls more and more slowly",
+              "text": "This graph falls more and more slowly, but the water falls steadily. Follow the story from left to right, part by part."
+            },
+            {
+              "option": "Falls faster and faster",
+              "text": "This graph falls faster and faster, but the water falls steadily. Follow the story from left to right, part by part."
+            },
+            {
+              "option": "Rises steadily",
+              "text": "This graph rises steadily, but the water falls steadily. Follow the story from left to right, part by part."
+            }
+          ],
+          "right": "Falls steadily. Follow the story from left to right, part by part.",
+          "optionPics": {
+            "Falls steadily": {
+              "kind": "sketch",
+              "xl": "time",
+              "yl": "water",
+              "p": [
+                [
+                  0,
+                  9
+                ],
+                [
+                  1.5,
+                  0
+                ]
+              ],
+              "b": "l",
+              "sm": true
+            },
+            "Falls more and more slowly": {
+              "kind": "sketch",
+              "xl": "time",
+              "yl": "water",
+              "p": [
+                [
+                  0,
+                  9
+                ],
+                [
+                  1.5,
+                  0
+                ]
+              ],
+              "b": "s",
+              "sm": true
+            },
+            "Falls faster and faster": {
+              "kind": "sketch",
+              "xl": "time",
+              "yl": "water",
+              "p": [
+                [
+                  0,
+                  9
+                ],
+                [
+                  1.5,
+                  0
+                ]
+              ],
+              "b": "f",
+              "sm": true
+            },
+            "Rises steadily": {
+              "kind": "sketch",
+              "xl": "time",
+              "yl": "water",
+              "p": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1.5,
+                  9
+                ]
+              ],
+              "b": "l",
+              "sm": true
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam walks slowly to the bus stop, waits there, and rides on fast by bus. Which graph fits?",
+          "answer": "Rises slowly, then stays level, then rises fast",
+          "wrong": [
+            {
+              "option": "Falls slowly, then stays level, then falls fast",
+              "text": "Part 1 of this graph falls slowly, but the distance from home rises slowly in this part. Follow the story from left to right, part by part."
+            },
+            {
+              "option": "Rises slowly, then stays level, then rises slowly",
+              "text": "Part 3 of this graph rises slowly, but the distance from home rises fast in this part. Follow the story from left to right, part by part."
+            },
+            {
+              "option": "Falls slowly, then stays level, then rises fast",
+              "text": "Part 1 of this graph falls slowly, but the distance from home rises slowly in this part. Follow the story from left to right, part by part."
+            }
+          ],
+          "right": "Rises slowly, then stays level, then rises fast. Follow the story from left to right, part by part.",
+          "optionPics": {
+            "Rises slowly, then stays level, then rises fast": {
+              "kind": "sketch",
+              "xl": "time",
+              "yl": "distance",
+              "p": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2.6,
+                  4.75
+                ],
+                [
+                  4,
+                  4.75
+                ],
+                [
+                  5,
+                  9.5
+                ]
+              ],
+              "b": "lll",
+              "sm": true
+            },
+            "Falls slowly, then stays level, then falls fast": {
+              "kind": "sketch",
+              "xl": "time",
+              "yl": "distance",
+              "p": [
+                [
+                  0,
+                  9.5
+                ],
+                [
+                  2.6,
+                  4.75
+                ],
+                [
+                  4,
+                  4.75
+                ],
+                [
+                  5,
+                  0
+                ]
+              ],
+              "b": "lll",
+              "sm": true
+            },
+            "Rises slowly, then stays level, then rises slowly": {
+              "kind": "sketch",
+              "xl": "time",
+              "yl": "distance",
+              "p": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2.6,
+                  4.75
+                ],
+                [
+                  4,
+                  4.75
+                ],
+                [
+                  6.6,
+                  9.5
+                ]
+              ],
+              "b": "lll",
+              "sm": true
+            },
+            "Falls slowly, then stays level, then rises fast": {
+              "kind": "sketch",
+              "xl": "time",
+              "yl": "distance",
+              "p": [
+                [
+                  0,
+                  9
+                ],
+                [
+                  2.6,
+                  0
+                ],
+                [
+                  4,
+                  0
+                ],
+                [
+                  5,
+                  9
+                ]
+              ],
+              "b": "lll",
+              "sm": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,891 @@
+{
+  "id": "g8-5.2.2",
+  "number": "5.2.2",
+  "name": "Solve a system of equations by graphing: word problems",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "What the crossing point means",
+      "text": "In a story with two changing amounts, each one is a line. Where the lines cross, both amounts are equal. Go down from this point to read for which x it happens, and go across to read the amount. Look at the scale: a space can stand for more than 1. To the left of the point one line is lower, to the right the other one. So the graph also shows which offer is cheaper, and when. A line starts at its fixed amount, and its slope is the rate."
+    },
+    {
+      "heading": "Example",
+      "text": "Hall A costs $500 plus $20 a guest, hall B $100 plus $40 a guest. For 20 guests, both cost **$900**. With fewer guests, B is cheaper, with more guests A."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "After how many hours are cars A and B at the same place?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "There the two lines are not at the same height. The lines cross above 3 hours, at the height of 120 kilometers."
+            },
+            {
+              "option": "4",
+              "text": "There the two lines are not at the same height. The lines cross above 3 hours, at the height of 120 kilometers."
+            },
+            {
+              "option": "120",
+              "text": "That is the number of kilometers. Read the hours on the axis that goes across. The lines cross above 3 hours, at the height of 120 kilometers."
+            }
+          ],
+          "right": "3. The lines cross above 3 hours, at the height of 120 kilometers.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sy": 40,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    40
+                  ],
+                  [
+                    2,
+                    80
+                  ],
+                  [
+                    3,
+                    120
+                  ],
+                  [
+                    4,
+                    160
+                  ],
+                  [
+                    5,
+                    200
+                  ],
+                  [
+                    6,
+                    240
+                  ]
+                ],
+                "n": "A"
+              },
+              {
+                "p": [
+                  [
+                    0,
+                    120
+                  ],
+                  [
+                    1,
+                    120
+                  ],
+                  [
+                    2,
+                    120
+                  ],
+                  [
+                    3,
+                    120
+                  ],
+                  [
+                    4,
+                    120
+                  ],
+                  [
+                    5,
+                    120
+                  ],
+                  [
+                    6,
+                    120
+                  ]
+                ],
+                "n": "B"
+              }
+            ],
+            "xl": "hours",
+            "yl": "kilometers"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many liters are in each tank when they hold the same?",
+          "answer": "50",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "One space up stands for 50 liters. The lines cross above 30 minutes, at the height of 50 liters."
+            },
+            {
+              "option": "100",
+              "text": "The lines cross one space lower. The lines cross above 30 minutes, at the height of 50 liters."
+            },
+            {
+              "option": "75",
+              "text": "The lines cross on a line of the grid, not between two. The lines cross above 30 minutes, at the height of 50 liters."
+            }
+          ],
+          "right": "50. The lines cross above 30 minutes, at the height of 50 liters.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sx": 10,
+            "sy": 50,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    100
+                  ],
+                  [
+                    30,
+                    50
+                  ],
+                  [
+                    60,
+                    0
+                  ]
+                ],
+                "n": "A"
+              },
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    30,
+                    50
+                  ],
+                  [
+                    60,
+                    100
+                  ]
+                ],
+                "n": "B"
+              }
+            ],
+            "xl": "minutes",
+            "yl": "liters"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What do you learn from the point on both lines?",
+          "answer": "20 posters cost $150 in both shops",
+          "wrong": [
+            {
+              "option": "Both shops start at $150",
+              "text": "The start is on the left, at 0 posters. The lines cross above 20 posters, at the height of 150 dollars."
+            },
+            {
+              "option": "20 posters cost $200 in both shops",
+              "text": "Where the lines cross, the height is 150. The lines cross above 20 posters, at the height of 150 dollars."
+            },
+            {
+              "option": "20 posters cost $150 more in shop B",
+              "text": "Where the lines cross, both have the same amount. The lines cross above 20 posters, at the height of 150 dollars."
+            }
+          ],
+          "right": "20 posters cost $150 in both shops. The lines cross above 20 posters, at the height of 150 dollars.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sx": 10,
+            "sy": 50,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    150
+                  ],
+                  [
+                    10,
+                    150
+                  ],
+                  [
+                    20,
+                    150
+                  ],
+                  [
+                    30,
+                    150
+                  ],
+                  [
+                    40,
+                    150
+                  ],
+                  [
+                    50,
+                    150
+                  ],
+                  [
+                    60,
+                    150
+                  ]
+                ],
+                "n": "A"
+              },
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    20,
+                    150
+                  ],
+                  [
+                    40,
+                    300
+                  ]
+                ],
+                "n": "B"
+              }
+            ],
+            "xl": "posters",
+            "yl": "dollars"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "When does account A hold less than account B?",
+          "answer": "In the first 3 weeks",
+          "wrong": [
+            {
+              "option": "Only after exactly 3 weeks",
+              "text": "There the lines cross, so both are equal. The line A is below the line B to the left of the point where they cross."
+            },
+            {
+              "option": "All the time",
+              "text": "The lines cross at 3 weeks. After that, the other line is on top. The line A is below the line B to the left of the point where they cross."
+            },
+            {
+              "option": "After more than 3 weeks",
+              "text": "There the line A is above the line B. The line A is below the line B to the left of the point where they cross."
+            }
+          ],
+          "right": "In the first 3 weeks. The line A is below the line B to the left of the point where they cross.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sy": 100,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    200
+                  ],
+                  [
+                    1,
+                    300
+                  ],
+                  [
+                    2,
+                    400
+                  ],
+                  [
+                    3,
+                    500
+                  ],
+                  [
+                    4,
+                    600
+                  ]
+                ],
+                "n": "A"
+              },
+              {
+                "p": [
+                  [
+                    0,
+                    400
+                  ],
+                  [
+                    3,
+                    500
+                  ],
+                  [
+                    6,
+                    600
+                  ]
+                ],
+                "n": "B"
+              }
+            ],
+            "xl": "weeks",
+            "yl": "dollars"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Bike rental A costs $27 plus $11 an hour. Rental B costs $38 plus $10 an hour. At which point (hours, dollars) do the two graphs cross?",
+          "answer": "(11, 148)",
+          "wrong": [
+            {
+              "option": "(10, 138)",
+              "text": "There B has 138, but A has 137. 27 + 11 × 11 = 148, and 38 + 10 × 11 = 148: both are equal for 11 hours."
+            },
+            {
+              "option": "(12, 159)",
+              "text": "There A has 159, but B has 158. 27 + 11 × 11 = 148, and 38 + 10 × 11 = 148: both are equal for 11 hours."
+            },
+            {
+              "option": "(11, 110)",
+              "text": "The 38 from the start are missing in B. 27 + 11 × 11 = 148, and 38 + 10 × 11 = 148: both are equal for 11 hours."
+            }
+          ],
+          "right": "(11, 148). 27 + 11 × 11 = 148, and 38 + 10 × 11 = 148: both are equal for 11 hours."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many kilometers are between A and B after 9 hours?",
+          "answer": "140",
+          "wrong": [
+            {
+              "option": "40",
+              "text": "That is the difference at the start. The lines go on in the same way. A reaches 270 and B 130: 270 − 130 = 140."
+            },
+            {
+              "option": "160",
+              "text": "The scale is read one space wrong. The lines go on in the same way. A reaches 270 and B 130: 270 − 130 = 140."
+            },
+            {
+              "option": "270",
+              "text": "That is the greater amount for 9 hours. Subtract the smaller one. The lines go on in the same way. A reaches 270 and B 130: 270 − 130 = 140."
+            }
+          ],
+          "right": "140. The lines go on in the same way. A reaches 270 and B 130: 270 − 130 = 140.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sy": 20,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    60
+                  ],
+                  [
+                    4,
+                    120
+                  ]
+                ],
+                "n": "A"
+              },
+              {
+                "p": [
+                  [
+                    0,
+                    40
+                  ],
+                  [
+                    2,
+                    60
+                  ],
+                  [
+                    4,
+                    80
+                  ],
+                  [
+                    6,
+                    100
+                  ]
+                ],
+                "n": "B"
+              }
+            ],
+            "xl": "hours",
+            "yl": "kilometers"
+          }
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "What the crossing point means",
+        "text": "In a story with two changing amounts, each one is a line. Where the lines cross, both amounts are equal. Go down from this point to read for which x it happens, and go across to read the amount. Look at the scale: a space can stand for more than 1. To the left of the point one line is lower, to the right the other one. So the graph also shows which offer is cheaper, and when. A line starts at its fixed amount, and its slope is the rate."
+      },
+      {
+        "heading": "Example",
+        "text": "Hall A costs $500 plus $20 a guest, hall B $100 plus $40 a guest. For 20 guests, both cost **$900**. With fewer guests, B is cheaper, with more guests A."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "After how many minutes do tanks A and B hold the same?",
+            "answer": "10",
+            "wrong": [
+              {
+                "option": "5",
+                "text": "There the two lines are not at the same height. The lines cross above 10 minutes, at the height of 40 gallons."
+              },
+              {
+                "option": "2",
+                "text": "Count what a space stands for: 5 minutes. The lines cross above 10 minutes, at the height of 40 gallons."
+              },
+              {
+                "option": "15",
+                "text": "There the two lines are not at the same height. The lines cross above 10 minutes, at the height of 40 gallons."
+              }
+            ],
+            "right": "10. The lines cross above 10 minutes, at the height of 40 gallons.",
+            "pic": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sx": 5,
+              "sy": 40,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      40
+                    ],
+                    [
+                      5,
+                      40
+                    ],
+                    [
+                      10,
+                      40
+                    ],
+                    [
+                      15,
+                      40
+                    ],
+                    [
+                      20,
+                      40
+                    ],
+                    [
+                      25,
+                      40
+                    ],
+                    [
+                      30,
+                      40
+                    ]
+                  ],
+                  "n": "A"
+                },
+                {
+                  "p": [
+                    [
+                      0,
+                      80
+                    ],
+                    [
+                      10,
+                      40
+                    ],
+                    [
+                      20,
+                      0
+                    ]
+                  ],
+                  "n": "B"
+                }
+              ],
+              "xl": "minutes",
+              "yl": "gallons"
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "How many miles from the city do A and B meet?",
+            "answer": "75",
+            "wrong": [
+              {
+                "option": "4",
+                "text": "That is the number of hours. Read the miles on the axis that goes up. The lines cross above 4 hours, at the height of 75 miles."
+              },
+              {
+                "option": "50",
+                "text": "The lines cross one space higher. The lines cross above 4 hours, at the height of 75 miles."
+              },
+              {
+                "option": "100",
+                "text": "The lines cross one space lower. The lines cross above 4 hours, at the height of 75 miles."
+              }
+            ],
+            "right": "75. The lines cross above 4 hours, at the height of 75 miles.",
+            "pic": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sx": 2,
+              "sy": 25,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      50
+                    ],
+                    [
+                      4,
+                      75
+                    ],
+                    [
+                      8,
+                      100
+                    ],
+                    [
+                      12,
+                      125
+                    ]
+                  ],
+                  "n": "A"
+                },
+                {
+                  "p": [
+                    [
+                      0,
+                      75
+                    ],
+                    [
+                      2,
+                      75
+                    ],
+                    [
+                      4,
+                      75
+                    ],
+                    [
+                      6,
+                      75
+                    ],
+                    [
+                      8,
+                      75
+                    ],
+                    [
+                      10,
+                      75
+                    ],
+                    [
+                      12,
+                      75
+                    ]
+                  ],
+                  "n": "B"
+                }
+              ],
+              "xl": "hours",
+              "yl": "miles"
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "What do you learn from the point on both lines?",
+            "answer": "For 3 hours, both rentals cost $20",
+            "wrong": [
+              {
+                "option": "For 20 hours, both rentals cost $3",
+                "text": "The two numbers are switched: the hours go across. The lines cross above 3 hours, at the height of 20 dollars."
+              },
+              {
+                "option": "Both rentals start at $20",
+                "text": "The start is on the left, at 0 hours. The lines cross above 3 hours, at the height of 20 dollars."
+              },
+              {
+                "option": "For 3 hours, both rentals cost $5",
+                "text": "Where the lines cross, the height is 20. The lines cross above 3 hours, at the height of 20 dollars."
+              }
+            ],
+            "right": "For 3 hours, both rentals cost $20. The lines cross above 3 hours, at the height of 20 dollars.",
+            "pic": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sy": 5,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      5
+                    ],
+                    [
+                      1,
+                      10
+                    ],
+                    [
+                      2,
+                      15
+                    ],
+                    [
+                      3,
+                      20
+                    ],
+                    [
+                      4,
+                      25
+                    ],
+                    [
+                      5,
+                      30
+                    ]
+                  ],
+                  "n": "A"
+                },
+                {
+                  "p": [
+                    [
+                      0,
+                      20
+                    ],
+                    [
+                      1,
+                      20
+                    ],
+                    [
+                      2,
+                      20
+                    ],
+                    [
+                      3,
+                      20
+                    ],
+                    [
+                      4,
+                      20
+                    ],
+                    [
+                      5,
+                      20
+                    ],
+                    [
+                      6,
+                      20
+                    ]
+                  ],
+                  "n": "B"
+                }
+              ],
+              "xl": "hours",
+              "yl": "dollars"
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "At which times is less water in A than in B?",
+            "answer": "After more than 30 minutes",
+            "wrong": [
+              {
+                "option": "All the time",
+                "text": "The lines cross at 30 minutes. After that, the other line is on top. The line A is below the line B to the right of the point where they cross."
+              },
+              {
+                "option": "Only after exactly 30 minutes",
+                "text": "There the lines cross, so both are equal. The line A is below the line B to the right of the point where they cross."
+              },
+              {
+                "option": "In the first 30 minutes",
+                "text": "There the line A is above the line B. The line A is below the line B to the right of the point where they cross."
+              }
+            ],
+            "right": "After more than 30 minutes. The line A is below the line B to the right of the point where they cross.",
+            "pic": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sx": 10,
+              "sy": 40,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      120
+                    ],
+                    [
+                      30,
+                      80
+                    ],
+                    [
+                      60,
+                      40
+                    ]
+                  ],
+                  "n": "A"
+                },
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      30,
+                      80
+                    ],
+                    [
+                      60,
+                      160
+                    ]
+                  ],
+                  "n": "B"
+                }
+              ],
+              "xl": "minutes",
+              "yl": "gallons"
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Bike rental A costs $26 plus $14 an hour. Rental B costs $68 plus $11 an hour. You graph both, with (hours, dollars). Where do the lines cross?",
+            "answer": "(14, 222)",
+            "wrong": [
+              {
+                "option": "(13, 211)",
+                "text": "There B has 211, but A has 208. 26 + 14 × 14 = 222, and 68 + 11 × 14 = 222: both are equal for 14 hours."
+              },
+              {
+                "option": "(15, 236)",
+                "text": "There A has 236, but B has 233. 26 + 14 × 14 = 222, and 68 + 11 × 14 = 222: both are equal for 14 hours."
+              },
+              {
+                "option": "(14, 196)",
+                "text": "The 26 from the start are missing in A. 26 + 14 × 14 = 222, and 68 + 11 × 14 = 222: both are equal for 14 hours."
+              }
+            ],
+            "right": "(14, 222). 26 + 14 × 14 = 222, and 68 + 11 × 14 = 222: both are equal for 14 hours."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "How many miles are between A and B after 28 hours?",
+            "answer": "275",
+            "wrong": [
+              {
+                "option": "250",
+                "text": "The scale is read one space wrong. The lines go on in the same way. A reaches 100 and B 375: 375 − 100 = 275."
+              },
+              {
+                "option": "75",
+                "text": "That is the difference at the start. The lines go on in the same way. A reaches 100 and B 375: 375 − 100 = 275."
+              },
+              {
+                "option": "100",
+                "text": "That is the smaller amount for 28 hours. Subtract it from the greater one. The lines go on in the same way. A reaches 100 and B 375: 375 − 100 = 275."
+              }
+            ],
+            "right": "275. The lines go on in the same way. A reaches 100 and B 375: 375 − 100 = 275.",
+            "pic": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sx": 2,
+              "sy": 25,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      100
+                    ],
+                    [
+                      2,
+                      100
+                    ],
+                    [
+                      4,
+                      100
+                    ],
+                    [
+                      6,
+                      100
+                    ],
+                    [
+                      8,
+                      100
+                    ],
+                    [
+                      10,
+                      100
+                    ],
+                    [
+                      12,
+                      100
+                    ]
+                  ],
+                  "n": "A"
+                },
+                {
+                  "p": [
+                    [
+                      0,
+                      25
+                    ],
+                    [
+                      2,
+                      50
+                    ],
+                    [
+                      4,
+                      75
+                    ],
+                    [
+                      6,
+                      100
+                    ],
+                    [
+                      8,
+                      125
+                    ],
+                    [
+                      10,
+                      150
+                    ]
+                  ],
+                  "n": "B"
+                }
+              ],
+              "xl": "hours",
+              "yl": "miles"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,613 @@
+{
+  "id": "g8-3.4.6",
+  "number": "3.4.6",
+  "name": "Interpret points on the graph of a linear function",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "What does a point say?",
+      "text": "In the graph of a story, every point joins two facts. The first number is read across, for example the time. The second is read going up, for example an amount. So a point says: after this time, there is this amount. The point on the vertical axis shows the start. A point on the horizontal axis shows when the amount is 0. Where two lines meet, both have the same amount at the same time. One point alone does not show the rate."
+    },
+    {
+      "heading": "Example",
+      "text": "Distance over time: the point (70, 4,900) means that after 70 seconds, the distance is **4,900**. It does not mean 4,900 in every second."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The height of a tree: what does P tell you?",
+          "answer": "After 2 years: 3 meters",
+          "wrong": [
+            {
+              "option": "More by 3 in 2 years",
+              "text": "It started at 2, so the change is 1. P is above 2 years and at the height of 3 meters."
+            },
+            {
+              "option": "After 3 years: 2 meters",
+              "text": "The first number, 2, is read at the bottom: years. P is above 2 years and at the height of 3 meters."
+            },
+            {
+              "option": "3 meters at the start",
+              "text": "The start is at 0 years: 2 meters. P is above 2 years and at the height of 3 meters."
+            }
+          ],
+          "right": "After 2 years: 3 meters. P is above 2 years and at the height of 3 meters.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sx": 2,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    6,
+                    5
+                  ],
+                  [
+                    8,
+                    6
+                  ]
+                ]
+              }
+            ],
+            "xl": "years",
+            "yl": "meters",
+            "pts": [
+              [
+                2,
+                3,
+                "P"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Water in a tank: what does P tell you?",
+          "answer": "300 liters at the start",
+          "wrong": [
+            {
+              "option": "300 liters at the end",
+              "text": "The point is on the left, where the time starts. P is above 0 minutes: that is the y-intercept."
+            },
+            {
+              "option": "300 liters each minute",
+              "text": "One point shows one moment, not the change. P is above 0 minutes: that is the y-intercept."
+            },
+            {
+              "option": "0 liters after 300 minutes",
+              "text": "The point is above 0 on the axis for the time. P is above 0 minutes: that is the y-intercept."
+            }
+          ],
+          "right": "300 liters at the start. P is above 0 minutes: that is the y-intercept.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sy": 50,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    300
+                  ],
+                  [
+                    3,
+                    200
+                  ],
+                  [
+                    6,
+                    100
+                  ]
+                ]
+              }
+            ],
+            "xl": "minutes",
+            "yl": "liters",
+            "pts": [
+              [
+                0,
+                300,
+                "P"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The height of a drone: what does P tell you?",
+          "answer": "The drone is on the ground after 6 seconds",
+          "wrong": [
+            {
+              "option": "It is at 60 meters after 6 seconds",
+              "text": "At P, the line is at 0 meters. P is at 0 meters and above 6 seconds."
+            },
+            {
+              "option": "The drone is on the ground at the start",
+              "text": "P is above 6, not above 0. The start is 60 meters. P is at 0 meters and above 6 seconds."
+            },
+            {
+              "option": "It falls by 6 meters each second",
+              "text": "6 is a number of seconds. P is at 0 meters and above 6 seconds."
+            }
+          ],
+          "right": "The drone is on the ground after 6 seconds. P is at 0 meters and above 6 seconds.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sx": 2,
+            "sy": 20,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    60
+                  ],
+                  [
+                    2,
+                    40
+                  ],
+                  [
+                    4,
+                    20
+                  ],
+                  [
+                    6,
+                    0
+                  ]
+                ]
+              }
+            ],
+            "xl": "seconds",
+            "yl": "meters",
+            "pts": [
+              [
+                6,
+                0,
+                "P"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Water in a pool is graphed over the minutes. Which point means 103 liters after 9 minutes?",
+          "answer": "(9, 103)",
+          "wrong": [
+            {
+              "option": "(0, 103)",
+              "text": "That point means 103 liters at the start. The minutes are read across, the liters going up."
+            },
+            {
+              "option": "(9, 0)",
+              "text": "That point means 0 liters after 9 minutes. The minutes are read across, the liters going up."
+            },
+            {
+              "option": "(103, 9)",
+              "text": "The minutes come first in a point. The minutes are read across, the liters going up."
+            }
+          ],
+          "right": "(9, 103). The minutes are read across, the liters going up."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "C = 12n + 39 is the cost in dollars of an order of n shirts. What does the point (3, 75) of the graph mean?",
+          "answer": "3 shirts cost $75",
+          "wrong": [
+            {
+              "option": "75 shirts cost $3",
+              "text": "The first number, 3, is n. n = 3 and C = 75: 12 × 3 + 39 = 75."
+            },
+            {
+              "option": "Each shirt costs $75",
+              "text": "Each one costs $12, the slope. n = 3 and C = 75: 12 × 3 + 39 = 75."
+            },
+            {
+              "option": "The shipping fee is $75",
+              "text": "The fee is $39, the value for n = 0. n = 3 and C = 75: 12 × 3 + 39 = 75."
+            }
+          ],
+          "right": "3 shirts cost $75. n = 3 and C = 75: 12 × 3 + 39 = 75."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The lines cross at one point. What does it tell you?",
+          "answer": "After 20 seconds, both are at 80 meters",
+          "wrong": [
+            {
+              "option": "After 20 seconds, B is 80 meters ahead",
+              "text": "Where the lines meet, there is no difference. The lines meet above 20 seconds, at the height of 80 meters."
+            },
+            {
+              "option": "Both start at 80 meters",
+              "text": "At 0 seconds, A is at 20 and B is at 100. The lines meet above 20 seconds, at the height of 80 meters."
+            },
+            {
+              "option": "After 80 seconds, both are at 20 meters",
+              "text": "The seconds are read across, the meters going up. The lines meet above 20 seconds, at the height of 80 meters."
+            }
+          ],
+          "right": "After 20 seconds, both are at 80 meters. The lines meet above 20 seconds, at the height of 80 meters.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sx": 10,
+            "sy": 20,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    20
+                  ],
+                  [
+                    20,
+                    80
+                  ]
+                ],
+                "n": "A"
+              },
+              {
+                "p": [
+                  [
+                    0,
+                    100
+                  ],
+                  [
+                    20,
+                    80
+                  ],
+                  [
+                    40,
+                    60
+                  ],
+                  [
+                    60,
+                    40
+                  ]
+                ],
+                "n": "B"
+              }
+            ],
+            "xl": "seconds",
+            "yl": "meters"
+          }
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "What does a point say?",
+        "text": "In the graph of a story, every point joins two facts. The first number is read across, for example the time. The second is read going up, for example an amount. So a point says: after this time, there is this amount. The point on the vertical axis shows the start. A point on the horizontal axis shows when the amount is 0. Where two lines meet, both have the same amount at the same time. One point alone does not show the rate."
+      },
+      {
+        "heading": "Example",
+        "text": "Distance over time: the point (70, 4,900) means that after 70 seconds, the distance is **4,900**. It does not mean 4,900 in every second."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Water in a pool. What does the point P mean?",
+            "answer": "After 20 minutes: 180 gallons",
+            "wrong": [
+              {
+                "option": "After 180 minutes: 20 gallons",
+                "text": "The first number, 20, is read at the bottom: minutes. P is above 20 minutes and at the height of 180 gallons."
+              },
+              {
+                "option": "180 gallons at the start",
+                "text": "The start is at 0 minutes: 60 gallons. P is above 20 minutes and at the height of 180 gallons."
+              },
+              {
+                "option": "More by 180 in 20 minutes",
+                "text": "It started at 60, so the change is 120. P is above 20 minutes and at the height of 180 gallons."
+              }
+            ],
+            "right": "After 20 minutes: 180 gallons. P is above 20 minutes and at the height of 180 gallons.",
+            "pic": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sx": 5,
+              "sy": 60,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      60
+                    ],
+                    [
+                      10,
+                      120
+                    ],
+                    [
+                      20,
+                      180
+                    ],
+                    [
+                      30,
+                      240
+                    ]
+                  ]
+                }
+              ],
+              "xl": "minutes",
+              "yl": "gallons",
+              "pts": [
+                [
+                  20,
+                  180,
+                  "P"
+                ]
+              ]
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Water in a tank: what does P tell you?",
+            "answer": "120 gallons at the start",
+            "wrong": [
+              {
+                "option": "120 gallons at the end",
+                "text": "The point is on the left, where the time starts. P is above 0 minutes: that is the y-intercept."
+              },
+              {
+                "option": "60 gallons at the start",
+                "text": "60 is the change in 4 minutes. P is above 0 minutes: that is the y-intercept."
+              },
+              {
+                "option": "0 gallons after 120 minutes",
+                "text": "The point is above 0 on the axis for the time. P is above 0 minutes: that is the y-intercept."
+              }
+            ],
+            "right": "120 gallons at the start. P is above 0 minutes: that is the y-intercept.",
+            "pic": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sx": 2,
+              "sy": 20,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      120
+                    ],
+                    [
+                      4,
+                      60
+                    ],
+                    [
+                      8,
+                      0
+                    ]
+                  ]
+                }
+              ],
+              "xl": "minutes",
+              "yl": "gallons",
+              "pts": [
+                [
+                  0,
+                  120,
+                  "P"
+                ]
+              ]
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Water in a tank: what does P tell you?",
+            "answer": "The tank is empty after 25 minutes",
+            "wrong": [
+              {
+                "option": "It falls by 25 gallons each minute",
+                "text": "25 is a number of minutes. P is at 0 gallons and above 25 minutes."
+              },
+              {
+                "option": "It is at 200 gallons after 25 minutes",
+                "text": "At P, the line is at 0 gallons. P is at 0 gallons and above 25 minutes."
+              },
+              {
+                "option": "The tank is empty at the start",
+                "text": "P is above 25, not above 0. The start is 200 gallons. P is at 0 gallons and above 25 minutes."
+              }
+            ],
+            "right": "The tank is empty after 25 minutes. P is at 0 gallons and above 25 minutes.",
+            "pic": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sx": 5,
+              "sy": 40,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      200
+                    ],
+                    [
+                      5,
+                      160
+                    ],
+                    [
+                      10,
+                      120
+                    ],
+                    [
+                      15,
+                      80
+                    ],
+                    [
+                      20,
+                      40
+                    ],
+                    [
+                      25,
+                      0
+                    ]
+                  ]
+                }
+              ],
+              "xl": "minutes",
+              "yl": "gallons",
+              "pts": [
+                [
+                  25,
+                  0,
+                  "P"
+                ]
+              ]
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Water in a tank is graphed over the minutes. Which point means 32 gallons after 4 minutes?",
+            "answer": "(4, 32)",
+            "wrong": [
+              {
+                "option": "(32, 4)",
+                "text": "The minutes come first in a point. The minutes are read across, the gallons going up."
+              },
+              {
+                "option": "(0, 4)",
+                "text": "The minutes come first in a point. The minutes are read across, the gallons going up."
+              },
+              {
+                "option": "(0, 32)",
+                "text": "That point means 32 gallons at the start. The minutes are read across, the gallons going up."
+              }
+            ],
+            "right": "(4, 32). The minutes are read across, the gallons going up."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "C = 16n + 15 is the cost in dollars of an order of n shirts. What does the point (12, 207) of the graph mean?",
+            "answer": "12 shirts cost $207",
+            "wrong": [
+              {
+                "option": "The shipping fee is $207",
+                "text": "The fee is $15, the value for n = 0. n = 12 and C = 207: 16 × 12 + 15 = 207."
+              },
+              {
+                "option": "12 more shirts cost $207 more",
+                "text": "16 × 12 = 192 is the cost without the $15. n = 12 and C = 207: 16 × 12 + 15 = 207."
+              },
+              {
+                "option": "Each shirt costs $207",
+                "text": "Each one costs $16, the slope. n = 12 and C = 207: 16 × 12 + 15 = 207."
+              }
+            ],
+            "right": "12 shirts cost $207. n = 12 and C = 207: 16 × 12 + 15 = 207."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The lines cross at one point. What does it tell you?",
+            "answer": "After 15 seconds, both are at 30 feet",
+            "wrong": [
+              {
+                "option": "After 30 seconds, both are at 15 feet",
+                "text": "The seconds are read across, the feet going up. The lines meet above 15 seconds, at the height of 30 feet."
+              },
+              {
+                "option": "After 15 seconds, B is 30 feet ahead",
+                "text": "Where the lines meet, there is no difference. The lines meet above 15 seconds, at the height of 30 feet."
+              },
+              {
+                "option": "Both start at 30 feet",
+                "text": "At 0 seconds, A is at 0 and B is at 45. The lines meet above 15 seconds, at the height of 30 feet."
+              }
+            ],
+            "right": "After 15 seconds, both are at 30 feet. The lines meet above 15 seconds, at the height of 30 feet.",
+            "pic": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sx": 5,
+              "sy": 15,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      15,
+                      30
+                    ],
+                    [
+                      30,
+                      60
+                    ]
+                  ],
+                  "n": "A"
+                },
+                {
+                  "p": [
+                    [
+                      0,
+                      45
+                    ],
+                    [
+                      15,
+                      30
+                    ],
+                    [
+                      30,
+                      15
+                    ]
+                  ],
+                  "n": "B"
+                }
+              ],
+              "xl": "seconds",
+              "yl": "feet"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

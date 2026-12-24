@@ -1,0 +1,356 @@
+{
+  "id": "g8-8.1.1",
+  "number": "8.1.1",
+  "name": "Surface area of cylinders",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two circles and a rectangle",
+      "text": "Unroll a cylinder: its net has two equal circles, the bases, and one rectangle, the curved side. The rectangle is as long as the circumference of the base, 2 × π × r, and as high as the cylinder. So the surface area is 2 × π × r² + 2 × π × r × h. If a base is open or covered, leave it out. If the diameter is given, take half of it first. “In terms of π” means: keep the sign π in your answer. Otherwise use 3.14. If the height is missing, subtract the bases first, and then divide."
+    },
+    {
+      "heading": "Example",
+      "text": "The radius is 50 and the height is 77. The bases are 2 × π × 50² = 5,000π, and the side is 2 × π × 50 × 77 = 7,700π. The surface area is **12,700π**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the surface area in terms of π?",
+          "answer": "220π m²",
+          "wrong": [
+            {
+              "option": "540π m²",
+              "text": "That uses the diameter instead of the radius. The radius is 10 ÷ 2 = 5. Two bases: 2 × π × 5² = 50π. Side: 2 × π × 5 × 17 = 170π. Together: 220π."
+            },
+            {
+              "option": "425π m²",
+              "text": "That is the volume, not the surface area. The radius is 10 ÷ 2 = 5. Two bases: 2 × π × 5² = 50π. Side: 2 × π × 5 × 17 = 170π. Together: 220π."
+            },
+            {
+              "option": "270π m²",
+              "text": "Each base counts once: two circles, not four. The radius is 10 ÷ 2 = 5. Two bases: 2 × π × 5² = 50π. Side: 2 × π × 5 × 17 = 170π. Together: 220π."
+            }
+          ],
+          "right": "220π m². The radius is 10 ÷ 2 = 5. Two bases: 2 × π × 5² = 50π. Side: 2 × π × 5 × 17 = 170π. Together: 220π.",
+          "pic": {
+            "kind": "rsol",
+            "s": "cyl",
+            "r": 5,
+            "h": 17,
+            "t": {
+              "d": "10 m",
+              "h": "17 m"
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "This net makes a cylinder. How long is the side with “?”?",
+          "answer": "14π cm",
+          "wrong": [
+            {
+              "option": "21π cm",
+              "text": "The circumference is 2 × π × r. The radius is 14 ÷ 2 = 7. The side goes once around the circle: 2 × π × 7 = 14π."
+            },
+            {
+              "option": "28π cm",
+              "text": "That uses the diameter instead of the radius. The radius is 14 ÷ 2 = 7. The side goes once around the circle: 2 × π × 7 = 14π."
+            },
+            {
+              "option": "98π cm",
+              "text": "That is the area of both circles. The radius is 14 ÷ 2 = 7. The side goes once around the circle: 2 × π × 7 = 14π."
+            }
+          ],
+          "right": "14π cm. The radius is 14 ÷ 2 = 7. The side goes once around the circle: 2 × π × 7 = 14π.",
+          "pic": {
+            "kind": "rsol",
+            "s": "net",
+            "r": 7,
+            "h": 26,
+            "t": {
+              "d": "14 cm",
+              "h": "26 cm",
+              "c": "?"
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the surface area. Use 3.14 for π.",
+          "answer": "3,140 cm²",
+          "wrong": [
+            {
+              "option": "1,884 cm²",
+              "text": "The side is as long as the whole circumference, 2 × π × r. Two bases: 2 × π × 10² = 200π. Side: 2 × π × 10 × 40 = 800π. Together: 1,000π. 1,000 × 3.14 = 3,140."
+            },
+            {
+              "option": "7,536 cm²",
+              "text": "That uses the diameter instead of the radius. Two bases: 2 × π × 10² = 200π. Side: 2 × π × 10 × 40 = 800π. Together: 1,000π. 1,000 × 3.14 = 3,140."
+            },
+            {
+              "option": "3,768 cm²",
+              "text": "Each base counts once: two circles, not four. Two bases: 2 × π × 10² = 200π. Side: 2 × π × 10 × 40 = 800π. Together: 1,000π. 1,000 × 3.14 = 3,140."
+            }
+          ],
+          "right": "3,140 cm². Two bases: 2 × π × 10² = 200π. Side: 2 × π × 10 × 40 = 800π. Together: 1,000π. 1,000 × 3.14 = 3,140.",
+          "pic": {
+            "kind": "rsol",
+            "s": "cyl",
+            "r": 10,
+            "h": 40,
+            "t": {
+              "r": "10 cm",
+              "h": "40 cm"
+            },
+            "lie": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A can has a radius of 15 cm and a height of 18 cm. A paper label covers its whole curved side. How large is the label? Use 3.14 for π.",
+          "answer": "1,695.6 cm²",
+          "wrong": [
+            {
+              "option": "847.8 cm²",
+              "text": "The label is as long as the whole circumference. Only the curved side counts: 2 × π × 15 × 18 = 540π. 540 × 3.14 = 1,695.6."
+            },
+            {
+              "option": "1,413 cm²",
+              "text": "Those are the two bases. Only the curved side counts: 2 × π × 15 × 18 = 540π. 540 × 3.14 = 1,695.6."
+            },
+            {
+              "option": "3,391.2 cm²",
+              "text": "That uses the diameter instead of the radius. Only the curved side counts: 2 × π × 15 × 18 = 540π. 540 × 3.14 = 1,695.6."
+            }
+          ],
+          "right": "1,695.6 cm². Only the curved side counts: 2 × π × 15 × 18 = 540π. 540 × 3.14 = 1,695.6."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A cylinder has a surface area of 156π m² and a radius of 6 m. How high is it?",
+          "answer": "7 m",
+          "wrong": [
+            {
+              "option": "1 m",
+              "text": "Subtract the two bases only once. Two bases: 2 × π × 6² = 72π. The curved side has 156π − 72π = 84π, and 84 ÷ 12 = 7."
+            },
+            {
+              "option": "3.5 m",
+              "text": "Divide by the circumference, 2 × π × r, not by twice of it. Two bases: 2 × π × 6² = 72π. The curved side has 156π − 72π = 84π, and 84 ÷ 12 = 7."
+            },
+            {
+              "option": "5 m",
+              "text": "That is 2 too little. Two bases: 2 × π × 6² = 72π. The curved side has 156π − 72π = 84π, and 84 ÷ 12 = 7."
+            }
+          ],
+          "right": "7 m. Two bases: 2 × π × 6² = 72π. The curved side has 156π − 72π = 84π, and 84 ÷ 12 = 7."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A cylinder has a surface area of 378π m². Its radius and its height are both multiplied by 3. What is the new surface area in terms of π?",
+          "answer": "3,402π m²",
+          "wrong": [
+            {
+              "option": "2,268π m²",
+              "text": "Multiply by 3 twice, not by 6. Both lengths grow 3 times, so the area grows 3² = 9 times: 9 × 378π = 3,402π."
+            },
+            {
+              "option": "6,804π m²",
+              "text": "Multiply only by 3². Both lengths grow 3 times, so the area grows 3² = 9 times: 9 × 378π = 3,402π."
+            },
+            {
+              "option": "10,206π m²",
+              "text": "The volume grows 3³ times, the area only 3² times. Both lengths grow 3 times, so the area grows 3² = 9 times: 9 × 378π = 3,402π."
+            }
+          ],
+          "right": "3,402π m². Both lengths grow 3 times, so the area grows 3² = 9 times: 9 × 378π = 3,402π."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Two circles and a rectangle",
+        "text": "Unroll a cylinder: its net has two equal circles, the bases, and one rectangle, the curved side. The rectangle is as long as the circumference of the base, 2 × π × r, and as high as the cylinder. So the surface area is 2 × π × r² + 2 × π × r × h. If a base is open or covered, leave it out. If the diameter is given, take half of it first. “In terms of π” means: keep the sign π in your answer. Otherwise use 3.14. If the height is missing, subtract the bases first, and then divide."
+      },
+      {
+        "heading": "Example",
+        "text": "The radius is 50 and the height is 77. The bases are 2 × π × 50² = 5,000π, and the side is 2 × π × 50 × 77 = 7,700π. The surface area is **12,700π**."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Find the exact surface area, with π.",
+            "answer": "414π ft²",
+            "wrong": [
+              {
+                "option": "288π ft²",
+                "text": "The side is as long as the whole circumference, 2 × π × r. Two bases: 2 × π × 9² = 162π. Side: 2 × π × 9 × 14 = 252π. Together: 414π."
+              },
+              {
+                "option": "333π ft²",
+                "text": "A cylinder has two bases, not one. Two bases: 2 × π × 9² = 162π. Side: 2 × π × 9 × 14 = 252π. Together: 414π."
+              },
+              {
+                "option": "576π ft²",
+                "text": "Each base counts once: two circles, not four. Two bases: 2 × π × 9² = 162π. Side: 2 × π × 9 × 14 = 252π. Together: 414π."
+              }
+            ],
+            "right": "414π ft². Two bases: 2 × π × 9² = 162π. Side: 2 × π × 9 × 14 = 252π. Together: 414π.",
+            "pic": {
+              "kind": "rsol",
+              "s": "cyl",
+              "r": 9,
+              "h": 14,
+              "t": {
+                "r": "9 ft",
+                "h": "14 ft"
+              }
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "This net makes a cylinder. How large is its rectangle?",
+            "answer": "672π in.²",
+            "wrong": [
+              {
+                "option": "52π in.²",
+                "text": "Multiply the two sides, do not add them. The radius is 24 ÷ 2 = 12. The rectangle is as long as the circumference: 2 × π × 12 × 28 = 672π."
+              },
+              {
+                "option": "288π in.²",
+                "text": "Those are the two circles. The radius is 24 ÷ 2 = 12. The rectangle is as long as the circumference: 2 × π × 12 × 28 = 672π."
+              },
+              {
+                "option": "960π in.²",
+                "text": "That is the whole net, with both circles. The radius is 24 ÷ 2 = 12. The rectangle is as long as the circumference: 2 × π × 12 × 28 = 672π."
+              }
+            ],
+            "right": "672π in.². The radius is 24 ÷ 2 = 12. The rectangle is as long as the circumference: 2 × π × 12 × 28 = 672π.",
+            "pic": {
+              "kind": "rsol",
+              "s": "net",
+              "r": 12,
+              "h": 28,
+              "t": {
+                "d": "24 in.",
+                "h": "28 in."
+              }
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Find the surface area. Use 3.14 for π.",
+            "answer": "3,604.72 ft²",
+            "wrong": [
+              {
+                "option": "2,461.76 ft²",
+                "text": "The bases are areas, so square the radius. The radius is 28 ÷ 2 = 14. Two bases: 2 × π × 14² = 392π. Side: 2 × π × 14 × 27 = 756π. Together: 1,148π. 1,148 × 3.14 = 3,604.72."
+              },
+              {
+                "option": "4,835.6 ft²",
+                "text": "Each base counts once: two circles, not four. The radius is 28 ÷ 2 = 14. Two bases: 2 × π × 14² = 392π. Side: 2 × π × 14 × 27 = 756π. Together: 1,148π. 1,148 × 3.14 = 3,604.72."
+              },
+              {
+                "option": "9,671.2 ft²",
+                "text": "That uses the diameter instead of the radius. The radius is 28 ÷ 2 = 14. Two bases: 2 × π × 14² = 392π. Side: 2 × π × 14 × 27 = 756π. Together: 1,148π. 1,148 × 3.14 = 3,604.72."
+              }
+            ],
+            "right": "3,604.72 ft². The radius is 28 ÷ 2 = 14. Two bases: 2 × π × 14² = 392π. Side: 2 × π × 14 × 27 = 756π. Together: 1,148π. 1,148 × 3.14 = 3,604.72.",
+            "pic": {
+              "kind": "rsol",
+              "s": "cyl",
+              "r": 14,
+              "h": 27,
+              "t": {
+                "d": "28 ft",
+                "h": "27 ft"
+              },
+              "lie": true
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A round pool has a radius of 6 ft and is 4 ft deep. Its floor and its wall get new tiles. How large is the area with tiles? Give it in terms of π.",
+            "answer": "84π ft²",
+            "wrong": [
+              {
+                "option": "60π ft²",
+                "text": "The side is as long as the whole circumference. Bottom: π × 6² = 36π. Side: 2 × π × 6 × 4 = 48π. Together: 84π."
+              },
+              {
+                "option": "36π ft²",
+                "text": "That is only the bottom. Bottom: π × 6² = 36π. Side: 2 × π × 6 × 4 = 48π. Together: 84π."
+              },
+              {
+                "option": "120π ft²",
+                "text": "One of the two circles is open. Bottom: π × 6² = 36π. Side: 2 × π × 6 × 4 = 48π. Together: 84π."
+              }
+            ],
+            "right": "84π ft². Bottom: π × 6² = 36π. Side: 2 × π × 6 × 4 = 48π. Together: 84π."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A cylinder has a surface area of 168π in.² and a radius of 2 in. How high is it?",
+            "answer": "40 in.",
+            "wrong": [
+              {
+                "option": "42 in.",
+                "text": "Subtract the two bases before you divide. Two bases: 2 × π × 2² = 8π. The curved side has 168π − 8π = 160π, and 160 ÷ 4 = 40."
+              },
+              {
+                "option": "80 in.",
+                "text": "Divide by the whole circumference, 2 × π × r. Two bases: 2 × π × 2² = 8π. The curved side has 168π − 8π = 160π, and 160 ÷ 4 = 40."
+              },
+              {
+                "option": "160 in.",
+                "text": "That is the curved side. Divide it by 2 × r. Two bases: 2 × π × 2² = 8π. The curved side has 168π − 8π = 160π, and 160 ÷ 4 = 40."
+              }
+            ],
+            "right": "40 in. Two bases: 2 × π × 2² = 8π. The curved side has 168π − 8π = 160π, and 160 ÷ 4 = 40."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Two equal cylinders have a diameter of 10 ft and a height of 59 ft. They are glued together, base on base, to one long cylinder. What is its surface area? Give it in terms of π.",
+            "answer": "1,230π ft²",
+            "wrong": [
+              {
+                "option": "1,205π ft²",
+                "text": "The top and the bottom both count. The radius is 10 ÷ 2 = 5. The new height is 118. Two bases: 2 × π × 5² = 50π. Side: 2 × π × 5 × 118 = 1,180π. Together: 1,230π."
+              },
+              {
+                "option": "1,180π ft²",
+                "text": "The top and the bottom count, too. The radius is 10 ÷ 2 = 5. The new height is 118. Two bases: 2 × π × 5² = 50π. Side: 2 × π × 5 × 118 = 1,180π. Together: 1,230π."
+              },
+              {
+                "option": "345π ft²",
+                "text": "The new cylinder is twice as high. The radius is 10 ÷ 2 = 5. The new height is 118. Two bases: 2 × π × 5² = 50π. Side: 2 × π × 5 × 118 = 1,180π. Together: 1,230π."
+              }
+            ],
+            "right": "1,230π ft². The radius is 10 ÷ 2 = 5. The new height is 118. Two bases: 2 × π × 5² = 50π. Side: 2 × π × 5 × 118 = 1,180π. Together: 1,230π."
+          }
+        ]
+      }
+    ]
+  }
+}

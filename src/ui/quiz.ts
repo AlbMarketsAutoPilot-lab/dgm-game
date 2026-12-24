@@ -92,12 +92,23 @@ export interface QuizResult {
 
 /** Text → HTML with exponents drawn as raised digits (the game's handwriting font has no ² ³ … of its own). */
 const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
-/** a minus sign never stands alone at the end of a line: −(−74), −|5| (word joiner after it) */
-const joined = (t: string) => t.replace(/−(?=[(|])/g, "−\u2060");
-/** Mixed numbers (2 3/8) stay on one line. */
-const m = (t: string) => joined(esc(t)).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (d) => `<sup>${[...d].map((c) => SUP.indexOf(c)).join("")}</sup>`).replace(/\b(\d+ \d+\/\d+)\b/g, '<span class="qz-nb">$1</span>');
+/** a minus sign never stands alone at the end of a line: −(−74), −|5| (word joiner after it), and words like
+ * y-intercept and x-axis never break after their letter */
+const joined = (t: string) => t.replace(/−(?=[(|])/g, "−\u2060").replace(/\b([a-z]-)(?=[a-z])/gi, "$1\u2060");
+/** Grade 8: √ and ∛ with a bar over what stands under them: a number or a letter (√45, √x), or a group in parentheses, which the
+ * bar replaces: √(9/16), ∛(−27), √((−5)²). */
+const RADICAL = '<svg viewBox="0 0 12 20" preserveAspectRatio="none" aria-hidden="true"><path d="M.8 12.4l2.3-1.3 3.3 7.4L11.6.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>';
+const roots = (t: string): string => t.replace(/([√∛])(?:\(((?:[^()]|\([^()]*\))*)\)|(\d[\d.,]*\d|\d|[a-z]))/g, (_, s: string, a?: string, b?: string) => `<span class="qz-root${s === "∛" ? " cube" : ""}"><span class="sr">${s}</span>${s === "∛" ? '<i aria-hidden="true">3</i>' : ""}${RADICAL}<span>${roots(a ?? b!)}</span></span>`);
+/** The length of an answer as it is seen: bars over digits and the parentheses under a root take no room. */
+const seen = (o: string) => o.replace(/[\u0305\u2060]/g, "").replace(/([√∛])\(([^()]*)\)/g, "$1$2").length;
+/** Mixed numbers (2 3/8) stay on one line; digits that repeat (0.2\u0305) get one bar. A root or a
+ * decimal with a bar stays on one line with the sign before it and the period after it. */
+const WHOLE = /[^\s*√∛]*(?:[√∛](?:\((?:[^()]|\([^()]*\))*\)|[\d.,]*\d|[a-z])[^\s*√∛]*)+|[^\s*]*\d\u0305[^\s*]*/g;
+const m = (t: string) => roots(joined(esc(t)).replace(WHOLE, '<span class="qz-nb">$&</span>')).replace(/(?:\d\u0305)+/g, (d) => `<span class="qz-rep">${d.replace(/\u0305/g, "")}</span>`).replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ]+/g, (d) => `\u2060<sup>${[...d].map((c) => (c === "⁻" ? "−" : c === "ⁿ" ? "n" : SUP.indexOf(c))).join("")}</sup>`).replace(/\b(\d+ \d+\/\d+)\b/g, '<span class="qz-nb">$1</span>');
 /** Plain text → HTML: a new line is a line break, **…** is bold. */
 const rich = (t: string) => m(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
+/** a question; the lines after its first one (a solution line by line, equations A to D) each stand on their own */
+const asked = (t: string) => { const [q, ...l] = t.split("\n"); return m(q) + (l.length ? `<span class="qz-lines">${l.map((x) => `<span>${m(x)}</span>`).join("")}</span>` : ""); };
 /** The game's own pictures (the Lantern Festival's lanterns): Math mode is part of the game (owner, 29 Nov 2026). */
 let artStyled = false;
 function styleArt(): void {
@@ -258,8 +269,8 @@ export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { rnd
       const pics = s.q.optionPics; // picture answers (M9): the button shows the picture, its text names it
       const opts = s.options.map((o, k) => pics?.[o] ? `<button class="qz-opt qz-optpic" data-k="${k}" aria-label="${esc(o)}">${countPic(pics[o])}</button>` : `<button class="qz-opt" data-k="${k}">${m(o)}</button>`).join("");
       frame(`<span class="sr">${esc(QT.level[s.q.level])} · ${esc(pts(s.q.points))}</span>
-        <div class="qz-qwrap"><div class="qz-qtext"><h2 class="qz-q">${s.q.say ? speaker() : ""}${m(s.q.question)}</h2>${s.q.pic ? `<div class="qz-qpic">${countPic(s.q.pic)}</div>` : ""}</div></div>
-        <div class="qz-opts${!pics && s.options.some((o) => o.length > 14 || (o.includes("___") && o.length > 10) || (!s.q.pic && o.includes(" = ") && o.length > 12)) ? " one-col" : ""}">${opts}</div>`,
+        <div class="qz-qwrap"><div class="qz-qtext"><h2 class="qz-q">${s.q.say ? speaker() : ""}${asked(s.q.question)}</h2>${s.q.pic ? `<div class="qz-qpic">${countPic(s.q.pic)}</div>` : ""}</div></div>
+        <div class="qz-opts${!pics && s.options.some((o) => seen(o) > 14 || (o.includes("___") && o.length > 10) || (!s.q.pic && /[ \u00a0]=[ \u00a0]/.test(o) && o.length > 12)) ? " one-col" : ""}">${opts}</div>`,
         `<button class="qz-intro-again">${esc(QT.seeIntro)}</button>`, s.q.pic || pics ? `qz-ask pic${pics ? " pics" : ""}${pics && s.q.pic ? " qpic" : ""}${pics && s.q.pic?.kind === "digital" ? " flat" : ""}${pics && Object.values(pics).every((p) => p.kind === "graph" || p.kind === "bar" || p.kind === "barCmp" || p.kind === "lplot" || p.kind === "bars" || p.kind === "sbars" || p.kind === "pgraph" || p.kind === "fbar" || p.kind === "fline" || p.kind === "ray" || p.kind === "ebar" || p.kind === "rtab" || p.kind === "tdia" || (p.kind === "blocks" && p.tens >= 6)) ? " wide" : ""}${pics && !s.q.pic && Object.values(pics).every((p) => p.kind === "bar" || p.kind === "barCmp" || p.kind === "lplot" || p.kind === "bars" || p.kind === "sbars" || p.kind === "pgraph" || p.kind === "ebar" || p.kind === "ray" || p.kind === "rtab" || p.kind === "tdia") ? " side" : ""}` : "qz-ask"); // always with the other buttons (owner, 29 Nov 2026)
       on(".qz-intro-again", () => intro(false, () => question(i)));
       on(".qz-say", () => say(s.q.say!));
@@ -409,7 +420,7 @@ export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { rnd
     function right(p: number, i: number): void {
       const s = quiz!.slots[i];
       frame(`${turned(s.q.level, true)}<p class="qz-stamp">${esc(QT.right(p))}</p>
-        <article class="qz-card qz-ok"><p class="qz-qsmall">${m(s.q.question)}</p><p class="qz-right"><b>${m(s.q.answer)}</b></p></article>`, `<button class="primary qz-go">${esc(QT.next)}</button>`, "qz-mid", true); // part of the correction: Mr. Lin in the bar (owner, 29 Nov 2026)
+        <article class="qz-card qz-ok"><p class="qz-qsmall">${asked(s.q.question)}</p><p class="qz-right"><b>${m(s.q.answer)}</b></p></article>`, `<button class="primary qz-go">${esc(QT.next)}</button>`, "qz-mid", true); // part of the correction: Mr. Lin in the bar (owner, 29 Nov 2026)
       refit = fitMid;
       fitMid();
       on(".qz-go", () => board());
@@ -420,7 +431,7 @@ export function showQuiz(host: HTMLElement, offered: ChapterEntry[], opts: { rnd
     function correction(i: number): void {
       const s = quiz!.slots[i], why = s.q.wrong.find((w) => w.option === s.picked)!;
       frame(`${turned(s.q.level, false)}<h2 class="qz-title qz-bad">${esc(QT.notQuite)}</h2>
-        <article class="qz-card qz-fix"><p class="qz-qsmall">${m(s.q.question)}</p>${cpic(s.q, s.picked)}
+        <article class="qz-card qz-fix"><p class="qz-qsmall">${asked(s.q.question)}</p>${cpic(s.q, s.picked)}
           <p class="qz-why"><b class="qz-picked">${m(s.picked ?? "")}</b> ${m(why.text)}</p>
           <p class="qz-right"><b>${esc(QT.rightAnswer)}</b> ${m(s.q.right)}</p></article>`,
         `<button class="primary qz-go">${esc(QT.understand)}</button>`, "qz-mid qz-wrong", true);

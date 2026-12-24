@@ -1,0 +1,345 @@
+{
+  "id": "g8-2.8.1",
+  "number": "2.8.1",
+  "name": "Interpret the slope and y-intercept of a linear function",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The start and the change",
+      "text": "A line y = mx + b crosses the y-axis at b, the y-intercept. In a story, b is the value for x = 0: the amount at the start. The slope m is the change for each 1 of x: each hour, each day or each week. If the amount gets less, the slope is negative. On a graph, read the start at the y-axis, and find the slope with two points. If the start changes, the line moves up or down. If the change is different, it gets steeper or less steep."
+    },
+    {
+      "heading": "Example",
+      "text": "A store has 2,000 pens and sells 55 each day: y = −55x + 2,000. After 20 days, **900** pens are left."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "V = −15m + 599: V is the amount in the tank in liters, and m is the number of minutes. What does the number 15 tell you?",
+          "answer": "The amount that flows out each minute",
+          "wrong": [
+            {
+              "option": "The number of minutes",
+              "text": "The number of minutes is m. When m grows by 1, V falls by 15. That is the slope."
+            },
+            {
+              "option": "The amount in the tank at the start",
+              "text": "That is the 599, the value for m = 0. When m grows by 1, V falls by 15. That is the slope."
+            },
+            {
+              "option": "The amount in the tank at the end",
+              "text": "The equation does not tell when it ends. When m grows by 1, V falls by 15. That is the slope."
+            }
+          ],
+          "right": "The amount that flows out each minute. When m grows by 1, V falls by 15. That is the slope."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A candle is 56 centimeters long and burns down 3 centimeters an hour. You graph the length of the candle for the number of hours. Which slope and which y-intercept does the line have?",
+          "answer": "Slope −3, y-intercept 56",
+          "wrong": [
+            {
+              "option": "Slope 3, y-intercept 56",
+              "text": "The amount gets less, so the slope is negative. It changes by −3 for every 1 of x, and at the start it is 56."
+            },
+            {
+              "option": "Slope 56, y-intercept −3",
+              "text": "The slope is the change, and the y-intercept is the value at the start. It changes by −3 for every 1 of x, and at the start it is 56."
+            },
+            {
+              "option": "Slope −3, y-intercept 0",
+              "text": "The amount at the start is not 0. It changes by −3 for every 1 of x, and at the start it is 56."
+            }
+          ],
+          "right": "Slope −3, y-intercept 56. It changes by −3 for every 1 of x, and at the start it is 56."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A tank: how many liters does it hold after 0 minutes?",
+          "answer": "80",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "Read the number at the axis, do not count the spaces. For 0 minutes, the line is at 80: the y-intercept."
+            },
+            {
+              "option": "40",
+              "text": "That is the amount after 4 minutes. For 0 minutes, the line is at 80: the y-intercept."
+            },
+            {
+              "option": "20",
+              "text": "That is the change, not the start. For 0 minutes, the line is at 80: the y-intercept."
+            }
+          ],
+          "right": "80. For 0 minutes, the line is at 80: the y-intercept.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sy": 20,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    80
+                  ],
+                  [
+                    2,
+                    60
+                  ],
+                  [
+                    4,
+                    40
+                  ]
+                ]
+              }
+            ],
+            "xl": "minutes",
+            "yl": "liters"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A = 15w + 42: A is the amount in the jar in dollars, and w is the number of weeks. Which sentence is true?",
+          "answer": "After 8 weeks, it is 162",
+          "wrong": [
+            {
+              "option": "It falls by 15 each week",
+              "text": "The slope 15 is positive, so it grows. 42 + 15 × 8 = 162."
+            },
+            {
+              "option": "At the start, it is 15",
+              "text": "At the start, it is 42. 42 + 15 × 8 = 162."
+            },
+            {
+              "option": "It changes by 42 each week",
+              "text": "It changes by 15 each week. 42 is the start. 42 + 15 × 8 = 162."
+            }
+          ],
+          "right": "After 8 weeks, it is 162. 42 + 15 × 8 = 162."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A savings jar holds $54, and $25 is added every week. Now the change is 27 instead of 25 each week. What changes in the line?",
+          "answer": "The slope grows",
+          "wrong": [
+            {
+              "option": "The slope gets smaller",
+              "text": "Compare 27 with 25. The change is the slope: 27 is greater than 25."
+            },
+            {
+              "option": "The y-intercept gets smaller",
+              "text": "The start stays the same, so the y-intercept does, too. The change is the slope: 27 is greater than 25."
+            },
+            {
+              "option": "The y-intercept grows",
+              "text": "The start stays the same, so the y-intercept does, too. The change is the slope: 27 is greater than 25."
+            }
+          ],
+          "right": "The slope grows. The change is the slope: 27 is greater than 25."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The amount on the card changes steadily. After 2 weeks it is $174, and after 7 weeks it is $119. What was it at the start, in dollars?",
+          "answer": "196",
+          "wrong": [
+            {
+              "option": "152",
+              "text": "Go back to the start, not forward. In 5 weeks, it changes by −55, so by −11 each week. Back to the start: 174 + 2 × 11 = 196."
+            },
+            {
+              "option": "229",
+              "text": "That goes back 5 weeks, but the start is 2 weeks back. In 5 weeks, it changes by −55, so by −11 each week. Back to the start: 174 + 2 × 11 = 196."
+            },
+            {
+              "option": "207",
+              "text": "That goes back one week too far. In 5 weeks, it changes by −55, so by −11 each week. Back to the start: 174 + 2 × 11 = 196."
+            }
+          ],
+          "right": "196. In 5 weeks, it changes by −55, so by −11 each week. Back to the start: 174 + 2 × 11 = 196."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "The start and the change",
+        "text": "A line y = mx + b crosses the y-axis at b, the y-intercept. In a story, b is the value for x = 0: the amount at the start. The slope m is the change for each 1 of x: each hour, each day or each week. If the amount gets less, the slope is negative. On a graph, read the start at the y-axis, and find the slope with two points. If the start changes, the line moves up or down. If the change is different, it gets steeper or less steep."
+      },
+      {
+        "heading": "Example",
+        "text": "A store has 2,000 pens and sells 55 each day: y = −55x + 2,000. After 20 days, **900** pens are left."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A = −11w + 121: A is the amount on the card in dollars, and w is the number of weeks. What does the 121 mean?",
+            "answer": "The amount on the card at the start",
+            "wrong": [
+              {
+                "option": "The number of weeks",
+                "text": "The number of weeks is w. For w = 0, A is 121. That is the y-intercept."
+              },
+              {
+                "option": "The amount on the card at the end",
+                "text": "The equation does not tell when it ends. For w = 0, A is 121. That is the y-intercept."
+              },
+              {
+                "option": "The amount on the card after 1 week",
+                "text": "That is 121 − 11 = 110. For w = 0, A is 121. That is the y-intercept."
+              }
+            ],
+            "right": "The amount on the card at the start. For w = 0, A is 121. That is the y-intercept."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A candle is 20 inches long and burns down 2 inches an hour. You graph the length of the candle for the number of hours. Which slope and which y-intercept does the line have?",
+            "answer": "Slope −2, y-intercept 20",
+            "wrong": [
+              {
+                "option": "Slope 2, y-intercept 20",
+                "text": "The amount gets less, so the slope is negative. It changes by −2 for every 1 of x, and at the start it is 20."
+              },
+              {
+                "option": "Slope −2, y-intercept 0",
+                "text": "The amount at the start is not 0. It changes by −2 for every 1 of x, and at the start it is 20."
+              },
+              {
+                "option": "Slope −2, y-intercept 18",
+                "text": "18 is the value for x = 1, not for x = 0. It changes by −2 for every 1 of x, and at the start it is 20."
+              }
+            ],
+            "right": "Slope −2, y-intercept 20. It changes by −2 for every 1 of x, and at the start it is 20."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A tank: how many gallons per minute does it change by?",
+            "answer": "20",
+            "wrong": [
+              {
+                "option": "−20",
+                "text": "The line goes up from left to right, so its slope is positive. In 2 minutes, it changes by 40: 40 ÷ 2 = 20."
+              },
+              {
+                "option": "40",
+                "text": "That is the rise. Divide it by the run, 2. In 2 minutes, it changes by 40: 40 ÷ 2 = 20."
+              },
+              {
+                "option": "21",
+                "text": "That is 1 too much. In 2 minutes, it changes by 40: 40 ÷ 2 = 20."
+              }
+            ],
+            "right": "20. In 2 minutes, it changes by 40: 40 ÷ 2 = 20.",
+            "pic": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sy": 20,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      40
+                    ],
+                    [
+                      2,
+                      80
+                    ],
+                    [
+                      4,
+                      120
+                    ]
+                  ]
+                }
+              ],
+              "xl": "minutes",
+              "yl": "gallons"
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A = −8w + 208: A is the amount on the card in dollars, and w is the number of weeks. Which sentence is true?",
+            "answer": "After 7 weeks, it is 152",
+            "wrong": [
+              {
+                "option": "After 7 weeks, it is 264",
+                "text": "The amount falls, so subtract the change. 208 − 8 × 7 = 152."
+              },
+              {
+                "option": "It grows by 8 each week",
+                "text": "The slope −8 is negative, so it falls. 208 − 8 × 7 = 152."
+              },
+              {
+                "option": "At the start, it is 8",
+                "text": "At the start, it is 208. 208 − 8 × 7 = 152."
+              }
+            ],
+            "right": "After 7 weeks, it is 152. 208 − 8 × 7 = 152."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A savings jar holds $72, and $11 is added every week. At the start, there is $5 less. What changes in the line?",
+            "answer": "The y-intercept gets smaller",
+            "wrong": [
+              {
+                "option": "The slope grows",
+                "text": "The change each week stays the same, so the slope does, too. The start is the y-intercept: 67 instead of 72."
+              },
+              {
+                "option": "The slope gets smaller",
+                "text": "The change each week stays the same, so the slope does, too. The start is the y-intercept: 67 instead of 72."
+              },
+              {
+                "option": "The y-intercept grows",
+                "text": "Compare the two starts. The start is the y-intercept: 67 instead of 72."
+              }
+            ],
+            "right": "The y-intercept gets smaller. The start is the y-intercept: 67 instead of 72."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The amount in the jar changes steadily. After 3 weeks it is $68, and after 5 weeks it is $92. How many dollars was it at the start?",
+            "answer": "32",
+            "wrong": [
+              {
+                "option": "12",
+                "text": "That is the change each week. In 2 weeks, it changes by 24, so by 12 each week. Back to the start: 68 − 3 × 12 = 32."
+              },
+              {
+                "option": "104",
+                "text": "Go back to the start, not forward. In 2 weeks, it changes by 24, so by 12 each week. Back to the start: 68 − 3 × 12 = 32."
+              },
+              {
+                "option": "44",
+                "text": "That is the value after 1 week. In 2 weeks, it changes by 24, so by 12 each week. Back to the start: 68 − 3 × 12 = 32."
+              }
+            ],
+            "right": "32. In 2 weeks, it changes by 24, so by 12 each week. Back to the start: 68 − 3 × 12 = 32."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,415 @@
+{
+  "id": "g8-4.3.1",
+  "number": "4.3.1",
+  "name": "Interpret lines of best fit: word problems",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "What slope and start mean",
+      "text": "A line of best fit is a model y = mx + b for real data. The slope m tells you about how much y changes when x grows by 1; if it is negative, y gets less. The number b is y for x = 0: the start. Always say it with the names of the story, such as points for each hour. The model is only good near its data. Far away from them it can give numbers that make no sense, such as a price below 0."
+    },
+    {
+      "heading": "Example",
+      "text": "The value of a car is y = −1,500x + 24,000 dollars after x years. Each year takes away about 1,500 dollars. For 20 years it gives **−6,000**: the model does not work there."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A line of best fit is y = −22x + 720. Here x is the age in months, and y is the price of a phone in dollars. What does the −22 tell you?",
+          "answer": "Each month takes away about 22 dollars",
+          "wrong": [
+            {
+              "option": "Each month adds about 22 dollars",
+              "text": "The slope is negative, so y gets less. The slope is the change of y when x grows by 1."
+            },
+            {
+              "option": "At 0 months, it is about 22 dollars",
+              "text": "The start is 720, not the slope. The slope is the change of y when x grows by 1."
+            },
+            {
+              "option": "Each dollar stands for about 22 months",
+              "text": "The slope is the change of y for each 1 of x, not the other way around. The slope is the change of y when x grows by 1."
+            }
+          ],
+          "right": "Each month takes away about 22 dollars. The slope is the change of y when x grows by 1."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A line of best fit is y = −15x + 820. Here x is the age in months, and y is the price of a phone in dollars. What is the meaning of the 820?",
+          "answer": "At 0 months, it is about 820 dollars",
+          "wrong": [
+            {
+              "option": "At 1 month, it is about 820 dollars",
+              "text": "For x = 1, the line already gives 805. It is the y-intercept, the value of y for x = 0."
+            },
+            {
+              "option": "At 820 months, it is about 0 dollars",
+              "text": "820 is a value of y, for x = 0. It is the y-intercept, the value of y for x = 0."
+            },
+            {
+              "option": "Each month takes away about 820 dollars",
+              "text": "The change for each 1 of x is the slope, −15. It is the y-intercept, the value of y for x = 0."
+            }
+          ],
+          "right": "At 0 months, it is about 820 dollars. It is the y-intercept, the value of y for x = 0."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "About how many points does each hour add?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "That is 1 too little. From 0 to 5 hours of study, the line changes by 20 points, and 20 ÷ 5 = 4."
+            },
+            {
+              "option": "10",
+              "text": "That is the start of the line, not its change. From 0 to 5 hours of study, the line changes by 20 points, and 20 ÷ 5 = 4."
+            },
+            {
+              "option": "8",
+              "text": "Divide the change of y by the change of x. From 0 to 5 hours of study, the line changes by 20 points, and 20 ÷ 5 = 4."
+            }
+          ],
+          "right": "4. From 0 to 5 hours of study, the line changes by 20 points, and 20 ÷ 5 = 4.",
+          "pic": {
+            "kind": "scat",
+            "nx": 10,
+            "ny": 6,
+            "sx": 1,
+            "sy": 10,
+            "pts": [
+              [
+                1.5,
+                13
+              ],
+              [
+                3.5,
+                26
+              ],
+              [
+                4,
+                32
+              ],
+              [
+                4.5,
+                23
+              ],
+              [
+                5,
+                34
+              ],
+              [
+                5.5,
+                27
+              ],
+              [
+                6.5,
+                33
+              ],
+              [
+                7.5,
+                46
+              ],
+              [
+                8,
+                38
+              ]
+            ],
+            "xl": "hours",
+            "yl": "points",
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    10
+                  ],
+                  [
+                    10,
+                    50
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A line of best fit is y = −21x + 820. Here x is the age in months, and y is the price of a phone in dollars. x grows by 6. About how many dollars fewer is that?",
+          "answer": "126",
+          "wrong": [
+            {
+              "option": "820",
+              "text": "That is the start of the line, not its change. Each month takes away about 21, and 6 × 21 = 126."
+            },
+            {
+              "option": "694",
+              "text": "That is y for x = 6, not the change of y. Each month takes away about 21, and 6 × 21 = 126."
+            },
+            {
+              "option": "136",
+              "text": "That is 10 too much. Each month takes away about 21, and 6 × 21 = 126."
+            }
+          ],
+          "right": "126. Each month takes away about 21, and 6 × 21 = 126."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A line of best fit is y = −21x + 720. Here x is the age in months, and y is the price of a phone in dollars. What does it give for 41 months?",
+          "answer": "−141 dollars, which makes no sense",
+          "wrong": [
+            {
+              "option": "141 dollars, which is possible",
+              "text": "Watch the sign: 861 is more than 720. −21 × 41 + 720 = −141. A line fits only near its data."
+            },
+            {
+              "option": "1,581 dollars, which is possible",
+              "text": "The slope is negative, so subtract 861. −21 × 41 + 720 = −141. A line fits only near its data."
+            },
+            {
+              "option": "−141 dollars, which is possible",
+              "text": "This number can never be negative, so the model does not work this far out. −21 × 41 + 720 = −141. A line fits only near its data."
+            }
+          ],
+          "right": "−141 dollars, which makes no sense. −21 × 41 + 720 = −141. A line fits only near its data."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The height of a plant: two lines of best fit give y centimeters for x weeks. Compare A with B.\nA: y = 5x + 24\nB: y = 7x + 20",
+          "answer": "A starts higher but grows more slowly",
+          "wrong": [
+            {
+              "option": "A starts lower and grows more slowly",
+              "text": "Compare the starts: 24 and 20. The starts are 24 and 20, the slopes 5 and 7."
+            },
+            {
+              "option": "A starts lower but grows faster",
+              "text": "Compare the starts: 24 and 20. The starts are 24 and 20, the slopes 5 and 7."
+            },
+            {
+              "option": "A starts higher and grows faster",
+              "text": "Compare the slopes: 5 and 7. The starts are 24 and 20, the slopes 5 and 7."
+            }
+          ],
+          "right": "A starts higher but grows more slowly. The starts are 24 and 20, the slopes 5 and 7."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "What slope and start mean",
+        "text": "A line of best fit is a model y = mx + b for real data. The slope m tells you about how much y changes when x grows by 1; if it is negative, y gets less. The number b is y for x = 0: the start. Always say it with the names of the story, such as points for each hour. The model is only good near its data. Far away from them it can give numbers that make no sense, such as a price below 0."
+      },
+      {
+        "heading": "Example",
+        "text": "The value of a car is y = −1,500x + 24,000 dollars after x years. Each year takes away about 1,500 dollars. For 20 years it gives **−6,000**: the model does not work there."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A line of best fit is y = 2x + 8. Here x is the time in weeks, and y is the height of a plant in inches. What is the meaning of the 2?",
+            "answer": "Each week adds about 2 inches",
+            "wrong": [
+              {
+                "option": "At 0 weeks, it is about 2 inches",
+                "text": "The start is 8, not the slope. The slope is the change of y when x grows by 1."
+              },
+              {
+                "option": "Each week takes away about 2 inches",
+                "text": "The slope is positive, so y grows. The slope is the change of y when x grows by 1."
+              },
+              {
+                "option": "Each inch stands for about 2 weeks",
+                "text": "The slope is the change of y for each 1 of x, not the other way around. The slope is the change of y when x grows by 1."
+              }
+            ],
+            "right": "Each week adds about 2 inches. The slope is the change of y when x grows by 1."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A line of best fit is y = 8x + 34. Here x is the hours of study, and y is the test score in points. What is the meaning of the 34?",
+            "answer": "At 0 hours of study, it is about 34 points",
+            "wrong": [
+              {
+                "option": "At 1 hour of study, it is about 34 points",
+                "text": "For x = 1, the line already gives 42. It is the y-intercept, the value of y for x = 0."
+              },
+              {
+                "option": "At 34 hours of study, it is about 0 points",
+                "text": "34 is a value of y, for x = 0. It is the y-intercept, the value of y for x = 0."
+              },
+              {
+                "option": "Each hour of study adds about 34 points",
+                "text": "The change for each 1 of x is the slope, 8. It is the y-intercept, the value of y for x = 0."
+              }
+            ],
+            "right": "At 0 hours of study, it is about 34 points. It is the y-intercept, the value of y for x = 0."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "By the line, how many buyers does each dollar take away?",
+            "answer": "4",
+            "wrong": [
+              {
+                "option": "3",
+                "text": "That is 1 too little. From 0 to 10 dollars, the line changes by 40 buyers, and 40 ÷ 10 = 4."
+              },
+              {
+                "option": "8",
+                "text": "Divide the change of y by the change of x. From 0 to 10 dollars, the line changes by 40 buyers, and 40 ÷ 10 = 4."
+              },
+              {
+                "option": "40",
+                "text": "That is the change for 10 dollars. From 0 to 10 dollars, the line changes by 40 buyers, and 40 ÷ 10 = 4."
+              }
+            ],
+            "right": "4. From 0 to 10 dollars, the line changes by 40 buyers, and 40 ÷ 10 = 4.",
+            "pic": {
+              "kind": "scat",
+              "nx": 10,
+              "ny": 6,
+              "sx": 2,
+              "sy": 20,
+              "pts": [
+                [
+                  2,
+                  100
+                ],
+                [
+                  6,
+                  62
+                ],
+                [
+                  8,
+                  76
+                ],
+                [
+                  9,
+                  53
+                ],
+                [
+                  12,
+                  38
+                ],
+                [
+                  13,
+                  57
+                ],
+                [
+                  14,
+                  35
+                ],
+                [
+                  16,
+                  22
+                ],
+                [
+                  17,
+                  38
+                ]
+              ],
+              "xl": "dollars",
+              "yl": "buyers",
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      100
+                    ],
+                    [
+                      20,
+                      20
+                    ]
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A line of best fit is y = −21x + 940. Here x is the age in months, and y is the price of a phone in dollars. x grows by 8. About how many dollars fewer is that?",
+            "answer": "168",
+            "wrong": [
+              {
+                "option": "21",
+                "text": "That is the change for 1 month. Each month takes away about 21, and 8 × 21 = 168."
+              },
+              {
+                "option": "940",
+                "text": "That is the start of the line, not its change. Each month takes away about 21, and 8 × 21 = 168."
+              },
+              {
+                "option": "772",
+                "text": "That is y for x = 8, not the change of y. Each month takes away about 21, and 8 × 21 = 168."
+              }
+            ],
+            "right": "168. Each month takes away about 21, and 8 × 21 = 168."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A line of best fit is y = −7x + 225. Here x is the price in dollars, and y is the number of buyers of a snack. Use it for 41 dollars. What do you get?",
+            "answer": "−62 buyers, which makes no sense",
+            "wrong": [
+              {
+                "option": "62 buyers, which is possible",
+                "text": "Watch the sign: 287 is more than 225. −7 × 41 + 225 = −62. A line fits only near its data."
+              },
+              {
+                "option": "512 buyers, which is possible",
+                "text": "The slope is negative, so subtract 287. −7 × 41 + 225 = −62. A line fits only near its data."
+              },
+              {
+                "option": "−62 buyers, which is possible",
+                "text": "This number can never be negative, so the model does not work this far out. −7 × 41 + 225 = −62. A line fits only near its data."
+              }
+            ],
+            "right": "−62 buyers, which makes no sense. −7 × 41 + 225 = −62. A line fits only near its data."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The height of a plant: two lines of best fit give y inches for x weeks. Compare A with B.\nA: y = 5x + 10\nB: y = 4x + 13",
+            "answer": "A starts lower but grows faster",
+            "wrong": [
+              {
+                "option": "A starts lower and grows more slowly",
+                "text": "Compare the slopes: 5 and 4. The starts are 10 and 13, the slopes 5 and 4."
+              },
+              {
+                "option": "A starts higher but grows more slowly",
+                "text": "Compare the starts: 10 and 13. The starts are 10 and 13, the slopes 5 and 4."
+              },
+              {
+                "option": "A starts higher and grows faster",
+                "text": "Compare the starts: 10 and 13. The starts are 10 and 13, the slopes 5 and 4."
+              }
+            ],
+            "right": "A starts lower but grows faster. The starts are 10 and 13, the slopes 5 and 4."
+          }
+        ]
+      }
+    ]
+  }
+}

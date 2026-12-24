@@ -1,0 +1,149 @@
+{
+  "id": "g8-3.2.6",
+  "number": "3.2.6",
+  "name": "Is (x, y) a solution to the linear equation?",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Does the pair fit?",
+      "text": "A solution of an equation with x and y is a pair (x, y): the first number is x, the second is y. Put both numbers in. If the two sides are equal, the pair is a solution, and its point is on the line of the equation. If not, the point is beside the line. A linear equation has endlessly many solutions. If one number of the pair is missing, put in the other one and solve. Use parentheses for negative numbers."
+    },
+    {
+      "heading": "Example",
+      "text": "Is (200, 50) a solution of 3x + 4y = 800? 3 × 200 + 4 × 50 = 600 + 200 = **800**. Yes, both sides are equal."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Is (−3, −15) a solution of y = 6x + 4?",
+          "answer": "No, the sides are −15 and −14",
+          "wrong": [
+            {
+              "option": "Yes, both sides are −14",
+              "text": "The left side is y, and here y is −15. Put in x = −3 and y = −15: the right side is 6 × (−3) + 4 = −18 + 4 = −14."
+            },
+            {
+              "option": "No, the sides are −15 and −11",
+              "text": "Put in the numbers again, with their signs. Put in x = −3 and y = −15: the right side is 6 × (−3) + 4 = −18 + 4 = −14."
+            },
+            {
+              "option": "No, the sides are −15 and −17",
+              "text": "Put in the numbers again, with their signs. Put in x = −3 and y = −15: the right side is 6 × (−3) + 4 = −18 + 4 = −14."
+            }
+          ],
+          "right": "No, the sides are −15 and −14. Put in x = −3 and y = −15: the right side is 6 × (−3) + 4 = −18 + 4 = −14."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which pair (x, y) is a solution of 4x + 7y = −3?",
+          "answer": "(−6, 3)",
+          "wrong": [
+            {
+              "option": "(−5, 2)",
+              "text": "4 × (−5) + 7 × 2 = −6, not −3. 4 × (−6) + 7 × 3 = −3."
+            },
+            {
+              "option": "(−6, −3)",
+              "text": "4 × (−6) + 7 × (−3) = −45, not −3. 4 × (−6) + 7 × 3 = −3."
+            },
+            {
+              "option": "(6, 3)",
+              "text": "4 × 6 + 7 × 3 = 45, not −3. 4 × (−6) + 7 × 3 = −3."
+            }
+          ],
+          "right": "(−6, 3). 4 × (−6) + 7 × 3 = −3."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which equation has the solution (−5, −4)?",
+          "answer": "2x − 3y = 2",
+          "wrong": [
+            {
+              "option": "2x − 3y = −2",
+              "text": "The sign is wrong. 2 × (−5) + (−3) × (−4) = 2, not −2. 2 × (−5) + (−3) × (−4) = 2."
+            },
+            {
+              "option": "2x + 3y = 2",
+              "text": "Watch the signs. 2 × (−5) + 3 × (−4) = −22, not 2. 2 × (−5) + (−3) × (−4) = 2."
+            },
+            {
+              "option": "2x − 3y = 7",
+              "text": "Here x and y are switched. 2 × (−5) + (−3) × (−4) = 2, not 7. 2 × (−5) + (−3) × (−4) = 2."
+            }
+          ],
+          "right": "2x − 3y = 2. 2 × (−5) + (−3) × (−4) = 2."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number k makes (6, k) a solution of 2x + 7y = 68?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "−8",
+              "text": "The number is right, but its sign is wrong. 12 + 7k = 68, so 7k = 56 and k = 8."
+            },
+            {
+              "option": "7",
+              "text": "That is 1 too little. 12 + 7k = 68, so 7k = 56 and k = 8."
+            },
+            {
+              "option": "6",
+              "text": "That is 2 too little. 12 + 7k = 68, so 7k = 56 and k = 8."
+            }
+          ],
+          "right": "8. 12 + 7k = 68, so 7k = 56 and k = 8."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which pair is not a solution of 2x + 3y = −1?",
+          "answer": "(9, −14)",
+          "wrong": [
+            {
+              "option": "(4, −3)",
+              "text": "2 × 4 + 3 × (−3) = −1, so it is a solution. 2 × 9 + 3 × (−14) = −24, not −1."
+            },
+            {
+              "option": "(−8, 5)",
+              "text": "2 × (−8) + 3 × 5 = −1, so it is a solution. 2 × 9 + 3 × (−14) = −24, not −1."
+            },
+            {
+              "option": "(−5, 3)",
+              "text": "2 × (−5) + 3 × 3 = −1, so it is a solution. 2 × 9 + 3 × (−14) = −24, not −1."
+            }
+          ],
+          "right": "(9, −14). 2 × 9 + 3 × (−14) = −24, not −1."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "(7, −3) is a solution of kx + 5y = 6. What is k?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "−3",
+              "text": "The number is right, but its sign is wrong. Put in the pair: 7k + (−15) = 6, so 7k = 21 and k = 3."
+            },
+            {
+              "option": "2",
+              "text": "That is 1 too little. Put in the pair: 7k + (−15) = 6, so 7k = 21 and k = 3."
+            },
+            {
+              "option": "1",
+              "text": "That is 2 too little. Put in the pair: 7k + (−15) = 6, so 7k = 21 and k = 3."
+            }
+          ],
+          "right": "3. Put in the pair: 7k + (−15) = 6, so 7k = 21 and k = 3."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "g8-1.4.2",
+  "number": "1.4.2",
+  "name": "Cube roots of positive perfect cubes",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Three equal factors",
+      "text": "The cube root of a number is the number that you use as a factor three times to get it. A cube root is not a third of the number. Three zeros at the end of the number give one zero in the cube root. For a fraction, take the cube root of the numerator and of the denominator. A cube has three times as many decimal places as its root. If there is a product under the root, multiply first. A square root and a cube root can come together: find each one alone."
+    },
+    {
+      "heading": "Example",
+      "text": "∛4,913 = 17, because 17 times 17 is 289, and 289 times 17 is 4,913. And ∛0.004913 = 0.17."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is ∛729?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "243",
+              "text": "A cube root is not a third of the number. 9 × 9 × 9 = 729."
+            },
+            {
+              "option": "81",
+              "text": "81 is 9², one factor 9 too many. 9 × 9 × 9 = 729."
+            },
+            {
+              "option": "11",
+              "text": "11³ = 1,331, not 729. 9 × 9 × 9 = 729."
+            }
+          ],
+          "right": "9. 9 × 9 × 9 = 729."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which whole number is ∛729,000?",
+          "answer": "90",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "9³ is only 729. 9³ = 729, and 10³ = 1,000, so 90³ = 729,000."
+            },
+            {
+              "option": "100",
+              "text": "100³ = 1,000,000. 9³ = 729, and 10³ = 1,000, so 90³ = 729,000."
+            },
+            {
+              "option": "900",
+              "text": "900³ has three more zeros. 9³ = 729, and 10³ = 1,000, so 90³ = 729,000."
+            }
+          ],
+          "right": "90. 9³ = 729, and 10³ = 1,000, so 90³ = 729,000."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the cube root of the fraction: ∛(27/1,331).",
+          "answer": "3/11",
+          "wrong": [
+            {
+              "option": "3/121",
+              "text": "∛1,331 is 11, not 121. 3³ = 27 and 11³ = 1,331."
+            },
+            {
+              "option": "4/11",
+              "text": "4³ is 64, not 27. 3³ = 27 and 11³ = 1,331."
+            },
+            {
+              "option": "5/11",
+              "text": "That is 2/11 too much. 3³ = 27 and 11³ = 1,331."
+            }
+          ],
+          "right": "3/11. 3³ = 27 and 11³ = 1,331."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find ∛0.216. Watch the decimal places.",
+          "answer": "0.6",
+          "wrong": [
+            {
+              "option": "0.7",
+              "text": "0.7³ = 0.343. 0.6 × 0.6 × 0.6 = 0.216."
+            },
+            {
+              "option": "6",
+              "text": "6³ = 216, a whole number. 0.6 × 0.6 × 0.6 = 0.216."
+            },
+            {
+              "option": "0.8",
+              "text": "That is 0.2 too much. 0.6 × 0.6 × 0.6 = 0.216."
+            }
+          ],
+          "right": "0.6. 0.6 × 0.6 × 0.6 = 0.216."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is √64 + ∛64?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "Add the two roots, do not subtract them. 8 × 8 = 64 and 4 × 4 × 4 = 64, so 8 + 4 = 12."
+            },
+            {
+              "option": "8",
+              "text": "√64 is 8, not 4. 8 × 8 = 64 and 4 × 4 × 4 = 64, so 8 + 4 = 12."
+            },
+            {
+              "option": "32",
+              "text": "Add the two roots, do not multiply them. 8 × 8 = 64 and 4 × 4 × 4 = 64, so 8 + 4 = 12."
+            }
+          ],
+          "right": "12. 8 × 8 = 64 and 4 × 4 × 4 = 64, so 8 + 4 = 12."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Neither 32 nor 54 is a perfect cube. What is ∛(32 × 54)?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "11³ = 1,331. 32 × 54 = 1,728, and 12³ = 1,728."
+            },
+            {
+              "option": "10",
+              "text": "That is 2 too little. 32 × 54 = 1,728, and 12³ = 1,728."
+            },
+            {
+              "option": "9",
+              "text": "That is 3 too little. 32 × 54 = 1,728, and 12³ = 1,728."
+            }
+          ],
+          "right": "12. 32 × 54 = 1,728, and 12³ = 1,728."
+        }
+      ]
+    }
+  ]
+}

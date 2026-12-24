@@ -1,0 +1,346 @@
+{
+  "id": "g8-8.3.1",
+  "number": "8.3.1",
+  "name": "Volume of cones",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "One third of the cylinder",
+      "text": "Put a cone into a cylinder with the same base and the same height. The cone fills exactly one third of it. So the volume of a cone is 1/3 × π × r² × h. Always use the height, not the slanted side. If only the slanted side l is given, find the height first: h² = l² − r². To find a height or a radius from the volume, multiply by 3 first. Then work as with a cylinder. For two solids together, add their volumes; for what is left over, subtract."
+    },
+    {
+      "heading": "Example",
+      "text": "The radius is 30 and the height is 70. 30² = 900, and 900 × 70 = 63,000. That is the cylinder, 63,000π. The cone is one third of it: **21,000π**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the exact volume, with π.",
+          "answer": "528π m³",
+          "wrong": [
+            {
+              "option": "396π m³",
+              "text": "A cone is one third of the cylinder, not one fourth. The radius is 24 ÷ 2 = 12. 1/3 × π × 12² × 11 = 528π."
+            },
+            {
+              "option": "44π m³",
+              "text": "Square the radius first. The radius is 24 ÷ 2 = 12. 1/3 × π × 12² × 11 = 528π."
+            },
+            {
+              "option": "1,584π m³",
+              "text": "That is the whole cylinder. A cone is one third of it. The radius is 24 ÷ 2 = 12. 1/3 × π × 12² × 11 = 528π."
+            }
+          ],
+          "right": "528π m³. The radius is 24 ÷ 2 = 12. 1/3 × π × 12² × 11 = 528π.",
+          "pic": {
+            "kind": "rsol",
+            "s": "cone",
+            "r": 12,
+            "h": 11,
+            "t": {
+              "d": "24 m",
+              "h": "11 m"
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A cone has a volume of 140 cm³. What is the volume of a cylinder with the same base and the same height?",
+          "answer": "420 cm³",
+          "wrong": [
+            {
+              "option": "210 cm³",
+              "text": "Multiply by 3. They have the same base and the same height, so the cone is one third of the cylinder: 3 × 140 = 420."
+            },
+            {
+              "option": "560 cm³",
+              "text": "Multiply by 3, not by 4. They have the same base and the same height, so the cone is one third of the cylinder: 3 × 140 = 420."
+            },
+            {
+              "option": "1,260 cm³",
+              "text": "Multiply by 3 only once. They have the same base and the same height, so the cone is one third of the cylinder: 3 × 140 = 420."
+            }
+          ],
+          "right": "420 cm³. They have the same base and the same height, so the cone is one third of the cylinder: 3 × 140 = 420."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A cup has the shape of a cone. It is 21 cm deep, and its top has a diameter of 10 cm. How much juice fits in it? Use 3.14 for π.",
+          "answer": "549.5 cm³",
+          "wrong": [
+            {
+              "option": "824.25 cm³",
+              "text": "A cone is one third of the cylinder, not half. The radius is 10 ÷ 2 = 5. 1/3 × π × 5² × 21 = 175π. 175 × 3.14 = 549.5."
+            },
+            {
+              "option": "2,307.9 cm³",
+              "text": "Square the radius, not the height. The radius is 10 ÷ 2 = 5. 1/3 × π × 5² × 21 = 175π. 175 × 3.14 = 549.5."
+            },
+            {
+              "option": "2,198 cm³",
+              "text": "That uses the diameter instead of the radius. The radius is 10 ÷ 2 = 5. 1/3 × π × 5² × 21 = 175π. 175 × 3.14 = 549.5."
+            }
+          ],
+          "right": "549.5 cm³. The radius is 10 ÷ 2 = 5. 1/3 × π × 5² × 21 = 175π. 175 × 3.14 = 549.5."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the volume? Use 3.14 for π.",
+          "answer": "4,710 cm³",
+          "wrong": [
+            {
+              "option": "17,662.5 cm³",
+              "text": "Find the height first, and take one third. The height is √(25² − 15²) = √400 = 20. 1/3 × π × 15² × 20 = 1,500π. 1,500 × 3.14 = 4,710."
+            },
+            {
+              "option": "18,840 cm³",
+              "text": "That uses the diameter instead of the radius. The height is √(25² − 15²) = √400 = 20. 1/3 × π × 15² × 20 = 1,500π. 1,500 × 3.14 = 4,710."
+            },
+            {
+              "option": "6,280 cm³",
+              "text": "Square the radius, not the height. The height is √(25² − 15²) = √400 = 20. 1/3 × π × 15² × 20 = 1,500π. 1,500 × 3.14 = 4,710."
+            }
+          ],
+          "right": "4,710 cm³. The height is √(25² − 15²) = √400 = 20. 1/3 × π × 15² × 20 = 1,500π. 1,500 × 3.14 = 4,710.",
+          "pic": {
+            "kind": "rsol",
+            "s": "cone",
+            "r": 15,
+            "h": 20,
+            "t": {
+              "r": "15 cm",
+              "l": "25 cm"
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A cone has a volume of 1,570 cm³ and a height of 15 cm. How long is its radius? Use 3.14 for π.",
+          "answer": "10 cm",
+          "wrong": [
+            {
+              "option": "5 cm",
+              "text": "Do not halve the radius. 1,570 ÷ 3.14 = 500. The cylinder around it has 3 × 500π = 1,500π. r² is 1,500 ÷ 15 = 100, so r is √100 = 10."
+            },
+            {
+              "option": "20 cm",
+              "text": "That is the diameter. 1,570 ÷ 3.14 = 500. The cylinder around it has 3 × 500π = 1,500π. r² is 1,500 ÷ 15 = 100, so r is √100 = 10."
+            },
+            {
+              "option": "100 cm",
+              "text": "Take the square root, too. 1,570 ÷ 3.14 = 500. The cylinder around it has 3 × 500π = 1,500π. r² is 1,500 ÷ 15 = 100, so r is √100 = 10."
+            }
+          ],
+          "right": "10 cm. 1,570 ÷ 3.14 = 500. The cylinder around it has 3 × 500π = 1,500π. r² is 1,500 ÷ 15 = 100, so r is √100 = 10."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A cylinder has a radius of 4 cm and a height of 12 cm. You fill it with a cone that has a radius of 2 cm and a height of 12 cm. How many full cones do you need?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "Compare the volumes: the radius counts twice. Cylinder: π × 4² × 12 = 192π. Cone: 1/3 × π × 2² × 12 = 16π. 192 ÷ 16 = 12."
+            },
+            {
+              "option": "4",
+              "text": "The cylinder is not a cone. Multiply by 3. Cylinder: π × 4² × 12 = 192π. Cone: 1/3 × π × 2² × 12 = 16π. 192 ÷ 16 = 12."
+            },
+            {
+              "option": "3",
+              "text": "The cylinder is larger than the cylinder around the cone. Cylinder: π × 4² × 12 = 192π. Cone: 1/3 × π × 2² × 12 = 16π. 192 ÷ 16 = 12."
+            }
+          ],
+          "right": "12. Cylinder: π × 4² × 12 = 192π. Cone: 1/3 × π × 2² × 12 = 16π. 192 ÷ 16 = 12."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "One third of the cylinder",
+        "text": "Put a cone into a cylinder with the same base and the same height. The cone fills exactly one third of it. So the volume of a cone is 1/3 × π × r² × h. Always use the height, not the slanted side. If only the slanted side l is given, find the height first: h² = l² − r². To find a height or a radius from the volume, multiply by 3 first. Then work as with a cylinder. For two solids together, add their volumes; for what is left over, subtract."
+      },
+      {
+        "heading": "Example",
+        "text": "The radius is 30 and the height is 70. 30² = 900, and 900 × 70 = 63,000. That is the cylinder, 63,000π. The cone is one third of it: **21,000π**."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "What is the volume in terms of π?",
+            "answer": "512π ft³",
+            "wrong": [
+              {
+                "option": "128π ft³",
+                "text": "Squaring is not doubling: multiply the radius by itself. 1/3 × π × 8² × 24 = 512π."
+              },
+              {
+                "option": "384π ft³",
+                "text": "A cone is one third of the cylinder, not one fourth. 1/3 × π × 8² × 24 = 512π."
+              },
+              {
+                "option": "64π ft³",
+                "text": "Square the radius first. 1/3 × π × 8² × 24 = 512π."
+              }
+            ],
+            "right": "512π ft³. 1/3 × π × 8² × 24 = 512π.",
+            "pic": {
+              "kind": "rsol",
+              "s": "cone",
+              "r": 8,
+              "h": 24,
+              "t": {
+                "r": "8 ft",
+                "h": "24 ft"
+              },
+              "down": true
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A cone has a volume of 68 in.³. What is the volume of a cylinder with the same base and the same height?",
+            "answer": "204 in.³",
+            "wrong": [
+              {
+                "option": "612 in.³",
+                "text": "Multiply by 3 only once. They have the same base and the same height, so the cone is one third of the cylinder: 3 × 68 = 204."
+              },
+              {
+                "option": "272 in.³",
+                "text": "Multiply by 3, not by 4. They have the same base and the same height, so the cone is one third of the cylinder: 3 × 68 = 204."
+              },
+              {
+                "option": "210 in.³",
+                "text": "That is 6 too much. They have the same base and the same height, so the cone is one third of the cylinder: 3 × 68 = 204."
+              }
+            ],
+            "right": "204 in.³. They have the same base and the same height, so the cone is one third of the cylinder: 3 × 68 = 204."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A cup has the shape of a cone. It is 10 in. deep, and its top has a diameter of 6 in. How much juice fits in five such cups? Use 3.14 for π.",
+            "answer": "471 in.³",
+            "wrong": [
+              {
+                "option": "314 in.³",
+                "text": "Squaring is not doubling: multiply the radius by itself. The radius is 6 ÷ 2 = 3. 1/3 × π × 3² × 10 = 30π. For all 5: 5 × 30π = 150π. 150 × 3.14 = 471."
+              },
+              {
+                "option": "157 in.³",
+                "text": "Square the radius first. The radius is 6 ÷ 2 = 3. 1/3 × π × 3² × 10 = 30π. For all 5: 5 × 30π = 150π. 150 × 3.14 = 471."
+              },
+              {
+                "option": "150 in.³",
+                "text": "The factor π is missing. The radius is 6 ÷ 2 = 3. 1/3 × π × 3² × 10 = 30π. For all 5: 5 × 30π = 150π. 150 × 3.14 = 471."
+              }
+            ],
+            "right": "471 in.³. The radius is 6 ÷ 2 = 3. 1/3 × π × 3² × 10 = 30π. For all 5: 5 × 30π = 150π. 150 × 3.14 = 471."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "What is the volume? Use 3.14 for π.",
+            "answer": "5,275.2 ft³",
+            "wrong": [
+              {
+                "option": "439.6 ft³",
+                "text": "Square the radius first. The radius is 24 ÷ 2 = 12. The height is √(37² − 12²) = √1,225 = 35. 1/3 × π × 12² × 35 = 1,680π. 1,680 × 3.14 = 5,275.2."
+              },
+              {
+                "option": "3,768 ft³",
+                "text": "The height is not the difference of the two lengths. The radius is 24 ÷ 2 = 12. The height is √(37² − 12²) = √1,225 = 35. 1/3 × π × 12² × 35 = 1,680π. 1,680 × 3.14 = 5,275.2."
+              },
+              {
+                "option": "1,680 ft³",
+                "text": "The factor π is missing. The radius is 24 ÷ 2 = 12. The height is √(37² − 12²) = √1,225 = 35. 1/3 × π × 12² × 35 = 1,680π. 1,680 × 3.14 = 5,275.2."
+              }
+            ],
+            "right": "5,275.2 ft³. The radius is 24 ÷ 2 = 12. The height is √(37² − 12²) = √1,225 = 35. 1/3 × π × 12² × 35 = 1,680π. 1,680 × 3.14 = 5,275.2.",
+            "pic": {
+              "kind": "rsol",
+              "s": "cone",
+              "r": 12,
+              "h": 35,
+              "t": {
+                "d": "24 ft",
+                "l": "37 ft"
+              }
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A cone is 27 in. high, and its volume is 5,538.96 in.³. What is its diameter? Use 3.14 for π.",
+            "answer": "28 in.",
+            "wrong": [
+              {
+                "option": "14 in.",
+                "text": "That is the radius. 5,538.96 ÷ 3.14 = 1,764. The cylinder around it has 3 × 1,764π = 5,292π. r² is 5,292 ÷ 27 = 196, so r is √196 = 14. The diameter is 2 × 14 = 28."
+              },
+              {
+                "option": "27 in.",
+                "text": "Check: with it, the volume is too small. 5,538.96 ÷ 3.14 = 1,764. The cylinder around it has 3 × 1,764π = 5,292π. r² is 5,292 ÷ 27 = 196, so r is √196 = 14. The diameter is 2 × 14 = 28."
+              },
+              {
+                "option": "42 in.",
+                "text": "Multiply the volume by 3, not the radius. 5,538.96 ÷ 3.14 = 1,764. The cylinder around it has 3 × 1,764π = 5,292π. r² is 5,292 ÷ 27 = 196, so r is √196 = 14. The diameter is 2 × 14 = 28."
+              }
+            ],
+            "right": "28 in. 5,538.96 ÷ 3.14 = 1,764. The cylinder around it has 3 × 1,764π = 5,292π. r² is 5,292 ÷ 27 = 196, so r is √196 = 14. The diameter is 2 × 14 = 28."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A cone on a cylinder: volume? Answer with π.",
+            "answer": "1,026π ft³",
+            "wrong": [
+              {
+                "option": "918π ft³",
+                "text": "The cone is the upper part. The radius is 18 ÷ 2 = 9. Cylinder: π × 9² × 10 = 810π. Cone: 1/3 × π × 9² × 8 = 216π. Together: 1,026π."
+              },
+              {
+                "option": "216π ft³",
+                "text": "The cylinder is missing. The radius is 18 ÷ 2 = 9. Cylinder: π × 9² × 10 = 810π. Cone: 1/3 × π × 9² × 8 = 216π. Together: 1,026π."
+              },
+              {
+                "option": "486π ft³",
+                "text": "Only the cone is one third. The radius is 18 ÷ 2 = 9. Cylinder: π × 9² × 10 = 810π. Cone: 1/3 × π × 9² × 8 = 216π. Together: 1,026π."
+              }
+            ],
+            "right": "1,026π ft³. The radius is 18 ÷ 2 = 9. Cylinder: π × 9² × 10 = 810π. Cone: 1/3 × π × 9² × 8 = 216π. Together: 1,026π.",
+            "pic": {
+              "kind": "rsol",
+              "s": "twin",
+              "r": 9,
+              "h": 10,
+              "t": {
+                "d": "18 ft",
+                "h": "10 ft",
+                "k": "8 ft"
+              },
+              "k": 8
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "id": "g8-2.3.5",
+  "number": "2.3.5",
+  "name": "Solve multi-step equations: complete the solution",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "From one line to the next",
+      "text": "In a complete solution, every line follows from the line before. Ask what was done: were parentheses multiplied out, like terms combined, or the same term added or subtracted on both sides? To fill a gap, do this step yourself. To find a mistake, check each line against the one before: the first line that does not follow is the mistake. Typical slips are a wrong sign, a term that was not multiplied, and a step on only one side."
+    },
+    {
+      "heading": "Example",
+      "text": "60(x + 20) = 20x + 5,400 gives 60x + 1,200 = 20x + 5,400. Then 40x = **4,200**, and x = 105."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "One number is missing. Which one is it?\nLine 1: 5(n − 2) = 9n + 18\nLine 2: 5n − ? = 9n + 18\nLine 3: −10 = 4n + 18\nLine 4: −28 = 4n\nLine 5: n = −7",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "This number stands in line 1. Multiply out first. From line 1 to line 2: multiply out the parentheses. Line 2 is 5n − 10 = 9n + 18."
+            },
+            {
+              "option": "16",
+              "text": "Look at what is done from line 1 to line 2: multiply out. From line 1 to line 2: multiply out the parentheses. Line 2 is 5n − 10 = 9n + 18."
+            },
+            {
+              "option": "23",
+              "text": "Look at what is done from line 1 to line 2: multiply out. From line 1 to line 2: multiply out the parentheses. Line 2 is 5n − 10 = 9n + 18."
+            }
+          ],
+          "right": "10. From line 1 to line 2: multiply out the parentheses. Line 2 is 5n − 10 = 9n + 18."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is done from line 4 to line 5?\nLine 1: 8(k + 4) − 11k = 38\nLine 2: 8k + 32 − 11k = 38\nLine 3: −3k + 32 = 38\nLine 4: −3k = 6\nLine 5: k = −2",
+          "answer": "Divide both sides by −3",
+          "wrong": [
+            {
+              "option": "Multiply both sides by −3",
+              "text": "That is the opposite of what was done. −3k = 6 becomes k = −2."
+            },
+            {
+              "option": "Add 32 to both sides",
+              "text": "That does not lead from line 4 to line 5. −3k = 6 becomes k = −2."
+            },
+            {
+              "option": "Multiply out the parentheses",
+              "text": "That does not lead from line 4 to line 5. −3k = 6 becomes k = −2."
+            }
+          ],
+          "right": "Divide both sides by −3. −3k = 6 becomes k = −2."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "One number is missing. Which one is it?\nLine 1: −2(t + 1) − 3t = 11t − 50\nLine 2: −2t − 2 − 3t = 11t − 50\nLine 3: −5t − 2 = 11t − 50\nLine 4: −2 = 16t − 50\nLine 5: ? = 16t\nLine 6: t = 3",
+          "answer": "48",
+          "wrong": [
+            {
+              "option": "14",
+              "text": "Look at what is done from line 4 to line 5: add 50. From line 4 to line 5: add 50 to both sides. Line 5 is 48 = 16t."
+            },
+            {
+              "option": "34",
+              "text": "Look at what is done from line 4 to line 5: add 50. From line 4 to line 5: add 50 to both sides. Line 5 is 48 = 16t."
+            },
+            {
+              "option": "52",
+              "text": "Look at what is done from line 4 to line 5: add 50. From line 4 to line 5: add 50 to both sides. Line 5 is 48 = 16t."
+            }
+          ],
+          "right": "48. From line 4 to line 5: add 50 to both sides. Line 5 is 48 = 16t."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Line 2 is missing. Which equation is it?\nLine 1: 2(n − 8) = −8n + 64\nLine 2: ?\nLine 3: 10n − 16 = 64\nLine 4: 10n = 80\nLine 5: n = 8",
+          "answer": "2n − 16 = −8n + 64",
+          "wrong": [
+            {
+              "option": "2n − 8 = −8n + 64",
+              "text": "Not from line 1: every term in the parentheses must be multiplied. Multiply out the parentheses. That gives 2n − 16 = −8n + 64."
+            },
+            {
+              "option": "2n + 16 = −8n + 64",
+              "text": "One sign is wrong on the left side. Multiply out the parentheses. That gives 2n − 16 = −8n + 64."
+            },
+            {
+              "option": "2n − 16 = −8n − 64",
+              "text": "One sign is wrong on the right side. Multiply out the parentheses. That gives 2n − 16 = −8n + 64."
+            }
+          ],
+          "right": "2n − 16 = −8n + 64. Multiply out the parentheses. That gives 2n − 16 = −8n + 64."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Line 4 is missing. Which equation is it?\nLine 1: −5(y + 3) − 8y = 3y − 47\nLine 2: −5y − 15 − 8y = 3y − 47\nLine 3: −13y − 15 = 3y − 47\nLine 4: ?\nLine 5: 32 = 16y\nLine 6: y = 2",
+          "answer": "−15 = 16y − 47",
+          "wrong": [
+            {
+              "option": "−15 = −10y − 47",
+              "text": "Not from line 3: add 13y to both sides. Add 13y to both sides. That gives −15 = 16y − 47."
+            },
+            {
+              "option": "−15 = 16y + 47",
+              "text": "One sign is wrong on the right side. Add 13y to both sides. That gives −15 = 16y − 47."
+            },
+            {
+              "option": "15 = 16y − 47",
+              "text": "One sign is wrong on the left side. Add 13y to both sides. That gives −15 = 16y − 47."
+            }
+          ],
+          "right": "−15 = 16y − 47. Add 13y to both sides. That gives −15 = 16y − 47."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number belongs in place of the question mark?\nLine 1: 5/3(t + 6) = 4/5 t − 3\nLine 2: 5/3 t + 10 = 4/5 t − 3\nLine 3: 25t + 150 = 12t − 45\nLine 4: 13t + 150 = −45\nLine 5: 13t = −?\nLine 6: t = −15",
+          "answer": "195",
+          "wrong": [
+            {
+              "option": "45",
+              "text": "This number stands in line 4. Subtract 150 first. From line 4 to line 5: subtract 150 from both sides. Line 5 is 13t = −195."
+            },
+            {
+              "option": "32",
+              "text": "Look at what is done from line 4 to line 5: subtract 150. From line 4 to line 5: subtract 150 from both sides. Line 5 is 13t = −195."
+            },
+            {
+              "option": "205",
+              "text": "That is 10 too much. From line 4 to line 5: subtract 150 from both sides. Line 5 is 13t = −195."
+            }
+          ],
+          "right": "195. From line 4 to line 5: subtract 150 from both sides. Line 5 is 13t = −195."
+        }
+      ]
+    }
+  ]
+}

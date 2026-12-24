@@ -1,0 +1,149 @@
+{
+  "id": "g8-1.10.3",
+  "number": "1.10.3",
+  "name": "Divide numbers written in scientific notation",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Divide, then subtract the exponents",
+      "text": "Divide the first factors, and divide the powers of 10 by subtracting their exponents. Subtracting a negative exponent means adding. If the new first factor is less than 1, move its point one place to the right, and the exponent goes down by 1. A fraction bar means the same as ÷. Change numbers in standard form to scientific notation first. For a missing divisor, divide by the quotient."
+    },
+    {
+      "heading": "Example",
+      "text": "(3.3 × 10²⁵) ÷ (8.25 × 10⁻¹⁵): the first factors make 0.4, the exponents 40. 0.4 × 10⁴⁰ is **4 × 10³⁹**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is (8 × 10⁶) ÷ (2 × 10⁴) in scientific notation?",
+          "answer": "4 × 10²",
+          "wrong": [
+            {
+              "option": "4 × 10³",
+              "text": "6 − 4 is 2. 8 ÷ 2 = 4 and 6 − 4 = 2."
+            },
+            {
+              "option": "4 × 10¹",
+              "text": "6 − 4 is 2. 8 ÷ 2 = 4 and 6 − 4 = 2."
+            },
+            {
+              "option": "4 × 10¹⁰",
+              "text": "Subtract the exponents, do not add them. 8 ÷ 2 = 4 and 6 − 4 = 2."
+            }
+          ],
+          "right": "4 × 10². 8 ÷ 2 = 4 and 6 − 4 = 2."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find (6 × 10⁴) ÷ (3 × 10⁻⁶). Write the result in scientific notation.",
+          "answer": "2 × 10¹⁰",
+          "wrong": [
+            {
+              "option": "2 × 10⁻¹⁰",
+              "text": "Watch the sign of the exponent. 6 ÷ 3 = 2 and 4 − (−6) = 10."
+            },
+            {
+              "option": "3 × 10¹⁰",
+              "text": "Divide 6 by 3, do not subtract. 6 ÷ 3 = 2 and 4 − (−6) = 10."
+            },
+            {
+              "option": "2 × 10⁻²",
+              "text": "Subtracting −6 means adding 6. 6 ÷ 3 = 2 and 4 − (−6) = 10."
+            }
+          ],
+          "right": "2 × 10¹⁰. 6 ÷ 3 = 2 and 4 − (−6) = 10."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find (2.79 × 10¹⁰) ÷ (3 × 10⁻⁶). Write the result in scientific notation.",
+          "answer": "9.3 × 10¹⁵",
+          "wrong": [
+            {
+              "option": "9.3 × 10¹⁶",
+              "text": "The quotient of the first factors is less than 1, so the exponent goes down by 1. 2.79 ÷ 3 = 0.93 and 10 − (−6) = 16. 0.93 × 10¹⁶ = 9.3 × 10¹⁵."
+            },
+            {
+              "option": "0.93 × 10¹⁶",
+              "text": "The value is right, but the first factor must be at least 1. 2.79 ÷ 3 = 0.93 and 10 − (−6) = 16. 0.93 × 10¹⁶ = 9.3 × 10¹⁵."
+            },
+            {
+              "option": "9.3 × 10³",
+              "text": "Subtract the exponents, do not add them. 2.79 ÷ 3 = 0.93 and 10 − (−6) = 16. 0.93 × 10¹⁶ = 9.3 × 10¹⁵."
+            }
+          ],
+          "right": "9.3 × 10¹⁵. 2.79 ÷ 3 = 0.93 and 10 − (−6) = 16. 0.93 × 10¹⁶ = 9.3 × 10¹⁵."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the fraction (2.8 × 10³)/(1.4 × 10⁻⁶) in scientific notation?",
+          "answer": "2 × 10⁹",
+          "wrong": [
+            {
+              "option": "2 × 10⁻³",
+              "text": "Subtract the exponents, do not add them. 2.8 ÷ 1.4 = 2 and 3 − (−6) = 9."
+            },
+            {
+              "option": "2 × 10⁸",
+              "text": "The quotient of the first factors is at least 1, so the exponent does not change. 2.8 ÷ 1.4 = 2 and 3 − (−6) = 9."
+            },
+            {
+              "option": "2 × 10¹⁰",
+              "text": "3 − (−6) is 9. 2.8 ÷ 1.4 = 2 and 3 − (−6) = 9."
+            }
+          ],
+          "right": "2 × 10⁹. 2.8 ÷ 1.4 = 2 and 3 − (−6) = 9."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is 36,000,000 ÷ 0.00003 in scientific notation?",
+          "answer": "1.2 × 10¹²",
+          "wrong": [
+            {
+              "option": "1.2 × 10¹³",
+              "text": "Check the exponents: count the places again. (3.6 × 10⁷) ÷ (3 × 10⁻⁵): 3.6 ÷ 3 = 1.2 and 7 − (−5) = 12."
+            },
+            {
+              "option": "1.2 × 10¹¹",
+              "text": "Check the exponents: count the places again. (3.6 × 10⁷) ÷ (3 × 10⁻⁵): 3.6 ÷ 3 = 1.2 and 7 − (−5) = 12."
+            },
+            {
+              "option": "1.2 × 10²",
+              "text": "Subtract the exponents, do not add them. (3.6 × 10⁷) ÷ (3 × 10⁻⁵): 3.6 ÷ 3 = 1.2 and 7 − (−5) = 12."
+            }
+          ],
+          "right": "1.2 × 10¹². (3.6 × 10⁷) ÷ (3 × 10⁻⁵): 3.6 ÷ 3 = 1.2 and 7 − (−5) = 12."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "By which number is 5 × 10¹⁰ divided if the quotient is 2.5 × 10⁴?",
+          "answer": "2 × 10⁶",
+          "wrong": [
+            {
+              "option": "2 × 10⁷",
+              "text": "Check: then the quotient would be 2.5 × 10³. 5 ÷ 2.5 = 2 and 10 − 4 = 6."
+            },
+            {
+              "option": "2 × 10⁵",
+              "text": "Check: then the quotient would be 2.5 × 10⁵. 5 ÷ 2.5 = 2 and 10 − 4 = 6."
+            },
+            {
+              "option": "2 × 10¹⁴",
+              "text": "Subtract the exponents: 10 − 4. 5 ÷ 2.5 = 2 and 10 − 4 = 6."
+            }
+          ],
+          "right": "2 × 10⁶. 5 ÷ 2.5 = 2 and 10 − 4 = 6."
+        }
+      ]
+    }
+  ]
+}

@@ -3,11 +3,12 @@
 // that is cut out). `dims` are lengths from `a` to `b` with a text ("?" is a red question mark) on one side (n, e, s, w);
 // `dash`: a red dashed line (a height); `off`: the length stands beside the figure on a thin line with two ends. `cuts`: dashed
 // lines without a length. `rt`: a right angle at the first point. `txt`: letters or numbers in a part. `grid`: unit squares.
+// `tall`: higher than wide, with room for the numbers in small parts (Grade 8 Topic 7).
 import { C, INK, S, S2 } from "./art-kit";
 
 type XY = [number, number];
 export type Dim = { a: XY; b: XY; t: string; at: "n" | "e" | "s" | "w"; dash?: true; off?: number };
-export type AFig = { kind: "afig"; polys: [XY[], 0 | 1 | 2][]; dims?: Dim[]; cuts?: [XY, XY][]; rt?: [XY, XY, XY][]; txt?: [number, number, string][]; grid?: true; net?: true };
+export type AFig = { kind: "afig"; polys: [XY[], 0 | 1 | 2][]; dims?: Dim[]; cuts?: [XY, XY][]; rt?: [XY, XY, XY][]; txt?: [number, number, string][]; grid?: true; net?: true; tall?: true };
 export const f1 = (n: number) => String(Math.round(n * 10) / 10);
 const FILL = ["#a4cbec", "#f2b06a", "#fffaf0"], FS = 21;
 const text = (x: number, y: number, t: string, a: string, fill = INK) => `<text x="${f1(x)}" y="${f1(y)}" text-anchor="${a}" font-size="${FS}" font-weight="700" fill="${fill}" stroke="#fffaf0" stroke-width="4" paint-order="stroke" stroke-linejoin="round">${t}</text>`;
@@ -32,7 +33,7 @@ export function place(p: XY, q: XY, t: string, at: Dim["at"]): [number, number, 
 
 export function afig(p: AFig): string {
   const all = p.polys.flatMap(([q]) => q), xs = all.map((q) => q[0]), ys = all.map((q) => q[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-  const k = p.grid ? 26 : Math.min((p.net ? 340 : 320) / (x1 - x0), (p.net ? 170 : 132) / (y1 - y0)), P = ([x, y]: XY): XY => [(x - x0) * k, (y1 - y) * k], path = (q: XY[]) => `M${q.map((c) => P(c).map(f1).join(" ")).join("L")}z`;
+  const k = p.grid ? 26 : Math.min((p.net ? 340 : 320) / (x1 - x0), (p.net || p.tall ? 170 : 132) / (y1 - y0)), P = ([x, y]: XY): XY => [(x - x0) * k, (y1 - y) * k], path = (q: XY[]) => `M${q.map((c) => P(c).map(f1).join(" ")).join("L")}z`;
   const b: [number, number, number, number] = [0, 0, (x1 - x0) * k, (y1 - y0) * k], grow = (c: number[]) => { b[0] = Math.min(b[0], c[0]); b[1] = Math.min(b[1], c[1]); b[2] = Math.max(b[2], c[2]); b[3] = Math.max(b[3], c[3]); };
   let s = "", late = "";
   for (const [q, c] of p.polys) s += `<path d="${path(q)}" fill="${FILL[c]}"/>`;

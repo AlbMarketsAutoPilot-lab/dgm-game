@@ -1,0 +1,393 @@
+{
+  "id": "g8-7.4.1",
+  "number": "7.4.1",
+  "name": "Find the distance between two points",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "A triangle on the grid",
+      "text": "Two points on the coordinate plane are the ends of a hypotenuse. The legs run along the grid lines. One leg is the difference of the x-coordinates, the other one is the difference of the y-coordinates. Be careful with negative numbers: subtract them, and take the positive result. Then square both legs, add, and take the square root. On a map or a graph, check how much one space stands for. If a coordinate is missing, find the leg first."
+    },
+    {
+      "heading": "Example",
+      "text": "From (−70, 40) to (49, −80), x changes by 119 and y by 120. The squares are 14,161 and 14,400, together 28,561. The distance is √28,561 = **169**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many units is it from A to B in a straight line?",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "That is only the longer leg. One space is 3 units, so the legs are 12 and 9. 12² + 9² = 144 + 81 = 225, and √225 = 15."
+            },
+            {
+              "option": "7",
+              "text": "Those are the spaces along the grid lines. One space is 3 units. One space is 3 units, so the legs are 12 and 9. 12² + 9² = 144 + 81 = 225, and √225 = 15."
+            },
+            {
+              "option": "5",
+              "text": "Look at the numbers on the axes: one space is 3 units. One space is 3 units, so the legs are 12 and 9. 12² + 9² = 144 + 81 = 225, and √225 = 15."
+            }
+          ],
+          "right": "15. One space is 3 units, so the legs are 12 and 9. 12² + 9² = 144 + 81 = 225, and √225 = 15.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "figs": [
+              {
+                "p": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    -2,
+                    -2
+                  ]
+                ],
+                "n": [
+                  "A",
+                  "B"
+                ]
+              }
+            ],
+            "sc": 3
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "AB is the hypotenuse of a right triangle with legs along the grid lines. A is (12, 1), and B is (1, −8). How long are the legs?",
+          "answer": "11 and 9",
+          "wrong": [
+            {
+              "option": "13 and 9",
+              "text": "The x-coordinates are added. Subtract them. Subtract the coordinates: 12 − 1 = 11 across, and 1 − (−8) = 9 up or down."
+            },
+            {
+              "option": "12 and 10",
+              "text": "Count the units between the points, not the grid lines. Subtract the coordinates: 12 − 1 = 11 across, and 1 − (−8) = 9 up or down."
+            },
+            {
+              "option": "13 and 7",
+              "text": "The coordinates are added. Subtract them. Subtract the coordinates: 12 − 1 = 11 across, and 1 − (−8) = 9 up or down."
+            }
+          ],
+          "right": "11 and 9. Subtract the coordinates: 12 − 1 = 11 across, and 1 − (−8) = 9 up or down."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the distance between (18, −10) and (28, 14)?",
+          "answer": "26",
+          "wrong": [
+            {
+              "option": "24",
+              "text": "That is only the longer leg. The legs are 28 − 18 = 10 and 14 − (−10) = 24. 10² + 24² = 676, and √676 = 26."
+            },
+            {
+              "option": "14",
+              "text": "The legs are only subtracted. Square them and add. The legs are 28 − 18 = 10 and 14 − (−10) = 24. 10² + 24² = 676, and √676 = 26."
+            },
+            {
+              "option": "25",
+              "text": "That is 1 too little. The legs are 28 − 18 = 10 and 14 − (−10) = 24. 10² + 24² = 676, and √676 = 26."
+            }
+          ],
+          "right": "26. The legs are 28 − 18 = 10 and 14 − (−10) = 24. 10² + 24² = 676, and √676 = 26."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How far is (4, 3) from (−3, −4), to the nearest tenth of a unit?",
+          "answer": "9.9",
+          "wrong": [
+            {
+              "option": "7.1",
+              "text": "The signs of the y-coordinates are lost. Subtract them. The legs are 4 − (−3) = 7 and 3 − (−4) = 7. 7² + 7² = 98, and √98 is about 9.9."
+            },
+            {
+              "option": "7",
+              "text": "That is only the longer leg. The legs are 4 − (−3) = 7 and 3 − (−4) = 7. 7² + 7² = 98, and √98 is about 9.9."
+            },
+            {
+              "option": "1.4",
+              "text": "The signs are lost: subtract the coordinates to find the legs. The legs are 4 − (−3) = 7 and 3 − (−4) = 7. 7² + 7² = 98, and √98 is about 9.9."
+            }
+          ],
+          "right": "9.9. The legs are 4 − (−3) = 7 and 3 − (−4) = 7. 7² + 7² = 98, and √98 is about 9.9."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "It is 25 units from (5, 1) to (x, −6). If x is less than 5, what is x?",
+          "answer": "−19",
+          "wrong": [
+            {
+              "option": "19",
+              "text": "The number is right, but its sign is wrong. One leg is 7. The other leg: 25² − 7² = 625 − 49 = 576, and √576 = 24. 5 − 24 = −19."
+            },
+            {
+              "option": "−13",
+              "text": "The lengths are only subtracted. Work with the squares. One leg is 7. The other leg: 25² − 7² = 625 − 49 = 576, and √576 = 24. 5 − 24 = −19."
+            },
+            {
+              "option": "29",
+              "text": "That point is 25 units away, too, but x must be less than 5. One leg is 7. The other leg: 25² − 7² = 625 − 49 = 576, and √576 = 24. 5 − 24 = −19."
+            }
+          ],
+          "right": "−19. One leg is 7. The other leg: 25² − 7² = 625 − 49 = 576, and √576 = 24. 5 − 24 = −19."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many kilometers shorter is AB than along the grid?",
+          "answer": "32",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "Compare the straight way with both legs together. One space is 8 kilometers. In spaces: 8² + 6² = 64 + 36 = 100, and √100 = 10. Along the grid it is 8 + 6 = 14 spaces, 4 more. 4 × 8 = 32."
+            },
+            {
+              "option": "4",
+              "text": "Those are the spaces. One space is 8 kilometers. One space is 8 kilometers. In spaces: 8² + 6² = 64 + 36 = 100, and √100 = 10. Along the grid it is 8 + 6 = 14 spaces, 4 more. 4 × 8 = 32."
+            },
+            {
+              "option": "31",
+              "text": "That is 1 too little. One space is 8 kilometers. In spaces: 8² + 6² = 64 + 36 = 100, and √100 = 10. Along the grid it is 8 + 6 = 14 spaces, 4 more. 4 × 8 = 32."
+            }
+          ],
+          "right": "32. One space is 8 kilometers. In spaces: 8² + 6² = 64 + 36 = 100, and √100 = 10. Along the grid it is 8 + 6 = 14 spaces, 4 more. 4 × 8 = 32.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "figs": [
+              {
+                "p": [
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    -5,
+                    -3
+                  ]
+                ],
+                "n": [
+                  "A",
+                  "B"
+                ]
+              }
+            ],
+            "note": "1 space = 8 kilometers"
+          }
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "A triangle on the grid",
+        "text": "Two points on the coordinate plane are the ends of a hypotenuse. The legs run along the grid lines. One leg is the difference of the x-coordinates, the other one is the difference of the y-coordinates. Be careful with negative numbers: subtract them, and take the positive result. Then square both legs, add, and take the square root. On a map or a graph, check how much one space stands for. If a coordinate is missing, find the leg first."
+      },
+      {
+        "heading": "Example",
+        "text": "From (−70, 40) to (49, −80), x changes by 119 and y by 120. The squares are 14,161 and 14,400, together 28,561. The distance is √28,561 = **169**."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "What is the distance between A and B, in units?",
+            "answer": "15",
+            "wrong": [
+              {
+                "option": "21",
+                "text": "That is the way along the grid lines. The straight way is shorter. One space is 3 units, so the legs are 9 and 12. 9² + 12² = 81 + 144 = 225, and √225 = 15."
+              },
+              {
+                "option": "75",
+                "text": "That comes from the square of the distance. Take the square root. One space is 3 units, so the legs are 9 and 12. 9² + 12² = 81 + 144 = 225, and √225 = 15."
+              },
+              {
+                "option": "16",
+                "text": "That is 1 too much. One space is 3 units, so the legs are 9 and 12. 9² + 12² = 81 + 144 = 225, and √225 = 15."
+              }
+            ],
+            "right": "15. One space is 3 units, so the legs are 9 and 12. 9² + 12² = 81 + 144 = 225, and √225 = 15.",
+            "pic": {
+              "kind": "quad4",
+              "x": 5,
+              "y": 3,
+              "pts": [],
+              "figs": [
+                {
+                  "p": [
+                    [
+                      -2,
+                      2
+                    ],
+                    [
+                      1,
+                      -2
+                    ]
+                  ],
+                  "n": [
+                    "A",
+                    "B"
+                  ]
+                }
+              ],
+              "sc": 3
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "AB is the hypotenuse of a right triangle with legs along the grid lines. A is (−9, −11), and B is (−17, 6). How long are the legs?",
+            "answer": "8 and 17",
+            "wrong": [
+              {
+                "option": "26 and 17",
+                "text": "The x-coordinates are added. Subtract them. Subtract the coordinates: −9 − (−17) = 8 across, and 6 − (−11) = 17 up or down."
+              },
+              {
+                "option": "9 and 18",
+                "text": "Count the units between the points, not the grid lines. Subtract the coordinates: −9 − (−17) = 8 across, and 6 − (−11) = 17 up or down."
+              },
+              {
+                "option": "2 and 23",
+                "text": "Compare x with x and y with y, not the numbers of one point. Subtract the coordinates: −9 − (−17) = 8 across, and 6 − (−11) = 17 up or down."
+              }
+            ],
+            "right": "8 and 17. Subtract the coordinates: −9 − (−17) = 8 across, and 6 − (−11) = 17 up or down."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A line goes from (10, 2) to (−2, −14). How long is it, in units?",
+            "answer": "20",
+            "wrong": [
+              {
+                "option": "4",
+                "text": "The legs are only subtracted. Square them and add. The legs are 10 − (−2) = 12 and 2 − (−14) = 16. 12² + 16² = 400, and √400 = 20."
+              },
+              {
+                "option": "16",
+                "text": "That is only the longer leg. The legs are 10 − (−2) = 12 and 2 − (−14) = 16. 12² + 16² = 400, and √400 = 20."
+              },
+              {
+                "option": "19",
+                "text": "That is 1 too little. The legs are 10 − (−2) = 12 and 2 − (−14) = 16. 12² + 16² = 400, and √400 = 20."
+              }
+            ],
+            "right": "20. The legs are 10 − (−2) = 12 and 2 − (−14) = 16. 12² + 16² = 400, and √400 = 20."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "What is the exact distance between (4, −4) and (−6, −13)?",
+            "answer": "√181",
+            "wrong": [
+              {
+                "option": "√19",
+                "text": "The squares are subtracted. Add them. The legs are 4 − (−6) = 10 and −4 − (−13) = 9. 10² + 9² = 181, and √181 is about 13.5. The exact distance is √181."
+              },
+              {
+                "option": "√85",
+                "text": "The signs of the x-coordinates are lost. Subtract them. The legs are 4 − (−6) = 10 and −4 − (−13) = 9. 10² + 9² = 181, and √181 is about 13.5. The exact distance is √181."
+              },
+              {
+                "option": "181",
+                "text": "That is the square of the distance. Take the square root. The legs are 4 − (−6) = 10 and −4 − (−13) = 9. 10² + 9² = 181, and √181 is about 13.5. The exact distance is √181."
+              }
+            ],
+            "right": "√181. The legs are 4 − (−6) = 10 and −4 − (−13) = 9. 10² + 9² = 181, and √181 is about 13.5. The exact distance is √181."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The points (12, 8) and (20, y) are 10 units apart, and y is less than 8. What is y?",
+            "answer": "2",
+            "wrong": [
+              {
+                "option": "−2",
+                "text": "10 is the slanted way, not the way along one direction. One leg is 8. The other leg: 10² − 8² = 100 − 64 = 36, and √36 = 6. 8 − 6 = 2."
+              },
+              {
+                "option": "0",
+                "text": "8 is the leg in the other direction. One leg is 8. The other leg: 10² − 8² = 100 − 64 = 36, and √36 = 6. 8 − 6 = 2."
+              },
+              {
+                "option": "−6",
+                "text": "Start at 8, not at 0. One leg is 8. The other leg: 10² − 8² = 100 − 64 = 36, and √36 = 6. 8 − 6 = 2."
+              }
+            ],
+            "right": "2. One leg is 8. The other leg: 10² − 8² = 100 − 64 = 36, and √36 = 6. 8 − 6 = 2."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Along the grid or AB: how many miles shorter is AB?",
+            "answer": "18",
+            "wrong": [
+              {
+                "option": "2",
+                "text": "Those are the spaces. One space is 9 miles. One space is 9 miles. In spaces: 4² + 3² = 16 + 9 = 25, and √25 = 5. Along the grid it is 4 + 3 = 7 spaces, 2 more. 2 × 9 = 18."
+              },
+              {
+                "option": "45",
+                "text": "That is the straight way. Subtract it from the way along the grid. One space is 9 miles. In spaces: 4² + 3² = 16 + 9 = 25, and √25 = 5. Along the grid it is 4 + 3 = 7 spaces, 2 more. 2 × 9 = 18."
+              },
+              {
+                "option": "36",
+                "text": "That is only the longer leg. One space is 9 miles. In spaces: 4² + 3² = 16 + 9 = 25, and √25 = 5. Along the grid it is 4 + 3 = 7 spaces, 2 more. 2 × 9 = 18."
+              }
+            ],
+            "right": "18. One space is 9 miles. In spaces: 4² + 3² = 16 + 9 = 25, and √25 = 5. Along the grid it is 4 + 3 = 7 spaces, 2 more. 2 × 9 = 18.",
+            "pic": {
+              "kind": "quad4",
+              "x": 5,
+              "y": 3,
+              "pts": [],
+              "figs": [
+                {
+                  "p": [
+                    [
+                      -1,
+                      2
+                    ],
+                    [
+                      3,
+                      -1
+                    ]
+                  ],
+                  "n": [
+                    "A",
+                    "B"
+                  ]
+                }
+              ],
+              "note": "1 space = 9 miles"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,444 @@
+{
+  "id": "g8-3.2.3",
+  "number": "3.2.3",
+  "name": "Complete a table and graph a linear function",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "From the table to the line",
+      "text": "To graph a linear function, make a small table first. Choose easy values for x, such as 0 and one number on each side; for a slope such as 2/3, take multiples of 3. Find y for each x. Every column is a point (x, y): go x to the right or left, then y up or down. Join the points: they lie on one straight line. If one dot is not on the line, find its y again. The point for x = 0 shows the y-intercept."
+    },
+    {
+      "heading": "Example",
+      "text": "y = 20x − 300: for x = 10, y is −100, and for x = 20, y is 100. Mark (10, −100) and **(20, 100)**, and draw the line through both."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Make a table for y = −2x − 1 with x = −1, 0, 1. Which graph fits?",
+          "answer": "Line through (0, −1) and (1, −3)",
+          "wrong": [
+            {
+              "option": "Line through (0, 2) and (1, 0)",
+              "text": "For x = 0, y must be −1. The y-values are 1, −1, −3: mark (−1, 1), (0, −1), (1, −3)."
+            },
+            {
+              "option": "Line through (0, −1) and (2, −2)",
+              "text": "The slope of this line is −1/2, not −2. The y-values are 1, −1, −3: mark (−1, 1), (0, −1), (1, −3)."
+            },
+            {
+              "option": "Line through (0, −1) and (1, 1)",
+              "text": "This line goes through (1, 1). For x = 1, y must be −3. The y-values are 1, −1, −3: mark (−1, 1), (0, −1), (1, −3)."
+            }
+          ],
+          "right": "Line through (0, −1) and (1, −3). The y-values are 1, −1, −3: mark (−1, 1), (0, −1), (1, −3).",
+          "optionPics": {
+            "Line through (0, −1) and (1, −3)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      -1
+                    ],
+                    [
+                      1,
+                      -3
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Line through (0, 2) and (1, 0)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      2
+                    ],
+                    [
+                      1,
+                      0
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Line through (0, −1) and (2, −2)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      -1
+                    ],
+                    [
+                      2,
+                      -2
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Line through (0, −1) and (1, 1)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      -1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A table for y = 9x − 1 has the column x = −6. Which point of the graph is that?",
+          "answer": "(−6, −55)",
+          "wrong": [
+            {
+              "option": "(−6, 2)",
+              "text": "9 stands before x, so multiply them. y = 9 × (−6) − 1 = −54 − 1 = −55."
+            },
+            {
+              "option": "(−6, 53)",
+              "text": "Watch the signs: 9 × (−6) = −54. y = 9 × (−6) − 1 = −54 − 1 = −55."
+            },
+            {
+              "option": "(−6, −53)",
+              "text": "Watch the sign of the 1. y = 9 × (−6) − 1 = −54 − 1 = −55."
+            }
+          ],
+          "right": "(−6, −55). y = 9 × (−6) − 1 = −54 − 1 = −55."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Make a table for y = 1/2 x − 2 with x = −2, 0, 2. Which graph fits?",
+          "answer": "Line through (0, −2) and (2, −1)",
+          "wrong": [
+            {
+              "option": "Line through (0, 2) and (2, 1)",
+              "text": "For x = 0, y must be −2. The y-values are −3, −2, −1: mark (−2, −3), (0, −2), (2, −1)."
+            },
+            {
+              "option": "Line through (0, 2) and (2, 3)",
+              "text": "For x = 0, y must be −2. The y-values are −3, −2, −1: mark (−2, −3), (0, −2), (2, −1)."
+            },
+            {
+              "option": "Line through (0, −2) and (1, 0)",
+              "text": "The slope of this line is 2, not 1/2. The y-values are −3, −2, −1: mark (−2, −3), (0, −2), (2, −1)."
+            }
+          ],
+          "right": "Line through (0, −2) and (2, −1). The y-values are −3, −2, −1: mark (−2, −3), (0, −2), (2, −1).",
+          "optionPics": {
+            "Line through (0, −2) and (2, −1)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      -2
+                    ],
+                    [
+                      2,
+                      -1
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Line through (0, 2) and (2, 1)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      2
+                    ],
+                    [
+                      2,
+                      1
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Line through (0, 2) and (2, 3)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      2
+                    ],
+                    [
+                      2,
+                      3
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Line through (0, −2) and (1, 0)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      -2
+                    ],
+                    [
+                      1,
+                      0
+                    ]
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Four dots for y = x − 1: which one is in the wrong place?",
+          "answer": "Point C",
+          "wrong": [
+            {
+              "option": "Point A",
+              "text": "For x = −1, y is −2. That is right. For x = 2, y must be 1, not 2."
+            },
+            {
+              "option": "Point B",
+              "text": "For x = 0, y is −1. That is right. For x = 2, y must be 1, not 2."
+            },
+            {
+              "option": "Point D",
+              "text": "For x = 3, y is 2. That is right. For x = 2, y must be 1, not 2."
+            }
+          ],
+          "right": "Point C. For x = 2, y must be 1, not 2.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [
+              [
+                -1,
+                -2,
+                "A"
+              ],
+              [
+                0,
+                -1,
+                "B"
+              ],
+              [
+                2,
+                2,
+                "C"
+              ],
+              [
+                3,
+                2,
+                "D"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which graph belongs to this table?",
+          "answer": "Line through (0, 1) and (3, −1)",
+          "wrong": [
+            {
+              "option": "Line through (0, −2) and (3, −4)",
+              "text": "Check x = 3: this line has y = −4 there, not −1. From x = −3 to x = 3, x grows by 6 and y changes by −4. The slope is −4 ÷ 6 = −2/3. For x = 0, y is 1."
+            },
+            {
+              "option": "Line through (0, 1) and (2, −2)",
+              "text": "Check x = 3: this line has y = −7/2 there, not −1. From x = −3 to x = 3, x grows by 6 and y changes by −4. The slope is −4 ÷ 6 = −2/3. For x = 0, y is 1."
+            },
+            {
+              "option": "Line through (0, −1) and (3, 1)",
+              "text": "Check x = 3: this line has y = 1 there, not −1. From x = −3 to x = 3, x grows by 6 and y changes by −4. The slope is −4 ÷ 6 = −2/3. For x = 0, y is 1."
+            }
+          ],
+          "right": "Line through (0, 1) and (3, −1). From x = −3 to x = 3, x grows by 6 and y changes by −4. The slope is −4 ÷ 6 = −2/3. For x = 0, y is 1.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                "−3",
+                "3",
+                "6",
+                "12"
+              ],
+              [
+                "3",
+                "−1",
+                "−3",
+                "−7"
+              ]
+            ],
+            "xy": true
+          },
+          "optionPics": {
+            "Line through (0, 1) and (3, −1)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      3,
+                      -1
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Line through (0, −2) and (3, −4)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      -2
+                    ],
+                    [
+                      3,
+                      -4
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Line through (0, 1) and (2, −2)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      2,
+                      -2
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Line through (0, −1) and (3, 1)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      -1
+                    ],
+                    [
+                      3,
+                      1
+                    ]
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "(k, 60) is a dot on the graph of y = −5x + 15. What is k?",
+          "answer": "−9",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "Watch the signs when you divide. k is an x-value: −5k + 15 = 60, so −5k = 45 and k = −9."
+            },
+            {
+              "option": "45",
+              "text": "Then divide by −5, too. k is an x-value: −5k + 15 = 60, so −5k = 45 and k = −9."
+            },
+            {
+              "option": "−8",
+              "text": "That is 1 too much. k is an x-value: −5k + 15 = 60, so −5k = 45 and k = −9."
+            }
+          ],
+          "right": "−9. k is an x-value: −5k + 15 = 60, so −5k = 45 and k = −9."
+        }
+      ]
+    }
+  ]
+}

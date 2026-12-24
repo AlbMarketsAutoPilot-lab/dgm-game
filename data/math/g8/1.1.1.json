@@ -1,0 +1,149 @@
+{
+  "id": "g8-1.1.1",
+  "number": "1.1.1",
+  "name": "Convert between repeating decimals and fractions",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "A bar over the digits that repeat",
+      "text": "A bar marks the digits that repeat: 0.4̅ is 0.4444… To get a fraction, call the decimal x. Multiply x by 10, 100 or 1,000, so that the same digits stand after the point, and subtract. The repeating part cancels, and a whole number is left. One repeating digit gives ninths, two give 99ths, three give 999ths. If a digit stands before the bar, first move the point behind it, too. From a fraction to a decimal, divide until a remainder comes back."
+    },
+    {
+      "heading": "Example",
+      "text": "x = 5.2̅0̅7̅: 1,000x is 5,207.2̅0̅7̅, so 999x = 5,202 and x = 5,202/999 = **578/111**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Write 0.1̅2̅ as a fraction in simplest form.",
+          "answer": "4/33",
+          "wrong": [
+            {
+              "option": "3/25",
+              "text": "12/100 is 0.12, and that decimal ends. The two digits 12 repeat: 12/99 = 4/33."
+            },
+            {
+              "option": "4/333",
+              "text": "Only two digits repeat, so use 99, not 999. The two digits 12 repeat: 12/99 = 4/33."
+            },
+            {
+              "option": "1/11",
+              "text": "That is 1/33 too little. The two digits 12 repeat: 12/99 = 4/33."
+            }
+          ],
+          "right": "4/33. The two digits 12 repeat: 12/99 = 4/33."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which decimal is equal to 6/37?",
+          "answer": "0.1̅6̅2̅",
+          "wrong": [
+            {
+              "option": "0.162",
+              "text": "The division never ends, so the digits need a bar. 6 ÷ 37: after three digits the same remainder comes back, so 162 repeats."
+            },
+            {
+              "option": "0.6̅2̅1̅",
+              "text": "The group starts with the wrong digit. 6 ÷ 37: after three digits the same remainder comes back, so 162 repeats."
+            },
+            {
+              "option": "0.2̅6̅1̅",
+              "text": "The digits are in the wrong order. 6 ÷ 37: after three digits the same remainder comes back, so 162 repeats."
+            }
+          ],
+          "right": "0.1̅6̅2̅. 6 ÷ 37: after three digits the same remainder comes back, so 162 repeats."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "x = 3.2̅9̅. You subtract x from 100x. Which equation is left?",
+          "answer": "99x = 326",
+          "wrong": [
+            {
+              "option": "9x = 326",
+              "text": "100 − 1 is 99. 100x = 329.2̅9̅ and x = 3.2̅9̅. The repeating digits cancel."
+            },
+            {
+              "option": "99x = 299.9",
+              "text": "The decimal point is one place too far to the left. 100x = 329.2̅9̅ and x = 3.2̅9̅. The repeating digits cancel."
+            },
+            {
+              "option": "99x = 327",
+              "text": "The digits after the point are equal, so they leave exactly 0. 100x = 329.2̅9̅ and x = 3.2̅9̅. The repeating digits cancel."
+            }
+          ],
+          "right": "99x = 326. 100x = 329.2̅9̅ and x = 3.2̅9̅. The repeating digits cancel."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Only the 2 repeats in 0.32̅. Which fraction is it?",
+          "answer": "29/90",
+          "wrong": [
+            {
+              "option": "8/25",
+              "text": "That is 0.32, and it ends. For x = 0.32̅, 100x − 10x = 32 − 3. So 90x = 29 and x = 29/90."
+            },
+            {
+              "option": "29/99",
+              "text": "100x − 10x is 90x, not 99x. For x = 0.32̅, 100x − 10x = 32 − 3. So 90x = 29 and x = 29/90."
+            },
+            {
+              "option": "14/45",
+              "text": "That is 1/90 too little. For x = 0.32̅, 100x − 10x = 32 − 3. So 90x = 29 and x = 29/90."
+            }
+          ],
+          "right": "29/90. For x = 0.32̅, 100x − 10x = 32 − 3. So 90x = 29 and x = 29/90."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is 0.2̅ + 0.2̅5̅ as a fraction?",
+          "answer": "47/99",
+          "wrong": [
+            {
+              "option": "47/100",
+              "text": "The denominator of two repeating digits is 99, not 100. 2/9 + 25/99 = 22/99 + 25/99 = 47/99."
+            },
+            {
+              "option": "3/11",
+              "text": "0.2̅ is 2/9, and that is 22/99, not 2/99. 2/9 + 25/99 = 22/99 + 25/99 = 47/99."
+            },
+            {
+              "option": "47/90",
+              "text": "The denominator of two repeating digits is 99, not 90. 2/9 + 25/99 = 22/99 + 25/99 = 47/99."
+            }
+          ],
+          "right": "47/99. 2/9 + 25/99 = 22/99 + 25/99 = 47/99."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "To write x = 0.31̅ as a fraction, you need a difference that is a whole number. Which one is it?",
+          "answer": "100x − 10x",
+          "wrong": [
+            {
+              "option": "1,000x − x",
+              "text": "In x, a digit that does not repeat still stands after the point. 100x and 10x have the same digits after the point, so they cancel."
+            },
+            {
+              "option": "100x − x",
+              "text": "In x, a digit that does not repeat still stands after the point. 100x and 10x have the same digits after the point, so they cancel."
+            },
+            {
+              "option": "10x − x",
+              "text": "In x, a digit that does not repeat still stands after the point. 100x and 10x have the same digits after the point, so they cancel."
+            }
+          ],
+          "right": "100x − 10x. 100x and 10x have the same digits after the point, so they cancel."
+        }
+      ]
+    }
+  ]
+}

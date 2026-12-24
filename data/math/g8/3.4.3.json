@@ -1,0 +1,293 @@
+{
+  "id": "g8-3.4.3",
+  "number": "3.4.3",
+  "name": "Write linear functions: word problems",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "A function for the story",
+      "text": "Look for two things: the change for each 1 more, and the value for 0. The change is the slope m, negative if it gets less. The value for 0 is b. If the story gives a change for several steps, divide first. If it gives two values, find the change for one step, and go back to 0. Sometimes the first few are free: then take them away before you multiply, as in 5(x − 3), and multiply out. Check your function with a number from the story."
+    },
+    {
+      "heading": "Example",
+      "text": "A 9,000-page order is printed, 200 pages every 10 seconds. That is 20 a second: **P = −20s + 9,000**. After 100 seconds, 7,000 pages are left."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A phone plan costs $60 a month, and every extra gigabyte costs $3. C is the cost of the plan in dollars, and g is the number of extra gigabytes. Which function describes this?",
+          "answer": "C = 3g + 60",
+          "wrong": [
+            {
+              "option": "C = −3g + 60",
+              "text": "It gets more, so the slope is positive. The start is 60, and 3 is added for each 1 of g."
+            },
+            {
+              "option": "C = 60g + 3",
+              "text": "The change belongs to g, and the start stands alone. The start is 60, and 3 is added for each 1 of g."
+            },
+            {
+              "option": "C = 63g",
+              "text": "The 60 is there only once, at the start. The start is 60, and 3 is added for each 1 of g."
+            }
+          ],
+          "right": "C = 3g + 60. The start is 60, and 3 is added for each 1 of g."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A driver has 958 kilometers to go and covers 74 kilometers every hour. d is the distance left in kilometers, and h is the number of hours. Which function describes this?",
+          "answer": "d = −74h + 958",
+          "wrong": [
+            {
+              "option": "d = 74h + 958",
+              "text": "It gets less, so the slope is negative. The start is 958, and 74 is taken away for each 1 of h."
+            },
+            {
+              "option": "d = 958h − 74",
+              "text": "The change belongs to h, and the start stands alone. The start is 958, and 74 is taken away for each 1 of h."
+            },
+            {
+              "option": "d = 884h",
+              "text": "The 958 is there only once, at the start. The start is 958, and 74 is taken away for each 1 of h."
+            }
+          ],
+          "right": "d = −74h + 958. The start is 958, and 74 is taken away for each 1 of h."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "With 4 extra gigabytes, the cost of the plan is $72. With 6 extra gigabytes, it is $80. The change is steady. C is the cost of the plan in dollars, and g is the number of extra gigabytes. Which function describes this?",
+          "answer": "C = 4g + 56",
+          "wrong": [
+            {
+              "option": "C = 4g + 88",
+              "text": "Go back to 0, not forward. The change is 8 for 2, so 4 for one. The start: 72 − 4 × 4 = 56."
+            },
+            {
+              "option": "C = 4g + 72",
+              "text": "72 belongs to g = 4, not to 0. The change is 8 for 2, so 4 for one. The start: 72 − 4 × 4 = 56."
+            },
+            {
+              "option": "C = −4g + 56",
+              "text": "It gets more, so the slope is positive. The change is 8 for 2, so 4 for one. The start: 72 − 4 × 4 = 56."
+            }
+          ],
+          "right": "C = 4g + 56. The change is 8 for 2, so 4 for one. The start: 72 − 4 × 4 = 56."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A cup of tea is 75 degrees warm at the start and gets 6 degrees colder every 3 minutes. T is the temperature, and t is the number of minutes. Which function describes this?",
+          "answer": "T = −2t + 75",
+          "wrong": [
+            {
+              "option": "T = 2t + 75",
+              "text": "It gets less, so the slope is negative. The change for one is 6 ÷ 3 = 2, taken away from 75."
+            },
+            {
+              "option": "T = −6t + 75",
+              "text": "6 is the change in 3 minutes, not in one. The change for one is 6 ÷ 3 = 2, taken away from 75."
+            },
+            {
+              "option": "T = 75t − 2",
+              "text": "The change belongs to t, and the start stands alone. The change for one is 6 ÷ 3 = 2, taken away from 75."
+            }
+          ],
+          "right": "T = −2t + 75. The change for one is 6 ÷ 3 = 2, taken away from 75."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "With 2 crates, the weight of the truck is 2,598 kilograms. With 4 crates, it is 2,754 kilograms. The change is steady. How many kilograms is it with 12 crates?",
+          "answer": "3,378",
+          "wrong": [
+            {
+              "option": "2,832",
+              "text": "That is only one step after 4. The change for one is 78. From 4 to 12: 2,754 + 8 × 78 = 3,378."
+            },
+            {
+              "option": "2,130",
+              "text": "It gets more, not less. The change for one is 78. From 4 to 12: 2,754 + 8 × 78 = 3,378."
+            },
+            {
+              "option": "3,456",
+              "text": "That is one step too many. The change for one is 78. From 4 to 12: 2,754 + 8 × 78 = 3,378."
+            }
+          ],
+          "right": "3,378. The change for one is 78. From 4 to 12: 2,754 + 8 × 78 = 3,378."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A shop takes $39 for the first 6 photos. Every photo after that costs $5. C is the cost in dollars, and p is the number of photos, more than 6. Which function fits?",
+          "answer": "C = 5p + 9",
+          "wrong": [
+            {
+              "option": "C = 5p + 33",
+              "text": "Multiply the 6 by 5, too: 5(p − 6). Only p − 6 cost $5 each: 5(p − 6) + 39 is the same as 5p + 9."
+            },
+            {
+              "option": "C = 5p + 69",
+              "text": "Take the first 6 away, do not add them. Only p − 6 cost $5 each: 5(p − 6) + 39 is the same as 5p + 9."
+            },
+            {
+              "option": "C = 5p + 39",
+              "text": "The first 6 do not cost $5 each. Take them away from p. Only p − 6 cost $5 each: 5(p − 6) + 39 is the same as 5p + 9."
+            }
+          ],
+          "right": "C = 5p + 9. Only p − 6 cost $5 each: 5(p − 6) + 39 is the same as 5p + 9."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "A function for the story",
+        "text": "Look for two things: the change for each 1 more, and the value for 0. The change is the slope m, negative if it gets less. The value for 0 is b. If the story gives a change for several steps, divide first. If it gives two values, find the change for one step, and go back to 0. Sometimes the first few are free: then take them away before you multiply, as in 5(x − 3), and multiply out. Check your function with a number from the story."
+      },
+      {
+        "heading": "Example",
+        "text": "A 9,000-page order is printed, 200 pages every 10 seconds. That is 20 a second: **P = −20s + 9,000**. After 100 seconds, 7,000 pages are left."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A phone plan costs $22 a month, and every extra gigabyte costs $5. C is the cost of the plan in dollars, and g is the number of extra gigabytes. Which function fits?",
+            "answer": "C = 5g + 22",
+            "wrong": [
+              {
+                "option": "C = 5g + 27",
+                "text": "27 is the value for g = 1. The start is 22, and 5 is added for each 1 of g."
+              },
+              {
+                "option": "C = 27g",
+                "text": "The 22 is there only once, at the start. The start is 22, and 5 is added for each 1 of g."
+              },
+              {
+                "option": "C = 5g − 22",
+                "text": "For g = 0, C must be 22. The start is 22, and 5 is added for each 1 of g."
+              }
+            ],
+            "right": "C = 5g + 22. The start is 22, and 5 is added for each 1 of g."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A roll has 363 feet of paper, and every poster takes 8 feet. L is the length of the paper left in feet, and p is the number of posters. Which function fits?",
+            "answer": "L = −8p + 363",
+            "wrong": [
+              {
+                "option": "L = 8p + 363",
+                "text": "It gets less, so the slope is negative. The start is 363, and 8 is taken away for each 1 of p."
+              },
+              {
+                "option": "L = 355p",
+                "text": "The 363 is there only once, at the start. The start is 363, and 8 is taken away for each 1 of p."
+              },
+              {
+                "option": "L = −8p + 355",
+                "text": "355 is the value for p = 1. The start is 363, and 8 is taken away for each 1 of p."
+              }
+            ],
+            "right": "L = −8p + 363. The start is 363, and 8 is taken away for each 1 of p."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "With 5 crates, the weight of the truck is 3,878 pounds. With 10 crates, it is 4,758 pounds. The change is steady. W is the weight of the truck in pounds, and n is the number of crates. Which function describes this?",
+            "answer": "W = 176n + 2,998",
+            "wrong": [
+              {
+                "option": "W = 880n + 2,998",
+                "text": "880 is the change for 5 crates, not for one. The change is 880 for 5, so 176 for one. The start: 3,878 − 5 × 176 = 2,998."
+              },
+              {
+                "option": "W = 176n + 4,758",
+                "text": "Go back to 0, not forward. The change is 880 for 5, so 176 for one. The start: 3,878 − 5 × 176 = 2,998."
+              },
+              {
+                "option": "W = 176n + 3,878",
+                "text": "3,878 belongs to n = 5, not to 0. The change is 880 for 5, so 176 for one. The start: 3,878 − 5 × 176 = 2,998."
+              }
+            ],
+            "right": "W = 176n + 2,998. The change is 880 for 5, so 176 for one. The start: 3,878 − 5 × 176 = 2,998."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "An oven is 85 degrees warm at the start and gets 27 degrees warmer every 3 minutes. T is the temperature, and t is the number of minutes. Which function describes this?",
+            "answer": "T = 9t + 85",
+            "wrong": [
+              {
+                "option": "T = 3t + 85",
+                "text": "3 is a number of minutes, not the change. The change for one is 27 ÷ 3 = 9, added to 85."
+              },
+              {
+                "option": "T = −9t + 85",
+                "text": "It gets more, so the slope is positive. The change for one is 27 ÷ 3 = 9, added to 85."
+              },
+              {
+                "option": "T = 27t + 85",
+                "text": "27 is the change in 3 minutes, not in one. The change for one is 27 ÷ 3 = 9, added to 85."
+              }
+            ],
+            "right": "T = 9t + 85. The change for one is 27 ÷ 3 = 9, added to 85."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "After 3 minutes, the height of the balloon is 981 feet. After 5 minutes, it is 1,237 feet. The change is steady. How many feet is it after 13 minutes?",
+            "answer": "2,261",
+            "wrong": [
+              {
+                "option": "2,645",
+                "text": "981 is not the start. It belongs to 3. The change for one is 128. From 5 to 13: 1,237 + 8 × 128 = 2,261."
+              },
+              {
+                "option": "3,285",
+                "text": "256 is the change for 2, not for one. The change for one is 128. From 5 to 13: 1,237 + 8 × 128 = 2,261."
+              },
+              {
+                "option": "2,389",
+                "text": "That is one step too many. The change for one is 128. From 5 to 13: 1,237 + 8 × 128 = 2,261."
+              }
+            ],
+            "right": "2,261. The change for one is 128. From 5 to 13: 1,237 + 8 × 128 = 2,261."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A phone plan is free for the first 4 gigabytes. Every gigabyte after that costs $2. C is the cost in dollars, and g is the number of gigabytes, more than 4. Which function fits?",
+            "answer": "C = 2g − 8",
+            "wrong": [
+              {
+                "option": "C = 4g − 2",
+                "text": "Each one costs $2, not $4. Only g − 4 cost $2 each: 2(g − 4) is the same as 2g − 8."
+              },
+              {
+                "option": "C = 2g + 8",
+                "text": "Take the first 4 away, do not add them. Only g − 4 cost $2 each: 2(g − 4) is the same as 2g − 8."
+              },
+              {
+                "option": "C = 2g − 4",
+                "text": "Multiply the 4 by 2, too: 2(g − 4). Only g − 4 cost $2 each: 2(g − 4) is the same as 2g − 8."
+              }
+            ],
+            "right": "C = 2g − 8. Only g − 4 cost $2 each: 2(g − 4) is the same as 2g − 8."
+          }
+        ]
+      }
+    ]
+  }
+}

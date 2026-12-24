@@ -1,0 +1,149 @@
+{
+  "id": "g8-3.2.7",
+  "number": "3.2.7",
+  "name": "Is (x, y) a solution to the nonlinear equation?",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Pairs on a curve",
+      "text": "Equations such as y = x² + 5, y = x³, y = 12/x or x² + y² = 25 are not linear: their graphs are curves. You check a pair (x, y) in the same way: put in both numbers and compare the sides. First work out the power, then multiply, then add. The square of a negative number is positive, but its third power is negative. If y is given, two different x can fit: a number and its opposite have the same square."
+    },
+    {
+      "heading": "Example",
+      "text": "Is (−30, 1,700) a solution of y = 2x² − 100? (−30)² = 900, and 2 × 900 − 100 = **1,700**. Yes, it is."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Does (4, 25) satisfy y = x² + 9?",
+          "answer": "Yes, both sides are 25",
+          "wrong": [
+            {
+              "option": "No, the sides are 25 and −7",
+              "text": "Put in the numbers again, with their signs. Put in x = 4 and y = 25: the right side is 4² + 9 = 16 + 9 = 25."
+            },
+            {
+              "option": "No, the sides are 25 and 28",
+              "text": "Put in the numbers again, with their signs. Put in x = 4 and y = 25: the right side is 4² + 9 = 16 + 9 = 25."
+            },
+            {
+              "option": "No, the sides are 25 and 22",
+              "text": "Put in the numbers again, with their signs. Put in x = 4 and y = 25: the right side is 4² + 9 = 16 + 9 = 25."
+            }
+          ],
+          "right": "Yes, both sides are 25. Put in x = 4 and y = 25: the right side is 4² + 9 = 16 + 9 = 25."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which pair (x, y) is a solution of y = −x² − 4?",
+          "answer": "(−4, −20)",
+          "wrong": [
+            {
+              "option": "(−4, −16)",
+              "text": "The 4 is missing. For x = −4: −1 × (−4)² − 4 = −1 × 16 − 4 = −20."
+            },
+            {
+              "option": "(−4, 12)",
+              "text": "(−4)² = 16. Watch the sign. For x = −4: −1 × (−4)² − 4 = −1 × 16 − 4 = −20."
+            },
+            {
+              "option": "(−4, −12)",
+              "text": "Watch the sign of the 4. For x = −4: −1 × (−4)² − 4 = −1 × 16 − 4 = −20."
+            }
+          ],
+          "right": "(−4, −20). For x = −4: −1 × (−4)² − 4 = −1 × 16 − 4 = −20."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which pair (x, y) is a solution of y = −6/x?",
+          "answer": "(−2, 3)",
+          "wrong": [
+            {
+              "option": "(2, 3)",
+              "text": "For x = 2, y is −6 divided by 2. −6 ÷ (−2) = 3."
+            },
+            {
+              "option": "(−2, −4)",
+              "text": "For x = −2, y is −6 divided by −2. −6 ÷ (−2) = 3."
+            },
+            {
+              "option": "(−1, 2)",
+              "text": "For x = −1, y is −6 divided by −1. −6 ÷ (−2) = 3."
+            }
+          ],
+          "right": "(−2, 3). −6 ÷ (−2) = 3."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number k makes (4, k) a solution of y = 2x³ − 1?",
+          "answer": "127",
+          "wrong": [
+            {
+              "option": "−127",
+              "text": "The number is right, but its sign is wrong. Put in x = 4: 2 × 4³ − 1 = 2 × 64 − 1 = 127."
+            },
+            {
+              "option": "−129",
+              "text": "4³ = 64. Watch the sign. Put in x = 4: 2 × 4³ − 1 = 2 × 64 − 1 = 127."
+            },
+            {
+              "option": "23",
+              "text": "4³ means x times x times x, not 3 times x. Put in x = 4: 2 × 4³ − 1 = 2 × 64 − 1 = 127."
+            }
+          ],
+          "right": "127. Put in x = 4: 2 × 4³ − 1 = 2 × 64 − 1 = 127."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which pair is not a solution of x² + y² = 65?",
+          "answer": "(−2, 7)",
+          "wrong": [
+            {
+              "option": "(1, −8)",
+              "text": "1² + (−8)² = 1 + 64 = 65, so it is a solution. (−2)² + 7² = 4 + 49 = 53, not 65."
+            },
+            {
+              "option": "(−8, 1)",
+              "text": "(−8)² + 1² = 64 + 1 = 65, so it is a solution. (−2)² + 7² = 4 + 49 = 53, not 65."
+            },
+            {
+              "option": "(−1, −8)",
+              "text": "(−1)² + (−8)² = 1 + 64 = 65, so it is a solution. (−2)² + 7² = 4 + 49 = 53, not 65."
+            }
+          ],
+          "right": "(−2, 7). (−2)² + 7² = 4 + 49 = 53, not 65."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "k is positive, and (k, −18) satisfies y = −x² − 9. Find k.",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "−9",
+              "text": "Then divide and take the square root. −k² = −9, so k² = 9, and k is positive: k = 3."
+            },
+            {
+              "option": "9",
+              "text": "That is k². Find k. −k² = −9, so k² = 9, and k is positive: k = 3."
+            },
+            {
+              "option": "4",
+              "text": "Check it: 4² = 16. −k² = −9, so k² = 9, and k is positive: k = 3."
+            }
+          ],
+          "right": "3. −k² = −9, so k² = 9, and k is positive: k = 3."
+        }
+      ]
+    }
+  ]
+}

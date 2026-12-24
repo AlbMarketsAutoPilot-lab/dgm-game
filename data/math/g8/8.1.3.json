@@ -1,0 +1,325 @@
+{
+  "id": "g8-8.1.3",
+  "number": "8.1.3",
+  "name": "Surface area of spheres",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Four circles",
+      "text": "All points on a sphere have the same distance from its center, the radius r. Its surface is exactly as large as four circles with the same radius: 4 × π × r². Halve the diameter first if it is given. Half a sphere has a curved side of two circles, and its flat side is one more circle. To find the radius from the surface area, divide by π and by 4, and then take the square root. If the radius is twice as long, the surface is four times as large, as the radius is squared."
+    },
+    {
+      "heading": "Example",
+      "text": "The radius is 70. 70² = 4,900, and 4 × 4,900 = 19,600, so the surface area is **19,600π**. The curved side of half this sphere is 9,800π."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the surface area in terms of π?",
+          "answer": "100π m²",
+          "wrong": [
+            {
+              "option": "400π m²",
+              "text": "That uses the diameter instead of the radius. 4 × π × 5² = 100π."
+            },
+            {
+              "option": "150π m²",
+              "text": "A sphere is no cube with 6 faces. Use four circles. 4 × π × 5² = 100π."
+            },
+            {
+              "option": "200π m²",
+              "text": "That is twice the surface. 4 × π × 5² = 100π."
+            }
+          ],
+          "right": "100π m². 4 × π × 5² = 100π.",
+          "pic": {
+            "kind": "rsol",
+            "s": "ball",
+            "r": 5,
+            "t": {
+              "r": "5 m"
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A sphere is cut through its center. The round cut has an area of 400π cm². What was the surface area of the sphere in terms of π?",
+          "answer": "1,600π cm²",
+          "wrong": [
+            {
+              "option": "160,000π cm²",
+              "text": "The area is not squared. Take it four times. The surface of a sphere is as large as four such circles: 4 × 400π = 1,600π."
+            },
+            {
+              "option": "6,400π cm²",
+              "text": "Multiply by 4 only once. The surface of a sphere is as large as four such circles: 4 × 400π = 1,600π."
+            },
+            {
+              "option": "3,200π cm²",
+              "text": "That is twice the surface. The surface of a sphere is as large as four such circles: 4 × 400π = 1,600π."
+            }
+          ],
+          "right": "1,600π cm². The surface of a sphere is as large as four such circles: 4 × 400π = 1,600π."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Five round gas tanks have a diameter of 6 m each. How large is the surface of all of them together? Use 3.14 for π.",
+          "answer": "565.2 m²",
+          "wrong": [
+            {
+              "option": "188.4 m²",
+              "text": "Square the radius. The radius is 6 ÷ 2 = 3. 4 × π × 3² = 36π. For all 5: 5 × 36π = 180π. 180 × 3.14 = 565.2."
+            },
+            {
+              "option": "180 m²",
+              "text": "The factor π is missing. The radius is 6 ÷ 2 = 3. 4 × π × 3² = 36π. For all 5: 5 × 36π = 180π. 180 × 3.14 = 565.2."
+            },
+            {
+              "option": "282.6 m²",
+              "text": "That is only half of the sphere. The radius is 6 ÷ 2 = 3. 4 × π × 3² = 36π. For all 5: 5 × 36π = 180π. 180 × 3.14 = 565.2."
+            }
+          ],
+          "right": "565.2 m². The radius is 6 ÷ 2 = 3. 4 × π × 3² = 36π. For all 5: 5 × 36π = 180π. 180 × 3.14 = 565.2."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How large is the curved side alone? Use 3.14 for π.",
+          "answer": "2,267.08 cm²",
+          "wrong": [
+            {
+              "option": "3,400.62 cm²",
+              "text": "The flat side does not count here. The radius is 38 ÷ 2 = 19. Half of the sphere: 2 × π × 19² = 722π. 722 × 3.14 = 2,267.08."
+            },
+            {
+              "option": "9,068.32 cm²",
+              "text": "That uses the diameter instead of the radius. The radius is 38 ÷ 2 = 19. Half of the sphere: 2 × π × 19² = 722π. 722 × 3.14 = 2,267.08."
+            },
+            {
+              "option": "4,534.16 cm²",
+              "text": "That is the whole sphere. The radius is 38 ÷ 2 = 19. Half of the sphere: 2 × π × 19² = 722π. 722 × 3.14 = 2,267.08."
+            }
+          ],
+          "right": "2,267.08 cm². The radius is 38 ÷ 2 = 19. Half of the sphere: 2 × π × 19² = 722π. 722 × 3.14 = 2,267.08.",
+          "pic": {
+            "kind": "rsol",
+            "s": "hemi",
+            "r": 19,
+            "t": {
+              "d": "38 cm"
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A sphere has a surface area of 4,069.44 m². How long is its radius? Use 3.14 for π.",
+          "answer": "18 m",
+          "wrong": [
+            {
+              "option": "17 m",
+              "text": "Check: 4 × π × r² is too small with it. 4,069.44 ÷ 3.14 = 1,296. r² is 1,296 ÷ 4 = 324, so r is √324 = 18."
+            },
+            {
+              "option": "9 m",
+              "text": "Divide by 4 only once. 4,069.44 ÷ 3.14 = 1,296. r² is 1,296 ÷ 4 = 324, so r is √324 = 18."
+            },
+            {
+              "option": "648 m",
+              "text": "Take the square root, do not take half. 4,069.44 ÷ 3.14 = 1,296. r² is 1,296 ÷ 4 = 324, so r is √324 = 18."
+            }
+          ],
+          "right": "18 m. 4,069.44 ÷ 3.14 = 1,296. r² is 1,296 ÷ 4 = 324, so r is √324 = 18."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The diameter of a balloon grows until it is 5 times as long. At first its surface area is 16π cm². What is it at the end, in terms of π?",
+          "answer": "400π cm²",
+          "wrong": [
+            {
+              "option": "96π cm²",
+              "text": "Multiply by 5². The radius is squared, so the area grows 5² = 25 times: 25 × 16π = 400π."
+            },
+            {
+              "option": "2,000π cm²",
+              "text": "The volume grows 5³ times, the area only 5² times. The radius is squared, so the area grows 5² = 25 times: 25 × 16π = 400π."
+            },
+            {
+              "option": "1,600π cm²",
+              "text": "The factor 4 is in the first area already. The radius is squared, so the area grows 5² = 25 times: 25 × 16π = 400π."
+            }
+          ],
+          "right": "400π cm². The radius is squared, so the area grows 5² = 25 times: 25 × 16π = 400π."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Four circles",
+        "text": "All points on a sphere have the same distance from its center, the radius r. Its surface is exactly as large as four circles with the same radius: 4 × π × r². Halve the diameter first if it is given. Half a sphere has a curved side of two circles, and its flat side is one more circle. To find the radius from the surface area, divide by π and by 4, and then take the square root. If the radius is twice as long, the surface is four times as large, as the radius is squared."
+      },
+      {
+        "heading": "Example",
+        "text": "The radius is 70. 70² = 4,900, and 4 × 4,900 = 19,600, so the surface area is **19,600π**. The curved side of half this sphere is 9,800π."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "What is the surface area in terms of π?",
+            "answer": "256π in.²",
+            "wrong": [
+              {
+                "option": "512π in.²",
+                "text": "That is twice the surface. 4 × π × 8² = 256π."
+              },
+              {
+                "option": "1,024π in.²",
+                "text": "That uses the diameter instead of the radius. 4 × π × 8² = 256π."
+              },
+              {
+                "option": "384π in.²",
+                "text": "A sphere is no cube with 6 faces. Use four circles. 4 × π × 8² = 256π."
+              }
+            ],
+            "right": "256π in.². 4 × π × 8² = 256π.",
+            "pic": {
+              "kind": "rsol",
+              "s": "ball",
+              "r": 8,
+              "t": {
+                "r": "8 in."
+              }
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The largest circle in a sphere has an area of 400π ft². What is the surface area of the sphere in terms of π?",
+            "answer": "1,600π ft²",
+            "wrong": [
+              {
+                "option": "1,200π ft²",
+                "text": "The surface is as large as four such circles, not three. The surface of a sphere is as large as four such circles: 4 × 400π = 1,600π."
+              },
+              {
+                "option": "800π ft²",
+                "text": "Two circles are only half of the surface. The surface of a sphere is as large as four such circles: 4 × 400π = 1,600π."
+              },
+              {
+                "option": "200π ft²",
+                "text": "The surface is larger than the circle. The surface of a sphere is as large as four such circles: 4 × 400π = 1,600π."
+              }
+            ],
+            "right": "1,600π ft². The surface of a sphere is as large as four such circles: 4 × 400π = 1,600π."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Three balls have a diameter of 6 in. each. How large is the surface of all of them together? Use 3.14 for π.",
+            "answer": "339.12 in.²",
+            "wrong": [
+              {
+                "option": "108 in.²",
+                "text": "The factor π is missing. The radius is 6 ÷ 2 = 3. 4 × π × 3² = 36π. For all 3: 3 × 36π = 108π. 108 × 3.14 = 339.12."
+              },
+              {
+                "option": "508.68 in.²",
+                "text": "A sphere is no cube with 6 faces. Use four circles. The radius is 6 ÷ 2 = 3. 4 × π × 3² = 36π. For all 3: 3 × 36π = 108π. 108 × 3.14 = 339.12."
+              },
+              {
+                "option": "1,356.48 in.²",
+                "text": "That uses the diameter instead of the radius. The radius is 6 ÷ 2 = 3. 4 × π × 3² = 36π. For all 3: 3 × 36π = 108π. 108 × 3.14 = 339.12."
+              }
+            ],
+            "right": "339.12 in.². The radius is 6 ÷ 2 = 3. 4 × π × 3² = 36π. For all 3: 3 × 36π = 108π. 108 × 3.14 = 339.12."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Surface area, flat side included? Answer with π.",
+            "answer": "1,083π in.²",
+            "wrong": [
+              {
+                "option": "361π in.²",
+                "text": "That is only the flat side. Half of the sphere: 2 × π × 19² = 722π. Flat side: π × 19² = 361π. Together: 1,083π."
+              },
+              {
+                "option": "722π in.²",
+                "text": "The flat side is missing. It is a circle. Half of the sphere: 2 × π × 19² = 722π. Flat side: π × 19² = 361π. Together: 1,083π."
+              },
+              {
+                "option": "1,805π in.²",
+                "text": "Take only half of the sphere, and add the flat side. Half of the sphere: 2 × π × 19² = 722π. Flat side: π × 19² = 361π. Together: 1,083π."
+              }
+            ],
+            "right": "1,083π in.². Half of the sphere: 2 × π × 19² = 722π. Flat side: π × 19² = 361π. Together: 1,083π.",
+            "pic": {
+              "kind": "rsol",
+              "s": "hemi",
+              "r": 19,
+              "t": {
+                "r": "19 in."
+              }
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A sphere has a surface area of 2,122.64 in.². How long is its radius? Use 3.14 for π.",
+            "answer": "13 in.",
+            "wrong": [
+              {
+                "option": "14 in.",
+                "text": "Check: 4 × π × r² is too large with it. 2,122.64 ÷ 3.14 = 676. r² is 676 ÷ 4 = 169, so r is √169 = 13."
+              },
+              {
+                "option": "169 in.",
+                "text": "Take the square root, too. 2,122.64 ÷ 3.14 = 676. r² is 676 ÷ 4 = 169, so r is √169 = 13."
+              },
+              {
+                "option": "338 in.",
+                "text": "Divide by 4 first, and then take the square root. 2,122.64 ÷ 3.14 = 676. r² is 676 ÷ 4 = 169, so r is √169 = 13."
+              }
+            ],
+            "right": "13 in. 2,122.64 ÷ 3.14 = 676. r² is 676 ÷ 4 = 169, so r is √169 = 13."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The diameter of a balloon grows until it is 6 times as long. At first its surface area is 64π in.². What is it at the end, in terms of π?",
+            "answer": "2,304π in.²",
+            "wrong": [
+              {
+                "option": "13,824π in.²",
+                "text": "The volume grows 6³ times, the area only 6² times. The radius is squared, so the area grows 6² = 36 times: 36 × 64π = 2,304π."
+              },
+              {
+                "option": "9,216π in.²",
+                "text": "The factor 4 is in the first area already. The radius is squared, so the area grows 6² = 36 times: 36 × 64π = 2,304π."
+              },
+              {
+                "option": "4,608π in.²",
+                "text": "Multiply only by 6². The radius is squared, so the area grows 6² = 36 times: 36 × 64π = 2,304π."
+              }
+            ],
+            "right": "2,304π in.². The radius is squared, so the area grows 6² = 36 times: 36 × 64π = 2,304π."
+          }
+        ]
+      }
+    ]
+  }
+}

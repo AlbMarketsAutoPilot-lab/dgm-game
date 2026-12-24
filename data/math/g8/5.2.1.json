@@ -1,0 +1,410 @@
+{
+  "id": "g8-5.2.1",
+  "number": "5.2.1",
+  "name": "Solve a system of equations by graphing",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Find the point on both lines",
+      "text": "Every point of a line solves its equation. So the point where two lines cross solves both. To solve a system by graphing, draw both lines: start at the y-intercept, and use the slope to find the next points. For ax + by = c, find the points on the axes: put in y = 0, then x = 0. Read x first, then y. If the point is between the grid lines, use the graph to see about where it is, and test the pair in both equations."
+    },
+    {
+      "heading": "Example",
+      "text": "y = 50x + 100 and y = −50x + 1,300 cross at **(12, 700)**. Test it: 600 + 100 = 700, and −600 + 1,300 = 700."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The graph shows a system. What is its solution?",
+          "answer": "(−1, −2)",
+          "wrong": [
+            {
+              "option": "(0, −4)",
+              "text": "That is where A crosses the y-axis. Look for the point on both lines. The lines cross 1 to the left and 2 down. This point lies on both."
+            },
+            {
+              "option": "(1, 0)",
+              "text": "This point lies on B only. The lines cross 1 to the left and 2 down. This point lies on both."
+            },
+            {
+              "option": "(0, −1)",
+              "text": "That is where B crosses the y-axis. Look for the point on both lines. The lines cross 1 to the left and 2 down. This point lies on both."
+            }
+          ],
+          "right": "(−1, −2). The lines cross 1 to the left and 2 down. This point lies on both.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "lns": [
+              {
+                "p": [
+                  [
+                    -3,
+                    2
+                  ],
+                  [
+                    -2,
+                    0
+                  ]
+                ],
+                "n": "A"
+              },
+              {
+                "p": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    4,
+                    3
+                  ]
+                ],
+                "n": "B"
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is y in the solution of this system?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "−2",
+              "text": "The number is right, but its sign is wrong. The lines cross at (−3, 2), so y = 2."
+            },
+            {
+              "option": "−1",
+              "text": "That is where A crosses the y-axis. The lines cross at (−3, 2), so y = 2."
+            },
+            {
+              "option": "−3",
+              "text": "That is x. Read y on the axis that goes up. The lines cross at (−3, 2), so y = 2."
+            }
+          ],
+          "right": "2. The lines cross at (−3, 2), so y = 2.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "lns": [
+              {
+                "p": [
+                  [
+                    -2,
+                    1
+                  ],
+                  [
+                    0,
+                    -1
+                  ]
+                ],
+                "n": "A"
+              },
+              {
+                "p": [
+                  [
+                    -5,
+                    -2
+                  ],
+                  [
+                    -4,
+                    0
+                  ]
+                ],
+                "n": "B"
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Draw B: y = −2/3 x − 1. What is the solution?",
+          "answer": "(−3, 1)",
+          "wrong": [
+            {
+              "option": "(0, −1)",
+              "text": "That is where B starts on the y-axis. Follow B until it meets A. B starts at (0, −1) with the slope −2/3 and meets A there. Test it: −2/3 × (−3) − 1 = 1."
+            },
+            {
+              "option": "(−3, −1)",
+              "text": "It does not even fit A: −3 + 4 = 1, but y is −1. B starts at (0, −1) with the slope −2/3 and meets A there. Test it: −2/3 × (−3) − 1 = 1."
+            },
+            {
+              "option": "(3, 1)",
+              "text": "It does not even fit A: 3 + 4 = 7, but y is 1. B starts at (0, −1) with the slope −2/3 and meets A there. Test it: −2/3 × (−3) − 1 = 1."
+            }
+          ],
+          "right": "(−3, 1). B starts at (0, −1) with the slope −2/3 and meets A there. Test it: −2/3 × (−3) − 1 = 1.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "lns": [
+              {
+                "p": [
+                  [
+                    -5,
+                    -1
+                  ],
+                  [
+                    -4,
+                    0
+                  ]
+                ],
+                "n": "A"
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which graph shows A: y = −2x − 1 and B: y = x + 2?",
+          "answer": "A through (0, −1) and (1, −3), B through (0, 2) and (1, 3)",
+          "wrong": [
+            {
+              "option": "A through (0, −1) and (1, −3), B through (0, 2) and (1, 1)",
+              "text": "B has the slope 1: it goes up from left to right. A starts at −1 on the y-axis with the slope −2, B at 2 with the slope 1. They cross at (−1, 1)."
+            },
+            {
+              "option": "A through (0, 1) and (1, −1), B through (0, 2) and (1, 3)",
+              "text": "A crosses the y-axis at −1. A starts at −1 on the y-axis with the slope −2, B at 2 with the slope 1. They cross at (−1, 1)."
+            },
+            {
+              "option": "A through (0, 2) and (1, 0), B through (0, −1) and (1, 0)",
+              "text": "The y-intercepts are switched: A has −1. A starts at −1 on the y-axis with the slope −2, B at 2 with the slope 1. They cross at (−1, 1)."
+            }
+          ],
+          "right": "A through (0, −1) and (1, −3), B through (0, 2) and (1, 3). A starts at −1 on the y-axis with the slope −2, B at 2 with the slope 1. They cross at (−1, 1).",
+          "optionPics": {
+            "A through (0, −1) and (1, −3), B through (0, 2) and (1, 3)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      -1
+                    ],
+                    [
+                      1,
+                      -3
+                    ]
+                  ],
+                  "n": "A"
+                },
+                {
+                  "p": [
+                    [
+                      0,
+                      2
+                    ],
+                    [
+                      1,
+                      3
+                    ]
+                  ],
+                  "n": "B"
+                }
+              ]
+            },
+            "A through (0, −1) and (1, −3), B through (0, 2) and (1, 1)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      -1
+                    ],
+                    [
+                      1,
+                      -3
+                    ]
+                  ],
+                  "n": "A"
+                },
+                {
+                  "p": [
+                    [
+                      0,
+                      2
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "n": "B"
+                }
+              ]
+            },
+            "A through (0, 1) and (1, −1), B through (0, 2) and (1, 3)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      1,
+                      -1
+                    ]
+                  ],
+                  "n": "A"
+                },
+                {
+                  "p": [
+                    [
+                      0,
+                      2
+                    ],
+                    [
+                      1,
+                      3
+                    ]
+                  ],
+                  "n": "B"
+                }
+              ]
+            },
+            "A through (0, 2) and (1, 0), B through (0, −1) and (1, 0)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      2
+                    ],
+                    [
+                      1,
+                      0
+                    ]
+                  ],
+                  "n": "A"
+                },
+                {
+                  "p": [
+                    [
+                      0,
+                      -1
+                    ],
+                    [
+                      1,
+                      0
+                    ]
+                  ],
+                  "n": "B"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "You solve a system by graphing. One line is 3x + 4y = −12. Through which two points do you draw it?",
+          "answer": "(−4, 0) and (0, −3)",
+          "wrong": [
+            {
+              "option": "(4, 0) and (0, 3)",
+              "text": "(4, 0) is not on the line: 3 × 4 + 4 × 0 = 12, not −12. For y = 0, 3x = −12, so x = −4. For x = 0, 4y = −12, so y = −3."
+            },
+            {
+              "option": "(0, −4) and (−3, 0)",
+              "text": "(0, −4) is not on the line: 3 × 0 + 4 × (−4) = −16, not −12. For y = 0, 3x = −12, so x = −4. For x = 0, 4y = −12, so y = −3."
+            },
+            {
+              "option": "(3, 0) and (0, 4)",
+              "text": "(3, 0) is not on the line: 3 × 3 + 4 × 0 = 9, not −12. For y = 0, 3x = −12, so x = −4. For x = 0, 4y = −12, so y = −3."
+            }
+          ],
+          "right": "(−4, 0) and (0, −3). For y = 0, 3x = −12, so x = −4. For x = 0, 4y = −12, so y = −3."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A: y = x + 2, B: y = −x + 1. What is the exact solution?",
+          "answer": "(−0.5, 1.5)",
+          "wrong": [
+            {
+              "option": "(−1, 1)",
+              "text": "For x = −1, A gives 1 and B gives 2. For x = −0.5, A gives 1.5 and B gives 1.5. So this point lies on both lines."
+            },
+            {
+              "option": "(−0.5, 2.5)",
+              "text": "For x = −0.5, A gives 1.5 and B gives 1.5. For x = −0.5, A gives 1.5 and B gives 1.5. So this point lies on both lines."
+            },
+            {
+              "option": "(−0.5, −1.5)",
+              "text": "It does not even fit A: −0.5 + 2 = 1.5, but y is −1.5. For x = −0.5, A gives 1.5 and B gives 1.5. So this point lies on both lines."
+            }
+          ],
+          "right": "(−0.5, 1.5). For x = −0.5, A gives 1.5 and B gives 1.5. So this point lies on both lines.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "lns": [
+              {
+                "p": [
+                  [
+                    -4,
+                    -2
+                  ],
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "n": "A"
+              },
+              {
+                "p": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "n": "B"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

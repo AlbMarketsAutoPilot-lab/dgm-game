@@ -1,0 +1,305 @@
+{
+  "id": "g8-2.7.1",
+  "number": "2.7.1",
+  "name": "Write equations for proportional relationships from graphs",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "From the line to y = mx",
+      "text": "A line through (0, 0) has an equation y = mx, and m is the slope. Choose a point on the line that you can read well, and divide its y by its x. This is m, the number in front of x. Look at the numbers at the axes. If the line goes down from left to right, m is negative. At the end, check your equation with another point of the line. In a story, use the letters of the story instead of x and y."
+    },
+    {
+      "heading": "Example",
+      "text": "A line goes through (0, 0) and (20, 1,240). 1,240 ÷ 20 = 62, so **y = 62x**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Write an equation for the line. Which one fits?",
+          "answer": "y = 25/2 x",
+          "wrong": [
+            {
+              "option": "y = x + 23",
+              "text": "It fits the point (2, 25), but it does not go through (0, 0). The point (2, 25) gives 25 ÷ 2 = 25/2, the factor of x."
+            },
+            {
+              "option": "y = 5/2 x",
+              "text": "Read the numbers at the axes, do not only count the spaces. The point (2, 25) gives 25 ÷ 2 = 25/2, the factor of x."
+            },
+            {
+              "option": "y = 2/25 x",
+              "text": "That is x divided by y. The factor of x is y divided by x. The point (2, 25) gives 25 ÷ 2 = 25/2, the factor of x."
+            }
+          ],
+          "right": "y = 25/2 x. The point (2, 25) gives 25 ÷ 2 = 25/2, the factor of x.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sy": 5,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    25
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the equation of this line?",
+          "answer": "y = 1/4 x",
+          "wrong": [
+            {
+              "option": "y = −1/4 x",
+              "text": "The line goes up from left to right, so its slope is positive. The point (4, 1) gives 1 ÷ 4 = 1/4, the factor of x."
+            },
+            {
+              "option": "y = 5/4 x",
+              "text": "Check it with the point (4, 1). The point (4, 1) gives 1 ÷ 4 = 1/4, the factor of x."
+            },
+            {
+              "option": "y = x − 3",
+              "text": "It fits the point (4, 1), but it does not go through (0, 0). The point (4, 1) gives 1 ÷ 4 = 1/4, the factor of x."
+            }
+          ],
+          "right": "y = 1/4 x. The point (4, 1) gives 1 ÷ 4 = 1/4, the factor of x.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    4,
+                    1
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the equation of this line?",
+          "answer": "y = −1/2 x",
+          "wrong": [
+            {
+              "option": "y = 1/2 x",
+              "text": "The line goes down from left to right, so its slope is negative. The point (−4, 2) gives 2 ÷ (−4) = −1/2, the factor of x."
+            },
+            {
+              "option": "y = −2x",
+              "text": "That is x divided by y. The factor of x is y divided by x. The point (−4, 2) gives 2 ÷ (−4) = −1/2, the factor of x."
+            },
+            {
+              "option": "y = x + 6",
+              "text": "It fits the point (−4, 2), but it does not go through (0, 0). The point (−4, 2) gives 2 ÷ (−4) = −1/2, the factor of x."
+            }
+          ],
+          "right": "y = −1/2 x. The point (−4, 2) gives 2 ÷ (−4) = −1/2, the factor of x.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "lns": [
+              {
+                "p": [
+                  [
+                    -4,
+                    2
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which equation gives the photos, p, for d days?",
+          "answer": "p = 10d",
+          "wrong": [
+            {
+              "option": "p = d",
+              "text": "Read the numbers at the axes, do not only count the spaces. The unit rate is 10 ÷ 1 = 10 photos per day."
+            },
+            {
+              "option": "p = 20d",
+              "text": "Check it: for d = 1, p must be 10. The unit rate is 10 ÷ 1 = 10 photos per day."
+            },
+            {
+              "option": "p = d + 9",
+              "text": "For 0 days, there are 0 photos. The unit rate is 10 ÷ 1 = 10 photos per day."
+            }
+          ],
+          "right": "p = 10d. The unit rate is 10 ÷ 1 = 10 photos per day.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sy": 10,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    10
+                  ],
+                  [
+                    2,
+                    20
+                  ],
+                  [
+                    3,
+                    30
+                  ],
+                  [
+                    4,
+                    40
+                  ],
+                  [
+                    5,
+                    50
+                  ],
+                  [
+                    6,
+                    60
+                  ]
+                ]
+              }
+            ],
+            "xl": "days",
+            "yl": "photos"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Write the equation of line B. Which one is it?",
+          "answer": "y = −1/3 x",
+          "wrong": [
+            {
+              "option": "y = −3x",
+              "text": "The rise and the run are switched. Line B goes through (3, −1). The point (3, −1) gives −1 ÷ 3 = −1/3, the factor of x."
+            },
+            {
+              "option": "y = x",
+              "text": "That is the equation of line A. Line B goes through (3, −1). The point (3, −1) gives −1 ÷ 3 = −1/3, the factor of x."
+            },
+            {
+              "option": "y = 1/3 x",
+              "text": "The line goes down from left to right, so its slope is negative. Line B goes through (3, −1). The point (3, −1) gives −1 ÷ 3 = −1/3, the factor of x."
+            }
+          ],
+          "right": "y = −1/3 x. Line B goes through (3, −1). The point (3, −1) gives −1 ÷ 3 = −1/3, the factor of x.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "n": "A"
+              },
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    -1
+                  ]
+                ],
+                "n": "B"
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A line through (0, 0) has 1/6 of this slope. Which one?",
+          "answer": "y = −1/12 x",
+          "wrong": [
+            {
+              "option": "y = −3x",
+              "text": "Divide the slope by 6. This line has the slope −1/2, from (0, 0) to (2, −1). 1/6 of this is −1/12."
+            },
+            {
+              "option": "y = −1/2 x",
+              "text": "That is the line in the picture. This line has the slope −1/2, from (0, 0) to (2, −1). 1/6 of this is −1/12."
+            },
+            {
+              "option": "y = 11/2 x",
+              "text": "Divide by 6, do not add it. This line has the slope −1/2, from (0, 0) to (2, −1). 1/6 of this is −1/12."
+            }
+          ],
+          "right": "y = −1/12 x. This line has the slope −1/2, from (0, 0) to (2, −1). 1/6 of this is −1/12.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    -1
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

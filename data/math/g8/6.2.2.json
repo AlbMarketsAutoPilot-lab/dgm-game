@@ -1,0 +1,149 @@
+{
+  "id": "g8-6.2.2",
+  "number": "6.2.2",
+  "name": "Reflections: find the coordinates",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "One sign changes",
+      "text": "Across the x-axis, (x, y) goes to (x, −y): left and right stay as they are, and y gets the opposite sign. Across the y-axis, (x, y) goes to (−x, y). The name of the axis tells you what stays: across the x-axis, x stays. The opposite of a negative number is positive. The same reflection once more brings every point back, so you find a point from its image in the same way."
+    },
+    {
+      "heading": "Example",
+      "text": "Point K(−30, 45) is reflected across the y-axis. y stays 45, and x changes from −30 to 30. The image is **K′(30, 45)**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Point W(10, −7) is reflected across the y-axis. Where is its image W′?",
+          "answer": "(−10, −7)",
+          "wrong": [
+            {
+              "option": "(−7, −10)",
+              "text": "That is a quarter turn, not a reflection. Across the y-axis, (x, y) goes to (−x, y), so (10, −7) goes to (−10, −7)."
+            },
+            {
+              "option": "(10, 7)",
+              "text": "That is the reflection across the x-axis. Across the y-axis, (x, y) goes to (−x, y), so (10, −7) goes to (−10, −7)."
+            },
+            {
+              "option": "(7, 10)",
+              "text": "That is a quarter turn, not a reflection. Across the y-axis, (x, y) goes to (−x, y), so (10, −7) goes to (−10, −7)."
+            }
+          ],
+          "right": "(−10, −7). Across the y-axis, (x, y) goes to (−x, y), so (10, −7) goes to (−10, −7)."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A garden plan is the same on both sides of the y-axis. A tree stands at (−10, −5). Where does its partner stand?",
+          "answer": "(10, −5)",
+          "wrong": [
+            {
+              "option": "(5, −10)",
+              "text": "That is a quarter turn, not a reflection. Across the y-axis, (x, y) goes to (−x, y), so (−10, −5) goes to (10, −5)."
+            },
+            {
+              "option": "(−10, 5)",
+              "text": "That is the reflection across the x-axis. Across the y-axis, (x, y) goes to (−x, y), so (−10, −5) goes to (10, −5)."
+            },
+            {
+              "option": "(−5, −10)",
+              "text": "The coordinates are not switched when you reflect across an axis. Across the y-axis, (x, y) goes to (−x, y), so (−10, −5) goes to (10, −5)."
+            }
+          ],
+          "right": "(10, −5). Across the y-axis, (x, y) goes to (−x, y), so (−10, −5) goes to (10, −5)."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The corner B(−2, 3.5) of a figure is reflected across the y-axis. What are the coordinates of its image?",
+          "answer": "(2, 3.5)",
+          "wrong": [
+            {
+              "option": "(2, −3.5)",
+              "text": "Both signs changed: that is a half turn. A reflection across an axis changes one sign. Across the y-axis, (x, y) goes to (−x, y), so (−2, 3.5) goes to (2, 3.5)."
+            },
+            {
+              "option": "(−2, −3.5)",
+              "text": "That is the reflection across the x-axis. Across the y-axis, (x, y) goes to (−x, y), so (−2, 3.5) goes to (2, 3.5)."
+            },
+            {
+              "option": "(−3.5, −2)",
+              "text": "That is a quarter turn, not a reflection. Across the y-axis, (x, y) goes to (−x, y), so (−2, 3.5) goes to (2, 3.5)."
+            }
+          ],
+          "right": "(2, 3.5). Across the y-axis, (x, y) goes to (−x, y), so (−2, 3.5) goes to (2, 3.5)."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Point Q is reflected across the x-axis. Its image is Q′(−4, −10). Where was Q?",
+          "answer": "(−4, 10)",
+          "wrong": [
+            {
+              "option": "(−10, 4)",
+              "text": "That is a quarter turn, not a reflection. Go back: reflect across the x-axis. Across the x-axis, (x, y) goes to (x, −y), so (−4, −10) goes to (−4, 10)."
+            },
+            {
+              "option": "(4, −10)",
+              "text": "That is the reflection across the y-axis. Go back: reflect across the x-axis. Across the x-axis, (x, y) goes to (x, −y), so (−4, −10) goes to (−4, 10)."
+            },
+            {
+              "option": "(4, 10)",
+              "text": "Both signs changed: that is a half turn. A reflection across an axis changes one sign. Go back: reflect across the x-axis. Across the x-axis, (x, y) goes to (x, −y), so (−4, −10) goes to (−4, 10)."
+            }
+          ],
+          "right": "(−4, 10). Go back: reflect across the x-axis. Across the x-axis, (x, y) goes to (x, −y), so (−4, −10) goes to (−4, 10)."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A reflection across an axis takes K(7, −9) to K′(−7, −9). Where does it take L(2, −6)?",
+          "answer": "(−2, −6)",
+          "wrong": [
+            {
+              "option": "(−6, −2)",
+              "text": "That is a quarter turn, not a reflection. It is the reflection across the y-axis. Across the y-axis, (x, y) goes to (−x, y), so (2, −6) goes to (−2, −6)."
+            },
+            {
+              "option": "(−6, 2)",
+              "text": "The coordinates are not switched when you reflect across an axis. It is the reflection across the y-axis. Across the y-axis, (x, y) goes to (−x, y), so (2, −6) goes to (−2, −6)."
+            },
+            {
+              "option": "(2, 6)",
+              "text": "That is the reflection across the x-axis. It is the reflection across the y-axis. Across the y-axis, (x, y) goes to (−x, y), so (2, −6) goes to (−2, −6)."
+            }
+          ],
+          "right": "(−2, −6). It is the reflection across the y-axis. Across the y-axis, (x, y) goes to (−x, y), so (2, −6) goes to (−2, −6)."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Point P(a, 2) is reflected across the y-axis. The image is P′(−4, b). What are a and b?",
+          "answer": "a = 4, b = 2",
+          "wrong": [
+            {
+              "option": "a = 2, b = 4",
+              "text": "Here a and b are switched. The rule is (x, y) → (−x, y). So (4, 2) goes to (−4, 2)."
+            },
+            {
+              "option": "a = −4, b = 2",
+              "text": "The sign of a is wrong. The rule is (x, y) → (−x, y). So (4, 2) goes to (−4, 2)."
+            },
+            {
+              "option": "a = 4, b = −2",
+              "text": "The sign of b is wrong. The rule is (x, y) → (−x, y). So (4, 2) goes to (−4, 2)."
+            }
+          ],
+          "right": "a = 4, b = 2. The rule is (x, y) → (−x, y). So (4, 2) goes to (−4, 2)."
+        }
+      ]
+    }
+  ]
+}

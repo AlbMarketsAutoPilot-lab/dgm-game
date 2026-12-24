@@ -1,0 +1,359 @@
+{
+  "id": "g8-4.4.1",
+  "number": "4.4.1",
+  "name": "Create and interpret two-way frequency tables",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Rows, columns and totals",
+      "text": "A two-way table counts people or things by two questions at once. Each number inside belongs to a row and to a column: it counts those with both. The numbers at the edge are totals. Every row adds up to its total, and every column, too. So you can find a missing number: subtract the known part from the total. For “one or the other or both”, add the two totals, and subtract those who are in both, because they were counted twice."
+    },
+    {
+      "heading": "Example",
+      "text": "Of 1,000 people, 600 own a car, 450 own a bike, and 200 own both. Then 1,050 − 200 = 850 own a car or a bike, and 1,000 − 850 = 150 own **neither**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number is missing in this two-way table?",
+          "answer": "34",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "Stay in one row: 50 − 16. In its row, 50 − 16 = 34, and in its column, 90 − 56 = 34."
+            },
+            {
+              "option": "33",
+              "text": "That is 1 too little. In its row, 50 − 16 = 34, and in its column, 90 − 56 = 34."
+            },
+            {
+              "option": "32",
+              "text": "That is 2 too little. In its row, 50 − 16 = 34, and in its column, 90 − 56 = 34."
+            }
+          ],
+          "right": "34. In its row, 50 − 16 = 34, and in its column, 90 − 56 = 34.",
+          "pic": {
+            "kind": "tway",
+            "cols": [
+              "Music",
+              "No music",
+              "Total"
+            ],
+            "rows": [
+              "Sport",
+              "No sport",
+              "Total"
+            ],
+            "v": [
+              [
+                "16",
+                "?",
+                "50"
+              ],
+              [
+                "89",
+                "56",
+                "145"
+              ],
+              [
+                "105",
+                "90",
+                "195"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What does the 29 in this table tell you?",
+          "answer": "29 phones that are used",
+          "wrong": [
+            {
+              "option": "29 phones",
+              "text": "That number is 72. Read the name of its row and the name of its column."
+            },
+            {
+              "option": "29 laptops that are used",
+              "text": "That number is 52. Read the name of its row and the name of its column."
+            },
+            {
+              "option": "29 phones that are new",
+              "text": "That number is 43. Read the name of its row and the name of its column."
+            }
+          ],
+          "right": "29 phones that are used. Read the name of its row and the name of its column.",
+          "pic": {
+            "kind": "tway",
+            "cols": [
+              "New",
+              "Used",
+              "Total"
+            ],
+            "rows": [
+              "Phones",
+              "Laptops",
+              "Total"
+            ],
+            "v": [
+              [
+                "43",
+                "29",
+                "72"
+              ],
+              [
+                "17",
+                "52",
+                "69"
+              ],
+              [
+                "60",
+                "81",
+                "141"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A survey counts 191 pets: 127 are cats, the others dogs. 76 of the cats live indoors. In all, 103 pets live indoors, and the others live outdoors. Make a two-way table. How many dogs live outdoors?",
+          "answer": "37",
+          "wrong": [
+            {
+              "option": "51",
+              "text": "That is the number of cats that live outdoors. There are 191 − 127 = 64 dogs. Of them, 103 − 76 = 27 live indoors, and 64 − 27 = 37."
+            },
+            {
+              "option": "39",
+              "text": "The 76 cats that live indoors were subtracted twice. There are 191 − 127 = 64 dogs. Of them, 103 − 76 = 27 live indoors, and 64 − 27 = 37."
+            },
+            {
+              "option": "88",
+              "text": "That is the number of all pets that live outdoors. There are 191 − 127 = 64 dogs. Of them, 103 − 76 = 27 live indoors, and 64 − 27 = 37."
+            }
+          ],
+          "right": "37. There are 191 − 127 = 64 dogs. Of them, 103 − 76 = 27 live indoors, and 64 − 27 = 37."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number belongs at the question mark?",
+          "answer": "63",
+          "wrong": [
+            {
+              "option": "30",
+              "text": "That is the other number in the same column. The column has 144 − 51 = 93 in all. Its other number is 55 − 25 = 30, and 93 − 30 = 63."
+            },
+            {
+              "option": "26",
+              "text": "That is the other number in the same row. The column has 144 − 51 = 93 in all. Its other number is 55 − 25 = 30, and 93 − 30 = 63."
+            },
+            {
+              "option": "89",
+              "text": "That is the total of this row. The column has 144 − 51 = 93 in all. Its other number is 55 − 25 = 30, and 93 − 30 = 63."
+            }
+          ],
+          "right": "63. The column has 144 − 51 = 93 in all. Its other number is 55 − 25 = 30, and 93 − 30 = 63.",
+          "pic": {
+            "kind": "tway",
+            "cols": [
+              "Bus",
+              "Walk",
+              "Total"
+            ],
+            "rows": [
+              "Freshmen",
+              "Seniors",
+              "Total"
+            ],
+            "v": [
+              [
+                "?",
+                "",
+                ""
+              ],
+              [
+                "",
+                "25",
+                "55"
+              ],
+              [
+                "",
+                "51",
+                "144"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Music: 36 of 81 athletes, 35 of 64 non-athletes. Which table fits?",
+          "answer": "Sport: 36 and 45, No sport: 35 and 29",
+          "wrong": [
+            {
+              "option": "Sport: 81 and 36, No sport: 64 and 35",
+              "text": "81 is the number of all athletes, not of a part. 81 − 36 = 45, and 64 − 35 = 29."
+            },
+            {
+              "option": "Sport: 36 and 35, No sport: 45 and 29",
+              "text": "The 35 belong in the row No sport, under Music. 81 − 36 = 45, and 64 − 35 = 29."
+            },
+            {
+              "option": "Sport: 35 and 29, No sport: 36 and 45",
+              "text": "The two rows are switched. 81 − 36 = 45, and 64 − 35 = 29."
+            }
+          ],
+          "right": "Sport: 36 and 45, No sport: 35 and 29. 81 − 36 = 45, and 64 − 35 = 29.",
+          "optionPics": {
+            "Sport: 36 and 45, No sport: 35 and 29": {
+              "kind": "tway",
+              "cols": [
+                "Music",
+                "No music"
+              ],
+              "rows": [
+                "Sport",
+                "No sport"
+              ],
+              "v": [
+                [
+                  "36",
+                  "45"
+                ],
+                [
+                  "35",
+                  "29"
+                ]
+              ],
+              "sm": true
+            },
+            "Sport: 81 and 36, No sport: 64 and 35": {
+              "kind": "tway",
+              "cols": [
+                "Music",
+                "No music"
+              ],
+              "rows": [
+                "Sport",
+                "No sport"
+              ],
+              "v": [
+                [
+                  "81",
+                  "36"
+                ],
+                [
+                  "64",
+                  "35"
+                ]
+              ],
+              "sm": true
+            },
+            "Sport: 36 and 35, No sport: 45 and 29": {
+              "kind": "tway",
+              "cols": [
+                "Music",
+                "No music"
+              ],
+              "rows": [
+                "Sport",
+                "No sport"
+              ],
+              "v": [
+                [
+                  "36",
+                  "35"
+                ],
+                [
+                  "45",
+                  "29"
+                ]
+              ],
+              "sm": true
+            },
+            "Sport: 35 and 29, No sport: 36 and 45": {
+              "kind": "tway",
+              "cols": [
+                "Music",
+                "No music"
+              ],
+              "rows": [
+                "Sport",
+                "No sport"
+              ],
+              "v": [
+                [
+                  "35",
+                  "29"
+                ],
+                [
+                  "36",
+                  "45"
+                ]
+              ],
+              "sm": true
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Students who are freshmen or walk to school, or both: how many?",
+          "answer": "155",
+          "wrong": [
+            {
+              "option": "232",
+              "text": "That is the number of all, and one part has neither. 101 + 90 − 36 = 155, because the 36 are in both groups."
+            },
+            {
+              "option": "191",
+              "text": "The 36 in both groups are counted twice. 101 + 90 − 36 = 155, because the 36 are in both groups."
+            },
+            {
+              "option": "165",
+              "text": "That is 10 too much. 101 + 90 − 36 = 155, because the 36 are in both groups."
+            }
+          ],
+          "right": "155. 101 + 90 − 36 = 155, because the 36 are in both groups.",
+          "pic": {
+            "kind": "tway",
+            "cols": [
+              "Bus",
+              "Walk",
+              "Total"
+            ],
+            "rows": [
+              "Freshmen",
+              "Seniors",
+              "Total"
+            ],
+            "v": [
+              [
+                "65",
+                "36",
+                "101"
+              ],
+              [
+                "77",
+                "54",
+                "131"
+              ],
+              [
+                "142",
+                "90",
+                "232"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

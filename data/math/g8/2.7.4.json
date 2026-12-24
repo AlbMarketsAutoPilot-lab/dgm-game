@@ -1,0 +1,293 @@
+{
+  "id": "g8-2.7.4",
+  "number": "2.7.4",
+  "name": "Write and solve equations for proportional relationships",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "One equation for all questions",
+      "text": "When two amounts are proportional, first find the unit rate m: divide one amount by the other. Then write y = mx. If you know x, multiply. If you know y, solve the equation: divide by m. This works for prices, speeds, recipes and mixes. If there is also a fixed amount, such as a fee or a way that is already done, take care of it first. At the end, check that your answer fits the story."
+    },
+    {
+      "heading": "Example",
+      "text": "8 bags cost $656, so 1 costs $82 and y = 82x. For $5,002, solve 82x = 5,002: x = **61** bags."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "510 grams of rice are enough for 6 people. How much rice do 15 people need, in grams?",
+          "answer": "1,275",
+          "wrong": [
+            {
+              "option": "1,190",
+              "text": "That is one unit rate too little. The unit rate is 510 ÷ 6 = 85, so y = 85x. For x = 15, that is 1,275."
+            },
+            {
+              "option": "85",
+              "text": "That is the amount for 1. Multiply it, too. The unit rate is 510 ÷ 6 = 85, so y = 85x. For x = 15, that is 1,275."
+            },
+            {
+              "option": "1,360",
+              "text": "That is one unit rate too much. The unit rate is 510 ÷ 6 = 85, so y = 85x. For x = 15, that is 1,275."
+            }
+          ],
+          "right": "1,275. The unit rate is 510 ÷ 6 = 85, so y = 85x. For x = 15, that is 1,275."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A train goes 1,120 kilometers in 7 hours at a steady speed. Which equation gives the distance d for the hours h?",
+          "answer": "d = 160h",
+          "wrong": [
+            {
+              "option": "d = 1,120h",
+              "text": "1,120 belongs to h = 7, not to h = 1. The unit rate is 1,120 ÷ 7 = 160."
+            },
+            {
+              "option": "d = 161h",
+              "text": "Then h = 7 does not give 1,120. The unit rate is 1,120 ÷ 7 = 160."
+            },
+            {
+              "option": "d = h + 1,113",
+              "text": "For h = 0, d must be 0. The unit rate is 1,120 ÷ 7 = 160."
+            }
+          ],
+          "right": "d = 160h. The unit rate is 1,120 ÷ 7 = 160."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A train goes 297 kilometers in 3 hours at a steady speed. In how many hours does it go 1,386 kilometers?",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "Check it: 99 × 13 = 1,287. The unit rate is 297 ÷ 3 = 99, so 99x = 1,386. Divide by 99: x = 14."
+            },
+            {
+              "option": "12",
+              "text": "That is 2 too little. The unit rate is 297 ÷ 3 = 99, so 99x = 1,386. Divide by 99: x = 14."
+            },
+            {
+              "option": "11",
+              "text": "That is 3 too little. The unit rate is 297 ÷ 3 = 99, so 99x = 1,386. Divide by 99: x = 14."
+            }
+          ],
+          "right": "14. The unit rate is 297 ÷ 3 = 99, so 99x = 1,386. Divide by 99: x = 14."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A mix has 12 liters of juice for 16 liters of water. You take 92 liters of water. How many liters of juice do you need?",
+          "answer": "69",
+          "wrong": [
+            {
+              "option": "66",
+              "text": "Then the mix is not the same. For 1 of water, there is 12/16 = 3/4 of juice. 3/4 × 92 = 69."
+            },
+            {
+              "option": "72",
+              "text": "Then the mix is not the same. For 1 of water, there is 12/16 = 3/4 of juice. 3/4 × 92 = 69."
+            },
+            {
+              "option": "276",
+              "text": "Divide by 4, too. For 1 of water, there is 12/16 = 3/4 of juice. 3/4 × 92 = 69."
+            }
+          ],
+          "right": "69. For 1 of water, there is 12/16 = 3/4 of juice. 3/4 × 92 = 69."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "7 kilograms of cherries cost $98. With a basket for $3, a customer pays $185. How many kilograms are in the basket?",
+          "answer": "13",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "Check it: 14 × 11 + 3 = 157. The unit rate is 98 ÷ 7 = 14. 14x + 3 = 185, so 14x = 182 and x = 13."
+            },
+            {
+              "option": "12",
+              "text": "That is 1 too little. The unit rate is 98 ÷ 7 = 14. 14x + 3 = 185, so 14x = 182 and x = 13."
+            },
+            {
+              "option": "20",
+              "text": "Check it: 14 × 20 + 3 = 283. The unit rate is 98 ÷ 7 = 14. 14x + 3 = 185, so 14x = 182 and x = 13."
+            }
+          ],
+          "right": "13. The unit rate is 98 ÷ 7 = 14. 14x + 3 = 185, so 14x = 182 and x = 13."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei cycles 72 kilometers in 4 hours, and Sam cycles 95 kilometers in 5 hours. They start 185 kilometers apart and ride toward each other. After how many hours do they meet?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "Find both speeds first. The speeds are 72 ÷ 4 = 18 and 95 ÷ 5 = 19. Together 37 an hour: 185 ÷ 37 = 5."
+            },
+            {
+              "option": "6",
+              "text": "Check it: 37 × 6 = 222. The speeds are 72 ÷ 4 = 18 and 95 ÷ 5 = 19. Together 37 an hour: 185 ÷ 37 = 5."
+            },
+            {
+              "option": "7",
+              "text": "Check it: 37 × 7 = 259. The speeds are 72 ÷ 4 = 18 and 95 ÷ 5 = 19. Together 37 an hour: 185 ÷ 37 = 5."
+            }
+          ],
+          "right": "5. The speeds are 72 ÷ 4 = 18 and 95 ÷ 5 = 19. Together 37 an hour: 185 ÷ 37 = 5."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "One equation for all questions",
+        "text": "When two amounts are proportional, first find the unit rate m: divide one amount by the other. Then write y = mx. If you know x, multiply. If you know y, solve the equation: divide by m. This works for prices, speeds, recipes and mixes. If there is also a fixed amount, such as a fee or a way that is already done, take care of it first. At the end, check that your answer fits the story."
+      },
+      {
+        "heading": "Example",
+        "text": "8 bags cost $656, so 1 costs $82 and y = 82x. For $5,002, solve 82x = 5,002: x = **61** bags."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "5 pounds of cherries cost $25. What is the price of 17 pounds, in dollars?",
+            "answer": "85",
+            "wrong": [
+              {
+                "option": "80",
+                "text": "That is one unit rate too little. The unit rate is 25 ÷ 5 = 5, so y = 5x. For x = 17, that is 85."
+              },
+              {
+                "option": "110",
+                "text": "That is 25 too much. The unit rate is 25 ÷ 5 = 5, so y = 5x. For x = 17, that is 85."
+              },
+              {
+                "option": "425",
+                "text": "25 belongs to 5, not to 1. The unit rate is 25 ÷ 5 = 5, so y = 5x. For x = 17, that is 85."
+              }
+            ],
+            "right": "85. The unit rate is 25 ÷ 5 = 5, so y = 5x. For x = 17, that is 85."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A train goes 177 miles in 3 hours at a steady speed. Which equation gives the distance d for the hours h?",
+            "answer": "d = 59h",
+            "wrong": [
+              {
+                "option": "d = h + 174",
+                "text": "For h = 0, d must be 0. The unit rate is 177 ÷ 3 = 59."
+              },
+              {
+                "option": "d = 60h",
+                "text": "Then h = 3 does not give 177. The unit rate is 177 ÷ 3 = 59."
+              },
+              {
+                "option": "d = 177h",
+                "text": "177 belongs to h = 3, not to h = 1. The unit rate is 177 ÷ 3 = 59."
+              }
+            ],
+            "right": "d = 59h. The unit rate is 177 ÷ 3 = 59."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "5 pounds of cherries cost $45. How many pounds do you get for $207?",
+            "answer": "23",
+            "wrong": [
+              {
+                "option": "9",
+                "text": "That is the unit rate. The unit rate is 45 ÷ 5 = 9, so 9x = 207. Divide by 9: x = 23."
+              },
+              {
+                "option": "167",
+                "text": "Divide by the unit rate, do not only add. The unit rate is 45 ÷ 5 = 9, so 9x = 207. Divide by 9: x = 23."
+              },
+              {
+                "option": "28",
+                "text": "Check it: 9 × 28 = 252. The unit rate is 45 ÷ 5 = 9, so 9x = 207. Divide by 9: x = 23."
+              }
+            ],
+            "right": "23. The unit rate is 45 ÷ 5 = 9, so 9x = 207. Divide by 9: x = 23."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A mix has 45 gallons of cement for 36 gallons of sand. You take 48 gallons of sand. How many gallons of cement do you need?",
+            "answer": "60",
+            "wrong": [
+              {
+                "option": "55",
+                "text": "Then the mix is not the same. For 1 of sand, there is 45/36 = 5/4 of cement. 5/4 × 48 = 60."
+              },
+              {
+                "option": "57",
+                "text": "Do not add the same number. Multiply by the unit rate. For 1 of sand, there is 45/36 = 5/4 of cement. 5/4 × 48 = 60."
+              },
+              {
+                "option": "50",
+                "text": "That is 10 too little. For 1 of sand, there is 45/36 = 5/4 of cement. 5/4 × 48 = 60."
+              }
+            ],
+            "right": "60. For 1 of sand, there is 45/36 = 5/4 of cement. 5/4 × 48 = 60."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "6 pounds of cherries cost $42. A customer pays $87, and $10 of it is for a basket. How many pounds of cherries is that?",
+            "answer": "11",
+            "wrong": [
+              {
+                "option": "7",
+                "text": "That is the unit rate. The unit rate is 42 ÷ 6 = 7. 7x + 10 = 87, so 7x = 77 and x = 11."
+              },
+              {
+                "option": "9",
+                "text": "Check it: 7 × 9 + 10 = 73. The unit rate is 42 ÷ 6 = 7. 7x + 10 = 87, so 7x = 77 and x = 11."
+              },
+              {
+                "option": "13",
+                "text": "Check it: 7 × 13 + 10 = 101. The unit rate is 42 ÷ 6 = 7. 7x + 10 = 87, so 7x = 77 and x = 11."
+              }
+            ],
+            "right": "11. The unit rate is 42 ÷ 6 = 7. 7x + 10 = 87, so 7x = 77 and x = 11."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Ana cycles 34 miles in 2 hours, and Mei cycles 39 miles in 3 hours. They start 180 miles apart and ride toward each other. After how many hours do they meet?",
+            "answer": "6",
+            "wrong": [
+              {
+                "option": "5",
+                "text": "Check it: 30 × 5 = 150. The speeds are 34 ÷ 2 = 17 and 39 ÷ 3 = 13. Together 30 an hour: 180 ÷ 30 = 6."
+              },
+              {
+                "option": "8",
+                "text": "Check it: 30 × 8 = 240. The speeds are 34 ÷ 2 = 17 and 39 ÷ 3 = 13. Together 30 an hour: 180 ÷ 30 = 6."
+              },
+              {
+                "option": "7",
+                "text": "Check it: 30 × 7 = 210. The speeds are 34 ÷ 2 = 17 and 39 ÷ 3 = 13. Together 30 an hour: 180 ÷ 30 = 6."
+              }
+            ],
+            "right": "6. The speeds are 34 ÷ 2 = 17 and 39 ÷ 3 = 13. Together 30 an hour: 180 ÷ 30 = 6."
+          }
+        ]
+      }
+    ]
+  }
+}

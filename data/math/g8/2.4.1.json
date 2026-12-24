@@ -1,0 +1,149 @@
+{
+  "id": "g8-2.4.1",
+  "number": "2.4.1",
+  "name": "Find the number of solutions",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "What is left without x?",
+      "text": "Most equations have exactly one solution. But if both sides have the same number of x, the letters cancel. Then look at what is left. If it is false, such as 3 = 8, no number satisfies the equation: it has no solution. If it is true, such as 8 = 8, every number satisfies it: it has infinitely many solutions. So multiply out and combine first, and then compare the numbers in front of x and the numbers without x."
+    },
+    {
+      "heading": "Example",
+      "text": "50x + 700 = 50(x + 14): the right side is 50x + **700**, the same as the left side. So every number is a solution."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many solutions does −9x + 20 = 20 + 7x have?",
+          "answer": "Exactly one",
+          "wrong": [
+            {
+              "option": "Infinitely many",
+              "text": "The two sides have different numbers of the letter, so they are not always equal. Add 9x: 20 = 16x + 20. Subtract 20: 0 = 16x. Divide by 16: x = 0."
+            },
+            {
+              "option": "Exactly two",
+              "text": "Such an equation can never have exactly two solutions. Add 9x: 20 = 16x + 20. Subtract 20: 0 = 16x. Divide by 16: x = 0."
+            },
+            {
+              "option": "No solution",
+              "text": "The letter does not cancel, so there is one solution. Add 9x: 20 = 16x + 20. Subtract 20: 0 = 16x. Divide by 16: x = 0."
+            }
+          ],
+          "right": "Exactly one. Add 9x: 20 = 16x + 20. Subtract 20: 0 = 16x. Divide by 16: x = 0."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Tao solves an equation correctly. The last line is 9 = 9. How many solutions does the equation have?",
+          "answer": "Infinitely many",
+          "wrong": [
+            {
+              "option": "No solution",
+              "text": "The last line is always true, whatever the letter is. 9 = 9 is always true."
+            },
+            {
+              "option": "Exactly two",
+              "text": "Such an equation can never have exactly two solutions. 9 = 9 is always true."
+            },
+            {
+              "option": "Exactly one",
+              "text": "The letter is gone, so no single number is left. 9 = 9 is always true."
+            }
+          ],
+          "right": "Infinitely many. 9 = 9 is always true."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many solutions does −5(3n − 9) = −15n + 45 have?",
+          "answer": "Infinitely many",
+          "wrong": [
+            {
+              "option": "Exactly one",
+              "text": "The terms with the letter cancel, so no single number is left. Multiply out: −15n + 45 = −15n + 45. Add 15n: 45 = 45. That is always true."
+            },
+            {
+              "option": "Exactly two",
+              "text": "Such an equation can never have exactly two solutions. Multiply out: −15n + 45 = −15n + 45. Add 15n: 45 = 45. That is always true."
+            },
+            {
+              "option": "No solution",
+              "text": "The last line is always true, so every number is a solution. Multiply out: −15n + 45 = −15n + 45. Add 15n: 45 = 45. That is always true."
+            }
+          ],
+          "right": "Infinitely many. Multiply out: −15n + 45 = −15n + 45. Add 15n: 45 = 45. That is always true."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "For which equation is there no solution?",
+          "answer": "−4(3x − 5) = −12x − 5",
+          "wrong": [
+            {
+              "option": "−5(3x + 7) = −15x − 35",
+              "text": "Both sides are always equal, so every number is a solution. Multiply out: −12x + 20 = −12x − 5. Add 12x: 20 = −5. That is never true."
+            },
+            {
+              "option": "−3(3x + 1) = −8x + 3",
+              "text": "It has the one solution x = −6. Multiply out: −12x + 20 = −12x − 5. Add 12x: 20 = −5. That is never true."
+            },
+            {
+              "option": "−9(x − 9) = −9x + 81",
+              "text": "Both sides are always equal, so every number is a solution. Multiply out: −12x + 20 = −12x − 5. Add 12x: 20 = −5. That is never true."
+            }
+          ],
+          "right": "−4(3x − 5) = −12x − 5. Multiply out: −12x + 20 = −12x − 5. Add 12x: 20 = −5. That is never true."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which of these equations have infinitely many solutions?\nA: 2x − 3 = −7x − 3\nB: −2(x + 1) = x + 4\nC: 8x + 9 = 9 + 8x\nD: 9(2x + 9) = 2x + 81",
+          "answer": "Only C",
+          "wrong": [
+            {
+              "option": "C and D",
+              "text": "D has exactly one solution. A has exactly one solution, B has exactly one solution, C is true for every number, D has exactly one solution."
+            },
+            {
+              "option": "Only A",
+              "text": "A has exactly one solution. A has exactly one solution, B has exactly one solution, C is true for every number, D has exactly one solution."
+            },
+            {
+              "option": "A and C",
+              "text": "A has exactly one solution. A has exactly one solution, B has exactly one solution, C is true for every number, D has exactly one solution."
+            }
+          ],
+          "right": "Only C. A has exactly one solution, B has exactly one solution, C is true for every number, D has exactly one solution."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is the number of solutions of 3(2k − 3) + 6k = 3(4k − 3)?",
+          "answer": "Infinitely many",
+          "wrong": [
+            {
+              "option": "No solution",
+              "text": "The last line is always true, so every number is a solution. Multiply out: 6k − 9 + 6k = 12k − 9. Combine like terms: 12k − 9 = 12k − 9. Subtract 12k: −9 = −9. That is always true."
+            },
+            {
+              "option": "Exactly one",
+              "text": "The terms with the letter cancel, so no single number is left. Multiply out: 6k − 9 + 6k = 12k − 9. Combine like terms: 12k − 9 = 12k − 9. Subtract 12k: −9 = −9. That is always true."
+            },
+            {
+              "option": "Exactly two",
+              "text": "Such an equation can never have exactly two solutions. Multiply out: 6k − 9 + 6k = 12k − 9. Combine like terms: 12k − 9 = 12k − 9. Subtract 12k: −9 = −9. That is always true."
+            }
+          ],
+          "right": "Infinitely many. Multiply out: 6k − 9 + 6k = 12k − 9. Combine like terms: 12k − 9 = 12k − 9. Subtract 12k: −9 = −9. That is always true."
+        }
+      ]
+    }
+  ]
+}

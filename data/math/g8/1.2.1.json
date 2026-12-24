@@ -1,0 +1,149 @@
+{
+  "id": "g8-1.2.1",
+  "number": "1.2.1",
+  "name": "Identify rational and irrational numbers",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "A fraction of integers, or not",
+      "text": "A number is rational if it can be written as a fraction of two integers: integers, decimals that end, and decimals with a group of digits that repeats. All other numbers on the number line are irrational: their decimals never end and never repeat. Such numbers are π and the square roots of numbers that are not square numbers. Decimals such as 3.14 are only near π. An irrational number plus, minus or times a rational number (not 0) stays irrational. But two irrational numbers together can give a rational one."
+    },
+    {
+      "heading": "Example",
+      "text": "√29 + 40 is irrational. But √29 − √29 is 0, and √29 × √29 is 29: both results are **rational**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Only one of these numbers is irrational. Which one?",
+          "answer": "2.303003000…",
+          "wrong": [
+            {
+              "option": "√144",
+              "text": "√144 = 12, a whole number. Its digits never end, and no group of digits repeats."
+            },
+            {
+              "option": "6.1439",
+              "text": "The decimal ends, so it is a fraction. Its digits never end, and no group of digits repeats."
+            },
+            {
+              "option": "8/11",
+              "text": "It is a fraction of two integers. Its digits never end, and no group of digits repeats."
+            }
+          ],
+          "right": "2.303003000…. Its digits never end, and no group of digits repeats."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Only one of these numbers is rational. Which one?",
+          "answer": "11/27",
+          "wrong": [
+            {
+              "option": "π/8",
+              "text": "Every multiple of π, except 0, is irrational. It is a fraction of two integers."
+            },
+            {
+              "option": "√148",
+              "text": "148 is not a square number, so √148 is irrational. It is a fraction of two integers."
+            },
+            {
+              "option": "8.242442444…",
+              "text": "Its digits never end, and no group of digits repeats. It is a fraction of two integers."
+            }
+          ],
+          "right": "11/27. It is a fraction of two integers."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Why is √57 irrational?",
+          "answer": "57 is not a square number",
+          "wrong": [
+            {
+              "option": "It has a root sign",
+              "text": "A root can be rational: √361 = 19. No whole number and no fraction times itself is 57."
+            },
+            {
+              "option": "57 is an odd number",
+              "text": "81 is odd, but √81 is a whole number. No whole number and no fraction times itself is 57."
+            },
+            {
+              "option": "57 is greater than 19",
+              "text": "Large numbers can also have a rational root: √400 = 20. No whole number and no fraction times itself is 57."
+            }
+          ],
+          "right": "57 is not a square number. No whole number and no fraction times itself is 57."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is true about √7 and 3π?",
+          "answer": "Both are irrational",
+          "wrong": [
+            {
+              "option": "Only 3π is irrational",
+              "text": "Look at each of the two numbers alone. Here neither of them ends or repeats."
+            },
+            {
+              "option": "Only √7 is irrational",
+              "text": "Look at each of the two numbers alone. Here neither of them ends or repeats."
+            },
+            {
+              "option": "Both are rational",
+              "text": "Look at each of the two numbers alone. Here neither of them ends or repeats."
+            }
+          ],
+          "right": "Both are irrational. Here neither of them ends or repeats."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Three of these results are rational. Which one is irrational?",
+          "answer": "√7 + √7",
+          "wrong": [
+            {
+              "option": "√5 × √80",
+              "text": "It is √400 = 20, a rational number. It is 2√7, and that is irrational."
+            },
+            {
+              "option": "√5 − √5",
+              "text": "It is 0, a rational number. It is 2√7, and that is irrational."
+            },
+            {
+              "option": "5π ÷ π",
+              "text": "It is 5, a rational number. It is 2√7, and that is irrational."
+            }
+          ],
+          "right": "√7 + √7. It is 2√7, and that is irrational."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many of these numbers are irrational? 4.4̅1̅, 8/21, √16, 8π, √139, 4.9188",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "Decimals that repeat are rational, and roots can be irrational. Irrational: 8π and √139."
+            },
+            {
+              "option": "4",
+              "text": "That is the count of the rational numbers. Irrational: 8π and √139."
+            },
+            {
+              "option": "3",
+              "text": "That is 1 too much. Irrational: 8π and √139."
+            }
+          ],
+          "right": "2. Irrational: 8π and √139."
+        }
+      ]
+    }
+  ]
+}

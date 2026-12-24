@@ -1,0 +1,413 @@
+{
+  "id": "g8-7.2.1",
+  "number": "7.2.1",
+  "name": "Converse of the Pythagorean theorem: is it a right triangle?",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The theorem backward",
+      "text": "Every right triangle has a² + b² = c². It also works the other way, and this is called the converse: if the squares of the two shorter sides add up to the square of the longest side, the triangle has a right angle, opposite the longest side. If the sums are not equal, there is no right angle. If the longest side is too long, the angle opposite it is greater than 90°. If it is too short, the angle is less than 90°. Always compare squares, not sides."
+    },
+    {
+      "heading": "Example",
+      "text": "The sides are 44, 117 and 125. 44² = 1,936 and 117² = 13,689. Together they are 15,625, and 125² is **15,625**, too. It is a right triangle."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The sides of a triangle are 52, 48 and 21. Is it a right triangle?",
+          "answer": "No, because 21² + 48² ≠ 52²",
+          "wrong": [
+            {
+              "option": "Yes, because 21 + 48 > 52",
+              "text": "That is true for every triangle. Compare the squares. 21² + 48² = 2,745, but 52² = 2,704. The longest side, 52, stands alone."
+            },
+            {
+              "option": "No, because 21 + 48 ≠ 52",
+              "text": "Do not compare the sides. Compare their squares. 21² + 48² = 2,745, but 52² = 2,704. The longest side, 52, stands alone."
+            },
+            {
+              "option": "Yes, because 21² + 48² = 52²",
+              "text": "Work out the three squares again. 21² + 48² = 2,745, but 52² = 2,704. The longest side, 52, stands alone."
+            }
+          ],
+          "right": "No, because 21² + 48² ≠ 52². 21² + 48² = 2,745, but 52² = 2,704. The longest side, 52, stands alone."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which three lengths make a right triangle?",
+          "answer": "15, 20, 25",
+          "wrong": [
+            {
+              "option": "15, 21, 25",
+              "text": "15² + 21² = 666, but 25² = 625. 15² + 20² = 625, and 25² = 625."
+            },
+            {
+              "option": "40, 43, 58",
+              "text": "40² + 43² = 3,449, but 58² = 3,364. 15² + 20² = 625, and 25² = 625."
+            },
+            {
+              "option": "15, 30, 34",
+              "text": "15² + 30² = 1,125, but 34² = 1,156. 15² + 20² = 625, and 25² = 625."
+            }
+          ],
+          "right": "15, 20, 25. 15² + 20² = 625, and 25² = 625."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Three of these triangles have a right angle. Which one has none?",
+          "answer": "10, 24, 27",
+          "wrong": [
+            {
+              "option": "28, 45, 53",
+              "text": "28² + 45² = 2,809, and 53² = 2,809. 10² + 24² = 676, but 27² = 729."
+            },
+            {
+              "option": "18, 24, 30",
+              "text": "18² + 24² = 900, and 30² = 900. 10² + 24² = 676, but 27² = 729."
+            },
+            {
+              "option": "15, 20, 25",
+              "text": "15² + 20² = 625, and 25² = 625. 10² + 24² = 676, but 27² = 729."
+            }
+          ],
+          "right": "10, 24, 27. 10² + 24² = 676, but 27² = 729."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "In triangle ABC, AC = 34, AB = 16 and BC = 30. Which angle is a right angle?",
+          "answer": "Angle B",
+          "wrong": [
+            {
+              "option": "Angle C",
+              "text": "A right angle is always opposite the longest side. The longest side is AC, opposite angle B. 16² + 30² = 1,156, and 34² = 1,156."
+            },
+            {
+              "option": "Angle A",
+              "text": "A right angle is always opposite the longest side. The longest side is AC, opposite angle B. 16² + 30² = 1,156, and 34² = 1,156."
+            },
+            {
+              "option": "None of them",
+              "text": "Compare the squares of the sides again. The longest side is AC, opposite angle B. 16² + 30² = 1,156, and 34² = 1,156."
+            }
+          ],
+          "right": "Angle B. The longest side is AC, opposite angle B. 16² + 30² = 1,156, and 34² = 1,156."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea checks a wooden gate. From one corner, the sides are 120 and 160 centimeters long. Their other ends are 196 centimeters apart. How large is the angle at the corner?",
+          "answer": "It is less than 90°",
+          "wrong": [
+            {
+              "option": "It is exactly 90°",
+              "text": "The diagonal does not fit a right angle. Compare the squares. For a right angle, the diagonal must be √40,000 = 200, as 120² + 160² = 40,000. It is 196, so the corner is too narrow."
+            },
+            {
+              "option": "It is greater than 90°",
+              "text": "The diagonal would have to be longer for that. For a right angle, the diagonal must be √40,000 = 200, as 120² + 160² = 40,000. It is 196, so the corner is too narrow."
+            },
+            {
+              "option": "The lengths do not show it",
+              "text": "Three sides decide a triangle, so they also decide its angles. For a right angle, the diagonal must be √40,000 = 200, as 120² + 160² = 40,000. It is 196, so the corner is too narrow."
+            }
+          ],
+          "right": "It is less than 90°. For a right angle, the diagonal must be √40,000 = 200, as 120² + 160² = 40,000. It is 196, so the corner is too narrow."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Find AC. Is there a right angle in triangle ACD?",
+          "answer": "Yes, at C",
+          "wrong": [
+            {
+              "option": "No",
+              "text": "The squares do fit. Work them out again. AC is 45, as 36² + 27² = 2,025. In triangle ACD, 45² + 60² = 5,625, and 75² = 5,625."
+            },
+            {
+              "option": "Yes, at D",
+              "text": "The longest side of triangle ACD is AD. Compare its square with the other two. AC is 45, as 36² + 27² = 2,025. In triangle ACD, 45² + 60² = 5,625, and 75² = 5,625."
+            },
+            {
+              "option": "Yes, at A",
+              "text": "The side opposite A is CD. It is not the longest side. AC is 45, as 36² + 27² = 2,025. In triangle ACD, 45² + 60² = 5,625, and 75² = 5,625."
+            }
+          ],
+          "right": "Yes, at C. AC is 45, as 36² + 27² = 2,025. In triangle ACD, 45² + 60² = 5,625, and 75² = 5,625.",
+          "pic": {
+            "kind": "angs",
+            "p": [
+              [
+                0,
+                36
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                -27,
+                0
+              ],
+              [
+                -75,
+                36
+              ]
+            ],
+            "n": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "seg": [
+              [
+                0,
+                1,
+                "36"
+              ],
+              [
+                1,
+                2,
+                "27"
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                2,
+                3,
+                "60"
+              ],
+              [
+                0,
+                3,
+                "75"
+              ]
+            ],
+            "rt": [
+              [
+                1,
+                0,
+                2
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "The theorem backward",
+        "text": "Every right triangle has a² + b² = c². It also works the other way, and this is called the converse: if the squares of the two shorter sides add up to the square of the longest side, the triangle has a right angle, opposite the longest side. If the sums are not equal, there is no right angle. If the longest side is too long, the angle opposite it is greater than 90°. If it is too short, the angle is less than 90°. Always compare squares, not sides."
+      },
+      {
+        "heading": "Example",
+        "text": "The sides are 44, 117 and 125. 44² = 1,936 and 117² = 13,689. Together they are 15,625, and 125² is **15,625**, too. It is a right triangle."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The sides of a triangle are 33, 30 and 16. Is it a right triangle?",
+            "answer": "No, because 16² + 30² ≠ 33²",
+            "wrong": [
+              {
+                "option": "Yes, because 16 + 30 > 33",
+                "text": "That is true for every triangle. Compare the squares. 16² + 30² = 1,156, but 33² = 1,089. The longest side, 33, stands alone."
+              },
+              {
+                "option": "No, because 16 + 30 ≠ 33",
+                "text": "Do not compare the sides. Compare their squares. 16² + 30² = 1,156, but 33² = 1,089. The longest side, 33, stands alone."
+              },
+              {
+                "option": "Yes, because 16² + 30² = 33²",
+                "text": "Work out the three squares again. 16² + 30² = 1,156, but 33² = 1,089. The longest side, 33, stands alone."
+              }
+            ],
+            "right": "No, because 16² + 30² ≠ 33². 16² + 30² = 1,156, but 33² = 1,089. The longest side, 33, stands alone."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Which three lengths make a right triangle?",
+            "answer": "28, 45, 53",
+            "wrong": [
+              {
+                "option": "36, 48, 59",
+                "text": "36² + 48² = 3,600, but 59² = 3,481. 28² + 45² = 2,809, and 53² = 2,809."
+              },
+              {
+                "option": "9, 12, 14",
+                "text": "9² + 12² = 225, but 14² = 196. 28² + 45² = 2,809, and 53² = 2,809."
+              },
+              {
+                "option": "40, 42, 59",
+                "text": "40² + 42² = 3,364, but 59² = 3,481. 28² + 45² = 2,809, and 53² = 2,809."
+              }
+            ],
+            "right": "28, 45, 53. 28² + 45² = 2,809, and 53² = 2,809."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Three of these triangles have a right angle. Which one has none?",
+            "answer": "17, 24, 30",
+            "wrong": [
+              {
+                "option": "6, 8, 10",
+                "text": "6² + 8² = 100, and 10² = 100. 17² + 24² = 865, but 30² = 900."
+              },
+              {
+                "option": "27, 36, 45",
+                "text": "27² + 36² = 2,025, and 45² = 2,025. 17² + 24² = 865, but 30² = 900."
+              },
+              {
+                "option": "21, 28, 35",
+                "text": "21² + 28² = 1,225, and 35² = 1,225. 17² + 24² = 865, but 30² = 900."
+              }
+            ],
+            "right": "17, 24, 30. 17² + 24² = 865, but 30² = 900."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Triangle DEF has the sides DE = 33, EF = 56 and DF = 65. Where is its right angle?",
+            "answer": "Angle E",
+            "wrong": [
+              {
+                "option": "Angle F",
+                "text": "A right angle is always opposite the longest side. The longest side is DF, opposite angle E. 33² + 56² = 4,225, and 65² = 4,225."
+              },
+              {
+                "option": "Angle D",
+                "text": "A right angle is always opposite the longest side. The longest side is DF, opposite angle E. 33² + 56² = 4,225, and 65² = 4,225."
+              },
+              {
+                "option": "None of them",
+                "text": "Compare the squares of the sides again. The longest side is DF, opposite angle E. 33² + 56² = 4,225, and 65² = 4,225."
+              }
+            ],
+            "right": "Angle E. The longest side is DF, opposite angle E. 33² + 56² = 4,225, and 65² = 4,225."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Two sides of a picture frame are 30 and 40 inches. The diagonal across from their corner is 50 inches. What do you know about the angle at this corner?",
+            "answer": "It is exactly 90°",
+            "wrong": [
+              {
+                "option": "It is greater than 90°",
+                "text": "The diagonal would have to be longer for that. For a right angle, the diagonal must be √2,500 = 50, as 30² + 40² = 2,500. It is 50, so the corner is right."
+              },
+              {
+                "option": "It is less than 90°",
+                "text": "The diagonal would have to be shorter for that. For a right angle, the diagonal must be √2,500 = 50, as 30² + 40² = 2,500. It is 50, so the corner is right."
+              },
+              {
+                "option": "The lengths do not show it",
+                "text": "Three sides decide a triangle, so they also decide its angles. For a right angle, the diagonal must be √2,500 = 50, as 30² + 40² = 2,500. It is 50, so the corner is right."
+              }
+            ],
+            "right": "It is exactly 90°. For a right angle, the diagonal must be √2,500 = 50, as 30² + 40² = 2,500. It is 50, so the corner is right."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Does triangle ACD have a right angle, too?",
+            "answer": "No",
+            "wrong": [
+              {
+                "option": "Yes, at C",
+                "text": "The longest side of triangle ACD is AD. Compare its square with the other two. AC is 15, as 9² + 12² = 225. In triangle ACD, 15² + 20² = 625, but 26² = 676."
+              },
+              {
+                "option": "Yes, at D",
+                "text": "The longest side of triangle ACD is AD. Compare its square with the other two. AC is 15, as 9² + 12² = 225. In triangle ACD, 15² + 20² = 625, but 26² = 676."
+              },
+              {
+                "option": "Yes, at A",
+                "text": "The side opposite A is CD. It is not the longest side. AC is 15, as 9² + 12² = 225. In triangle ACD, 15² + 20² = 625, but 26² = 676."
+              }
+            ],
+            "right": "No. AC is 15, as 9² + 12² = 225. In triangle ACD, 15² + 20² = 625, but 26² = 676.",
+            "pic": {
+              "kind": "angs",
+              "p": [
+                [
+                  0,
+                  -9
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  12,
+                  0
+                ],
+                [
+                  25.316571414916567,
+                  -14.92209521988876
+                ]
+              ],
+              "n": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "seg": [
+                [
+                  0,
+                  1,
+                  "9"
+                ],
+                [
+                  1,
+                  2,
+                  "12"
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  2,
+                  3,
+                  "20"
+                ],
+                [
+                  0,
+                  3,
+                  "26"
+                ]
+              ],
+              "rt": [
+                [
+                  1,
+                  0,
+                  2
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

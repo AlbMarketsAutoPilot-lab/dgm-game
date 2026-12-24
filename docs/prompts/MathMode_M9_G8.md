@@ -81,6 +81,23 @@ nearest Topic alone (table below).
   with named points and segments, `rays` angles at one point (mark every right angle with `rt`), `slice` solids with a cut;
   answers with ° and π are `dg` and `pi` in `t08.ts`.
   `rays`, `parts` and `circ` are the models for lines crossing parallel lines, and `quad4`, `plane` and `afig` for transformations and graphs.
+  `quad4` with `lns: [{ p: [[0, 1], [2, 3]], n: "A" }]` draws a whole line through the dots `p` (Grade 8 Topic 2; the second line is red and
+  dashed; it also works as an answer, 4 across and 4 up). `plane` with `lns` does the same in the first quadrant, with `xl` and `yl` as names.
+  From `g8/t02.ts` (exported at its end): equations as lists of parts `T` (a term) and `B` (parentheses) with `txt`, `sol`, `work` (the solution
+  line by line), `slips` (solutions with a real mistake) and `lines` (numbered lines); lines with `pt`, `ln` (the text of y = mx + b), `lnO`
+  (four equations as answers), `l4` and `q4` (a line and its picture), `tab` (its table), `slQ` and `slS` (slope and its slips).
+  In `art-func.ts` (Grade 8 Topic 3): `arrows` arrow diagram from inputs to outputs, `sketch` graph of a story without a scale, straight or
+  curved parts, parts with letters (`names`) or whole x-values (`nx`); `sm: true` in both when the picture is an answer. `quad4` with
+  `crv: [[[x, y], …]]` draws curves through close points (`shp` and `fn5` in `g8/t03.ts` make them; export them there when needed).
+  In `art-biv.ts` (Grade 8 Topic 4): `scat` scatter plot (letters, lines, ringed places, axes that start at any number; `bare` without
+  numbers), `tway` two-way table ("?" red); `sm: true` in both when the picture is an answer. `cloud` in `g8/t04.ts` draws dots of a
+  wanted kind (`up`, `wdown`, `none`, `hill`, …) and measures them; export it there when needed.
+  `quad4` with `figs: [{ p, n }, { p, n, c: 1 }]` draws a figure (blue) and its image (orange, dashed) with letters, and `mir` a mirror
+  line (Grade 8 Topic 6). In `art-angle.ts`: `angs` lines, angles and triangles to scale: parallel lines with a line across, exterior
+  angles, triangles inside each other, lengths, right angles, equal sides.
+  In `art-solid.ts` (Grade 8 Topic 8): `rsol` round solids to scale with their lengths: cylinder, its net, pipe, cone, cone in a cylinder,
+  sphere, half sphere, balls in a tube, half sphere or cone on a cylinder, half sphere on a cone. In `g8/t08.ts` (add `export` for what you
+  need) `pa` is an area or volume as an answer, a number times π written with π or with 3.14, and with its unit.
 - **A new kind only when a chapter needs it**: one kind
   with options, not several alike; the look of the others; numbers readable at 844x390 (grids at most 6 spaces high,
   `quad4` 5 across and 3 up); texts in a picture question at most two lines on a phone.
@@ -147,6 +164,34 @@ Do as Grade 7 Topic 1 did, with g8. The model is its commit (print it without th
 - `vitest` hides `console.log`: a check of your own writes its notes to a file in the scratchpad.
 - A command that ends in `| tail` always reports success: read the "Tests ... passed" line, not the exit code.
 - A sum in a correction must be exact: no rounded quotient (1.167) behind "=".
+- The filler options of `sq` and `nu` ("1 too much", "10 too little") can be right by chance when a question has a second solution (x² + 17x = −72):
+  keep the other solution far away, and let the check file try every option in the equation.
+- The comparison with lower grades sees only words and numbers, not pictures: "Which equation does this line have?" needs other words.
+- In a question, `\n` starts a new line ("Line 1: …"); at most 6 such lines of about 24 letters. With them, answers of 14 letters at most
+  stay in two columns.
+- `check02.ts` has readers for equations and lines (`root`, `lin`, `line`, `through`, `sameLine`): export them there, do not copy them.
+- `check03.ts` reads curves (`meet`: where a curve meets a vertical or horizontal line) and graphs of stories (`drawn`, `inWords`).
+- Two lines with the letters A and B must not end at the same place (`ends` in `t03.ts`), or one letter covers the other.
+- `check04.ts` measures dots (`fit`, `curve`, `kind`): export them there, do not copy them.
+- Systems of two lines are in `g8/t05.ts` (Topic 5; add `export` for what you need): `El` (an equation with its text), `std`, `slo`,
+  `cross`, `subS` and `elW` (worked steps); `neat` and `apart` keep the line letters off the axes, the edges and the other line.
+- Figures that move are in `g8/t06.ts` (Topic 6; add `export` for what you need): a move `Mv` (`tr`, `mi`, `ro`, `di`, two in a row
+  `seq`) knows its words, its rule, its way back and its slips, which are moves themselves; `shape` and `scene` find figures that fit
+  the plane; `tri3` a triangle from two angles, `corn` an angle in it, `pair` two similar triangles, `flip` a mirrored drawing.
+- `check06.ts` reads a move from words or a rule (`move`), compares shapes (`ratio`) and measures angles: export them there, do not copy them.
+- Right triangles are in `g8/t07.ts` (Topic 7; add `export` for what you need): `TR` all whole-number ones up to 100, `sC` and `sA` the slips for
+  a hypotenuse and a leg, `wC` and `wA` the worked steps, `nT` a length to the nearest tenth, `tri` a triangle to scale, `BX` boxes with a
+  whole diagonal. `afig` with `tall: true` draws figures that are as high as wide.
+- "foot" (the lower end of a ladder) counts as a US unit in the tests: write "lower end" or "base". A "square yard" is a unit, too.
+- Give the ends of parallel lines room past a triangle, or the arrow mark lies on a letter or an angle.
+- Two labels in one triangle need room: limit the angles or the size (about 160 px for two angles at one side).
+- A coordinate that is −0 makes the chapter file differ from the code: add `+ 0`.
+- Moves in words are long: options with two moves wrap on phones and shrink the picture; shorten them ("then reflect (y-axis)").
+- Two equations beside a wide graph make it tiny in landscape: write them in the question's one line.
+- Above four answers over the full width, a picture is only about 100 px high at 360x640: leave out axis numbers nobody needs.
+- A big table above four graphs makes them too small at 360x640: put the x-values into the question, or give the table 4 columns.
+- `m · x` with a fraction m: multiply first, then divide (`(m[0] * x) / m[1]`), never `nv(m) * x`.
+- For screenshots use the built and previewed `quiz.html`; the dev server takes minutes.
 - A right angle or an equal length that a question needs must be marked in its picture or said in its words.
 - Quartiles (settled in Grade 6 Topic 8): with an odd count of numbers the median belongs to neither half.
 

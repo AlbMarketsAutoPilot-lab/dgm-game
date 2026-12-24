@@ -1,0 +1,149 @@
+{
+  "id": "g8-1.7.5",
+  "number": "1.7.5",
+  "name": "Identify equivalent expressions involving exponents II",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Letters follow the same rules",
+      "text": "A letter stands for a number, so the rules for powers hold for letters, too. The letter must not be 0 in a denominator. Look at the number and at each letter alone. In a product, add the exponents of the same letter; in a quotient, subtract them. If a product stands in parentheses, the outer exponent belongs to every factor, also to the number. A letter with a negative exponent moves to the denominator."
+    },
+    {
+      "heading": "Example",
+      "text": "(7w⁻³z²)² = 7²w⁻⁶z⁴ = **49z⁴/w⁶**. The 7 gets the exponent 2, too: 7² is 49, not 14."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which expression has the same value as c³ × c⁻⁷? (c is not 0.)",
+          "answer": "1/c⁴",
+          "wrong": [
+            {
+              "option": "1/c²¹",
+              "text": "Add the exponents, do not multiply them. 3 + (−7) = −4, and c⁻⁴ = 1/c⁴."
+            },
+            {
+              "option": "−c⁴",
+              "text": "A negative exponent does not make a negative number. 3 + (−7) = −4, and c⁻⁴ = 1/c⁴."
+            },
+            {
+              "option": "1/c¹⁰",
+              "text": "3 + (−7) is −4, not −10. 3 + (−7) = −4, and c⁻⁴ = 1/c⁴."
+            }
+          ],
+          "right": "1/c⁴. 3 + (−7) = −4, and c⁻⁴ = 1/c⁴."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which expression is equivalent to (n⁻⁹)⁵? (n is not 0.)",
+          "answer": "1/n⁴⁵",
+          "wrong": [
+            {
+              "option": "n⁴⁵",
+              "text": "The exponent stays negative, so it is a fraction. −9 × 5 = −45, and n⁻⁴⁵ = 1/n⁴⁵."
+            },
+            {
+              "option": "1/n⁴⁶",
+              "text": "9 × 5 is 45. −9 × 5 = −45, and n⁻⁴⁵ = 1/n⁴⁵."
+            },
+            {
+              "option": "1/n⁴",
+              "text": "Multiply the exponents, do not add them. −9 × 5 = −45, and n⁻⁴⁵ = 1/n⁴⁵."
+            }
+          ],
+          "right": "1/n⁴⁵. −9 × 5 = −45, and n⁻⁴⁵ = 1/n⁴⁵."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which expression has the same value as (5c⁴)³?",
+          "answer": "125c¹²",
+          "wrong": [
+            {
+              "option": "15c¹²",
+              "text": "5³ is 125, not 5 × 3. 5³ = 125 and (c⁴)³ = c¹²."
+            },
+            {
+              "option": "5c¹²",
+              "text": "The exponent 3 belongs to 5, too. 5³ = 125 and (c⁴)³ = c¹²."
+            },
+            {
+              "option": "125c⁷",
+              "text": "Multiply the exponents of the letter, do not add them. 5³ = 125 and (c⁴)³ = c¹²."
+            }
+          ],
+          "right": "125c¹². 5³ = 125 and (c⁴)³ = c¹²."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which expression is equivalent to (m⁶ × m⁻⁷) ÷ m⁷? (m is not 0.)",
+          "answer": "1/m⁸",
+          "wrong": [
+            {
+              "option": "m⁶",
+              "text": "Dividing by m⁷ subtracts 7. 6 − 7 − 7 = −8, and m⁻⁸ = 1/m⁸."
+            },
+            {
+              "option": "1/m²⁰",
+              "text": "Add the exponents with their signs. 6 − 7 − 7 = −8, and m⁻⁸ = 1/m⁸."
+            },
+            {
+              "option": "m⁸",
+              "text": "Watch the sign of the exponent. 6 − 7 − 7 = −8, and m⁻⁸ = 1/m⁸."
+            }
+          ],
+          "right": "1/m⁸. 6 − 7 − 7 = −8, and m⁻⁸ = 1/m⁸."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which expression is NOT equivalent to p⁻⁴? (p is not 0.)",
+          "answer": "(p⁻²)⁻²",
+          "wrong": [
+            {
+              "option": "1/p⁴",
+              "text": "It is equal: p⁻⁴ means 1 divided by p⁴. Two negative exponents: −2 × (−2) = 4."
+            },
+            {
+              "option": "p² × p⁻⁶",
+              "text": "It is equal: 2 + (−6) = −4. Two negative exponents: −2 × (−2) = 4."
+            },
+            {
+              "option": "(p²)⁻²",
+              "text": "It is equal: 2 × (−2) = −4. Two negative exponents: −2 × (−2) = 4."
+            }
+          ],
+          "right": "(p⁻²)⁻². Two negative exponents: −2 × (−2) = 4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which expression is equivalent to (10b⁹c⁵) ÷ (5b⁶c⁸)? (b and c are not 0.)",
+          "answer": "2b³/c³",
+          "wrong": [
+            {
+              "option": "5b³/c³",
+              "text": "Divide 10 by 5, do not subtract. 10 ÷ 5 = 2, 9 − 6 = 3 and 5 − 8 = −3."
+            },
+            {
+              "option": "2b³c³",
+              "text": "5 − 8 is negative, so c stays in the denominator. 10 ÷ 5 = 2, 9 − 6 = 3 and 5 − 8 = −3."
+            },
+            {
+              "option": "2c³/b³",
+              "text": "There are more factors b in the first expression, so b stays in the numerator. 10 ÷ 5 = 2, 9 − 6 = 3 and 5 − 8 = −3."
+            }
+          ],
+          "right": "2b³/c³. 10 ÷ 5 = 2, 9 − 6 = 3 and 5 − 8 = −3."
+        }
+      ]
+    }
+  ]
+}

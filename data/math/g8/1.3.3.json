@@ -1,0 +1,149 @@
+{
+  "id": "g8-1.3.3",
+  "number": "1.3.3",
+  "name": "Compare and order rational and irrational numbers",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Write them all as decimals",
+      "text": "To compare numbers of different kinds, write them as decimals with two or three places. Divide for a fraction, and write out the digits of a repeating decimal. Estimate a root with squares, or square both numbers: of two positive numbers, the one with the greater square is greater. π is about 3.14. A negative number is always less than a positive one, and of two negative numbers, the one farther from 0 is less. For an expression, work out its value first."
+    },
+    {
+      "heading": "Example",
+      "text": "√137 and 11 5/7: √137 is about 11.70, and 5/7 is about 0.714, so 11 5/7 is about 11.71. So **√137 < 11 5/7**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which comparison is true?",
+          "answer": "6.6 < √45",
+          "wrong": [
+            {
+              "option": "2.5 > √7",
+              "text": "2.5² = 6.25, and that is less than 7. 6.6² = 43.56, and that is less than 45."
+            },
+            {
+              "option": "√17 < 4",
+              "text": "4² = 16, and that is less than 17. 6.6² = 43.56, and that is less than 45."
+            },
+            {
+              "option": "√44 < 6.5",
+              "text": "6.5² = 42.25, and that is less than 44. 6.6² = 43.56, and that is less than 45."
+            }
+          ],
+          "right": "6.6 < √45. 6.6² = 43.56, and that is less than 45."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which of these numbers is the least?",
+          "answer": "8.1̅8̅",
+          "wrong": [
+            {
+              "option": "√71",
+              "text": "√71 is about 8.43, and that is not the least. 8.1̅8̅ is about 8.18, 8 1/3 is about 8.33 and √71 is about 8.43."
+            },
+            {
+              "option": "8 1/3",
+              "text": "8 1/3 is about 8.33, and that is not the least. 8.1̅8̅ is about 8.18, 8 1/3 is about 8.33 and √71 is about 8.43."
+            },
+            {
+              "option": "8.5",
+              "text": "8.5 is already a decimal, and that is not the least. 8.1̅8̅ is about 8.18, 8 1/3 is about 8.33 and √71 is about 8.43."
+            }
+          ],
+          "right": "8.1̅8̅. 8.1̅8̅ is about 8.18, 8 1/3 is about 8.33 and √71 is about 8.43."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "These numbers are in order from least to greatest. Which line is right?",
+          "answer": "7.5 < √62 < 7.9̅0̅",
+          "wrong": [
+            {
+              "option": "√62 < 7.5 < 7.9̅0̅",
+              "text": "√62 and 7.5 are switched. √62 is about 7.87 and 7.9̅0̅ is about 7.91."
+            },
+            {
+              "option": "√62 < 7.9̅0̅ < 7.5",
+              "text": "7.5 comes first. √62 is about 7.87 and 7.9̅0̅ is about 7.91."
+            },
+            {
+              "option": "7.5 < 7.9̅0̅ < √62",
+              "text": "7.9̅0̅ and √62 are switched. √62 is about 7.87 and 7.9̅0̅ is about 7.91."
+            }
+          ],
+          "right": "7.5 < √62 < 7.9̅0̅. √62 is about 7.87 and 7.9̅0̅ is about 7.91."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which decimal is between √17 and √20?",
+          "answer": "4.3",
+          "wrong": [
+            {
+              "option": "4.68",
+              "text": "4.68² is about 21.9, greater than 20. 4.3² is about 18.5, and that is between 17 and 20."
+            },
+            {
+              "option": "3.6",
+              "text": "3.6² is about 13, less than 17. 4.3² is about 18.5, and that is between 17 and 20."
+            },
+            {
+              "option": "5",
+              "text": "5² is about 25, greater than 20. 4.3² is about 18.5, and that is between 17 and 20."
+            }
+          ],
+          "right": "4.3. 4.3² is about 18.5, and that is between 17 and 20."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which list goes from least to greatest?",
+          "answer": "−√22, −4.6, 2 8/9, π",
+          "wrong": [
+            {
+              "option": "−√22, −4.6, π, 2 8/9",
+              "text": "The two positive numbers are switched. −√22 is about −4.69, 2 8/9 is about 2.89 and π is about 3.14."
+            },
+            {
+              "option": "−4.6, −√22, π, 2 8/9",
+              "text": "Both pairs are switched. −√22 is about −4.69, 2 8/9 is about 2.89 and π is about 3.14."
+            },
+            {
+              "option": "π, 2 8/9, −4.6, −√22",
+              "text": "That is the opposite order. −√22 is about −4.69, 2 8/9 is about 2.89 and π is about 3.14."
+            }
+          ],
+          "right": "−√22, −4.6, 2 8/9, π. −√22 is about −4.69, 2 8/9 is about 2.89 and π is about 3.14."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which expression has the least value?",
+          "answer": "π + 5",
+          "wrong": [
+            {
+              "option": "2√19",
+              "text": "It is about 8.72. π + 5 is about 8.14, 8.2̅7̅ is about 8.27, 3√8 is about 8.49 and 2√19 is about 8.72."
+            },
+            {
+              "option": "3√8",
+              "text": "It is about 8.49. π + 5 is about 8.14, 8.2̅7̅ is about 8.27, 3√8 is about 8.49 and 2√19 is about 8.72."
+            },
+            {
+              "option": "8.2̅7̅",
+              "text": "It is about 8.27. π + 5 is about 8.14, 8.2̅7̅ is about 8.27, 3√8 is about 8.49 and 2√19 is about 8.72."
+            }
+          ],
+          "right": "π + 5. π + 5 is about 8.14, 8.2̅7̅ is about 8.27, 3√8 is about 8.49 and 2√19 is about 8.72."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+{
+  "id": "g8-6.4.1",
+  "number": "6.4.1",
+  "name": "Describe transformations",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Say exactly what happened",
+      "text": "A good description lets another person draw the image. For a translation, say how far and in which directions. For a reflection, name the line: it lies in the middle between every corner and its image. For a rotation, give the angle, the direction and the center. Two moves in a row can often be replaced by one. Two translations make one translation. Two reflections across the two axes make a turn of 180°. Test your answer with one more corner."
+    },
+    {
+      "heading": "Example",
+      "text": "A corner at x = 20 has its image at x = 50, and y is the same. The middle of 20 and 50 is 35, so the mirror line is **x = 35**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How far does KLM move to K′L′M′?",
+          "answer": "5 left, 2 down",
+          "wrong": [
+            {
+              "option": "5 right, 2 down",
+              "text": "That goes right. Left makes x smaller. K(3, 0) goes to (−2, −2). Left changes x: 3 − 5 = −2. Down changes y: 0 − 2 = −2."
+            },
+            {
+              "option": "2 left, 5 down",
+              "text": "The two numbers are switched: left and right belong to x, up and down to y. K(3, 0) goes to (−2, −2). Left changes x: 3 − 5 = −2. Down changes y: 0 − 2 = −2."
+            },
+            {
+              "option": "5 left, 2 up",
+              "text": "That goes up. Down makes y smaller. K(3, 0) goes to (−2, −2). Left changes x: 3 − 5 = −2. Down changes y: 0 − 2 = −2."
+            }
+          ],
+          "right": "5 left, 2 down. K(3, 0) goes to (−2, −2). Left changes x: 3 − 5 = −2. Down changes y: 0 − 2 = −2.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "figs": [
+              {
+                "p": [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    5,
+                    2
+                  ],
+                  [
+                    5,
+                    1
+                  ]
+                ],
+                "n": [
+                  "K",
+                  "L",
+                  "M"
+                ]
+              },
+              {
+                "p": [
+                  [
+                    -2,
+                    -2
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    -1
+                  ]
+                ],
+                "n": [
+                  "K′",
+                  "L′",
+                  "M′"
+                ],
+                "c": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Describe the move from DEF to D′E′F′.",
+          "answer": "Reflection, x-axis",
+          "wrong": [
+            {
+              "option": "Rotation, 90° counterclockwise",
+              "text": "That is a quarter turn, not a reflection. Across the x-axis, (x, y) goes to (x, −y), so (0, 3) goes to (0, −3)."
+            },
+            {
+              "option": "Reflection, y-axis",
+              "text": "That is the reflection across the y-axis. Across the x-axis, (x, y) goes to (x, −y), so (0, 3) goes to (0, −3)."
+            },
+            {
+              "option": "Rotation, 90° clockwise",
+              "text": "That is a quarter turn, not a reflection. Across the x-axis, (x, y) goes to (x, −y), so (0, 3) goes to (0, −3)."
+            }
+          ],
+          "right": "Reflection, x-axis. Across the x-axis, (x, y) goes to (x, −y), so (0, 3) goes to (0, −3).",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "figs": [
+              {
+                "p": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    -2,
+                    2
+                  ],
+                  [
+                    -1,
+                    2
+                  ]
+                ],
+                "n": [
+                  "D",
+                  "E",
+                  "F"
+                ]
+              },
+              {
+                "p": [
+                  [
+                    0,
+                    -3
+                  ],
+                  [
+                    -2,
+                    -2
+                  ],
+                  [
+                    -1,
+                    -2
+                  ]
+                ],
+                "n": [
+                  "D′",
+                  "E′",
+                  "F′"
+                ],
+                "c": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "D′E′F′ is a mirror image of DEF. Where is the mirror line?",
+          "answer": "x = −1",
+          "wrong": [
+            {
+              "option": "x = −2",
+              "text": "The line has the same distance to a corner and to its image. Count the units. D and D′ have x = −5 and x = 3. The middle is −1."
+            },
+            {
+              "option": "x = 1",
+              "text": "The sign is wrong. Look at the middle between a corner and its image. D and D′ have x = −5 and x = 3. The middle is −1."
+            },
+            {
+              "option": "y = −1",
+              "text": "A line y = … runs the other way. D and D′ have x = −5 and x = 3. The middle is −1."
+            }
+          ],
+          "right": "x = −1. D and D′ have x = −5 and x = 3. The middle is −1.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "figs": [
+              {
+                "p": [
+                  [
+                    -5,
+                    0
+                  ],
+                  [
+                    -3,
+                    1
+                  ],
+                  [
+                    -5,
+                    -2
+                  ]
+                ],
+                "n": [
+                  "D",
+                  "E",
+                  "F"
+                ]
+              },
+              {
+                "p": [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    3,
+                    -2
+                  ]
+                ],
+                "n": [
+                  "D′",
+                  "E′",
+                  "F′"
+                ],
+                "c": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The segment from P(−8, 5) to Q(5, 6) moves to P′(8, 5) and Q′(−5, 6). What happened?",
+          "answer": "Reflection across the y-axis",
+          "wrong": [
+            {
+              "option": "Reflection across the x-axis",
+              "text": "That is the reflection across the x-axis. Across the y-axis, (x, y) goes to (−x, y), so (−8, 5) goes to (8, 5)."
+            },
+            {
+              "option": "Reflection across the line y = x",
+              "text": "The coordinates are not switched when you reflect across an axis. Across the y-axis, (x, y) goes to (−x, y), so (−8, 5) goes to (8, 5)."
+            },
+            {
+              "option": "Rotation of 180° about the origin",
+              "text": "Both signs changed: that is a half turn. A reflection across an axis changes one sign. Across the y-axis, (x, y) goes to (−x, y), so (−8, 5) goes to (8, 5)."
+            }
+          ],
+          "right": "Reflection across the y-axis. Across the y-axis, (x, y) goes to (−x, y), so (−8, 5) goes to (8, 5)."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A figure moves 2 units left and 5 units down, and then 7 units left and 1 unit up. Which one translation does the same?",
+          "answer": "9 units left and 4 units down",
+          "wrong": [
+            {
+              "option": "9 units right and 4 units up",
+              "text": "That is the way back. x changes by −9 in all, and y by −4."
+            },
+            {
+              "option": "9 units right and 4 units down",
+              "text": "Left and right work against each other. x changes by −9 in all, and y by −4."
+            },
+            {
+              "option": "9 units left and 6 units up",
+              "text": "Up and down work against each other. x changes by −9 in all, and y by −4."
+            }
+          ],
+          "right": "9 units left and 4 units down. x changes by −9 in all, and y by −4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A figure is rotated 90° counterclockwise about the origin, and the image is then reflected across the y-axis. Which one move does the same?",
+          "answer": "Reflection across the line y = x",
+          "wrong": [
+            {
+              "option": "Reflection across the x-axis",
+              "text": "Try (7, −3): this move takes it to (7, 3), the two moves to (−3, 7). (7, −3) goes to (3, 7) and then to (−3, 7). That is the reflection across the line y = x."
+            },
+            {
+              "option": "Reflection across the y-axis",
+              "text": "Try (7, −3): this move takes it to (−7, −3), the two moves to (−3, 7). (7, −3) goes to (3, 7) and then to (−3, 7). That is the reflection across the line y = x."
+            },
+            {
+              "option": "Rotation of 180° about the origin",
+              "text": "Try (7, −3): this move takes it to (−7, 3), the two moves to (−3, 7). (7, −3) goes to (3, 7) and then to (−3, 7). That is the reflection across the line y = x."
+            }
+          ],
+          "right": "Reflection across the line y = x. (7, −3) goes to (3, 7) and then to (−3, 7). That is the reflection across the line y = x."
+        }
+      ]
+    }
+  ]
+}

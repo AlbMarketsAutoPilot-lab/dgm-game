@@ -1,0 +1,149 @@
+{
+  "id": "g8-2.3.3",
+  "number": "2.3.3",
+  "name": "Solve multi-step equations with fractional coefficients",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Fractions and parentheses",
+      "text": "If a fraction stands in front of parentheses, you can multiply each term inside by it. Or multiply both sides by the denominator first, so that the fraction goes away. Every term on both sides must be multiplied, also a number without a fraction. With several fractions, use a common denominator of all of them. After that, solve as always: parentheses, like terms, letters to one side, divide."
+    },
+    {
+      "heading": "Example",
+      "text": "3/4(x + 100) = 1/4 x + 135: multiply by 4, and 3(x + 100) = x + 540. So 3x + 300 = x + 540, 2x = 240 and x = **120**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Solve 1/2(k + 4) = 2k − 13. What is k?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "−10",
+              "text": "The number is right, but its sign is wrong. Multiply out: 1/2 k + 2 = 2k − 13. Multiply by 2: k + 4 = 4k − 26. Subtract k: 4 = 3k − 26. Add 26: 30 = 3k. Divide by 3: k = 10."
+            },
+            {
+              "option": "9",
+              "text": "Check it: for k = 9, the left side is 13/2, and the right side is 5. Multiply out: 1/2 k + 2 = 2k − 13. Multiply by 2: k + 4 = 4k − 26. Subtract k: 4 = 3k − 26. Add 26: 30 = 3k. Divide by 3: k = 10."
+            },
+            {
+              "option": "−6",
+              "text": "There is + 2k on the right, so subtract 2k on both sides. Multiply out: 1/2 k + 2 = 2k − 13. Multiply by 2: k + 4 = 4k − 26. Subtract k: 4 = 3k − 26. Add 26: 30 = 3k. Divide by 3: k = 10."
+            }
+          ],
+          "right": "10. Multiply out: 1/2 k + 2 = 2k − 13. Multiply by 2: k + 4 = 4k − 26. Subtract k: 4 = 3k − 26. Add 26: 30 = 3k. Divide by 3: k = 10."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "1/5(y + 8) = 1/8(y + 3) is multiplied by 40 to clear the fractions. What is the new equation?",
+          "answer": "8(y + 8) = 5(y + 3)",
+          "wrong": [
+            {
+              "option": "40(y + 8) = 40(y + 3)",
+              "text": "40 × 1/5 is 8, and 40 × 1/8 is 5. 40 × 1/5 = 8, and 40 × 1/8 = 5. The parentheses stay."
+            },
+            {
+              "option": "5(y + 8) = 8(y + 3)",
+              "text": "40 × 1/5 is 8, not 5. 40 × 1/5 = 8, and 40 × 1/8 = 5. The parentheses stay."
+            },
+            {
+              "option": "8(y + 320) = 5(y + 120)",
+              "text": "Multiply the factor or the parentheses, not both. 40 × 1/5 = 8, and 40 × 1/8 = 5. The parentheses stay."
+            }
+          ],
+          "right": "8(y + 8) = 5(y + 3). 40 × 1/5 = 8, and 40 × 1/8 = 5. The parentheses stay."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number is x in 1/4(x + 16) − x = 16?",
+          "answer": "−16",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "The number is right, but its sign is wrong. Multiply out: 1/4 x + 4 − x = 16. Combine like terms: −3/4 x + 4 = 16. Multiply by 4: −3x + 16 = 64. Subtract 16: −3x = 48. Divide by −3: x = −16."
+            },
+            {
+              "option": "0",
+              "text": "Multiply every term in the parentheses, not only the first one. Multiply out: 1/4 x + 4 − x = 16. Combine like terms: −3/4 x + 4 = 16. Multiply by 4: −3x + 16 = 64. Subtract 16: −3x = 48. Divide by −3: x = −16."
+            },
+            {
+              "option": "−9",
+              "text": "Divide by 3/4 at the end, do not multiply. Multiply out: 1/4 x + 4 − x = 16. Combine like terms: −3/4 x + 4 = 16. Multiply by 4: −3x + 16 = 64. Subtract 16: −3x = 48. Divide by −3: x = −16."
+            }
+          ],
+          "right": "−16. Multiply out: 1/4 x + 4 − x = 16. Combine like terms: −3/4 x + 4 = 16. Multiply by 4: −3x + 16 = 64. Subtract 16: −3x = 48. Divide by −3: x = −16."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the solution of 3/2(t − 1) = 3/4(t − 7).",
+          "answer": "−5",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "The number is right, but its sign is wrong. Multiply out: 3/2 t − 3/2 = 3/4 t − 21/4. Multiply by 4: 6t − 6 = 3t − 21. Subtract 3t: 3t − 6 = −21. Add 6: 3t = −15. Divide by 3: t = −5."
+            },
+            {
+              "option": "−3",
+              "text": "Check it: for t = −3, the left side is −6, and the right side is −15/2. Multiply out: 3/2 t − 3/2 = 3/4 t − 21/4. Multiply by 4: 6t − 6 = 3t − 21. Subtract 3t: 3t − 6 = −21. Add 6: 3t = −15. Divide by 3: t = −5."
+            },
+            {
+              "option": "−2",
+              "text": "Check it: for t = −2, the left side is −9/2, and the right side is −27/4. Multiply out: 3/2 t − 3/2 = 3/4 t − 21/4. Multiply by 4: 6t − 6 = 3t − 21. Subtract 3t: 3t − 6 = −21. Add 6: 3t = −15. Divide by 3: t = −5."
+            }
+          ],
+          "right": "−5. Multiply out: 3/2 t − 3/2 = 3/4 t − 21/4. Multiply by 4: 6t − 6 = 3t − 21. Subtract 3t: 3t − 6 = −21. Add 6: 3t = −15. Divide by 3: t = −5."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Find the solution of 5/3(k + 6) − 3/2(k + 6) = 0.",
+          "answer": "−6",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "There is + 1 on the left, so subtract 1 on both sides. Multiply out: 5/3 k + 10 − 3/2 k − 9 = 0. Combine like terms: 1/6 k + 1 = 0. Multiply by 6: k + 6 = 0. Subtract 6: k = −6."
+            },
+            {
+              "option": "−7",
+              "text": "Check it: for k = −7, the left side is −1/6, and the right side is 0. Multiply out: 5/3 k + 10 − 3/2 k − 9 = 0. Combine like terms: 1/6 k + 1 = 0. Multiply by 6: k + 6 = 0. Subtract 6: k = −6."
+            },
+            {
+              "option": "−8",
+              "text": "Check it: for k = −8, the left side is −1/3, and the right side is 0. Multiply out: 5/3 k + 10 − 3/2 k − 9 = 0. Combine like terms: 1/6 k + 1 = 0. Multiply by 6: k + 6 = 0. Subtract 6: k = −6."
+            }
+          ],
+          "right": "−6. Multiply out: 5/3 k + 10 − 3/2 k − 9 = 0. Combine like terms: 1/6 k + 1 = 0. Multiply by 6: k + 6 = 0. Subtract 6: k = −6."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lea solves an equation. In which line is the first mistake?\nLine 1: 1/2(t − 4) = −2t − 7\nLine 2: 1/2 t − 2 = −2t − 7\nLine 3: t − 4 = −4t − 14\nLine 4: 5t − 4 = −14\nLine 5: 5t = −10\nLine 6: t = −2",
+          "answer": "No mistake",
+          "wrong": [
+            {
+              "option": "Line 5",
+              "text": "Line 5 follows from the line before it. Every line has the solution t = −2."
+            },
+            {
+              "option": "Line 2",
+              "text": "Line 2 follows from the line before it. Every line has the solution t = −2."
+            },
+            {
+              "option": "Line 4",
+              "text": "Line 4 follows from the line before it. Every line has the solution t = −2."
+            }
+          ],
+          "right": "No mistake. Every line has the solution t = −2."
+        }
+      ]
+    }
+  ]
+}

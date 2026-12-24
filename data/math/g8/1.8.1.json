@@ -1,0 +1,149 @@
+{
+  "id": "g8-1.8.1",
+  "number": "1.8.1",
+  "name": "Use powers of 10 to estimate quantities",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "One digit and a power of 10",
+      "text": "Very large and very small numbers are easier with one digit times a power of 10. Round to the first digit that is not 0. For a large number, count the places after this digit. For a number less than 1, count up to the place of this digit; the exponent is negative. To see how many times as great one number is, divide the digits and subtract the exponents. For a product, multiply the digits and add the exponents."
+    },
+    {
+      "heading": "Example",
+      "text": "92,300,000,000,000 is about **9 × 10¹³**: 13 places follow the 9. A tiny 0.0000000000088 is about 9 × 10⁻¹²."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "About how much is 5,240,000? Use one digit times a power of 10.",
+          "answer": "5 × 10⁶",
+          "wrong": [
+            {
+              "option": "5 × 10⁵",
+              "text": "Count the places after the first digit: there are 6. 5.24 is about 5, and 6 places follow the first digit."
+            },
+            {
+              "option": "6 × 10⁶",
+              "text": "5.24 is nearer to 5. 5.24 is about 5, and 6 places follow the first digit."
+            },
+            {
+              "option": "5 × 10⁷",
+              "text": "Count the places after the first digit: there are 6. 5.24 is about 5, and 6 places follow the first digit."
+            }
+          ],
+          "right": "5 × 10⁶. 5.24 is about 5, and 6 places follow the first digit."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which one is the best estimate of 0.000367?",
+          "answer": "4 × 10⁻⁴",
+          "wrong": [
+            {
+              "option": "4 × 10⁴",
+              "text": "The number is less than 1, so the exponent is negative. 3.67 is about 4, and its first digit stands in place 4 after the point."
+            },
+            {
+              "option": "4 × 10⁻⁵",
+              "text": "The first digit that is not 0 stands in place 4 after the point. 3.67 is about 4, and its first digit stands in place 4 after the point."
+            },
+            {
+              "option": "3 × 10⁻⁴",
+              "text": "3.67 is nearer to 4. 3.67 is about 4, and its first digit stands in place 4 after the point."
+            }
+          ],
+          "right": "4 × 10⁻⁴. 3.67 is about 4, and its first digit stands in place 4 after the point."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "6 × 10¹¹ is how many times 2 × 10⁴?",
+          "answer": "3 × 10⁷",
+          "wrong": [
+            {
+              "option": "3 × 10¹⁵",
+              "text": "Subtract the exponents, do not add them. 6 ÷ 2 = 3, and 11 − 4 = 7."
+            },
+            {
+              "option": "1.2 × 10⁸",
+              "text": "Divide 6 by 2, do not multiply. 6 ÷ 2 = 3, and 11 − 4 = 7."
+            },
+            {
+              "option": "3 × 10⁸",
+              "text": "11 − 4 is 7. 6 ÷ 2 = 3, and 11 − 4 = 7."
+            }
+          ],
+          "right": "3 × 10⁷. 6 ÷ 2 = 3, and 11 − 4 = 7."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A music video has 59,100,000 views, and a home video has 3,090. About how many times as many views does the music video have?",
+          "answer": "2 × 10⁴",
+          "wrong": [
+            {
+              "option": "1.8 × 10⁵",
+              "text": "Divide, do not multiply. About (6 × 10⁷) ÷ (3 × 10³) = 2 × 10⁴."
+            },
+            {
+              "option": "2 × 10¹⁰",
+              "text": "Subtract the exponents, do not add them. About (6 × 10⁷) ÷ (3 × 10³) = 2 × 10⁴."
+            },
+            {
+              "option": "2 × 10⁵",
+              "text": "The number of digits differs by 4. About (6 × 10⁷) ÷ (3 × 10³) = 2 × 10⁴."
+            }
+          ],
+          "right": "2 × 10⁴. About (6 × 10⁷) ÷ (3 × 10³) = 2 × 10⁴."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Estimate 34,300,000 × 0.022.",
+          "answer": "6 × 10⁵",
+          "wrong": [
+            {
+              "option": "6 × 10⁹",
+              "text": "The second number is less than 1: its exponent is −2. About 3 × 10⁷ × 2 × 10⁻²: 3 × 2 = 6 and 7 + (−2) = 5."
+            },
+            {
+              "option": "6 × 10⁴",
+              "text": "7 + (−2) is 5. About 3 × 10⁷ × 2 × 10⁻²: 3 × 2 = 6 and 7 + (−2) = 5."
+            },
+            {
+              "option": "5 × 10⁵",
+              "text": "Multiply 3 and 2, do not add them. About 3 × 10⁷ × 2 × 10⁻²: 3 × 2 = 6 and 7 + (−2) = 5."
+            }
+          ],
+          "right": "6 × 10⁵. About 3 × 10⁷ × 2 × 10⁻²: 3 × 2 = 6 and 7 + (−2) = 5."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "About 38,400,000 people each send 2,910 messages a year. About how many messages is that?",
+          "answer": "1.2 × 10¹¹",
+          "wrong": [
+            {
+              "option": "1.2 × 10¹⁰",
+              "text": "Count the zeros again: 7 + 3 = 10. About 4 × 10⁷ × 3 × 10³ = 12 × 10¹⁰ = 1.2 × 10¹¹."
+            },
+            {
+              "option": "7 × 10¹⁰",
+              "text": "Multiply 4 and 3, do not add them. About 4 × 10⁷ × 3 × 10³ = 12 × 10¹⁰ = 1.2 × 10¹¹."
+            },
+            {
+              "option": "1.2 × 10¹²",
+              "text": "Count the zeros again: 7 + 3 = 10. About 4 × 10⁷ × 3 × 10³ = 12 × 10¹⁰ = 1.2 × 10¹¹."
+            }
+          ],
+          "right": "1.2 × 10¹¹. About 4 × 10⁷ × 3 × 10³ = 12 × 10¹⁰ = 1.2 × 10¹¹."
+        }
+      ]
+    }
+  ]
+}

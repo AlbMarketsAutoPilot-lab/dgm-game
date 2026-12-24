@@ -1,0 +1,359 @@
+{
+  "id": "g8-7.1.2",
+  "number": "7.1.2",
+  "name": "Pythagorean theorem: find the missing leg length",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Subtract to find a leg",
+      "text": "In a right triangle, a² + b² = c², and c is the hypotenuse, the side opposite the right angle. If a leg is missing, turn the equation around: b² = c² − a². Square both lengths, subtract the smaller square from the larger one, and take the square root. A leg is always shorter than the hypotenuse. In a triangle with two equal sides, the height cuts the base in half and makes two right triangles."
+    },
+    {
+      "heading": "Example",
+      "text": "The hypotenuse is 149, and one leg is 51. 149² = 22,201 and 51² = 2,601. The difference is 19,600, and √19,600 is **140**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How long is the missing leg?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "The sides are only subtracted. Square them first. A leg is missing, so subtract the squares: 10² − 8² = 100 − 64 = 36, and √36 = 6."
+            },
+            {
+              "option": "5",
+              "text": "That is 1 too little. A leg is missing, so subtract the squares: 10² − 8² = 100 − 64 = 36, and √36 = 6."
+            },
+            {
+              "option": "4",
+              "text": "That is 2 too little. A leg is missing, so subtract the squares: 10² − 8² = 100 − 64 = 36, and √36 = 6."
+            }
+          ],
+          "right": "6. A leg is missing, so subtract the squares: 10² − 8² = 100 − 64 = 36, and √36 = 6.",
+          "pic": {
+            "kind": "angs",
+            "p": [
+              [
+                0,
+                4.8
+              ],
+              [
+                6.4,
+                0
+              ],
+              [
+                -3.6,
+                0
+              ]
+            ],
+            "seg": [
+              [
+                0,
+                1,
+                "8"
+              ],
+              [
+                0,
+                2,
+                "?"
+              ],
+              [
+                1,
+                2,
+                "10"
+              ]
+            ],
+            "rt": [
+              [
+                0,
+                1,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The numbers are areas. How long is a side of the “?” square?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "The sides cannot be subtracted, only the areas. The two blue squares together are as large as the orange one: 111 − 75 = 36. The side is √36 = 6."
+            },
+            {
+              "option": "5",
+              "text": "That is 1 too little. The two blue squares together are as large as the orange one: 111 − 75 = 36. The side is √36 = 6."
+            },
+            {
+              "option": "4",
+              "text": "That is 2 too little. The two blue squares together are as large as the orange one: 111 − 75 = 36. The side is √36 = 6."
+            }
+          ],
+          "right": "6. The two blue squares together are as large as the orange one: 111 − 75 = 36. The side is √36 = 6.",
+          "pic": {
+            "kind": "afig",
+            "tall": true,
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    8.660254037844387,
+                    0
+                  ],
+                  [
+                    0,
+                    6
+                  ]
+                ],
+                2
+              ],
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    8.660254037844387,
+                    0
+                  ],
+                  [
+                    8.660254037844387,
+                    -8.660254037844387
+                  ],
+                  [
+                    0,
+                    -8.660254037844387
+                  ]
+                ],
+                0
+              ],
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    6
+                  ],
+                  [
+                    -6,
+                    6
+                  ],
+                  [
+                    -6,
+                    0
+                  ]
+                ],
+                0
+              ],
+              [
+                [
+                  [
+                    8.660254037844387,
+                    0
+                  ],
+                  [
+                    14.660254037844387,
+                    8.660254037844387
+                  ],
+                  [
+                    6,
+                    14.660254037844387
+                  ],
+                  [
+                    0,
+                    6
+                  ]
+                ],
+                1
+              ]
+            ],
+            "rt": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  8.660254037844387,
+                  0
+                ],
+                [
+                  0,
+                  6
+                ]
+              ]
+            ],
+            "txt": [
+              [
+                4.330127018922194,
+                -4.330127018922194,
+                "75"
+              ],
+              [
+                -3,
+                3,
+                "?"
+              ],
+              [
+                7.330127018922194,
+                7.330127018922194,
+                "111"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The hypotenuse of a right triangle is 12, and one leg is 4. What is the exact length of the other leg?",
+          "answer": "√128",
+          "wrong": [
+            {
+              "option": "√8",
+              "text": "Square the sides before you subtract. 12² − 4² = 144 − 16 = 128. 128 is not a square number, so the exact length is √128."
+            },
+            {
+              "option": "64",
+              "text": "A square root is not half of the number. 12² − 4² = 144 − 16 = 128. 128 is not a square number, so the exact length is √128."
+            },
+            {
+              "option": "8",
+              "text": "The sides are only subtracted. Square them first. 12² − 4² = 144 − 16 = 128. 128 is not a square number, so the exact length is √128."
+            }
+          ],
+          "right": "√128. 12² − 4² = 144 − 16 = 128. 128 is not a square number, so the exact length is √128."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A right triangle has the legs 72 and x. Its hypotenuse is 75. Which equation finds x?",
+          "answer": "x² = 75² − 72²",
+          "wrong": [
+            {
+              "option": "x = 75 − 72",
+              "text": "The theorem uses the squares of the sides, not the sides. The squares of the legs add up to the square of the hypotenuse: x² + 72² = 75², so x² = 75² − 72²."
+            },
+            {
+              "option": "x² = (75 − 72)²",
+              "text": "Square each side alone, then subtract. The squares of the legs add up to the square of the hypotenuse: x² + 72² = 75², so x² = 75² − 72²."
+            },
+            {
+              "option": "x² = 75 − 72",
+              "text": "Square 75 and 72, too. The squares of the legs add up to the square of the hypotenuse: x² + 72² = 75², so x² = 75² − 72²."
+            }
+          ],
+          "right": "x² = 75² − 72². The squares of the legs add up to the square of the hypotenuse: x² + 72² = 75², so x² = 75² − 72²."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Two sides are equal. How high is the triangle?",
+          "answer": "36",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "The lengths are only subtracted. Square them first. The height cuts the base in half: 96 ÷ 2 = 48. 60² − 48² = 3,600 − 2,304 = 1,296, and √1,296 = 36."
+            },
+            {
+              "option": "35",
+              "text": "That is 1 too little. The height cuts the base in half: 96 ÷ 2 = 48. 60² − 48² = 3,600 − 2,304 = 1,296, and √1,296 = 36."
+            },
+            {
+              "option": "1,296",
+              "text": "That is the square of the height. Take the square root. The height cuts the base in half: 96 ÷ 2 = 48. 60² − 48² = 3,600 − 2,304 = 1,296, and √1,296 = 36."
+            }
+          ],
+          "right": "36. The height cuts the base in half: 96 ÷ 2 = 48. 60² − 48² = 3,600 − 2,304 = 1,296, and √1,296 = 36.",
+          "pic": {
+            "kind": "angs",
+            "p": [
+              [
+                0,
+                36
+              ],
+              [
+                -48,
+                0
+              ],
+              [
+                48,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            "seg": [
+              [
+                0,
+                1,
+                "60"
+              ],
+              [
+                0,
+                2,
+                "60"
+              ],
+              [
+                1,
+                2,
+                "96"
+              ],
+              [
+                0,
+                3,
+                "?"
+              ]
+            ],
+            "rt": [
+              [
+                3,
+                2,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A right triangle has two equal legs, and its hypotenuse is √338. Find the length of a leg.",
+          "answer": "13",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "The hypotenuse is not the sum of the legs, so do not halve it. The square of the hypotenuse is 338. Both squares are equal: 338 ÷ 2 = 169, and √169 = 13."
+            },
+            {
+              "option": "12",
+              "text": "That is 1 too little. The square of the hypotenuse is 338. Both squares are equal: 338 ÷ 2 = 169, and √169 = 13."
+            },
+            {
+              "option": "11",
+              "text": "That is 2 too little. The square of the hypotenuse is 338. Both squares are equal: 338 ÷ 2 = 169, and √169 = 13."
+            }
+          ],
+          "right": "13. The square of the hypotenuse is 338. Both squares are equal: 338 ÷ 2 = 169, and √169 = 13."
+        }
+      ]
+    }
+  ]
+}

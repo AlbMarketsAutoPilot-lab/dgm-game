@@ -1,0 +1,149 @@
+{
+  "id": "g8-1.5.1",
+  "number": "1.5.1",
+  "name": "Solve equations using square roots",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Get x² alone, then take the root",
+      "text": "To solve an equation with x², first undo the addition or subtraction, then the multiplication, until x² stands alone. Then take the square root. A positive number has two square roots, a positive and a negative one, so there are two solutions. If the number is not a square number, leave the root in the solution. If x² = 0, there is one solution. If x² would have to be negative, there is none. If a sum in parentheses is squared, take the root first, then solve two short equations."
+    },
+    {
+      "heading": "Example",
+      "text": "x² − 100 = 1,500: x² = 1,600, so **x = 40 or x = −40**. And x² + 100 = 1 has no real solution."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Solve x² = 529.",
+          "answer": "x = 23 or x = −23",
+          "wrong": [
+            {
+              "option": "x = 264.5 or x = −264.5",
+              "text": "Take the square root; do not divide by 2. 23² = 529 and (−23)² = 529."
+            },
+            {
+              "option": "x = 23",
+              "text": "−23 is a solution, too: (−23)² = 529. 23² = 529 and (−23)² = 529."
+            },
+            {
+              "option": "x = −23",
+              "text": "23 is a solution, too: 23² = 529. 23² = 529 and (−23)² = 529."
+            }
+          ],
+          "right": "x = 23 or x = −23. 23² = 529 and (−23)² = 529."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "63 is not a square number. What are the solutions of x² = 63?",
+          "answer": "x = √63 or x = −√63",
+          "wrong": [
+            {
+              "option": "x = 7 or x = −7",
+              "text": "7² is 49, not exactly 63. (√63)² = 63 and (−√63)² = 63."
+            },
+            {
+              "option": "x = √63",
+              "text": "−√63 is a solution, too. (√63)² = 63 and (−√63)² = 63."
+            },
+            {
+              "option": "x = 3,969 or x = −3,969",
+              "text": "Take the square root; do not square the number. (√63)² = 63 and (−√63)² = 63."
+            }
+          ],
+          "right": "x = √63 or x = −√63. (√63)² = 63 and (−√63)² = 63."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Solve x² = 9/49.",
+          "answer": "x = 3/7 or x = −3/7",
+          "wrong": [
+            {
+              "option": "x = 3/49 or x = −3/49",
+              "text": "Take the root of the denominator, too: √49 = 7. 3/7 × 3/7 = 9/49, and the negative number has the same square."
+            },
+            {
+              "option": "x = 9/7 or x = −9/7",
+              "text": "Take the root of the numerator, too: √9 = 3. 3/7 × 3/7 = 9/49, and the negative number has the same square."
+            },
+            {
+              "option": "x = 3/7",
+              "text": "−3/7 is a solution, too. 3/7 × 3/7 = 9/49, and the negative number has the same square."
+            }
+          ],
+          "right": "x = 3/7 or x = −3/7. 3/7 × 3/7 = 9/49, and the negative number has the same square."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many real solutions does x² − 25 = 4 have?",
+          "answer": "Two solutions",
+          "wrong": [
+            {
+              "option": "Endlessly many",
+              "text": "First get x² alone, then look at the sign of the number. x² = 29, and a positive number has two square roots."
+            },
+            {
+              "option": "One solution",
+              "text": "First get x² alone, then look at the sign of the number. x² = 29, and a positive number has two square roots."
+            },
+            {
+              "option": "No solution",
+              "text": "First get x² alone, then look at the sign of the number. x² = 29, and a positive number has two square roots."
+            }
+          ],
+          "right": "Two solutions. x² = 29, and a positive number has two square roots."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is the positive solution of 8x² − 15 = 785?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "50",
+              "text": "Take the square root; do not divide by 2. 8x² = 800, so x² = 100 and x = 10."
+            },
+            {
+              "option": "800",
+              "text": "That is 8x². Divide by 8, then take the root. 8x² = 800, so x² = 100 and x = 10."
+            },
+            {
+              "option": "100",
+              "text": "That is x². Now take the square root. 8x² = 800, so x² = 100 and x = 10."
+            }
+          ],
+          "right": "10. 8x² = 800, so x² = 100 and x = 10."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Solve (x − 5)² = 64.",
+          "answer": "x = 13 or x = −3",
+          "wrong": [
+            {
+              "option": "x = 69 or x = −59",
+              "text": "Take the square root of 64 first. The parentheses are 8 or −8, because both have the square 64. Then add 5."
+            },
+            {
+              "option": "x = 13",
+              "text": "−3 is a solution, too: the parentheses are then −8. The parentheses are 8 or −8, because both have the square 64. Then add 5."
+            },
+            {
+              "option": "x = 3 or x = −13",
+              "text": "Check the sign of 5. The parentheses are 8 or −8, because both have the square 64. Then add 5."
+            }
+          ],
+          "right": "x = 13 or x = −3. The parentheses are 8 or −8, because both have the square 64. Then add 5."
+        }
+      ]
+    }
+  ]
+}

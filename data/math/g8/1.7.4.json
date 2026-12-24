@@ -1,0 +1,149 @@
+{
+  "id": "g8-1.7.4",
+  "number": "1.7.4",
+  "name": "Identify equivalent expressions involving exponents I",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Same base, same rules",
+      "text": "Two expressions are equivalent if they have the same value. Bring each one to a single power: add the exponents in a product, subtract them in a quotient, multiply them for a power of a power. A negative exponent moves the power to the denominator. Powers of different bases stay apart, unless one base is a power of the other. In a sum of powers, there is no rule for the exponents."
+    },
+    {
+      "heading": "Example",
+      "text": "20⁴ × 20⁻⁹ ÷ 20²: the exponents make 4 − 9 − 2, or −7. So it is equivalent to 20⁻⁷ and to **1/20⁷**. But 20³ + 20⁴ is not 20⁷."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which expression has the same value as 15¹² × 15⁻⁴?",
+          "answer": "15⁸",
+          "wrong": [
+            {
+              "option": "15¹⁶",
+              "text": "The second exponent is −4, so it makes the sum smaller. 12 + (−4) = 8."
+            },
+            {
+              "option": "1/15⁸",
+              "text": "12 + (−4) is positive. 12 + (−4) = 8."
+            },
+            {
+              "option": "15⁻⁴⁸",
+              "text": "Add the exponents, do not multiply them. 12 + (−4) = 8."
+            }
+          ],
+          "right": "15⁸. 12 + (−4) = 8."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which expression is equivalent to 8⁴ ÷ 8⁶?",
+          "answer": "1/8²",
+          "wrong": [
+            {
+              "option": "−8²",
+              "text": "A negative exponent does not make the value negative. 4 − 6 = −2, and 8⁻² = 1/8²."
+            },
+            {
+              "option": "8¹⁰",
+              "text": "Adding the exponents belongs to a product. 4 − 6 = −2, and 8⁻² = 1/8²."
+            },
+            {
+              "option": "1/2",
+              "text": "The base 8 is missing. 4 − 6 = −2, and 8⁻² = 1/8²."
+            }
+          ],
+          "right": "1/8². 4 − 6 = −2, and 8⁻² = 1/8²."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Three of these expressions are equal to 6¹⁰. Which one is not?",
+          "answer": "6²⁰ ÷ 6²",
+          "wrong": [
+            {
+              "option": "6¹² ÷ 6²",
+              "text": "It is equal: 12 − 2 = 10. In a quotient the exponents are subtracted: 20 − 2 = 18, not 10."
+            },
+            {
+              "option": "(6⁵)²",
+              "text": "It is equal: 5 × 2 = 10. In a quotient the exponents are subtracted: 20 − 2 = 18, not 10."
+            },
+            {
+              "option": "6² × 6⁸",
+              "text": "It is equal: 2 + 8 = 10. In a quotient the exponents are subtracted: 20 − 2 = 18, not 10."
+            }
+          ],
+          "right": "6²⁰ ÷ 6². In a quotient the exponents are subtracted: 20 − 2 = 18, not 10."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which expression is equivalent to 10⁵ × 3⁻⁸?",
+          "answer": "10⁵/3⁸",
+          "wrong": [
+            {
+              "option": "−3⁸ × 10⁵",
+              "text": "A negative exponent does not make the value negative. 3⁻⁸ = 1/3⁸, and 10⁵ stays in the numerator."
+            },
+            {
+              "option": "1/(3⁸ × 10⁵)",
+              "text": "Only 3⁸ belongs in the denominator. 3⁻⁸ = 1/3⁸, and 10⁵ stays in the numerator."
+            },
+            {
+              "option": "3⁸/10⁵",
+              "text": "The power with the negative exponent belongs in the denominator. 3⁻⁸ = 1/3⁸, and 10⁵ stays in the numerator."
+            }
+          ],
+          "right": "10⁵/3⁸. 3⁻⁸ = 1/3⁸, and 10⁵ stays in the numerator."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which expression has the same value as (7³ × 7⁻⁴) ÷ 7⁵?",
+          "answer": "1/7⁶",
+          "wrong": [
+            {
+              "option": "7⁴",
+              "text": "Dividing by 7⁵ subtracts 5. 3 − 4 − 5 = −6, and 7⁻⁶ = 1/7⁶."
+            },
+            {
+              "option": "7²",
+              "text": "The second exponent is −4, not 4. 3 − 4 − 5 = −6, and 7⁻⁶ = 1/7⁶."
+            },
+            {
+              "option": "−7⁶",
+              "text": "A negative exponent does not make the value negative. 3 − 4 − 5 = −6, and 7⁻⁶ = 1/7⁶."
+            }
+          ],
+          "right": "1/7⁶. 3 − 4 − 5 = −6, and 7⁻⁶ = 1/7⁶."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which expression has the same value as 49⁻⁴ × 7⁶?",
+          "answer": "1/7²",
+          "wrong": [
+            {
+              "option": "7²",
+              "text": "Watch the sign of the exponent. 49 = 7², so the exponent is −8 + 6 = −2, and 7⁻² = 1/7²."
+            },
+            {
+              "option": "7¹⁴",
+              "text": "The first exponent is −8. 49 = 7², so the exponent is −8 + 6 = −2, and 7⁻² = 1/7²."
+            },
+            {
+              "option": "7⁰",
+              "text": "7² is repeated 4 times: multiply 2 and 4. 49 = 7², so the exponent is −8 + 6 = −2, and 7⁻² = 1/7²."
+            }
+          ],
+          "right": "1/7². 49 = 7², so the exponent is −8 + 6 = −2, and 7⁻² = 1/7²."
+        }
+      ]
+    }
+  ]
+}

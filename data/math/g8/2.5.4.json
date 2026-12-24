@@ -1,0 +1,352 @@
+{
+  "id": "g8-2.5.4",
+  "number": "2.5.4",
+  "name": "Interpret graphs of proportional relationships",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "What a point tells",
+      "text": "On the graph of a proportional relationship, every point stands for two amounts that belong together. The first number is read across, the second one is read up. The point (0, 0) says: nothing of one, nothing of the other. The point above 1 shows the unit rate, the amount for one. If you cannot read it there, take another point and divide the second number by the first. With the unit rate, you can also find amounts beyond the graph."
+    },
+    {
+      "heading": "Example",
+      "text": "A line goes through (4, 480), with hours across and pages up. That is 480 ÷ 4 = 120 pages an hour. In 50 hours, it is **6,000** pages."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What does the dot (4, 20) tell you?",
+          "answer": "20 pages in 4 minutes",
+          "wrong": [
+            {
+              "option": "20 pages in 1 minute",
+              "text": "20 belongs to 4 minutes, not to 1. 4 is read across (minutes), and 20 is read up (pages)."
+            },
+            {
+              "option": "25 pages in 4 minutes",
+              "text": "The dot is at 20, not at 25. 4 is read across (minutes), and 20 is read up (pages)."
+            },
+            {
+              "option": "20 pages in 5 minutes",
+              "text": "The dot is above 4, not above 5. 4 is read across (minutes), and 20 is read up (pages)."
+            }
+          ],
+          "right": "20 pages in 4 minutes. 4 is read across (minutes), and 20 is read up (pages).",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sy": 10,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    10
+                  ],
+                  [
+                    4,
+                    20
+                  ],
+                  [
+                    6,
+                    30
+                  ]
+                ]
+              }
+            ],
+            "xl": "minutes",
+            "yl": "pages"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Read the unit rate: how many cans per box?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "That is for 2 boxes. The line goes through (4, 20): 20 ÷ 4 = 5."
+            },
+            {
+              "option": "20",
+              "text": "That is for 4 boxes. The line goes through (4, 20): 20 ÷ 4 = 5."
+            },
+            {
+              "option": "80",
+              "text": "Divide 20 by 4, do not multiply. The line goes through (4, 20): 20 ÷ 4 = 5."
+            }
+          ],
+          "right": "5. The line goes through (4, 20): 20 ÷ 4 = 5.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sx": 2,
+            "sy": 20,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    4,
+                    20
+                  ],
+                  [
+                    8,
+                    40
+                  ],
+                  [
+                    12,
+                    60
+                  ]
+                ]
+              }
+            ],
+            "xl": "boxes",
+            "yl": "cans"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which point of the line shows the unit rate?",
+          "answer": "(1, 10)",
+          "wrong": [
+            {
+              "option": "(0, 0)",
+              "text": "This point is on every such line. It shows no rate. The unit rate is 60 ÷ 6 = 10, and that is y for x = 1."
+            },
+            {
+              "option": "(1, 60)",
+              "text": "60 belongs to 6 boxes. The unit rate is 60 ÷ 6 = 10, and that is y for x = 1."
+            },
+            {
+              "option": "(10, 1)",
+              "text": "The first number is read across: 1 box. The unit rate is 60 ÷ 6 = 10, and that is y for x = 1."
+            }
+          ],
+          "right": "(1, 10). The unit rate is 60 ÷ 6 = 10, and that is y for x = 1.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sy": 20,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    20
+                  ],
+                  [
+                    4,
+                    40
+                  ],
+                  [
+                    6,
+                    60
+                  ]
+                ]
+              }
+            ],
+            "xl": "boxes",
+            "yl": "cans"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Per day, by how many photos is line A ahead of line B?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "That is the unit rate of line B. Line A: 24 ÷ 2 = 12. Line B: 4 ÷ 1 = 4."
+            },
+            {
+              "option": "7",
+              "text": "That is 1 too little. Line A: 24 ÷ 2 = 12. Line B: 4 ÷ 1 = 4."
+            },
+            {
+              "option": "6",
+              "text": "That is 2 too little. Line A: 24 ÷ 2 = 12. Line B: 4 ÷ 1 = 4."
+            }
+          ],
+          "right": "8. Line A: 24 ÷ 2 = 12. Line B: 4 ÷ 1 = 4.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sy": 4,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    12
+                  ],
+                  [
+                    2,
+                    24
+                  ]
+                ],
+                "n": "A"
+              },
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    4
+                  ],
+                  [
+                    2,
+                    8
+                  ],
+                  [
+                    3,
+                    12
+                  ],
+                  [
+                    4,
+                    16
+                  ],
+                  [
+                    5,
+                    20
+                  ],
+                  [
+                    6,
+                    24
+                  ]
+                ],
+                "n": "B"
+              }
+            ],
+            "xl": "days",
+            "yl": "photos"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The line goes on. How many photos belong to 41 days?",
+          "answer": "615",
+          "wrong": [
+            {
+              "option": "600",
+              "text": "That is for 40 days. 30 ÷ 2 = 15 per day, and 15 × 41 = 615."
+            },
+            {
+              "option": "630",
+              "text": "That is for 42 days. 30 ÷ 2 = 15 per day, and 15 × 41 = 615."
+            },
+            {
+              "option": "1,230",
+              "text": "30 is for 2 days, not for 1. 30 ÷ 2 = 15 per day, and 15 × 41 = 615."
+            }
+          ],
+          "right": "615. 30 ÷ 2 = 15 per day, and 15 × 41 = 615.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sy": 10,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    30
+                  ],
+                  [
+                    4,
+                    60
+                  ]
+                ]
+              }
+            ],
+            "xl": "days",
+            "yl": "photos"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "At this rate, how many hours are needed for 612 dollars?",
+          "answer": "34",
+          "wrong": [
+            {
+              "option": "17",
+              "text": "36 is for 2 hours, not for 1. 36 ÷ 2 = 18 per hour, and 612 ÷ 18 = 34."
+            },
+            {
+              "option": "594",
+              "text": "Divide 612 by 18, do not subtract. 36 ÷ 2 = 18 per hour, and 612 ÷ 18 = 34."
+            },
+            {
+              "option": "36",
+              "text": "Check it: 18 × 36 = 648. 36 ÷ 2 = 18 per hour, and 612 ÷ 18 = 34."
+            }
+          ],
+          "right": "34. 36 ÷ 2 = 18 per hour, and 612 ÷ 18 = 34.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sy": 12,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    36
+                  ],
+                  [
+                    4,
+                    72
+                  ]
+                ]
+              }
+            ],
+            "xl": "hours",
+            "yl": "dollars"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,363 @@
+{
+  "id": "g8-4.3.3",
+  "number": "4.3.3",
+  "name": "Write equations for lines of best fit",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two points of the line",
+      "text": "To write the equation y = mx + b for a line of best fit, choose two points on the line itself, not just any two dots. The slope m is the change of y divided by the change of x. Then find b, the value for x = 0. If the axis starts at 0, read it there. If not, take one point, and subtract m times its x from its y. A falling line has a negative slope. In a story, use the letters of the story in the same way."
+    },
+    {
+      "heading": "Example",
+      "text": "The line goes through (20, 900) and (50, 2,100): m = 1,200 ÷ 30 = 40, and b = 900 − 800 = 100. So **y = 40x + 100**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which equation fits this line of best fit?",
+          "answer": "y = 2x + 50",
+          "wrong": [
+            {
+              "option": "y = 100x + 50",
+              "text": "That is the rise for 50 across. Divide it by 50. The slope is 100 ÷ 50 = 2, and the line starts at 50."
+            },
+            {
+              "option": "y = 2x + 1",
+              "text": "One space up stands for 50, not 1. The slope is 100 ÷ 50 = 2, and the line starts at 50."
+            },
+            {
+              "option": "y = −2x + 50",
+              "text": "The line rises, so the slope is positive. The slope is 100 ÷ 50 = 2, and the line starts at 50."
+            }
+          ],
+          "right": "y = 2x + 50. The slope is 100 ÷ 50 = 2, and the line starts at 50.",
+          "pic": {
+            "kind": "scat",
+            "nx": 10,
+            "ny": 6,
+            "sx": 10,
+            "sy": 50,
+            "pts": [
+              [
+                10,
+                49
+              ],
+              [
+                20,
+                67
+              ],
+              [
+                25,
+                114
+              ],
+              [
+                35,
+                150
+              ],
+              [
+                45,
+                108
+              ],
+              [
+                50,
+                185
+              ],
+              [
+                65,
+                155
+              ],
+              [
+                80,
+                181
+              ],
+              [
+                85,
+                232
+              ]
+            ],
+            "xl": "guests",
+            "yl": "drinks",
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    50
+                  ],
+                  [
+                    100,
+                    250
+                  ]
+                ]
+              }
+            ],
+            "ring": [
+              [
+                0,
+                50
+              ],
+              [
+                50,
+                150
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A line of best fit goes through (0, 11) and (8, 75). What is its equation?",
+          "answer": "y = 8x + 11",
+          "wrong": [
+            {
+              "option": "y = 16x + 11",
+              "text": "Check the slope: y changes by 8 for each 1 of x. The slope is 64 ÷ 8 = 8, and the line starts at 11."
+            },
+            {
+              "option": "y = 64x + 11",
+              "text": "That is the change for 8 across. Divide it by 8. The slope is 64 ÷ 8 = 8, and the line starts at 11."
+            },
+            {
+              "option": "y = −8x + 11",
+              "text": "The line rises, so the slope is positive. The slope is 64 ÷ 8 = 8, and the line starts at 11."
+            }
+          ],
+          "right": "y = 8x + 11. The slope is 64 ÷ 8 = 8, and the line starts at 11."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which equation fits this line of best fit?",
+          "answer": "y = −x + 100",
+          "wrong": [
+            {
+              "option": "y = 100x − 1",
+              "text": "The slope stands before x, and the y-intercept stands alone. The slope is −20 ÷ 20 = −1, and b = 80 − (−20) = 100."
+            },
+            {
+              "option": "y = −x + 80",
+              "text": "80 is the height at x = 20, not at 0. The slope is −20 ÷ 20 = −1, and b = 80 − (−20) = 100."
+            },
+            {
+              "option": "y = x + 100",
+              "text": "The line falls, so the slope is negative. The slope is −20 ÷ 20 = −1, and b = 80 − (−20) = 100."
+            }
+          ],
+          "right": "y = −x + 100. The slope is −20 ÷ 20 = −1, and b = 80 − (−20) = 100.",
+          "pic": {
+            "kind": "scat",
+            "nx": 10,
+            "ny": 6,
+            "sx": 5,
+            "sy": 20,
+            "pts": [
+              [
+                5,
+                85
+              ],
+              [
+                8,
+                104
+              ],
+              [
+                10,
+                78
+              ],
+              [
+                20,
+                66
+              ],
+              [
+                25,
+                80
+              ],
+              [
+                33,
+                80
+              ],
+              [
+                35,
+                59
+              ],
+              [
+                38,
+                75
+              ],
+              [
+                43,
+                48
+              ]
+            ],
+            "xl": "dollars",
+            "yl": "buyers",
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    100
+                  ],
+                  [
+                    40,
+                    60
+                  ]
+                ]
+              }
+            ],
+            "ring": [
+              [
+                20,
+                80
+              ],
+              [
+                40,
+                60
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A line of best fit goes through (5, 83) and (8, 59). Which equation does it have?",
+          "answer": "y = −8x + 123",
+          "wrong": [
+            {
+              "option": "y = −8x + 43",
+              "text": "Subtract −8 × 5 from 83, do not add it. The slope is −24 ÷ 3 = −8, and b = 83 − (−40) = 123."
+            },
+            {
+              "option": "y = −8x + 83",
+              "text": "83 belongs to x = 5, not to x = 0. The slope is −24 ÷ 3 = −8, and b = 83 − (−40) = 123."
+            },
+            {
+              "option": "y = −16x + 123",
+              "text": "Check the slope: y changes by −8 for each 1 of x. The slope is −24 ÷ 3 = −8, and b = 83 − (−40) = 123."
+            }
+          ],
+          "right": "y = −8x + 123. The slope is −24 ÷ 3 = −8, and b = 83 − (−40) = 123."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mind the start at 8: what is the line's equation?",
+          "answer": "y = −2x + 66",
+          "wrong": [
+            {
+              "option": "y = 2x + 66",
+              "text": "The line falls, so the slope is negative. The slope is −20 ÷ 10 = −2, and b = 30 − (−36) = 66."
+            },
+            {
+              "option": "y = −2x + 50",
+              "text": "50 is the height at x = 8, not at 0. The slope is −20 ÷ 10 = −2, and b = 30 − (−36) = 66."
+            },
+            {
+              "option": "y = −4x + 66",
+              "text": "Check the slope: y changes by −2 for each 1 of x. The slope is −20 ÷ 10 = −2, and b = 30 − (−36) = 66."
+            }
+          ],
+          "right": "y = −2x + 66. The slope is −20 ÷ 10 = −2, and b = 30 − (−36) = 66.",
+          "pic": {
+            "kind": "scat",
+            "nx": 10,
+            "ny": 6,
+            "sx": 2,
+            "sy": 10,
+            "x0": 8,
+            "pts": [
+              [
+                11,
+                51
+              ],
+              [
+                13,
+                34
+              ],
+              [
+                15,
+                31
+              ],
+              [
+                16,
+                41
+              ],
+              [
+                18,
+                26
+              ],
+              [
+                19,
+                22
+              ],
+              [
+                20,
+                32
+              ],
+              [
+                21,
+                21
+              ],
+              [
+                25,
+                22
+              ]
+            ],
+            "xl": "weeks",
+            "yl": "minutes",
+            "lns": [
+              {
+                "p": [
+                  [
+                    8,
+                    50
+                  ],
+                  [
+                    28,
+                    10
+                  ]
+                ]
+              }
+            ],
+            "ring": [
+              [
+                18,
+                30
+              ],
+              [
+                28,
+                10
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A line of best fit gives 122 members for 7 weeks and 167 members for 12 weeks. Write the model for m members and w weeks.",
+          "answer": "m = 9w + 59",
+          "wrong": [
+            {
+              "option": "m = 9w + 122",
+              "text": "122 belongs to 7 weeks, not to 0. The slope is 45 ÷ 5 = 9, and b = 122 − 63 = 59."
+            },
+            {
+              "option": "m = 59w + 9",
+              "text": "The slope stands before x, and the y-intercept stands alone. The slope is 45 ÷ 5 = 9, and b = 122 − 63 = 59."
+            },
+            {
+              "option": "m = 18w + 59",
+              "text": "Check the slope: y changes by 9 for each 1 of x. The slope is 45 ÷ 5 = 9, and b = 122 − 63 = 59."
+            }
+          ],
+          "right": "m = 9w + 59. The slope is 45 ÷ 5 = 9, and b = 122 − 63 = 59."
+        }
+      ]
+    }
+  ]
+}

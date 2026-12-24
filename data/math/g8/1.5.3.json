@@ -1,0 +1,149 @@
+{
+  "id": "g8-1.5.3",
+  "number": "1.5.3",
+  "name": "Positive and negative square roots",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two roots, one root sign",
+      "text": "Every positive number has two square roots, one positive and one negative. The root sign alone means the positive one. A minus sign in front of it means the negative one. Under the root sign, a minus sign makes a big difference: no real number has a negative square, so such a root is not a real number. Cube roots of negative numbers are fine. In an expression, find each root first, then follow the order of operations and the rules of signs."
+    },
+    {
+      "heading": "Example",
+      "text": "The square roots of 1,600 are **40 and −40**. √1,600 is 40, −√1,600 is −40, and √(−1,600) is not a real number."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is −√441?",
+          "answer": "−21",
+          "wrong": [
+            {
+              "option": "21",
+              "text": "The number is right, but its sign is wrong. √441 = 21, and the minus sign in front makes it −21."
+            },
+            {
+              "option": "−20",
+              "text": "20² is 400. √441 = 21, and the minus sign in front makes it −21."
+            },
+            {
+              "option": "−19",
+              "text": "That is 2 too much. √441 = 21, and the minus sign in front makes it −21."
+            }
+          ],
+          "right": "−21. √441 = 21, and the minus sign in front makes it −21."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What are all the square roots of 225?",
+          "answer": "15 and −15",
+          "wrong": [
+            {
+              "option": "112.5 and −112.5",
+              "text": "A square root is not half of the number. 15² = 225 and (−15)² = 225."
+            },
+            {
+              "option": "16 and −16",
+              "text": "16² is 256. 15² = 225 and (−15)² = 225."
+            },
+            {
+              "option": "Only 15",
+              "text": "(−15)² is 225, too. 15² = 225 and (−15)² = 225."
+            }
+          ],
+          "right": "15 and −15. 15² = 225 and (−15)² = 225."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is −√6.25?",
+          "answer": "−2.5",
+          "wrong": [
+            {
+              "option": "2.5",
+              "text": "The number is right, but its sign is wrong. √6.25 = 2.5, and the minus sign stays in front."
+            },
+            {
+              "option": "−0.25",
+              "text": "0.25² has four decimal places. √6.25 = 2.5, and the minus sign stays in front."
+            },
+            {
+              "option": "−2.4",
+              "text": "That is 0.1 too much. √6.25 = 2.5, and the minus sign stays in front."
+            }
+          ],
+          "right": "−2.5. √6.25 = 2.5, and the minus sign stays in front."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which of these is not a real number?",
+          "answer": "√(−49)",
+          "wrong": [
+            {
+              "option": "−√64",
+              "text": "It is −8: only the root itself is taken of a positive number. No real number times itself is −49."
+            },
+            {
+              "option": "∛(−64)",
+              "text": "It is −4, because (−4)³ = −64. No real number times itself is −49."
+            },
+            {
+              "option": "(−12)²",
+              "text": "It is 144. No real number times itself is −49."
+            }
+          ],
+          "right": "√(−49). No real number times itself is −49."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Evaluate −√16 − √36 + √16.",
+          "answer": "−6",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "Subtract 6, do not add it. −4 − 6 + 4 = −6."
+            },
+            {
+              "option": "−13",
+              "text": "Work from left to right: −4 − 6 = −10. −4 − 6 + 4 = −6."
+            },
+            {
+              "option": "−14",
+              "text": "Add 4, do not subtract it. −4 − 6 + 4 = −6."
+            }
+          ],
+          "right": "−6. −4 − 6 + 4 = −6."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "One square root of a number is −32. What is the number?",
+          "answer": "1,024",
+          "wrong": [
+            {
+              "option": "1,089",
+              "text": "That is 33². (−32)² = 1,024. The other root is 32."
+            },
+            {
+              "option": "1,034",
+              "text": "That is 10 too much. (−32)² = 1,024. The other root is 32."
+            },
+            {
+              "option": "1,044",
+              "text": "That is 20 too much. (−32)² = 1,024. The other root is 32."
+            }
+          ],
+          "right": "1,024. (−32)² = 1,024. The other root is 32."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,704 @@
+{
+  "id": "g8-6.6.1",
+  "number": "6.6.1",
+  "name": "Dilations: graph the image",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Stretch from the origin",
+      "text": "A dilation changes the size of a figure, but not its shape. Every corner moves on a line through the center, here the origin. Multiply both coordinates of each corner by the scale factor. With a scale factor greater than 1, the image is larger and farther from the origin. With one less than 1, it is smaller and closer. Never add: a figure whose corners all move by the same amount only slides."
+    },
+    {
+      "heading": "Example",
+      "text": "Corner A(20, −30) is dilated by the scale factor 5/2. The image is **A′(50, −75)**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Triangle ABC is dilated by the scale factor 2, with the center at the origin. On which graph is the image right?",
+          "answer": "A′(4, −2), B′(0, −2), C′(0, 4)",
+          "wrong": [
+            {
+              "option": "A′(4, −1), B′(0, −1), C′(0, 2)",
+              "text": "Only x is multiplied. Multiply y, too. Multiply both coordinates by 2: 2 × 2 = 4 and 2 × (−1) = −2."
+            },
+            {
+              "option": "A′(4, 1), B′(2, 1), C′(2, 4)",
+              "text": "A dilation multiplies. It does not add. Multiply both coordinates by 2: 2 × 2 = 4 and 2 × (−1) = −2."
+            },
+            {
+              "option": "A′(2, −2), B′(0, −2), C′(0, 4)",
+              "text": "Only y is multiplied. Multiply x, too. Multiply both coordinates by 2: 2 × 2 = 4 and 2 × (−1) = −2."
+            }
+          ],
+          "right": "A′(4, −2), B′(0, −2), C′(0, 4). Multiply both coordinates by 2: 2 × 2 = 4 and 2 × (−1) = −2.",
+          "optionPics": {
+            "A′(4, −2), B′(0, −2), C′(0, 4)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "figs": [
+                {
+                  "p": [
+                    [
+                      2,
+                      -1
+                    ],
+                    [
+                      0,
+                      -1
+                    ],
+                    [
+                      0,
+                      2
+                    ]
+                  ],
+                  "n": [
+                    "A"
+                  ]
+                },
+                {
+                  "p": [
+                    [
+                      4,
+                      -2
+                    ],
+                    [
+                      0,
+                      -2
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ],
+                  "n": [
+                    "A′"
+                  ],
+                  "c": 1
+                }
+              ]
+            },
+            "A′(4, −1), B′(0, −1), C′(0, 2)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "figs": [
+                {
+                  "p": [
+                    [
+                      2,
+                      -1
+                    ],
+                    [
+                      0,
+                      -1
+                    ],
+                    [
+                      0,
+                      2
+                    ]
+                  ],
+                  "n": [
+                    "A"
+                  ]
+                },
+                {
+                  "p": [
+                    [
+                      4,
+                      -1
+                    ],
+                    [
+                      0,
+                      -1
+                    ],
+                    [
+                      0,
+                      2
+                    ]
+                  ],
+                  "n": [
+                    "A′"
+                  ],
+                  "c": 1
+                }
+              ]
+            },
+            "A′(4, 1), B′(2, 1), C′(2, 4)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "figs": [
+                {
+                  "p": [
+                    [
+                      2,
+                      -1
+                    ],
+                    [
+                      0,
+                      -1
+                    ],
+                    [
+                      0,
+                      2
+                    ]
+                  ],
+                  "n": [
+                    "A"
+                  ]
+                },
+                {
+                  "p": [
+                    [
+                      4,
+                      1
+                    ],
+                    [
+                      2,
+                      1
+                    ],
+                    [
+                      2,
+                      4
+                    ]
+                  ],
+                  "n": [
+                    "A′"
+                  ],
+                  "c": 1
+                }
+              ]
+            },
+            "A′(2, −2), B′(0, −2), C′(0, 4)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "figs": [
+                {
+                  "p": [
+                    [
+                      2,
+                      -1
+                    ],
+                    [
+                      0,
+                      -1
+                    ],
+                    [
+                      0,
+                      2
+                    ]
+                  ],
+                  "n": [
+                    "A"
+                  ]
+                },
+                {
+                  "p": [
+                    [
+                      2,
+                      -2
+                    ],
+                    [
+                      0,
+                      -2
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ],
+                  "n": [
+                    "A′"
+                  ],
+                  "c": 1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Dilate DEF by 1/3 from (0, 0). Where do you draw D′?",
+          "answer": "(−1, −1)",
+          "wrong": [
+            {
+              "option": "(−3, −1)",
+              "text": "Only y is multiplied. Multiply x, too. Multiply both coordinates by 1/3: 1/3 × (−3) = −1 and 1/3 × (−3) = −1."
+            },
+            {
+              "option": "(−6, −6)",
+              "text": "A dilation multiplies. It does not subtract. Multiply both coordinates by 1/3: 1/3 × (−3) = −1 and 1/3 × (−3) = −1."
+            },
+            {
+              "option": "(−1, −3)",
+              "text": "Only x is multiplied. Multiply y, too. Multiply both coordinates by 1/3: 1/3 × (−3) = −1 and 1/3 × (−3) = −1."
+            }
+          ],
+          "right": "(−1, −1). Multiply both coordinates by 1/3: 1/3 × (−3) = −1 and 1/3 × (−3) = −1.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "figs": [
+              {
+                "p": [
+                  [
+                    -3,
+                    -3
+                  ],
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    3,
+                    -3
+                  ]
+                ],
+                "n": [
+                  "D",
+                  "E",
+                  "F"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Dilate PQR by 3/2 from (0, 0). Which dot is P′?",
+          "answer": "Dot S",
+          "wrong": [
+            {
+              "option": "Dot U",
+              "text": "That only divides by 2. Multiply both coordinates by 3/2: 3/2 × (−2) = −3 and 3/2 × (−2) = −3."
+            },
+            {
+              "option": "Dot T",
+              "text": "Only y is multiplied. Multiply x, too. Multiply both coordinates by 3/2: 3/2 × (−2) = −3 and 3/2 × (−2) = −3."
+            },
+            {
+              "option": "Dot V",
+              "text": "Only x is multiplied. Multiply y, too. Multiply both coordinates by 3/2: 3/2 × (−2) = −3 and 3/2 × (−2) = −3."
+            }
+          ],
+          "right": "Dot S. Multiply both coordinates by 3/2: 3/2 × (−2) = −3 and 3/2 × (−2) = −3.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [
+              [
+                -3,
+                -3,
+                "S"
+              ],
+              [
+                -2,
+                -3,
+                "T"
+              ],
+              [
+                -1,
+                -1,
+                "U"
+              ],
+              [
+                -3,
+                -2,
+                "V"
+              ]
+            ],
+            "figs": [
+              {
+                "p": [
+                  [
+                    -2,
+                    -2
+                  ],
+                  [
+                    0,
+                    -2
+                  ],
+                  [
+                    0,
+                    2
+                  ]
+                ],
+                "n": [
+                  "P",
+                  "Q",
+                  "R"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which graph shows triangle ABC and its image by the rule (x, y) → (1/2 x, 1/2 y)?",
+          "answer": "A′(−1, 1), B′(2, 0), C′(1, 2)",
+          "wrong": [
+            {
+              "option": "A′(−1, 2), B′(2, 0), C′(1, 4)",
+              "text": "Only x is multiplied. Multiply y, too. Multiply both coordinates by 1/2: 1/2 × (−2) = −1 and 1/2 × 2 = 1."
+            },
+            {
+              "option": "A′(−4, 0), B′(2, −2), C′(0, 2)",
+              "text": "A dilation multiplies. It does not subtract. Multiply both coordinates by 1/2: 1/2 × (−2) = −1 and 1/2 × 2 = 1."
+            },
+            {
+              "option": "A′(−2, 1), B′(4, 0), C′(2, 2)",
+              "text": "Only y is multiplied. Multiply x, too. Multiply both coordinates by 1/2: 1/2 × (−2) = −1 and 1/2 × 2 = 1."
+            }
+          ],
+          "right": "A′(−1, 1), B′(2, 0), C′(1, 2). Multiply both coordinates by 1/2: 1/2 × (−2) = −1 and 1/2 × 2 = 1.",
+          "optionPics": {
+            "A′(−1, 1), B′(2, 0), C′(1, 2)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "figs": [
+                {
+                  "p": [
+                    [
+                      -2,
+                      2
+                    ],
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      2,
+                      4
+                    ]
+                  ],
+                  "n": [
+                    "A"
+                  ]
+                },
+                {
+                  "p": [
+                    [
+                      -1,
+                      1
+                    ],
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      1,
+                      2
+                    ]
+                  ],
+                  "n": [
+                    "A′"
+                  ],
+                  "c": 1
+                }
+              ]
+            },
+            "A′(−1, 2), B′(2, 0), C′(1, 4)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "figs": [
+                {
+                  "p": [
+                    [
+                      -2,
+                      2
+                    ],
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      2,
+                      4
+                    ]
+                  ],
+                  "n": [
+                    "A"
+                  ]
+                },
+                {
+                  "p": [
+                    [
+                      -1,
+                      2
+                    ],
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      1,
+                      4
+                    ]
+                  ],
+                  "n": [
+                    "A′"
+                  ],
+                  "c": 1
+                }
+              ]
+            },
+            "A′(−4, 0), B′(2, −2), C′(0, 2)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "figs": [
+                {
+                  "p": [
+                    [
+                      -2,
+                      2
+                    ],
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      2,
+                      4
+                    ]
+                  ],
+                  "n": [
+                    "A"
+                  ]
+                },
+                {
+                  "p": [
+                    [
+                      -4,
+                      0
+                    ],
+                    [
+                      2,
+                      -2
+                    ],
+                    [
+                      0,
+                      2
+                    ]
+                  ],
+                  "n": [
+                    "A′"
+                  ],
+                  "c": 1
+                }
+              ]
+            },
+            "A′(−2, 1), B′(4, 0), C′(2, 2)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "figs": [
+                {
+                  "p": [
+                    [
+                      -2,
+                      2
+                    ],
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      2,
+                      4
+                    ]
+                  ],
+                  "n": [
+                    "A"
+                  ]
+                },
+                {
+                  "p": [
+                    [
+                      -2,
+                      1
+                    ],
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      2,
+                      2
+                    ]
+                  ],
+                  "n": [
+                    "A′"
+                  ],
+                  "c": 1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "PQR is dilated from (0, 0), and you see P′. Where is Q′?",
+          "answer": "(1, 1)",
+          "wrong": [
+            {
+              "option": "(4, 4)",
+              "text": "That multiplies by 2. The scale factor is 1/2. P(4, 2) goes to (2, 1): dilation by the scale factor 1/2. Multiply both coordinates by 1/2: 1/2 × 2 = 1 and 1/2 × 2 = 1."
+            },
+            {
+              "option": "(0, 1)",
+              "text": "That only slides Q as far as P. P(4, 2) goes to (2, 1): dilation by the scale factor 1/2. Multiply both coordinates by 1/2: 1/2 × 2 = 1 and 1/2 × 2 = 1."
+            },
+            {
+              "option": "(2, 1)",
+              "text": "Only y is multiplied. Multiply x, too. P(4, 2) goes to (2, 1): dilation by the scale factor 1/2. Multiply both coordinates by 1/2: 1/2 × 2 = 1 and 1/2 × 2 = 1."
+            }
+          ],
+          "right": "(1, 1). P(4, 2) goes to (2, 1): dilation by the scale factor 1/2. Multiply both coordinates by 1/2: 1/2 × 2 = 1 and 1/2 × 2 = 1.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [
+              [
+                2,
+                1,
+                "P′"
+              ]
+            ],
+            "figs": [
+              {
+                "p": [
+                  [
+                    4,
+                    2
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    -2,
+                    -2
+                  ]
+                ],
+                "n": [
+                  "P",
+                  "Q",
+                  "R"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Dilate EFGH by 1/2 from (0, 0). Which corner is drawn wrong?",
+          "answer": "H′",
+          "wrong": [
+            {
+              "option": "E′",
+              "text": "E′ is right: (−2, 2) goes to (−1, 1). H(4, 0) goes to (2, 0), but H′ is drawn at (1, 0)."
+            },
+            {
+              "option": "F′",
+              "text": "F′ is right: (−2, −2) goes to (−1, −1). H(4, 0) goes to (2, 0), but H′ is drawn at (1, 0)."
+            },
+            {
+              "option": "G′",
+              "text": "G′ is right: (4, −2) goes to (2, −1). H(4, 0) goes to (2, 0), but H′ is drawn at (1, 0)."
+            }
+          ],
+          "right": "H′. H(4, 0) goes to (2, 0), but H′ is drawn at (1, 0).",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "figs": [
+              {
+                "p": [
+                  [
+                    -2,
+                    2
+                  ],
+                  [
+                    -2,
+                    -2
+                  ],
+                  [
+                    4,
+                    -2
+                  ],
+                  [
+                    4,
+                    0
+                  ]
+                ],
+                "n": [
+                  "E",
+                  "F",
+                  "G",
+                  "H"
+                ]
+              },
+              {
+                "p": [
+                  [
+                    -1,
+                    1
+                  ],
+                  [
+                    -1,
+                    -1
+                  ],
+                  [
+                    2,
+                    -1
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "n": [
+                  "E′",
+                  "F′",
+                  "G′",
+                  "H′"
+                ],
+                "c": 1
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

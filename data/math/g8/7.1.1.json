@@ -1,0 +1,479 @@
+{
+  "id": "g8-7.1.1",
+  "number": "7.1.1",
+  "name": "Pythagorean theorem: find the length of the hypotenuse",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Squares on the sides",
+      "text": "In a right triangle, the two sides at the right angle are the legs. The side opposite the right angle is the hypotenuse, the longest side. Draw a square on each side: the two squares on the legs together have the same area as the square on the hypotenuse. So a² + b² = c². To find c, square both legs, add, and take the square root. If the sum is not a square number, leave the root, or round it. Adding only the legs is always wrong."
+    },
+    {
+      "heading": "Example",
+      "text": "The legs are 136 and 273. 136² = 18,496 and 273² = 74,529. Together they are 93,025, and √93,025 is **305**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the length of the side with the question mark.",
+          "answer": "45",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "The legs are only subtracted. The hypotenuse is always the longest side. The hypotenuse is missing, so add the squares of the legs: 27² + 36² = 729 + 1,296 = 2,025, and √2,025 = 45."
+            },
+            {
+              "option": "63",
+              "text": "The legs are only added. Square them first, add, and take the square root. The hypotenuse is missing, so add the squares of the legs: 27² + 36² = 729 + 1,296 = 2,025, and √2,025 = 45."
+            },
+            {
+              "option": "2,025",
+              "text": "That is the square of the hypotenuse. Take the square root. The hypotenuse is missing, so add the squares of the legs: 27² + 36² = 729 + 1,296 = 2,025, and √2,025 = 45."
+            }
+          ],
+          "right": "45. The hypotenuse is missing, so add the squares of the legs: 27² + 36² = 729 + 1,296 = 2,025, and √2,025 = 45.",
+          "pic": {
+            "kind": "angs",
+            "p": [
+              [
+                0,
+                21.6
+              ],
+              [
+                16.2,
+                0
+              ],
+              [
+                -28.8,
+                0
+              ]
+            ],
+            "seg": [
+              [
+                0,
+                1,
+                "27"
+              ],
+              [
+                0,
+                2,
+                "36"
+              ],
+              [
+                1,
+                2,
+                "?"
+              ]
+            ],
+            "rt": [
+              [
+                0,
+                1,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Two areas are given. What is the area of the orange square?",
+          "answer": "101",
+          "wrong": [
+            {
+              "option": "2,548",
+              "text": "The areas are multiplied. Add them. The two smaller squares together are as large as the largest one: 49 + 52 = 101."
+            },
+            {
+              "option": "104",
+              "text": "The two smaller squares have different areas. The two smaller squares together are as large as the largest one: 49 + 52 = 101."
+            },
+            {
+              "option": "202",
+              "text": "That is twice as much. Add the two areas once. The two smaller squares together are as large as the largest one: 49 + 52 = 101."
+            }
+          ],
+          "right": "101. The two smaller squares together are as large as the largest one: 49 + 52 = 101.",
+          "pic": {
+            "kind": "afig",
+            "tall": true,
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    7,
+                    0
+                  ],
+                  [
+                    0,
+                    7.211102550927978
+                  ]
+                ],
+                2
+              ],
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    7,
+                    0
+                  ],
+                  [
+                    7,
+                    -7
+                  ],
+                  [
+                    0,
+                    -7
+                  ]
+                ],
+                0
+              ],
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    7.211102550927978
+                  ],
+                  [
+                    -7.211102550927978,
+                    7.211102550927978
+                  ],
+                  [
+                    -7.211102550927978,
+                    0
+                  ]
+                ],
+                0
+              ],
+              [
+                [
+                  [
+                    7,
+                    0
+                  ],
+                  [
+                    14.21110255092798,
+                    7
+                  ],
+                  [
+                    7.211102550927978,
+                    14.21110255092798
+                  ],
+                  [
+                    0,
+                    7.211102550927978
+                  ]
+                ],
+                1
+              ]
+            ],
+            "rt": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  7,
+                  0
+                ],
+                [
+                  0,
+                  7.211102550927978
+                ]
+              ]
+            ],
+            "txt": [
+              [
+                3.5,
+                -3.5,
+                "49"
+              ],
+              [
+                -3.605551275463989,
+                3.605551275463989,
+                "52"
+              ],
+              [
+                7.10555127546399,
+                7.10555127546399,
+                "?"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The 4 triangles are equal. What is the orange area?",
+          "answer": "136",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "A triangle is half of a rectangle: divide by 2. The large square has 16² = 256, and the four triangles have 4 × 30 = 120. 256 − 120 = 136. That is 6² + 10², the square of the hypotenuse."
+            },
+            {
+              "option": "120",
+              "text": "That is the area of the four triangles. The large square has 16² = 256, and the four triangles have 4 × 30 = 120. 256 − 120 = 136. That is 6² + 10², the square of the hypotenuse."
+            },
+            {
+              "option": "64",
+              "text": "That is a perimeter, not an area. The large square has 16² = 256, and the four triangles have 4 × 30 = 120. 256 − 120 = 136. That is 6² + 10², the square of the hypotenuse."
+            }
+          ],
+          "right": "136. The large square has 16² = 256, and the four triangles have 4 × 30 = 120. 256 − 120 = 136. That is 6² + 10², the square of the hypotenuse.",
+          "pic": {
+            "kind": "afig",
+            "tall": true,
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    16,
+                    0
+                  ],
+                  [
+                    16,
+                    16
+                  ],
+                  [
+                    0,
+                    16
+                  ]
+                ],
+                0
+              ],
+              [
+                [
+                  [
+                    6,
+                    0
+                  ],
+                  [
+                    16,
+                    6
+                  ],
+                  [
+                    10,
+                    16
+                  ],
+                  [
+                    0,
+                    10
+                  ]
+                ],
+                1
+              ]
+            ],
+            "dims": [
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  6,
+                  0
+                ],
+                "t": "6",
+                "at": "s"
+              },
+              {
+                "a": [
+                  6,
+                  0
+                ],
+                "b": [
+                  16,
+                  0
+                ],
+                "t": "10",
+                "at": "s"
+              },
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  0,
+                  10
+                ],
+                "t": "10",
+                "at": "w"
+              },
+              {
+                "a": [
+                  0,
+                  10
+                ],
+                "b": [
+                  0,
+                  16
+                ],
+                "t": "6",
+                "at": "w"
+              }
+            ],
+            "txt": [
+              [
+                8,
+                8,
+                "?"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The legs of a right triangle are 14 and 12. What is the exact length of the hypotenuse?",
+          "answer": "√340",
+          "wrong": [
+            {
+              "option": "√52",
+              "text": "The squares are subtracted. For the hypotenuse, add them. 14² + 12² = 196 + 144 = 340. 340 is not a square number, so the exact length is √340."
+            },
+            {
+              "option": "170",
+              "text": "A square root is not half of the number. 14² + 12² = 196 + 144 = 340. 340 is not a square number, so the exact length is √340."
+            },
+            {
+              "option": "26",
+              "text": "The legs are only added. Square them first. 14² + 12² = 196 + 144 = 340. 340 is not a square number, so the exact length is √340."
+            }
+          ],
+          "right": "√340. 14² + 12² = 196 + 144 = 340. 340 is not a square number, so the exact length is √340."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The legs are 7 and 13. Which line has the first mistake?\nLine 1: c² = (7 + 13)²\nLine 2: c² = 20²\nLine 3: c² = 400\nLine 4: c = 20",
+          "answer": "Line 1",
+          "wrong": [
+            {
+              "option": "Line 3",
+              "text": "Line 3 follows from the line before it. The mistake is made earlier. The theorem says c² = 7² + 13². Square each leg first, then add."
+            },
+            {
+              "option": "Line 4",
+              "text": "Line 4 follows from the line before it. The mistake is made earlier. The theorem says c² = 7² + 13². Square each leg first, then add."
+            },
+            {
+              "option": "Line 2",
+              "text": "Line 2 follows from the line before it. The mistake is made earlier. The theorem says c² = 7² + 13². Square each leg first, then add."
+            }
+          ],
+          "right": "Line 1. The theorem says c² = 7² + 13². Square each leg first, then add."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How long is AD? Find AC first.",
+          "answer": "87",
+          "wrong": [
+            {
+              "option": "123",
+              "text": "AC and CD are only added. Square them first. Triangle ABC: 48² + 36² = 2,304 + 1,296 = 3,600, and √3,600 = 60. So AC is 60. Triangle ACD: 60² + 63² = 3,600 + 3,969 = 7,569, and √7,569 = 87."
+            },
+            {
+              "option": "147",
+              "text": "The lengths are only added. Use the theorem twice. Triangle ABC: 48² + 36² = 2,304 + 1,296 = 3,600, and √3,600 = 60. So AC is 60. Triangle ACD: 60² + 63² = 3,600 + 3,969 = 7,569, and √7,569 = 87."
+            },
+            {
+              "option": "97",
+              "text": "That is 10 too much. Triangle ABC: 48² + 36² = 2,304 + 1,296 = 3,600, and √3,600 = 60. So AC is 60. Triangle ACD: 60² + 63² = 3,600 + 3,969 = 7,569, and √7,569 = 87."
+            }
+          ],
+          "right": "87. Triangle ABC: 48² + 36² = 2,304 + 1,296 = 3,600, and √3,600 = 60. So AC is 60. Triangle ACD: 60² + 63² = 3,600 + 3,969 = 7,569, and √7,569 = 87.",
+          "pic": {
+            "kind": "angs",
+            "p": [
+              [
+                0,
+                48
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                36,
+                0
+              ],
+              [
+                86.4,
+                37.8
+              ]
+            ],
+            "n": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "seg": [
+              [
+                0,
+                1,
+                "48"
+              ],
+              [
+                1,
+                2,
+                "36"
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                2,
+                3,
+                "63"
+              ],
+              [
+                0,
+                3,
+                "?"
+              ]
+            ],
+            "rt": [
+              [
+                1,
+                0,
+                2
+              ],
+              [
+                2,
+                0,
+                3
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

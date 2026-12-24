@@ -1,0 +1,483 @@
+{
+  "id": "g8-4.2.1",
+  "number": "4.2.1",
+  "name": "Describe associations between two variables using scatter plots",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Line or curve, strong or weak",
+      "text": "An association is linear if the dots lie near a straight line, and nonlinear if they follow a curve. A linear one is positive if the line rises, and negative if it falls. It is strong if the dots are close to the line, and weak if they are spread widely around it. In a table, a linear association has almost equal steps. But take care: two things can rise together because of a third one. An association does not prove a cause."
+    },
+    {
+      "heading": "Example",
+      "text": "(1, 900), (2, 710), (3, 505), (4, 300): each step is about −200. The association is **linear, negative and strong**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How do you describe this association?",
+          "answer": "No association",
+          "wrong": [
+            {
+              "option": "Nonlinear",
+              "text": "The dots would follow a curve. The dots are spread without a pattern."
+            },
+            {
+              "option": "Linear and negative",
+              "text": "The dots would lie close to a line that falls. The dots are spread without a pattern."
+            },
+            {
+              "option": "Linear and positive",
+              "text": "The dots would lie close to a line that rises. The dots are spread without a pattern."
+            }
+          ],
+          "right": "No association. The dots are spread without a pattern.",
+          "pic": {
+            "kind": "scat",
+            "nx": 10,
+            "ny": 6,
+            "sx": 10,
+            "sy": 20,
+            "pts": [
+              [
+                10,
+                71
+              ],
+              [
+                20,
+                23
+              ],
+              [
+                30,
+                12
+              ],
+              [
+                35,
+                77
+              ],
+              [
+                45,
+                102
+              ],
+              [
+                50,
+                11
+              ],
+              [
+                55,
+                64
+              ],
+              [
+                65,
+                34
+              ],
+              [
+                70,
+                66
+              ],
+              [
+                85,
+                78
+              ],
+              [
+                90,
+                36
+              ]
+            ],
+            "xl": "buttons",
+            "yl": "books",
+            "bare": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Where do you see a negative linear association?",
+          "answer": "Dots near a falling line",
+          "wrong": [
+            {
+              "option": "Dots along a curve",
+              "text": "The dots follow a curve, not a line. The dots lie close to a line that falls."
+            },
+            {
+              "option": "Dots near a rising line",
+              "text": "The dots lie close to a line that rises. The dots lie close to a line that falls."
+            },
+            {
+              "option": "Dots without a pattern",
+              "text": "The dots are spread without a pattern. The dots lie close to a line that falls."
+            }
+          ],
+          "right": "Dots near a falling line. The dots lie close to a line that falls.",
+          "optionPics": {
+            "Dots near a falling line": {
+              "kind": "scat",
+              "nx": 10,
+              "ny": 6,
+              "sx": 1,
+              "sy": 1,
+              "pts": [
+                [
+                  1,
+                  5.2
+                ],
+                [
+                  1.5,
+                  4.7
+                ],
+                [
+                  3,
+                  3.8
+                ],
+                [
+                  3.5,
+                  3.4
+                ],
+                [
+                  4,
+                  3.9
+                ],
+                [
+                  4.5,
+                  3.1
+                ],
+                [
+                  5.5,
+                  2.4
+                ],
+                [
+                  6,
+                  2.9
+                ],
+                [
+                  6.5,
+                  2.4
+                ],
+                [
+                  7,
+                  1.6
+                ],
+                [
+                  8.5,
+                  0.8
+                ]
+              ],
+              "bare": true,
+              "sm": true
+            },
+            "Dots along a curve": {
+              "kind": "scat",
+              "nx": 10,
+              "ny": 6,
+              "sx": 1,
+              "sy": 1,
+              "pts": [
+                [
+                  1,
+                  4.8
+                ],
+                [
+                  1.5,
+                  3.8
+                ],
+                [
+                  2,
+                  2.9
+                ],
+                [
+                  2.5,
+                  2.4
+                ],
+                [
+                  3,
+                  1.7
+                ],
+                [
+                  4.5,
+                  0.9
+                ],
+                [
+                  5.5,
+                  0.6
+                ],
+                [
+                  7,
+                  1.6
+                ],
+                [
+                  7.5,
+                  2.1
+                ],
+                [
+                  8,
+                  2.8
+                ],
+                [
+                  8.5,
+                  3.7
+                ]
+              ],
+              "bare": true,
+              "sm": true
+            },
+            "Dots near a rising line": {
+              "kind": "scat",
+              "nx": 10,
+              "ny": 6,
+              "sx": 1,
+              "sy": 1,
+              "pts": [
+                [
+                  1,
+                  1.1
+                ],
+                [
+                  3,
+                  1.6
+                ],
+                [
+                  4,
+                  2.8
+                ],
+                [
+                  4.5,
+                  2.4
+                ],
+                [
+                  5,
+                  3
+                ],
+                [
+                  6.5,
+                  3.7
+                ],
+                [
+                  7,
+                  4.1
+                ],
+                [
+                  7.5,
+                  4.6
+                ],
+                [
+                  8,
+                  4.2
+                ],
+                [
+                  8.5,
+                  4.6
+                ],
+                [
+                  9,
+                  5.1
+                ]
+              ],
+              "bare": true,
+              "sm": true
+            },
+            "Dots without a pattern": {
+              "kind": "scat",
+              "nx": 10,
+              "ny": 6,
+              "sx": 1,
+              "sy": 1,
+              "pts": [
+                [
+                  1,
+                  3.4
+                ],
+                [
+                  2,
+                  1.5
+                ],
+                [
+                  3,
+                  0.8
+                ],
+                [
+                  4,
+                  3.2
+                ],
+                [
+                  5,
+                  3.3
+                ],
+                [
+                  5.5,
+                  5.1
+                ],
+                [
+                  6,
+                  2.9
+                ],
+                [
+                  6.5,
+                  0.8
+                ],
+                [
+                  7,
+                  1.6
+                ],
+                [
+                  7.5,
+                  3.2
+                ],
+                [
+                  9,
+                  2.7
+                ]
+              ],
+              "bare": true,
+              "sm": true
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How strong is this association, and which way does it go?",
+          "answer": "Strong and negative",
+          "wrong": [
+            {
+              "option": "Strong and positive",
+              "text": "The dots fall from left to right. The dots fall. The dots are close to a line, so it is strong."
+            },
+            {
+              "option": "Weak and negative",
+              "text": "The dots are close to a line, so it is strong. The dots fall. The dots are close to a line, so it is strong."
+            },
+            {
+              "option": "Weak and positive",
+              "text": "The dots fall from left to right. The dots fall. The dots are close to a line, so it is strong."
+            }
+          ],
+          "right": "Strong and negative. The dots fall. The dots are close to a line, so it is strong.",
+          "pic": {
+            "kind": "scat",
+            "nx": 10,
+            "ny": 6,
+            "sx": 2,
+            "sy": 10,
+            "pts": [
+              [
+                3,
+                49
+              ],
+              [
+                5,
+                46
+              ],
+              [
+                6,
+                41
+              ],
+              [
+                7,
+                35
+              ],
+              [
+                9,
+                29
+              ],
+              [
+                11,
+                29
+              ],
+              [
+                12,
+                25
+              ],
+              [
+                13,
+                21
+              ],
+              [
+                14,
+                17
+              ],
+              [
+                17,
+                8
+              ],
+              [
+                18,
+                12
+              ]
+            ],
+            "xl": "weeks",
+            "yl": "minutes",
+            "bare": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which two variables probably have a negative association?",
+          "answer": "Time used and battery charge left",
+          "wrong": [
+            {
+              "option": "Rainfall and the use of umbrellas",
+              "text": "Here more of one goes with more of the other. More of one goes with less of the other."
+            },
+            {
+              "option": "The age and the height of children",
+              "text": "Here more of one goes with more of the other. More of one goes with less of the other."
+            },
+            {
+              "option": "The birthday and the height of adults",
+              "text": "These two have nothing to do with each other. More of one goes with less of the other."
+            }
+          ],
+          "right": "Time used and battery charge left. More of one goes with less of the other."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Cities with more schools also have more traffic lights. What explains this association best?",
+          "answer": "Larger cities need more of both",
+          "wrong": [
+            {
+              "option": "Schools build traffic lights",
+              "text": "Going together does not mean that one causes the other. A third thing can be behind an association."
+            },
+            {
+              "option": "There is no association",
+              "text": "If both rise together, that is a positive association. A third thing can be behind an association."
+            },
+            {
+              "option": "Traffic lights attract schools",
+              "text": "Going together does not mean that one causes the other. A third thing can be behind an association."
+            }
+          ],
+          "right": "Larger cities need more of both. A third thing can be behind an association."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "(1, 14), (2, 56), (3, 34), (4, 7), (5, 9), (6, 40): how do you describe the association?",
+          "answer": "No association",
+          "wrong": [
+            {
+              "option": "Linear and negative",
+              "text": "The second numbers go up and down without a pattern. The second numbers change by 42, −22, −27, 2, 31: there is no pattern."
+            },
+            {
+              "option": "Nonlinear",
+              "text": "A curve would still be a pattern, and there is none here. The second numbers change by 42, −22, −27, 2, 31: there is no pattern."
+            },
+            {
+              "option": "Linear and positive",
+              "text": "The second numbers go up and down without a pattern. The second numbers change by 42, −22, −27, 2, 31: there is no pattern."
+            }
+          ],
+          "right": "No association. The second numbers change by 42, −22, −27, 2, 31: there is no pattern."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "g8-5.3.1",
+  "number": "5.3.1",
+  "name": "Solve a system of equations using substitution",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Replace one letter",
+      "text": "If one equation tells what y is, put this in the place of y in the other equation. Use parentheses, because the number in front multiplies all of it. Now there is only one letter left: solve for it. Then put the result into the first equation to find the other letter. If no letter stands alone, solve one equation for a letter first. Choose a letter with 1 or −1 in front, so that you get no fractions. At the end, test the pair in both equations."
+    },
+    {
+      "heading": "Example",
+      "text": "y = 2x − 50 and 3x + 4y = 900: 3x + 4(2x − 50) = 900, so 11x − 200 = 900. Then 11x = 1,100 and x = 100, and y is **150**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Use A to replace a letter in B. Which equation is right?\nA: x = 2y − 2\nB: −5x + 7y = −5",
+          "answer": "7y − 5(2y − 2) = −5",
+          "wrong": [
+            {
+              "option": "7y − 5 + (2y − 2) = −5",
+              "text": "−5x means −5 times x, so multiply the parentheses by −5. A says that x is 2y − 2, so this stands in the place of x in B."
+            },
+            {
+              "option": "7y + (2y − 2) = −5",
+              "text": "Here x is multiplied by −5 in B. This number must stay. A says that x is 2y − 2, so this stands in the place of x in B."
+            },
+            {
+              "option": "7y − 5(2y + 2) = −5",
+              "text": "Take 2y − 2 with its signs. A says that x is 2y − 2, so this stands in the place of x in B."
+            }
+          ],
+          "right": "7y − 5(2y − 2) = −5. A says that x is 2y − 2, so this stands in the place of x in B."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Put A into B. What is the solution of the system?\nA: x = −5y\nB: 3x − 2y = −85",
+          "answer": "(−25, 5)",
+          "wrong": [
+            {
+              "option": "(5, −25)",
+              "text": "The two numbers are switched: x comes first. Put A into B: −2y − 15y = −85. This gives −17y = −85, so y = 5. Then x = −5 × 5 = −25."
+            },
+            {
+              "option": "(−25, −5)",
+              "text": "It does not even fit A: −5 × (−5) = 25, but x is −25. Put A into B: −2y − 15y = −85. This gives −17y = −85, so y = 5. Then x = −5 × 5 = −25."
+            },
+            {
+              "option": "(25, 5)",
+              "text": "It does not even fit A: −5 × 5 = −25, but x is 25. Put A into B: −2y − 15y = −85. This gives −17y = −85, so y = 5. Then x = −5 × 5 = −25."
+            }
+          ],
+          "right": "(−25, 5). Put A into B: −2y − 15y = −85. This gives −17y = −85, so y = 5. Then x = −5 × 5 = −25."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is y in the solution of this system?\nA: y = −4x − 3\nB: 2x − 3y = 23",
+          "answer": "−7",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "The number is right, but its sign is wrong. Put A into B: 2x − 3(−4x − 3) = 23. This gives 14x = 14, so x = 1. Then y = −4 × 1 − 3 = −7."
+            },
+            {
+              "option": "−8",
+              "text": "That is 1 too little. Put A into B: 2x − 3(−4x − 3) = 23. This gives 14x = 14, so x = 1. Then y = −4 × 1 − 3 = −7."
+            },
+            {
+              "option": "1",
+              "text": "That is x. Put A into B: 2x − 3(−4x − 3) = 23. This gives 14x = 14, so x = 1. Then y = −4 × 1 − 3 = −7."
+            }
+          ],
+          "right": "−7. Put A into B: 2x − 3(−4x − 3) = 23. This gives 14x = 14, so x = 1. Then y = −4 × 1 − 3 = −7."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "You want to use substitution without fractions. For which letter do you solve first?\nA: −4x − y = 22\nB: −9x − 5y = 66",
+          "answer": "y in A",
+          "wrong": [
+            {
+              "option": "x in B",
+              "text": "Here x is multiplied by −9. Dividing by −9 gives fractions. Its number is only −1: y = −4x − 22."
+            },
+            {
+              "option": "y in B",
+              "text": "Here y is multiplied by −5. Dividing by −5 gives fractions. Its number is only −1: y = −4x − 22."
+            },
+            {
+              "option": "x in A",
+              "text": "Here x is multiplied by −4. Dividing by −4 gives fractions. Its number is only −1: y = −4x − 22."
+            }
+          ],
+          "right": "y in A. Its number is only −1: y = −4x − 22."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Solve A for one letter, and put it into B. What is the solution?\nA: x − 3y = −6\nB: −5x − 3y = −42",
+          "answer": "(6, 4)",
+          "wrong": [
+            {
+              "option": "(3, 9)",
+              "text": "It fits B, but not A: 3 − 3 × 9 = −24, not −6. Solve A for x: x = 3y − 6. Put it into B: −3y − 5(3y − 6) = −42. This gives −18y = −72, so y = 4. Then x = 3 × 4 − 6 = 6."
+            },
+            {
+              "option": "(6, −4)",
+              "text": "It does not even fit A: 6 − 3 × (−4) = 18, not −6. Solve A for x: x = 3y − 6. Put it into B: −3y − 5(3y − 6) = −42. This gives −18y = −72, so y = 4. Then x = 3 × 4 − 6 = 6."
+            },
+            {
+              "option": "(9, 5)",
+              "text": "It fits A, but not B: −5 × 9 − 3 × 5 = −60, not −42. Solve A for x: x = 3y − 6. Put it into B: −3y − 5(3y − 6) = −42. This gives −18y = −72, so y = 4. Then x = 3 × 4 − 6 = 6."
+            }
+          ],
+          "right": "(6, 4). Solve A for x: x = 3y − 6. Put it into B: −3y − 5(3y − 6) = −42. This gives −18y = −72, so y = 4. Then x = 3 × 4 − 6 = 6."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam puts y = −4x − 4 into −5x − 2y = 20. Where is the first mistake?\nLine 1: −5x − 2(−4x − 4) = 20\nLine 2: −5x + 8x − 4 = 20\nLine 3: 3x = 24\nLine 4: x = 8",
+          "answer": "Line 2",
+          "wrong": [
+            {
+              "option": "Line 3",
+              "text": "This step is right. It only goes on with a mistake from a line before. −2 × (−4) = 8, not −4."
+            },
+            {
+              "option": "Line 1",
+              "text": "This line is right: A stands in the place of y. −2 × (−4) = 8, not −4."
+            },
+            {
+              "option": "Line 4",
+              "text": "This step is right. It only goes on with a mistake from a line before. −2 × (−4) = 8, not −4."
+            }
+          ],
+          "right": "Line 2. −2 × (−4) = 8, not −4."
+        }
+      ]
+    }
+  ]
+}

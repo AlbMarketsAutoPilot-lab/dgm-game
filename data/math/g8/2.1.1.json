@@ -1,0 +1,149 @@
+{
+  "id": "g8-2.1.1",
+  "number": "2.1.1",
+  "name": "Solve equations involving like terms",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "One term with x",
+      "text": "Terms with the same letter are like terms: add or subtract the numbers in front of the letter, and keep the letter. A letter alone means 1 of it: x is 1x. Watch the sign in front of each term. When only one term with x is left, solve as before: first undo the addition or subtraction, then the multiplication. Fractions and decimals in front of x are combined in the same way. Check at the end: put the number in for x."
+    },
+    {
+      "heading": "Example",
+      "text": "230x − 130x + 700 = 70,800: 100x + 700 = 70,800, so 100x = 70,100 and x = **701**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number is m in 4m − 14m = 50?",
+          "answer": "−5",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "The number is right, but its sign is wrong. Combine like terms: −10m = 50. Divide by −10: m = −5."
+            },
+            {
+              "option": "−3",
+              "text": "Check it: for m = −3, the left side is 30, and the right side is 50. Combine like terms: −10m = 50. Divide by −10: m = −5."
+            },
+            {
+              "option": "−4",
+              "text": "Check it: for m = −4, the left side is 40, and the right side is 50. Combine like terms: −10m = 50. Divide by −10: m = −5."
+            }
+          ],
+          "right": "−5. Combine like terms: −10m = 50. Divide by −10: m = −5."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which equation is 3n + 13 − 5n = −1 after you combine like terms?",
+          "answer": "−2n + 13 = −1",
+          "wrong": [
+            {
+              "option": "16n − 5 = −1",
+              "text": "The 13 has no n, so it is no like term. 3n − 5n = −2n, and 13 stays."
+            },
+            {
+              "option": "−2n − 13 = −1",
+              "text": "The sign of the 13 does not change. 3n − 5n = −2n, and 13 stays."
+            },
+            {
+              "option": "8n + 13 = −1",
+              "text": "3n − 5n is −2n, not 8n. 3n − 5n = −2n, and 13 stays."
+            }
+          ],
+          "right": "−2n + 13 = −1. 3n − 5n = −2n, and 13 stays."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the solution of −6 − 4k + 13k = 21.",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "−3",
+              "text": "The number is right, but its sign is wrong. Combine like terms: 9k − 6 = 21. Add 6: 9k = 27. Divide by 9: k = 3."
+            },
+            {
+              "option": "4",
+              "text": "Check it: for k = 4, the left side is 30, and the right side is 21. Combine like terms: 9k − 6 = 21. Add 6: 9k = 27. Divide by 9: k = 3."
+            },
+            {
+              "option": "27",
+              "text": "That is 9k. Divide by 9, too. Combine like terms: 9k − 6 = 21. Add 6: 9k = 27. Divide by 9: k = 3."
+            }
+          ],
+          "right": "3. Combine like terms: 9k − 6 = 21. Add 6: 9k = 27. Divide by 9: k = 3."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Four consecutive integers add up to 202. Which is the greatest of them?",
+          "answer": "52",
+          "wrong": [
+            {
+              "option": "49",
+              "text": "This is one of the numbers, but not the greatest one. n + (n + 1) + (n + 2) + (n + 3) = 202, so 4n + 6 = 202 and n = 49. The greatest is 52."
+            },
+            {
+              "option": "50",
+              "text": "This is one of the numbers, but not the greatest one. n + (n + 1) + (n + 2) + (n + 3) = 202, so 4n + 6 = 202 and n = 49. The greatest is 52."
+            },
+            {
+              "option": "51",
+              "text": "This is one of the numbers, but not the greatest one. n + (n + 1) + (n + 2) + (n + 3) = 202, so 4n + 6 = 202 and n = 49. The greatest is 52."
+            }
+          ],
+          "right": "52. n + (n + 1) + (n + 2) + (n + 3) = 202, so 4n + 6 = 202 and n = 49. The greatest is 52."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Solve 4/3 x − 3/2 x + 2 = 1. What is x?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "−6",
+              "text": "The number is right, but its sign is wrong. Combine like terms: −1/6 x + 2 = 1. Multiply by 6: −x + 12 = 6. Subtract 12: −x = −6. Divide by −1: x = 6."
+            },
+            {
+              "option": "5",
+              "text": "Check it: for x = 5, the left side is 7/6, and the right side is 1. Combine like terms: −1/6 x + 2 = 1. Multiply by 6: −x + 12 = 6. Subtract 12: −x = −6. Divide by −1: x = 6."
+            },
+            {
+              "option": "1",
+              "text": "That is 1/6 x. Divide by 1/6, too. Combine like terms: −1/6 x + 2 = 1. Multiply by 6: −x + 12 = 6. Subtract 12: −x = −6. Divide by −1: x = 6."
+            }
+          ],
+          "right": "6. Combine like terms: −1/6 x + 2 = 1. Multiply by 6: −x + 12 = 6. Subtract 12: −x = −6. Divide by −1: x = 6."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana has some songs. Sam has twice as many, and Kai has 8 fewer than Sam. Together they have 52 songs. How many songs are Sam's?",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "That is how many Kai has. Ana has x: x + 2x + 2x − 8 = 52, so 5x = 60 and x = 12. Sam has 2 × 12 = 24."
+            },
+            {
+              "option": "17",
+              "text": "The three shares are not equal. Ana has x: x + 2x + 2x − 8 = 52, so 5x = 60 and x = 12. Sam has 2 × 12 = 24."
+            },
+            {
+              "option": "12",
+              "text": "That is how many Ana has. Ana has x: x + 2x + 2x − 8 = 52, so 5x = 60 and x = 12. Sam has 2 × 12 = 24."
+            }
+          ],
+          "right": "24. Ana has x: x + 2x + 2x − 8 = 52, so 5x = 60 and x = 12. Sam has 2 × 12 = 24."
+        }
+      ]
+    }
+  ]
+}

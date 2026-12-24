@@ -1,0 +1,149 @@
+{
+  "id": "g8-1.5.2",
+  "number": "1.5.2",
+  "name": "Solve equations using cube roots",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "One solution only",
+      "text": "To solve an equation with x³, first undo the addition or subtraction, then the multiplication, until x³ stands alone. Then take the cube root. A cube has the same sign as its base, so there is only one solution. If the number is not a perfect cube, leave the cube root in the solution. The volume of a cube is its edge used as a factor three times, so the edge is the cube root of the volume. Then find what the question asks: one face, all 6 faces or all 12 edges."
+    },
+    {
+      "heading": "Example",
+      "text": "4x³ + 100 = 32,100: 4x³ = 32,000 and x³ = 8,000, so **x = 20**. The number −20 does not fit, because its cube is −8,000."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What are all the solutions of x³ = 125?",
+          "answer": "x = 5",
+          "wrong": [
+            {
+              "option": "x = 5 or x = −5",
+              "text": "(−5)³ is −125, so −5 is no solution. 5 × 5 × 5 = 125, and a cube has the same sign as its base."
+            },
+            {
+              "option": "x = 4",
+              "text": "4³ is 64. 5 × 5 × 5 = 125, and a cube has the same sign as its base."
+            },
+            {
+              "option": "x = 6",
+              "text": "6³ is 216. 5 × 5 × 5 = 125, and a cube has the same sign as its base."
+            }
+          ],
+          "right": "x = 5. 5 × 5 × 5 = 125, and a cube has the same sign as its base."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Solve x³ = 51.",
+          "answer": "x = ∛51",
+          "wrong": [
+            {
+              "option": "x = 17",
+              "text": "Take the cube root; do not divide by 3. (∛51)³ = 51, and no other real number has the cube 51."
+            },
+            {
+              "option": "x = √51",
+              "text": "A square root undoes a square, not a cube. (∛51)³ = 51, and no other real number has the cube 51."
+            },
+            {
+              "option": "x = 132,651",
+              "text": "Take the cube root; do not cube the number. (∛51)³ = 51, and no other real number has the cube 51."
+            }
+          ],
+          "right": "x = ∛51. (∛51)³ = 51, and no other real number has the cube 51."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "x³ = 125/512. What is x?",
+          "answer": "5/8",
+          "wrong": [
+            {
+              "option": "5/64",
+              "text": "Take the cube root of the denominator, too. 5³ = 125 and 8³ = 512."
+            },
+            {
+              "option": "25/64",
+              "text": "That is the square of 5/8. 5³ = 125 and 8³ = 512."
+            },
+            {
+              "option": "1/2",
+              "text": "That is 1/8 too little. 5³ = 125 and 8³ = 512."
+            }
+          ],
+          "right": "5/8. 5³ = 125 and 8³ = 512."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Solve x³ + 38 = 1,038. What is x?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "Then x³ is 729, not 1,000. x³ = 1,038 − 38 = 1,000, and 10³ = 1,000."
+            },
+            {
+              "option": "11",
+              "text": "Then x³ is 1,331, not 1,000. x³ = 1,038 − 38 = 1,000, and 10³ = 1,000."
+            },
+            {
+              "option": "100",
+              "text": "100 × 10 is 1,000, but you need three equal factors. x³ = 1,038 − 38 = 1,000, and 10³ = 1,000."
+            }
+          ],
+          "right": "10. x³ = 1,038 − 38 = 1,000, and 10³ = 1,000."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is x if 7x³ − 74 = 3,510?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "64",
+              "text": "64 × 8 is 512, but you need three equal factors. 7x³ = 3,584, so x³ = 512 and x = 8."
+            },
+            {
+              "option": "512",
+              "text": "That is x³. Now take the cube root. 7x³ = 3,584, so x³ = 512 and x = 8."
+            },
+            {
+              "option": "56",
+              "text": "Divide by 7 before you take the cube root. 7x³ = 3,584, so x³ = 512 and x = 8."
+            }
+          ],
+          "right": "8. 7x³ = 3,584, so x³ = 512 and x = 8."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A cube has a volume of 125 cubic units. How large is one of its faces, in square units?",
+          "answer": "25",
+          "wrong": [
+            {
+              "option": "150",
+              "text": "That is all 6 faces. ∛125 = 5, so the edge is 5. One face is 5 × 5 = 25."
+            },
+            {
+              "option": "50",
+              "text": "That is two faces. ∛125 = 5, so the edge is 5. One face is 5 × 5 = 25."
+            },
+            {
+              "option": "26",
+              "text": "That is 1 too much. ∛125 = 5, so the edge is 5. One face is 5 × 5 = 25."
+            }
+          ],
+          "right": "25. ∛125 = 5, so the edge is 5. One face is 5 × 5 = 25."
+        }
+      ]
+    }
+  ]
+}

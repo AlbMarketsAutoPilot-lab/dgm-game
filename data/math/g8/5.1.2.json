@@ -1,0 +1,181 @@
+{
+  "id": "g8-5.1.2",
+  "number": "5.1.2",
+  "name": "Is (x, y) a solution to the system of equations?",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Put the pair into both equations",
+      "text": "A pair (x, y) is a solution of a system only if it makes both equations true. Put the first number in the place of x and the second one in the place of y. Work out each side. If one equation is false, the pair is no solution, even if the other one is true. Negative numbers stand in parentheses: that helps you to keep the signs. In the same way you can find a missing number: put in the pair, and solve for what is left."
+    },
+    {
+      "heading": "Example",
+      "text": "Is (20, −30) a solution of x + y = −10 and 2x − y = 80? 20 + (−30) = −10 is true. 40 − (−30) = 70, not 80, so the pair solves **only the first** equation."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Does the pair (6, 5) solve this system?\nA: y = 2x + 17\nB: 4x − 2y = 34",
+          "answer": "No, it solves neither",
+          "wrong": [
+            {
+              "option": "No, it solves only A",
+              "text": "A is false for this pair. In A, 2 × 6 + 17 = 29, but y is 5. In B, 4 × 6 − 2 × 5 = 14, not 34."
+            },
+            {
+              "option": "No, it solves only B",
+              "text": "B is false for this pair. In A, 2 × 6 + 17 = 29, but y is 5. In B, 4 × 6 − 2 × 5 = 14, not 34."
+            },
+            {
+              "option": "Yes, it solves A and B",
+              "text": "A is false for this pair. In A, 2 × 6 + 17 = 29, but y is 5. In B, 4 × 6 − 2 × 5 = 14, not 34."
+            }
+          ],
+          "right": "No, it solves neither. In A, 2 × 6 + 17 = 29, but y is 5. In B, 4 × 6 − 2 × 5 = 14, not 34."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Test the pairs. Which one solves the system?\nA: y = −2x − 10\nB: y = 5x + 32",
+          "answer": "(−6, 2)",
+          "wrong": [
+            {
+              "option": "(−4, −2)",
+              "text": "It fits A, but not B: 5 × (−4) + 32 = 12, but y is −2. In A, −2 × (−6) − 10 = 2. In B, 5 × (−6) + 32 = 2."
+            },
+            {
+              "option": "(−6, −2)",
+              "text": "It does not even fit A: −2 × (−6) − 10 = 2, but y is −2. In A, −2 × (−6) − 10 = 2. In B, 5 × (−6) + 32 = 2."
+            },
+            {
+              "option": "(6, 2)",
+              "text": "It does not even fit A: −2 × 6 − 10 = −22, but y is 2. In A, −2 × (−6) − 10 = 2. In B, 5 × (−6) + 32 = 2."
+            }
+          ],
+          "right": "(−6, 2). In A, −2 × (−6) − 10 = 2. In B, 5 × (−6) + 32 = 2."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which system has the solution (−2, −1)?",
+          "answer": "y = 4x + 7 and 2x − 5y = 1",
+          "wrong": [
+            {
+              "option": "y = −2x − 4 and 4x − 5y = 6",
+              "text": "This system has the solution (−1, −2): x comes first. In the right system, 4 × (−2) + 7 = −1 and 2 × (−2) − 5 × (−1) = 1."
+            },
+            {
+              "option": "y = −5x − 11 and 6x + 3y = −12",
+              "text": "Only the first equation fits. In the second one, 6 × (−2) + 3 × (−1) = −15, not −12. In the right system, 4 × (−2) + 7 = −1 and 2 × (−2) − 5 × (−1) = 1."
+            },
+            {
+              "option": "y = −4x + 7 and 4x + 6y = −14",
+              "text": "Only the second equation fits. In the first one, −4 × (−2) + 7 = 15, but y is −1. In the right system, 4 × (−2) + 7 = −1 and 2 × (−2) − 5 × (−1) = 1."
+            }
+          ],
+          "right": "y = 4x + 7 and 2x − 5y = 1. In the right system, 4 × (−2) + 7 = −1 and 2 × (−2) − 5 × (−1) = 1."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The table shows y for A and B. Which pair solves both?",
+          "answer": "(1, −9)",
+          "wrong": [
+            {
+              "option": "(2, −15)",
+              "text": "For x = 2, B has −15, but A has −12. For x = 1, both rows have −9."
+            },
+            {
+              "option": "(4, −27)",
+              "text": "For x = 4, B has −27, but A has −18. For x = 1, both rows have −9."
+            },
+            {
+              "option": "(2, −12)",
+              "text": "For x = 2, A has −12, but B has −15. For x = 1, both rows have −9."
+            }
+          ],
+          "right": "(1, −9). For x = 1, both rows have −9.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "A",
+              "B"
+            ],
+            "rows": [
+              [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              [
+                "−6",
+                "−9",
+                "−12",
+                "−15",
+                "−18"
+              ],
+              [
+                "−3",
+                "−9",
+                "−15",
+                "−21",
+                "−27"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The solution of this system is (6, −2). What are a and b?\nA: ax − 6y = 54\nB: 6x + by = 32",
+          "answer": "a = 7, b = 2",
+          "wrong": [
+            {
+              "option": "a = 2, b = 7",
+              "text": "In A, 2 × 6 − 6 × (−2) = 24, not 54. In A, 7 × 6 − 6 × (−2) = 54. In B, 6 × 6 + 2 × (−2) = 32."
+            },
+            {
+              "option": "a = 11, b = 2",
+              "text": "In A, 11 × 6 − 6 × (−2) = 78, not 54. In A, 7 × 6 − 6 × (−2) = 54. In B, 6 × 6 + 2 × (−2) = 32."
+            },
+            {
+              "option": "a = 11, b = −34",
+              "text": "In A, 11 × 6 − 6 × (−2) = 78, not 54. In A, 7 × 6 − 6 × (−2) = 54. In B, 6 × 6 + 2 × (−2) = 32."
+            }
+          ],
+          "right": "a = 7, b = 2. In A, 7 × 6 − 6 × (−2) = 54. In B, 6 × 6 + 2 × (−2) = 32."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A quiz has x hard and y easy questions. Which numbers fit both equations?\nA: x + y = 71\nB: 8x + 3y = 318",
+          "answer": "21 hard, 50 easy",
+          "wrong": [
+            {
+              "option": "50 hard, 21 easy",
+              "text": "Here x and y are switched. It fits A, but not B: 8 × 50 + 3 × 21 = 463, not 318. In A, 21 + 50 = 71. In B, 8 × 21 + 3 × 50 = 318."
+            },
+            {
+              "option": "18 hard, 58 easy",
+              "text": "It fits B, but not A: 18 + 58 = 76, not 71. In A, 21 + 50 = 71. In B, 8 × 21 + 3 × 50 = 318."
+            },
+            {
+              "option": "16 hard, 55 easy",
+              "text": "It fits A, but not B: 8 × 16 + 3 × 55 = 293, not 318. In A, 21 + 50 = 71. In B, 8 × 21 + 3 × 50 = 318."
+            }
+          ],
+          "right": "21 hard, 50 easy. In A, 21 + 50 = 71. In B, 8 × 21 + 3 × 50 = 318."
+        }
+      ]
+    }
+  ]
+}

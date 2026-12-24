@@ -1,0 +1,149 @@
+{
+  "id": "g8-1.4.1",
+  "number": "1.4.1",
+  "name": "Square roots of perfect squares",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Which number times itself?",
+      "text": "The square root of a number is the positive number whose square it is. Know the square numbers, and check by multiplying. Two zeros at the end of the number give one zero in the root. For a fraction, take the root of the numerator and of the denominator. For a decimal, the square has twice as many decimal places as the root. A root sign works like parentheses: first add, subtract or multiply under it, then take the root. With several roots, find each one, then follow the order of operations."
+    },
+    {
+      "heading": "Example",
+      "text": "√2,304 = 48, because 48 times 48 is 2,304. And √(2,304/2,401) = **48/49**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is √676?",
+          "answer": "26",
+          "wrong": [
+            {
+              "option": "25",
+              "text": "25² = 625, not 676. 26 × 26 = 676."
+            },
+            {
+              "option": "24",
+              "text": "24² = 576, not 676. 26 × 26 = 676."
+            },
+            {
+              "option": "338",
+              "text": "A square root is not half of the number. 26 × 26 = 676."
+            }
+          ],
+          "right": "26. 26 × 26 = 676."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is √900?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "3² has two zeros less. 30 × 30 = 900."
+            },
+            {
+              "option": "90",
+              "text": "Take the root of 9, too. 30 × 30 = 900."
+            },
+            {
+              "option": "40",
+              "text": "40² = 1,600. 30 × 30 = 900."
+            }
+          ],
+          "right": "30. 30 × 30 = 900."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is √(121/144)?",
+          "answer": "11/12",
+          "wrong": [
+            {
+              "option": "121/288",
+              "text": "That is half of the fraction, not its square root. 11/12 × 11/12 = 121/144."
+            },
+            {
+              "option": "11/144",
+              "text": "Take the root of the denominator, too: √144 = 12. 11/12 × 11/12 = 121/144."
+            },
+            {
+              "option": "5/6",
+              "text": "That is 1/12 too little. 11/12 × 11/12 = 121/144."
+            }
+          ],
+          "right": "11/12. 11/12 × 11/12 = 121/144."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is √0.0144?",
+          "answer": "0.12",
+          "wrong": [
+            {
+              "option": "0.012",
+              "text": "0.012 is too small: its square has more decimal places. 0.12 × 0.12 = 0.0144."
+            },
+            {
+              "option": "0.11",
+              "text": "That is 0.01 too little. 0.12 × 0.12 = 0.0144."
+            },
+            {
+              "option": "0.13",
+              "text": "0.13² = 0.0169. 0.12 × 0.12 = 0.0144."
+            }
+          ],
+          "right": "0.12. 0.12 × 0.12 = 0.0144."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is √100 + √16 × √144?",
+          "answer": "58",
+          "wrong": [
+            {
+              "option": "148",
+              "text": "√100 is 10, not 100. 10 + 4 × 12 = 10 + 48 = 58."
+            },
+            {
+              "option": "168",
+              "text": "Multiply before you add. 10 + 4 × 12 = 10 + 48 = 58."
+            },
+            {
+              "option": "59",
+              "text": "That is 1 too much. 10 + 4 × 12 = 10 + 48 = 58."
+            }
+          ],
+          "right": "58. 10 + 4 × 12 = 10 + 48 = 58."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is √(81 + 144)?",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "16² = 256. First 81 + 144 = 225, then √225 = 15."
+            },
+            {
+              "option": "21",
+              "text": "9 + 12 = 21, but the sum under the root comes first. First 81 + 144 = 225, then √225 = 15."
+            },
+            {
+              "option": "17",
+              "text": "That is 2 too much. First 81 + 144 = 225, then √225 = 15."
+            }
+          ],
+          "right": "15. First 81 + 144 = 225, then √225 = 15."
+        }
+      ]
+    }
+  ]
+}

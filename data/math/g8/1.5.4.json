@@ -1,0 +1,149 @@
+{
+  "id": "g8-1.5.4",
+  "number": "1.5.4",
+  "name": "Cube roots of positive and negative perfect cubes",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The sign goes through",
+      "text": "The cube root of a negative number is negative, because three negative factors give a negative product. The rest works as for positive numbers: take the root of the numerator and the denominator, and watch the decimal places. A minus sign in front of the root changes the sign of the result; two minus signs give a positive number. If you know the cube root of x, use it as a factor three times to get x."
+    },
+    {
+      "heading": "Example",
+      "text": "∛(−8,000) = −20, because −20 times −20 is 400, and 400 times −20 is −8,000. So −∛(−8,000) is 20."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find ∛(−2,197).",
+          "answer": "−13",
+          "wrong": [
+            {
+              "option": "13",
+              "text": "The number is right, but its sign is wrong. (−13) × (−13) × (−13) = −2,197."
+            },
+            {
+              "option": "−169",
+              "text": "169 is 13², not a cube root. (−13) × (−13) × (−13) = −2,197."
+            },
+            {
+              "option": "−14",
+              "text": "(−14)³ is −2,744. (−13) × (−13) × (−13) = −2,197."
+            }
+          ],
+          "right": "−13. (−13) × (−13) × (−13) = −2,197."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is −∛(−343)?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "−7",
+              "text": "The number is right, but its sign is wrong. ∛(−343) = −7, and the opposite of −7 is 7."
+            },
+            {
+              "option": "6",
+              "text": "6³ is 216. ∛(−343) = −7, and the opposite of −7 is 7."
+            },
+            {
+              "option": "5",
+              "text": "That is 2 too little. ∛(−343) = −7, and the opposite of −7 is 7."
+            }
+          ],
+          "right": "7. ∛(−343) = −7, and the opposite of −7 is 7."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is ∛(−343/512)?",
+          "answer": "−7/8",
+          "wrong": [
+            {
+              "option": "7/8",
+              "text": "The number is right, but its sign is wrong. (−7/8)³ = −343/512, because three negative factors give a negative product."
+            },
+            {
+              "option": "−49/64",
+              "text": "49/64 is a square, not a cube root. (−7/8)³ = −343/512, because three negative factors give a negative product."
+            },
+            {
+              "option": "−343/1,536",
+              "text": "A cube root is not a third of the number. (−7/8)³ = −343/512, because three negative factors give a negative product."
+            }
+          ],
+          "right": "−7/8. (−7/8)³ = −343/512, because three negative factors give a negative product."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is ∛(−0.027)?",
+          "answer": "−0.3",
+          "wrong": [
+            {
+              "option": "0.3",
+              "text": "The number is right, but its sign is wrong. 0.3³ = 0.027, and the cube root of a negative number is negative."
+            },
+            {
+              "option": "−3",
+              "text": "3³ is 27. 0.3³ = 0.027, and the cube root of a negative number is negative."
+            },
+            {
+              "option": "−0.4",
+              "text": "0.4³ is 0.064. 0.3³ = 0.027, and the cube root of a negative number is negative."
+            }
+          ],
+          "right": "−0.3. 0.3³ = 0.027, and the cube root of a negative number is negative."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is ∛(−27) − ∛8?",
+          "answer": "−5",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "The number is right, but its sign is wrong. −3 − 2 = −5."
+            },
+            {
+              "option": "1",
+              "text": "∛(−27) is −3, not 3. −3 − 2 = −5."
+            },
+            {
+              "option": "−1",
+              "text": "Subtract 2, do not add it. −3 − 2 = −5."
+            }
+          ],
+          "right": "−5. −3 − 2 = −5."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "∛x = −15. What is x?",
+          "answer": "−3,375",
+          "wrong": [
+            {
+              "option": "3,375",
+              "text": "The number is right, but its sign is wrong. x = (−15)³ = −3,375."
+            },
+            {
+              "option": "−3,376",
+              "text": "That is 1 too little. x = (−15)³ = −3,375."
+            },
+            {
+              "option": "225",
+              "text": "That is (−15)². The cube has three factors. x = (−15)³ = −3,375."
+            }
+          ],
+          "right": "−3,375. x = (−15)³ = −3,375."
+        }
+      ]
+    }
+  ]
+}

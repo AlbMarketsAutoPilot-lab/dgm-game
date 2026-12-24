@@ -1,0 +1,435 @@
+{
+  "id": "g8-7.4.2",
+  "number": "7.4.2",
+  "name": "Pythagorean theorem: find the perimeter",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "All sides, then add",
+      "text": "The perimeter is the sum of all sides, so you must know every side. If a side is slanted, look for a right triangle that has it as its hypotenuse. If a leg is missing, subtract the squares. In a rectangle, the diagonal and two sides make a right triangle. In a rhombus, use half of each diagonal. On the coordinate plane, count horizontal and vertical sides, and use the theorem for slanted ones. A height or a diagonal is not part of the perimeter."
+    },
+    {
+      "heading": "Example",
+      "text": "A right triangle has legs of 160 and 231. 25,600 and 53,361 make 78,961, so the hypotenuse is 281. The perimeter is **672**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the perimeter of this triangle?",
+          "answer": "96",
+          "wrong": [
+            {
+              "option": "112",
+              "text": "The third side is not the sum of the other two. The hypotenuse is missing, so add the squares of the legs: 24² + 32² = 576 + 1,024 = 1,600, and √1,600 = 40. 24 + 32 + 40 = 96."
+            },
+            {
+              "option": "384",
+              "text": "That is the area. The perimeter is the sum of the sides. The hypotenuse is missing, so add the squares of the legs: 24² + 32² = 576 + 1,024 = 1,600, and √1,600 = 40. 24 + 32 + 40 = 96."
+            },
+            {
+              "option": "106",
+              "text": "That is 10 too much. The hypotenuse is missing, so add the squares of the legs: 24² + 32² = 576 + 1,024 = 1,600, and √1,600 = 40. 24 + 32 + 40 = 96."
+            }
+          ],
+          "right": "96. The hypotenuse is missing, so add the squares of the legs: 24² + 32² = 576 + 1,024 = 1,600, and √1,600 = 40. 24 + 32 + 40 = 96.",
+          "pic": {
+            "kind": "angs",
+            "p": [
+              [
+                0,
+                -19.2
+              ],
+              [
+                -14.4,
+                0
+              ],
+              [
+                25.6,
+                0
+              ]
+            ],
+            "seg": [
+              [
+                0,
+                1,
+                "24"
+              ],
+              [
+                0,
+                2,
+                "32"
+              ],
+              [
+                1,
+                2,
+                ""
+              ]
+            ],
+            "rt": [
+              [
+                0,
+                1,
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the perimeter of triangle ABC, in units.",
+          "answer": "24",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "Look at the numbers on the axes: one space is 2 units. One space is 2 units. The legs are 6 and 8. 6² + 8² = 36 + 64 = 100, and √100 = 10. 6 + 8 + 10 = 24."
+            },
+            {
+              "option": "28",
+              "text": "The slanted side is shorter than the two legs together. One space is 2 units. The legs are 6 and 8. 6² + 8² = 36 + 64 = 100, and √100 = 10. 6 + 8 + 10 = 24."
+            },
+            {
+              "option": "25",
+              "text": "That is 1 too much. One space is 2 units. The legs are 6 and 8. 6² + 8² = 36 + 64 = 100, and √100 = 10. 6 + 8 + 10 = 24."
+            }
+          ],
+          "right": "24. One space is 2 units. The legs are 6 and 8. 6² + 8² = 36 + 64 = 100, and √100 = 10. 6 + 8 + 10 = 24.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "figs": [
+              {
+                "p": [
+                  [
+                    2,
+                    -1
+                  ],
+                  [
+                    -1,
+                    3
+                  ],
+                  [
+                    -1,
+                    -1
+                  ]
+                ],
+                "n": [
+                  "A",
+                  "B",
+                  "C"
+                ]
+              }
+            ],
+            "sc": 2
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The base of an isosceles triangle is 18, and the height on it is 12. Find the perimeter.",
+          "answer": "48",
+          "wrong": [
+            {
+              "option": "36",
+              "text": "That is the perimeter of one half. The height is not a side. The height cuts the base into two parts of 9. 9² + 12² = 81 + 144 = 225, and √225 = 15. 18 + 2 × 15 = 48."
+            },
+            {
+              "option": "108",
+              "text": "That is the area, not the perimeter. The height cuts the base into two parts of 9. 9² + 12² = 81 + 144 = 225, and √225 = 15. 18 + 2 × 15 = 48."
+            },
+            {
+              "option": "60",
+              "text": "The equal side is not the sum of the legs. The height cuts the base into two parts of 9. 9² + 12² = 81 + 144 = 225, and √225 = 15. 18 + 2 × 15 = 48."
+            }
+          ],
+          "right": "48. The height cuts the base into two parts of 9. 9² + 12² = 81 + 144 = 225, and √225 = 15. 18 + 2 × 15 = 48."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A rectangular garden is 20 meters long on one side, and its diagonal is 25 meters. How many meters of fence go all around it?",
+          "answer": "70",
+          "wrong": [
+            {
+              "option": "300",
+              "text": "That is the area, not the perimeter. 25² − 20² = 625 − 400 = 225, and √225 = 15. The sides are 20 and 15, so 2 × (20 + 15) = 70."
+            },
+            {
+              "option": "90",
+              "text": "The diagonal is not a side. Find the second side first. 25² − 20² = 625 − 400 = 225, and √225 = 15. The sides are 20 and 15, so 2 × (20 + 15) = 70."
+            },
+            {
+              "option": "80",
+              "text": "That is 10 too much. 25² − 20² = 625 − 400 = 225, and √225 = 15. The sides are 20 and 15, so 2 × (20 + 15) = 70."
+            }
+          ],
+          "right": "70. 25² − 20² = 625 − 400 = 225, and √225 = 15. The sides are 20 and 15, so 2 × (20 + 15) = 70."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The corners of a figure are A(−8, −5), B(5, −5), C(20, 3) and D(7, 3), in this order. How many units is its perimeter?",
+          "answer": "60",
+          "wrong": [
+            {
+              "option": "30",
+              "text": "That is only half of the perimeter. The slanted sides have the legs 15 and 8: 15² + 8² = 225 + 64 = 289, and √289 = 17. 2 × (13 + 17) = 60."
+            },
+            {
+              "option": "42",
+              "text": "The slanted sides are longer than the height. Use the theorem. The slanted sides have the legs 15 and 8: 15² + 8² = 225 + 64 = 289, and √289 = 17. 2 × (13 + 17) = 60."
+            },
+            {
+              "option": "43",
+              "text": "There are two slanted sides. The slanted sides have the legs 15 and 8: 15² + 8² = 225 + 64 = 289, and √289 = 17. 2 × (13 + 17) = 60."
+            }
+          ],
+          "right": "60. The slanted sides have the legs 15 and 8: 15² + 8² = 225 + 64 = 289, and √289 = 17. 2 × (13 + 17) = 60."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "For the edge of a flower bed, stones cost $6 for each meter. The bed is a right triangle, with a leg of 27 and a hypotenuse of 45 meters. What do the stones cost?",
+          "answer": "$648",
+          "wrong": [
+            {
+              "option": "$216",
+              "text": "That is the price of the third side only. A leg is missing, so subtract the squares: 45² − 27² = 2,025 − 729 = 1,296, and √1,296 = 36. The perimeter is 27 + 36 + 45 = 108, and 108 × $6 = $648."
+            },
+            {
+              "option": "$432",
+              "text": "One side has no price yet. Find the third side first. A leg is missing, so subtract the squares: 45² − 27² = 2,025 − 729 = 1,296, and √1,296 = 36. The perimeter is 27 + 36 + 45 = 108, and 108 × $6 = $648."
+            },
+            {
+              "option": "$647",
+              "text": "That is $1 too little. A leg is missing, so subtract the squares: 45² − 27² = 2,025 − 729 = 1,296, and √1,296 = 36. The perimeter is 27 + 36 + 45 = 108, and 108 × $6 = $648."
+            }
+          ],
+          "right": "$648. A leg is missing, so subtract the squares: 45² − 27² = 2,025 − 729 = 1,296, and √1,296 = 36. The perimeter is 27 + 36 + 45 = 108, and 108 × $6 = $648."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "All sides, then add",
+        "text": "The perimeter is the sum of all sides, so you must know every side. If a side is slanted, look for a right triangle that has it as its hypotenuse. If a leg is missing, subtract the squares. In a rectangle, the diagonal and two sides make a right triangle. In a rhombus, use half of each diagonal. On the coordinate plane, count horizontal and vertical sides, and use the theorem for slanted ones. A height or a diagonal is not part of the perimeter."
+      },
+      {
+        "heading": "Example",
+        "text": "A right triangle has legs of 160 and 231. 25,600 and 53,361 make 78,961, so the hypotenuse is 281. The perimeter is **672**."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "What is the perimeter of this triangle?",
+            "answer": "144",
+            "wrong": [
+              {
+                "option": "108",
+                "text": "One side is missing. Find it first, then add all three. A leg is missing, so subtract the squares: 60² − 48² = 3,600 − 2,304 = 1,296, and √1,296 = 36. 48 + 36 + 60 = 144."
+              },
+              {
+                "option": "120",
+                "text": "The third side is not the difference of the other two. A leg is missing, so subtract the squares: 60² − 48² = 3,600 − 2,304 = 1,296, and √1,296 = 36. 48 + 36 + 60 = 144."
+              },
+              {
+                "option": "36",
+                "text": "That is only the third side. Add all three. A leg is missing, so subtract the squares: 60² − 48² = 3,600 − 2,304 = 1,296, and √1,296 = 36. 48 + 36 + 60 = 144."
+              }
+            ],
+            "right": "144. A leg is missing, so subtract the squares: 60² − 48² = 3,600 − 2,304 = 1,296, and √1,296 = 36. 48 + 36 + 60 = 144.",
+            "pic": {
+              "kind": "angs",
+              "p": [
+                [
+                  0,
+                  -28.8
+                ],
+                [
+                  38.4,
+                  0
+                ],
+                [
+                  -21.6,
+                  0
+                ]
+              ],
+              "seg": [
+                [
+                  0,
+                  1,
+                  "48"
+                ],
+                [
+                  0,
+                  2,
+                  ""
+                ],
+                [
+                  1,
+                  2,
+                  "60"
+                ]
+              ],
+              "rt": [
+                [
+                  0,
+                  1,
+                  2
+                ]
+              ]
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Find the perimeter of triangle ABC, in units.",
+            "answer": "48",
+            "wrong": [
+              {
+                "option": "44",
+                "text": "The slanted side is longer than both legs. One space is 2 units. The legs are 16 and 12. 16² + 12² = 256 + 144 = 400, and √400 = 20. 16 + 12 + 20 = 48."
+              },
+              {
+                "option": "56",
+                "text": "The slanted side is shorter than the two legs together. One space is 2 units. The legs are 16 and 12. 16² + 12² = 256 + 144 = 400, and √400 = 20. 16 + 12 + 20 = 48."
+              },
+              {
+                "option": "96",
+                "text": "That is the area, not the perimeter. One space is 2 units. The legs are 16 and 12. 16² + 12² = 256 + 144 = 400, and √400 = 20. 16 + 12 + 20 = 48."
+              }
+            ],
+            "right": "48. One space is 2 units. The legs are 16 and 12. 16² + 12² = 256 + 144 = 400, and √400 = 20. 16 + 12 + 20 = 48.",
+            "pic": {
+              "kind": "quad4",
+              "x": 5,
+              "y": 3,
+              "pts": [],
+              "figs": [
+                {
+                  "p": [
+                    [
+                      -5,
+                      -3
+                    ],
+                    [
+                      3,
+                      3
+                    ],
+                    [
+                      -5,
+                      3
+                    ]
+                  ],
+                  "n": [
+                    "A",
+                    "B",
+                    "C"
+                  ]
+                }
+              ],
+              "sc": 2
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The base of an isosceles triangle is 42, and the height on it is 20. Find the perimeter.",
+            "answer": "100",
+            "wrong": [
+              {
+                "option": "71",
+                "text": "There are two equal sides. The height cuts the base into two parts of 21. 21² + 20² = 441 + 400 = 841, and √841 = 29. 42 + 2 × 29 = 100."
+              },
+              {
+                "option": "420",
+                "text": "That is the area, not the perimeter. The height cuts the base into two parts of 21. 21² + 20² = 441 + 400 = 841, and √841 = 29. 42 + 2 × 29 = 100."
+              },
+              {
+                "option": "124",
+                "text": "The equal side is not the sum of the legs. The height cuts the base into two parts of 21. 21² + 20² = 441 + 400 = 841, and √841 = 29. 42 + 2 × 29 = 100."
+              }
+            ],
+            "right": "100. The height cuts the base into two parts of 21. 21² + 20² = 441 + 400 = 841, and √841 = 29. 42 + 2 × 29 = 100."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The diagonal of a rectangular field is 58 feet, and one side is 42 feet. Find its perimeter in feet.",
+            "answer": "164",
+            "wrong": [
+              {
+                "option": "116",
+                "text": "The second side is not the difference of the diagonal and the side. 58² − 42² = 3,364 − 1,764 = 1,600, and √1,600 = 40. The sides are 42 and 40, so 2 × (42 + 40) = 164."
+              },
+              {
+                "option": "140",
+                "text": "That is the perimeter of one triangle. The fence does not follow the diagonal. 58² − 42² = 3,364 − 1,764 = 1,600, and √1,600 = 40. The sides are 42 and 40, so 2 × (42 + 40) = 164."
+              },
+              {
+                "option": "82",
+                "text": "That is only half of the way around. 58² − 42² = 3,364 − 1,764 = 1,600, and √1,600 = 40. The sides are 42 and 40, so 2 × (42 + 40) = 164."
+              }
+            ],
+            "right": "164. 58² − 42² = 3,364 − 1,764 = 1,600, and √1,600 = 40. The sides are 42 and 40, so 2 × (42 + 40) = 164."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "What is the perimeter of quadrilateral ABCD with the corners A(−8, −11), B(6, −11), C(22, 1) and D(8, 1)?",
+            "answer": "68",
+            "wrong": [
+              {
+                "option": "52",
+                "text": "The slanted sides are longer than the height. Use the theorem. The slanted sides have the legs 16 and 12: 16² + 12² = 256 + 144 = 400, and √400 = 20. 2 × (14 + 20) = 68."
+              },
+              {
+                "option": "168",
+                "text": "That is the area, not the perimeter. The slanted sides have the legs 16 and 12: 16² + 12² = 256 + 144 = 400, and √400 = 20. 2 × (14 + 20) = 68."
+              },
+              {
+                "option": "84",
+                "text": "The slanted sides are shorter than their two legs together. The slanted sides have the legs 16 and 12: 16² + 12² = 256 + 144 = 400, and √400 = 20. 2 × (14 + 20) = 68."
+              }
+            ],
+            "right": "68. The slanted sides have the legs 16 and 12: 16² + 12² = 256 + 144 = 400, and √400 = 20. 2 × (14 + 20) = 68."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A garden is a right triangle with legs of 48 and 14 feet. A fence costs $10 for each foot. What does the fence all around it cost?",
+            "answer": "$1,120",
+            "wrong": [
+              {
+                "option": "$620",
+                "text": "One side has no price yet. Find the third side first. The hypotenuse is missing, so add the squares of the legs: 48² + 14² = 2,304 + 196 = 2,500, and √2,500 = 50. The perimeter is 48 + 14 + 50 = 112, and 112 × $10 = $1,120."
+              },
+              {
+                "option": "$500",
+                "text": "That is the price of the third side only. The hypotenuse is missing, so add the squares of the legs: 48² + 14² = 2,304 + 196 = 2,500, and √2,500 = 50. The perimeter is 48 + 14 + 50 = 112, and 112 × $10 = $1,120."
+              },
+              {
+                "option": "$1,119",
+                "text": "That is $1 too little. The hypotenuse is missing, so add the squares of the legs: 48² + 14² = 2,304 + 196 = 2,500, and √2,500 = 50. The perimeter is 48 + 14 + 50 = 112, and 112 × $10 = $1,120."
+              }
+            ],
+            "right": "$1,120. The hypotenuse is missing, so add the squares of the legs: 48² + 14² = 2,304 + 196 = 2,500, and √2,500 = 50. The perimeter is 48 + 14 + 50 = 112, and 112 × $10 = $1,120."
+          }
+        ]
+      }
+    ]
+  }
+}

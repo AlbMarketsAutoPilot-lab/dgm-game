@@ -1,0 +1,281 @@
+{
+  "id": "g8-1.3.2",
+  "number": "1.3.2",
+  "name": "Irrational numbers on number lines",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Every root has its place",
+      "text": "Every irrational number has its own point on the number line. First find the two whole numbers it lies between: compare squares. If the line has tenths, compare the squares of the tenths. A negative number is as far from 0 as its opposite, but to the left. For an expression, first place the root, then move it: add, subtract or double. π is about 3.14. To read a point, square its value; that tells you which number is under the root."
+    },
+    {
+      "heading": "Example",
+      "text": "√150: 12² = 144 and 13² = 169, so it is between **12 and 13**, much nearer to 12. The point for −√150 is between −13 and −12."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which point shows √17?",
+          "answer": "Point A",
+          "wrong": [
+            {
+              "option": "Point C",
+              "text": "That point is between 8 and 9. 4² = 16 and 5² = 25, so √17 is between 4 and 5."
+            },
+            {
+              "option": "Point D",
+              "text": "That point is between 10 and 11. 4² = 16 and 5² = 25, so √17 is between 4 and 5."
+            },
+            {
+              "option": "Point B",
+              "text": "That point is between 7 and 8. 4² = 16 and 5² = 25, so √17 is between 4 and 5."
+            }
+          ],
+          "right": "Point A. 4² = 16 and 5² = 25, so √17 is between 4 and 5.",
+          "pic": {
+            "kind": "iline",
+            "lo": 3,
+            "hi": 11,
+            "st": 1,
+            "lab": 1,
+            "pts": [
+              [
+                4.123,
+                "A"
+              ],
+              [
+                7.55,
+                "B"
+              ],
+              [
+                8.367,
+                "C"
+              ],
+              [
+                10.954,
+                "D"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number can point P be?",
+          "answer": "√130",
+          "wrong": [
+            {
+              "option": "√84",
+              "text": "√84 is between 9 and 10. P is between 11 and 12, so its square is between 121 and 144."
+            },
+            {
+              "option": "√102",
+              "text": "√102 is between 10 and 11. P is between 11 and 12, so its square is between 121 and 144."
+            },
+            {
+              "option": "√166",
+              "text": "√166 is between 12 and 13. P is between 11 and 12, so its square is between 121 and 144."
+            }
+          ],
+          "right": "√130. P is between 11 and 12, so its square is between 121 and 144.",
+          "pic": {
+            "kind": "iline",
+            "lo": 6,
+            "hi": 14,
+            "st": 1,
+            "lab": 1,
+            "pts": [
+              [
+                11.402,
+                "P"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Where is √33? Choose the right point.",
+          "answer": "Point C",
+          "wrong": [
+            {
+              "option": "Point D",
+              "text": "That point is at about 5.95, and 5.95² is greater than 33. 5.7² = 32.49 and 5.8² = 33.64, so √33 is between these two."
+            },
+            {
+              "option": "Point B",
+              "text": "That point is at about 5.25, and 5.25² is less than 33. 5.7² = 32.49 and 5.8² = 33.64, so √33 is between these two."
+            },
+            {
+              "option": "Point A",
+              "text": "That point is at about 4.15, and 4.15² is less than 33. 5.7² = 32.49 and 5.8² = 33.64, so √33 is between these two."
+            }
+          ],
+          "right": "Point C. 5.7² = 32.49 and 5.8² = 33.64, so √33 is between these two.",
+          "pic": {
+            "kind": "iline",
+            "lo": 40,
+            "hi": 60,
+            "st": 1,
+            "lab": 5,
+            "den": 10,
+            "pts": [
+              [
+                41.5,
+                "A"
+              ],
+              [
+                52.5,
+                "B"
+              ],
+              [
+                57.446,
+                "C"
+              ],
+              [
+                59.5,
+                "D"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "One of the four points is −√26. Which one?",
+          "answer": "Point C",
+          "wrong": [
+            {
+              "option": "Point D",
+              "text": "That point is between −2 and −1. √26 is between 5 and 6, so −√26 is between −6 and −5."
+            },
+            {
+              "option": "Point A",
+              "text": "That point is between −7 and −6. √26 is between 5 and 6, so −√26 is between −6 and −5."
+            },
+            {
+              "option": "Point B",
+              "text": "That point is between −7 and −6. √26 is between 5 and 6, so −√26 is between −6 and −5."
+            }
+          ],
+          "right": "Point C. √26 is between 5 and 6, so −√26 is between −6 and −5.",
+          "pic": {
+            "kind": "iline",
+            "lo": -8,
+            "hi": -1,
+            "st": 1,
+            "lab": 1,
+            "pts": [
+              [
+                -6.901,
+                "A"
+              ],
+              [
+                -6.245,
+                "B"
+              ],
+              [
+                -5.099,
+                "C"
+              ],
+              [
+                -1.414,
+                "D"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Where is √60 − 5? Choose the right point.",
+          "answer": "Point A",
+          "wrong": [
+            {
+              "option": "Point C",
+              "text": "That point is between 7 and 8. √60 is between 7 and 8. Subtract 5: it is between 2 and 3."
+            },
+            {
+              "option": "Point B",
+              "text": "That point is between 5 and 6. √60 is between 7 and 8. Subtract 5: it is between 2 and 3."
+            },
+            {
+              "option": "Point D",
+              "text": "That point is between 9 and 10. √60 is between 7 and 8. Subtract 5: it is between 2 and 3."
+            }
+          ],
+          "right": "Point A. √60 is between 7 and 8. Subtract 5: it is between 2 and 3.",
+          "pic": {
+            "kind": "iline",
+            "lo": 0,
+            "hi": 10,
+            "st": 1,
+            "lab": 1,
+            "pts": [
+              [
+                2.746,
+                "A"
+              ],
+              [
+                5.916,
+                "B"
+              ],
+              [
+                7.746,
+                "C"
+              ],
+              [
+                9.1,
+                "D"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which root lies between the points P and Q?",
+          "answer": "√72",
+          "wrong": [
+            {
+              "option": "√63",
+              "text": "P is at 8.1, and 8.1² = 65.61 is greater than 63. P is at 8.1 and Q at 8.5. The number under the root is between 65.61 and 72.25."
+            },
+            {
+              "option": "√60",
+              "text": "P is at 8.1, and 8.1² = 65.61 is greater than 60. P is at 8.1 and Q at 8.5. The number under the root is between 65.61 and 72.25."
+            },
+            {
+              "option": "√65",
+              "text": "P is at 8.1, and 8.1² = 65.61 is greater than 65. P is at 8.1 and Q at 8.5. The number under the root is between 65.61 and 72.25."
+            }
+          ],
+          "right": "√72. P is at 8.1 and Q at 8.5. The number under the root is between 65.61 and 72.25.",
+          "pic": {
+            "kind": "iline",
+            "lo": 70,
+            "hi": 90,
+            "st": 1,
+            "lab": 5,
+            "den": 10,
+            "pts": [
+              [
+                81,
+                "P"
+              ],
+              [
+                85,
+                "Q"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

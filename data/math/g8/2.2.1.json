@@ -1,0 +1,176 @@
+{
+  "id": "g8-2.2.1",
+  "number": "2.2.1",
+  "name": "Solve equations with variables on both sides",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Bring the letters to one side",
+      "text": "When x stands on both sides, first make it disappear on one side: add or subtract the same term with x on both sides. It is easiest to take away the smaller number of x. Then undo the addition or subtraction, and at the end the multiplication. Whatever you do on one side, do it on the other side, too. A term with a minus in front goes away when you add it."
+    },
+    {
+      "heading": "Example",
+      "text": "350x + 200 = 250x + 60,500: subtract 250x on both sides, and 100x + 200 = 60,500. So 100x = 60,300 and x = **603**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number is m in 5m + 9 = 7m − 1?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "−5",
+              "text": "The number is right, but its sign is wrong. Subtract 5m: 9 = 2m − 1. Add 1: 10 = 2m. Divide by 2: m = 5."
+            },
+            {
+              "option": "3",
+              "text": "Check it: for m = 3, the left side is 24, and the right side is 20. Subtract 5m: 9 = 2m − 1. Add 1: 10 = 2m. Divide by 2: m = 5."
+            },
+            {
+              "option": "−4",
+              "text": "There is + 9 on the left, so subtract 9 on both sides. Subtract 5m: 9 = 2m − 1. Add 1: 10 = 2m. Divide by 2: m = 5."
+            }
+          ],
+          "right": "5. Subtract 5m: 9 = 2m − 1. Add 1: 10 = 2m. Divide by 2: m = 5."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The rows are equal. Which number is x?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "Then the two rows do not have the same value. 3x + 3 = x + 7. Subtract x: 2x + 3 = 7. Subtract 3: 2x = 4. Divide by 2: x = 2."
+            },
+            {
+              "option": "3",
+              "text": "Then the two rows do not have the same value. 3x + 3 = x + 7. Subtract x: 2x + 3 = 7. Subtract 3: 2x = 4. Divide by 2: x = 2."
+            },
+            {
+              "option": "7",
+              "text": "Look at the ones and the x tiles in both rows. 3x + 3 = x + 7. Subtract x: 2x + 3 = 7. Subtract 3: 2x = 4. Divide by 2: x = 2."
+            }
+          ],
+          "right": "2. 3x + 3 = x + 7. Subtract x: 2x + 3 = 7. Subtract 3: 2x = 4. Divide by 2: x = 2.",
+          "pic": {
+            "kind": "xbar",
+            "rows": [
+              [
+                "x",
+                "x",
+                "x",
+                "1",
+                "1",
+                "1"
+              ],
+              [
+                "x",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1"
+              ]
+            ],
+            "names": [
+              "Left",
+              "Right"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the solution of −5m − 40 = −32 − 9m.",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "−2",
+              "text": "The number is right, but its sign is wrong. Add 9m: 4m − 40 = −32. Add 40: 4m = 8. Divide by 4: m = 2."
+            },
+            {
+              "option": "−18",
+              "text": "There is −40 on the left, so add 40 on both sides. Add 9m: 4m − 40 = −32. Add 40: 4m = 8. Divide by 4: m = 2."
+            },
+            {
+              "option": "4",
+              "text": "4m is a product: divide by 4, do not subtract it. Add 9m: 4m − 40 = −32. Add 40: 4m = 8. Divide by 4: m = 2."
+            }
+          ],
+          "right": "2. Add 9m: 4m − 40 = −32. Add 40: 4m = 8. Divide by 4: m = 2."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which equation is left if you add 13x on both sides of 11x − 16 = −13x − 112?",
+          "answer": "24x − 16 = −112",
+          "wrong": [
+            {
+              "option": "11x − 16 = −112",
+              "text": "Do the same on the left side, too. 11x + 13x = 24x on the left, and on the right only −112 is left."
+            },
+            {
+              "option": "24x − 16 = −99",
+              "text": "The 112 has no x, so it does not change. 11x + 13x = 24x on the left, and on the right only −112 is left."
+            },
+            {
+              "option": "24x − 3 = −112",
+              "text": "The 16 has no x, so it does not change. 11x + 13x = 24x on the left, and on the right only −112 is left."
+            }
+          ],
+          "right": "24x − 16 = −112. 11x + 13x = 24x on the left, and on the right only −112 is left."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Solve 8n − 8 − 3n = 7n + 2n − 36. What is n?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "−7",
+              "text": "The number is right, but its sign is wrong. Combine like terms: 5n − 8 = 9n − 36. Subtract 5n: −8 = 4n − 36. Add 36: 28 = 4n. Divide by 4: n = 7."
+            },
+            {
+              "option": "11",
+              "text": "There is −8 on the left, so add 8 on both sides. Combine like terms: 5n − 8 = 9n − 36. Subtract 5n: −8 = 4n − 36. Add 36: 28 = 4n. Divide by 4: n = 7."
+            },
+            {
+              "option": "28",
+              "text": "That is 4n. Divide by 4, too. Combine like terms: 5n − 8 = 9n − 36. Subtract 5n: −8 = 4n − 36. Add 36: 28 = 4n. Divide by 4: n = 7."
+            }
+          ],
+          "right": "7. Combine like terms: 5n − 8 = 9n − 36. Subtract 5n: −8 = 4n − 36. Add 36: 28 = 4n. Divide by 4: n = 7."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "For one number x, 7x − 13 and −4x − 57 have the same value. What is this value?",
+          "answer": "−41",
+          "wrong": [
+            {
+              "option": "41",
+              "text": "The number is right, but its sign is wrong. 7x − 13 = −4x − 57 gives x = −4, and both expressions are −41 for this x."
+            },
+            {
+              "option": "−4",
+              "text": "That is x. Put it into one of the expressions. 7x − 13 = −4x − 57 gives x = −4, and both expressions are −41 for this x."
+            },
+            {
+              "option": "73",
+              "text": "Here x = −4 is right, but watch the sign of the 57. 7x − 13 = −4x − 57 gives x = −4, and both expressions are −41 for this x."
+            }
+          ],
+          "right": "−41. 7x − 13 = −4x − 57 gives x = −4, and both expressions are −41 for this x."
+        }
+      ]
+    }
+  ]
+}

@@ -1829,7 +1829,8 @@
   23 Dec 2026): 13 starts with Grade 8 and goes up like every age; 14 and older (before: from Grade 6) have Grade 8 and
   Algebra 1 both open from the start (`adult`), and games offer them the next 2 chapters of each (`offerFor`), with the
   grade on each chapter card; the Records page shows "Grade 8 and Algebra 1" under their nickname (`gradeLine`). Until these
-  grades have chapters, 13 and older get the sample lesson, and every chapter up to Grade 7 is open to them on the Quizzes page.
+  grades have chapters, 13 and older get the sample lesson, and every chapter up to Grade 7 is open to them on the Quizzes page
+  (Grade 8 has chapters now, see below).
 - **Grade 7 Topic 2 "Analyze and Use Proportional Relationships" (M9, 23 Dec 2026), 19 chapters, 2.1.1 to 2.6.1**
   `src/math/g7/t02.ts`, 114 question makers (Common Core 7.RP.A.1 to A.3): unit rates and unit prices, also with fractions, rates to
   compare, equivalent ratios, proportions to test and to solve, the constant of proportionality from equations, tables and graphs,
@@ -1899,12 +1900,100 @@
   equations again. **Metric and US:** the 12 chapters with a unit have both. **Pictures:** `circ`, `parts`, `rays` and `slice` in the new
   `src/render/art-round.ts`; seen at 390x844, 360x640 and 844x390. Repaired on the way: right angles that were not marked, letters
   and lengths inside a circle too close together, rounded sums written as exact.
+- **Grade 8 set up, and Grade 8 Topic 1 "Real Numbers" (M9, 23 Dec 2026), 30 chapters, 1.1.1 to 1.10.4** (owner's list, 10
+  lessons; the "Also consider" items are chapters; Lesson 1-8 had no chapters in the list, so 1.8.1 "Use Powers of 10 to Estimate
+  Quantities" is created; the 5 "Checkpoint opportunity" lines are no chapters). Set-up as for Grade 7: `src/math/g8.ts` (`G8`),
+  `src/math/g8/shared.ts`, `g8` in `CODE` of `src/math/course.ts`, Grade 8 in `data/math/course.json`, make-gk,
+  `tools/math/dev/all.ts`, the probe's number limit, `test/math-place.test.ts`, the count line in `test/math-quiz.test.ts`, and
+  `test/math-g8.test.ts` (`G8_TOPIC`, `G8_RUNS`, `RULES_LOG`; no repeats of Grades 7 and 6) with `checkT1` in `test/g8/check01.ts`.
+  **New in Grade 8's shared file:** powers (`ex`, `pw`), roots (`rt`, `cb`), decimals with a bar (`rep`, `dx`), the value of any such text
+  (`N`, letters too), `vp` (a question answered by a text; options with the value of the answer or of each other are left out),
+  exact numbers in scientific notation (`SN`: `sci`, `std`, `at`, `sAdd sSub sMul sDiv`, `scq`), and a `nu` that puts the right whole number
+  in each of the 4 places equally often. `src/math/g8/t01.ts`, 180 question makers (Common Core 8.NS.A.1, A.2, 8.EE.A.1 to A.4): repeating
+  decimals as fractions, irrational numbers, square roots to estimate, place and compare, square and cube roots, x² = p and x³ = p,
+  the laws of exponents, estimates with powers of 10, scientific notation, calculator displays, + − × ÷ in scientific notation.
+  **Metric and US:** 1.10.4 only. **The quiz screen** (`src/ui/quiz.ts`, `quiz.css`, for every grade) draws √45, √(9/16) and ∛(−27) with a
+  bar over the number (the parentheses are not seen), and one bar over digits with U+0305; both stay on one line with the sign
+  before and the period after them. Pictures: a new kind `calc`, a calculator with the display "4.7E8" (`src/render/art-calc.ts`);
+  `iline` with points between the marks; `afig` for the square; seen at 390x844, 360x640 and 844x390. Who is offered Grade 8
+  (`test/math-play.test.ts`): players of 13, and players of 14 and older until Algebra 1 has chapters, from 1.1.1.
+- **Grade 8 Topic 2 "Analyze and Solve Linear Equations" (M9, 23 Dec 2026), 31 chapters, 2.1.1 to 2.9.6** (owner's list, 9 lessons;
+  no chapter created; the list ends at 2.6.4 and 2.9.6 as confirmed by the owner). `src/math/g8/t02.ts`, 186 question makers (Common Core
+  8.EE.B.5 and B.6, 8.EE.C.7, 8.F.B.4): like terms, the letter on both sides, parentheses, fractions, complete solutions with a gap
+  or a mistake, no solution or infinitely many; proportional relationships in different ways, unit rates, slope from graphs, tables and two
+  points (also 0 and undefined), a missing coordinate, y = mx, the y-intercept, y = mx + b. **Two engines:** an equation is a list of
+  parts on each side, solved line by line, and its wrong options are solutions with a real mistake; a line is a slope and a
+  y-intercept, with its points, graph and text. **Metric and US:** 2.2.3, 2.5.1, 2.5.2, 2.7.4, 2.8.1, 2.9.1. **Tests:** `checkT2` in
+  `test/g8/check02.ts` solves every equation by trying numbers, reads lines from their points, and checks that each equation in a
+  correction has the same solution. **Pictures:** no new kind; `quad4` draws whole lines (`lns`), also as answers. **The quiz screen**
+  (every grade): the lines of a question after its first one ("Line 1: …", "A: …") each stand on their own, with narrower answer buttons,
+  and equations of more than 12 letters are one below the other also when no-break spaces hold them together. Seen at 390x844,
+  360x640 and 844x390.
 - **Grade 7 end-of-grade checks (owner, 23 Dec 2026: Topic 8 was the last one):** Grade 7 is complete (Topics 1-8, 154 chapters).
   Unit tests on every chapter of every grade passed, rules log empty. They ran in 37 parts, 4 at a time, in 49 minutes:
   `MATH_ALL=1` for Kindergarten to Grade 4, Grades 5, 6 and 7 by Topic; Grade 7 Topic 8 by its own long check and the other files by
   the full suite just before. Browser checks: 35 of 35 passed, with no change. Merged to main at the owner's request.
-- **Next:** Grade 8 Topic 1, in a new session (high effort), from its card `docs/prompts/MathMode_M9_G8.md`, which ends with the
-  prompts to paste.
+- **Grade 8 Topic 3 "Use Functions to Model Relationships" (M9, 23 Dec 2026), 20 chapters, 3.1.1 to 3.6.1** (owner's list, 6 lessons;
+  one chapter created: 3.5.1 "Identify intervals of increase and decrease", because the list has none for Lesson 3-5; the "Also consider"
+  items of Lesson 3-2 are chapters, the "Checkpoint opportunity" lines are not). `src/math/g8/t03.ts`, 120 question makers (Common Core
+  8.F.A.1-3, 8.F.B.4-5): functions from pairs, arrow diagrams, tables, rules and graphs; tables and graphs of a rule; reading curves;
+  solutions of linear and nonlinear equations with x and y; two functions compared; linear or not; rates in a story's graph; y = mx + b from
+  points, tables, stories, graphs, a slope and a point; what a point means; the graph of a story. The word "function" is used, not f(x).
+  **Metric and US:** 3.3.4, 3.4.3, 3.4.6. **Tests:** `checkT3` in `test/g8/check03.ts` reads the answer from the drawn arrows, curves, lines
+  and tables, and knows each story in its own words. **Pictures** (`src/render/art-func.ts`): `arrows` and `sketch` are new, and `quad4`
+  draws curves (`crv`). Seen at 390x844, 360x640 and 844x390.
+- **Grade 8 Topic 4 "Investigate Bivariate Data" (M9, 24 Dec 2026), 10 chapters, 4.1.1 to 4.5.1** (owner's list, 5 lessons; one
+  chapter created: 4.5.1 "Interpret two-way relative frequency tables", because the list has none for Lesson 4-5; the "Checkpoint
+  opportunity" lines are no chapters). `src/math/g8/t04.ts`, 60 question makers (Common Core 8.SP.A.1-4): dots from tables, scales and
+  mistakes in a plot; positive, negative and no association, clusters, gaps, counting dots; outliers, also in pairs and beside a line;
+  linear or not, strong or weak, and why two things that go together need not cause each other; the best of four lines, and what is
+  wrong with a line; slope and start in a story; predictions, also past the plot and backwards; equations of drawn lines, of two
+  points and of stories; two-way tables with missing numbers; percents of all, of a row and of a column, and association in a table.
+  **Metric and US:** 4.3.1, 4.3.2. **Tests:** `checkT4` in `test/g8/check04.ts` measures the kind of an association, the outliers and
+  the fit of a line from the drawn dots, and reads tables cell by cell. **Pictures** (`src/render/art-biv.ts`): `scat` and `tway` are
+  new. Seen at 390x844, 360x640 and 844x390.
+- **Grade 8 Topic 5 "Analyze and Solve Systems of Linear Equations" (M9, 24 Dec 2026), 11 chapters, 5.1.1 to 5.4.4** (owner's list,
+  4 lessons; no chapter created; the "Checkpoint opportunity" lines are no chapters). `src/math/g8/t05.ts`, 66 question makers (Common
+  Core 8.EE.C.8a-c): one, no or infinitely many solutions from slopes and y-intercepts, also with a missing number; testing a point in
+  both equations; reading, drawing and matching graphs, exact solutions between grid lines, the solution in a story and what it means;
+  the number of solutions in a graph, also outside the picture; substitution and elimination, with the first step, the next step and
+  the mistake to find; stories with two unknowns; choosing the best method, or the graph, for a system.
+  **Metric and US:** 5.2.2, 5.3.2, 5.4.2, 5.4.4. **Tests:** `checkT5` in `test/g8/check05.ts` solves every system itself, reads lines
+  from the drawn graphs, and knows each story in its own words. **Pictures:** no new kind (`quad4`, `plane` with two lines, `rtab`).
+  Seen at 390x844, 360x640 and 844x390.
+- **Grade 8 Topic 6 "Congruence and Similarity" (M9, 24 Dec 2026), 28 chapters, 6.1.1 to 6.10.2** (owner's list, 10 lessons; no
+  chapter created; the "Checkpoint opportunity" lines are no chapters; "Also consider" items follow their Lesson's own).
+  `src/math/g8/t06.ts`, one set of question makers for all four kinds of moves (Common Core 8.G.A.1-5): translations, reflections, rotations about the origin and
+  dilations, by a graph, by coordinates and by a rule, also back from the image, with a missing number or a mistake to find; two moves
+  in a row, in the right order; congruent and similar figures explained by moves; scale factors; angle pairs at parallel lines, with
+  measures and with x; the angles of a triangle and its exterior angles; the angle-angle criterion, sides and angles of similar triangles.
+  **Metric and US:** 6.6.3, 6.6.5, 6.7.2, 6.10.2. **Tests:** `checkT6` in `test/g8/check06.ts` reads every move in words or as a rule,
+  moves the drawn corners itself, and measures angles and sides in the drawings. **Pictures:** `angs` (`src/render/art-angle.ts`) is
+  new; `quad4` has figures with their images (`figs`) and a mirror line (`mir`). Seen at 390x844, 360x640 and 844x390.
+- **Grade 8 Topic 7 "Understand and Apply the Pythagorean Theorem" (M9, 24 Dec 2026), 7 chapters, 7.1.1 to 7.4.2** (owner's list, 4
+  lessons; no chapter created; the "Checkpoint opportunity" lines are no chapters). `src/math/g8/t07.ts`, 42 question makers (Common Core
+  8.G.B.6-8): the squares on the sides and the proof with four equal triangles in a square; the hypotenuse, a leg, or both cases for a third
+  side; exact roots and tenths; the first wrong line of a solution; two triangles in a row or side by side; the converse as a test, also with
+  roots and for a corner that is too wide or too narrow; stories in the plane and in a box, and a ladder that slides; distances on the plane,
+  on a map and with a missing coordinate; perimeters with a side that must be found first.
+  **Metric and US:** 7.2.1, 7.3.1, 7.4.1, 7.4.2. **Tests:** `checkT7` in `test/g8/check07.ts` measures every drawn triangle by its own
+  scale and knows each story in its own words. **Pictures:** no new kind; `afig` has `tall` (figures as high as wide). Seen at 390x844,
+  360x640 and 844x390.
+- **Grade 8 Topic 8 "Solve Problems Involving Surface Area and Volume" (M9, 24 Dec 2026), 6 chapters, 8.1.1 to 8.4.1** (owner's list, 4
+  lessons; no chapter created; the "Checkpoint opportunity" line is no chapter). `src/math/g8/t08.ts`, 36 question makers (Common Core
+  8.G.C.9; surface areas from the owner's list): the net of a cylinder; surface and volume of cylinders, cones and spheres, exact with π or
+  with 3.14; labels, open buckets, paper hats, half spheres; the slanted side or the height of a cone by the Pythagorean theorem; a radius,
+  height or slanted side from an area or a volume; pipes, silos, a cone on a cylinder, an ice cream cone, balls in a tube; water poured
+  or rising, balls that are melted, and what a longer radius does.
+  **Metric and US:** all 6 chapters. **Tests:** `checkT8` in `test/g8/check08.ts` counts every area and volume as a number times π, checks
+  the unit (cm, cm², cm³) of every option and the scale of every picture. **Pictures:** one new kind, `rsol` (`src/render/art-solid.ts`).
+  Seen at 390x844, 360x640 and 844x390.
+- **Grade 8 end-of-grade checks (owner, 24 Dec 2026: Topic 8 was the last one):** Grade 8 is complete (Topics 1-8, 143 chapters).
+  Unit tests on every chapter of every grade passed, rules log empty, 4 parts at a time. With `MATH_ALL=1` in one run, Grades 2, 3 and 4
+  passed the 20-minute limit of their test on a slow machine (a timeout, no wrong answer); Topic by Topic (`G2_TOPIC`, `G3_TOPIC`, `G4_TOPIC`,
+  50 parts) all passed: run them that way from the start. Browser checks: 35 of 35 passed, with no change. Merged to main at the
+  owner's request.
+- **Next:** the owner's next grade or task.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

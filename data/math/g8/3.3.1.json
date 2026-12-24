@@ -1,0 +1,285 @@
+{
+  "id": "g8-3.3.1",
+  "number": "3.3.1",
+  "name": "Compare linear functions: tables, graphs, and equations",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Slope and start, side by side",
+      "text": "Two linear functions can be shown in different ways: a table, a graph, an equation, words. To compare them, find the slope and the y-intercept of each one. In an equation y = mx + b, read both. In a table or from two points, divide the change of y by the change of x. In a graph, use two clear points. In a story, the slope is the change for 1 more, and the start is the y-intercept. Then compare the same thing in both."
+    },
+    {
+      "heading": "Example",
+      "text": "A: y = 120x + 50. B goes through (0, 90) and (10, 1,090), so its slope is 100. A grows faster, by **20** for each 1 of x, but B starts higher."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A is the table, and B is y = 7x − 18. Which grows faster?",
+          "answer": "B, slope 7",
+          "wrong": [
+            {
+              "option": "A, slope 7",
+              "text": "7 is the slope of B. A: From x = 0 to x = 2, x grows by 2 and y changes by 10. The slope is 10 ÷ 2 = 5. B: the number before x is 7."
+            },
+            {
+              "option": "A, slope 5",
+              "text": "5 is less than 7. A: From x = 0 to x = 2, x grows by 2 and y changes by 10. The slope is 10 ÷ 2 = 5. B: the number before x is 7."
+            },
+            {
+              "option": "B, slope 5",
+              "text": "5 is the slope of A. A: From x = 0 to x = 2, x grows by 2 and y changes by 10. The slope is 10 ÷ 2 = 5. B: the number before x is 7."
+            }
+          ],
+          "right": "B, slope 7. A: From x = 0 to x = 2, x grows by 2 and y changes by 10. The slope is 10 ÷ 2 = 5. B: the number before x is 7.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                "0",
+                "2",
+                "5",
+                "9"
+              ],
+              [
+                "2",
+                "12",
+                "27",
+                "47"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A: the graph. B: y = −15/2 x − 2. Which y-intercept is greater?",
+          "answer": "A, at y = 1",
+          "wrong": [
+            {
+              "option": "A, at y = −2",
+              "text": "−2 is the y-intercept of B. A crosses the y-axis at 1, and B at −2."
+            },
+            {
+              "option": "B, at y = −2",
+              "text": "−2 is less than 1. A crosses the y-axis at 1, and B at −2."
+            },
+            {
+              "option": "B, at y = 1",
+              "text": "1 is the y-intercept of A. A crosses the y-axis at 1, and B at −2."
+            }
+          ],
+          "right": "A, at y = 1. A crosses the y-axis at 1, and B at −2.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "lns": [
+              {
+                "p": [
+                  [
+                    -2,
+                    -3
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Bike shop A is the graph, B takes $40 plus $18 an hour. Which is cheaper for 10 hours?",
+          "answer": "Shop B, by $180",
+          "wrong": [
+            {
+              "option": "Shop B, by $22",
+              "text": "That is the difference for one hour, without the start. A: 0 + 40 × 10 = 400. B: 40 + 18 × 10 = 220."
+            },
+            {
+              "option": "Shop A, by $22",
+              "text": "That is the difference for one hour, without the start. A: 0 + 40 × 10 = 400. B: 40 + 18 × 10 = 220."
+            },
+            {
+              "option": "Shop B, by $220",
+              "text": "The $40 of shop B are missing. A: 0 + 40 × 10 = 400. B: 40 + 18 × 10 = 220."
+            }
+          ],
+          "right": "Shop B, by $180. A: 0 + 40 × 10 = 400. B: 40 + 18 × 10 = 220.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sy": 20,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    40
+                  ],
+                  [
+                    2,
+                    80
+                  ],
+                  [
+                    3,
+                    120
+                  ]
+                ]
+              }
+            ],
+            "xl": "hours",
+            "yl": "dollars"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Line B: (4, −4) and (6, 10). Line A: the table. Which slope is greater?",
+          "answer": "B, slope 7",
+          "wrong": [
+            {
+              "option": "The slopes are equal",
+              "text": "A has the slope 3, and B has the slope 7. A: From x = 0 to x = 1, x grows by 1 and y changes by 3. So the slope is 3. B: The rise is 14 and the run is 2, so the slope is 14/2 = 7."
+            },
+            {
+              "option": "A, slope 3",
+              "text": "3 is less than 7. A: From x = 0 to x = 1, x grows by 1 and y changes by 3. So the slope is 3. B: The rise is 14 and the run is 2, so the slope is 14/2 = 7."
+            },
+            {
+              "option": "A, slope 7",
+              "text": "7 is the slope of B. A: From x = 0 to x = 1, x grows by 1 and y changes by 3. So the slope is 3. B: The rise is 14 and the run is 2, so the slope is 14/2 = 7."
+            }
+          ],
+          "right": "B, slope 7. A: From x = 0 to x = 1, x grows by 1 and y changes by 3. So the slope is 3. B: The rise is 14 and the run is 2, so the slope is 14/2 = 7.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                "0",
+                "1",
+                "4",
+                "5"
+              ],
+              [
+                "−5",
+                "−2",
+                "7",
+                "10"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The table is A, and B is y = −4x − 3. Which x gives equal y?",
+          "answer": "−9",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "The number is right, but its sign is wrong. A is y = −7x − 30. −7x − 30 = −4x − 3 for x = −9: both are 33."
+            },
+            {
+              "option": "−10",
+              "text": "For x = −10, A is 40 and B is 37. A is y = −7x − 30. −7x − 30 = −4x − 3 for x = −9: both are 33."
+            },
+            {
+              "option": "−11",
+              "text": "That is 2 too little. A is y = −7x − 30. −7x − 30 = −4x − 3 for x = −9: both are 33."
+            }
+          ],
+          "right": "−9. A is y = −7x − 30. −7x − 30 = −4x − 3 for x = −9: both are 33.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                "−1",
+                "5",
+                "6"
+              ],
+              [
+                "−23",
+                "−65",
+                "−72"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Order A, B and C by their slopes, the greatest first. A is the table.\nB: y = −3x + 15\nC: through (−2, 1), (0, −9)",
+          "answer": "A, B, C",
+          "wrong": [
+            {
+              "option": "C, B, A",
+              "text": "That order starts with the least slope. The slopes are: A 7/4, B −3, C −5."
+            },
+            {
+              "option": "B, A, C",
+              "text": "Find all three slopes, with their signs, and compare again. The slopes are: A 7/4, B −3, C −5."
+            },
+            {
+              "option": "B, C, A",
+              "text": "Find all three slopes, with their signs, and compare again. The slopes are: A 7/4, B −3, C −5."
+            }
+          ],
+          "right": "A, B, C. The slopes are: A 7/4, B −3, C −5.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                "4",
+                "12",
+                "20",
+                "24"
+              ],
+              [
+                "20",
+                "34",
+                "48",
+                "55"
+              ]
+            ],
+            "xy": true
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "id": "g8-1.9.2",
+  "number": "1.9.2",
+  "name": "Scientific notation on calculators",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "E means times 10 to the power",
+      "text": "A display is too short for very large or small numbers. So a calculator changes to scientific notation. It leaves out the 10 and writes E in front of the exponent. The number after E is the exponent of 10, not of the number before it. A minus sign after E means a number less than 1. To write the number in standard form, move the point as many places as the exponent says. If you multiply or divide by a power of 10, only the exponent changes."
+    },
+    {
+      "heading": "Example",
+      "text": "7.35E14 means 7.35 × 10¹⁴, or 735,000,000,000,000. And 7.35E−11 means **7.35 × 10⁻¹¹**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number does the calculator show?",
+          "answer": "9.9 × 10¹²",
+          "wrong": [
+            {
+              "option": "9.9¹²",
+              "text": "E12 means times 10¹², not the exponent of 9.9. E stands for \"times 10 to the power of\"."
+            },
+            {
+              "option": "9.9 × 10¹¹",
+              "text": "The number after E is the exponent: 12. E stands for \"times 10 to the power of\"."
+            },
+            {
+              "option": "9.9 × 12",
+              "text": "E12 means times 10¹², not times 12. E stands for \"times 10 to the power of\"."
+            }
+          ],
+          "right": "9.9 × 10¹². E stands for \"times 10 to the power of\".",
+          "pic": {
+            "kind": "calc",
+            "t": "9.9E12"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number does the calculator show?",
+          "answer": "0.0000039",
+          "wrong": [
+            {
+              "option": "3,900,000",
+              "text": "The minus sign belongs to the exponent, so the number is less than 1. The display means 3.9 × 10⁻⁶, so the point moves 6 places to the left."
+            },
+            {
+              "option": "0.00000039",
+              "text": "The exponent is −6: the point moves 6 places. The display means 3.9 × 10⁻⁶, so the point moves 6 places to the left."
+            },
+            {
+              "option": "0.000039",
+              "text": "The exponent is −6: the point moves 6 places. The display means 3.9 × 10⁻⁶, so the point moves 6 places to the left."
+            }
+          ],
+          "right": "0.0000039. The display means 3.9 × 10⁻⁶, so the point moves 6 places to the left.",
+          "pic": {
+            "kind": "calc",
+            "t": "3.9E−6"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How does a calculator show 980,000,000 in scientific notation?",
+          "answer": "9.8E8",
+          "wrong": [
+            {
+              "option": "9.8E−8",
+              "text": "The number is greater than 1, so the exponent is positive. 980,000,000 = 9.8 × 10⁸, and E stands for \"times 10 to the power of\"."
+            },
+            {
+              "option": "9.8E7",
+              "text": "The point moves 8 places. 980,000,000 = 9.8 × 10⁸, and E stands for \"times 10 to the power of\"."
+            },
+            {
+              "option": "9.8E9",
+              "text": "The point moves 8 places. 980,000,000 = 9.8 × 10⁸, and E stands for \"times 10 to the power of\"."
+            }
+          ],
+          "right": "9.8E8. 980,000,000 = 9.8 × 10⁸, and E stands for \"times 10 to the power of\"."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number does the calculator show?",
+          "answer": "290,000,000",
+          "wrong": [
+            {
+              "option": "0.000000029",
+              "text": "The exponent has no minus sign, so the number is greater than 1. The display means 2.9 × 10⁸, so the point moves 8 places to the right."
+            },
+            {
+              "option": "2,900,000,000",
+              "text": "The exponent is 8: the point moves 8 places. The display means 2.9 × 10⁸, so the point moves 8 places to the right."
+            },
+            {
+              "option": "29,000,000",
+              "text": "The exponent is 8: the point moves 8 places. The display means 2.9 × 10⁸, so the point moves 8 places to the right."
+            }
+          ],
+          "right": "290,000,000. The display means 2.9 × 10⁸, so the point moves 8 places to the right.",
+          "pic": {
+            "kind": "calc",
+            "t": "2.9E8"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A calculator works out 400,000,000 × 300,000. What is on its display?",
+          "answer": "1.2E14",
+          "wrong": [
+            {
+              "option": "1.2E15",
+              "text": "Count the zeros: 8 + 5 = 13. 4 × 3 = 12, and 8 + 5 = 13 zeros follow. That is 1.2 × 10¹⁴."
+            },
+            {
+              "option": "1.2E13",
+              "text": "4 × 3 = 12: that is one place more. 4 × 3 = 12, and 8 + 5 = 13 zeros follow. That is 1.2 × 10¹⁴."
+            },
+            {
+              "option": "7E13",
+              "text": "Multiply 4 and 3, do not add them. 4 × 3 = 12, and 8 + 5 = 13 zeros follow. That is 1.2 × 10¹⁴."
+            }
+          ],
+          "right": "1.2E14. 4 × 3 = 12, and 8 + 5 = 13 zeros follow. That is 1.2 × 10¹⁴."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "You press × 100 and =. What do you see?",
+          "answer": "8.3E−5",
+          "wrong": [
+            {
+              "option": "8.3E−14",
+              "text": "Add or subtract the exponents. 100 = 10², and −7 + 2 = −5."
+            },
+            {
+              "option": "8.3E−4",
+              "text": "100 is 10², so the exponent changes by 2. 100 = 10², and −7 + 2 = −5."
+            },
+            {
+              "option": "8.3E−6",
+              "text": "100 is 10², so the exponent changes by 2. 100 = 10², and −7 + 2 = −5."
+            }
+          ],
+          "right": "8.3E−5. 100 = 10², and −7 + 2 = −5.",
+          "pic": {
+            "kind": "calc",
+            "t": "8.3E−7"
+          }
+        }
+      ]
+    }
+  ]
+}

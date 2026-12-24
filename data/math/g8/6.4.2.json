@@ -1,0 +1,302 @@
+{
+  "id": "g8-6.4.2",
+  "number": "6.4.2",
+  "name": "Sequences of congruence transformations: choose the sequence",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Test one corner",
+      "text": "Often a figure needs two moves, such as a flip and then a slide. Look first: is the image a mirror image, or is it turned? That tells you the first move. Then see how far the figure still has to slide. Test a choice with one corner: do the first step, write down the new point, and do the second step with this new point. The order matters. To bring a figure back, undo the last step first."
+    },
+    {
+      "heading": "Example",
+      "text": "K(20, 30): reflect across the x-axis, then move 40 up. The first step gives (20, −30), and the second one **(20, 10)**. In the other order, K ends at (20, −70)."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which two moves take ABC to A′B′C′?",
+          "answer": "Move 5 left, then reflect across the y-axis",
+          "wrong": [
+            {
+              "option": "Move 6 left, then reflect across the y-axis",
+              "text": "That takes (3, 0) to (3, 0), not to (2, 0). First, (3, 0) goes to (−2, 0), and then to (2, 0)."
+            },
+            {
+              "option": "Move 5 left, then reflect across the x-axis",
+              "text": "That takes (3, 0) to (−2, 0), not to (2, 0). First, (3, 0) goes to (−2, 0), and then to (2, 0)."
+            },
+            {
+              "option": "Move 5 left, then rotate 90° counterclockwise about (0, 0)",
+              "text": "That takes (3, 0) to (0, −2), not to (2, 0). First, (3, 0) goes to (−2, 0), and then to (2, 0)."
+            }
+          ],
+          "right": "Move 5 left, then reflect across the y-axis. First, (3, 0) goes to (−2, 0), and then to (2, 0).",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "figs": [
+              {
+                "p": [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    4,
+                    -2
+                  ],
+                  [
+                    5,
+                    1
+                  ]
+                ],
+                "n": [
+                  "A",
+                  "B",
+                  "C"
+                ]
+              },
+              {
+                "p": [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    1,
+                    -2
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "n": [
+                  "A′",
+                  "B′",
+                  "C′"
+                ],
+                "c": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Point B(6, −7) ends at (6, 5). Which two moves fit?",
+          "answer": "Reflect across the x-axis, then move 2 down",
+          "wrong": [
+            {
+              "option": "Reflect across the x-axis, then move 2 left",
+              "text": "That takes (6, −7) to (4, 7), not to (6, 5). First, (6, −7) goes to (6, 7), and then to (6, 5)."
+            },
+            {
+              "option": "Rotate 90° counterclockwise about (0, 0), then move 2 down",
+              "text": "That takes (6, −7) to (7, 4), not to (6, 5). First, (6, −7) goes to (6, 7), and then to (6, 5)."
+            },
+            {
+              "option": "Move 2 down, then reflect across the x-axis",
+              "text": "That takes (6, −7) to (6, 9), not to (6, 5). First, (6, −7) goes to (6, 7), and then to (6, 5)."
+            }
+          ],
+          "right": "Reflect across the x-axis, then move 2 down. First, (6, −7) goes to (6, 7), and then to (6, 5)."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Step 1: reflect DEF across the x-axis. What is step 2, to D′E′F′?",
+          "answer": "3 left, 2 up",
+          "wrong": [
+            {
+              "option": "3 right, 2 up",
+              "text": "That goes right. Left makes x smaller. Step 1 takes D(5, −1) to (5, 1). From there to (2, 3) it is 3 left and 2 up."
+            },
+            {
+              "option": "3 left, 2 down",
+              "text": "That goes down. Up makes y greater. Step 1 takes D(5, −1) to (5, 1). From there to (2, 3) it is 3 left and 2 up."
+            },
+            {
+              "option": "2 right, 3 down",
+              "text": "The two numbers are switched: left and right belong to x, up and down to y. Step 1 takes D(5, −1) to (5, 1). From there to (2, 3) it is 3 left and 2 up."
+            }
+          ],
+          "right": "3 left, 2 up. Step 1 takes D(5, −1) to (5, 1). From there to (2, 3) it is 3 left and 2 up.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "figs": [
+              {
+                "p": [
+                  [
+                    5,
+                    -1
+                  ],
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    5,
+                    2
+                  ]
+                ],
+                "n": [
+                  "D",
+                  "E",
+                  "F"
+                ]
+              },
+              {
+                "p": [
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "n": [
+                  "D′",
+                  "E′",
+                  "F′"
+                ],
+                "c": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A figure moves in two steps. Rotate 90° clockwise about (0, 0), then move 1 up. Which two steps bring it back?",
+          "answer": "Move 1 down, then rotate 90° counterclockwise about (0, 0)",
+          "wrong": [
+            {
+              "option": "Rotate 90° counterclockwise about (0, 0), then move 1 down",
+              "text": "Try it: (−7, −1) went to (−1, 8), and these steps take that to (−8, −2). Undo the last step first: (−1, 8) goes to (−1, 7), and then back to (−7, −1)."
+            },
+            {
+              "option": "Move 1 down, then rotate 90° clockwise about (0, 0)",
+              "text": "Try it: (−7, −1) went to (−1, 8), and these steps take that to (7, 1). Undo the last step first: (−1, 8) goes to (−1, 7), and then back to (−7, −1)."
+            },
+            {
+              "option": "Move 1 up, then rotate 90° clockwise about (0, 0)",
+              "text": "Try it: (−7, −1) went to (−1, 8), and these steps take that to (9, 1). Undo the last step first: (−1, 8) goes to (−1, 7), and then back to (−7, −1)."
+            }
+          ],
+          "right": "Move 1 down, then rotate 90° counterclockwise about (0, 0). Undo the last step first: (−1, 8) goes to (−1, 7), and then back to (−7, −1)."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which two moves give the same image as this? Move 4 right, then rotate 90° counterclockwise about (0, 0).",
+          "answer": "Rotate 90° counterclockwise about (0, 0), then move 4 up",
+          "wrong": [
+            {
+              "option": "Rotate 90° counterclockwise about (0, 0), then move 4 down",
+              "text": "That takes (−5, −6) to (6, −9), not to (6, −1). Both take (−5, −6) to (6, −1)."
+            },
+            {
+              "option": "Rotate 90° counterclockwise about (0, 0), then move 4 left",
+              "text": "That takes (−5, −6) to (2, −5), not to (6, −1). Both take (−5, −6) to (6, −1)."
+            },
+            {
+              "option": "Rotate 90° counterclockwise about (0, 0), then move 4 right",
+              "text": "That takes (−5, −6) to (10, −5), not to (6, −1). Both take (−5, −6) to (6, −1)."
+            }
+          ],
+          "right": "Rotate 90° counterclockwise about (0, 0), then move 4 up. Both take (−5, −6) to (6, −1)."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which two moves take PQR to P′Q′R′?",
+          "answer": "Rotate 180° about (0, 0), then move 2 left",
+          "wrong": [
+            {
+              "option": "Rotate 90° clockwise about (0, 0), then move 2 left",
+              "text": "That takes (−4, 2) to (0, 4), not to (2, −2). First, (−4, 2) goes to (4, −2), and then to (2, −2)."
+            },
+            {
+              "option": "Reflect across the y-axis, then move 2 left",
+              "text": "That takes (−4, 2) to (2, 2), not to (2, −2). First, (−4, 2) goes to (4, −2), and then to (2, −2)."
+            },
+            {
+              "option": "Move 2 left, then rotate 180° about (0, 0)",
+              "text": "That takes (−4, 2) to (6, −2), not to (2, −2). First, (−4, 2) goes to (4, −2), and then to (2, −2)."
+            }
+          ],
+          "right": "Rotate 180° about (0, 0), then move 2 left. First, (−4, 2) goes to (4, −2), and then to (2, −2).",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "figs": [
+              {
+                "p": [
+                  [
+                    -4,
+                    2
+                  ],
+                  [
+                    -4,
+                    1
+                  ],
+                  [
+                    -2,
+                    -1
+                  ]
+                ],
+                "n": [
+                  "P",
+                  "Q",
+                  "R"
+                ]
+              },
+              {
+                "p": [
+                  [
+                    2,
+                    -2
+                  ],
+                  [
+                    2,
+                    -1
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "n": [
+                  "P′",
+                  "Q′",
+                  "R′"
+                ],
+                "c": 1
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

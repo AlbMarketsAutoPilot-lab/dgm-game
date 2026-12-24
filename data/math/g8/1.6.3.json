@@ -1,0 +1,149 @@
+{
+  "id": "g8-1.6.3",
+  "number": "1.6.3",
+  "name": "Power rule",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "A power of a power",
+      "text": "If a power is raised to another power, its factors are repeated: keep the base and multiply the exponents. Do not mix this up with a product of two powers, where the exponents are added. If both come together, first multiply, then add. If the base is itself a power, such as 9 = 3², multiply all the exponents. If a product stands in parentheses, every factor gets the outer exponent."
+    },
+    {
+      "heading": "Example",
+      "text": "(20³)⁵ means five times three factors 20, so it is **20¹⁵**. And (20³)⁵ × 20⁴ is **20¹⁹**. (20³ × 11)⁵ is 20¹⁵ × 11⁵."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Write (10⁵)³ as one power.",
+          "answer": "10¹⁵",
+          "wrong": [
+            {
+              "option": "30¹⁵",
+              "text": "The base stays the same. 3 times 5 factors 10 are 15 factors."
+            },
+            {
+              "option": "10¹⁶",
+              "text": "5 × 3 is 15. 3 times 5 factors 10 are 15 factors."
+            },
+            {
+              "option": "30⁵",
+              "text": "The exponent 3 counts factors; it does not multiply the base. 3 times 5 factors 10 are 15 factors."
+            }
+          ],
+          "right": "10¹⁵. 3 times 5 factors 10 are 15 factors."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Write ((−3)⁷)³ as one power.",
+          "answer": "(−3)²¹",
+          "wrong": [
+            {
+              "option": "(−3)²²",
+              "text": "7 × 3 is 21. The base −3 stays, and 7 × 3 = 21."
+            },
+            {
+              "option": "(−9)⁷",
+              "text": "The exponent 3 counts factors; it does not multiply the base. The base −3 stays, and 7 × 3 = 21."
+            },
+            {
+              "option": "(−3)¹⁴",
+              "text": "One of the 3 factors (−3)⁷ is missing. The base −3 stays, and 7 × 3 = 21."
+            }
+          ],
+          "right": "(−3)²¹. The base −3 stays, and 7 × 3 = 21."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Write (4⁴)⁴ × 4⁹ as one power.",
+          "answer": "4²⁵",
+          "wrong": [
+            {
+              "option": "4⁵²",
+              "text": "The exponent 4 belongs only to 4⁴. 4 × 4 = 16, and 16 + 9 = 25."
+            },
+            {
+              "option": "4¹⁶",
+              "text": "The factor 4⁹ is missing. 4 × 4 = 16, and 16 + 9 = 25."
+            },
+            {
+              "option": "4¹⁷",
+              "text": "In (4⁴)⁴, multiply the exponents. 4 × 4 = 16, and 16 + 9 = 25."
+            }
+          ],
+          "right": "4²⁵. 4 × 4 = 16, and 16 + 9 = 25."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "(9ⁿ)² = 9¹⁴. What is n?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "Then the exponent would be 12. 2n = 14, so n = 7."
+            },
+            {
+              "option": "5",
+              "text": "That is 2 too little. 2n = 14, so n = 7."
+            },
+            {
+              "option": "4",
+              "text": "That is 3 too little. 2n = 14, so n = 7."
+            }
+          ],
+          "right": "7. 2n = 14, so n = 7."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which power of 2 is equal to (8⁴)²?",
+          "answer": "2²⁴",
+          "wrong": [
+            {
+              "option": "2¹⁸",
+              "text": "Multiply 4 and 2, too. 8 = 2³, and 3 × 4 × 2 = 24."
+            },
+            {
+              "option": "2⁸",
+              "text": "First write 8 as 2³. 8 = 2³, and 3 × 4 × 2 = 24."
+            },
+            {
+              "option": "2⁹",
+              "text": "Multiply all three exponents, do not add them. 8 = 2³, and 3 × 4 × 2 = 24."
+            }
+          ],
+          "right": "2²⁴. 8 = 2³, and 3 × 4 × 2 = 24."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which product is equal to (2⁷ × 7)⁴?",
+          "answer": "2²⁸ × 7⁴",
+          "wrong": [
+            {
+              "option": "14²⁸",
+              "text": "Different bases must stay apart. Each factor gets the exponent 4: 7 × 4 = 28 and 1 × 4 = 4."
+            },
+            {
+              "option": "2²⁸ × 7",
+              "text": "The exponent 4 belongs to 7, too. Each factor gets the exponent 4: 7 × 4 = 28 and 1 × 4 = 4."
+            },
+            {
+              "option": "2⁷ × 7⁴",
+              "text": "The exponent 4 belongs to 2⁷, too. Each factor gets the exponent 4: 7 × 4 = 28 and 1 × 4 = 4."
+            }
+          ],
+          "right": "2²⁸ × 7⁴. Each factor gets the exponent 4: 7 × 4 = 28 and 1 × 4 = 4."
+        }
+      ]
+    }
+  ]
+}
