@@ -92,8 +92,9 @@ export interface QuizResult {
 
 /** Text → HTML with exponents drawn as raised digits (the game's handwriting font has no ² ³ … of its own). */
 const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
-/** a minus sign never stands alone at the end of a line: −(−74), −|5| (word joiner after it) */
-const joined = (t: string) => t.replace(/−(?=[(|])/g, "−\u2060");
+/** a minus sign never stands alone at the end of a line: −(−74), −|5| (word joiner after it), and words like
+ * y-intercept and x-axis never break after their letter */
+const joined = (t: string) => t.replace(/−(?=[(|])/g, "−\u2060").replace(/\b([a-z]-)(?=[a-z])/gi, "$1\u2060");
 /** Grade 8: √ and ∛ with a bar over what stands under them: a number or a letter (√45, √x), or a group in parentheses, which the
  * bar replaces: √(9/16), ∛(−27), √((−5)²). */
 const RADICAL = '<svg viewBox="0 0 12 20" preserveAspectRatio="none" aria-hidden="true"><path d="M.8 12.4l2.3-1.3 3.3 7.4L11.6.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>';
