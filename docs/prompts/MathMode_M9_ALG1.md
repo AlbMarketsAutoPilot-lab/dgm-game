@@ -119,6 +119,9 @@ helper once, in Algebra 1's shared file, and look at it on a phone in the game's
 - Answers of any length now fit the screen, but short ones keep the picture large: 13 letters at most for two columns.
 - Lines (Topic 2, `alg1/t02.ts`): `L3` is Ax + By = C, `eqL` an equation as the answer (it leaves out options that are the same line in
   another form, `keyL`), `picL` a graph as the answer; `checkT2` reads any equation as a line (`read` in `test/alg1/check02.ts`).
+- Functions, sequences, data (Topic 3, `alg1/t03.ts`): `fQ` is a rule f(x) = mx + b as the answer, `rcQ` a recursive formula, `exQ` an
+  explicit one, `tl` dots around a trend line; open circles are `opn` of `quad4`; write a₁, aₙ₋₁ with ₁ ₙ ₋.
+  `test/alg1/check03.ts`: `rule` (any rule as a function), `terms` (a recursive formula, term by term).
 - A picture that is an answer is small on a phone: give the kind a narrow, high form (`sm` in `art-stat.ts`) before the screenshots.
 
 ## Setting up Algebra 1 (once, with Topic 1)

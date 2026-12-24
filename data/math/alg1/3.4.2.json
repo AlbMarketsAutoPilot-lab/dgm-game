@@ -1,0 +1,171 @@
+{
+  "id": "alg1-3.4.2",
+  "number": "3.4.2",
+  "name": "Write a recursive formula: arithmetic sequences",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "From one term to the next",
+      "text": "A recursive formula tells two things: the first term a₁, and how you get each term from the one before it. aₙ₋₁ is the term just before aₙ. For an arithmetic sequence, you always add the same number d: aₙ = aₙ₋₁ + d. If the terms get less, d is negative, and you subtract. Without the first term, the formula is not complete, because many sequences have the same steps."
+    },
+    {
+      "heading": "Example",
+      "text": "700, 900, 1,100, … starts with 700 and grows by 200: **a₁ = 700, aₙ = aₙ₋₁ + 200**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A sequence starts with 69, 62, 55, 48, … Which recursive formula fits?",
+          "answer": "a₁ = 69, aₙ = aₙ₋₁ − 7",
+          "wrong": [
+            {
+              "option": "a₁ = 62, aₙ = aₙ₋₁ − 7",
+              "text": "62 is the second term, not the first. The first term is 69, and each term is the term before it minus 7."
+            },
+            {
+              "option": "a₁ = 76, aₙ = aₙ₋₁ − 7",
+              "text": "Here a₁ is the first term itself, 69. The first term is 69, and each term is the term before it minus 7."
+            },
+            {
+              "option": "a₁ = 69, aₙ = aₙ₋₁ + 7",
+              "text": "Each term is 7 less than the term before it. The first term is 69, and each term is the term before it minus 7."
+            }
+          ],
+          "right": "a₁ = 69, aₙ = aₙ₋₁ − 7. The first term is 69, and each term is the term before it minus 7."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "a₁ = 39, aₙ = aₙ₋₁ − 12. Find a₄.",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "−3",
+              "text": "The number is right, but its sign is wrong. 39, 27, 15, 3: the 4th term is 3."
+            },
+            {
+              "option": "−9",
+              "text": "From the first to the 4th term, there are only 3 steps. 39, 27, 15, 3: the 4th term is 3."
+            },
+            {
+              "option": "75",
+              "text": "Each step is −12. Watch the sign. 39, 27, 15, 3: the 4th term is 3."
+            }
+          ],
+          "right": "3. 39, 27, 15, 3: the 4th term is 3."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A sequence starts with 1, 3/2, 2, 5/2, … Which recursive formula fits?",
+          "answer": "a₁ = 1, aₙ = aₙ₋₁ + 1/2",
+          "wrong": [
+            {
+              "option": "a₁ = 1/2, aₙ = aₙ₋₁ + 1",
+              "text": "The first term and the difference are switched. The first term is 1, and each term is the term before it plus 1/2."
+            },
+            {
+              "option": "a₁ = 1, aₙ = aₙ₋₁ − 1/2",
+              "text": "Each term is 1/2 more than the term before it. The first term is 1, and each term is the term before it plus 1/2."
+            },
+            {
+              "option": "a₁ = 3/2, aₙ = aₙ₋₁ + 1/2",
+              "text": "3/2 is the second term, not the first. The first term is 1, and each term is the term before it plus 1/2."
+            }
+          ],
+          "right": "a₁ = 1, aₙ = aₙ₋₁ + 1/2. The first term is 1, and each term is the term before it plus 1/2."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A stadium has 5,545 free seats, and 127 are sold every hour. aₙ is the number of free seats after n hours. Which recursive formula fits?",
+          "answer": "a₁ = 5,418, aₙ = aₙ₋₁ − 127",
+          "wrong": [
+            {
+              "option": "a₁ = 5,418, aₙ = aₙ₋₁ + 5,291",
+              "text": "Add the difference, not the second term. After the first step, it is 5,418. The first term is 5,418, and each term is the term before it minus 127."
+            },
+            {
+              "option": "a₁ = −127, aₙ = aₙ₋₁ + 5,418",
+              "text": "The first term and the difference are switched. After the first step, it is 5,418. The first term is 5,418, and each term is the term before it minus 127."
+            },
+            {
+              "option": "a₁ = 5,545, aₙ = aₙ₋₁ − 127",
+              "text": "Here a₁ is the number after the first step, not at the start. After the first step, it is 5,418. The first term is 5,418, and each term is the term before it minus 127."
+            }
+          ],
+          "right": "a₁ = 5,418, aₙ = aₙ₋₁ − 127. After the first step, it is 5,418. The first term is 5,418, and each term is the term before it minus 127."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The terms aₙ are arithmetic. Which formula fits?",
+          "answer": "a₁ = 16/3, aₙ = aₙ₋₁ − 5/3",
+          "wrong": [
+            {
+              "option": "a₁ = 7, aₙ = aₙ₋₁ − 5/3",
+              "text": "That is one step too far back. n grows by 2 and the term changes by −10/3, so the difference is −5/3. Going back to n = 1 gives 16/3."
+            },
+            {
+              "option": "a₁ = 2, aₙ = aₙ₋₁ − 5/3",
+              "text": "2 is the term for n = 3, not for n = 1. n grows by 2 and the term changes by −10/3, so the difference is −5/3. Going back to n = 1 gives 16/3."
+            },
+            {
+              "option": "a₁ = 16/3, aₙ = aₙ₋₁ + 5/3",
+              "text": "The difference has the wrong sign. n grows by 2 and the term changes by −10/3, so the difference is −5/3. Going back to n = 1 gives 16/3."
+            }
+          ],
+          "right": "a₁ = 16/3, aₙ = aₙ₋₁ − 5/3. n grows by 2 and the term changes by −10/3, so the difference is −5/3. Going back to n = 1 gives 16/3.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "n",
+              "term"
+            ],
+            "rows": [
+              [
+                "3",
+                "5",
+                "7",
+                "9"
+              ],
+              [
+                "2",
+                "−4/3",
+                "−14/3",
+                "−8"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The 5th term of an arithmetic sequence is 31, and the 13th term is 111. What is the recursive formula?",
+          "answer": "a₁ = −9, aₙ = aₙ₋₁ + 10",
+          "wrong": [
+            {
+              "option": "a₁ = −19, aₙ = aₙ₋₁ + 10",
+              "text": "From place 5 back to place 1, there are only 4 steps. The change is 80 in 8 steps, so the difference is 10. Going back 4 steps gives a₁ = −9."
+            },
+            {
+              "option": "a₁ = 31, aₙ = aₙ₋₁ + 10",
+              "text": "31 is the 5th term. Go back to the first one. The change is 80 in 8 steps, so the difference is 10. Going back 4 steps gives a₁ = −9."
+            },
+            {
+              "option": "a₁ = 1, aₙ = aₙ₋₁ + 10",
+              "text": "That is the second term, not the first. The change is 80 in 8 steps, so the difference is 10. Going back 4 steps gives a₁ = −9."
+            }
+          ],
+          "right": "a₁ = −9, aₙ = aₙ₋₁ + 10. The change is 80 in 8 steps, so the difference is 10. Going back 4 steps gives a₁ = −9."
+        }
+      ]
+    }
+  ]
+}

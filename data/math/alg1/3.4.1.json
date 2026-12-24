@@ -1,0 +1,149 @@
+{
+  "id": "alg1-3.4.1",
+  "number": "3.4.1",
+  "name": "Write a formula for an arithmetic sequence",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The formula for place n",
+      "text": "In an arithmetic sequence, the difference d between a term and the next one is always the same. aₙ is the term at place n, so a₁ is the first term. From the first term to place n there are n − 1 steps. So aₙ = a₁ + d(n − 1). Multiplied out, d stands in front of n, and the other number is the first term minus d. Test your formula with n = 1. If you know two terms, divide their difference by the number of steps."
+    },
+    {
+      "heading": "Example",
+      "text": "700, 900, 1,100, …: d is 200, and one step before 700 is 500. So **aₙ = 200n + 500**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A sequence starts with 9, 14, 19, 24, … Which formula gives aₙ?",
+          "answer": "aₙ = 5n + 4",
+          "wrong": [
+            {
+              "option": "aₙ = 5n + 14",
+              "text": "Go back one step from the first term: 9 − 5. The difference is 5. One step before the first term is 9 − 5 = 4."
+            },
+            {
+              "option": "aₙ = 9n + 5",
+              "text": "The difference stands in front of n, not the first term. The difference is 5. One step before the first term is 9 − 5 = 4."
+            },
+            {
+              "option": "aₙ = −5n + 14",
+              "text": "The terms get greater, so the difference is positive. The difference is 5. One step before the first term is 9 − 5 = 4."
+            }
+          ],
+          "right": "aₙ = 5n + 4. The difference is 5. One step before the first term is 9 − 5 = 4."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A sequence starts with 47, 41, 35, 29, … What is the explicit formula?",
+          "answer": "aₙ = −6n + 53",
+          "wrong": [
+            {
+              "option": "aₙ = −6n + 41",
+              "text": "Go back one step from the first term: 47 + 6. The difference is −6. One step before the first term is 47 − (−6) = 53."
+            },
+            {
+              "option": "aₙ = 53n − 6",
+              "text": "The difference belongs in front of n. The difference is −6. One step before the first term is 47 − (−6) = 53."
+            },
+            {
+              "option": "aₙ = −6n + 47",
+              "text": "For n = 1, this gives 41, not 47. Subtract one difference first. The difference is −6. One step before the first term is 47 − (−6) = 53."
+            }
+          ],
+          "right": "aₙ = −6n + 53. The difference is −6. One step before the first term is 47 − (−6) = 53."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A sequence starts with 3/2, 7/4, 2, 9/4, … What is the explicit formula?",
+          "answer": "aₙ = 1/4 n + 5/4",
+          "wrong": [
+            {
+              "option": "aₙ = 5/4 n + 1/4",
+              "text": "The difference belongs in front of n. The difference is 1/4. One step before the first term is 3/2 − 1/4 = 5/4."
+            },
+            {
+              "option": "aₙ = 1/4 n + 7/4",
+              "text": "Go back one step from the first term: 3/2 − 1/4. The difference is 1/4. One step before the first term is 3/2 − 1/4 = 5/4."
+            },
+            {
+              "option": "aₙ = −1/4 n + 7/4",
+              "text": "The terms get greater, so the difference is positive. The difference is 1/4. One step before the first term is 3/2 − 1/4 = 5/4."
+            }
+          ],
+          "right": "aₙ = 1/4 n + 5/4. The difference is 1/4. One step before the first term is 3/2 − 1/4 = 5/4."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A stadium has 5,923 free seats, and 131 are sold every hour. aₙ is the number of free seats after n hours. What is the explicit formula?",
+          "answer": "aₙ = −131n + 5,923",
+          "wrong": [
+            {
+              "option": "aₙ = 5,923n − 131",
+              "text": "The difference belongs in front of n. At the start it is 5,923, and each step changes it by −131."
+            },
+            {
+              "option": "aₙ = −131n + 6,054",
+              "text": "After the first hour, 5,792 are left. Test the formula with n = 1. At the start it is 5,923, and each step changes it by −131."
+            },
+            {
+              "option": "aₙ = 5,792n − 131",
+              "text": "The difference stands in front of n, not the first term. At the start it is 5,923, and each step changes it by −131."
+            }
+          ],
+          "right": "aₙ = −131n + 5,923. At the start it is 5,923, and each step changes it by −131."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A sequence has the same difference everywhere, and a₂ = 7 and a₉ = 70. What is the explicit formula?",
+          "answer": "aₙ = 9n − 11",
+          "wrong": [
+            {
+              "option": "aₙ = 9n + 7",
+              "text": "7 is the term for n = 2, not the number without n. 70 − 7 = 63 in 7 steps, so the difference is 9. Then 7 − 2 × 9 = −11."
+            },
+            {
+              "option": "aₙ = 7n − 7",
+              "text": "There are 7 steps from place 2 to place 9, not 9. 70 − 7 = 63 in 7 steps, so the difference is 9. Then 7 − 2 × 9 = −11."
+            },
+            {
+              "option": "aₙ = 63n − 11",
+              "text": "From place 2 to 9 there are 7 steps: divide by 7. 70 − 7 = 63 in 7 steps, so the difference is 9. Then 7 − 2 × 9 = −11."
+            }
+          ],
+          "right": "aₙ = 9n − 11. 70 − 7 = 63 in 7 steps, so the difference is 9. Then 7 − 2 × 9 = −11."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "aₙ = 9n − 11. Leave out every second term, so that a₁, a₃, a₅ and so on stay. Which formula gives the new sequence bₙ?",
+          "answer": "bₙ = 18n − 20",
+          "wrong": [
+            {
+              "option": "bₙ = 18n + 7",
+              "text": "For n = 1, this gives one step too much. The new difference is 2 × 9 = 18, and the first term is −2."
+            },
+            {
+              "option": "bₙ = 18n − 22",
+              "text": "Only n is replaced. The 11 is not multiplied by 2. The new difference is 2 × 9 = 18, and the first term is −2."
+            },
+            {
+              "option": "bₙ = 18n − 11",
+              "text": "Test it with n = 1: the first term must be −2. The new difference is 2 × 9 = 18, and the first term is −2."
+            }
+          ],
+          "right": "bₙ = 18n − 20. The new difference is 2 × 9 = 18, and the first term is −2."
+        }
+      ]
+    }
+  ]
+}

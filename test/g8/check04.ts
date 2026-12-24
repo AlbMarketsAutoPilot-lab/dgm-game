@@ -158,3 +158,4 @@ export function checkT4(q0: Question, id: string): boolean | null {
   let m = /^(.*): (?:what percent of all|which percent of the \d+)/.exec(s); if (m) { const [a, b] = place(m[1], g); expect(a < 2 && b < 2, s).toBe(true); return val((100 * n[3 * a + b]) / n[8], true); }
   m = /^(?:What percent of|Only) the (.*?)(?::| (?=take the bus|walk to|prefer|play|live|are |leave))/.exec(s); expect(m, s).not.toBeNull(); const w = share(m![1], s); expect(w.part).toBeLessThan(w.all); return val((100 * w.part) / w.all, true);
 }
+export { curve, fit, kind, sp };

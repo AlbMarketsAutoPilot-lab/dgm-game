@@ -1,0 +1,281 @@
+{
+  "id": "alg1-3.2.1",
+  "number": "3.2.1",
+  "name": "Slope-intercept form: write an equation from a table",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "From the table to the rule",
+      "text": "f(x) is the output that belongs to x. For a linear function, f(x) = mx + b. The slope m is the change of the output divided by the change of x, from any column to another. The number b is f(0). If the table does not have x = 0, put one column into the rule and solve for b. Read the names of the rows first, because the outputs may stand above. Two functions with the same slope have parallel graphs."
+    },
+    {
+      "heading": "Example",
+      "text": "f(100) = 900 and f(300) = 1,700: the slope is 800/200, which is 4. From 900 = 400 + b, b is 500, so **f(x) = 4x + 500**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The table shows a linear function f. What is its rule?",
+          "answer": "f(x) = 5x + 10",
+          "wrong": [
+            {
+              "option": "f(x) = 5x − 10",
+              "text": "−10 is the output for x = −4, not for x = 0. From the first column to the second, the input changes by 2 and the output by 10, so the slope is 5. Then go back from x = −4 to 0: the y-intercept is 10."
+            },
+            {
+              "option": "f(x) = −5x + 10",
+              "text": "The outputs get greater when x gets greater, so the slope is positive. From the first column to the second, the input changes by 2 and the output by 10, so the slope is 5. Then go back from x = −4 to 0: the y-intercept is 10."
+            },
+            {
+              "option": "f(x) = 1/5 x + 10",
+              "text": "The slope is the change of the output divided by the change of x, not the other way around. From the first column to the second, the input changes by 2 and the output by 10, so the slope is 5. Then go back from x = −4 to 0: the y-intercept is 10."
+            }
+          ],
+          "right": "f(x) = 5x + 10. From the first column to the second, the input changes by 2 and the output by 10, so the slope is 5. Then go back from x = −4 to 0: the y-intercept is 10.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "f(x)"
+            ],
+            "rows": [
+              [
+                "−4",
+                "−2",
+                "2",
+                "7"
+              ],
+              [
+                "−10",
+                "0",
+                "20",
+                "45"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The price of n photos is P(n) dollars. Which function is it?",
+          "answer": "P(n) = 0.15n + 17",
+          "wrong": [
+            {
+              "option": "P(n) = 0.15n",
+              "text": "Test it with n = 20: there is a fixed amount, too. 20 more cost 3 dollars more, so the slope is 0.15. That leaves 17 dollars for n = 0."
+            },
+            {
+              "option": "P(n) = 0.15n + 20",
+              "text": "20 is the price for 20, not for 0. 20 more cost 3 dollars more, so the slope is 0.15. That leaves 17 dollars for n = 0."
+            },
+            {
+              "option": "P(n) = 3n + 17",
+              "text": "Divide the change of the price by the change of n. 20 more cost 3 dollars more, so the slope is 0.15. That leaves 17 dollars for n = 0."
+            }
+          ],
+          "right": "P(n) = 0.15n + 17. 20 more cost 3 dollars more, so the slope is 0.15. That leaves 17 dollars for n = 0.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "n",
+              "P(n)"
+            ],
+            "rows": [
+              [
+                "20",
+                "40",
+                "80",
+                "160"
+              ],
+              [
+                "20",
+                "23",
+                "29",
+                "41"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Write h in slope-intercept form. Which rule is right?",
+          "answer": "h(x) = 7/3 x − 7",
+          "wrong": [
+            {
+              "option": "h(x) = 7/3 x + 7",
+              "text": "The y-intercept has the wrong sign. From the first column to the second, the input changes by 3 and the output by 7, so the slope is 7/3. Then go back from x = −9 to 0: the y-intercept is −7."
+            },
+            {
+              "option": "h(x) = −7/3 x − 7",
+              "text": "The outputs get greater when x gets greater, so the slope is positive. From the first column to the second, the input changes by 3 and the output by 7, so the slope is 7/3. Then go back from x = −9 to 0: the y-intercept is −7."
+            },
+            {
+              "option": "h(x) = 7x − 7",
+              "text": "Divide the change of the output by the change of x. From the first column to the second, the input changes by 3 and the output by 7, so the slope is 7/3. Then go back from x = −9 to 0: the y-intercept is −7."
+            }
+          ],
+          "right": "h(x) = 7/3 x − 7. From the first column to the second, the input changes by 3 and the output by 7, so the slope is 7/3. Then go back from x = −9 to 0: the y-intercept is −7.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "h(x)"
+            ],
+            "rows": [
+              [
+                "−9",
+                "−6",
+                "−3",
+                "3"
+              ],
+              [
+                "−28",
+                "−21",
+                "−14",
+                "0"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The y-intercept is a fraction. Which rule fits the table?",
+          "answer": "f(x) = 3/5 x − 6/5",
+          "wrong": [
+            {
+              "option": "f(x) = 3x − 6/5",
+              "text": "Divide the change of the output by the change of x. From the first column to the second, the input changes by 5 and the output by 3, so the slope is 3/5. Then go back from x = 2 to 0: the y-intercept is −6/5."
+            },
+            {
+              "option": "f(x) = 3/5 x + 6/5",
+              "text": "The y-intercept has the wrong sign. From the first column to the second, the input changes by 5 and the output by 3, so the slope is 3/5. Then go back from x = 2 to 0: the y-intercept is −6/5."
+            },
+            {
+              "option": "f(x) = −3/5 x − 6/5",
+              "text": "The outputs get greater when x gets greater, so the slope is positive. From the first column to the second, the input changes by 5 and the output by 3, so the slope is 3/5. Then go back from x = 2 to 0: the y-intercept is −6/5."
+            }
+          ],
+          "right": "f(x) = 3/5 x − 6/5. From the first column to the second, the input changes by 5 and the output by 3, so the slope is 3/5. Then go back from x = 2 to 0: the y-intercept is −6/5.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "f(x)"
+            ],
+            "rows": [
+              [
+                "2",
+                "7",
+                "17",
+                "22"
+              ],
+              [
+                "0",
+                "3",
+                "9",
+                "12"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "g is parallel to f, and g(8) = 15. Which rule is g?",
+          "answer": "g(x) = −11/4 x + 37",
+          "wrong": [
+            {
+              "option": "g(x) = −11/4 x + 8",
+              "text": "That is the rule of f itself. The slope of f is −11/4. With g(8) = 15, the y-intercept is 37."
+            },
+            {
+              "option": "g(x) = −11/4 x + 15",
+              "text": "15 is the value for x = 8, not for x = 0. The slope of f is −11/4. With g(8) = 15, the y-intercept is 37."
+            },
+            {
+              "option": "g(x) = 11/4 x − 7",
+              "text": "The slope has the wrong sign. The slope of f is −11/4. With g(8) = 15, the y-intercept is 37."
+            }
+          ],
+          "right": "g(x) = −11/4 x + 37. The slope of f is −11/4. With g(8) = 15, the y-intercept is 37.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "f(x)"
+            ],
+            "rows": [
+              [
+                "−16",
+                "−12",
+                "−4",
+                "12"
+              ],
+              [
+                "52",
+                "41",
+                "19",
+                "−25"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The outputs stand in the first row. What is the rule of f?",
+          "answer": "f(x) = −6/5 x − 10",
+          "wrong": [
+            {
+              "option": "f(x) = −5/6 x − 25/3",
+              "text": "The rows are switched: the first row shows the outputs f(x). x changes by 20 and f(x) by −24, so the slope is −6/5. The y-intercept is −10."
+            },
+            {
+              "option": "f(x) = 6/5 x − 10",
+              "text": "The slope has the wrong sign. x changes by 20 and f(x) by −24, so the slope is −6/5. The y-intercept is −10."
+            },
+            {
+              "option": "f(x) = −6/5 x + 10",
+              "text": "The y-intercept has the wrong sign. x changes by 20 and f(x) by −24, so the slope is −6/5. The y-intercept is −10."
+            }
+          ],
+          "right": "f(x) = −6/5 x − 10. x changes by 20 and f(x) by −24, so the slope is −6/5. The y-intercept is −10.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "f(x)",
+              "x"
+            ],
+            "rows": [
+              [
+                "8",
+                "−16",
+                "−22",
+                "−28"
+              ],
+              [
+                "−15",
+                "5",
+                "10",
+                "15"
+              ]
+            ],
+            "xy": true
+          }
+        }
+      ]
+    }
+  ]
+}

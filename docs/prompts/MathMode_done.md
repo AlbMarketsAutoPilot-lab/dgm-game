@@ -2019,6 +2019,14 @@
   **Metric and US:** 2.1.2 and 2.1.3. **Tests:** `test/alg1/check02.ts` reads every equation, in any form, as a line ax + by = c, so a second
   right line in another form is found. **Pictures:** no new kind. Equations of 14 letters touched the edge of their button in two
   columns under a picture: they now stand in one column (`src/ui/quiz.ts`; also Grade 8, e.g. 2.9.3). Seen at 390x844, 360x640 and 844x390.
+- **Algebra 1 Topic 3 "Linear Functions" (M9, 24 Dec 2026), 22 chapters, 3.1.1 to 3.6.3** (owner's list; "Also consider" items are chapters, "Checkpoint" is none), in
+  `src/math/alg1/t03.ts`, 132 makers. **Standards:** F-IF.A.1, A.2, A.3, B.4, B.5, F-BF.A.1, A.2, B.3, F-LE.A.1, A.2, S-ID.B.6, C.7, C.8, C.9. **Past Grade 8:** domain
+  and range, one-to-one functions, open and closed ends, f(f(x)) and f(x) − g(x) from graphs, g(x) = f(x + k) and kf(x), explicit and
+  recursive formulas, axes that do not start at 0, residuals and residual plots, r worked out from five points, cause or only correlation.
+  **Metric and US:** 3.1.2. **Tests:** `test/alg1/check03.ts` tries every rule out with numbers, builds each sequence term by term, reads lines,
+  curves and dots from the pictures, and measures r and the kind of a residual plot. **Pictures:** `quad4` can show open circles (`opn`).
+  **Texts:** small numbers below the line (a₁, aₙ₋₁) are written with the letters ₁ ₙ ₋ and shown as `<sub>` (`src/ui/quiz.ts`, `quiz.css`).
+  Years are no x-values, because every number past 999 gets a comma: "x years after ..." instead. Seen at 390x844, 360x640 and 844x390.
 - **Next:** Algebra 1, Topic by Topic from the owner's lists: session card `docs/prompts/MathMode_M9_ALG1.md` (24 Dec 2026).
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

@@ -1,0 +1,309 @@
+{
+  "id": "alg1-3.5.2",
+  "number": "3.5.2",
+  "name": "Write equations for lines of best fit",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two points of the line",
+      "text": "For the equation of a line of fit, take two points on the line itself, not just any two dots. The slope is the change of y divided by the change of x, in the numbers of the axes. Then use one point to find b, the y for x = 0. Be careful if the axes do not start at 0: the left edge is not x = 0 then. If x counts years from a new start, the slope stays the same, but b is the value in the new first year."
+    },
+    {
+      "heading": "Example",
+      "text": "The line goes through (100, 900) and (300, 1,500): the slope is 3, and b = 900 − 300. So **y = 3x + 600**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the equation of this line of fit?",
+          "answer": "y = 25/3 x + 50",
+          "wrong": [
+            {
+              "option": "y = 3/25 x + 50",
+              "text": "The slope is the change of y divided by the change of x. The rise is 100 and the run is 12, so the slope is 25/3. The line meets the y-axis at 50."
+            },
+            {
+              "option": "y = 25/3 x − 50",
+              "text": "The y-intercept has the wrong sign. The rise is 100 and the run is 12, so the slope is 25/3. The line meets the y-axis at 50."
+            },
+            {
+              "option": "y = 25/3 x + 100",
+              "text": "100 is the height at x = 6, not at x = 0. The rise is 100 and the run is 12, so the slope is 25/3. The line meets the y-axis at 50."
+            }
+          ],
+          "right": "y = 25/3 x + 50. The rise is 100 and the run is 12, so the slope is 25/3. The line meets the y-axis at 50.",
+          "pic": {
+            "kind": "scat",
+            "nx": 10,
+            "ny": 6,
+            "sx": 2,
+            "sy": 50,
+            "pts": [
+              [
+                5,
+                51
+              ],
+              [
+                4,
+                126
+              ],
+              [
+                18,
+                244
+              ],
+              [
+                16,
+                210
+              ],
+              [
+                8,
+                152
+              ],
+              [
+                6,
+                124
+              ],
+              [
+                14,
+                191
+              ],
+              [
+                2,
+                31
+              ]
+            ],
+            "xl": "ads",
+            "yl": "customers",
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    50
+                  ],
+                  [
+                    20,
+                    216.66666666666666
+                  ]
+                ]
+              }
+            ],
+            "ring": [
+              [
+                6,
+                100
+              ],
+              [
+                18,
+                200
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A shop compares the age x of used laptops in months with their price y in dollars. The line of fit goes through (6, 798) and (25, 418). Which equation describes it?",
+          "answer": "y = −20x + 918",
+          "wrong": [
+            {
+              "option": "y = −20x + 798",
+              "text": "798 is y for x = 6, not for x = 0. The slope is −380/19 = −20. Then b = 798 − (−20) × 6 = 918."
+            },
+            {
+              "option": "y = −20x + 418",
+              "text": "418 is y for x = 25, not for x = 0. The slope is −380/19 = −20. Then b = 798 − (−20) × 6 = 918."
+            },
+            {
+              "option": "y = −380x + 918",
+              "text": "Divide the change of y by the change of x, 19. The slope is −380/19 = −20. Then b = 798 − (−20) × 6 = 918."
+            }
+          ],
+          "right": "y = −20x + 918. The slope is −380/19 = −20. Then b = 798 − (−20) × 6 = 918."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The axes do not start at 0. What is the equation of the line?",
+          "answer": "y = −x + 300",
+          "wrong": [
+            {
+              "option": "y = −x − 300",
+              "text": "The y-intercept has the wrong sign. The slope is −1. From (60, 240), b = 240 − (−1) × 60 = 300."
+            },
+            {
+              "option": "y = −x + 260",
+              "text": "At the left edge, x is 40, not 0. Go back to x = 0. The slope is −1. From (60, 240), b = 240 − (−1) × 60 = 300."
+            },
+            {
+              "option": "y = −x + 240",
+              "text": "240 is the height at x = 60, not at x = 0. The slope is −1. From (60, 240), b = 240 − (−1) × 60 = 300."
+            }
+          ],
+          "right": "y = −x + 300. The slope is −1. From (60, 240), b = 240 − (−1) × 60 = 300.",
+          "pic": {
+            "kind": "scat",
+            "nx": 10,
+            "ny": 6,
+            "sx": 5,
+            "sy": 20,
+            "pts": [
+              [
+                65,
+                252
+              ],
+              [
+                48,
+                265
+              ],
+              [
+                78,
+                239
+              ],
+              [
+                53,
+                256
+              ],
+              [
+                58,
+                257
+              ],
+              [
+                75,
+                211
+              ],
+              [
+                55,
+                234
+              ],
+              [
+                45,
+                246
+              ]
+            ],
+            "xl": "dollars",
+            "yl": "buyers",
+            "x0": 40,
+            "y0": 160,
+            "lns": [
+              {
+                "p": [
+                  [
+                    40,
+                    260
+                  ],
+                  [
+                    90,
+                    210
+                  ]
+                ]
+              }
+            ],
+            "ring": [
+              [
+                60,
+                240
+              ],
+              [
+                80,
+                220
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which line fits these data best?",
+          "answer": "y = 5/2 x + 23",
+          "wrong": [
+            {
+              "option": "y = 11/2 x + 23",
+              "text": "This line is too steep: test it with the last column. Test the equations with the first and the last column. y = 5/2 x + 23 comes close to all values."
+            },
+            {
+              "option": "y = 5/2 x + 9",
+              "text": "This line has the right slope, but it is below all points. Test the equations with the first and the last column. y = 5/2 x + 23 comes close to all values."
+            },
+            {
+              "option": "y = x + 23",
+              "text": "This line is too flat: test it with the last column. Test the equations with the first and the last column. y = 5/2 x + 23 comes close to all values."
+            }
+          ],
+          "right": "y = 5/2 x + 23. Test the equations with the first and the last column. y = 5/2 x + 23 comes close to all values.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                "4",
+                "5",
+                "6",
+                "8",
+                "10"
+              ],
+              [
+                "31",
+                "37",
+                "37",
+                "44",
+                "47"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "y = −23x + 150 is a line of fit for the bikes sold in a city in hundreds, x years after the first count. In a new plot, x counts the years from 5 years later on. Which equation fits?",
+          "answer": "y = −23x + 35",
+          "wrong": [
+            {
+              "option": "y = −23x + 265",
+              "text": "The new start is 5 years later, so go forward on the line. The slope stays −23. For x = 5, the first equation gives −23 × 5 + 150 = −115 + 150 = 35, the new start."
+            },
+            {
+              "option": "y = −23x + 150",
+              "text": "The start changes: at x = 0 there is another year. The slope stays −23. For x = 5, the first equation gives −23 × 5 + 150 = −115 + 150 = 35, the new start."
+            },
+            {
+              "option": "y = −23x + 155",
+              "text": "In 5 years, y changes by 5 times −23. The slope stays −23. For x = 5, the first equation gives −23 × 5 + 150 = −115 + 150 = 35, the new start."
+            }
+          ],
+          "right": "y = −23x + 35. The slope stays −23. For x = 5, the first equation gives −23 × 5 + 150 = −115 + 150 = 35, the new start."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "x is the number of ads for a concert, and y is the number of guests. The line of fit goes through (14, 125) and (21, 153). Write its equation. What does it predict for x = 26?",
+          "answer": "173",
+          "wrong": [
+            {
+              "option": "229",
+              "text": "125 is y for x = 14, not the y-intercept. The equation is y = 4x + 69. For x = 26: 4 × 26 + 69 = 104 + 69 = 173."
+            },
+            {
+              "option": "181",
+              "text": "The steps of x are not equal. Use the slope. The equation is y = 4x + 69. For x = 26: 4 × 26 + 69 = 104 + 69 = 173."
+            },
+            {
+              "option": "174",
+              "text": "That is 1 too much. The equation is y = 4x + 69. For x = 26: 4 × 26 + 69 = 104 + 69 = 173."
+            }
+          ],
+          "right": "173. The equation is y = 4x + 69. For x = 26: 4 × 26 + 69 = 104 + 69 = 173."
+        }
+      ]
+    }
+  ]
+}

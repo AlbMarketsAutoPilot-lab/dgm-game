@@ -1,0 +1,149 @@
+{
+  "id": "alg1-3.4.4",
+  "number": "3.4.4",
+  "name": "Arithmetic sequences",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Equal steps",
+      "text": "A sequence is arithmetic if the difference from each term to the next is always the same. The terms can also be negative numbers or fractions. The term at place n is n − 1 steps after the first one. To find the place of a number, subtract the first term, divide by the difference, and add 1. Three terms are arithmetic if the second minus the first is equal to the third minus the second."
+    },
+    {
+      "heading": "Example",
+      "text": "100, 300, 500, …: for the place of 999,900, there are 999,800 to go, which is 4,999 steps of 200. So it is the term at place **5,000**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which sequence is arithmetic?",
+          "answer": "8/3, 7/3, 2, 5/3, 4/3",
+          "wrong": [
+            {
+              "option": "9, 11, 13, 17, 19",
+              "text": "One step is larger than the others. From each term to the next, the difference is −1/3."
+            },
+            {
+              "option": "9, 18, 36, 72, 144",
+              "text": "Each term is 2 times the one before. The differences grow. From each term to the next, the difference is −1/3."
+            },
+            {
+              "option": "11, −13, 15, −17, 19",
+              "text": "The signs change, so the differences are not equal. From each term to the next, the difference is −1/3."
+            }
+          ],
+          "right": "8/3, 7/3, 2, 5/3, 4/3. From each term to the next, the difference is −1/3."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "24, 16, 8, ?, −8: the sequence is arithmetic. Which number is missing?",
+          "answer": "0",
+          "wrong": [
+            {
+              "option": "−9",
+              "text": "Find the difference from two terms side by side. The difference is −8, so the missing term is 8 − 8 = 0."
+            },
+            {
+              "option": "16",
+              "text": "Go on in the same direction. The difference is −8, so the missing term is 8 − 8 = 0."
+            },
+            {
+              "option": "1",
+              "text": "That is 1 too much. The difference is −8, so the missing term is 8 − 8 = 0."
+            }
+          ],
+          "right": "0. The difference is −8, so the missing term is 8 − 8 = 0."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The sequence 19, 25, 31, … is arithmetic. What is its 33rd term?",
+          "answer": "211",
+          "wrong": [
+            {
+              "option": "−211",
+              "text": "The number is right, but its sign is wrong. 19 + 32 × 6 = 211."
+            },
+            {
+              "option": "192",
+              "text": "Start at 19, not at 0. 19 + 32 × 6 = 211."
+            },
+            {
+              "option": "−173",
+              "text": "Each step is 6. Watch the sign. 19 + 32 × 6 = 211."
+            }
+          ],
+          "right": "211. 19 + 32 × 6 = 211."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which term of the arithmetic sequence 61, 49, 37, 25, … is −287? Give its place n.",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "31",
+              "text": "For n = 31, the term is −299. −287 − 61 = −348, and −348 ÷ (−12) = 29 steps. So it is term number 30."
+            },
+            {
+              "option": "32",
+              "text": "For n = 32, the term is −311. −287 − 61 = −348, and −348 ÷ (−12) = 29 steps. So it is term number 30."
+            },
+            {
+              "option": "33",
+              "text": "That is 3 too much. −287 − 61 = −348, and −348 ÷ (−12) = 29 steps. So it is term number 30."
+            }
+          ],
+          "right": "30. −287 − 61 = −348, and −348 ÷ (−12) = 29 steps. So it is term number 30."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The terms 2x − 10, 5x − 5 and 2x + 12 are an arithmetic sequence, in this order. What is x?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "That is the difference, not x. The differences must be equal. For x = 2, the terms are −6, 5, 16, with the difference 11."
+            },
+            {
+              "option": "3",
+              "text": "That is 1 too much. The differences must be equal. For x = 2, the terms are −6, 5, 16, with the difference 11."
+            },
+            {
+              "option": "1",
+              "text": "That is 1 too little. The differences must be equal. For x = 2, the terms are −6, 5, 16, with the difference 11."
+            }
+          ],
+          "right": "2. The differences must be equal. For x = 2, the terms are −6, 5, 16, with the difference 11."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many terms does the arithmetic sequence 5, 10, 15, …, 285 have?",
+          "answer": "57",
+          "wrong": [
+            {
+              "option": "55",
+              "text": "Count the first and the last term, too. From 5 to 285 it is 280, and 280 ÷ 5 = 56 steps. That makes 57 terms."
+            },
+            {
+              "option": "58",
+              "text": "The term number 58 would be 290. From 5 to 285 it is 280, and 280 ÷ 5 = 56 steps. That makes 57 terms."
+            },
+            {
+              "option": "59",
+              "text": "The term number 59 would be 295. From 5 to 285 it is 280, and 280 ÷ 5 = 56 steps. That makes 57 terms."
+            }
+          ],
+          "right": "57. From 5 to 285 it is 280, and 280 ÷ 5 = 56 steps. That makes 57 terms."
+        }
+      ]
+    }
+  ]
+}

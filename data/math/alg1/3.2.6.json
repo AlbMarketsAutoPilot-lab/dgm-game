@@ -1,0 +1,149 @@
+{
+  "id": "alg1-3.2.6",
+  "number": "3.2.6",
+  "name": "Interpret functions using everyday language",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Say it in words",
+      "text": "In C(8) = 120, the 8 is the input and 120 is the output. Look at what each letter means, and make a sentence: 8 things cost 120 dollars. C(n + 1) has one more thing, but C(n) + 1 has one more dollar. In the same way, C(2n) is the cost of twice as many things, and 2C(n) is twice the cost. A difference such as C(9) − C(8) tells how much the value changes."
+    },
+    {
+      "heading": "Example",
+      "text": "T(d) is the number of trees after d days. T(400) − T(300) = 7,000 means: **from day 300 to day 400, 7,000 trees are planted**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "V(w) is the number of views of a video after w weeks. What do you know from V(5) = 607?",
+          "answer": "After 5 weeks, the video has 607 views",
+          "wrong": [
+            {
+              "option": "After 5 weeks, the video has 3,035 views",
+              "text": "V(5) is a value of the function, not a product. The input is 5, and the output is 607."
+            },
+            {
+              "option": "Each week, the video gets 607 views",
+              "text": "607 belongs to all 5 together, not to each one. The input is 5, and the output is 607."
+            },
+            {
+              "option": "After 607 weeks, the video has 5 views",
+              "text": "The number in parentheses is w. The input is 5, and the output is 607."
+            }
+          ],
+          "right": "After 5 weeks, the video has 607 views. The input is 5, and the output is 607."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "V(w) is the number of views of a video after w weeks. How do you write this with the function? “After 14 weeks, the video has 986 views.”",
+          "answer": "V(14) = 986",
+          "wrong": [
+            {
+              "option": "V(1,000) = 0",
+              "text": "The two numbers are an input and an output. Do not add them. w is 14, and the value of the function is 986."
+            },
+            {
+              "option": "V(w) = 986w",
+              "text": "986 belongs to 14, not to each 1. w is 14, and the value of the function is 986."
+            },
+            {
+              "option": "V(986) = 14",
+              "text": "Here w stands in the parentheses, and it is 14. w is 14, and the value of the function is 986."
+            }
+          ],
+          "right": "V(14) = 986. w is 14, and the value of the function is 986."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "C(n) is the cost in dollars of n concert tickets. What does C(14) − C(9) = 80 mean?",
+          "answer": "14 tickets cost $80 more than 9",
+          "wrong": [
+            {
+              "option": "9 tickets cost $80 more than 14",
+              "text": "The first value is the greater one. It is the difference between the values for 14 and for 9."
+            },
+            {
+              "option": "One more ticket costs $80 more",
+              "text": "80 is the change from 9 to 14, not for each 1. It is the difference between the values for 14 and for 9."
+            },
+            {
+              "option": "5 tickets cost $80",
+              "text": "C(14) − C(9) is not C(5). It is the difference between the values for 14 and for 9."
+            }
+          ],
+          "right": "14 tickets cost $80 more than 9. It is the difference between the values for 14 and for 9."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "C(n) is the cost in dollars of n concert tickets. For every n, C(n + 1) = C(n) + 47. What does this say?",
+          "answer": "One more ticket costs $47 more",
+          "wrong": [
+            {
+              "option": "One more ticket costs $48 more",
+              "text": "The 1 belongs to n, and the change is 47. When n grows by 1, the value grows by 47."
+            },
+            {
+              "option": "47 tickets cost $1",
+              "text": "47 is added to the value of the function. When n grows by 1, the value grows by 47."
+            },
+            {
+              "option": "1 ticket costs $47",
+              "text": "The equation compares n + 1 with n. It does not tell the first value. When n grows by 1, the value grows by 47."
+            }
+          ],
+          "right": "One more ticket costs $47 more. When n grows by 1, the value grows by 47."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "V(w) is the number of views of a video after w weeks. Which expression is 6 views more than after w weeks?",
+          "answer": "V(w) + 6",
+          "wrong": [
+            {
+              "option": "V(w + 6)",
+              "text": "That is the number of views 6 weeks later. 6 is added to the value V(w)."
+            },
+            {
+              "option": "V(6w)",
+              "text": "That is the number of views after 6 times as many weeks. 6 is added to the value V(w)."
+            },
+            {
+              "option": "6V(w)",
+              "text": "That is 6 times the number of views after w weeks. 6 is added to the value V(w)."
+            }
+          ],
+          "right": "V(w) + 6. 6 is added to the value V(w)."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A band prints n shirts. C(n) is the cost in dollars, and R(n) is the income. What does R(180) + C(180) = 320 mean?",
+          "answer": "With 180 shirts, income and cost are $320 together",
+          "wrong": [
+            {
+              "option": "With 180 shirts, the profit is $320",
+              "text": "This is a sum, not a difference. The two values are added."
+            },
+            {
+              "option": "With 180 shirts, the loss is $320",
+              "text": "This is a sum, not a difference. The two values are added."
+            },
+            {
+              "option": "With 180 shirts, there is no profit and no loss",
+              "text": "The two values are equal only if the difference is 0. The two values are added."
+            }
+          ],
+          "right": "With 180 shirts, income and cost are $320 together. The two values are added."
+        }
+      ]
+    }
+  ]
+}

@@ -469,4 +469,4 @@ export const CHAPTERS: GkChapter[] = [
   CH("3.6.1", "sgw"),
 ];
 // for Algebra 1: the y-intercept from a slope and a point
-export { bW };
+export { arr, bW, clip, cq, diff, NOF, type Shp, shp, span, sP };

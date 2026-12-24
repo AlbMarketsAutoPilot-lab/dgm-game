@@ -304,3 +304,5 @@ export const CHAPTERS: GkChapter[] = [
   CH("4.4.1", "twf"),
   CH("4.5.1", "rfq"),
 ];
+// for Algebra 1 Topic 3: dots of a wanted kind, their picture, and what they measure
+export { C1, cloud, corr, type Cx, cxOf, DNC, far, type Kd, lsq, rl, sc, small, UPC };

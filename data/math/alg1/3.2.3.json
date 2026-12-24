@@ -1,0 +1,286 @@
+{
+  "id": "alg1-3.2.3",
+  "number": "3.2.3",
+  "name": "Evaluate a linear function from its graph: word problems",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "What does a point say?",
+      "text": "In a graph of a story, the first number of a point is the input, such as a time, and the second one is the output, such as a price. Look at the axes first: one space can stand for 2, 20 or 100. To find a value, go up from the input to the line and then across. To find when a value is reached, go the other way. Past the end of the picture, use the rule: the start, and the change for each 1 across."
+    },
+    {
+      "heading": "Example",
+      "text": "A line starts at 700 dollars and grows by 30 for each hour. After 90 hours it is at 700 + 2,700, so the price is **$3,400**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many seats are free after 4 hours?",
+          "answer": "300",
+          "wrong": [
+            {
+              "option": "400",
+              "text": "That is the value for h = 0. At 4 hours, the line is at 300."
+            },
+            {
+              "option": "310",
+              "text": "That is 10 too much. At 4 hours, the line is at 300."
+            },
+            {
+              "option": "320",
+              "text": "That is 20 too much. At 4 hours, the line is at 300."
+            }
+          ],
+          "right": "300. At 4 hours, the line is at 300.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sx": 2,
+            "sy": 100,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    400
+                  ],
+                  [
+                    12,
+                    100
+                  ]
+                ]
+              }
+            ],
+            "xl": "hours",
+            "yl": "seats"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "G(d) gigabytes are left after d days. When is G(d) = 80?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "One space across stands for 2 days. Count again. Go to 80 on the axis and across to the line: it is there at 4 days."
+            },
+            {
+              "option": "3",
+              "text": "That is 1 too little. Go to 80 on the axis and across to the line: it is there at 4 days."
+            },
+            {
+              "option": "6",
+              "text": "One space across stands for 2 days. Count again. Go to 80 on the axis and across to the line: it is there at 4 days."
+            }
+          ],
+          "right": "4. Go to 80 on the axis and across to the line: it is there at 4 days.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sx": 2,
+            "sy": 20,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    100
+                  ],
+                  [
+                    12,
+                    40
+                  ]
+                ]
+              }
+            ],
+            "xl": "days",
+            "yl": "gigabytes"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many pages come from minute 2 to minute 4?",
+          "answer": "40",
+          "wrong": [
+            {
+              "option": "60",
+              "text": "Read both heights again. The values are 60 and 100. The difference is 40."
+            },
+            {
+              "option": "100",
+              "text": "That is the value at 4. Subtract the two values. The values are 60 and 100. The difference is 40."
+            },
+            {
+              "option": "160",
+              "text": "Subtract the two values, do not add them. The values are 60 and 100. The difference is 40."
+            }
+          ],
+          "right": "40. The values are 60 and 100. The difference is 40.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sx": 2,
+            "sy": 20,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    20
+                  ],
+                  [
+                    4,
+                    100
+                  ]
+                ]
+              }
+            ],
+            "xl": "minutes",
+            "yl": "pages"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The line goes on. What do 8 hours cost?",
+          "answer": "$140",
+          "wrong": [
+            {
+              "option": "$80",
+              "text": "The $60 at the start are missing. The line starts at $60 and grows by $10 for each 1 across: 10 × 8 + 60 = 140."
+            },
+            {
+              "option": "$120",
+              "text": "That is the value at 6, the last dot. The line starts at $60 and grows by $10 for each 1 across: 10 × 8 + 60 = 140."
+            },
+            {
+              "option": "$130",
+              "text": "From 6 to 8, there are 2 steps of 1. The line starts at $60 and grows by $10 for each 1 across: 10 × 8 + 60 = 140."
+            }
+          ],
+          "right": "$140. The line starts at $60 and grows by $10 for each 1 across: 10 × 8 + 60 = 140.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sy": 20,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    60
+                  ],
+                  [
+                    6,
+                    120
+                  ]
+                ]
+              }
+            ],
+            "xl": "hours",
+            "yl": "dollars"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "N(h) = 18h + 15 is for another shop. How much more is N(2) than C(2)?",
+          "answer": "$11",
+          "wrong": [
+            {
+              "option": "$40",
+              "text": "That is C(2) alone. Work out N(2), too. N(2) = 18 × 2 + 15 = 51, and the graph shows C(2) = 40. The difference is 51 − 40 = 11."
+            },
+            {
+              "option": "$21",
+              "text": "Read the height of the line again. N(2) = 18 × 2 + 15 = 51, and the graph shows C(2) = 40. The difference is 51 − 40 = 11."
+            },
+            {
+              "option": "$91",
+              "text": "Subtract the two values, do not add them. N(2) = 18 × 2 + 15 = 51, and the graph shows C(2) = 40. The difference is 51 − 40 = 11."
+            }
+          ],
+          "right": "$11. N(2) = 18 × 2 + 15 = 51, and the graph shows C(2) = 40. The difference is 51 − 40 = 11.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sx": 2,
+            "sy": 10,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    20
+                  ],
+                  [
+                    4,
+                    60
+                  ]
+                ]
+              }
+            ],
+            "xl": "hours",
+            "yl": "dollars"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The line goes on. After how many weeks are there 2,800 followers?",
+          "answer": "28",
+          "wrong": [
+            {
+              "option": "30",
+              "text": "Go on by 100 for each 1 across. The line starts at 0 and changes by 100 for each 1 across: (2,800 − 0) ÷ 100 = 28."
+            },
+            {
+              "option": "29",
+              "text": "That is 1 too much. The line starts at 0 and changes by 100 for each 1 across: (2,800 − 0) ÷ 100 = 28."
+            },
+            {
+              "option": "31",
+              "text": "That is 3 too much. The line starts at 0 and changes by 100 for each 1 across: (2,800 − 0) ÷ 100 = 28."
+            }
+          ],
+          "right": "28. The line starts at 0 and changes by 100 for each 1 across: (2,800 − 0) ÷ 100 = 28.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sx": 2,
+            "sy": 200,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    12,
+                    1200
+                  ]
+                ]
+              }
+            ],
+            "xl": "weeks",
+            "yl": "followers"
+          }
+        }
+      ]
+    }
+  ]
+}

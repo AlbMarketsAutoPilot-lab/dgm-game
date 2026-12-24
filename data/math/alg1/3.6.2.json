@@ -1,0 +1,149 @@
+{
+  "id": "alg1-3.6.2",
+  "number": "3.6.2",
+  "name": "Correlation and causation",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Together does not mean because",
+      "text": "Two numbers have a correlation if they rise together, or if one falls when the other one rises. This does not tell why. The first can cause the second, the second can cause the first, or a third thing can be behind both. To show a cause, you need a fair test: chance decides who gets what, and then the groups are compared. So be careful with reports that say “makes” or “leads to” when they only have a correlation."
+    },
+    {
+      "heading": "Example",
+      "text": "Large hospitals have more nurses and more lamps. **The size of the hospital is behind both**: lamps do not bring nurses."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "In a study of 120 students, x is the hours of sleep and y the cups of coffee, with r = −0.71. What can you say for sure?",
+          "answer": "Students who sleep more mostly drink less coffee",
+          "wrong": [
+            {
+              "option": "Coffee is the reason for short sleep",
+              "text": "A correlation alone does not show what causes what. r tells how the two numbers go together, but not why."
+            },
+            {
+              "option": "Short sleep is the reason for coffee",
+              "text": "A correlation alone does not show what causes what. r tells how the two numbers go together, but not why."
+            },
+            {
+              "option": "Students who sleep more mostly drink more coffee",
+              "text": "Here r is negative: when one rises, the other one falls. r tells how the two numbers go together, but not why."
+            }
+          ],
+          "right": "Students who sleep more mostly drink less coffee. r tells how the two numbers go together, but not why."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Towns with more restaurants also have more hairdressers. Which third thing explains this best?",
+          "answer": "The number of people in the town",
+          "wrong": [
+            {
+              "option": "The color of people's hair",
+              "text": "This does not make both numbers rise. It makes both numbers rise, so neither one needs to cause the other."
+            },
+            {
+              "option": "The prices in the restaurants",
+              "text": "This does not make both numbers rise. It makes both numbers rise, so neither one needs to cause the other."
+            },
+            {
+              "option": "The names of the towns",
+              "text": "This does not make both numbers rise. It makes both numbers rise, so neither one needs to cause the other."
+            }
+          ],
+          "right": "The number of people in the town. It makes both numbers rise, so neither one needs to cause the other."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "In which pair is there a correlation, but no cause?",
+          "answer": "The height of children and the words they know",
+          "wrong": [
+            {
+              "option": "The hours a heater is on and the energy it uses",
+              "text": "Here the first thing directly changes the second. Their age is behind both."
+            },
+            {
+              "option": "The weight on a truck and the fuel it needs",
+              "text": "Here the first thing directly changes the second. Their age is behind both."
+            },
+            {
+              "option": "The amount of water in a pot and the time until it boils",
+              "text": "Here the first thing directly changes the second. Their age is behind both."
+            }
+          ],
+          "right": "The height of children and the words they know. Their age is behind both."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "An app maker says that the app helps people sleep better. Which study with 150 people can prove it?",
+          "answer": "Draw lots to decide who will use the app, then compare the groups",
+          "wrong": [
+            {
+              "option": "Compare users with people who chose not to",
+              "text": "People who choose it may differ in other ways, too. If chance makes the groups, they differ only in this one thing."
+            },
+            {
+              "option": "Let those who want to use the app, then ask them",
+              "text": "Then the people decide themselves, and there is no fair comparison. If chance makes the groups, they differ only in this one thing."
+            },
+            {
+              "option": "Ask all users if they feel a change",
+              "text": "There is no group to compare with. If chance makes the groups, they differ only in this one thing."
+            }
+          ],
+          "right": "Draw lots to decide who will use the app, then compare the groups. If chance makes the groups, they differ only in this one thing."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "People who own running shoes run more. Which explanation makes the second thing the cause?",
+          "answer": "People who run a lot buy running shoes",
+          "wrong": [
+            {
+              "option": "It is only chance, with no reason at all",
+              "text": "This gives no cause at all. It makes the second thing the cause of the first."
+            },
+            {
+              "option": "People with a park nearby own the shoes and run more",
+              "text": "This has a third thing behind both. It makes the second thing the cause of the first."
+            },
+            {
+              "option": "Running shoes make people run",
+              "text": "This makes the first thing the cause of the second. It makes the second thing the cause of the first."
+            }
+          ],
+          "right": "People who run a lot buy running shoes. It makes the second thing the cause of the first."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "For 120 students, x is the hours of sleep and y the cups of coffee. A report says: “r = −1.2. Students who sleep more mostly drink less coffee.” Which mistake does the report make?",
+          "answer": "r cannot have this value",
+          "wrong": [
+            {
+              "option": "The data show a correlation, but no cause",
+              "text": "The sentence does not claim a cause. r is always between −1 and 1."
+            },
+            {
+              "option": "The sign of r says the opposite",
+              "text": "Here r is negative, and the sentence fits this sign. r is always between −1 and 1."
+            },
+            {
+              "option": "r is close to 0, so the correlation is weak",
+              "text": "Here r = −1.2 is not close to 0. r is always between −1 and 1."
+            }
+          ],
+          "right": "r cannot have this value. r is always between −1 and 1."
+        }
+      ]
+    }
+  ]
+}

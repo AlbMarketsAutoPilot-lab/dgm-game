@@ -1,0 +1,306 @@
+{
+  "id": "alg1-3.5.3",
+  "number": "3.5.3",
+  "name": "Create scatter plots",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "From data to dots",
+      "text": "Each pair of numbers becomes one dot: the first number goes across, the second one goes up. The number that you want to predict belongs on the y-axis. Choose a scale so that all data fit and use most of the axis. An axis does not need to start at 0. If it starts at another number, subtract this number first, and then divide by the size of a space. Times are often written as hours or years after a start."
+    },
+    {
+      "heading": "Example",
+      "text": "The x-axis starts at 700, with 20 for each space. For x = 1,000, go (1,000 − 700) ÷ 20 spaces: **15** spaces."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "From the hours of training, you want to predict the time for a race. What goes on which axis of the scatter plot?",
+          "answer": "Across: the hours of training, up: the time for a race",
+          "wrong": [
+            {
+              "option": "Across: the number of the dot, up: the time for a race",
+              "text": "Then the plot does not show the hours of training. The number that explains goes across, and the number that depends on it goes up."
+            },
+            {
+              "option": "Across: the hours of training and the time for a race, up: the number of dots",
+              "text": "Each dot needs one number across and one number up. The number that explains goes across, and the number that depends on it goes up."
+            },
+            {
+              "option": "Across: the time for a race, up: the hours of training",
+              "text": "The value that you predict goes up, on the y-axis. The number that explains goes across, and the number that depends on it goes up."
+            }
+          ],
+          "right": "Across: the hours of training, up: the time for a race. The number that explains goes across, and the number that depends on it goes up."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "In a plot, y is the number of guests in a pool at x hours after 7 a.m., and at noon there are 24. Where is this dot?",
+          "answer": "(5, 24)",
+          "wrong": [
+            {
+              "option": "(12, 24)",
+              "text": "Here x is the time since 7 a.m. and not the time on the clock. From 7 a.m. to noon it is 5 hours, so the dot is 5 across and 24 up."
+            },
+            {
+              "option": "(6, 24)",
+              "text": "At 7 a.m., x is 0, not 1. From 7 a.m. to noon it is 5 hours, so the dot is 5 across and 24 up."
+            },
+            {
+              "option": "(24, 5)",
+              "text": "The hours go across, so they stand first. From 7 a.m. to noon it is 5 hours, so the dot is 5 across and 24 up."
+            }
+          ],
+          "right": "(5, 24). From 7 a.m. to noon it is 5 hours, so the dot is 5 across and 24 up."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which scatter plot shows x: 10, 30, 40, 50, 60 and y: 10, 10, 40, 20, 20?",
+          "answer": "Dots at (10, 10), (30, 10), (40, 40), (50, 20), (60, 20)",
+          "wrong": [
+            {
+              "option": "Dots at (10, 40), (30, 10), (40, 10), (50, 20), (60, 20)",
+              "text": "The heights for x = 10 and x = 40 are switched. Take each column as a dot: x across, y up."
+            },
+            {
+              "option": "Dots at (10, 60), (30, 60), (40, 30), (50, 50), (60, 50)",
+              "text": "Here the heights are upside down. Take each column as a dot: x across, y up."
+            },
+            {
+              "option": "Dots at (10, 20), (20, 20), (30, 40), (40, 10), (60, 10)",
+              "text": "Here left and right are switched. Take each column as a dot: x across, y up."
+            }
+          ],
+          "right": "Dots at (10, 10), (30, 10), (40, 40), (50, 20), (60, 20). Take each column as a dot: x across, y up.",
+          "optionPics": {
+            "Dots at (10, 10), (30, 10), (40, 40), (50, 20), (60, 20)": {
+              "kind": "scat",
+              "nx": 6,
+              "ny": 6,
+              "sx": 10,
+              "sy": 10,
+              "pts": [
+                [
+                  10,
+                  10
+                ],
+                [
+                  30,
+                  10
+                ],
+                [
+                  40,
+                  40
+                ],
+                [
+                  50,
+                  20
+                ],
+                [
+                  60,
+                  20
+                ]
+              ],
+              "sm": true
+            },
+            "Dots at (10, 40), (30, 10), (40, 10), (50, 20), (60, 20)": {
+              "kind": "scat",
+              "nx": 6,
+              "ny": 6,
+              "sx": 10,
+              "sy": 10,
+              "pts": [
+                [
+                  10,
+                  40
+                ],
+                [
+                  30,
+                  10
+                ],
+                [
+                  40,
+                  10
+                ],
+                [
+                  50,
+                  20
+                ],
+                [
+                  60,
+                  20
+                ]
+              ],
+              "sm": true
+            },
+            "Dots at (10, 60), (30, 60), (40, 30), (50, 50), (60, 50)": {
+              "kind": "scat",
+              "nx": 6,
+              "ny": 6,
+              "sx": 10,
+              "sy": 10,
+              "pts": [
+                [
+                  10,
+                  60
+                ],
+                [
+                  30,
+                  60
+                ],
+                [
+                  40,
+                  30
+                ],
+                [
+                  50,
+                  50
+                ],
+                [
+                  60,
+                  50
+                ]
+              ],
+              "sm": true
+            },
+            "Dots at (10, 20), (20, 20), (30, 40), (40, 10), (60, 10)": {
+              "kind": "scat",
+              "nx": 6,
+              "ny": 6,
+              "sx": 10,
+              "sy": 10,
+              "pts": [
+                [
+                  60,
+                  10
+                ],
+                [
+                  40,
+                  10
+                ],
+                [
+                  30,
+                  40
+                ],
+                [
+                  20,
+                  20
+                ],
+                [
+                  10,
+                  20
+                ]
+              ],
+              "sm": true
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The smallest of the salaries is 454, and the greatest is 528. The axis has 8 spaces. Which scale shows the data best?",
+          "answer": "Start at 450, 10 per space",
+          "wrong": [
+            {
+              "option": "Start at 450, 5 per space",
+              "text": "The axis ends at 490, but the data go up to 528. From 450, 8 spaces of 10 reach 530. All data fit, and they fill most of the axis."
+            },
+            {
+              "option": "Start at 470, 10 per space",
+              "text": "Values under 470 are not on this axis. From 450, 8 spaces of 10 reach 530. All data fit, and they fill most of the axis."
+            },
+            {
+              "option": "Start at 0, 10 per space",
+              "text": "The axis ends at 80, so no dot is on it. From 450, 8 spaces of 10 reach 530. All data fit, and they fill most of the axis."
+            }
+          ],
+          "right": "Start at 450, 10 per space. From 450, 8 spaces of 10 reach 530. All data fit, and they fill most of the axis."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "One space is 2 across and 10 up. The axes start at x = 22 and y = 80. How many spaces from the corner is the dot (40, 150)?",
+          "answer": "9 across, 7 up",
+          "wrong": [
+            {
+              "option": "7 across, 9 up",
+              "text": "The first number goes across. (40 − 22) ÷ 2 = 9, and (150 − 80) ÷ 10 = 7."
+            },
+            {
+              "option": "10 across, 8 up",
+              "text": "At the corner, you have gone 0 spaces. (40 − 22) ÷ 2 = 9, and (150 − 80) ÷ 10 = 7."
+            },
+            {
+              "option": "20 across, 15 up",
+              "text": "The axes do not start at 0. Subtract 22 and 80 first. (40 − 22) ÷ 2 = 9, and (150 − 80) ÷ 10 = 7."
+            }
+          ],
+          "right": "9 across, 7 up. (40 − 22) ÷ 2 = 9, and (150 − 80) ÷ 10 = 7."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "(2, 30), (4, 50), (6, 40), (8, 30), (14, 20), (16, 20). Which dot is not one of these pairs?",
+          "answer": "(14, 30)",
+          "wrong": [
+            {
+              "option": "(14, 20)",
+              "text": "This pair is in the list, but it has no dot. The list has (14, 20), but the plot has (14, 30)."
+            },
+            {
+              "option": "(2, 30)",
+              "text": "This dot is right: it is in the list. The list has (14, 20), but the plot has (14, 30)."
+            },
+            {
+              "option": "(8, 30)",
+              "text": "This dot is right: it is in the list. The list has (14, 20), but the plot has (14, 30)."
+            }
+          ],
+          "right": "(14, 30). The list has (14, 20), but the plot has (14, 30).",
+          "pic": {
+            "kind": "scat",
+            "nx": 10,
+            "ny": 6,
+            "sx": 2,
+            "sy": 10,
+            "pts": [
+              [
+                2,
+                30
+              ],
+              [
+                4,
+                50
+              ],
+              [
+                6,
+                40
+              ],
+              [
+                8,
+                30
+              ],
+              [
+                14,
+                30
+              ],
+              [
+                16,
+                20
+              ]
+            ],
+            "xl": "weeks",
+            "yl": "minutes"
+          }
+        }
+      ]
+    }
+  ]
+}

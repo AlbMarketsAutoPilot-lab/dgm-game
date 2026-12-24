@@ -1,0 +1,284 @@
+{
+  "id": "alg1-3.2.5",
+  "number": "3.2.5",
+  "name": "Complete a function table from an equation",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Put in, or work back",
+      "text": "The rule tells how to get f(x) from x. If f(x) is missing, put x into the rule: parentheses first, then multiply, then add or subtract. If x is missing, set the rule equal to the output and solve for x. In g(x) = 2f(x) + 1, the input is the value f(x), so use the row of f(x). If the rule has an unknown number m, find m with a complete column first."
+    },
+    {
+      "heading": "Example",
+      "text": "f(x) = 40(x − 5) + 300: for x = 105, the parentheses are 100, so f(105) = 4,000 + 300 = **4,300**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Complete the table for f(x) = −8(x − 3) − 14. Which number is missing?",
+          "answer": "−62",
+          "wrong": [
+            {
+              "option": "62",
+              "text": "The number is right, but its sign is wrong. For x = 9: −8 × 6 − 14 = −48 − 14 = −62."
+            },
+            {
+              "option": "−34",
+              "text": "Watch the sign of the 14. For x = 9: −8 × 6 − 14 = −48 − 14 = −62."
+            },
+            {
+              "option": "−48",
+              "text": "The 14 is missing. For x = 9: −8 × 6 − 14 = −48 − 14 = −62."
+            }
+          ],
+          "right": "−62. For x = 9: −8 × 6 − 14 = −48 − 14 = −62.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "f(x)"
+            ],
+            "rows": [
+              [
+                "−7",
+                "−1",
+                "4",
+                "9"
+              ],
+              [
+                "66",
+                "18",
+                "−22",
+                "?"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Complete the table for g(x) = 4/3 x + 1. Which number is missing?",
+          "answer": "−1/3",
+          "wrong": [
+            {
+              "option": "1/3",
+              "text": "The number is right, but its sign is wrong. For x = −1: 4/3 × (−1) + 1 = −4/3 + 1 = −1/3."
+            },
+            {
+              "option": "1/4",
+              "text": "The fraction is 4/3, not upside down. For x = −1: 4/3 × (−1) + 1 = −4/3 + 1 = −1/3."
+            },
+            {
+              "option": "7/3",
+              "text": "Watch the signs: 4/3 × (−1) = −4/3. For x = −1: 4/3 × (−1) + 1 = −4/3 + 1 = −1/3."
+            }
+          ],
+          "right": "−1/3. For x = −1: 4/3 × (−1) + 1 = −4/3 + 1 = −1/3.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "g(x)"
+            ],
+            "rows": [
+              [
+                "−4",
+                "−1",
+                "5",
+                "9"
+              ],
+              [
+                "−13/3",
+                "?",
+                "23/3",
+                "13"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The table belongs to h(x) = 6x + 10. What is missing?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "−3",
+              "text": "The number is right, but its sign is wrong. 6x + 10 = 28, so 6x = 18 and x = 3."
+            },
+            {
+              "option": "2",
+              "text": "That is 1 too little. 6x + 10 = 28, so 6x = 18 and x = 3."
+            },
+            {
+              "option": "1",
+              "text": "That is 2 too little. 6x + 10 = 28, so 6x = 18 and x = 3."
+            }
+          ],
+          "right": "3. 6x + 10 = 28, so 6x = 18 and x = 3.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "h(x)"
+            ],
+            "rows": [
+              [
+                "−5",
+                "?",
+                "4",
+                "7"
+              ],
+              [
+                "−20",
+                "28",
+                "34",
+                "52"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Complete the table for f(x) = −2.9x − 6.8. Which number is missing?",
+          "answer": "−21.3",
+          "wrong": [
+            {
+              "option": "21.3",
+              "text": "The number is right, but its sign is wrong. For x = 5: −2.9 × 5 = −14.5, and −14.5 − 6.8 = −21.3."
+            },
+            {
+              "option": "−7.7",
+              "text": "Watch the sign of the 6.8. For x = 5: −2.9 × 5 = −14.5, and −14.5 − 6.8 = −21.3."
+            },
+            {
+              "option": "−15.18",
+              "text": "Line up the decimal points. For x = 5: −2.9 × 5 = −14.5, and −14.5 − 6.8 = −21.3."
+            }
+          ],
+          "right": "−21.3. For x = 5: −2.9 × 5 = −14.5, and −14.5 − 6.8 = −21.3.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "f(x)"
+            ],
+            "rows": [
+              [
+                "−5",
+                "5",
+                "6",
+                "9"
+              ],
+              [
+                "7.7",
+                "?",
+                "−24.2",
+                "−32.9"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Complete the table for g(x) = 4f(x) + 12. Which number is missing?",
+          "answer": "−16",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "The number is right, but its sign is wrong. f(x) is −7 there: 4 × (−7) + 12 = −28 + 12 = −16."
+            },
+            {
+              "option": "−28",
+              "text": "The 12 is missing. f(x) is −7 there: 4 × (−7) + 12 = −28 + 12 = −16."
+            },
+            {
+              "option": "−40",
+              "text": "Watch the sign of the 12. f(x) is −7 there: 4 × (−7) + 12 = −28 + 12 = −16."
+            }
+          ],
+          "right": "−16. f(x) is −7 there: 4 × (−7) + 12 = −28 + 12 = −16.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "f(x)",
+              "g(x)"
+            ],
+            "rows": [
+              [
+                "−6",
+                "−5",
+                "1",
+                "6"
+              ],
+              [
+                "−10",
+                "−7",
+                "12",
+                "14"
+              ],
+              [
+                "−28",
+                "?",
+                "60",
+                "68"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "First find m in f(x) = mx + 11. Which number is missing?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "−2",
+              "text": "The number is right, but its sign is wrong. 56 = m × 10 + 11 gives m = 9/2. Then 9/2 × (−2) + 11 = −9 + 11 = 2."
+            },
+            {
+              "option": "−9",
+              "text": "The 11 is missing. 56 = m × 10 + 11 gives m = 9/2. Then 9/2 × (−2) + 11 = −9 + 11 = 2."
+            },
+            {
+              "option": "1",
+              "text": "That is 1 too little. 56 = m × 10 + 11 gives m = 9/2. Then 9/2 × (−2) + 11 = −9 + 11 = 2."
+            }
+          ],
+          "right": "2. 56 = m × 10 + 11 gives m = 9/2. Then 9/2 × (−2) + 11 = −9 + 11 = 2.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "f(x)"
+            ],
+            "rows": [
+              [
+                "−2",
+                "10"
+              ],
+              [
+                "?",
+                "56"
+              ]
+            ],
+            "xy": true
+          }
+        }
+      ]
+    }
+  ]
+}

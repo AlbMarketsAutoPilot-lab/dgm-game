@@ -1,0 +1,183 @@
+{
+  "id": "alg1-3.3.1",
+  "number": "3.3.1",
+  "name": "Transformations of linear functions",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Outside or inside?",
+      "text": "A change outside of f(x) changes the output: f(x) + 5 moves the graph 5 units up, f(x) − 5 moves it down. A change inside the parentheses changes the input: f(x − 5) moves the graph 5 units to the right, and f(x + 5) to the left. Multiplying by a number stretches: k times f(x) multiplies the slope and the y-intercept, but f(kx) multiplies only the slope. For the new rule, put the change into the rule of f and combine."
+    },
+    {
+      "heading": "Example",
+      "text": "f(x) = 20x + 30. Then f(x − 100) = 20(x − 100) + 30 = 20x − 2,000 + 30, so it is **20x − 1,970**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "g(x) = f(x + 2). How does the graph of f move to become the graph of g?",
+          "answer": "2 units left",
+          "wrong": [
+            {
+              "option": "2 units up",
+              "text": "2 is added to x itself, so the graph moves left or right. g has at x = −2 the value that f has at 0, so the graph moves to the left."
+            },
+            {
+              "option": "2 units down",
+              "text": "2 is added to x itself, so the graph moves left or right. g has at x = −2 the value that f has at 0, so the graph moves to the left."
+            },
+            {
+              "option": "2 units right",
+              "text": "The direction is the opposite one. g has at x = −2 the value that f has at 0, so the graph moves to the left."
+            }
+          ],
+          "right": "2 units left. g has at x = −2 the value that f has at 0, so the graph moves to the left."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The graph of f(x) = 3x + 12 moves 6 units up. Which function g do you get?",
+          "answer": "g(x) = 3x + 18",
+          "wrong": [
+            {
+              "option": "g(x) = 3x + 6",
+              "text": "The 12 of f is still there. Add 6. 12 + 6 = 18, and the slope stays 3."
+            },
+            {
+              "option": "g(x) = 3x + 30",
+              "text": "6 is added to f(x), not x. 12 + 6 = 18, and the slope stays 3."
+            },
+            {
+              "option": "g(x) = 9x + 12",
+              "text": "6 changes the y-intercept, not the slope. 12 + 6 = 18, and the slope stays 3."
+            }
+          ],
+          "right": "g(x) = 3x + 18. 12 + 6 = 18, and the slope stays 3."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "f(x) = −8x + 4 and g(x) = f(x − 1). What is the rule of g?",
+          "answer": "g(x) = −8x + 12",
+          "wrong": [
+            {
+              "option": "g(x) = −8x − 4",
+              "text": "Put x − 1 in for x. −8(x − 1) + 4: the slope stays −8, and the y-intercept is 12."
+            },
+            {
+              "option": "g(x) = −8x + 3",
+              "text": "Multiply −1 by the slope −8, too: it is added to x. −8(x − 1) + 4: the slope stays −8, and the y-intercept is 12."
+            },
+            {
+              "option": "g(x) = −8x + 8",
+              "text": "The 4 is missing. −8(x − 1) + 4: the slope stays −8, and the y-intercept is 12."
+            }
+          ],
+          "right": "g(x) = −8x + 12. −8(x − 1) + 4: the slope stays −8, and the y-intercept is 12."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The function g is f(2x), and f(x) = −9x − 12. Which rule is g?",
+          "answer": "g(x) = −18x − 12",
+          "wrong": [
+            {
+              "option": "g(x) = −9x − 24",
+              "text": "The slope changes, too: multiply it by 2. Put 2x in for x: −9 × 2 = −18, and the 12 stays."
+            },
+            {
+              "option": "g(x) = −18x − 24",
+              "text": "Only x is multiplied by 2, not the 12. Put 2x in for x: −9 × 2 = −18, and the 12 stays."
+            },
+            {
+              "option": "g(x) = −9x − 10",
+              "text": "Multiply by 2, do not add it. Put 2x in for x: −9 × 2 = −18, and the 12 stays."
+            }
+          ],
+          "right": "g(x) = −18x − 12. Put 2x in for x: −9 × 2 = −18, and the 12 stays."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How do you get g from f?",
+          "answer": "g(x) = f(x) + 3",
+          "wrong": [
+            {
+              "option": "g(x) = 3f(x)",
+              "text": "That would change the slope, but the two lines are parallel. At every x, g is 3 greater than f."
+            },
+            {
+              "option": "g(x) = f(x + 3)",
+              "text": "That moves f 3 units left. At every x, g is 3 greater than f."
+            },
+            {
+              "option": "g(x) = f(x) − 3",
+              "text": "Every point of g is 3 above the point of f with the same x. At every x, g is 3 greater than f."
+            }
+          ],
+          "right": "g(x) = f(x) + 3. At every x, g is 3 greater than f.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "lns": [
+              {
+                "p": [
+                  [
+                    -2,
+                    -1
+                  ],
+                  [
+                    2,
+                    -3
+                  ]
+                ],
+                "n": "f"
+              },
+              {
+                "p": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "n": "g"
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "First, f(x) = −7x + 9 is multiplied by −1. Then the graph moves 14 units up. Which function g do you get?",
+          "answer": "g(x) = 7x + 5",
+          "wrong": [
+            {
+              "option": "g(x) = −7x + 5",
+              "text": "Multiply the slope by −1, too. −1 × (−7) = 7, and −1 × 9 + 14 = 5."
+            },
+            {
+              "option": "g(x) = 7x − 23",
+              "text": "Watch the sign of the 14. −1 × (−7) = 7, and −1 × 9 + 14 = 5."
+            },
+            {
+              "option": "g(x) = 7x + 23",
+              "text": "Multiply the 9 by −1, too. −1 × (−7) = 7, and −1 × 9 + 14 = 5."
+            }
+          ],
+          "right": "g(x) = 7x + 5. −1 × (−7) = 7, and −1 × 9 + 14 = 5."
+        }
+      ]
+    }
+  ]
+}
