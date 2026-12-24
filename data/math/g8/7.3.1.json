@@ -1,0 +1,315 @@
+{
+  "id": "g8-7.3.1",
+  "number": "7.3.1",
+  "name": "Pythagorean theorem: word problems",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Draw the right triangle",
+      "text": "Many stories hide a right triangle: a wall and the ground, north and east, the sides of a rectangle. Make a small drawing, mark the right angle, and write the numbers at the sides. The slanted line, such as a ladder, a wire or a diagonal, is the hypotenuse. Then add squares, or subtract them for a leg. In a box, use the theorem twice: first for the diagonal of the bottom, then with the height. At the end, read what the question asks for."
+    },
+    {
+      "heading": "Example",
+      "text": "You go 120 steps north and 209 steps east. 120² = 14,400 and 209² = 43,681. Together they are 58,081, so the straight way back is √58,081 = **241** steps."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A poster is 32 centimeters wide and 24 centimeters high. How many centimeters is it from corner to opposite corner?",
+          "answer": "40",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "The legs are only subtracted. The hypotenuse is always the longest side. The hypotenuse is missing, so add the squares of the legs: 24² + 32² = 576 + 1,024 = 1,600, and √1,600 = 40."
+            },
+            {
+              "option": "28",
+              "text": "That is halfway between the legs. The hypotenuse is always the longest side. The hypotenuse is missing, so add the squares of the legs: 24² + 32² = 576 + 1,024 = 1,600, and √1,600 = 40."
+            },
+            {
+              "option": "39",
+              "text": "That is 1 too little. The hypotenuse is missing, so add the squares of the legs: 24² + 32² = 576 + 1,024 = 1,600, and √1,600 = 40."
+            }
+          ],
+          "right": "40. The hypotenuse is missing, so add the squares of the legs: 24² + 32² = 576 + 1,024 = 1,600, and √1,600 = 40."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A kite flies on a tight string of 75 meters. It is above a spot 60 meters away from the start of the string on the ground. How many meters high is the kite?",
+          "answer": "45",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "The sides are only subtracted. Square them first. A leg is missing, so subtract the squares: 75² − 60² = 5,625 − 3,600 = 2,025, and √2,025 = 45."
+            },
+            {
+              "option": "44",
+              "text": "That is 1 too little. A leg is missing, so subtract the squares: 75² − 60² = 5,625 − 3,600 = 2,025, and √2,025 = 45."
+            },
+            {
+              "option": "135",
+              "text": "The sides are only added. A leg is shorter than the hypotenuse. A leg is missing, so subtract the squares: 75² − 60² = 5,625 − 3,600 = 2,025, and √2,025 = 45."
+            }
+          ],
+          "right": "45. A leg is missing, so subtract the squares: 75² − 60² = 5,625 − 3,600 = 2,025, and √2,025 = 45."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Around two sides of a meadow, the way is 24 meters and then 32 meters. Tao takes the diagonal instead. How many meters shorter is his way?",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "The way along the sides is 24 + 32. Subtract the diagonal from it. 24² + 32² = 576 + 1,024 = 1,600, and √1,600 = 40. The way along the sides is 24 + 32 = 56, and 56 − 40 = 16."
+            },
+            {
+              "option": "72",
+              "text": "The way goes along two sides only, not all around. 24² + 32² = 576 + 1,024 = 1,600, and √1,600 = 40. The way along the sides is 24 + 32 = 56, and 56 − 40 = 16."
+            },
+            {
+              "option": "40",
+              "text": "That is the length of the diagonal. The question asks for the difference. 24² + 32² = 576 + 1,024 = 1,600, and √1,600 = 40. The way along the sides is 24 + 32 = 56, and 56 − 40 = 16."
+            }
+          ],
+          "right": "16. 24² + 32² = 576 + 1,024 = 1,600, and √1,600 = 40. The way along the sides is 24 + 32 = 56, and 56 − 40 = 16."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A roof is 10 meters wide at the bottom and 2 meters high in the middle. Both sides are equal. How many meters long is one slanted side, to the nearest tenth?",
+          "answer": "5.4",
+          "wrong": [
+            {
+              "option": "3.5",
+              "text": "That is halfway between the legs. The hypotenuse is always the longest side. Half of the width is 5. 2² + 5² = 29, and √29 is about 5.4."
+            },
+            {
+              "option": "7",
+              "text": "The legs are only added. Square them first, add, and take the square root. Half of the width is 5. 2² + 5² = 29, and √29 is about 5.4."
+            },
+            {
+              "option": "29",
+              "text": "That is the square of the hypotenuse. Take the square root. Half of the width is 5. 2² + 5² = 29, and √29 is about 5.4."
+            }
+          ],
+          "right": "5.4. Half of the width is 5. 2² + 5² = 29, and √29 is about 5.4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How long is the inside diagonal of the box, in centimeters?",
+          "answer": "90",
+          "wrong": [
+            {
+              "option": "150",
+              "text": "The three edges are only added. Use the theorem twice. The diagonal of the bottom is √6,500, as 70² + 40² = 6,500. With the height: 6,500 + 40² = 8,100, and √8,100 = 90."
+            },
+            {
+              "option": "8,100",
+              "text": "That is the square of the length. Take the square root. The diagonal of the bottom is √6,500, as 70² + 40² = 6,500. With the height: 6,500 + 40² = 8,100, and √8,100 = 90."
+            },
+            {
+              "option": "110",
+              "text": "Two edges are only added. Square them first. The diagonal of the bottom is √6,500, as 70² + 40² = 6,500. With the height: 6,500 + 40² = 8,100, and √8,100 = 90."
+            }
+          ],
+          "right": "90. The diagonal of the bottom is √6,500, as 70² + 40² = 6,500. With the height: 6,500 + 40² = 8,100, and √8,100 = 90.",
+          "pic": {
+            "kind": "prism",
+            "cols": [
+              [
+                70,
+                40
+              ]
+            ],
+            "w": 40,
+            "u": "cm"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The lower end of an 8.5-meter ladder is moved from 3.6 to 4 meters away from the wall. How many meters lower does the top of the ladder touch the wall now?",
+          "answer": "0.2",
+          "wrong": [
+            {
+              "option": "0.1",
+              "text": "That is 0.1 too little. First: 8.5² − 3.6² = 72.25 − 12.96 = 59.29, and √59.29 = 7.7. Then: 8.5² − 4² = 72.25 − 16 = 56.25, and √56.25 = 7.5. 7.7 − 7.5 = 0.2."
+            },
+            {
+              "option": "1",
+              "text": "Compare the two heights, not the ladder and a height. First: 8.5² − 3.6² = 72.25 − 12.96 = 59.29, and √59.29 = 7.7. Then: 8.5² − 4² = 72.25 − 16 = 56.25, and √56.25 = 7.5. 7.7 − 7.5 = 0.2."
+            },
+            {
+              "option": "0.8",
+              "text": "Compare the two heights, not the ladder and a height. First: 8.5² − 3.6² = 72.25 − 12.96 = 59.29, and √59.29 = 7.7. Then: 8.5² − 4² = 72.25 − 16 = 56.25, and √56.25 = 7.5. 7.7 − 7.5 = 0.2."
+            }
+          ],
+          "right": "0.2. First: 8.5² − 3.6² = 72.25 − 12.96 = 59.29, and √59.29 = 7.7. Then: 8.5² − 4² = 72.25 − 16 = 56.25, and √56.25 = 7.5. 7.7 − 7.5 = 0.2."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Draw the right triangle",
+        "text": "Many stories hide a right triangle: a wall and the ground, north and east, the sides of a rectangle. Make a small drawing, mark the right angle, and write the numbers at the sides. The slanted line, such as a ladder, a wire or a diagonal, is the hypotenuse. Then add squares, or subtract them for a leg. In a box, use the theorem twice: first for the diagonal of the bottom, then with the height. At the end, read what the question asks for."
+      },
+      {
+        "heading": "Example",
+        "text": "You go 120 steps north and 209 steps east. 120² = 14,400 and 209² = 43,681. Together they are 58,081, so the straight way back is √58,081 = **241** steps."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A drone rises 16 feet straight up and then flies 30 feet to the side. How many feet is it from its start now?",
+            "answer": "34",
+            "wrong": [
+              {
+                "option": "46",
+                "text": "The legs are only added. Square them first, add, and take the square root. The hypotenuse is missing, so add the squares of the legs: 16² + 30² = 256 + 900 = 1,156, and √1,156 = 34."
+              },
+              {
+                "option": "1,156",
+                "text": "That is the square of the hypotenuse. Take the square root. The hypotenuse is missing, so add the squares of the legs: 16² + 30² = 256 + 900 = 1,156, and √1,156 = 34."
+              },
+              {
+                "option": "35",
+                "text": "That is 1 too much. The hypotenuse is missing, so add the squares of the legs: 16² + 30² = 256 + 900 = 1,156, and √1,156 = 34."
+              }
+            ],
+            "right": "34. The hypotenuse is missing, so add the squares of the legs: 16² + 30² = 256 + 900 = 1,156, and √1,156 = 34."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A screen has a diagonal of 52 inches and is 20 inches high. How many inches wide is it?",
+            "answer": "48",
+            "wrong": [
+              {
+                "option": "36",
+                "text": "That is halfway between the two sides. Work with the squares. A leg is missing, so subtract the squares: 52² − 20² = 2,704 − 400 = 2,304, and √2,304 = 48."
+              },
+              {
+                "option": "32",
+                "text": "The sides are only subtracted. Square them first. A leg is missing, so subtract the squares: 52² − 20² = 2,704 − 400 = 2,304, and √2,304 = 48."
+              },
+              {
+                "option": "47",
+                "text": "That is 1 too little. A leg is missing, so subtract the squares: 52² − 20² = 2,704 − 400 = 2,304, and √2,304 = 48."
+              }
+            ],
+            "right": "48. A leg is missing, so subtract the squares: 52² − 20² = 2,704 − 400 = 2,304, and √2,304 = 48."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Around two sides of a park, the way is 30 yards and then 40 yards. Tao takes the diagonal instead. How many yards shorter is his way?",
+            "answer": "20",
+            "wrong": [
+              {
+                "option": "50",
+                "text": "That is the length of the diagonal. The question asks for the difference. 30² + 40² = 900 + 1,600 = 2,500, and √2,500 = 50. The way along the sides is 30 + 40 = 70, and 70 − 50 = 20."
+              },
+              {
+                "option": "70",
+                "text": "That is the way along two sides. Subtract the diagonal. 30² + 40² = 900 + 1,600 = 2,500, and √2,500 = 50. The way along the sides is 30 + 40 = 70, and 70 − 50 = 20."
+              },
+              {
+                "option": "90",
+                "text": "The way goes along two sides only, not all around. 30² + 40² = 900 + 1,600 = 2,500, and √2,500 = 50. The way along the sides is 30 + 40 = 70, and 70 − 50 = 20."
+              }
+            ],
+            "right": "20. 30² + 40² = 900 + 1,600 = 2,500, and √2,500 = 50. The way along the sides is 30 + 40 = 70, and 70 − 50 = 20."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Find the diagonal of a screen that measures 45 by 19 inches. Give it in inches, to the nearest tenth.",
+            "answer": "48.8",
+            "wrong": [
+              {
+                "option": "2,386",
+                "text": "That is the square of the hypotenuse. Take the square root. The hypotenuse is missing, so add the squares of the legs: 19² + 45² = 2,386, and √2,386 is about 48.8."
+              },
+              {
+                "option": "64",
+                "text": "The legs are only added. Square them first, add, and take the square root. The hypotenuse is missing, so add the squares of the legs: 19² + 45² = 2,386, and √2,386 is about 48.8."
+              },
+              {
+                "option": "48.9",
+                "text": "Look at the digit after the tenths again when you round. The hypotenuse is missing, so add the squares of the legs: 19² + 45² = 2,386, and √2,386 is about 48.8."
+              }
+            ],
+            "right": "48.8. The hypotenuse is missing, so add the squares of the legs: 19² + 45² = 2,386, and √2,386 is about 48.8."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Find the longest stick that fits in the box, in inches.",
+            "answer": "63",
+            "wrong": [
+              {
+                "option": "105",
+                "text": "The three edges are only added. Use the theorem twice. The diagonal of the bottom is √3,528, as 42² + 42² = 3,528. With the height: 3,528 + 21² = 3,969, and √3,969 = 63."
+              },
+              {
+                "option": "84",
+                "text": "Two edges are only added. Square them first. The diagonal of the bottom is √3,528, as 42² + 42² = 3,528. With the height: 3,528 + 21² = 3,969, and √3,969 = 63."
+              },
+              {
+                "option": "3,969",
+                "text": "That is the square of the length. Take the square root. The diagonal of the bottom is √3,528, as 42² + 42² = 3,528. With the height: 3,528 + 21² = 3,969, and √3,969 = 63."
+              }
+            ],
+            "right": "63. The diagonal of the bottom is √3,528, as 42² + 42² = 3,528. With the height: 3,528 + 21² = 3,969, and √3,969 = 63.",
+            "pic": {
+              "kind": "prism",
+              "cols": [
+                [
+                  42,
+                  21
+                ]
+              ],
+              "w": 42,
+              "u": "in."
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Two poles are 13 and 27 feet high and stand 48 feet apart. How many feet long is a straight cable from top to top?",
+            "answer": "50",
+            "wrong": [
+              {
+                "option": "14",
+                "text": "That is the difference of the heights, one leg of the triangle. The legs are 27 − 13 = 14 and 48. 14² + 48² = 196 + 2,304 = 2,500, and √2,500 = 50."
+              },
+              {
+                "option": "75",
+                "text": "The lengths are only added. Draw the right triangle at the top. The legs are 27 − 13 = 14 and 48. 14² + 48² = 196 + 2,304 = 2,500, and √2,500 = 50."
+              },
+              {
+                "option": "62",
+                "text": "The two legs are only added. Square them first. The legs are 27 − 13 = 14 and 48. 14² + 48² = 196 + 2,304 = 2,500, and √2,500 = 50."
+              }
+            ],
+            "right": "50. The legs are 27 − 13 = 14 and 48. 14² + 48² = 196 + 2,304 = 2,500, and √2,500 = 50."
+          }
+        ]
+      }
+    ]
+  }
+}

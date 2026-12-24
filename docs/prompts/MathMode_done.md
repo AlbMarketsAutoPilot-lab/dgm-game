@@ -1970,7 +1970,16 @@
   **Metric and US:** 6.6.3, 6.6.5, 6.7.2, 6.10.2. **Tests:** `checkT6` in `test/g8/check06.ts` reads every move in words or as a rule,
   moves the drawn corners itself, and measures angles and sides in the drawings. **Pictures:** `angs` (`src/render/art-angle.ts`) is
   new; `quad4` has figures with their images (`figs`) and a mirror line (`mir`). Seen at 390x844, 360x640 and 844x390.
-- **Next:** Grade 8 Topic 7, in a new session (medium effort), from its card `docs/prompts/MathMode_M9_G8.md`, which ends with the
+- **Grade 8 Topic 7 "Understand and Apply the Pythagorean Theorem" (M9, 24 Dec 2026), 7 chapters, 7.1.1 to 7.4.2** (owner's list, 4
+  lessons; no chapter created; the "Checkpoint opportunity" lines are no chapters). `src/math/g8/t07.ts`, 42 question makers (Common Core
+  8.G.B.6-8): the squares on the sides and the proof with four equal triangles in a square; the hypotenuse, a leg, or both cases for a third
+  side; exact roots and tenths; the first wrong line of a solution; two triangles in a row or side by side; the converse as a test, also with
+  roots and for a corner that is too wide or too narrow; stories in the plane and in a box, and a ladder that slides; distances on the plane,
+  on a map and with a missing coordinate; perimeters with a side that must be found first.
+  **Metric and US:** 7.2.1, 7.3.1, 7.4.1, 7.4.2. **Tests:** `checkT7` in `test/g8/check07.ts` measures every drawn triangle by its own
+  scale and knows each story in its own words. **Pictures:** no new kind; `afig` has `tall` (figures as high as wide). Seen at 390x844,
+  360x640 and 844x390.
+- **Next:** Grade 8 Topic 8, in a new session (medium effort), from its card `docs/prompts/MathMode_M9_G8.md`, which ends with the
   prompts to paste.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

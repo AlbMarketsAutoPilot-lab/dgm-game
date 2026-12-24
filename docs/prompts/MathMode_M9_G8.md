@@ -176,6 +176,10 @@ Do as Grade 7 Topic 1 did, with g8. The model is its commit (print it without th
   `seq`) knows its words, its rule, its way back and its slips, which are moves themselves; `shape` and `scene` find figures that fit
   the plane; `tri3` a triangle from two angles, `corn` an angle in it, `pair` two similar triangles, `flip` a mirrored drawing.
 - `check06.ts` reads a move from words or a rule (`move`), compares shapes (`ratio`) and measures angles: export them there, do not copy them.
+- Right triangles are in `g8/t07.ts` (Topic 7; add `export` for what you need): `TR` all whole-number ones up to 100, `sC` and `sA` the slips for
+  a hypotenuse and a leg, `wC` and `wA` the worked steps, `nT` a length to the nearest tenth, `tri` a triangle to scale, `BX` boxes with a
+  whole diagonal. `afig` with `tall: true` draws figures that are as high as wide.
+- "foot" (the lower end of a ladder) counts as a US unit in the tests: write "lower end" or "base". A "square yard" is a unit, too.
 - Give the ends of parallel lines room past a triangle, or the arrow mark lies on a letter or an angle.
 - Two labels in one triangle need room: limit the angles or the size (about 160 px for two angles at one side).
 - A coordinate that is −0 makes the chapter file differ from the code: add `+ 0`.
