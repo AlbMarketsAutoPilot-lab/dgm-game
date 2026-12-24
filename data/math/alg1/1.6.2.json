@@ -1,0 +1,149 @@
+{
+  "id": "alg1-1.6.2",
+  "number": "1.6.2",
+  "name": "Solve compound inequalities",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Three parts at once",
+      "text": "In 3 < 2x + 1 ≤ 9, do each step in all three parts: subtract 1, and then divide by 2. If you divide by a negative number, both signs turn around. Then write the solution with the lesser number on the left. With “or”, solve each part on its own. A number is a solution if at least one part is true. With “and”, both must be true: take the numbers that the two solutions have in common. There may be none, and with “or” it may be every number."
+    },
+    {
+      "heading": "Example",
+      "text": "−700 < 2x + 100 < 900: subtract 100, so −800 < 2x < 800. Divide by 2: **−400 < x < 400**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Solve −2 ≤ t − 4 ≤ 4.",
+          "answer": "2 ≤ t ≤ 8",
+          "wrong": [
+            {
+              "option": "2 < t < 8",
+              "text": "Look at the signs again: < and > leave the number itself out, ≤ and ≥ take it in. Add 4 in all three parts: 2 ≤ t ≤ 8."
+            },
+            {
+              "option": "−6 ≤ t ≤ 0",
+              "text": "Add 4 in all three parts, do not subtract it. Add 4 in all three parts: 2 ≤ t ≤ 8."
+            },
+            {
+              "option": "t ≤ 2 or t ≥ 8",
+              "text": "Those are the numbers outside. Both parts must be true here, so the numbers lie between. Add 4 in all three parts: 2 ≤ t ≤ 8."
+            }
+          ],
+          "right": "2 ≤ t ≤ 8. Add 4 in all three parts: 2 ≤ t ≤ 8."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Solve y + 9 ≤ 14 or 2y − 9 ≥ 7.",
+          "answer": "y ≤ 5 or y ≥ 8",
+          "wrong": [
+            {
+              "option": "y < 5 or y ≥ 8",
+              "text": "Look at the signs again: < and > leave the number itself out, ≤ and ≥ take it in. Subtract 9: y ≤ 5. Add 9: 2y ≥ 16. Divide by 2: y ≥ 8. One of the two parts is enough."
+            },
+            {
+              "option": "y < 5 or y > 8",
+              "text": "Look at the signs again: < and > leave the number itself out, ≤ and ≥ take it in. Subtract 9: y ≤ 5. Add 9: 2y ≥ 16. Divide by 2: y ≥ 8. One of the two parts is enough."
+            },
+            {
+              "option": "y ≤ −8 or y ≥ −5",
+              "text": "The signs of the two numbers are wrong. Subtract 9: y ≤ 5. Add 9: 2y ≥ 16. Divide by 2: y ≥ 8. One of the two parts is enough."
+            }
+          ],
+          "right": "y ≤ 5 or y ≥ 8. Subtract 9: y ≤ 5. Add 9: 2y ≥ 16. Divide by 2: y ≥ 8. One of the two parts is enough."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Solve 33 < 5n + 8 ≤ 63.",
+          "answer": "5 < n ≤ 11",
+          "wrong": [
+            {
+              "option": "5 < n < 11",
+              "text": "Look at the signs again: < and > leave the number itself out, ≤ and ≥ take it in. Subtract 8 in all three parts: 25 < 5n ≤ 55. Divide all three parts by 5: 5 < n ≤ 11."
+            },
+            {
+              "option": "5 ≤ n < 11",
+              "text": "Look at the signs again: < and > leave the number itself out, ≤ and ≥ take it in. Subtract 8 in all three parts: 25 < 5n ≤ 55. Divide all three parts by 5: 5 < n ≤ 11."
+            },
+            {
+              "option": "−11 ≤ n < −5",
+              "text": "The signs of the two numbers are wrong. Subtract 8 in all three parts: 25 < 5n ≤ 55. Divide all three parts by 5: 5 < n ≤ 11."
+            }
+          ],
+          "right": "5 < n ≤ 11. Subtract 8 in all three parts: 25 < 5n ≤ 55. Divide all three parts by 5: 5 < n ≤ 11."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "For which numbers x is 21 < −6x + 15 < 51 true?",
+          "answer": "−6 < x < −1",
+          "wrong": [
+            {
+              "option": "−6 ≤ x ≤ −1",
+              "text": "Look at the signs again: < and > leave the number itself out, ≤ and ≥ take it in. Subtract 15 in all three parts: 6 < −6x < 36. Divide all three parts by −6 and turn both signs around: −1 > x > −6, that is −6 < x < −1."
+            },
+            {
+              "option": "−11 < x < −6",
+              "text": "Subtract 15 in all three parts, do not add it. Subtract 15 in all three parts: 6 < −6x < 36. Divide all three parts by −6 and turn both signs around: −1 > x > −6, that is −6 < x < −1."
+            },
+            {
+              "option": "x < −6 or x > −1",
+              "text": "Those are the numbers outside. Both parts must be true here, so the numbers lie between. Subtract 15 in all three parts: 6 < −6x < 36. Divide all three parts by −6 and turn both signs around: −1 > x > −6, that is −6 < x < −1."
+            }
+          ],
+          "right": "−6 < x < −1. Subtract 15 in all three parts: 6 < −6x < 36. Divide all three parts by −6 and turn both signs around: −1 > x > −6, that is −6 < x < −1."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What are all solutions of 3x − 2 > −11 and 3x − 4 > 8?",
+          "answer": "x > 4",
+          "wrong": [
+            {
+              "option": "x > −3",
+              "text": "“And”: both parts must be true. Add 2: 3x > −9. Divide by 3: x > −3. Add 4: 3x > 12. Divide by 3: x > 4. “And”: both parts must be true. So x > 4."
+            },
+            {
+              "option": "Every number",
+              "text": "Not every number makes it true. Add 2: 3x > −9. Divide by 3: x > −3. Add 4: 3x > 12. Divide by 3: x > 4. “And”: both parts must be true. So x > 4."
+            },
+            {
+              "option": "No number",
+              "text": "There are numbers that make it true. Add 2: 3x > −9. Divide by 3: x > −3. Add 4: 3x > 12. Divide by 3: x > 4. “And”: both parts must be true. So x > 4."
+            }
+          ],
+          "right": "x > 4. Add 2: 3x > −9. Divide by 3: x > −3. Add 4: 3x > 12. Divide by 3: x > 4. “And”: both parts must be true. So x > 4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many integers k make −1 < −k + 13 < 11 true?",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "That is 1 too little. Subtract 13 in all three parts: −14 < −k < −2. Divide all three parts by −1 and turn both signs around: 14 > k > 2, that is 2 < k < 14. The integers go from 3 to 13."
+            },
+            {
+              "option": "9",
+              "text": "That is 2 too little. Subtract 13 in all three parts: −14 < −k < −2. Divide all three parts by −1 and turn both signs around: 14 > k > 2, that is 2 < k < 14. The integers go from 3 to 13."
+            },
+            {
+              "option": "8",
+              "text": "That is 3 too little. Subtract 13 in all three parts: −14 < −k < −2. Divide all three parts by −1 and turn both signs around: 14 > k > 2, that is 2 < k < 14. The integers go from 3 to 13."
+            }
+          ],
+          "right": "11. Subtract 13 in all three parts: −14 < −k < −2. Divide all three parts by −1 and turn both signs around: 14 > k > 2, that is 2 < k < 14. The integers go from 3 to 13."
+        }
+      ]
+    }
+  ]
+}

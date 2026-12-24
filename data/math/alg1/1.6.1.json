@@ -1,0 +1,227 @@
+{
+  "id": "alg1-1.6.1",
+  "number": "1.6.1",
+  "name": "Write compound inequalities from graphs",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Read two circles",
+      "text": "A graph with two circles belongs to a compound inequality. If the line is between the circles, both parts are true at the same time: x > 1 and x < 6, or shorter 1 < x < 6. If two arrows go outward, one part is enough: x < 1 or x > 6. There is no short form for “or”. An open circle means < or >, a closed one ≤ or ≥. Look at each circle on its own, and write the lesser number on the left."
+    },
+    {
+      "heading": "Example",
+      "text": "Closed circle at −200, open circle at 500, line between them: **−200 ≤ x < 500**. The number −200 belongs to it, and 500 does not."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which numbers x does this graph show?",
+          "answer": "5 < x < 12",
+          "wrong": [
+            {
+              "option": "x < 5 or x > 12",
+              "text": "Those are the numbers outside. Here the line is between the two circles. Open circle at 5, open circle at 12, line between."
+            },
+            {
+              "option": "5 ≤ x < 12",
+              "text": "An open circle leaves the number itself out, a closed one takes it in. Open circle at 5, open circle at 12, line between."
+            },
+            {
+              "option": "−12 < x < −5",
+              "text": "The signs of the two numbers are wrong. Open circle at 5, open circle at 12, line between."
+            }
+          ],
+          "right": "5 < x < 12. Open circle at 5, open circle at 12, line between.",
+          "pic": {
+            "kind": "ray",
+            "lo": 3,
+            "hi": 14,
+            "lab": 2,
+            "at": 5,
+            "open": true,
+            "dir": 1,
+            "to": [
+              12,
+              true
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which numbers x does this graph show?",
+          "answer": "x < −4 or x ≥ 2",
+          "wrong": [
+            {
+              "option": "x ≤ −2 or x > 4",
+              "text": "The signs of the two numbers are wrong. Open circle at −4, arrow to the left; closed circle at 2, arrow to the right."
+            },
+            {
+              "option": "−4 < x ≤ 2",
+              "text": "Those are the numbers between. Here two arrows go outward. Open circle at −4, arrow to the left; closed circle at 2, arrow to the right."
+            },
+            {
+              "option": "x < −4 or x > 2",
+              "text": "An open circle leaves the number itself out, a closed one takes it in. Open circle at −4, arrow to the left; closed circle at 2, arrow to the right."
+            }
+          ],
+          "right": "x < −4 or x ≥ 2. Open circle at −4, arrow to the left; closed circle at 2, arrow to the right.",
+          "pic": {
+            "kind": "ray",
+            "lo": -6,
+            "hi": 4,
+            "lab": 2,
+            "at": -4,
+            "open": true,
+            "dir": -1,
+            "or": {
+              "at": 2,
+              "open": false,
+              "dir": 1
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which two inequalities give this graph?",
+          "answer": "x > −6 and x < −2",
+          "wrong": [
+            {
+              "option": "x > −6 or x < −2",
+              "text": "One part is enough with “or”, so every number fits. Here both parts must be true. Open circle at −6, open circle at −2, line between. So x is greater than −6 and less than −2."
+            },
+            {
+              "option": "x ≥ −6 and x ≤ −2",
+              "text": "An open circle means < or >, a closed one ≤ or ≥. Open circle at −6, open circle at −2, line between. So x is greater than −6 and less than −2."
+            },
+            {
+              "option": "x < −6 or x > −2",
+              "text": "Those are the numbers outside. The line is between the circles. Open circle at −6, open circle at −2, line between. So x is greater than −6 and less than −2."
+            }
+          ],
+          "right": "x > −6 and x < −2. Open circle at −6, open circle at −2, line between. So x is greater than −6 and less than −2.",
+          "pic": {
+            "kind": "ray",
+            "lo": -8,
+            "hi": 0,
+            "at": -6,
+            "open": true,
+            "dir": 1,
+            "to": [
+              -2,
+              true
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which numbers x does this graph show?",
+          "answer": "x < −6 or x > −3/2",
+          "wrong": [
+            {
+              "option": "x ≤ −6 or x > −3/2",
+              "text": "An open circle leaves the number itself out, a closed one takes it in. Open circle at −6, arrow to the left; open circle at −3/2, arrow to the right."
+            },
+            {
+              "option": "−6 < x < −3/2",
+              "text": "Those are the numbers between. Here two arrows go outward. Open circle at −6, arrow to the left; open circle at −3/2, arrow to the right."
+            },
+            {
+              "option": "x ≤ −6 or x ≥ −3/2",
+              "text": "An open circle leaves the number itself out, a closed one takes it in. Open circle at −6, arrow to the left; open circle at −3/2, arrow to the right."
+            }
+          ],
+          "right": "x < −6 or x > −3/2. Open circle at −6, arrow to the left; open circle at −3/2, arrow to the right.",
+          "pic": {
+            "kind": "ray",
+            "lo": -14,
+            "hi": -1,
+            "den": 2,
+            "at": -12,
+            "open": true,
+            "dir": -1,
+            "or": {
+              "at": -3,
+              "open": true,
+              "dir": 1
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "This is the graph of one inequality. Which one?",
+          "answer": "2 ≤ 3x − 10 ≤ 14",
+          "wrong": [
+            {
+              "option": "−34 ≤ 3x − 10 ≤ −22",
+              "text": "Its solutions are −8 ≤ x ≤ −4. Add 10 in all three parts: 12 ≤ 3x ≤ 24. Divide all three parts by 3: 4 ≤ x ≤ 8."
+            },
+            {
+              "option": "−1 ≤ 3x − 10 ≤ 11",
+              "text": "Its solutions are 3 ≤ x ≤ 7. Add 10 in all three parts: 12 ≤ 3x ≤ 24. Divide all three parts by 3: 4 ≤ x ≤ 8."
+            },
+            {
+              "option": "5 ≤ 3x − 10 ≤ 17",
+              "text": "Its solutions are 5 ≤ x ≤ 9. Add 10 in all three parts: 12 ≤ 3x ≤ 24. Divide all three parts by 3: 4 ≤ x ≤ 8."
+            }
+          ],
+          "right": "2 ≤ 3x − 10 ≤ 14. Add 10 in all three parts: 12 ≤ 3x ≤ 24. Divide all three parts by 3: 4 ≤ x ≤ 8.",
+          "pic": {
+            "kind": "ray",
+            "lo": 1,
+            "hi": 10,
+            "at": 4,
+            "open": false,
+            "dir": 1,
+            "to": [
+              8,
+              false
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which inequality gives this graph?",
+          "answer": "4x − 7 < −35 or x + 3 > 1",
+          "wrong": [
+            {
+              "option": "4x − 7 < 1 or x + 3 > 10",
+              "text": "Its solutions are x < 2 or x > 7. Add 7: 4x < −28. Divide by 4: x < −7. Subtract 3: x > −2. One of the two parts is enough."
+            },
+            {
+              "option": "4x − 7 ≤ −35 or x + 3 ≥ 1",
+              "text": "Its solutions are x ≤ −7 or x ≥ −2. Add 7: 4x < −28. Divide by 4: x < −7. Subtract 3: x > −2. One of the two parts is enough."
+            },
+            {
+              "option": "4x − 7 ≤ −35 or x + 3 > 1",
+              "text": "Its solutions are x ≤ −7 or x > −2. Add 7: 4x < −28. Divide by 4: x < −7. Subtract 3: x > −2. One of the two parts is enough."
+            }
+          ],
+          "right": "4x − 7 < −35 or x + 3 > 1. Add 7: 4x < −28. Divide by 4: x < −7. Subtract 3: x > −2. One of the two parts is enough.",
+          "pic": {
+            "kind": "ray",
+            "lo": -9,
+            "hi": 0,
+            "at": -7,
+            "open": true,
+            "dir": -1,
+            "or": {
+              "at": -2,
+              "open": true,
+              "dir": 1
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

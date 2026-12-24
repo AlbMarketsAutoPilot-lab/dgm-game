@@ -1,0 +1,149 @@
+{
+  "id": "alg1-1.5.1",
+  "number": "1.5.1",
+  "name": "Solve multi-step linear inequalities",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Solve it like an equation",
+      "text": "An inequality is solved with the same steps as an equation: multiply out, combine like terms, bring x to one side, and divide. Only one thing is new: if you multiply or divide both sides by a negative number, the sign turns around. If you read an inequality from right to left, the sign turns, too: 5 < x is x > 5. When x cancels, look at what is left. If it is true, every number is a solution; if it is false, there is none."
+    },
+    {
+      "heading": "Example",
+      "text": "300 − 2x ≤ x − 600: subtract x and 300, so −3x ≤ −900. Divide by −3 and turn the sign: x ≥ **300**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Solve 4k + 3 ≥ −6k − 57.",
+          "answer": "k ≥ −6",
+          "wrong": [
+            {
+              "option": "k ≤ 30",
+              "text": "There is −6k on the right, so add 6k on both sides. Add 6k: 10k + 3 ≥ −57. Subtract 3: 10k ≥ −60. Divide by 10: k ≥ −6."
+            },
+            {
+              "option": "k ≤ −6",
+              "text": "The sign turns only if you multiply or divide by a negative number. Add 6k: 10k + 3 ≥ −57. Subtract 3: 10k ≥ −60. Divide by 10: k ≥ −6."
+            },
+            {
+              "option": "k ≥ 30",
+              "text": "There is −6k on the right, so add 6k on both sides. Add 6k: 10k + 3 ≥ −57. Subtract 3: 10k ≥ −60. Divide by 10: k ≥ −6."
+            }
+          ],
+          "right": "k ≥ −6. Add 6k: 10k + 3 ≥ −57. Subtract 3: 10k ≥ −60. Divide by 10: k ≥ −6."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Solve −2(k − 8) − 4 < −6.",
+          "answer": "k > 9",
+          "wrong": [
+            {
+              "option": "k > 13",
+              "text": "Watch the signs when you combine 16 − 4. Multiply out: −2k + 16 − 4 < −6. Combine like terms: −2k + 12 < −6. Subtract 12: −2k < −18. Divide by −2 and turn the sign around: k > 9."
+            },
+            {
+              "option": "k < 13",
+              "text": "Watch the signs when you combine 16 − 4. Multiply out: −2k + 16 − 4 < −6. Combine like terms: −2k + 12 < −6. Subtract 12: −2k < −18. Divide by −2 and turn the sign around: k > 9."
+            },
+            {
+              "option": "k < 9",
+              "text": "You divide by a negative number, so the sign turns around. Multiply out: −2k + 16 − 4 < −6. Combine like terms: −2k + 12 < −6. Subtract 12: −2k < −18. Divide by −2 and turn the sign around: k > 9."
+            }
+          ],
+          "right": "k > 9. Multiply out: −2k + 16 − 4 < −6. Combine like terms: −2k + 12 < −6. Subtract 12: −2k < −18. Divide by −2 and turn the sign around: k > 9."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What are all solutions of −5(n − 6) ≤ 3(n + 2)?",
+          "answer": "n ≥ 3",
+          "wrong": [
+            {
+              "option": "n ≤ 3",
+              "text": "You divide by a negative number, so the sign turns around. Multiply out: −5n + 30 ≤ 3n + 6. Subtract 3n: −8n + 30 ≤ 6. Subtract 30: −8n ≤ −24. Divide by −8 and turn the sign around: n ≥ 3."
+            },
+            {
+              "option": "n > 3",
+              "text": "The sign is ≤, so 3 is a solution, too. Multiply out: −5n + 30 ≤ 3n + 6. Subtract 3n: −8n + 30 ≤ 6. Subtract 30: −8n ≤ −24. Divide by −8 and turn the sign around: n ≥ 3."
+            },
+            {
+              "option": "n < 3",
+              "text": "You divide by a negative number, so the sign turns around. Multiply out: −5n + 30 ≤ 3n + 6. Subtract 3n: −8n + 30 ≤ 6. Subtract 30: −8n ≤ −24. Divide by −8 and turn the sign around: n ≥ 3."
+            }
+          ],
+          "right": "n ≥ 3. Multiply out: −5n + 30 ≤ 3n + 6. Subtract 3n: −8n + 30 ≤ 6. Subtract 30: −8n ≤ −24. Divide by −8 and turn the sign around: n ≥ 3."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which greatest integer is a solution of −7n + 20 ≥ −2n + 35?",
+          "answer": "−3",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "The number is right, but its sign is wrong. Add 2n: −5n + 20 ≥ 35. Subtract 20: −5n ≥ 15. Divide by −5 and turn the sign around: n ≤ −3. The greatest integer that fits is −3."
+            },
+            {
+              "option": "−2",
+              "text": "−2 is not a solution: n must be less than or equal to −3. Add 2n: −5n + 20 ≥ 35. Subtract 20: −5n ≥ 15. Divide by −5 and turn the sign around: n ≤ −3. The greatest integer that fits is −3."
+            },
+            {
+              "option": "−1",
+              "text": "That is 2 too much. Add 2n: −5n + 20 ≥ 35. Subtract 20: −5n ≥ 15. Divide by −5 and turn the sign around: n ≤ −3. The greatest integer that fits is −3."
+            }
+          ],
+          "right": "−3. Add 2n: −5n + 20 ≥ 35. Subtract 20: −5n ≥ 15. Divide by −5 and turn the sign around: n ≤ −3. The greatest integer that fits is −3."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Solve −8n − 7 ≥ −4n − 5.",
+          "answer": "n ≤ −1/2",
+          "wrong": [
+            {
+              "option": "n < −1/2",
+              "text": "The sign is ≥, so −1/2 is a solution, too. Add 4n: −4n − 7 ≥ −5. Add 7: −4n ≥ 2. Divide by −4 and turn the sign around: n ≤ −1/2."
+            },
+            {
+              "option": "n > −1/2",
+              "text": "You divide by a negative number, so the sign turns around. Add 4n: −4n − 7 ≥ −5. Add 7: −4n ≥ 2. Divide by −4 and turn the sign around: n ≤ −1/2."
+            },
+            {
+              "option": "n ≥ −1/2",
+              "text": "You divide by a negative number, so the sign turns around. Add 4n: −4n − 7 ≥ −5. Add 7: −4n ≥ 2. Divide by −4 and turn the sign around: n ≤ −1/2."
+            }
+          ],
+          "right": "n ≤ −1/2. Add 4n: −4n − 7 ≥ −5. Add 7: −4n ≥ 2. Divide by −4 and turn the sign around: n ≤ −1/2."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Solve −9(n − 8) + 4n ≥ −5n + 56.",
+          "answer": "Every number",
+          "wrong": [
+            {
+              "option": "No number",
+              "text": "The terms with n cancel, and what is left is always true. The left side is −5n + 72, the right side −5n + 56. The terms with n cancel, and 72 ≥ 56 is always true."
+            },
+            {
+              "option": "n < 0",
+              "text": "The terms with n cancel, so there is no border at 0. The left side is −5n + 72, the right side −5n + 56. The terms with n cancel, and 72 ≥ 56 is always true."
+            },
+            {
+              "option": "Only n = 0",
+              "text": "The terms with n cancel, so n can be any number. The left side is −5n + 72, the right side −5n + 56. The terms with n cancel, and 72 ≥ 56 is always true."
+            }
+          ],
+          "right": "Every number. The left side is −5n + 72, the right side −5n + 56. The terms with n cancel, and 72 ≥ 56 is always true."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "alg1-1.1.4",
+  "number": "1.1.4",
+  "name": "Add and subtract rational numbers",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Add and subtract with signs",
+      "text": "Subtracting a number is the same as adding its opposite. Fractions need a common denominator, and the least one keeps the numbers small. In a sum with several terms you may change the order: put numbers together that are easy to add, each with its own sign. A minus in front of parentheses changes the sign of every term inside. If fractions and decimals are mixed, write all of them in one form first. Estimate the result to check the sign."
+    },
+    {
+      "heading": "Example",
+      "text": "−100 1/2 − (−300 3/4) = −100 1/2 + 300 3/4 = **200 1/4**. The second number is farther from 0, so the result is positive."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the value of −1 1/8 + 1 13/18?",
+          "answer": "43/72",
+          "wrong": [
+            {
+              "option": "−43/72",
+              "text": "The sum has the sign of 1 13/18, the number farther from 0. The signs are different: 1 13/18 − 1 1/8 = 43/72, and 1 13/18 is farther from 0, so the sum is 43/72."
+            },
+            {
+              "option": "11/13",
+              "text": "Do not add the denominators. Write both with a common denominator first. The signs are different: 1 13/18 − 1 1/8 = 43/72, and 1 13/18 is farther from 0, so the sum is 43/72."
+            },
+            {
+              "option": "2 61/72",
+              "text": "The signs are different, so subtract the absolute values. The signs are different: 1 13/18 − 1 1/8 = 43/72, and 1 13/18 is farther from 0, so the sum is 43/72."
+            }
+          ],
+          "right": "43/72. The signs are different: 1 13/18 − 1 1/8 = 43/72, and 1 13/18 is farther from 0, so the sum is 43/72."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number is equal to −11.26 − 32.19?",
+          "answer": "−43.45",
+          "wrong": [
+            {
+              "option": "43.45",
+              "text": "The two numbers are switched. Add the opposite: −11.26 + (−32.19) = −43.45."
+            },
+            {
+              "option": "−43.46",
+              "text": "That is 0.01 too little. Add the opposite: −11.26 + (−32.19) = −43.45."
+            },
+            {
+              "option": "20.93",
+              "text": "That adds 32.19. Subtracting a number is adding its opposite. Add the opposite: −11.26 + (−32.19) = −43.45."
+            }
+          ],
+          "right": "−43.45. Add the opposite: −11.26 + (−32.19) = −43.45."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Write the result as a decimal: 3 19/20 − 1.6 − (−7.93)",
+          "answer": "10.28",
+          "wrong": [
+            {
+              "option": "−10.28",
+              "text": "The number is right, but its sign is wrong. 3 19/20 = 3.95. 3.95 − 1.6 = 2.35, and 2.35 + 7.93 = 10.28."
+            },
+            {
+              "option": "−5.58",
+              "text": "Subtracting −7.93 is adding 7.93. 3 19/20 = 3.95. 3.95 − 1.6 = 2.35, and 2.35 + 7.93 = 10.28."
+            },
+            {
+              "option": "13.48",
+              "text": "Look at the sign before 1.6. 3 19/20 = 3.95. 3.95 − 1.6 = 2.35, and 2.35 + 7.93 = 10.28."
+            }
+          ],
+          "right": "10.28. 3 19/20 = 3.95. 3.95 − 1.6 = 2.35, and 2.35 + 7.93 = 10.28."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What number belongs in the gap? −1/8 − ___ = −1 9/10",
+          "answer": "1 31/40",
+          "wrong": [
+            {
+              "option": "−1 31/40",
+              "text": "The two numbers are switched in the subtraction. The missing number is −1/8 − (−1 9/10). Add the opposite: −1/8 + 1 9/10 = 1 31/40."
+            },
+            {
+              "option": "−2 1/40",
+              "text": "Subtract the result from the first number, do not add it. The missing number is −1/8 − (−1 9/10). Add the opposite: −1/8 + 1 9/10 = 1 31/40."
+            },
+            {
+              "option": "1 3/4",
+              "text": "That is 1/40 too little. The missing number is −1/8 − (−1 9/10). Add the opposite: −1/8 + 1 9/10 = 1 31/40."
+            }
+          ],
+          "right": "1 31/40. The missing number is −1/8 − (−1 9/10). Add the opposite: −1/8 + 1 9/10 = 1 31/40."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "x = 1/6, y = −1/10 and z = 1/12. What is x − y − z?",
+          "answer": "11/60",
+          "wrong": [
+            {
+              "option": "−11/60",
+              "text": "The number is right, but its sign is wrong. With the denominator 60: 10 − (−6) − 5 = 11, so the value is 11/60."
+            },
+            {
+              "option": "−7/20",
+              "text": "Here x and y are switched. With the denominator 60: 10 − (−6) − 5 = 11, so the value is 11/60."
+            },
+            {
+              "option": "−1/60",
+              "text": "Look at the sign before y, and at the sign of y. With the denominator 60: 10 − (−6) − 5 = 11, so the value is 11/60."
+            }
+          ],
+          "right": "11/60. With the denominator 60: 10 − (−6) − 5 = 11, so the value is 11/60."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "You subtract a number from 1 3/10, and 1 1/6 is left. Which number is it?",
+          "answer": "2/15",
+          "wrong": [
+            {
+              "option": "−2/15",
+              "text": "The two numbers are switched in the subtraction. Subtract: 1 3/10 − 1 1/6. Add the opposite: 1 3/10 + (−1 1/6) = 2/15."
+            },
+            {
+              "option": "1/15",
+              "text": "That is 1/15 too little. Subtract: 1 3/10 − 1 1/6. Add the opposite: 1 3/10 + (−1 1/6) = 2/15."
+            },
+            {
+              "option": "0",
+              "text": "That is 2/15 too little. Subtract: 1 3/10 − 1 1/6. Add the opposite: 1 3/10 + (−1 1/6) = 2/15."
+            }
+          ],
+          "right": "2/15. Subtract: 1 3/10 − 1 1/6. Add the opposite: 1 3/10 + (−1 1/6) = 2/15."
+        }
+      ]
+    }
+  ]
+}

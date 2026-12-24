@@ -1,0 +1,11 @@
+// Math mode M9: Algebra 1 (docs/prompts/MathMode.md, Step M9; session card docs/prompts/MathMode_M9_ALG1.md). Same method as
+// Kindergarten to Grade 8: every chapter has a generator, its pictures drawn from its numbers, and the tests work every
+// answer out again (test/math-alg1.test.ts, one check file per Topic in test/alg1/). No audio. Word problems use
+// generators, with Algebra 1's own story sentences for ages 14 and up. Set 1 of each chapter (data/math/alg1/<number>.json,
+// written by tools/math/make-gk.mjs) is its generator with seed 1. Each chapter goes past Grade 8 (pedagogical rule 2):
+// players of 14 and older meet both in one quiz. Questions with a measurement unit have a Metric and a US version (`us`), each
+// with its own numbers. One file per Topic: src/math/alg1/tNN.ts; what several Topics use is in alg1/shared.ts.
+import type { GkChapter } from "./gk";
+import { CHAPTERS as T1 } from "./alg1/t01";
+
+export const ALG1: GkChapter[] = [...T1];

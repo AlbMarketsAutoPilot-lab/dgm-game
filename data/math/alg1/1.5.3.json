@@ -1,0 +1,149 @@
+{
+  "id": "alg1-1.5.3",
+  "number": "1.5.3",
+  "name": "Solve multi-step linear inequalities: word problems",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Say it with an inequality",
+      "text": "Words like “at least”, “at most”, “more than”, “cheaper” or “less” call for an inequality. “At least 50” means 50 or more: ≥. “At most 50” means 50 or less: ≤. Say what x is, write an expression for each amount, and choose the sign. Often only whole numbers make sense. Then look at which whole number is the first or the last one that fits; do not just round. Check it, and check the number next to it."
+    },
+    {
+      "heading": "Example",
+      "text": "A band pays $2,000 for a hall and gets $15 a ticket. It wants at least $1,900 profit: 15x − 2,000 ≥ 1,900, so x ≥ **260** tickets."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Gym A costs $14 a month and $8 for each class. Gym B costs $48 a month and $6 for each class. From how many classes a month on is gym B cheaper?",
+          "answer": "18",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "B costs $6 for each class, too. 48 + 6x < 14 + 8x, so 34 < 2x and x > 17. The least whole number is 18."
+            },
+            {
+              "option": "31",
+              "text": "Subtract the $14, do not add it. 48 + 6x < 14 + 8x, so 34 < 2x and x > 17. The least whole number is 18."
+            },
+            {
+              "option": "24",
+              "text": "A costs $14 a month, too. 48 + 6x < 14 + 8x, so 34 < 2x and x > 17. The least whole number is 18."
+            }
+          ],
+          "right": "18. 48 + 6x < 14 + 8x, so 34 < 2x and x > 17. The least whole number is 18."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Mei's test scores are 80, 70 and 68. What must the fourth score be at least for an average of 76 or more?",
+          "answer": "86",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "With the fourth test there are 4 scores: 4 × 76. (218 + x)/4 ≥ 76, so 218 + x ≥ 304 and x ≥ 86."
+            },
+            {
+              "option": "76",
+              "text": "The other scores do not have the average 76. (218 + x)/4 ≥ 76, so 218 + x ≥ 304 and x ≥ 86."
+            },
+            {
+              "option": "91",
+              "text": "A lower score is enough. (218 + x)/4 ≥ 76, so 218 + x ≥ 304 and x ≥ 86."
+            }
+          ],
+          "right": "86. (218 + x)/4 ≥ 76, so 218 + x ≥ 304 and x ≥ 86."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Kai has $100, pays $9 for a ticket and buys x snacks for $5 each. At least $10 must be left. Which inequality fits?",
+          "answer": "100 − 9 − 5x ≥ 10",
+          "wrong": [
+            {
+              "option": "100 − 14x ≥ 10",
+              "text": "The ticket is paid only once, not for each snack. After the ticket and x snacks, 100 − 9 − 5x is left, and that is 10 or more."
+            },
+            {
+              "option": "9 + 5x ≥ 100 − 10",
+              "text": "What Kai pays can be 90 at most, not at least. After the ticket and x snacks, 100 − 9 − 5x is left, and that is 10 or more."
+            },
+            {
+              "option": "100 − 9 − 5x > 10",
+              "text": "Exactly $10 left is fine, too: “at least” is ≥. After the ticket and x snacks, 100 − 9 − 5x is left, and that is 10 or more."
+            }
+          ],
+          "right": "100 − 9 − 5x ≥ 10. After the ticket and x snacks, 100 − 9 − 5x is left, and that is 10 or more."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A class makes key rings. The start costs $160, and each key ring costs $10 more. Each one sells for $17. What is the least number of sales for a profit of at least $220?",
+          "answer": "55",
+          "wrong": [
+            {
+              "option": "56",
+              "text": "That is 1 too much. 17x − 10x − 160 ≥ 220, so 7x ≥ 380 and x ≥ 380/7. The least whole number is 55."
+            },
+            {
+              "option": "57",
+              "text": "That is 2 too much. 17x − 10x − 160 ≥ 220, so 7x ≥ 380 and x ≥ 380/7. The least whole number is 55."
+            },
+            {
+              "option": "58",
+              "text": "That is 3 too much. 17x − 10x − 160 ≥ 220, so 7x ≥ 380 and x ≥ 380/7. The least whole number is 55."
+            }
+          ],
+          "right": "55. 17x − 10x − 160 ≥ 220, so 7x ≥ 380 and x ≥ 380/7. The least whole number is 55."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A party room costs $550 for up to 15 guests, and $10 for each guest after that. What is the greatest number of guests for $960?",
+          "answer": "56",
+          "wrong": [
+            {
+              "option": "55",
+              "text": "One more guest is possible. 550 + 10(x − 15) ≤ 960, so 10(x − 15) ≤ 410 and x − 15 ≤ 41. The greatest whole number is 56."
+            },
+            {
+              "option": "41",
+              "text": "The first 15 guests are in the $550 already. Add them. 550 + 10(x − 15) ≤ 960, so 10(x − 15) ≤ 410 and x − 15 ≤ 41. The greatest whole number is 56."
+            },
+            {
+              "option": "54",
+              "text": "That is 2 too little. 550 + 10(x − 15) ≤ 960, so 10(x − 15) ≤ 410 and x − 15 ≤ 41. The greatest whole number is 56."
+            }
+          ],
+          "right": "56. 550 + 10(x − 15) ≤ 960, so 10(x − 15) ≤ 410 and x − 15 ≤ 41. The greatest whole number is 56."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A laptop has 75% battery and loses 6% each hour. A speaker has 65% and loses 4% each hour. After how many full hours does the laptop have less than the speaker?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "That is by how much they get closer each hour, in %. 75 − 6x < 65 − 4x, so −2x < −10. Dividing by −2 turns the sign: x > 5. The least whole number is 6."
+            },
+            {
+              "option": "5",
+              "text": "Then both have the same. 75 − 6x < 65 − 4x, so −2x < −10. Dividing by −2 turns the sign: x > 5. The least whole number is 6."
+            },
+            {
+              "option": "1",
+              "text": "Subtract the two losses, do not add them. 75 − 6x < 65 − 4x, so −2x < −10. Dividing by −2 turns the sign: x > 5. The least whole number is 6."
+            }
+          ],
+          "right": "6. 75 − 6x < 65 − 4x, so −2x < −10. Dividing by −2 turns the sign: x > 5. The least whole number is 6."
+        }
+      ]
+    }
+  ]
+}

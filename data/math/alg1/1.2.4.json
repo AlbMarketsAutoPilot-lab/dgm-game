@@ -1,0 +1,302 @@
+{
+  "id": "alg1-1.2.4",
+  "number": "1.2.4",
+  "name": "Model and solve linear equations using algebra tiles",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Tiles on both sides",
+      "text": "A long tile stands for x, a small one for 1. Tiles with a minus stand for −x and −1. The two sides have the same value, and you may put the same tiles on both sides or take them away. A tile and its opposite together are 0: a zero pair, which you can take away. First get rid of the single tiles next to the x tiles, and then share the rest into equal groups, one for each x. The picture and the equation always say the same."
+    },
+    {
+      "heading": "Example",
+      "text": "Two x tiles and 100 single tiles are as much as 700 single tiles: 2x + 100 = 700. Take away 100, and share 600 into 2 groups: x = **300**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which equation do the two equal rows show?",
+          "answer": "x + 5 = −x + 3",
+          "wrong": [
+            {
+              "option": "x − 5 = −x + 3",
+              "text": "The small tiles on the left are yellow: 1. Blue tiles count x, red ones −x; yellow tiles count 1, red ones −1."
+            },
+            {
+              "option": "x + 5 = x + 3",
+              "text": "The tiles with x on the right are red: they count −x. Blue tiles count x, red ones −x; yellow tiles count 1, red ones −1."
+            },
+            {
+              "option": "x + 5 = −x − 3",
+              "text": "The small tiles on the right are yellow: 1. Blue tiles count x, red ones −x; yellow tiles count 1, red ones −1."
+            }
+          ],
+          "right": "x + 5 = −x + 3. Blue tiles count x, red ones −x; yellow tiles count 1, red ones −1.",
+          "pic": {
+            "kind": "xbar",
+            "rows": [
+              [
+                "x",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1"
+              ],
+              [
+                "−x",
+                "1",
+                "1",
+                "1"
+              ]
+            ],
+            "names": [
+              "Left",
+              "Right"
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Both rows are equal. What is the value of x?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "−3",
+              "text": "The number is right, but its sign is wrong. 3x − 5 = x + 1. Subtract x: 2x − 5 = 1. Add 5: 2x = 6. Divide by 2: x = 3."
+            },
+            {
+              "option": "−2",
+              "text": "There is −5 on the left, so add 5 on both sides. 3x − 5 = x + 1. Subtract x: 2x − 5 = 1. Add 5: 2x = 6. Divide by 2: x = 3."
+            },
+            {
+              "option": "2",
+              "text": "That is 1 too little. 3x − 5 = x + 1. Subtract x: 2x − 5 = 1. Add 5: 2x = 6. Divide by 2: x = 3."
+            }
+          ],
+          "right": "3. 3x − 5 = x + 1. Subtract x: 2x − 5 = 1. Add 5: 2x = 6. Divide by 2: x = 3.",
+          "pic": {
+            "kind": "xbar",
+            "rows": [
+              [
+                "x",
+                "x",
+                "x",
+                "−1",
+                "−1",
+                "−1",
+                "−1",
+                "−1"
+              ],
+              [
+                "x",
+                "1"
+              ]
+            ],
+            "names": [
+              "Left",
+              "Right"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which tiles do you add to both rows to clear x on the right?",
+          "answer": "1 tile with x",
+          "wrong": [
+            {
+              "option": "1 tile with −x",
+              "text": "Then there are even more of these tiles. Opposite tiles make 0. A tile and its opposite make 0, and both rows must get the same tiles."
+            },
+            {
+              "option": "2 tiles with 1",
+              "text": "Then the small tiles go away on the left. A tile and its opposite make 0, and both rows must get the same tiles."
+            },
+            {
+              "option": "4 tiles with −x",
+              "text": "Then the tiles with x go away on the left. A tile and its opposite make 0, and both rows must get the same tiles."
+            }
+          ],
+          "right": "1 tile with x. A tile and its opposite make 0, and both rows must get the same tiles.",
+          "pic": {
+            "kind": "xbar",
+            "rows": [
+              [
+                "x",
+                "x",
+                "x",
+                "x",
+                "−1",
+                "−1"
+              ],
+              [
+                "−x",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1"
+              ]
+            ],
+            "names": [
+              "Left",
+              "Right"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Take all zero pairs away. Which equation is left?",
+          "answer": "x + 2 = −4",
+          "wrong": [
+            {
+              "option": "3x + 2 = −4",
+              "text": "A tile with x and a tile with −x make 0. They do not count twice. 1 pair of x and −x and 1 pair of 1 and −1 make 0."
+            },
+            {
+              "option": "2x + 2 = −4",
+              "text": "Take the −x tiles away together with as many x tiles. 1 pair of x and −x and 1 pair of 1 and −1 make 0."
+            },
+            {
+              "option": "x − 2 = −4",
+              "text": "More small tiles on the left are yellow: 1. 1 pair of x and −x and 1 pair of 1 and −1 make 0."
+            }
+          ],
+          "right": "x + 2 = −4. 1 pair of x and −x and 1 pair of 1 and −1 make 0.",
+          "pic": {
+            "kind": "xbar",
+            "rows": [
+              [
+                "x",
+                "x",
+                "−x",
+                "1",
+                "1",
+                "1",
+                "−1"
+              ],
+              [
+                "−1",
+                "−1",
+                "−1",
+                "−1"
+              ]
+            ],
+            "names": [
+              "Left",
+              "Right"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Clear the zero pairs first. What is x if the rows are equal?",
+          "answer": "−1",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "The number is right, but its sign is wrong. Without the zero pairs it is 2x + 6 = −3x + 1. Add 3x: 5x + 6 = 1. Subtract 6: 5x = −5. Divide by 5: x = −1."
+            },
+            {
+              "option": "5",
+              "text": "There is −3x on the right, so add 3x on both sides. Without the zero pairs it is 2x + 6 = −3x + 1. Add 3x: 5x + 6 = 1. Subtract 6: 5x = −5. Divide by 5: x = −1."
+            },
+            {
+              "option": "0",
+              "text": "That is 1 too much. Without the zero pairs it is 2x + 6 = −3x + 1. Add 3x: 5x + 6 = 1. Subtract 6: 5x = −5. Divide by 5: x = −1."
+            }
+          ],
+          "right": "−1. Without the zero pairs it is 2x + 6 = −3x + 1. Add 3x: 5x + 6 = 1. Subtract 6: 5x = −5. Divide by 5: x = −1.",
+          "pic": {
+            "kind": "xbar",
+            "rows": [
+              [
+                "x",
+                "x",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1"
+              ],
+              [
+                "−x",
+                "−x",
+                "−x",
+                "1",
+                "1",
+                "−1"
+              ]
+            ],
+            "names": [
+              "Left",
+              "Right"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Equal groups on the left, and equal rows: find x.",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "−4",
+              "text": "The number is right, but its sign is wrong. The left row is 2 times x − 2: 2(x − 2) = −x + 8. Multiply out: 2x − 4 = −x + 8. Add x: 3x − 4 = 8. Add 4: 3x = 12. Divide by 3: x = 4."
+            },
+            {
+              "option": "3",
+              "text": "That is 1 too little. The left row is 2 times x − 2: 2(x − 2) = −x + 8. Multiply out: 2x − 4 = −x + 8. Add x: 3x − 4 = 8. Add 4: 3x = 12. Divide by 3: x = 4."
+            },
+            {
+              "option": "12",
+              "text": "That is 3x. Divide by 3, too. The left row is 2 times x − 2: 2(x − 2) = −x + 8. Multiply out: 2x − 4 = −x + 8. Add x: 3x − 4 = 8. Add 4: 3x = 12. Divide by 3: x = 4."
+            }
+          ],
+          "right": "4. The left row is 2 times x − 2: 2(x − 2) = −x + 8. Multiply out: 2x − 4 = −x + 8. Add x: 3x − 4 = 8. Add 4: 3x = 12. Divide by 3: x = 4.",
+          "pic": {
+            "kind": "xbar",
+            "rows": [
+              [
+                "x",
+                "−1",
+                "−1",
+                "x",
+                "−1",
+                "−1"
+              ],
+              [
+                "−x",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1"
+              ]
+            ],
+            "names": [
+              "Left",
+              "Right"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

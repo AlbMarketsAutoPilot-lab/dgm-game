@@ -608,3 +608,5 @@ export const CHAPTERS: GkChapter[] = [
   CH("5.5.1", "im"), CH("5.5.2", "gm"), CH("5.5.3", "iw"), CH("5.5.4", "io"), CH("5.5.5", "go"),
   CH("5.6.1", "i2"), CH("5.6.2", "g2"), CH("5.7.1", "i3"), CH("5.7.2", "g3"),
 ];
+// for Algebra 1: signs and graphs of inequalities
+export { EDGE, holds, isOpen, it, offs, rayP, rayT, type Rel, rel, SAY, TURN, up, up1, low };

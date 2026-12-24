@@ -46,8 +46,8 @@ const fin = (L: Pt[], R0: Pt[], x: number | R, v = "x", o: { d?: boolean; max?: 
   return abs(nv(k)) > (o.max ?? 150) || (!o.d && k[1] > 12) || (R0.length && !k[0]) ? undefined : e;
 };
 type St = { w: string; e: E; to: string };
-/** the lines of the solution after the first one, each with what was done */
-function work(e0: E): St[] {
+/** the lines of the solution after the first one, each with what was done; `keep`: the letter stays on the left (Algebra 1) */
+function work(e0: E, keep = false): St[] {
   const out: St[] = []; let e = e0; const v = e0.v, d = e0.d ?? false;
   const go = (w: string, L: Pt[], R0: Pt[], to = `${w} on both sides`) => { e = { ...e0, L, R: R0 }; out.push({ w, e, to }); };
   const plain = (l: Pt[]) => l.filter((p) => p.v && p.c[0]).length < 2 && l.filter((p) => !p.v && p.c[0]).length < 2, one = (l: Pt[]) => { if (plain(l)) return l; const [a, b] = lv(l); return [T(a, v), T(b)]; };
@@ -57,7 +57,7 @@ function work(e0: E): St[] {
   let [a, b] = lv(e.L), [c, k] = lv(e.R);
   const off = (r: R, x: string) => { const t = txt([T([abs(r[0]), r[1]], x)], d); return r[0] < 0 ? [`Add ${t}`, `Add ${t} to both sides`] : [`Subtract ${t}`, `Subtract ${t} from both sides`]; };
   if (a[0] && c[0]) {
-    const left = nv(a) >= nv(c), [w, to] = off(left ? c : a, v), m = left ? minus(a, c) : minus(c, a);
+    const left = keep || nv(a) >= nv(c), [w, to] = off(left ? c : a, v), m = left ? minus(a, c) : minus(c, a);
     if (left) { a = m; c = [0, 1]; } else { c = m; a = [0, 1]; }
     go(w, [T(a, v), T(b)], [T(c, v), T(k)], to); if (!m[0]) return out;
   }
@@ -733,4 +733,5 @@ export const CHAPTERS: GkChapter[] = [
   CU("2.9.1", "wls"), CH("2.9.2", "gsi"), CH("2.9.3", "wlg"), CH("2.9.4", "sfg"), CH("2.9.5", "glu"), CH("2.9.6", "sft"),
 ];
 // for later Topics: equations as lists of parts, and lines with their text, graph and table
+export { bend, both, chk, done, eO, eQ, et, frac, gap, gapL, join2, lcm, lv, mist, mkN, near, open, type Pt, R1, type St, why };
 export { B, bC, bY, DNT, solT, type E, fin, inv1, kF, l4, lat, lines, ln, lnO, loQ, lt, num, pt, q4, rf, rr2, seg, sgn, slC, sol, step, tC, tW, uneven, UPT, wb, z, slips, slQ, slS, T, tab, txt, work };

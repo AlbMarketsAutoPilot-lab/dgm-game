@@ -322,14 +322,18 @@ export function xbar(p: XBar): string {
 // ---- Math mode M9 (Grade 6 Topic 4): inequalities, a balance, bars for equations ----
 // A number line from `lo` to `hi` with the graph of an inequality: a circle at `at` (`open`: not filled) and a thick arrow to
 // the right (`dir` 1) or to the left (-1). `lab`: a number at every lab-th mark; `den`: all numbers count parts of 1 whole, and
-// only the whole numbers are written.
-export type Ray = { kind: "ray"; lo: number; hi: number; lab?: number; den?: number; at: number; open: boolean; dir: 1 | -1 };
+// only the whole numbers are written. Algebra 1 Topic 1: `to` [number, open], a piece with two ends from `at` to that number; `dir` 0,
+// only the point `at`; `or`, a second arrow or point on the same line.
+export type Ray = { kind: "ray"; lo: number; hi: number; lab?: number; den?: number; at: number; open: boolean; dir: 1 | -1 | 0; to?: [number, boolean]; or?: { at: number; open: boolean; dir: 1 | -1 | 0 } };
 export function ray(p: Ray): string {
-  const n = p.hi - p.lo, e = p.den ?? 1, lab = p.den ?? p.lab ?? 1, u = 34, W = n * u + 64, H = 80, y = 34, X = (v: number) => 32 + (v - p.lo) * u, end = p.dir > 0 ? W - 7 : 7, d = p.dir * 9;
+  const n = p.hi - p.lo, e = p.den ?? 1, lab = p.den ?? p.lab ?? 1, u = 34, W = n * u + 64, H = 80, y = 34, X = (v: number) => 32 + (v - p.lo) * u;
   let s = `<path d="M7 ${y}H${W - 7}M14 ${y - 5}l-7 5l7 5M${W - 14} ${y - 5}l7 5l-7 5" fill="none" ${S2}/>`;
   for (let v = p.lo; v <= p.hi; v++) { const big = v % lab === 0; s += `<path d="M${X(v)} ${y - (big ? 9 : 6)}V${y + (big ? 9 : 6)}" stroke="${INK}" stroke-width="${big ? 2.2 : 1.5}"/>`; if (big) s += t17(X(v) - (v < 0 ? 4 : 0), y + 33, z17(v / e), "middle", 23); }
-  s += `<path d="M${X(p.at)} ${y}H${end - d / 3}M${end - d} ${y - 9}L${end} ${y}L${end - d} ${y + 9}" fill="none" stroke="${C.deep}" stroke-width="6" stroke-linejoin="round"/><circle cx="${X(p.at)}" cy="${y}" r="8.5" fill="${p.open ? "#ffffff" : C.deep}" stroke="${C.deep}" stroke-width="3.6"/>`;
-  return card17(W, H, `A number line from ${z17(p.lo / e)} to ${z17(p.hi / e)}: ${p.open ? "an open" : "a closed"} circle at ${z17(p.at / e)} and an arrow to the ${p.dir > 0 ? "right" : "left"}.`, s);
+  const o = (v: number, open: boolean) => `<circle cx="${X(v)}" cy="${y}" r="8.5" fill="${open ? "#ffffff" : C.deep}" stroke="${C.deep}" stroke-width="3.6"/>`, c = (v: number, open: boolean) => `${open ? "an open" : "a closed"} circle at ${z17(v / e)}`, at = `A number line from ${z17(p.lo / e)} to ${z17(p.hi / e)}: `;
+  if (p.to) return card17(W, H, `${at}${c(p.at, p.open)}, ${c(p.to[0], p.to[1])} and a thick line between them.`, `${s}<path d="M${X(p.at)} ${y}H${X(p.to[0])}" fill="none" stroke="${C.deep}" stroke-width="6"/>${o(p.at, p.open)}${o(...p.to)}`);
+  const all = [p, ...(p.or ? [p.or] : [])];
+  for (const q of all) { const end = q.dir > 0 ? W - 7 : 7, d = q.dir * 9; s += `${q.dir ? `<path d="M${X(q.at)} ${y}H${end - d / 3}M${end - d} ${y - 9}L${end} ${y}L${end - d} ${y + 9}" fill="none" stroke="${C.deep}" stroke-width="6" stroke-linejoin="round"/>` : ""}${o(q.at, q.open)}`; }
+  return card17(W, H, `${at}${all.map((q) => (q.dir ? `${c(q.at, q.open)} and an arrow to the ${q.dir > 0 ? "right" : "left"}` : `a point at ${z17(q.at / e)}`)).join(", ")}.`, s);
 }
 // A balance in balance: boxes with a letter or a number on the left and on the right.
 export type Bal = { kind: "bal"; left: string[]; right: string[] };

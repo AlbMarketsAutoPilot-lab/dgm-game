@@ -1,0 +1,149 @@
+{
+  "id": "alg1-1.1.1",
+  "number": "1.1.1",
+  "name": "Sets and subsets",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "What is in a set?",
+      "text": "A set is a collection of things, its elements, written in braces: {2, 4, 6}. The order does not matter, and each element counts once. The sign ∈ means “is an element of”. A is a subset of B if every element of A is in B, too. A set with n elements has 2 × 2 × … × 2 subsets, with n factors, because each element is either in or out: this counts the empty set and the whole set, too. The number sets lie inside each other: natural numbers, whole numbers, integers, rational numbers, real numbers. The irrational numbers are the real numbers that are not rational."
+    },
+    {
+      "heading": "Example",
+      "text": "The set {10, 20, 30, 40, 50, 60, 70, 80, 90, 100} has 10 elements, so it has 2¹⁰ = **1,024** subsets."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A = {−20, 2, 22, 30, 58, 59}. Which set is a subset of A?",
+          "answer": "{22, 58, 59}",
+          "wrong": [
+            {
+              "option": "{1, 2, 22}",
+              "text": "1 is not an element of A. A set is a subset of A if each of its elements is an element of A, too."
+            },
+            {
+              "option": "{−21, 30, 58}",
+              "text": "−21 is not an element of A. A set is a subset of A if each of its elements is an element of A, too."
+            },
+            {
+              "option": "{−22, 30, 59}",
+              "text": "−22 is not an element of A. A set is a subset of A if each of its elements is an element of A, too."
+            }
+          ],
+          "right": "{22, 58, 59}. A set is a subset of A if each of its elements is an element of A, too."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which is the smallest of these sets that contains −12/4?",
+          "answer": "Integers",
+          "wrong": [
+            {
+              "option": "Natural numbers",
+              "text": "The number is not in this set. It is a negative integer, and whole numbers are not negative."
+            },
+            {
+              "option": "Whole numbers",
+              "text": "The number is not in this set. It is a negative integer, and whole numbers are not negative."
+            },
+            {
+              "option": "Rational numbers",
+              "text": "The number is in this set, but there is a smaller one. It is a negative integer, and whole numbers are not negative."
+            }
+          ],
+          "right": "Integers. It is a negative integer, and whole numbers are not negative."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A = {−17, −11, 3, 50, 51}. Three of these sets are subsets of A. Which one is not?",
+          "answer": "{−16, −11, 3}",
+          "wrong": [
+            {
+              "option": "{−17, −11, 3, 50, 51}",
+              "text": "Every set is a subset of itself. −16 is not an element of A."
+            },
+            {
+              "option": "{ }",
+              "text": "The empty set is a subset of every set. −16 is not an element of A."
+            },
+            {
+              "option": "{−11, 3, 50}",
+              "text": "Each of its elements is in A. −16 is not an element of A."
+            }
+          ],
+          "right": "{−16, −11, 3}. −16 is not an element of A."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Only one of these statements about numbers is true. Which one?",
+          "answer": "Every irrational number is a real number",
+          "wrong": [
+            {
+              "option": "Every real number is a rational number",
+              "text": "√2 is a real number, but it is irrational. The natural numbers are part of the whole numbers, these of the integers, and these of the rational numbers. The real numbers are the rational and the irrational ones."
+            },
+            {
+              "option": "No integer is a rational number",
+              "text": "5 is 5/1, so the integer 5 is a rational number. The natural numbers are part of the whole numbers, these of the integers, and these of the rational numbers. The real numbers are the rational and the irrational ones."
+            },
+            {
+              "option": "Some irrational numbers are integers",
+              "text": "Every integer is a fraction over 1, so it is rational. The natural numbers are part of the whole numbers, these of the integers, and these of the rational numbers. The real numbers are the rational and the irrational ones."
+            }
+          ],
+          "right": "Every irrational number is a real number. The natural numbers are part of the whole numbers, these of the integers, and these of the rational numbers. The real numbers are the rational and the irrational ones."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A = {−20, −3, 0, 44, 50, 57, 60}. How many subsets with exactly 2 elements does A have?",
+          "answer": "21",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "That is the number of elements. Each of the 7 elements makes a pair with 6 others, and every pair is counted twice: 7 × 6 ÷ 2 = 21."
+            },
+            {
+              "option": "42",
+              "text": "The order does not matter: every pair was counted twice. Each of the 7 elements makes a pair with 6 others, and every pair is counted twice: 7 × 6 ÷ 2 = 21."
+            },
+            {
+              "option": "28",
+              "text": "An element cannot make a pair with itself. Each of the 7 elements makes a pair with 6 others, and every pair is counted twice: 7 × 6 ÷ 2 = 21."
+            }
+          ],
+          "right": "21. Each of the 7 elements makes a pair with 6 others, and every pair is counted twice: 7 × 6 ÷ 2 = 21."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A is the set of all multiples of 6 from 1 to 150. B is the set of all even multiples of 3 from 1 to 150. Which statement is right?",
+          "answer": "A and B are equal sets",
+          "wrong": [
+            {
+              "option": "B is a subset of A",
+              "text": "Write down the first elements of both sets and compare them. The even multiples of 3 are 6, 12 and so on: the multiples of 6."
+            },
+            {
+              "option": "Neither is a subset of the other",
+              "text": "Write down the first elements of both sets and compare them. The even multiples of 3 are 6, 12 and so on: the multiples of 6."
+            },
+            {
+              "option": "A is a subset of B",
+              "text": "Write down the first elements of both sets and compare them. The even multiples of 3 are 6, 12 and so on: the multiples of 6."
+            }
+          ],
+          "right": "A and B are equal sets. The even multiples of 3 are 6, 12 and so on: the multiples of 6."
+        }
+      ]
+    }
+  ]
+}

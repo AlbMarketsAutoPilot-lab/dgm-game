@@ -1,0 +1,149 @@
+{
+  "id": "alg1-1.1.3",
+  "number": "1.1.3",
+  "name": "Compare and order rational numbers",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Bring numbers to one form",
+      "text": "To compare fractions, decimals and percents, write them in the same form: as decimals, or as fractions with a common denominator. Two fractions compare quickly when you multiply crosswise: a/b is less than c/d if ad is less than bc, for positive b and d. Among negative numbers, the one with the greater absolute value is the lesser one. If both sides of an inequality are multiplied by a negative number, the order turns around. The mean of two numbers always lies between them."
+    },
+    {
+      "heading": "Example",
+      "text": "101/200 and 0.51: 101 ÷ 200 = **0.505**, so 101/200 is less. The opposites have the other order: −0.51 is less than −0.505."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which comparison of negative numbers is true?",
+          "answer": "−6/11 < −0.49",
+          "wrong": [
+            {
+              "option": "−3/11 < −7/24",
+              "text": "−3/11 is about −0.273 and −7/24 is about −0.292. Of two negative numbers, the one farther from 0 is less. −6/11 is about −0.545. Of two negative numbers, the one farther from 0 is less."
+            },
+            {
+              "option": "−11/13 < −0.89",
+              "text": "−11/13 is about −0.846. Of two negative numbers, the one farther from 0 is less. −6/11 is about −0.545. Of two negative numbers, the one farther from 0 is less."
+            },
+            {
+              "option": "−5/9 < −0.61",
+              "text": "−5/9 is about −0.556. Of two negative numbers, the one farther from 0 is less. −6/11 is about −0.545. Of two negative numbers, the one farther from 0 is less."
+            }
+          ],
+          "right": "−6/11 < −0.49. −6/11 is about −0.545. Of two negative numbers, the one farther from 0 is less."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which of these negative numbers is the greatest?",
+          "answer": "−2 2/3",
+          "wrong": [
+            {
+              "option": "−2.75",
+              "text": "Of two negative numbers, the one farther from 0 is less. This one is not the greatest. −2 2/3 is about −2.667, −19/7 is about −2.714 and −2.7̅5̅ is about −2.758. Of two negative numbers, the one farther from 0 is less."
+            },
+            {
+              "option": "−2.7̅5̅",
+              "text": "Of two negative numbers, the one farther from 0 is less. This one is not the greatest. −2 2/3 is about −2.667, −19/7 is about −2.714 and −2.7̅5̅ is about −2.758. Of two negative numbers, the one farther from 0 is less."
+            },
+            {
+              "option": "−19/7",
+              "text": "Of two negative numbers, the one farther from 0 is less. This one is not the greatest. −2 2/3 is about −2.667, −19/7 is about −2.714 and −2.7̅5̅ is about −2.758. Of two negative numbers, the one farther from 0 is less."
+            }
+          ],
+          "right": "−2 2/3. −2 2/3 is about −2.667, −19/7 is about −2.714 and −2.7̅5̅ is about −2.758. Of two negative numbers, the one farther from 0 is less."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "x is between −13/8 and −17/11. Which number can x be?",
+          "answer": "−1.585",
+          "wrong": [
+            {
+              "option": "1.585",
+              "text": "It has the wrong sign. −13/8 is −1.625 and −17/11 is about −1.545."
+            },
+            {
+              "option": "−1.543",
+              "text": "It is greater than −17/11. −13/8 is −1.625 and −17/11 is about −1.545."
+            },
+            {
+              "option": "−1.633",
+              "text": "It is less than −13/8. −13/8 is −1.625 and −17/11 is about −1.545."
+            }
+          ],
+          "right": "−1.585. −13/8 is −1.625 and −17/11 is about −1.545."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "For how many integers k is the fraction k/24 greater than −1/2 and less than 2/3?",
+          "answer": "27",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "The fractions below 0 and 0 itself count, too. −1/2 = −12/24 and 2/3 = 16/24. So k goes from −11 to 15, and that is 27 integers."
+            },
+            {
+              "option": "26",
+              "text": "Here k = 0 counts, too. −1/2 = −12/24 and 2/3 = 16/24. So k goes from −11 to 15, and that is 27 integers."
+            },
+            {
+              "option": "25",
+              "text": "That is 2 too little. −1/2 = −12/24 and 2/3 = 16/24. So k goes from −11 to 15, and that is 27 integers."
+            }
+          ],
+          "right": "27. −1/2 = −12/24 and 2/3 = 16/24. So k goes from −11 to 15, and that is 27 integers."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "0 < a < 1. Which of these numbers is always the greatest?",
+          "answer": "a",
+          "wrong": [
+            {
+              "option": "a²",
+              "text": "Try a number for a, for example 1/2, and compare the four values. For a = 1/2: −a = −1/2, a³ = 1/8, a² = 1/4."
+            },
+            {
+              "option": "a³",
+              "text": "Try a number for a, for example 1/2, and compare the four values. For a = 1/2: −a = −1/2, a³ = 1/8, a² = 1/4."
+            },
+            {
+              "option": "−a",
+              "text": "Try a number for a, for example 1/2, and compare the four values. For a = 1/2: −a = −1/2, a³ = 1/8, a² = 1/4."
+            }
+          ],
+          "right": "a. For a = 1/2: −a = −1/2, a³ = 1/8, a² = 1/4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which chain puts the numbers in order from least to greatest?",
+          "answer": "−2 7/9 < −1.5 < −17/12 < 5/11",
+          "wrong": [
+            {
+              "option": "−2 7/9 < −17/12 < −1.5 < 5/11",
+              "text": "Two neighbors are switched. −2 7/9 is about −2.778, −17/12 is about −1.417 and 5/11 is about 0.455."
+            },
+            {
+              "option": "5/11 < −17/12 < −1.5 < −2 7/9",
+              "text": "This compares the numbers without their signs. −2 7/9 is about −2.778, −17/12 is about −1.417 and 5/11 is about 0.455."
+            },
+            {
+              "option": "−1.5 < −2 7/9 < −17/12 < 5/11",
+              "text": "Of two negative numbers, the one farther from 0 is less. −2 7/9 is about −2.778, −17/12 is about −1.417 and 5/11 is about 0.455."
+            }
+          ],
+          "right": "−2 7/9 < −1.5 < −17/12 < 5/11. −2 7/9 is about −2.778, −17/12 is about −1.417 and 5/11 is about 0.455."
+        }
+      ]
+    }
+  ]
+}

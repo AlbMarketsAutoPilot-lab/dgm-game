@@ -1,0 +1,149 @@
+{
+  "id": "alg1-1.1.2",
+  "number": "1.1.2",
+  "name": "Properties of operations on rational and irrational numbers",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Rational or irrational result?",
+      "text": "The sum and the product of two rational numbers are rational: a fraction plus or times a fraction is a fraction again. A rational plus an irrational number is always irrational. If it were rational, you could subtract the rational number, and the irrational one would be rational. A rational number that is not 0 times an irrational one is irrational, too. With two irrational numbers, anything can happen: the roots can cancel or multiply to a whole number. One example that does not fit shows that a claim is false."
+    },
+    {
+      "heading": "Example",
+      "text": "√1,000 × √10 = √10,000 = **100**: two irrational numbers have a rational product here. But √1,000 + √10 is irrational."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "a and b are rational numbers. What kind of number is a × b?",
+          "answer": "Always rational",
+          "wrong": [
+            {
+              "option": "Always irrational",
+              "text": "There is no example for a different result. Fractions of integers added, subtracted or multiplied give a fraction of integers again."
+            },
+            {
+              "option": "Rational or irrational, it depends",
+              "text": "There is no example for a different result. Fractions of integers added, subtracted or multiplied give a fraction of integers again."
+            },
+            {
+              "option": "Never a real number",
+              "text": "Every result of rational and irrational numbers here is a real number. Fractions of integers added, subtracted or multiplied give a fraction of integers again."
+            }
+          ],
+          "right": "Always rational. Fractions of integers added, subtracted or multiplied give a fraction of integers again."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number plus 10 + √44 makes a rational number?",
+          "answer": "9 − √44",
+          "wrong": [
+            {
+              "option": "9 − √60",
+              "text": "√44 and √60 do not cancel. The roots cancel, and the sum is 10 + 9 = 19."
+            },
+            {
+              "option": "9 + √44",
+              "text": "The roots do not cancel: together they are 2√44. The roots cancel, and the sum is 10 + 9 = 19."
+            },
+            {
+              "option": "−10",
+              "text": "Then √44 is left, and that is irrational. The roots cancel, and the sum is 10 + 9 = 19."
+            }
+          ],
+          "right": "9 − √44. The roots cancel, and the sum is 10 + 9 = 19."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "8√5 is multiplied by one of these numbers, and the product is rational. By which one?",
+          "answer": "3√5",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "A rational number that is not 0 times an irrational number is irrational. 8√5 × 3√5 = 120."
+            },
+            {
+              "option": "3√2",
+              "text": "The product is 24√10, and 10 is not a square number. 8√5 × 3√5 = 120."
+            },
+            {
+              "option": "3 + √5",
+              "text": "8√5 × 3 = 24√5 is a part of the product, and it is irrational. 8√5 × 3√5 = 120."
+            }
+          ],
+          "right": "3√5. 8√5 × 3√5 = 120."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "“The product of two irrational numbers is always irrational.” Which example proves that this claim is false?",
+          "answer": "√6 × √24 = 12",
+          "wrong": [
+            {
+              "option": "√6 × √3 = √18",
+              "text": "This product is irrational, so it fits the claim. Both numbers are irrational, but their product is an integer."
+            },
+            {
+              "option": "8 × √6",
+              "text": "8 is rational, and the product is irrational. Both numbers are irrational, but their product is an integer."
+            },
+            {
+              "option": "√4 × √64 = 16",
+              "text": "√4 and √64 are rational numbers. Both numbers are irrational, but their product is an integer."
+            }
+          ],
+          "right": "√6 × √24 = 12. Both numbers are irrational, but their product is an integer."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "a is an irrational number. What is true about 2a + 1?",
+          "answer": "Always irrational",
+          "wrong": [
+            {
+              "option": "Always rational",
+              "text": "There is no example for a different result. If this result were rational, you could undo each step with a rational number, and a would be rational."
+            },
+            {
+              "option": "Rational or irrational, it depends",
+              "text": "There is no example for a different result. If this result were rational, you could undo each step with a rational number, and a would be rational."
+            },
+            {
+              "option": "Never a real number",
+              "text": "Every result of rational and irrational numbers here is a real number. If this result were rational, you could undo each step with a rational number, and a would be rational."
+            }
+          ],
+          "right": "Always irrational. If this result were rational, you could undo each step with a rational number, and a would be rational."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "x + y is rational, and x is irrational. What follows for y?",
+          "answer": "y is irrational",
+          "wrong": [
+            {
+              "option": "y is rational",
+              "text": "Suppose that this is true, and then work out x or the result. If y were rational, x would be the difference of two rational numbers, and so rational."
+            },
+            {
+              "option": "y is no real number",
+              "text": "Both x and y are real numbers here. If y were rational, x would be the difference of two rational numbers, and so rational."
+            },
+            {
+              "option": "y can be either one",
+              "text": "Suppose that this is true, and then work out x or the result. If y were rational, x would be the difference of two rational numbers, and so rational."
+            }
+          ],
+          "right": "y is irrational. If y were rational, x would be the difference of two rational numbers, and so rational."
+        }
+      ]
+    }
+  ]
+}

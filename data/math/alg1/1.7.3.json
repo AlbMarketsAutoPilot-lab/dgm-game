@@ -1,0 +1,365 @@
+{
+  "id": "alg1-1.7.3",
+  "number": "1.7.3",
+  "name": "Graph solutions to absolute value equations",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two points on the number line",
+      "text": "|x − 3| = 2 asks for the numbers that are 2 away from 3. Go 2 to the left and 2 to the right: 1 and 5. So the graph has two points, and the number in the middle is the one that is subtracted from x. |x + 3| is |x − (−3)|, so the middle is −3. To find the equation of a graph, take the middle of the two points and their distance from it. If something else is added or multiplied, get the absolute value alone first."
+    },
+    {
+      "heading": "Example",
+      "text": "The points 100 and 700: the middle is 400, and both are 300 away from it. The equation is **|x − 400| = 300**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number line belongs to |x| − 1 = 1?",
+          "answer": "Point at −2; point at 2",
+          "wrong": [
+            {
+              "option": "Point at 0",
+              "text": "Add 1 on both sides first, do not subtract it. Add 1: |x| = 2. The numbers 2 and −2 have the absolute value 2. Graph: point at −2; point at 2."
+            },
+            {
+              "option": "Point at −2",
+              "text": "That is only one of them. The part in the bars can be positive, too. Add 1: |x| = 2. The numbers 2 and −2 have the absolute value 2. Graph: point at −2; point at 2."
+            },
+            {
+              "option": "Point at 2",
+              "text": "That is only one of them. The part in the bars can be negative, too. Add 1: |x| = 2. The numbers 2 and −2 have the absolute value 2. Graph: point at −2; point at 2."
+            }
+          ],
+          "right": "Point at −2; point at 2. Add 1: |x| = 2. The numbers 2 and −2 have the absolute value 2. Graph: point at −2; point at 2.",
+          "optionPics": {
+            "Point at −2; point at 2": {
+              "kind": "ray",
+              "lo": -4,
+              "hi": 4,
+              "at": -2,
+              "open": false,
+              "dir": 0,
+              "or": {
+                "at": 2,
+                "open": false,
+                "dir": 0
+              }
+            },
+            "Point at 0": {
+              "kind": "ray",
+              "lo": -4,
+              "hi": 4,
+              "at": 0,
+              "open": false,
+              "dir": 0
+            },
+            "Point at −2": {
+              "kind": "ray",
+              "lo": -4,
+              "hi": 4,
+              "at": -2,
+              "open": false,
+              "dir": 0
+            },
+            "Point at 2": {
+              "kind": "ray",
+              "lo": -4,
+              "hi": 4,
+              "at": 2,
+              "open": false,
+              "dir": 0
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which graph shows all solutions of |k + 1| = 2?",
+          "answer": "Point at −3; point at 1",
+          "wrong": [
+            {
+              "option": "Point at −1; point at 1",
+              "text": "The two solutions are opposite numbers only if nothing is added in the bars. That means k + 1 = −2 or k + 1 = 2, so k = −3 or k = 1. Graph: point at −3; point at 1."
+            },
+            {
+              "option": "Point at 1",
+              "text": "That is only one of them. The part in the bars can be negative, too. That means k + 1 = −2 or k + 1 = 2, so k = −3 or k = 1. Graph: point at −3; point at 1."
+            },
+            {
+              "option": "Point at −1; point at 3",
+              "text": "The signs of both numbers are wrong. That means k + 1 = −2 or k + 1 = 2, so k = −3 or k = 1. Graph: point at −3; point at 1."
+            }
+          ],
+          "right": "Point at −3; point at 1. That means k + 1 = −2 or k + 1 = 2, so k = −3 or k = 1. Graph: point at −3; point at 1.",
+          "optionPics": {
+            "Point at −3; point at 1": {
+              "kind": "ray",
+              "lo": -5,
+              "hi": 5,
+              "lab": 2,
+              "at": -3,
+              "open": false,
+              "dir": 0,
+              "or": {
+                "at": 1,
+                "open": false,
+                "dir": 0
+              }
+            },
+            "Point at −1; point at 1": {
+              "kind": "ray",
+              "lo": -5,
+              "hi": 5,
+              "lab": 2,
+              "at": -1,
+              "open": false,
+              "dir": 0,
+              "or": {
+                "at": 1,
+                "open": false,
+                "dir": 0
+              }
+            },
+            "Point at 1": {
+              "kind": "ray",
+              "lo": -5,
+              "hi": 5,
+              "lab": 2,
+              "at": 1,
+              "open": false,
+              "dir": 0
+            },
+            "Point at −1; point at 3": {
+              "kind": "ray",
+              "lo": -5,
+              "hi": 5,
+              "lab": 2,
+              "at": -1,
+              "open": false,
+              "dir": 0,
+              "or": {
+                "at": 3,
+                "open": false,
+                "dir": 0
+              }
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which equation has these two solutions?",
+          "answer": "|x + 4| = 3",
+          "wrong": [
+            {
+              "option": "|x + 8| = 3",
+              "text": "Its solutions are x = −11 or x = −5. The points −7 and −1 have the middle −4 and the distance 3 from it: |x + 4| = 3."
+            },
+            {
+              "option": "|x − 3| = 4",
+              "text": "Its solutions are x = −1 or x = 7. The points −7 and −1 have the middle −4 and the distance 3 from it: |x + 4| = 3."
+            },
+            {
+              "option": "|x + 4| = 6",
+              "text": "Its solutions are x = −10 or x = 2. The points −7 and −1 have the middle −4 and the distance 3 from it: |x + 4| = 3."
+            }
+          ],
+          "right": "|x + 4| = 3. The points −7 and −1 have the middle −4 and the distance 3 from it: |x + 4| = 3.",
+          "pic": {
+            "kind": "ray",
+            "lo": -9,
+            "hi": 1,
+            "lab": 2,
+            "at": -7,
+            "open": false,
+            "dir": 0,
+            "or": {
+              "at": -1,
+              "open": false,
+              "dir": 0
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number line belongs to −3|y + 6| + 9 = 6?",
+          "answer": "Point at −7; point at −5",
+          "wrong": [
+            {
+              "option": "Point at −7",
+              "text": "That is only one of them. The part in the bars can be positive, too. Subtract 9: −3|y + 6| = −3. Divide by −3: |y + 6| = 1. That means y + 6 = −1 or y + 6 = 1, so y = −7 or y = −5. Graph: point at −7; point at −5."
+            },
+            {
+              "option": "Point at −5",
+              "text": "That is only one of them. The part in the bars can be negative, too. Subtract 9: −3|y + 6| = −3. Divide by −3: |y + 6| = 1. That means y + 6 = −1 or y + 6 = 1, so y = −7 or y = −5. Graph: point at −7; point at −5."
+            },
+            {
+              "option": "Point at −8; point at −4",
+              "text": "Subtract 9 on both sides first. Subtract 9: −3|y + 6| = −3. Divide by −3: |y + 6| = 1. That means y + 6 = −1 or y + 6 = 1, so y = −7 or y = −5. Graph: point at −7; point at −5."
+            }
+          ],
+          "right": "Point at −7; point at −5. Subtract 9: −3|y + 6| = −3. Divide by −3: |y + 6| = 1. That means y + 6 = −1 or y + 6 = 1, so y = −7 or y = −5. Graph: point at −7; point at −5.",
+          "optionPics": {
+            "Point at −7; point at −5": {
+              "kind": "ray",
+              "lo": -10,
+              "hi": -2,
+              "lab": 2,
+              "at": -7,
+              "open": false,
+              "dir": 0,
+              "or": {
+                "at": -5,
+                "open": false,
+                "dir": 0
+              }
+            },
+            "Point at −7": {
+              "kind": "ray",
+              "lo": -10,
+              "hi": -2,
+              "lab": 2,
+              "at": -7,
+              "open": false,
+              "dir": 0
+            },
+            "Point at −5": {
+              "kind": "ray",
+              "lo": -10,
+              "hi": -2,
+              "lab": 2,
+              "at": -5,
+              "open": false,
+              "dir": 0
+            },
+            "Point at −8; point at −4": {
+              "kind": "ray",
+              "lo": -10,
+              "hi": -2,
+              "lab": 2,
+              "at": -8,
+              "open": false,
+              "dir": 0,
+              "or": {
+                "at": -4,
+                "open": false,
+                "dir": 0
+              }
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number a gives |x − a| = 4 this graph?",
+          "answer": "−1",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "The middle is −1, and with x − a that is a itself. The middle of −5 and 3 is −1, and both have the distance 4 from it."
+            },
+            {
+              "option": "4",
+              "text": "That is the distance. a is the number in the middle. The middle of −5 and 3 is −1, and both have the distance 4 from it."
+            },
+            {
+              "option": "8",
+              "text": "That is the distance between the two ends. The middle of −5 and 3 is −1, and both have the distance 4 from it."
+            }
+          ],
+          "right": "−1. The middle of −5 and 3 is −1, and both have the distance 4 from it.",
+          "pic": {
+            "kind": "ray",
+            "lo": -7,
+            "hi": 5,
+            "lab": 2,
+            "at": -5,
+            "open": false,
+            "dir": 0,
+            "or": {
+              "at": 3,
+              "open": false,
+              "dir": 0
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which graph shows all solutions of |2t − 5| = 2?",
+          "answer": "Point at 3/2; point at 7/2",
+          "wrong": [
+            {
+              "option": "Point at 3/2",
+              "text": "That is only one of them. The part in the bars can be positive, too. That means 2t − 5 = −2 or 2t − 5 = 2, so t = 3/2 or t = 7/2. Graph: point at 3/2; point at 7/2."
+            },
+            {
+              "option": "Point at −1; point at 1",
+              "text": "Do not forget the 5 in the bars. That means 2t − 5 = −2 or 2t − 5 = 2, so t = 3/2 or t = 7/2. Graph: point at 3/2; point at 7/2."
+            },
+            {
+              "option": "Point at 7/2",
+              "text": "That is only one of them. The part in the bars can be negative, too. That means 2t − 5 = −2 or 2t − 5 = 2, so t = 3/2 or t = 7/2. Graph: point at 3/2; point at 7/2."
+            }
+          ],
+          "right": "Point at 3/2; point at 7/2. That means 2t − 5 = −2 or 2t − 5 = 2, so t = 3/2 or t = 7/2. Graph: point at 3/2; point at 7/2.",
+          "optionPics": {
+            "Point at 3/2; point at 7/2": {
+              "kind": "ray",
+              "lo": -4,
+              "hi": 9,
+              "den": 2,
+              "at": 3,
+              "open": false,
+              "dir": 0,
+              "or": {
+                "at": 7,
+                "open": false,
+                "dir": 0
+              }
+            },
+            "Point at 3/2": {
+              "kind": "ray",
+              "lo": -4,
+              "hi": 9,
+              "den": 2,
+              "at": 3,
+              "open": false,
+              "dir": 0
+            },
+            "Point at −1; point at 1": {
+              "kind": "ray",
+              "lo": -4,
+              "hi": 9,
+              "den": 2,
+              "at": -2,
+              "open": false,
+              "dir": 0,
+              "or": {
+                "at": 2,
+                "open": false,
+                "dir": 0
+              }
+            },
+            "Point at 7/2": {
+              "kind": "ray",
+              "lo": -4,
+              "hi": 9,
+              "den": 2,
+              "at": 7,
+              "open": false,
+              "dir": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

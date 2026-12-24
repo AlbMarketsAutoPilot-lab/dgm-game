@@ -1,0 +1,149 @@
+{
+  "id": "alg1-1.5.4",
+  "number": "1.5.4",
+  "name": "Solve two-step linear inequalities",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two steps, and watch the sign",
+      "text": "Undo the addition or subtraction first, then the multiplication. In (x + 3)/(−2), the bar comes last: multiply by −2 first. When you multiply or divide by a negative number, turn the sign around, because the order of two numbers changes when both become their opposites: 1 < 2, but −1 > −2. A negative number on the right side alone does not turn the sign. Test your result: a number that fits must make the inequality true."
+    },
+    {
+      "heading": "Example",
+      "text": "−3x + 200 < −700: subtract 200, so −3x < −900. Divide by −3 and turn the sign: x > **300**. Test 1,000: −2,800 < −700 is true."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Solve −10x + 4 < −28.",
+          "answer": "x > 16/5",
+          "wrong": [
+            {
+              "option": "x ≤ 16/5",
+              "text": "You divide by a negative number, so the sign turns around. Subtract 4: −10x < −32. Divide by −10 and turn the sign around: x > 16/5."
+            },
+            {
+              "option": "x < 16/5",
+              "text": "You divide by a negative number, so the sign turns around. Subtract 4: −10x < −32. Divide by −10 and turn the sign around: x > 16/5."
+            },
+            {
+              "option": "x ≥ 16/5",
+              "text": "The sign is <, so 16/5 is not a solution. Subtract 4: −10x < −32. Divide by −10 and turn the sign around: x > 16/5."
+            }
+          ],
+          "right": "x > 16/5. Subtract 4: −10x < −32. Divide by −10 and turn the sign around: x > 16/5."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What are all solutions of (k + 3)/(−7) < −2?",
+          "answer": "k > 11",
+          "wrong": [
+            {
+              "option": "k < 11",
+              "text": "You multiply by a negative number, so the sign turns around. Multiply by −7 and turn the sign around: k + 3 > 14. Subtract 3: k > 11."
+            },
+            {
+              "option": "k > −11",
+              "text": "Look at the signs when you multiply. Multiply by −7 and turn the sign around: k + 3 > 14. Subtract 3: k > 11."
+            },
+            {
+              "option": "k > 17",
+              "text": "Subtract 3 on both sides at the end. Multiply by −7 and turn the sign around: k + 3 > 14. Subtract 3: k > 11."
+            }
+          ],
+          "right": "k > 11. Multiply by −7 and turn the sign around: k + 3 > 14. Subtract 3: k > 11."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Solve 13 − 2t < 27.",
+          "answer": "t > −7",
+          "wrong": [
+            {
+              "option": "t > −16",
+              "text": "2t is a product: divide by 2, do not subtract it. Subtract 13: −2t < 14. Divide by −2 and turn the sign around: t > −7."
+            },
+            {
+              "option": "t < −7",
+              "text": "You divide by a negative number, so the sign turns around. Subtract 13: −2t < 14. Divide by −2 and turn the sign around: t > −7."
+            },
+            {
+              "option": "t < −16",
+              "text": "2t is a product: divide by 2, do not subtract it. Subtract 13: −2t < 14. Divide by −2 and turn the sign around: t > −7."
+            }
+          ],
+          "right": "t > −7. Subtract 13: −2t < 14. Divide by −2 and turn the sign around: t > −7."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which inequality has the solutions t ≤ −2?",
+          "answer": "6t + 2 ≤ −10",
+          "wrong": [
+            {
+              "option": "6t + 2 ≥ −10",
+              "text": "Its solutions are t ≥ −2. Subtract 2: 6t ≤ −12. Divide by 6: t ≤ −2."
+            },
+            {
+              "option": "−6t + 2 ≤ −10",
+              "text": "Its solutions are t ≥ 2. Subtract 2: 6t ≤ −12. Divide by 6: t ≤ −2."
+            },
+            {
+              "option": "6t + 2 < −10",
+              "text": "Its solutions are t < −2. Subtract 2: 6t ≤ −12. Divide by 6: t ≤ −2."
+            }
+          ],
+          "right": "6t + 2 ≤ −10. Subtract 2: 6t ≤ −12. Divide by 6: t ≤ −2."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "For which number a are x ≤ −3 the solutions of −3x + a ≥ 3?",
+          "answer": "−6",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "The number is right, but its sign is wrong. At x = −3, both sides are equal: 9 + a = 3. So a = −6."
+            },
+            {
+              "option": "−7",
+              "text": "That is 1 too little. At x = −3, both sides are equal: 9 + a = 3. So a = −6."
+            },
+            {
+              "option": "9",
+              "text": "That is the value of −3x for x = −3. At x = −3, both sides are equal: 9 + a = 3. So a = −6."
+            }
+          ],
+          "right": "−6. At x = −3, both sides are equal: 9 + a = 3. So a = −6."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which numbers m satisfy 1/2 m + 4 < 3?",
+          "answer": "m < −2",
+          "wrong": [
+            {
+              "option": "m ≤ −2",
+              "text": "The sign is <, so −2 is not a solution. Multiply by 2: m + 8 < 6. Subtract 8: m < −2."
+            },
+            {
+              "option": "m ≥ −2",
+              "text": "The sign turns only if you multiply or divide by a negative number. Multiply by 2: m + 8 < 6. Subtract 8: m < −2."
+            },
+            {
+              "option": "m > −2",
+              "text": "The sign turns only if you multiply or divide by a negative number. Multiply by 2: m + 8 < 6. Subtract 8: m < −2."
+            }
+          ],
+          "right": "m < −2. Multiply by 2: m + 8 < 6. Subtract 8: m < −2."
+        }
+      ]
+    }
+  ]
+}

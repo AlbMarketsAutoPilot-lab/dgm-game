@@ -1,0 +1,149 @@
+{
+  "id": "alg1-1.3.5",
+  "number": "1.3.5",
+  "name": "Create linear equations with no solutions or infinitely many solutions",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Choose the numbers",
+      "text": "You can decide how many solutions an equation gets. Multiply out both sides first. For exactly one solution, the numbers in front of x must be different. For no solution, make them equal and the numbers without x different. For infinitely many solutions, make both equal, so that the two sides are the same expression. If a letter k is missing, write down which numbers must be equal, and solve for k. Watch whether k stands in parentheses and is multiplied, too."
+    },
+    {
+      "heading": "Example",
+      "text": "100(x + 5) = kx + 700 has no solution for k = **100**: then 500 = 700 is left, and that is never true."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number must k be if 4/5(5x + k) = 4x − 24 is true for every number x?",
+          "answer": "−30",
+          "wrong": [
+            {
+              "option": "30",
+              "text": "The number is right, but its sign is wrong. The terms with x are equal. So 4/5 k = −24, and k = −30."
+            },
+            {
+              "option": "−24",
+              "text": "The k is multiplied by 4/5, too. The terms with x are equal. So 4/5 k = −24, and k = −30."
+            },
+            {
+              "option": "5",
+              "text": "Compare the numbers without x, not the factors of x. The terms with x are equal. So 4/5 k = −24, and k = −30."
+            }
+          ],
+          "right": "−30. The terms with x are equal. So 4/5 k = −24, and k = −30."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "−8(4x − 3) = kx − 27 has no solution. What is k?",
+          "answer": "−32",
+          "wrong": [
+            {
+              "option": "32",
+              "text": "The number is right, but its sign is wrong. The left side is −32x + 24. With the same factor of x, the terms with x cancel, and 24 = −27 is never true."
+            },
+            {
+              "option": "−33",
+              "text": "That is 1 too little. The left side is −32x + 24. With the same factor of x, the terms with x cancel, and 24 = −27 is never true."
+            },
+            {
+              "option": "24",
+              "text": "That is the number without x on the left side. Compare the factors of x. The left side is −32x + 24. With the same factor of x, the terms with x cancel, and 24 = −27 is never true."
+            }
+          ],
+          "right": "−32. The left side is −32x + 24. With the same factor of x, the terms with x cancel, and 24 = −27 is never true."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "3(x + 3) = 3x + 9 is true for every x. Which change gives an equation with no solution?",
+          "answer": "Change 9 to 11",
+          "wrong": [
+            {
+              "option": "Write 3 + x in the parentheses",
+              "text": "The order in a sum changes nothing. The factors of x stay the same, but the numbers without x are different."
+            },
+            {
+              "option": "Multiply both sides by 3",
+              "text": "Both sides stay equal for every x. The factors of x stay the same, but the numbers without x are different."
+            },
+            {
+              "option": "Add 5 to both sides",
+              "text": "Both sides stay equal for every x. The factors of x stay the same, but the numbers without x are different."
+            }
+          ],
+          "right": "Change 9 to 11. The factors of x stay the same, but the numbers without x are different."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "24x − 16 = 8(___) With which expression is this equation never true?",
+          "answer": "3x − 16",
+          "wrong": [
+            {
+              "option": "−3x − 2",
+              "text": "The factors of x are different, so there is exactly one solution. Divide by 8: 24x − 16 is 8(3x − 2). The same factor of x and another number make it false for every x."
+            },
+            {
+              "option": "−2x + 3",
+              "text": "The factors of x are different, so there is exactly one solution. Divide by 8: 24x − 16 is 8(3x − 2). The same factor of x and another number make it false for every x."
+            },
+            {
+              "option": "24x − 2",
+              "text": "The 8 in front multiplies the term with x, too. Divide by 8: 24x − 16 is 8(3x − 2). The same factor of x and another number make it false for every x."
+            }
+          ],
+          "right": "3x − 16. Divide by 8: 24x − 16 is 8(3x − 2). The same factor of x and another number make it false for every x."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "For which k does every number x satisfy k(x − 5) = −9x + 45?",
+          "answer": "−9",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "The number is right, but its sign is wrong. The factors of x must be equal: k = −9. Then the numbers without x are equal, too: −9 × (−5) = 45."
+            },
+            {
+              "option": "45",
+              "text": "Compare the factors of x, not the numbers without x. The factors of x must be equal: k = −9. Then the numbers without x are equal, too: −9 × (−5) = 45."
+            },
+            {
+              "option": "−5",
+              "text": "Compare the factors of x: they must be equal. The factors of x must be equal: k = −9. Then the numbers without x are equal, too: −9 × (−5) = 45."
+            }
+          ],
+          "right": "−9. The factors of x must be equal: k = −9. Then the numbers without x are equal, too: −9 × (−5) = 45."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "(k + 9)x + 4 = 7x + 7 has exactly one solution for every number k except one. Which k is the exception?",
+          "answer": "−2",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "The number is right, but its sign is wrong. Without a solution, the factors of x are equal: k + 9 = 7, so k = −2."
+            },
+            {
+              "option": "−9",
+              "text": "Then the left side has no x, but the right side has, so there is a solution. Without a solution, the factors of x are equal: k + 9 = 7, so k = −2."
+            },
+            {
+              "option": "−3",
+              "text": "That is 1 too little. Without a solution, the factors of x are equal: k + 9 = 7, so k = −2."
+            }
+          ],
+          "right": "−2. Without a solution, the factors of x are equal: k + 9 = 7, so k = −2."
+        }
+      ]
+    }
+  ]
+}

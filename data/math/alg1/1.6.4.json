@@ -1,0 +1,421 @@
+{
+  "id": "alg1-1.6.4",
+  "number": "1.6.4",
+  "name": "Graph compound inequalities",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Between or outside",
+      "text": "A compound inequality puts two inequalities together. −2 < x ≤ 3 says: x is greater than −2 and at most 3. Its graph is a line with two ends. “x < −2 or x > 3” gives two arrows, and the part between them stays empty. “At least” and “not less than” mean ≥, “at most” and “not more than” mean ≤. If the greater number stands on the left, as in 3 ≥ x > −2, read it from right to left. Count integers one by one, with 0."
+    },
+    {
+      "heading": "Example",
+      "text": "x is at least 100 and less than 104: closed circle at 100, open circle at 104, line between them. The integers are **100, 101, 102, 103**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which graph shows all solutions of −3 < m ≤ 1?",
+          "answer": "Open circle at −3, closed circle at 1, line between them",
+          "wrong": [
+            {
+              "option": "Closed circle at −1, open circle at 3, line between them",
+              "text": "The signs of the two numbers are wrong. −3 < m ≤ 1 means: the numbers between −3 and 1. Graph: open circle at −3, closed circle at 1, line between."
+            },
+            {
+              "option": "Open circle at −3, open circle at 1, line between them",
+              "text": "Look at the signs again: < and > leave the number itself out, ≤ and ≥ take it in. −3 < m ≤ 1 means: the numbers between −3 and 1. Graph: open circle at −3, closed circle at 1, line between."
+            },
+            {
+              "option": "Closed circle at −3, open circle at 1, line between them",
+              "text": "Look at the signs again: < and > leave the number itself out, ≤ and ≥ take it in. −3 < m ≤ 1 means: the numbers between −3 and 1. Graph: open circle at −3, closed circle at 1, line between."
+            }
+          ],
+          "right": "Open circle at −3, closed circle at 1, line between them. −3 < m ≤ 1 means: the numbers between −3 and 1. Graph: open circle at −3, closed circle at 1, line between.",
+          "optionPics": {
+            "Open circle at −3, closed circle at 1, line between them": {
+              "kind": "ray",
+              "lo": -5,
+              "hi": 5,
+              "lab": 2,
+              "at": -3,
+              "open": true,
+              "dir": 1,
+              "to": [
+                1,
+                false
+              ]
+            },
+            "Closed circle at −1, open circle at 3, line between them": {
+              "kind": "ray",
+              "lo": -5,
+              "hi": 5,
+              "lab": 2,
+              "at": -1,
+              "open": false,
+              "dir": 1,
+              "to": [
+                3,
+                true
+              ]
+            },
+            "Open circle at −3, open circle at 1, line between them": {
+              "kind": "ray",
+              "lo": -5,
+              "hi": 5,
+              "lab": 2,
+              "at": -3,
+              "open": true,
+              "dir": 1,
+              "to": [
+                1,
+                true
+              ]
+            },
+            "Closed circle at −3, open circle at 1, line between them": {
+              "kind": "ray",
+              "lo": -5,
+              "hi": 5,
+              "lab": 2,
+              "at": -3,
+              "open": false,
+              "dir": 1,
+              "to": [
+                1,
+                true
+              ]
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which graph shows all solutions of k < −7 or k > −4?",
+          "answer": "Open circle at −7, arrow to the left; open circle at −4, arrow to the right",
+          "wrong": [
+            {
+              "option": "Closed circle at −7, arrow to the left; closed circle at −4, arrow to the right",
+              "text": "Look at the signs again: < and > leave the number itself out, ≤ and ≥ take it in. One of the two parts is enough. Graph: open circle at −7, arrow to the left; open circle at −4, arrow to the right."
+            },
+            {
+              "option": "Open circle at −7, open circle at −4, line between them",
+              "text": "Those are the numbers between. One of the two parts is enough here, so the numbers lie outside. One of the two parts is enough. Graph: open circle at −7, arrow to the left; open circle at −4, arrow to the right."
+            },
+            {
+              "option": "Closed circle at −7, arrow to the left; open circle at −4, arrow to the right",
+              "text": "Look at the signs again: < and > leave the number itself out, ≤ and ≥ take it in. One of the two parts is enough. Graph: open circle at −7, arrow to the left; open circle at −4, arrow to the right."
+            }
+          ],
+          "right": "Open circle at −7, arrow to the left; open circle at −4, arrow to the right. One of the two parts is enough. Graph: open circle at −7, arrow to the left; open circle at −4, arrow to the right.",
+          "optionPics": {
+            "Open circle at −7, arrow to the left; open circle at −4, arrow to the right": {
+              "kind": "ray",
+              "lo": -9,
+              "hi": -2,
+              "at": -7,
+              "open": true,
+              "dir": -1,
+              "or": {
+                "at": -4,
+                "open": true,
+                "dir": 1
+              }
+            },
+            "Closed circle at −7, arrow to the left; closed circle at −4, arrow to the right": {
+              "kind": "ray",
+              "lo": -9,
+              "hi": -2,
+              "at": -7,
+              "open": false,
+              "dir": -1,
+              "or": {
+                "at": -4,
+                "open": false,
+                "dir": 1
+              }
+            },
+            "Open circle at −7, open circle at −4, line between them": {
+              "kind": "ray",
+              "lo": -9,
+              "hi": -2,
+              "at": -7,
+              "open": true,
+              "dir": 1,
+              "to": [
+                -4,
+                true
+              ]
+            },
+            "Closed circle at −7, arrow to the left; open circle at −4, arrow to the right": {
+              "kind": "ray",
+              "lo": -9,
+              "hi": -2,
+              "at": -7,
+              "open": false,
+              "dir": -1,
+              "or": {
+                "at": -4,
+                "open": true,
+                "dir": 1
+              }
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A number x is not less than −3 and at most −1. Which number line fits?",
+          "answer": "Closed circle at −3, closed circle at −1, line between them",
+          "wrong": [
+            {
+              "option": "Closed circle at −3, open circle at −1, line between them",
+              "text": "Look at the signs again: < and > leave the number itself out, ≤ and ≥ take it in. That is −3 ≤ x ≤ −1. Graph: closed circle at −3, closed circle at −1, line between."
+            },
+            {
+              "option": "Closed circle at 1, closed circle at 3, line between them",
+              "text": "The signs of the two numbers are wrong. That is −3 ≤ x ≤ −1. Graph: closed circle at −3, closed circle at −1, line between."
+            },
+            {
+              "option": "Closed circle at −3, arrow to the left; closed circle at −1, arrow to the right",
+              "text": "Those are the numbers outside. Both parts must be true here, so the numbers lie between. That is −3 ≤ x ≤ −1. Graph: closed circle at −3, closed circle at −1, line between."
+            }
+          ],
+          "right": "Closed circle at −3, closed circle at −1, line between them. That is −3 ≤ x ≤ −1. Graph: closed circle at −3, closed circle at −1, line between.",
+          "optionPics": {
+            "Closed circle at −3, closed circle at −1, line between them": {
+              "kind": "ray",
+              "lo": -5,
+              "hi": 5,
+              "lab": 2,
+              "at": -3,
+              "open": false,
+              "dir": 1,
+              "to": [
+                -1,
+                false
+              ]
+            },
+            "Closed circle at −3, open circle at −1, line between them": {
+              "kind": "ray",
+              "lo": -5,
+              "hi": 5,
+              "lab": 2,
+              "at": -3,
+              "open": false,
+              "dir": 1,
+              "to": [
+                -1,
+                true
+              ]
+            },
+            "Closed circle at 1, closed circle at 3, line between them": {
+              "kind": "ray",
+              "lo": -5,
+              "hi": 5,
+              "lab": 2,
+              "at": 1,
+              "open": false,
+              "dir": 1,
+              "to": [
+                3,
+                false
+              ]
+            },
+            "Closed circle at −3, arrow to the left; closed circle at −1, arrow to the right": {
+              "kind": "ray",
+              "lo": -5,
+              "hi": 5,
+              "lab": 2,
+              "at": -3,
+              "open": false,
+              "dir": -1,
+              "or": {
+                "at": -1,
+                "open": false,
+                "dir": 1
+              }
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number line belongs to 6 > y > 0?",
+          "answer": "Open circle at 0, open circle at 6, line between them",
+          "wrong": [
+            {
+              "option": "Open circle at 0, closed circle at 6, line between them",
+              "text": "Look at the signs again: < and > leave the number itself out, ≤ and ≥ take it in. Read it from the lower number: 0 < y < 6. Graph: open circle at 0, open circle at 6, line between."
+            },
+            {
+              "option": "Closed circle at 0, closed circle at 6, line between them",
+              "text": "Look at the signs again: < and > leave the number itself out, ≤ and ≥ take it in. Read it from the lower number: 0 < y < 6. Graph: open circle at 0, open circle at 6, line between."
+            },
+            {
+              "option": "Open circle at 0, arrow to the left; open circle at 6, arrow to the right",
+              "text": "Those are the numbers outside. Both parts must be true here, so the numbers lie between. Read it from the lower number: 0 < y < 6. Graph: open circle at 0, open circle at 6, line between."
+            }
+          ],
+          "right": "Open circle at 0, open circle at 6, line between them. Read it from the lower number: 0 < y < 6. Graph: open circle at 0, open circle at 6, line between.",
+          "optionPics": {
+            "Open circle at 0, open circle at 6, line between them": {
+              "kind": "ray",
+              "lo": -2,
+              "hi": 8,
+              "lab": 2,
+              "at": 0,
+              "open": true,
+              "dir": 1,
+              "to": [
+                6,
+                true
+              ]
+            },
+            "Open circle at 0, closed circle at 6, line between them": {
+              "kind": "ray",
+              "lo": -2,
+              "hi": 8,
+              "lab": 2,
+              "at": 0,
+              "open": true,
+              "dir": 1,
+              "to": [
+                6,
+                false
+              ]
+            },
+            "Closed circle at 0, closed circle at 6, line between them": {
+              "kind": "ray",
+              "lo": -2,
+              "hi": 8,
+              "lab": 2,
+              "at": 0,
+              "open": false,
+              "dir": 1,
+              "to": [
+                6,
+                false
+              ]
+            },
+            "Open circle at 0, arrow to the left; open circle at 6, arrow to the right": {
+              "kind": "ray",
+              "lo": -2,
+              "hi": 8,
+              "lab": 2,
+              "at": 0,
+              "open": true,
+              "dir": -1,
+              "or": {
+                "at": 6,
+                "open": true,
+                "dir": 1
+              }
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many integers are no solutions here?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "That is 1 too little. The graph shows x ≤ 1 or x ≥ 5. The integers left out are 2, 3 and 4."
+            },
+            {
+              "option": "4",
+              "text": "Count the integers one by one, also 0. The graph shows x ≤ 1 or x ≥ 5. The integers left out are 2, 3 and 4."
+            },
+            {
+              "option": "5",
+              "text": "Look at the open and the closed circles again. The graph shows x ≤ 1 or x ≥ 5. The integers left out are 2, 3 and 4."
+            }
+          ],
+          "right": "3. The graph shows x ≤ 1 or x ≥ 5. The integers left out are 2, 3 and 4.",
+          "pic": {
+            "kind": "ray",
+            "lo": -1,
+            "hi": 7,
+            "at": 1,
+            "open": false,
+            "dir": -1,
+            "or": {
+              "at": 5,
+              "open": false,
+              "dir": 1
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which graph shows all solutions of x ≤ 6 and x > 5?",
+          "answer": "Open circle at 5, closed circle at 6, line between them",
+          "wrong": [
+            {
+              "option": "Open circle at 5, arrow to the right",
+              "text": "That is only the second part. Both must be true. “And”: both parts must be true. So 5 < x ≤ 6. Graph: open circle at 5, closed circle at 6, line between."
+            },
+            {
+              "option": "Closed circle at 5, open circle at 6, line between them",
+              "text": "Look at the signs again: < and > leave the number itself out, ≤ and ≥ take it in. “And”: both parts must be true. So 5 < x ≤ 6. Graph: open circle at 5, closed circle at 6, line between."
+            },
+            {
+              "option": "Closed circle at 6, arrow to the left",
+              "text": "That is only the first part. Both must be true. “And”: both parts must be true. So 5 < x ≤ 6. Graph: open circle at 5, closed circle at 6, line between."
+            }
+          ],
+          "right": "Open circle at 5, closed circle at 6, line between them. “And”: both parts must be true. So 5 < x ≤ 6. Graph: open circle at 5, closed circle at 6, line between.",
+          "optionPics": {
+            "Open circle at 5, closed circle at 6, line between them": {
+              "kind": "ray",
+              "lo": 3,
+              "hi": 8,
+              "at": 5,
+              "open": true,
+              "dir": 1,
+              "to": [
+                6,
+                false
+              ]
+            },
+            "Open circle at 5, arrow to the right": {
+              "kind": "ray",
+              "lo": 3,
+              "hi": 8,
+              "at": 5,
+              "open": true,
+              "dir": 1
+            },
+            "Closed circle at 5, open circle at 6, line between them": {
+              "kind": "ray",
+              "lo": 3,
+              "hi": 8,
+              "at": 5,
+              "open": false,
+              "dir": 1,
+              "to": [
+                6,
+                true
+              ]
+            },
+            "Closed circle at 6, arrow to the left": {
+              "kind": "ray",
+              "lo": 3,
+              "hi": 8,
+              "at": 6,
+              "open": false,
+              "dir": -1
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "alg1-1.2.2",
+  "number": "1.2.2",
+  "name": "Solve one-step and two-step linear equations: word problems",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "From the story to the equation",
+      "text": "Say first what x is, with its unit. Then translate the story: an amount paid once is a number, an amount for each hour, piece or month is multiplied by x. “Less” and “off” subtract, a price for several people is divided. If a discount comes off each piece, it belongs in the parentheses. Set your expression equal to the total and solve. Look at the solution again: does it answer the question, and does it make sense in the story?"
+    },
+    {
+      "heading": "Example",
+      "text": "A hall costs $700 and $45 for each table. The bill is $6,100: 45x + 700 = 6,100, so 45x = 5,400 and x = **120** tables."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A night guard earns $16.50 per hour. This week Lea earned $99 there. For how many hours did Lea work?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "4 hours would make $66. 16.5x = 99, and dividing both sides by 16.5 gives x = 6."
+            },
+            {
+              "option": "5",
+              "text": "That is 1 too little. 16.5x = 99, and dividing both sides by 16.5 gives x = 6."
+            },
+            {
+              "option": "8",
+              "text": "8 hours would make $132. 16.5x = 99, and dividing both sides by 16.5 gives x = 6."
+            }
+          ],
+          "right": "6. 16.5x = 99, and dividing both sides by 16.5 gives x = 6."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A shop charges $41 to set up its 3D printer and $5.25 for every hour of printing. The bill for Mei is $104. How many hours did the print take?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "20",
+              "text": "Subtract the $41 first. They are paid only once. 5.25x + 41 = 104. Subtract: 5.25x = 63. Divide: x = 12."
+            },
+            {
+              "option": "28",
+              "text": "The $41 are a part of the bill: subtract them. 5.25x + 41 = 104. Subtract: 5.25x = 63. Divide: x = 12."
+            },
+            {
+              "option": "13",
+              "text": "That would cost $109.25. 5.25x + 41 = 104. Subtract: 5.25x = 63. Divide: x = 12."
+            }
+          ],
+          "right": "12. 5.25x + 41 = 104. Subtract: 5.25x = 63. Divide: x = 12."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei has 466 coins in a game and spends the same number of coins, c, every day. After 6 days, 220 coins are left. Which equation fits?",
+          "answer": "466 − 6c = 220",
+          "wrong": [
+            {
+              "option": "466 − c = 220",
+              "text": "The coins are spent on 6 days, not only on one. 6 days with c coins each are 6c, and 466 − 6c is what is left."
+            },
+            {
+              "option": "6c − 466 = 220",
+              "text": "Start with all the coins, and subtract what is spent. 6 days with c coins each are 6c, and 466 − 6c is what is left."
+            },
+            {
+              "option": "466 + 6c = 220",
+              "text": "The coins are spent, so their number gets smaller. 6 days with c coins each are 6c, and 466 − 6c is what is left."
+            }
+          ],
+          "right": "466 − 6c = 220. 6 days with c coins each are 6c, and 466 − 6c is what is left."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei orders 6 concert tickets online. A code takes $20 off the total, and the bill is $298. What is the price of one ticket without the code?",
+          "answer": "$53",
+          "wrong": [
+            {
+              "option": "$49.67",
+              "text": "Add the $20 back first, and then divide. 6x − 20 = 298. Add: 6x = 318. Divide by 6: x is $53."
+            },
+            {
+              "option": "$46.33",
+              "text": "The $20 are already taken off. Add them back, do not subtract them again. 6x − 20 = 298. Add: 6x = 318. Divide by 6: x is $53."
+            },
+            {
+              "option": "$52",
+              "text": "That is $1 too little. 6x − 20 = 298. Add: 6x = 318. Divide by 6: x is $53."
+            }
+          ],
+          "right": "$53. 6x − 20 = 298. Add: 6x = 318. Divide by 6: x is $53."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Three friends share the bill for electricity equally. Mei also pays $7.50 for a parking space, and that makes $16.75 in all for Mei. How much is the whole bill for electricity?",
+          "answer": "$27.75",
+          "wrong": [
+            {
+              "option": "$72.75",
+              "text": "Subtract the $7.50, do not add them. x ÷ 3 + 7.5 = 16.75. Subtract: one share is $9.25. Multiply by 3: x is $27.75."
+            },
+            {
+              "option": "$42.75",
+              "text": "The $7.50 belong to Mei's payment: subtract them before you multiply. x ÷ 3 + 7.5 = 16.75. Subtract: one share is $9.25. Multiply by 3: x is $27.75."
+            },
+            {
+              "option": "$50.25",
+              "text": "Subtract the $7.50 first: only Mei pays them. x ÷ 3 + 7.5 = 16.75. Subtract: one share is $9.25. Multiply by 3: x is $27.75."
+            }
+          ],
+          "right": "$27.75. x ÷ 3 + 7.5 = 16.75. Subtract: one share is $9.25. Multiply by 3: x is $27.75."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The balance of an account is −$91. Every day $25 are paid in. Now the balance is $459. How many days have passed?",
+          "answer": "22",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "Then the balance is only near $0. −91 + 25x = 459. Add 91: 25x = 550. Divide by 25: x = 22."
+            },
+            {
+              "option": "21",
+              "text": "One payment is missing. −91 + 25x = 459. Add 91: 25x = 550. Divide by 25: x = 22."
+            },
+            {
+              "option": "15",
+              "text": "The balance starts below 0: from −$91 to $459 it is 550 dollars. −91 + 25x = 459. Add 91: 25x = 550. Divide by 25: x = 22."
+            }
+          ],
+          "right": "22. −91 + 25x = 459. Add 91: 25x = 550. Divide by 25: x = 22."
+        }
+      ]
+    }
+  ]
+}

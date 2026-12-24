@@ -1,0 +1,253 @@
+{
+  "id": "alg1-1.5.5",
+  "number": "1.5.5",
+  "name": "Graph solutions to two-step linear inequalities",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Circle and arrow",
+      "text": "The graph of an inequality is a circle and an arrow. The circle stands at the number where both sides are equal. It is closed if this number is a solution, and open if it is not. The arrow covers all other solutions. Solve in two steps, and turn the sign if you divide by a negative number. From a graph you can go back: read the number, look at the circle, and look at the direction. Many different inequalities have the same graph."
+    },
+    {
+      "heading": "Example",
+      "text": "−4x + 100 ≥ −1,100: −4x ≥ −1,200, so x ≤ 300. Closed circle at **300**, arrow to the left."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which graph shows all solutions of 5m + 7 > 22?",
+          "answer": "Open circle at 3, arrow to the right",
+          "wrong": [
+            {
+              "option": "Closed circle at 3, arrow to the left",
+              "text": "The sign turns only if you multiply or divide by a negative number. Subtract 7: 5m > 15. Divide by 5: m > 3. Graph: open circle at 3, arrow to the right."
+            },
+            {
+              "option": "Closed circle at 3, arrow to the right",
+              "text": "The sign is >, so 3 is not a solution. Subtract 7: 5m > 15. Divide by 5: m > 3. Graph: open circle at 3, arrow to the right."
+            },
+            {
+              "option": "Open circle at 3, arrow to the left",
+              "text": "The sign turns only if you multiply or divide by a negative number. Subtract 7: 5m > 15. Divide by 5: m > 3. Graph: open circle at 3, arrow to the right."
+            }
+          ],
+          "right": "Open circle at 3, arrow to the right. Subtract 7: 5m > 15. Divide by 5: m > 3. Graph: open circle at 3, arrow to the right.",
+          "optionPics": {
+            "Open circle at 3, arrow to the right": {
+              "kind": "ray",
+              "lo": 1,
+              "hi": 5,
+              "at": 3,
+              "open": true,
+              "dir": 1
+            },
+            "Closed circle at 3, arrow to the left": {
+              "kind": "ray",
+              "lo": 1,
+              "hi": 5,
+              "at": 3,
+              "open": false,
+              "dir": -1
+            },
+            "Closed circle at 3, arrow to the right": {
+              "kind": "ray",
+              "lo": 1,
+              "hi": 5,
+              "at": 3,
+              "open": false,
+              "dir": 1
+            },
+            "Open circle at 3, arrow to the left": {
+              "kind": "ray",
+              "lo": 1,
+              "hi": 5,
+              "at": 3,
+              "open": true,
+              "dir": -1
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which inequality has these solutions?",
+          "answer": "5x − 23 ≥ −8",
+          "wrong": [
+            {
+              "option": "5x − 23 ≤ −8",
+              "text": "Its solutions are x ≤ 3. Add 23: 5x ≥ 15. Divide by 5: x ≥ 3."
+            },
+            {
+              "option": "5x − 23 > −8",
+              "text": "Its solutions are x > 3. Add 23: 5x ≥ 15. Divide by 5: x ≥ 3."
+            },
+            {
+              "option": "−5x − 23 ≥ −8",
+              "text": "Its solutions are x ≤ −3. Add 23: 5x ≥ 15. Divide by 5: x ≥ 3."
+            }
+          ],
+          "right": "5x − 23 ≥ −8. Add 23: 5x ≥ 15. Divide by 5: x ≥ 3.",
+          "pic": {
+            "kind": "ray",
+            "lo": 0,
+            "hi": 5,
+            "at": 3,
+            "open": false,
+            "dir": 1
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which graph shows all solutions of −6m − 13 ≤ −16?",
+          "answer": "Closed circle at 1/2, arrow to the right",
+          "wrong": [
+            {
+              "option": "Closed circle at 1/2, arrow to the left",
+              "text": "You divide by a negative number, so the sign turns around. Add 13: −6m ≤ −3. Divide by −6 and turn the sign around: m ≥ 1/2. Graph: closed circle at 1/2, arrow to the right."
+            },
+            {
+              "option": "Closed circle at −3, arrow to the left",
+              "text": "6m is a product: divide by 6, do not subtract it. Add 13: −6m ≤ −3. Divide by −6 and turn the sign around: m ≥ 1/2. Graph: closed circle at 1/2, arrow to the right."
+            },
+            {
+              "option": "Closed circle at −3, arrow to the right",
+              "text": "6m is a product: divide by 6, do not subtract it. Add 13: −6m ≤ −3. Divide by −6 and turn the sign around: m ≥ 1/2. Graph: closed circle at 1/2, arrow to the right."
+            }
+          ],
+          "right": "Closed circle at 1/2, arrow to the right. Add 13: −6m ≤ −3. Divide by −6 and turn the sign around: m ≥ 1/2. Graph: closed circle at 1/2, arrow to the right.",
+          "optionPics": {
+            "Closed circle at 1/2, arrow to the right": {
+              "kind": "ray",
+              "lo": -8,
+              "hi": 3,
+              "den": 2,
+              "at": 1,
+              "open": false,
+              "dir": 1
+            },
+            "Closed circle at 1/2, arrow to the left": {
+              "kind": "ray",
+              "lo": -8,
+              "hi": 3,
+              "den": 2,
+              "at": 1,
+              "open": false,
+              "dir": -1
+            },
+            "Closed circle at −3, arrow to the left": {
+              "kind": "ray",
+              "lo": -8,
+              "hi": 3,
+              "den": 2,
+              "at": -6,
+              "open": false,
+              "dir": -1
+            },
+            "Closed circle at −3, arrow to the right": {
+              "kind": "ray",
+              "lo": -8,
+              "hi": 3,
+              "den": 2,
+              "at": -6,
+              "open": false,
+              "dir": 1
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei drew this graph for −2 − 6k < −8. What is wrong?",
+          "answer": "The arrow must point to the right",
+          "wrong": [
+            {
+              "option": "The circle must be at 0",
+              "text": "The circle is at the right place: the solutions are k > 1. Add 2: −6k < −6. Divide by −6 and turn the sign around: k > 1. Graph: open circle at 1, arrow to the right."
+            },
+            {
+              "option": "The circle must be closed",
+              "text": "The circle is right: with <, the number itself is no solution. Add 2: −6k < −6. Divide by −6 and turn the sign around: k > 1. Graph: open circle at 1, arrow to the right."
+            },
+            {
+              "option": "Nothing, the graph is right",
+              "text": "It does not show k > 1. Add 2: −6k < −6. Divide by −6 and turn the sign around: k > 1. Graph: open circle at 1, arrow to the right."
+            }
+          ],
+          "right": "The arrow must point to the right. Add 2: −6k < −6. Divide by −6 and turn the sign around: k > 1. Graph: open circle at 1, arrow to the right.",
+          "pic": {
+            "kind": "ray",
+            "lo": -1,
+            "hi": 3,
+            "at": 1,
+            "open": true,
+            "dir": -1
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "This is the graph of −5x + a < 29. What is a?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "−4",
+              "text": "The number is right, but its sign is wrong. At x = −5, both sides are equal: 25 + a = 29. So a = 4."
+            },
+            {
+              "option": "3",
+              "text": "That is 1 too little. At x = −5, both sides are equal: 25 + a = 29. So a = 4."
+            },
+            {
+              "option": "2",
+              "text": "That is 2 too little. At x = −5, both sides are equal: 25 + a = 29. So a = 4."
+            }
+          ],
+          "right": "4. At x = −5, both sides are equal: 25 + a = 29. So a = 4.",
+          "pic": {
+            "kind": "ray",
+            "lo": -7,
+            "hi": -3,
+            "at": -5,
+            "open": true,
+            "dir": 1
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which inequality does not belong to this graph?",
+          "answer": "−7x + 8 > 71",
+          "wrong": [
+            {
+              "option": "−5x + 6 < 51",
+              "text": "Its solutions are x > −9. Subtract 8: −7x > 63. Divide by −7 and turn the sign around: x < −9."
+            },
+            {
+              "option": "5x − 2 > −47",
+              "text": "Its solutions are x > −9. Subtract 8: −7x > 63. Divide by −7 and turn the sign around: x < −9."
+            },
+            {
+              "option": "−4x − 15 < 21",
+              "text": "Its solutions are x > −9. Subtract 8: −7x > 63. Divide by −7 and turn the sign around: x < −9."
+            }
+          ],
+          "right": "−7x + 8 > 71. Subtract 8: −7x > 63. Divide by −7 and turn the sign around: x < −9.",
+          "pic": {
+            "kind": "ray",
+            "lo": -11,
+            "hi": -7,
+            "at": -9,
+            "open": true,
+            "dir": 1
+          }
+        }
+      ]
+    }
+  ]
+}

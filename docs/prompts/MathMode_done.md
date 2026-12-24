@@ -1993,6 +1993,22 @@
   ran past the 20-minute limit of their test on a slow machine (a timeout, no wrong answer); Topic by Topic (`G2_TOPIC`, `G3_TOPIC`, `G4_TOPIC`,
   50 parts) all passed: run them that way from the start. Browser checks: 35 of 35 passed, with no change. Merged to main at the
   owner's request.
+- **Algebra 1 set up, and Algebra 1 Topic 1 "Solving Equations and Inequalities" (M9, 24 Dec 2026), 31 chapters, 1.1.1 to 1.7.4** (owner's
+  list, 7 lessons; the "Also consider" items are chapters; no chapter created; the "Checkpoint opportunity" line is no chapter). Set-up as
+  for Grade 8: `src/math/alg1.ts` (`ALG1`), `src/math/alg1/shared.ts`, `alg1` in `CODE` of `src/math/course.ts`, Algebra 1 in
+  `data/math/course.json`, make-gk, the tools in `tools/math/dev/`, `test/math-place.test.ts`, the count line in `test/math-quiz.test.ts`,
+  and `test/math-alg1.test.ts` (`ALG1_TOPIC`, `ALG1_RUNS`, `RULES_LOG`; no repeats of Grades 8 and 7) with `checkT1` in
+  `test/alg1/check01.ts`. Who is offered it (`test/math-play.test.ts`): players of 14 and older, 2 chapters beside 2 of Grade 8.
+  **New in Algebra 1's shared file:** solution sets as pieces of the number line (`Sol`, `Iv`), written as an inequality (`sT`) or drawn
+  (`sG`, `sP`), the slip between two of them in words (`offS`: circle, direction, "and" for "or"), and questions that ask for a set
+  (`stQ`) or its graph (`sgQ`); the equation engine comes from Grade 8 (`work`, `bend`). `src/math/alg1/t01.ts`, 186 question makers (Common
+  Core N-RN.B.3, A-CED.A.1, A.4, A-REI.A.1, B.3): sets and subsets, rational and irrational results, order and operations with
+  rational numbers; equations in one, two and more steps, with tiles, with a missing line or a property as the reason, with no, one or
+  every number as the solution; formulas for another letter, rates of travel; inequalities, "and" / "or", |x| equations and
+  inequalities, solved, written from graphs, and with the graph as the answer.
+  **Metric and US:** 1.4.2 only. **Tests:** `checkT1` has its own evaluator and solves every equation, inequality and picture again.
+  **Pictures:** no new kind; `ray` (`src/render/art-vol.ts`) also draws a piece with two ends (`to`), a second arrow (`or`) and
+  points alone (`dir` 0); the older pictures are unchanged. Seen at 390x844, 360x640 and 844x390.
 - **Next:** Algebra 1, Topic by Topic from the owner's lists: session card `docs/prompts/MathMode_M9_ALG1.md` (24 Dec 2026).
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

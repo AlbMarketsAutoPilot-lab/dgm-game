@@ -1,0 +1,149 @@
+{
+  "id": "alg1-1.3.2",
+  "number": "1.3.2",
+  "name": "Find the number of solutions to a linear equation",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "One solution, none, or all numbers",
+      "text": "Multiply out and compare both sides. If the numbers in front of x are different, there is exactly one solution. If they are equal, x cancels, and only two numbers are left. Two different numbers, such as 0 = 7, are never equal: no solution. Two equal numbers, such as 7 = 7, are always equal: every number is a solution. Careful: x = 0 is one solution, not “no solution”. If a square appears on both sides with the same factor, it cancels, too."
+    },
+    {
+      "heading": "Example",
+      "text": "500(2x + 3) = 1,000x + 1,500: both sides are 1,000x + 1,500. What is left is **1,500 = 1,500**, so every number is a solution."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many numbers t satisfy 7(t − 5) + 7t = 2(7t − 2)?",
+          "answer": "No solution",
+          "wrong": [
+            {
+              "option": "Exactly one solution",
+              "text": "The terms with the letter cancel, so no single number is left. Multiply out: 7t − 35 + 7t = 14t − 4. Combine like terms: 14t − 35 = 14t − 4. Subtract 14t: −35 = −4. That is never true."
+            },
+            {
+              "option": "Exactly two solutions",
+              "text": "Only the first power of the letter is left, so there are never exactly two. Multiply out: 7t − 35 + 7t = 14t − 4. Combine like terms: 14t − 35 = 14t − 4. Subtract 14t: −35 = −4. That is never true."
+            },
+            {
+              "option": "Infinitely many solutions",
+              "text": "What is left is never true, so no number is a solution. Multiply out: 7t − 35 + 7t = 14t − 4. Combine like terms: 14t − 35 = 14t − 4. Subtract 14t: −35 = −4. That is never true."
+            }
+          ],
+          "right": "No solution. Multiply out: 7t − 35 + 7t = 14t − 4. Combine like terms: 14t − 35 = 14t − 4. Subtract 14t: −35 = −4. That is never true."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "One of these equations is always true. Which one is it?",
+          "answer": "7(3n + 1) + 6n = 27n + 7",
+          "wrong": [
+            {
+              "option": "−3(n − 2) + 6n = 4n + 2",
+              "text": "It has the solution n = 4. Multiply out: 21n + 7 + 6n = 27n + 7. Combine like terms: 27n + 7 = 27n + 7. Subtract 27n: 7 = 7. That is always true."
+            },
+            {
+              "option": "4(n − 7) + 2n = 6n − 7",
+              "text": "It is never true. Multiply out: 21n + 7 + 6n = 27n + 7. Combine like terms: 27n + 7 = 27n + 7. Subtract 27n: 7 = 7. That is always true."
+            },
+            {
+              "option": "−5(n + 9) − 3n = −5n + 9",
+              "text": "It has the solution n = −18. Multiply out: 21n + 7 + 6n = 27n + 7. Combine like terms: 27n + 7 = 27n + 7. Subtract 27n: 7 = 7. That is always true."
+            }
+          ],
+          "right": "7(3n + 1) + 6n = 27n + 7. Multiply out: 21n + 7 + 6n = 27n + 7. Combine like terms: 27n + 7 = 27n + 7. Subtract 27n: 7 = 7. That is always true."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The number a is not −6. What do you know about the solutions of ax − 9 = −6x + b?",
+          "answer": "Exactly one solution",
+          "wrong": [
+            {
+              "option": "Exactly two solutions",
+              "text": "Only the first power of the letter is left, so there are never exactly two. The factors of x are different, so x does not cancel."
+            },
+            {
+              "option": "Infinitely many solutions",
+              "text": "The two sides have different numbers of the letter, so they are equal only once. The factors of x are different, so x does not cancel."
+            },
+            {
+              "option": "No solution",
+              "text": "The letter does not cancel, so there is a solution. The factors of x are different, so x does not cancel."
+            }
+          ],
+          "right": "Exactly one solution. The factors of x are different, so x does not cancel."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many solutions does x(x − 8) = x² − 8x have?",
+          "answer": "Infinitely many solutions",
+          "wrong": [
+            {
+              "option": "Exactly two solutions",
+              "text": "Only the first power of the letter is left, so there are never exactly two. The left side is x² − 8x. Subtract x² on both sides: −8x = −8x. Both sides are the same."
+            },
+            {
+              "option": "No solution",
+              "text": "What is left is always true, so every number is a solution. The left side is x² − 8x. Subtract x² on both sides: −8x = −8x. Both sides are the same."
+            },
+            {
+              "option": "Exactly one solution",
+              "text": "The terms with the letter cancel, so no single number is left. The left side is x² − 8x. Subtract x² on both sides: −8x = −8x. Both sides are the same."
+            }
+          ],
+          "right": "Infinitely many solutions. The left side is x² − 8x. Subtract x² on both sides: −8x = −8x. Both sides are the same."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Three of these equations have the same number of solutions. Which one is different?\nA: 9(2x − 2) = 18x − 18\nB: 7(3x − 7) = 21x − 49\nC: −2(3x − 1) − 4x = −10x − 1\nD: 6(3x + 3) = 18x + 18",
+          "answer": "C",
+          "wrong": [
+            {
+              "option": "A",
+              "text": "Equation A has infinitely many solutions, and so have two others. C has no solution, and the others have infinitely many solutions."
+            },
+            {
+              "option": "B",
+              "text": "Equation B has infinitely many solutions, and so have two others. C has no solution, and the others have infinitely many solutions."
+            },
+            {
+              "option": "D",
+              "text": "Equation D has infinitely many solutions, and so have two others. C has no solution, and the others have infinitely many solutions."
+            }
+          ],
+          "right": "C. C has no solution, and the others have infinitely many solutions."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Solve 3/4(4m − 12) = 3m − 9. What do you find?",
+          "answer": "Infinitely many solutions, it leads to −9 = −9",
+          "wrong": [
+            {
+              "option": "Exactly one solution, m = 0",
+              "text": "The terms with the letter cancel, so it is not about 0. The left side is 3m − 9. The terms with m cancel."
+            },
+            {
+              "option": "No solution, it leads to −9 = −9",
+              "text": "−9 = −9 is true, so every number is a solution. The left side is 3m − 9. The terms with m cancel."
+            },
+            {
+              "option": "No solution, it leads to −12 = −9",
+              "text": "Multiply the 12 by 3/4, too. The left side is 3m − 9. The terms with m cancel."
+            }
+          ],
+          "right": "Infinitely many solutions, it leads to −9 = −9. The left side is 3m − 9. The terms with m cancel."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "alg1-1.7.2",
+  "number": "1.7.2",
+  "name": "Solve absolute value inequalities",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Near or far away",
+      "text": "|x| < 5 means: x is less than 5 away from 0, so x lies between −5 and 5. |x| > 5 means: x is more than 5 away from 0, so x < −5 or x > 5. It is the same with an expression in the bars: write −5 < … < 5, or two inequalities with “or”, and solve. Before that, get the absolute value alone. If you divide by a negative number, the sign turns around. An absolute value is never negative: |x| < −1 has no solution, and |x| > −1 is true for every number."
+    },
+    {
+      "heading": "Example",
+      "text": "|x + 100| ≤ 700: −700 ≤ x + 100 ≤ 700. Subtract 100 in all parts: **−800 ≤ x ≤ 600**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What are all solutions of 2|k| ≤ 24?",
+          "answer": "−12 ≤ k ≤ 12",
+          "wrong": [
+            {
+              "option": "−24 ≤ k ≤ 24",
+              "text": "Divide by 2, too, before you leave out the bars. Divide by 2: |k| ≤ 12. The distance from 0 is less than or equal to 12, so −12 ≤ k ≤ 12."
+            },
+            {
+              "option": "k ≤ −12 or k ≥ 12",
+              "text": "Those are the numbers outside. Both parts must be true here, so the numbers lie between. Divide by 2: |k| ≤ 12. The distance from 0 is less than or equal to 12, so −12 ≤ k ≤ 12."
+            },
+            {
+              "option": "−12 ≤ k < 12",
+              "text": "Look at the signs again: < and > leave the number itself out, ≤ and ≥ take it in. Divide by 2: |k| ≤ 12. The distance from 0 is less than or equal to 12, so −12 ≤ k ≤ 12."
+            }
+          ],
+          "right": "−12 ≤ k ≤ 12. Divide by 2: |k| ≤ 12. The distance from 0 is less than or equal to 12, so −12 ≤ k ≤ 12."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which numbers m make |m + 3| < 1 true?",
+          "answer": "−4 < m < −2",
+          "wrong": [
+            {
+              "option": "−4 ≤ m ≤ −2",
+              "text": "Look at the signs again: < and > leave the number itself out, ≤ and ≥ take it in. That means −1 < m + 3 < 1, so −4 < m < −2."
+            },
+            {
+              "option": "2 < m < 4",
+              "text": "The signs of the two numbers are wrong. That means −1 < m + 3 < 1, so −4 < m < −2."
+            },
+            {
+              "option": "−4 < m ≤ −2",
+              "text": "Look at the signs again: < and > leave the number itself out, ≤ and ≥ take it in. That means −1 < m + 3 < 1, so −4 < m < −2."
+            }
+          ],
+          "right": "−4 < m < −2. That means −1 < m + 3 < 1, so −4 < m < −2."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which numbers n make 4|n − 8| − 1 ≥ 19 true?",
+          "answer": "n ≤ 3 or n ≥ 13",
+          "wrong": [
+            {
+              "option": "n ≤ −12 or n ≥ 28",
+              "text": "Divide by 4, too, before you leave out the bars. Add 1: 4|n − 8| ≥ 20. Divide by 4: |n − 8| ≥ 5. That means n − 8 ≤ −5 or n − 8 ≥ 5, so n ≤ 3 or n ≥ 13."
+            },
+            {
+              "option": "n < 3 or n ≥ 13",
+              "text": "Look at the signs again: < and > leave the number itself out, ≤ and ≥ take it in. Add 1: 4|n − 8| ≥ 20. Divide by 4: |n − 8| ≥ 5. That means n − 8 ≤ −5 or n − 8 ≥ 5, so n ≤ 3 or n ≥ 13."
+            },
+            {
+              "option": "3 ≤ n ≤ 13",
+              "text": "Those are the numbers between. One of the two parts is enough here, so the numbers lie outside. Add 1: 4|n − 8| ≥ 20. Divide by 4: |n − 8| ≥ 5. That means n − 8 ≤ −5 or n − 8 ≥ 5, so n ≤ 3 or n ≥ 13."
+            }
+          ],
+          "right": "n ≤ 3 or n ≥ 13. Add 1: 4|n − 8| ≥ 20. Divide by 4: |n − 8| ≥ 5. That means n − 8 ≤ −5 or n − 8 ≥ 5, so n ≤ 3 or n ≥ 13."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A score x is at most 4 points away from 48. Which inequality says this?",
+          "answer": "|x − 48| ≤ 4",
+          "wrong": [
+            {
+              "option": "|x − 48| ≤ 8",
+              "text": "Its solutions are 40 ≤ x ≤ 56. The distance between x and 48 is |x − 48|, and it is less than or equal to 4."
+            },
+            {
+              "option": "|x − 96| ≤ 4",
+              "text": "Its solutions are 92 ≤ x ≤ 100. The distance between x and 48 is |x − 48|, and it is less than or equal to 4."
+            },
+            {
+              "option": "|x + 48| ≤ 4",
+              "text": "Its solutions are −52 ≤ x ≤ −44. The distance between x and 48 is |x − 48|, and it is less than or equal to 4."
+            }
+          ],
+          "right": "|x − 48| ≤ 4. The distance between x and 48 is |x − 48|, and it is less than or equal to 4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What are all solutions of |4t − 8| ≤ 13?",
+          "answer": "−5/4 ≤ t ≤ 21/4",
+          "wrong": [
+            {
+              "option": "−21/4 ≤ t ≤ 5/4",
+              "text": "The signs of the two numbers are wrong. That means −13 ≤ 4t − 8 ≤ 13, so −5/4 ≤ t ≤ 21/4."
+            },
+            {
+              "option": "t ≤ −5/4 or t ≥ 21/4",
+              "text": "Those are the numbers outside. Both parts must be true here, so the numbers lie between. That means −13 ≤ 4t − 8 ≤ 13, so −5/4 ≤ t ≤ 21/4."
+            },
+            {
+              "option": "−5/4 < t < 21/4",
+              "text": "Look at the signs again: < and > leave the number itself out, ≤ and ≥ take it in. That means −13 ≤ 4t − 8 ≤ 13, so −5/4 ≤ t ≤ 21/4."
+            }
+          ],
+          "right": "−5/4 ≤ t ≤ 21/4. That means −13 ≤ 4t − 8 ≤ 13, so −5/4 ≤ t ≤ 21/4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The solutions are −8 < x < 10. Which inequality is it?",
+          "answer": "|x − 1| < 9",
+          "wrong": [
+            {
+              "option": "|x + 1| < 9",
+              "text": "Its solutions are −10 < x < 8. The ends −8 and 10 have the middle 1 and the distance 9 from it: |x − 1| < 9."
+            },
+            {
+              "option": "|x − 2| < 9",
+              "text": "Its solutions are −7 < x < 11. The ends −8 and 10 have the middle 1 and the distance 9 from it: |x − 1| < 9."
+            },
+            {
+              "option": "|x − 1| ≤ 9",
+              "text": "Its solutions are −8 ≤ x ≤ 10. The ends −8 and 10 have the middle 1 and the distance 9 from it: |x − 1| < 9."
+            }
+          ],
+          "right": "|x − 1| < 9. The ends −8 and 10 have the middle 1 and the distance 9 from it: |x − 1| < 9."
+        }
+      ]
+    }
+  ]
+}

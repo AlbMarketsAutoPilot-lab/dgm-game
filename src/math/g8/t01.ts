@@ -494,3 +494,5 @@ export const CHAPTERS: GkChapter[] = [
   CH("1.9.1", "csn"), CH("1.9.2", "cal"), CH("1.9.3", "cms"),
   CH("1.10.1", "ads"), CH("1.10.2", "mus"), CH("1.10.3", "dis"), CU("1.10.4", "wsn"),
 ];
+// for Algebra 1: numbers that are no squares, decimals that never repeat, comparisons
+export { apart, barr, cop, d2, decm, irr, mixd, non, type Pt, rat, sq2, wild };
