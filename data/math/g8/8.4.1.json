@@ -1,0 +1,335 @@
+{
+  "id": "g8-8.4.1",
+  "number": "8.4.1",
+  "name": "Volume of spheres",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Four thirds of r cubed",
+      "text": "The volume of a sphere is 4/3 × π × r³. Multiply the radius by itself three times first, then multiply by 4, and divide by 3. Halve the diameter if it is given. Half a sphere has the factor 2/3. To find the radius from the volume, divide by π, multiply by 3, divide by 4, and take the cube root. If the radius is twice as long, the volume is 2 × 2 × 2 times as large. Solids with two parts: find each volume, and then add or subtract."
+    },
+    {
+      "heading": "Example",
+      "text": "The radius is 30. 30³ = 27,000, and 27,000 × 4 = 108,000. 108,000 ÷ 3 = 36,000, so the volume is **36,000π**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the volume in terms of π?",
+          "answer": "972π cm³",
+          "wrong": [
+            {
+              "option": "243π cm³",
+              "text": "That is one third of the cube of the radius. The factor is 4/3. 4/3 × π × 9³ = 972π."
+            },
+            {
+              "option": "486π cm³",
+              "text": "That is only half of the sphere. 4/3 × π × 9³ = 972π."
+            },
+            {
+              "option": "108π cm³",
+              "text": "The radius counts three times: r³. 4/3 × π × 9³ = 972π."
+            }
+          ],
+          "right": "972π cm³. 4/3 × π × 9³ = 972π.",
+          "pic": {
+            "kind": "rsol",
+            "s": "ball",
+            "r": 9,
+            "t": {
+              "r": "9 cm"
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "It is 30π cm once around a sphere, at its widest place. What is its volume? Use 3.14 for π.",
+          "answer": "14,130 cm³",
+          "wrong": [
+            {
+              "option": "42,390 cm³",
+              "text": "The factor is 4/3, not 4. The radius is 30 ÷ 2 = 15, as the circumference is 2 × π × r. 4/3 × π × 15³ = 4,500π. 4,500 × 3.14 = 14,130."
+            },
+            {
+              "option": "21,195 cm³",
+              "text": "The factor is 4/3, not 2. The radius is 30 ÷ 2 = 15, as the circumference is 2 × π × r. 4/3 × π × 15³ = 4,500π. 4,500 × 3.14 = 14,130."
+            },
+            {
+              "option": "113,040 cm³",
+              "text": "That uses the diameter instead of the radius. The radius is 30 ÷ 2 = 15, as the circumference is 2 × π × r. 4/3 × π × 15³ = 4,500π. 4,500 × 3.14 = 14,130."
+            }
+          ],
+          "right": "14,130 cm³. The radius is 30 ÷ 2 = 15, as the circumference is 2 × π × r. 4/3 × π × 15³ = 4,500π. 4,500 × 3.14 = 14,130."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the volume of this half sphere? Use 3.14 for π.",
+          "answer": "12,208.32 m³",
+          "wrong": [
+            {
+              "option": "18,312.48 m³",
+              "text": "Half of 4/3 is 2/3. The radius is 36 ÷ 2 = 18. Whole sphere: 4/3 × π × 18³ = 7,776π. Half of it: 7,776π ÷ 2 = 3,888π. 3,888 × 3.14 = 12,208.32."
+            },
+            {
+              "option": "36,624.96 m³",
+              "text": "The factor is 2/3, not 2. The radius is 36 ÷ 2 = 18. Whole sphere: 4/3 × π × 18³ = 7,776π. Half of it: 7,776π ÷ 2 = 3,888π. 3,888 × 3.14 = 12,208.32."
+            },
+            {
+              "option": "24,416.64 m³",
+              "text": "That is the whole sphere. Take half. The radius is 36 ÷ 2 = 18. Whole sphere: 4/3 × π × 18³ = 7,776π. Half of it: 7,776π ÷ 2 = 3,888π. 3,888 × 3.14 = 12,208.32."
+            }
+          ],
+          "right": "12,208.32 m³. The radius is 36 ÷ 2 = 18. Whole sphere: 4/3 × π × 18³ = 7,776π. Half of it: 7,776π ÷ 2 = 3,888π. 3,888 × 3.14 = 12,208.32.",
+          "pic": {
+            "kind": "rsol",
+            "s": "hemi",
+            "r": 18,
+            "t": {
+              "d": "36 m"
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A round balloon has a diameter of 10 m. How much air is in it? Use 3.14 for π. Round to the nearest tenth.",
+          "answer": "523.3 m³",
+          "wrong": [
+            {
+              "option": "785 m³",
+              "text": "The factor is 4/3, not 2. The radius is 10 ÷ 2 = 5. 4 × 3.14 × 5³ = 1,570, and 1,570 ÷ 3 is about 523.3."
+            },
+            {
+              "option": "4,186.7 m³",
+              "text": "That uses the diameter instead of the radius. The radius is 10 ÷ 2 = 5. 4 × 3.14 × 5³ = 1,570, and 1,570 ÷ 3 is about 523.3."
+            },
+            {
+              "option": "1,570 m³",
+              "text": "Divide by 3, too. The radius is 10 ÷ 2 = 5. 4 × 3.14 × 5³ = 1,570, and 1,570 ÷ 3 is about 523.3."
+            }
+          ],
+          "right": "523.3 m³. The radius is 10 ÷ 2 = 5. 4 × 3.14 × 5³ = 1,570, and 1,570 ÷ 3 is about 523.3."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A sphere has a volume of 972π m³. How long is its diameter?",
+          "answer": "18 m",
+          "wrong": [
+            {
+              "option": "9 m",
+              "text": "That is the radius. r³ is 972 ÷ 4 × 3 = 729, so r is ∛729 = 9. The diameter is 2 × 9 = 18."
+            },
+            {
+              "option": "16 m",
+              "text": "Check: with it, the volume is too small. r³ is 972 ÷ 4 × 3 = 729, so r is ∛729 = 9. The diameter is 2 × 9 = 18."
+            },
+            {
+              "option": "21 m",
+              "text": "Check: with it, the volume is much too large. r³ is 972 ÷ 4 × 3 = 729, so r is ∛729 = 9. The diameter is 2 × 9 = 18."
+            }
+          ],
+          "right": "18 m. r³ is 972 ÷ 4 × 3 = 729, so r is ∛729 = 9. The diameter is 2 × 9 = 18."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Small balls with a radius of 1 cm are made of a ball of clay with a radius of 2 cm. How many are there?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "Compare the volumes, not the lengths. The radius is 2 ÷ 1 = 2 times as long, and it counts three times: 2³ = 8."
+            },
+            {
+              "option": "16",
+              "text": "Multiply 2 × 2 × 2. The radius is 2 ÷ 1 = 2 times as long, and it counts three times: 2³ = 8."
+            },
+            {
+              "option": "32",
+              "text": "The factor 4/3 is the same for both, so it cancels out. The radius is 2 ÷ 1 = 2 times as long, and it counts three times: 2³ = 8."
+            }
+          ],
+          "right": "8. The radius is 2 ÷ 1 = 2 times as long, and it counts three times: 2³ = 8."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Four thirds of r cubed",
+        "text": "The volume of a sphere is 4/3 × π × r³. Multiply the radius by itself three times first, then multiply by 4, and divide by 3. Halve the diameter if it is given. Half a sphere has the factor 2/3. To find the radius from the volume, divide by π, multiply by 3, divide by 4, and take the cube root. If the radius is twice as long, the volume is 2 × 2 × 2 times as large. Solids with two parts: find each volume, and then add or subtract."
+      },
+      {
+        "heading": "Example",
+        "text": "The radius is 30. 30³ = 27,000, and 27,000 × 4 = 108,000. 108,000 ÷ 3 = 36,000, so the volume is **36,000π**."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Find the exact volume, with π.",
+            "answer": "36π in.³",
+            "wrong": [
+              {
+                "option": "288π in.³",
+                "text": "That uses the diameter instead of the radius. 4/3 × π × 3³ = 36π."
+              },
+              {
+                "option": "54π in.³",
+                "text": "The factor is 4/3, not 2. 4/3 × π × 3³ = 36π."
+              },
+              {
+                "option": "108π in.³",
+                "text": "The factor is 4/3, not 4. 4/3 × π × 3³ = 36π."
+              }
+            ],
+            "right": "36π in.³. 4/3 × π × 3³ = 36π.",
+            "pic": {
+              "kind": "rsol",
+              "s": "ball",
+              "r": 3,
+              "t": {
+                "r": "3 in."
+              }
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "It is 12π in. once around a sphere, at its widest place. What is its volume? Use 3.14 for π.",
+            "answer": "904.32 in.³",
+            "wrong": [
+              {
+                "option": "75.36 in.³",
+                "text": "Here r³ is not 3 × r. The radius is 12 ÷ 2 = 6, as the circumference is 2 × π × r. 4/3 × π × 6³ = 288π. 288 × 3.14 = 904.32."
+              },
+              {
+                "option": "452.16 in.³",
+                "text": "That is only half of the sphere. The radius is 12 ÷ 2 = 6, as the circumference is 2 × π × r. 4/3 × π × 6³ = 288π. 288 × 3.14 = 904.32."
+              },
+              {
+                "option": "2,712.96 in.³",
+                "text": "The factor is 4/3, not 4. The radius is 12 ÷ 2 = 6, as the circumference is 2 × π × r. 4/3 × π × 6³ = 288π. 288 × 3.14 = 904.32."
+              }
+            ],
+            "right": "904.32 in.³. The radius is 12 ÷ 2 = 6, as the circumference is 2 × π × r. 4/3 × π × 6³ = 288π. 288 × 3.14 = 904.32."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "What is the volume of this half sphere? Answer with π.",
+            "answer": "144π in.³",
+            "wrong": [
+              {
+                "option": "72π in.³",
+                "text": "That is a cone with this base and height. Whole sphere: 4/3 × π × 6³ = 288π. Half of it: 288π ÷ 2 = 144π."
+              },
+              {
+                "option": "24π in.³",
+                "text": "The radius counts three times: r³. Whole sphere: 4/3 × π × 6³ = 288π. Half of it: 288π ÷ 2 = 144π."
+              },
+              {
+                "option": "108π in.³",
+                "text": "That is the surface area. Whole sphere: 4/3 × π × 6³ = 288π. Half of it: 288π ÷ 2 = 144π."
+              }
+            ],
+            "right": "144π in.³. Whole sphere: 4/3 × π × 6³ = 288π. Half of it: 288π ÷ 2 = 144π.",
+            "pic": {
+              "kind": "rsol",
+              "s": "hemi",
+              "r": 6,
+              "t": {
+                "r": "6 in."
+              }
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Five round balloons have a diameter of 20 ft each. How much air is that in all? Use 3.14 for π. Round to the nearest tenth.",
+            "answer": "20,933.3 ft³",
+            "wrong": [
+              {
+                "option": "15,700 ft³",
+                "text": "The factor 4/3 is missing. The radius is 20 ÷ 2 = 10. 4 × 3.14 × 10³ × 5 = 62,800, and 62,800 ÷ 3 is about 20,933.3."
+              },
+              {
+                "option": "6,280 ft³",
+                "text": "That is the surface area. The radius is 20 ÷ 2 = 10. 4 × 3.14 × 10³ × 5 = 62,800, and 62,800 ÷ 3 is about 20,933.3."
+              },
+              {
+                "option": "10,466.7 ft³",
+                "text": "That is only half of each sphere. The radius is 20 ÷ 2 = 10. 4 × 3.14 × 10³ × 5 = 62,800, and 62,800 ÷ 3 is about 20,933.3."
+              }
+            ],
+            "right": "20,933.3 ft³. The radius is 20 ÷ 2 = 10. 4 × 3.14 × 10³ × 5 = 62,800, and 62,800 ÷ 3 is about 20,933.3."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "The surface area of a sphere is 1,764π ft². What is its volume in terms of π?",
+            "answer": "12,348π ft³",
+            "wrong": [
+              {
+                "option": "6,174π ft³",
+                "text": "That is only half of the sphere. r² is 1,764 ÷ 4 = 441, so r is 21. 4/3 × π × 21³ = 12,348π."
+              },
+              {
+                "option": "98,784π ft³",
+                "text": "That uses the diameter instead of the radius. r² is 1,764 ÷ 4 = 441, so r is 21. 4/3 × π × 21³ = 12,348π."
+              },
+              {
+                "option": "18,522π ft³",
+                "text": "The factor is 4/3, not 2. r² is 1,764 ÷ 4 = 441, so r is 21. 4/3 × π × 21³ = 12,348π."
+              }
+            ],
+            "right": "12,348π ft³. r² is 1,764 ÷ 4 = 441, so r is 21. 4/3 × π × 21³ = 12,348π."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "How much space is left in the tube? Use 3.14 for π.",
+            "answer": "113.04 in.³",
+            "wrong": [
+              {
+                "option": "36 in.³",
+                "text": "The factor π is missing. The radius is 6 ÷ 2 = 3. The tube is 4 × 3 = 12 long. Tube: π × 3² × 12 = 108π. Balls: 2 × 36π = 72π. 108π − 72π = 36π. 36 × 3.14 = 113.04."
+              },
+              {
+                "option": "56.52 in.³",
+                "text": "The tube is as long as all the diameters. The radius is 6 ÷ 2 = 3. The tube is 4 × 3 = 12 long. Tube: π × 3² × 12 = 108π. Balls: 2 × 36π = 72π. 108π − 72π = 36π. 36 × 3.14 = 113.04."
+              },
+              {
+                "option": "103.62 in.³",
+                "text": "That is 9.42 too little. The radius is 6 ÷ 2 = 3. The tube is 4 × 3 = 12 long. Tube: π × 3² × 12 = 108π. Balls: 2 × 36π = 72π. 108π − 72π = 36π. 36 × 3.14 = 113.04."
+              }
+            ],
+            "right": "113.04 in.³. The radius is 6 ÷ 2 = 3. The tube is 4 × 3 = 12 long. Tube: π × 3² × 12 = 108π. Balls: 2 × 36π = 72π. 108π − 72π = 36π. 36 × 3.14 = 113.04.",
+            "pic": {
+              "kind": "rsol",
+              "s": "balls",
+              "r": 3,
+              "h": 12,
+              "t": {
+                "d": "6 in."
+              },
+              "n": 2
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

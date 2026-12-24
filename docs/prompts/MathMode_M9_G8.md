@@ -95,6 +95,9 @@ nearest Topic alone (table below).
   `quad4` with `figs: [{ p, n }, { p, n, c: 1 }]` draws a figure (blue) and its image (orange, dashed) with letters, and `mir` a mirror
   line (Grade 8 Topic 6). In `art-angle.ts`: `angs` lines, angles and triangles to scale: parallel lines with a line across, exterior
   angles, triangles inside each other, lengths, right angles, equal sides.
+  In `art-solid.ts` (Grade 8 Topic 8): `rsol` round solids to scale with their lengths: cylinder, its net, pipe, cone, cone in a cylinder,
+  sphere, half sphere, balls in a tube, half sphere or cone on a cylinder, half sphere on a cone. In `g8/t08.ts` (add `export` for what you
+  need) `pa` is an area or volume as an answer, a number times π written with π or with 3.14, and with its unit.
 - **A new kind only when a chapter needs it**: one kind
   with options, not several alike; the look of the others; numbers readable at 844x390 (grids at most 6 spaces high,
   `quad4` 5 across and 3 up); texts in a picture question at most two lines on a phone.

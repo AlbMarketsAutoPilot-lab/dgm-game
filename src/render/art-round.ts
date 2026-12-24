@@ -170,3 +170,5 @@ export function slice(p: Slice): string {
   all.push(...lo.map(see), ...(pyr ? [see(tip)] : hi.map(see)));
   return done(fill + back + cutS(hit) + over);
 }
+
+export { BLUE, dot, ln, ORANGE, RED, sheet, WHITE };

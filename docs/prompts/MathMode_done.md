@@ -1979,8 +1979,17 @@
   **Metric and US:** 7.2.1, 7.3.1, 7.4.1, 7.4.2. **Tests:** `checkT7` in `test/g8/check07.ts` measures every drawn triangle by its own
   scale and knows each story in its own words. **Pictures:** no new kind; `afig` has `tall` (figures as high as wide). Seen at 390x844,
   360x640 and 844x390.
-- **Next:** Grade 8 Topic 8, in a new session (medium effort), from its card `docs/prompts/MathMode_M9_G8.md`, which ends with the
-  prompts to paste.
+- **Grade 8 Topic 8 "Solve Problems Involving Surface Area and Volume" (M9, 24 Dec 2026), 6 chapters, 8.1.1 to 8.4.1** (owner's list, 4
+  lessons; no chapter created; the "Checkpoint opportunity" line is no chapter). `src/math/g8/t08.ts`, 36 question makers (Common Core
+  8.G.C.9; surface areas from the owner's list): the net of a cylinder; surface and volume of cylinders, cones and spheres, exact with π or
+  with 3.14; labels, open buckets, paper hats, half spheres; the slanted side or the height of a cone by the Pythagorean theorem; a radius,
+  height or slanted side from an area or a volume; pipes, silos, a cone on a cylinder, an ice cream cone, balls in a tube; water poured
+  or rising, balls that are melted, and what a longer radius does.
+  **Metric and US:** all 6 chapters. **Tests:** `checkT8` in `test/g8/check08.ts` counts every area and volume as a number times π, checks
+  the unit (cm, cm², cm³) of every option and the scale of every picture. **Pictures:** one new kind, `rsol` (`src/render/art-solid.ts`).
+  Seen at 390x844, 360x640 and 844x390.
+- **Next:** the owner's next Grade 8 list, or the end-of-grade checks if Topic 8 was the last one (card
+  `docs/prompts/MathMode_M9_G8.md`, "End of the grade").
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),

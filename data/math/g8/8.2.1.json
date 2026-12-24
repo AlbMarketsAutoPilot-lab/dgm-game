@@ -1,0 +1,359 @@
+{
+  "id": "g8-8.2.1",
+  "number": "8.2.1",
+  "name": "Volume of cylinders",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Base times height",
+      "text": "The volume of a cylinder is found like the volume of a prism: area of the base times height. The base is a circle, so V = π × r² × h. Square the radius first, and then multiply by the height. If the diameter is given, halve it. If the height is missing, divide the volume by the base. If the radius is missing, divide by π and by the height, and take the square root. Water that is poured into another glass keeps its volume. The radius counts twice, the height only once."
+    },
+    {
+      "heading": "Example",
+      "text": "The radius is 40 and the height is 90. 40² = 1,600, and 1,600 × 90 = 144,000, so the volume is **144,000π**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the exact volume, with π.",
+          "answer": "1,296π m³",
+          "wrong": [
+            {
+              "option": "5,184π m³",
+              "text": "That uses the diameter instead of the radius. π × 9² × 16 = 1,296π."
+            },
+            {
+              "option": "2,304π m³",
+              "text": "Square the radius, not the height. π × 9² × 16 = 1,296π."
+            },
+            {
+              "option": "2,592π m³",
+              "text": "That is twice the volume. π × 9² × 16 = 1,296π."
+            }
+          ],
+          "right": "1,296π m³. π × 9² × 16 = 1,296π.",
+          "pic": {
+            "kind": "rsol",
+            "s": "cyl",
+            "r": 9,
+            "h": 16,
+            "t": {
+              "r": "9 m",
+              "h": "16 m"
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the volume? Use 3.14 for π.",
+          "answer": "282.6 cm³",
+          "wrong": [
+            {
+              "option": "28.26 cm³",
+              "text": "That is only the base. Multiply it by the height. π × 3² × 10 = 90π. 90 × 3.14 = 282.6."
+            },
+            {
+              "option": "942 cm³",
+              "text": "Square the radius, not the height. π × 3² × 10 = 90π. 90 × 3.14 = 282.6."
+            },
+            {
+              "option": "1,130.4 cm³",
+              "text": "That uses the diameter instead of the radius. π × 3² × 10 = 90π. 90 × 3.14 = 282.6."
+            }
+          ],
+          "right": "282.6 cm³. π × 3² × 10 = 90π. 90 × 3.14 = 282.6.",
+          "pic": {
+            "kind": "rsol",
+            "s": "cyl",
+            "r": 3,
+            "h": 10,
+            "t": {
+              "r": "3 cm",
+              "h": "10 cm"
+            },
+            "lie": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Two equal cans are cylinders with a diameter of 14 cm and a height of 15 cm. How much soup fits in both together? Use 3.14 for π.",
+          "answer": "4,615.8 cm³",
+          "wrong": [
+            {
+              "option": "2,307.9 cm³",
+              "text": "That is only half of the volume. The radius is 14 ÷ 2 = 7. π × 7² × 15 = 735π. For both: 2 × 735π = 1,470π. 1,470 × 3.14 = 4,615.8."
+            },
+            {
+              "option": "307.72 cm³",
+              "text": "That is only the base. Multiply it by the height. The radius is 14 ÷ 2 = 7. π × 7² × 15 = 735π. For both: 2 × 735π = 1,470π. 1,470 × 3.14 = 4,615.8."
+            },
+            {
+              "option": "9,231.6 cm³",
+              "text": "That is twice the volume. The radius is 14 ÷ 2 = 7. π × 7² × 15 = 735π. For both: 2 × 735π = 1,470π. 1,470 × 3.14 = 4,615.8."
+            }
+          ],
+          "right": "4,615.8 cm³. The radius is 14 ÷ 2 = 7. π × 7² × 15 = 735π. For both: 2 × 735π = 1,470π. 1,470 × 3.14 = 4,615.8."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A cylinder has a volume of 1,105.28 cm³ and a radius of 4 cm. How high is it? Use 3.14 for π.",
+          "answer": "22 cm",
+          "wrong": [
+            {
+              "option": "44 cm",
+              "text": "Divide by r², not by 2 × r. 1,105.28 ÷ 3.14 = 352. The base is π × 4² = 16π, and 352 ÷ 16 = 22."
+            },
+            {
+              "option": "336 cm",
+              "text": "Divide by the base, do not subtract it. 1,105.28 ÷ 3.14 = 352. The base is π × 4² = 16π, and 352 ÷ 16 = 22."
+            },
+            {
+              "option": "88 cm",
+              "text": "Divide by the square of the radius. 1,105.28 ÷ 3.14 = 352. The base is π × 4² = 16π, and 352 ÷ 16 = 22."
+            }
+          ],
+          "right": "22 cm. 1,105.28 ÷ 3.14 = 352. The base is π × 4² = 16π, and 352 ÷ 16 = 22."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A pipe with a hole: how much metal is it? Answer with π.",
+          "answer": "3,000π cm³",
+          "wrong": [
+            {
+              "option": "300π cm³",
+              "text": "Square each radius. The radii are 13 and 7. Whole cylinder: π × 13² × 25 = 4,225π. Hole: π × 7² × 25 = 1,225π. 4,225π − 1,225π = 3,000π."
+            },
+            {
+              "option": "120π cm³",
+              "text": "That is only the ring at the top. Multiply it by the height. The radii are 13 and 7. Whole cylinder: π × 13² × 25 = 4,225π. Hole: π × 7² × 25 = 1,225π. 4,225π − 1,225π = 3,000π."
+            },
+            {
+              "option": "900π cm³",
+              "text": "Square each radius first, and then subtract. The radii are 13 and 7. Whole cylinder: π × 13² × 25 = 4,225π. Hole: π × 7² × 25 = 1,225π. 4,225π − 1,225π = 3,000π."
+            }
+          ],
+          "right": "3,000π cm³. The radii are 13 and 7. Whole cylinder: π × 13² × 25 = 4,225π. Hole: π × 7² × 25 = 1,225π. 4,225π − 1,225π = 3,000π.",
+          "pic": {
+            "kind": "rsol",
+            "s": "pipe",
+            "r": 13,
+            "h": 25,
+            "t": {
+              "d": "26 cm",
+              "k": "14 cm",
+              "h": "25 cm"
+            },
+            "k": 7
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Water stands 18 cm high in a cylinder with a radius of 4 cm. It is poured into an empty cylinder with a radius of 3 cm. How high does it stand now?",
+          "answer": "32 cm",
+          "wrong": [
+            {
+              "option": "19 cm",
+              "text": "Lengths are not added here. The volume stays the same. The volume stays the same: π × 4² × 18 = 288π. The new base is π × 3² = 9π, and 288 ÷ 9 = 32."
+            },
+            {
+              "option": "13.5 cm",
+              "text": "A narrower glass makes the water higher. The volume stays the same: π × 4² × 18 = 288π. The new base is π × 3² = 9π, and 288 ÷ 9 = 32."
+            },
+            {
+              "option": "18 cm",
+              "text": "The water has the same volume, not the same height. The volume stays the same: π × 4² × 18 = 288π. The new base is π × 3² = 9π, and 288 ÷ 9 = 32."
+            }
+          ],
+          "right": "32 cm. The volume stays the same: π × 4² × 18 = 288π. The new base is π × 3² = 9π, and 288 ÷ 9 = 32."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Base times height",
+        "text": "The volume of a cylinder is found like the volume of a prism: area of the base times height. The base is a circle, so V = π × r² × h. Square the radius first, and then multiply by the height. If the diameter is given, halve it. If the height is missing, divide the volume by the base. If the radius is missing, divide by π and by the height, and take the square root. Water that is poured into another glass keeps its volume. The radius counts twice, the height only once."
+      },
+      {
+        "heading": "Example",
+        "text": "The radius is 40 and the height is 90. 40² = 1,600, and 1,600 × 90 = 144,000, so the volume is **144,000π**."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Find the exact volume, with π.",
+            "answer": "396π ft³",
+            "wrong": [
+              {
+                "option": "132π ft³",
+                "text": "That is the volume of a cone. π × 6² × 11 = 396π."
+              },
+              {
+                "option": "198π ft³",
+                "text": "That is only half of the volume. π × 6² × 11 = 396π."
+              },
+              {
+                "option": "792π ft³",
+                "text": "That is twice the volume. π × 6² × 11 = 396π."
+              }
+            ],
+            "right": "396π ft³. π × 6² × 11 = 396π.",
+            "pic": {
+              "kind": "rsol",
+              "s": "cyl",
+              "r": 6,
+              "h": 11,
+              "t": {
+                "r": "6 ft",
+                "h": "11 ft"
+              }
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Find the volume. Use 3.14 for π.",
+            "answer": "3,231.06 ft³",
+            "wrong": [
+              {
+                "option": "1,615.53 ft³",
+                "text": "That is only half of the volume. π × 7² × 21 = 1,029π. 1,029 × 3.14 = 3,231.06."
+              },
+              {
+                "option": "461.58 ft³",
+                "text": "Square the radius first. π × 7² × 21 = 1,029π. 1,029 × 3.14 = 3,231.06."
+              },
+              {
+                "option": "6,462.12 ft³",
+                "text": "That is twice the volume. π × 7² × 21 = 1,029π. 1,029 × 3.14 = 3,231.06."
+              }
+            ],
+            "right": "3,231.06 ft³. π × 7² × 21 = 1,029π. 1,029 × 3.14 = 3,231.06.",
+            "pic": {
+              "kind": "rsol",
+              "s": "cyl",
+              "r": 7,
+              "h": 21,
+              "t": {
+                "r": "7 ft",
+                "h": "21 ft"
+              },
+              "lie": true
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A round pool has a diameter of 24 ft. The water is 3 ft deep everywhere. How much water is in the pool? Give it in terms of π.",
+            "answer": "432π ft³",
+            "wrong": [
+              {
+                "option": "216π ft³",
+                "text": "That is only half of the volume. The radius is 24 ÷ 2 = 12. π × 12² × 3 = 432π."
+              },
+              {
+                "option": "360π ft³",
+                "text": "That is the surface area. The radius is 24 ÷ 2 = 12. π × 12² × 3 = 432π."
+              },
+              {
+                "option": "108π ft³",
+                "text": "Square the radius, not the height. The radius is 24 ÷ 2 = 12. π × 12² × 3 = 432π."
+              }
+            ],
+            "right": "432π ft³. The radius is 24 ÷ 2 = 12. π × 12² × 3 = 432π."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A cylinder has a volume of 304π in.³ and a radius of 4 in. How high is it?",
+            "answer": "19 in.",
+            "wrong": [
+              {
+                "option": "288 in.",
+                "text": "Divide by the base, do not subtract it. The base is π × 4² = 16π, and 304 ÷ 16 = 19."
+              },
+              {
+                "option": "76 in.",
+                "text": "Divide by the square of the radius. The base is π × 4² = 16π, and 304 ÷ 16 = 19."
+              },
+              {
+                "option": "38 in.",
+                "text": "Divide by r², not by 2 × r. The base is π × 4² = 16π, and 304 ÷ 16 = 19."
+              }
+            ],
+            "right": "19 in. The base is π × 4² = 16π, and 304 ÷ 16 = 19."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Volume of the solid without its hole? Answer with π.",
+            "answer": "684π in.³",
+            "wrong": [
+              {
+                "option": "768π in.³",
+                "text": "That is only the hole. The radii are 11 and 8. Whole cylinder: π × 11² × 12 = 1,452π. Hole: π × 8² × 12 = 768π. 1,452π − 768π = 684π."
+              },
+              {
+                "option": "2,736π in.³",
+                "text": "Those are the diameters. Use half of each. The radii are 11 and 8. Whole cylinder: π × 11² × 12 = 1,452π. Hole: π × 8² × 12 = 768π. 1,452π − 768π = 684π."
+              },
+              {
+                "option": "1,452π in.³",
+                "text": "The hole is empty. Subtract it. The radii are 11 and 8. Whole cylinder: π × 11² × 12 = 1,452π. Hole: π × 8² × 12 = 768π. 1,452π − 768π = 684π."
+              }
+            ],
+            "right": "684π in.³. The radii are 11 and 8. Whole cylinder: π × 11² × 12 = 1,452π. Hole: π × 8² × 12 = 768π. 1,452π − 768π = 684π.",
+            "pic": {
+              "kind": "rsol",
+              "s": "pipe",
+              "r": 11,
+              "h": 12,
+              "t": {
+                "d": "22 in.",
+                "k": "16 in.",
+                "h": "12 in."
+              },
+              "k": 8
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A cylinder has a volume of 54π in.³. A new one has a radius four times as long, and it is twice as high. What is its volume?",
+            "answer": "1,728π in.³",
+            "wrong": [
+              {
+                "option": "432π in.³",
+                "text": "The radius is squared, so its factor counts twice. The radius counts twice: 4 × 4 = 16. The height counts once: 16 × 2 = 32. 32 × 54π = 1,728π."
+              },
+              {
+                "option": "864π in.³",
+                "text": "Square the factor of the radius, not of the height. The radius counts twice: 4 × 4 = 16. The height counts once: 16 × 2 = 32. 32 × 54π = 1,728π."
+              },
+              {
+                "option": "3,456π in.³",
+                "text": "That is twice as much. The radius counts twice: 4 × 4 = 16. The height counts once: 16 × 2 = 32. 32 × 54π = 1,728π."
+              }
+            ],
+            "right": "1,728π in.³. The radius counts twice: 4 × 4 = 16. The height counts once: 16 × 2 = 32. 32 × 54π = 1,728π."
+          }
+        ]
+      }
+    ]
+  }
+}
