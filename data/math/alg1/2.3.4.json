@@ -1,0 +1,149 @@
+{
+  "id": "alg1-2.3.4",
+  "number": "2.3.4",
+  "name": "Write linear equations in standard form",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Both letters on one side",
+      "text": "Standard form is Ax + By = C, with A, B and C whole numbers. We write A as a positive number. If there are fractions, multiply every term by a common denominator first. If there are parentheses, multiply them out. Then bring x and y to the left side and the number to the right side. In a story with two kinds of things, each kind gives one term, and C is the total."
+    },
+    {
+      "heading": "Example",
+      "text": "y = 7/100 x − 3: times 100, it is 100y = 7x − 300. So the standard form is **7x − 100y = 300**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Write y = 12x + 15 in standard form, Ax + By = C. Which equation is it?",
+          "answer": "12x − y = −15",
+          "wrong": [
+            {
+              "option": "x − 12y = 15",
+              "text": "The numbers in front of x and y are switched. Bring the term with x to the side of y: −12x + y = 15. Multiply by −1, so that the first number is positive."
+            },
+            {
+              "option": "12x + y = −15",
+              "text": "The term with y has the wrong sign. Bring the term with x to the side of y: −12x + y = 15. Multiply by −1, so that the first number is positive."
+            },
+            {
+              "option": "12x − y = 15",
+              "text": "The number on the right side has the wrong sign. Bring the term with x to the side of y: −12x + y = 15. Multiply by −1, so that the first number is positive."
+            }
+          ],
+          "right": "12x − y = −15. Bring the term with x to the side of y: −12x + y = 15. Multiply by −1, so that the first number is positive."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which standard form with whole numbers belongs to y = −2/3 x + 4?",
+          "answer": "2x + 3y = 12",
+          "wrong": [
+            {
+              "option": "2x + y = 12",
+              "text": "Multiply every term by 3, also y. Multiply every term by 3: 3y = −2x + 12. Then bring both letters to one side."
+            },
+            {
+              "option": "2x + 3y = 4",
+              "text": "Multiply every term by 3, also 4. Multiply every term by 3: 3y = −2x + 12. Then bring both letters to one side."
+            },
+            {
+              "option": "2x − 3y = 12",
+              "text": "The term with y has the wrong sign. Multiply every term by 3: 3y = −2x + 12. Then bring both letters to one side."
+            }
+          ],
+          "right": "2x + 3y = 12. Multiply every term by 3: 3y = −2x + 12. Then bring both letters to one side."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Write y − 3 = −11/4(x + 9) in standard form. Which equation do you get?",
+          "answer": "11x + 4y = −87",
+          "wrong": [
+            {
+              "option": "11x + 4y = 87",
+              "text": "The number on the right side has the wrong sign. Multiply by 4 and multiply out: 4y − 12 = −11x − 99. Then bring both letters to one side: 11x + 4y = −87."
+            },
+            {
+              "option": "11x + 4y = 48",
+              "text": "Multiply every term in the parentheses by the slope. Multiply by 4 and multiply out: 4y − 12 = −11x − 99. Then bring both letters to one side: 11x + 4y = −87."
+            },
+            {
+              "option": "11x − 4y = −87",
+              "text": "The term with y has the wrong sign. Multiply by 4 and multiply out: 4y − 12 = −11x − 99. Then bring both letters to one side: 11x + 4y = −87."
+            }
+          ],
+          "right": "11x + 4y = −87. Multiply by 4 and multiply out: 4y − 12 = −11x − 99. Then bring both letters to one side: 11x + 4y = −87."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Adult tickets cost $16, and child tickets cost $8. A group of x adults and y children pays $160. Which equation fits?",
+          "answer": "16x + 8y = 160",
+          "wrong": [
+            {
+              "option": "x + y = 160",
+              "text": "Multiply each number by its amount for one. The x adults pay 16x, the y children pay 8y, and the total is 160."
+            },
+            {
+              "option": "24(x + y) = 160",
+              "text": "The amounts for one are different, so multiply each number by its own. The x adults pay 16x, the y children pay 8y, and the total is 160."
+            },
+            {
+              "option": "16x − 8y = 160",
+              "text": "Both parts are added to the total. The x adults pay 16x, the y children pay 8y, and the total is 160."
+            }
+          ],
+          "right": "16x + 8y = 160. The x adults pay 16x, the y children pay 8y, and the total is 160."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which equation in standard form fits both (6, 9) and (8, 5)?",
+          "answer": "2x + y = 21",
+          "wrong": [
+            {
+              "option": "2x + y = −21",
+              "text": "The number on the right side has the wrong sign. The rise is −4 and the run is 2, so the slope is −4/2 = −2. Check the points: 2 × 6 + 9 = 21 and 2 × 8 + 5 = 21."
+            },
+            {
+              "option": "2x − y = 3",
+              "text": "The slope has the wrong sign. The rise is −4 and the run is 2, so the slope is −4/2 = −2. Check the points: 2 × 6 + 9 = 21 and 2 × 8 + 5 = 21."
+            },
+            {
+              "option": "x + 2y = 21",
+              "text": "The numbers in front of x and y are switched. The rise is −4 and the run is 2, so the slope is −4/2 = −2. Check the points: 2 × 6 + 9 = 21 and 2 × 8 + 5 = 21."
+            }
+          ],
+          "right": "2x + y = 21. The rise is −4 and the run is 2, so the slope is −4/2 = −2. Check the points: 2 × 6 + 9 = 21 and 2 × 8 + 5 = 21."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Write y = 13/8 x − 5/3 in standard form with whole numbers. Which equation is it?",
+          "answer": "39x − 24y = 40",
+          "wrong": [
+            {
+              "option": "24x − 39y = −40",
+              "text": "The numbers in front of x and y are switched. Multiply every term by 24: 24y = 39x − 40. Then bring both letters to one side: 39x − 24y = 40."
+            },
+            {
+              "option": "13x − 24y = 5",
+              "text": "24 × 13/8 = 39: multiply the fractions, do not just drop the denominators. Multiply every term by 24: 24y = 39x − 40. Then bring both letters to one side: 39x − 24y = 40."
+            },
+            {
+              "option": "13x − 8y = 5",
+              "text": "Multiply every term by the same number, 24. Multiply every term by 24: 24y = 39x − 40. Then bring both letters to one side: 39x − 24y = 40."
+            }
+          ],
+          "right": "39x − 24y = 40. Multiply every term by 24: 24y = 39x − 40. Then bring both letters to one side: 39x − 24y = 40."
+        }
+      ]
+    }
+  ]
+}

@@ -117,6 +117,8 @@ helper once, in Algebra 1's shared file, and look at it on a phone in the game's
   with options, not several alike; the look of the others; numbers readable at 844x390 (grids at most 6 spaces high,
   `quad4` 5 across and 3 up); texts in a picture question at most two lines on a phone.
 - Answers of any length now fit the screen, but short ones keep the picture large: 13 letters at most for two columns.
+- Lines (Topic 2, `alg1/t02.ts`): `L3` is Ax + By = C, `eqL` an equation as the answer (it leaves out options that are the same line in
+  another form, `keyL`), `picL` a graph as the answer; `checkT2` reads any equation as a line (`read` in `test/alg1/check02.ts`).
 - A picture that is an answer is small on a phone: give the kind a narrow, high form (`sm` in `art-stat.ts`) before the screenshots.
 
 ## Setting up Algebra 1 (once, with Topic 1)

@@ -1,0 +1,149 @@
+{
+  "id": "alg1-2.2.2",
+  "number": "2.2.2",
+  "name": "Point-slope form: write an equation",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Put in the point",
+      "text": "To write an equation in point-slope form, you need the slope and one point. Subtract the y-coordinate from y and the x-coordinate from x. Subtracting a negative number means adding. From two points, find the slope first, and then take either point. In a story, the point is a time with its value, and the slope is the change for each one. For y = mx + b, multiply out and bring the number to the right side."
+    },
+    {
+      "heading": "Example",
+      "text": "The slope 30 and the point (200, −500): **y + 500 = 30(x − 200)**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A line with the slope 9/2 goes through (−5, 2). What is it in point-slope form?",
+          "answer": "y − 2 = 9/2(x + 5)",
+          "wrong": [
+            {
+              "option": "y + 5 = 9/2(x − 2)",
+              "text": "The x-coordinate belongs to x, and the y-coordinate to y. Subtract the coordinates of the point: y − 2 and x − (−5). The slope stands in front of the parentheses."
+            },
+            {
+              "option": "y − 2 = 9/2(x − 5)",
+              "text": "The point has the x-coordinate −5, so it is x + 5. Subtract the coordinates of the point: y − 2 and x − (−5). The slope stands in front of the parentheses."
+            },
+            {
+              "option": "y + 2 = 9/2(x + 5)",
+              "text": "The point has the y-coordinate 2, so it is y − 2. Subtract the coordinates of the point: y − 2 and x − (−5). The slope stands in front of the parentheses."
+            }
+          ],
+          "right": "y − 2 = 9/2(x + 5). Subtract the coordinates of the point: y − 2 and x − (−5). The slope stands in front of the parentheses."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A line goes through (9, 4) and (12, 13). Which point-slope equation does it have?",
+          "answer": "y − 4 = 3(x − 9)",
+          "wrong": [
+            {
+              "option": "y − 4 = −3(x − 9)",
+              "text": "The slope has the wrong sign. The rise is 9 and the run is 3, so the slope is 9/3 = 3. The point is (9, 4)."
+            },
+            {
+              "option": "y − 4 = 1/3(x − 9)",
+              "text": "The slope is the change of y divided by the change of x. The rise is 9 and the run is 3, so the slope is 9/3 = 3. The point is (9, 4)."
+            },
+            {
+              "option": "y + 4 = 3(x + 9)",
+              "text": "Both signs are wrong: in point-slope form, the coordinates are subtracted. The rise is 9 and the run is 3, so the slope is 9/3 = 3. The point is (9, 4)."
+            }
+          ],
+          "right": "y − 4 = 3(x − 9). The rise is 9 and the run is 3, so the slope is 9/3 = 3. The point is (9, 4)."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Solve y − 2 = 7/3(x − 11) for y. Which equation do you get?",
+          "answer": "y = 7/3 x − 71/3",
+          "wrong": [
+            {
+              "option": "y = −7/3 x − 71/3",
+              "text": "The slope stays the same. Multiply out: the right side is 7/3 x − 77/3. Then add 2: y = 7/3 x − 71/3."
+            },
+            {
+              "option": "y = 7/3 x − 83/3",
+              "text": "Add 2 on both sides at the end. Multiply out: the right side is 7/3 x − 77/3. Then add 2: y = 7/3 x − 71/3."
+            },
+            {
+              "option": "y = 7/3 x + 71/3",
+              "text": "The y-intercept has the wrong sign. Multiply out: the right side is 7/3 x − 77/3. Then add 2: y = 7/3 x − 71/3."
+            }
+          ],
+          "right": "y = 7/3 x − 71/3. Multiply out: the right side is 7/3 x − 77/3. Then add 2: y = 7/3 x − 71/3."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A site sells 46 songs every day. On day 14, the total reaches 968 songs. S is the total on day d. Which equation in point-slope form fits?",
+          "answer": "S − 968 = 46(d − 14)",
+          "wrong": [
+            {
+              "option": "S − 14 = 46(d − 968)",
+              "text": "968 is a value of S, and 14 is a value of d. The slope is 46, and the point is (14, 968)."
+            },
+            {
+              "option": "S − 968 = 14(d − 46)",
+              "text": "The change for each one, 46, is the slope. The slope is 46, and the point is (14, 968)."
+            },
+            {
+              "option": "S − 968 = 46d",
+              "text": "968 is the value for d = 14, not for d = 0. The slope is 46, and the point is (14, 968)."
+            }
+          ],
+          "right": "S − 968 = 46(d − 14). The slope is 46, and the point is (14, 968)."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Line A goes through (−9, 4) and (−8, 8). Line B has the same slope and goes through (−4, 12). What is line B?",
+          "answer": "y − 12 = 4(x + 4)",
+          "wrong": [
+            {
+              "option": "y − 4 = 4(x + 9)",
+              "text": "That is the first line. The rise is 4 and the run is 1, so the slope is 4. The point is (−4, 12)."
+            },
+            {
+              "option": "y − 12 = 4(x − 4)",
+              "text": "The point has the x-coordinate −4, so it is x + 4. The rise is 4 and the run is 1, so the slope is 4. The point is (−4, 12)."
+            },
+            {
+              "option": "y + 12 = 4(x − 4)",
+              "text": "Both signs are wrong: in point-slope form, the coordinates are subtracted. The rise is 4 and the run is 1, so the slope is 4. The point is (−4, 12)."
+            }
+          ],
+          "right": "y − 12 = 4(x + 4). The rise is 4 and the run is 1, so the slope is 4. The point is (−4, 12)."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which equation is the same line as y − 30 = 7(x − 2), but shows its point with x = −1?",
+          "answer": "y − 9 = 7(x + 1)",
+          "wrong": [
+            {
+              "option": "y − 30 = 7(x + 1)",
+              "text": "For x = −1, y is 9, not 30. From x = 2 to x = −1, x changes by −3, so y changes by −21. The point is (−1, 9)."
+            },
+            {
+              "option": "y + 9 = 7(x − 1)",
+              "text": "Both signs are wrong: in point-slope form, the coordinates are subtracted. From x = 2 to x = −1, x changes by −3, so y changes by −21. The point is (−1, 9)."
+            },
+            {
+              "option": "y − 51 = 7(x + 1)",
+              "text": "Here y changes in the other direction. From x = 2 to x = −1, x changes by −3, so y changes by −21. The point is (−1, 9)."
+            }
+          ],
+          "right": "y − 9 = 7(x + 1). From x = 2 to x = −1, x changes by −3, so y changes by −21. The point is (−1, 9)."
+        }
+      ]
+    }
+  ]
+}

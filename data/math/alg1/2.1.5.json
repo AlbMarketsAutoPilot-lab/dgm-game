@@ -1,0 +1,279 @@
+{
+  "id": "alg1-2.1.5",
+  "number": "2.1.5",
+  "name": "Find the slope from a table",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Compare two columns",
+      "text": "The points of a table are on one line if the change of y divided by the change of x is always the same. This number is the slope. Read the letters of the rows first: y may stand in the first row. With decimals, subtract carefully. If one column does not fit, find the three that fit together. A letter such as k in the first row is no problem: from k to k + 5, x grows by 5."
+    },
+    {
+      "heading": "Example",
+      "text": "From x = 200 to x = 500, y falls from 990 to 390. The change of y is −600, and the change of x is 300. The slope is **−600/300**, which is −2."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which slope does the line through these points have?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "−12",
+              "text": "Here y grows when x grows, so the slope is positive. From x = 0.5 to x = 5.5, x changes by 5 and y by 60: 60 ÷ 5 = 12."
+            },
+            {
+              "option": "1/12",
+              "text": "That is the change of x divided by the change of y. From x = 0.5 to x = 5.5, x changes by 5 and y by 60: 60 ÷ 5 = 12."
+            },
+            {
+              "option": "142/11",
+              "text": "Divide the changes, not y by x. From x = 0.5 to x = 5.5, x changes by 5 and y by 60: 60 ÷ 5 = 12."
+            }
+          ],
+          "right": "12. From x = 0.5 to x = 5.5, x changes by 5 and y by 60: 60 ÷ 5 = 12.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                "0.5",
+                "5.5",
+                "6",
+                "6.5"
+              ],
+              [
+                "11",
+                "71",
+                "77",
+                "83"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which slope does the line through these points have?",
+          "answer": "−9/2",
+          "wrong": [
+            {
+              "option": "9/2",
+              "text": "Here y falls when x grows, so the slope is negative. From x = 40 to x = 80, x changes by 40 and y by −180: −180 ÷ 40 = −9/2."
+            },
+            {
+              "option": "2/9",
+              "text": "The slope is the change of y divided by the change of x. From x = 40 to x = 80, x changes by 40 and y by −180: −180 ÷ 40 = −9/2."
+            },
+            {
+              "option": "−7/8",
+              "text": "Divide the changes, not y by x. From x = 40 to x = 80, x changes by 40 and y by −180: −180 ÷ 40 = −9/2."
+            }
+          ],
+          "right": "−9/2. From x = 40 to x = 80, x changes by 40 and y by −180: −180 ÷ 40 = −9/2.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                "40",
+                "80",
+                "160",
+                "200"
+              ],
+              [
+                "110",
+                "−70",
+                "−430",
+                "−610"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which slope and which y-intercept does the line have?",
+          "answer": "Slope 9, y-intercept −4",
+          "wrong": [
+            {
+              "option": "Slope −4, y-intercept 9",
+              "text": "The two numbers are switched. From x = 2 to x = 5, x changes by 3 and y by 27: 27 ÷ 3 = 9. The y-intercept is 14 − 9 × 2 = 14 − 18 = −4."
+            },
+            {
+              "option": "Slope 1/9, y-intercept −4",
+              "text": "The slope is the change of y divided by the change of x. From x = 2 to x = 5, x changes by 3 and y by 27: 27 ÷ 3 = 9. The y-intercept is 14 − 9 × 2 = 14 − 18 = −4."
+            },
+            {
+              "option": "Slope 9, y-intercept 32",
+              "text": "Go back to x = 0, not forward. From x = 2 to x = 5, x changes by 3 and y by 27: 27 ÷ 3 = 9. The y-intercept is 14 − 9 × 2 = 14 − 18 = −4."
+            }
+          ],
+          "right": "Slope 9, y-intercept −4. From x = 2 to x = 5, x changes by 3 and y by 27: 27 ÷ 3 = 9. The y-intercept is 14 − 9 × 2 = 14 − 18 = −4.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                "2",
+                "5",
+                "6",
+                "8"
+              ],
+              [
+                "14",
+                "41",
+                "50",
+                "68"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Look at the letters of the rows. What is the slope?",
+          "answer": "14/5",
+          "wrong": [
+            {
+              "option": "−14/5",
+              "text": "Here y grows when x grows, so the slope is positive. From x = 10 to x = 5, x changes by −5 and y by −14: −14 ÷ (−5) = 14/5."
+            },
+            {
+              "option": "−5/14",
+              "text": "The slope is the change of y divided by the change of x. From x = 10 to x = 5, x changes by −5 and y by −14: −14 ÷ (−5) = 14/5."
+            },
+            {
+              "option": "5/14",
+              "text": "Here, y is in the first row: the slope is the change of y divided by the change of x. From x = 10 to x = 5, x changes by −5 and y by −14: −14 ÷ (−5) = 14/5."
+            }
+          ],
+          "right": "14/5. From x = 10 to x = 5, x changes by −5 and y by −14: −14 ÷ (−5) = 14/5.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "y",
+              "x"
+            ],
+            "rows": [
+              [
+                "39",
+                "25",
+                "−31",
+                "−45"
+              ],
+              [
+                "10",
+                "5",
+                "−15",
+                "−20"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Only three points are on one line. What is its slope?",
+          "answer": "−4",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "Here y falls when x grows, so the slope is negative. Without (5, −23), all changes fit. From x = −1 to x = 4, x changes by 5 and y by −20: −20 ÷ 5 = −4."
+            },
+            {
+              "option": "−20",
+              "text": "−20 is the change of y. Divide it by the change of x. Without (5, −23), all changes fit. From x = −1 to x = 4, x changes by 5 and y by −20: −20 ÷ 5 = −4."
+            },
+            {
+              "option": "−1",
+              "text": "The point (5, −23) is not on the line. Without (5, −23), all changes fit. From x = −1 to x = 4, x changes by 5 and y by −20: −20 ÷ 5 = −4."
+            }
+          ],
+          "right": "−4. Without (5, −23), all changes fit. From x = −1 to x = 4, x changes by 5 and y by −20: −20 ÷ 5 = −4.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                "−1",
+                "4",
+                "5",
+                "7"
+              ],
+              [
+                "−2",
+                "−22",
+                "−23",
+                "−34"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which slope does the line have for every number k?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "−6",
+              "text": "Here y grows when x grows, so the slope is positive. You do not need k. From k to k + 4, x grows by 4 and y changes by 24: 24 ÷ 4 = 6."
+            },
+            {
+              "option": "1/6",
+              "text": "That is the change of x divided by the change of y. You do not need k. From k to k + 4, x grows by 4 and y changes by 24: 24 ÷ 4 = 6."
+            },
+            {
+              "option": "6/5",
+              "text": "From k + 4 to k + 5, x grows by 1, not by 5. You do not need k. From k to k + 4, x grows by 4 and y changes by 24: 24 ÷ 4 = 6."
+            }
+          ],
+          "right": "6. You do not need k. From k to k + 4, x grows by 4 and y changes by 24: 24 ÷ 4 = 6.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                "k",
+                "k + 4",
+                "k + 5"
+              ],
+              [
+                "−14",
+                "10",
+                "16"
+              ]
+            ],
+            "xy": true
+          }
+        }
+      ]
+    }
+  ]
+}

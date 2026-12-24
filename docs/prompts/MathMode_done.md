@@ -2009,6 +2009,16 @@
   **Metric and US:** 1.4.2 only. **Tests:** `checkT1` has its own evaluator and solves every equation, inequality and picture again.
   **Pictures:** no new kind; `ray` (`src/render/art-vol.ts`) also draws a piece with two ends (`to`), a second arrow (`or`) and
   points alone (`dir` 0); the older pictures are unchanged. Seen at 390x844, 360x640 and 844x390.
+- **Algebra 1 Topic 2 "Linear Equations" (M9, 24 Dec 2026), 15 chapters, 2.1.1 to 2.4.2** (owner's list; "Checkpoint" is no chapter), in
+  `src/math/alg1/t02.ts` with 90 question makers. Standards: A-CED.A.2, A-REI.D.10, F-IF.B.4, F-IF.B.6, F-IF.C.7a, F-LE.A.2, F-LE.B.5
+  and G-GPE.B.5.
+  **What it asks beyond Grade 8:** slope-intercept form with fractions as slopes and intercepts, moved and reflected graphs, stories with
+  two points, a fee or two units of time; tables with a wrong point or with k; missing coordinates on both points; point-slope form,
+  read, written, and with another point of the same line; standard form with its intercepts, its signs and k; horizontal and vertical
+  lines; parallel and perpendicular lines, right angles in triangles, perpendicular bisectors.
+  **Metric and US:** 2.1.2 and 2.1.3. **Tests:** `test/alg1/check02.ts` reads every equation, in any form, as a line ax + by = c, so a second
+  right line in another form is found. **Pictures:** no new kind. Equations of 14 letters touched the edge of their button in two
+  columns under a picture: they now stand in one column (`src/ui/quiz.ts`; also Grade 8, e.g. 2.9.3). Seen at 390x844, 360x640 and 844x390.
 - **Next:** Algebra 1, Topic by Topic from the owner's lists: session card `docs/prompts/MathMode_M9_ALG1.md` (24 Dec 2026).
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

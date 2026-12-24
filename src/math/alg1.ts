@@ -7,5 +7,6 @@
 // with its own numbers. One file per Topic: src/math/alg1/tNN.ts; what several Topics use is in alg1/shared.ts.
 import type { GkChapter } from "./gk";
 import { CHAPTERS as T1 } from "./alg1/t01";
+import { CHAPTERS as T2 } from "./alg1/t02";
 
-export const ALG1: GkChapter[] = [...T1];
+export const ALG1: GkChapter[] = [...T1, ...T2];

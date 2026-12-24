@@ -1,0 +1,477 @@
+{
+  "id": "alg1-2.3.3",
+  "number": "2.3.3",
+  "name": "Graph a horizontal or vertical line",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Only one letter",
+      "text": "If an equation has only y, then y is the same for every x: the line is horizontal. If it has only x, then x is the same for every y: the line is vertical. First solve the equation for its letter. Then draw the line through this number on the axis of this letter. The line x = 3 is parallel to the y-axis, because all its points have the x-coordinate 3."
+    },
+    {
+      "heading": "Example",
+      "text": "700y + 900 = 7,900 gives 700y = 7,000 and **y = 10**. The points (−100, 10) and (100, 10) are on this horizontal line."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The equation is 6x = 12. Which graph is right?",
+          "answer": "Line through (2, −2) and (2, 2)",
+          "wrong": [
+            {
+              "option": "Line through (−2, 2) and (2, 2)",
+              "text": "This is y = 2. On x = 2, every point has the x-coordinate 2. 6x = 12 is x = 2. Every point of x = 2 has the x-coordinate 2, so the line is vertical."
+            },
+            {
+              "option": "Line through (−2, −2) and (2, −2)",
+              "text": "This is y = −2. 6x = 12 is x = 2. Every point of x = 2 has the x-coordinate 2, so the line is vertical."
+            },
+            {
+              "option": "Line through (−2, −2) and (−2, 2)",
+              "text": "This is x = −2. 6x = 12 is x = 2. Every point of x = 2 has the x-coordinate 2, so the line is vertical."
+            }
+          ],
+          "right": "Line through (2, −2) and (2, 2). 6x = 12 is x = 2. Every point of x = 2 has the x-coordinate 2, so the line is vertical.",
+          "optionPics": {
+            "Line through (2, −2) and (2, 2)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      2,
+                      -2
+                    ],
+                    [
+                      2,
+                      2
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Line through (−2, 2) and (2, 2)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      -2,
+                      2
+                    ],
+                    [
+                      2,
+                      2
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Line through (−2, −2) and (2, −2)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      -2,
+                      -2
+                    ],
+                    [
+                      2,
+                      -2
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Line through (−2, −2) and (−2, 2)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      -2,
+                      -2
+                    ],
+                    [
+                      -2,
+                      2
+                    ]
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "You graph y = −14. Which two points can you join?",
+          "answer": "(3, −14) and (5, −14)",
+          "wrong": [
+            {
+              "option": "(3, 14) and (5, 14)",
+              "text": "These points are on y = 14. Every point of y = −14 has the y-coordinate −14, so the line is horizontal."
+            },
+            {
+              "option": "(3, −14) and (−14, 5)",
+              "text": "Only the first point has the y-coordinate −14. Every point of y = −14 has the y-coordinate −14, so the line is horizontal."
+            },
+            {
+              "option": "(−14, 3) and (−14, 5)",
+              "text": "These points are on x = −14. Every point of y = −14 has the y-coordinate −14, so the line is horizontal."
+            }
+          ],
+          "right": "(3, −14) and (5, −14). Every point of y = −14 has the y-coordinate −14, so the line is horizontal."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which graph belongs to 5x − 16 = −11?",
+          "answer": "Line through (1, −2) and (1, 2)",
+          "wrong": [
+            {
+              "option": "Line through (−3, −2) and (−3, 2)",
+              "text": "This is x = −3. Solved for x, it is x = 1. Every point of x = 1 has the x-coordinate 1, so the line is vertical."
+            },
+            {
+              "option": "Line through (−2, −1) and (2, −1)",
+              "text": "This is y = −1. Solved for x, it is x = 1. Every point of x = 1 has the x-coordinate 1, so the line is vertical."
+            },
+            {
+              "option": "Line through (−1, −2) and (−1, 2)",
+              "text": "This is x = −1: the sign is wrong. Solved for x, it is x = 1. Every point of x = 1 has the x-coordinate 1, so the line is vertical."
+            }
+          ],
+          "right": "Line through (1, −2) and (1, 2). Solved for x, it is x = 1. Every point of x = 1 has the x-coordinate 1, so the line is vertical.",
+          "optionPics": {
+            "Line through (1, −2) and (1, 2)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      1,
+                      -2
+                    ],
+                    [
+                      1,
+                      2
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Line through (−3, −2) and (−3, 2)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      -3,
+                      -2
+                    ],
+                    [
+                      -3,
+                      2
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Line through (−2, −1) and (2, −1)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      -2,
+                      -1
+                    ],
+                    [
+                      2,
+                      -1
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Line through (−1, −2) and (−1, 2)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      -1,
+                      -2
+                    ],
+                    [
+                      -1,
+                      2
+                    ]
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which line goes through (−1, −2) and is perpendicular to the x-axis?",
+          "answer": "Line through (−1, −2) and (−1, 2)",
+          "wrong": [
+            {
+              "option": "Line through (−2, −2) and (−2, 2)",
+              "text": "Use the first coordinate for this line. The line is vertical, so all its points have the x-coordinate −1: it is x = −1."
+            },
+            {
+              "option": "Line through (1, −2) and (1, 2)",
+              "text": "This line misses (−1, −2). The line is vertical, so all its points have the x-coordinate −1: it is x = −1."
+            },
+            {
+              "option": "Line through (−2, −2) and (2, −2)",
+              "text": "This line goes through (−1, −2), too, but in the other direction. The line is vertical, so all its points have the x-coordinate −1: it is x = −1."
+            }
+          ],
+          "right": "Line through (−1, −2) and (−1, 2). The line is vertical, so all its points have the x-coordinate −1: it is x = −1.",
+          "optionPics": {
+            "Line through (−1, −2) and (−1, 2)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      -1,
+                      -2
+                    ],
+                    [
+                      -1,
+                      2
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Line through (−2, −2) and (−2, 2)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      -2,
+                      -2
+                    ],
+                    [
+                      -2,
+                      2
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Line through (1, −2) and (1, 2)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      1,
+                      -2
+                    ],
+                    [
+                      1,
+                      2
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Line through (−2, −2) and (2, −2)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      -2,
+                      -2
+                    ],
+                    [
+                      2,
+                      -2
+                    ]
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The lines x = −9, x = −2, y = −12 and y = 2 are the sides of a rectangle. How large is its area?",
+          "answer": "98",
+          "wrong": [
+            {
+              "option": "70",
+              "text": "From −12 to 2, it is 14. The sides are −2 − (−9) = 7 and 2 − (−12) = 14. The area is 7 × 14 = 98."
+            },
+            {
+              "option": "21",
+              "text": "Multiply the two sides, do not add them. The sides are −2 − (−9) = 7 and 2 − (−12) = 14. The area is 7 × 14 = 98."
+            },
+            {
+              "option": "42",
+              "text": "That is the perimeter. The sides are −2 − (−9) = 7 and 2 − (−12) = 14. The area is 7 × 14 = 98."
+            }
+          ],
+          "right": "98. The sides are −2 − (−9) = 7 and 2 − (−12) = 14. The area is 7 × 14 = 98."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The equation is 4y − 9 = −9y − 48. Which graph is right?",
+          "answer": "Line through (−2, −3) and (2, −3)",
+          "wrong": [
+            {
+              "option": "Line through (−3, −2) and (−3, 2)",
+              "text": "This is x = −3. On y = −3, every point has the y-coordinate −3. Solved for y, it is y = −3. Every point of y = −3 has the y-coordinate −3, so the line is horizontal."
+            },
+            {
+              "option": "Line through (−2, 1) and (2, 1)",
+              "text": "This is y = 1. Solved for y, it is y = −3. Every point of y = −3 has the y-coordinate −3, so the line is horizontal."
+            },
+            {
+              "option": "Line through (3, −2) and (3, 2)",
+              "text": "This is x = 3. Solved for y, it is y = −3. Every point of y = −3 has the y-coordinate −3, so the line is horizontal."
+            }
+          ],
+          "right": "Line through (−2, −3) and (2, −3). Solved for y, it is y = −3. Every point of y = −3 has the y-coordinate −3, so the line is horizontal.",
+          "optionPics": {
+            "Line through (−2, −3) and (2, −3)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      -2,
+                      -3
+                    ],
+                    [
+                      2,
+                      -3
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Line through (−3, −2) and (−3, 2)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      -3,
+                      -2
+                    ],
+                    [
+                      -3,
+                      2
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Line through (−2, 1) and (2, 1)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      -2,
+                      1
+                    ],
+                    [
+                      2,
+                      1
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Line through (3, −2) and (3, 2)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      3,
+                      -2
+                    ],
+                    [
+                      3,
+                      2
+                    ]
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

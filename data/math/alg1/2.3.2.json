@@ -1,0 +1,353 @@
+{
+  "id": "alg1-2.3.2",
+  "number": "2.3.2",
+  "name": "Standard form: graph a line from an equation",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two points from the equation",
+      "text": "To graph Ax + By = C, find the two intercepts: put in 0 for y, and then 0 for x. Mark both points and join them. If the intercepts are fractions, look for other points with whole numbers. A point is on the line if its coordinates make the equation true. Solved for y, the slope is −A/B and the y-intercept is C/B, so you can tell from the signs which way the line goes."
+    },
+    {
+      "heading": "Example",
+      "text": "For 300x + 200y = 12,000, the points are **(40, 0) and (0, 60)**. The slope is −300/200: the line goes down."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The equation is x + 2y = −4. Which graph is right?",
+          "answer": "Line through (−2, −1) and (0, −2)",
+          "wrong": [
+            {
+              "option": "Line through (−2, 1) and (0, 2)",
+              "text": "This line crosses the y-axis at 2, not at −2. For y = 0, x is −4. For x = 0, y is −2."
+            },
+            {
+              "option": "Line through (0, −2) and (2, −1)",
+              "text": "This line crosses the x-axis at 4, not at −4. For y = 0, x is −4. For x = 0, y is −2."
+            },
+            {
+              "option": "Line through (−2, 0) and (−1, −2)",
+              "text": "Here, the two intercepts are switched. For y = 0, x is −4. For x = 0, y is −2."
+            }
+          ],
+          "right": "Line through (−2, −1) and (0, −2). For y = 0, x is −4. For x = 0, y is −2.",
+          "optionPics": {
+            "Line through (−2, −1) and (0, −2)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      -2,
+                      -1
+                    ],
+                    [
+                      0,
+                      -2
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Line through (−2, 1) and (0, 2)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      -2,
+                      1
+                    ],
+                    [
+                      0,
+                      2
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Line through (0, −2) and (2, −1)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      -2
+                    ],
+                    [
+                      2,
+                      -1
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Line through (−2, 0) and (−1, −2)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      -2,
+                      0
+                    ],
+                    [
+                      -1,
+                      -2
+                    ]
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "You graph 14x + 11y = −154 with its intercepts. Which two points do you mark?",
+          "answer": "(−11, 0) and (0, −14)",
+          "wrong": [
+            {
+              "option": "(11, 0) and (0, −14)",
+              "text": "Check (11, 0) in the equation. For y = 0, x is −11. For x = 0, y is −14."
+            },
+            {
+              "option": "(−14, 0) and (0, −11)",
+              "text": "The two intercepts are switched. For y = 0, x is −11. For x = 0, y is −14."
+            },
+            {
+              "option": "(−11, 0) and (0, 14)",
+              "text": "Check (0, 14) in the equation. For y = 0, x is −11. For x = 0, y is −14."
+            }
+          ],
+          "right": "(−11, 0) and (0, −14). For y = 0, x is −11. For x = 0, y is −14."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The equation is 3x − 4y = 7. Which graph is right?",
+          "answer": "Line through (−3, −4) and (1, −1)",
+          "wrong": [
+            {
+              "option": "Line through (−3, 4) and (1, 1)",
+              "text": "Check one dot in the equation: the sides are not equal. The intercepts are fractions, so take other points: (−3, −4) and (1, −1) fit."
+            },
+            {
+              "option": "Line through (−3, −4) and (0, 0)",
+              "text": "Here, only one dot fits the equation. The slope is 3/4. The intercepts are fractions, so take other points: (−3, −4) and (1, −1) fit."
+            },
+            {
+              "option": "Line through (−1, 1) and (3, 4)",
+              "text": "The slope is right, but the dots do not fit the equation. The intercepts are fractions, so take other points: (−3, −4) and (1, −1) fit."
+            }
+          ],
+          "right": "Line through (−3, −4) and (1, −1). The intercepts are fractions, so take other points: (−3, −4) and (1, −1) fit.",
+          "optionPics": {
+            "Line through (−3, −4) and (1, −1)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      -3,
+                      -4
+                    ],
+                    [
+                      1,
+                      -1
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Line through (−3, 4) and (1, 1)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      -3,
+                      4
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Line through (−3, −4) and (0, 0)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      -3,
+                      -4
+                    ],
+                    [
+                      0,
+                      0
+                    ]
+                  ]
+                }
+              ]
+            },
+            "Line through (−1, 1) and (3, 4)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      -1,
+                      1
+                    ],
+                    [
+                      3,
+                      4
+                    ]
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which equation in standard form fits this line?",
+          "answer": "3x − 4y = 8",
+          "wrong": [
+            {
+              "option": "4x − 3y = −8",
+              "text": "The numbers in front of x and y are switched. (0, −2): 3 × 0 − 4 × (−2) = 8. (4, 1): 3 × 4 − 4 × 1 = 8."
+            },
+            {
+              "option": "4x + 3y = −8",
+              "text": "Put in the numbers of (0, −2): the sides are not equal. (0, −2): 3 × 0 − 4 × (−2) = 8. (4, 1): 3 × 4 − 4 × 1 = 8."
+            },
+            {
+              "option": "3x − 4y = −8",
+              "text": "Check the dot (4, 1): the sides are not equal. (0, −2): 3 × 0 − 4 × (−2) = 8. (4, 1): 3 × 4 − 4 × 1 = 8."
+            }
+          ],
+          "right": "3x − 4y = 8. (0, −2): 3 × 0 − 4 × (−2) = 8. (4, 1): 3 × 4 − 4 × 1 = 8.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    -2
+                  ],
+                  [
+                    4,
+                    1
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "In Ax + By = C, A > 0, B > 0 and C > 0. How does the line run?",
+          "answer": "It goes down and meets the y-axis above 0",
+          "wrong": [
+            {
+              "option": "It goes down and meets the y-axis below 0",
+              "text": "The y-intercept is C/B, and B and C have the same sign. Solved for y, the slope is −A/B: it is negative. The y-intercept is C/B: it is positive."
+            },
+            {
+              "option": "It goes up and meets the y-axis below 0",
+              "text": "Solve for y: the slope is −A/B, and the y-intercept is C/B. Solved for y, the slope is −A/B: it is negative. The y-intercept is C/B: it is positive."
+            },
+            {
+              "option": "It goes up and meets the y-axis above 0",
+              "text": "The slope is −A/B, and A and B have the same sign. Solved for y, the slope is −A/B: it is negative. The y-intercept is C/B: it is positive."
+            }
+          ],
+          "right": "It goes down and meets the y-axis above 0. Solved for y, the slope is −A/B: it is negative. The y-intercept is C/B: it is positive."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "This is the graph of kx − 6y = −6. What is k?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "−9",
+              "text": "Watch the signs of the coordinates. Put in the dot (−2, −2): the other term is −6 × (−2) = 12, so k × (−2) = −18 and k = 9."
+            },
+            {
+              "option": "−6",
+              "text": "That is the number in front of the other letter. Put in the dot (−2, −2): the other term is −6 × (−2) = 12, so k × (−2) = −18 and k = 9."
+            },
+            {
+              "option": "−18",
+              "text": "Then divide by −2, too. Put in the dot (−2, −2): the other term is −6 × (−2) = 12, so k × (−2) = −18 and k = 9."
+            }
+          ],
+          "right": "9. Put in the dot (−2, −2): the other term is −6 × (−2) = 12, so k × (−2) = −18 and k = 9.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "lns": [
+              {
+                "p": [
+                  [
+                    -2,
+                    -2
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
