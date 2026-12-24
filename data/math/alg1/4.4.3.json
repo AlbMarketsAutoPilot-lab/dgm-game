@@ -1,0 +1,257 @@
+{
+  "id": "alg1-4.4.3",
+  "number": "4.4.3",
+  "name": "Write a linear inequality from a graph",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Read the shaded side",
+      "text": "Find the equation of the boundary line first, from its y-intercept and its slope. Then look at the line: dashed means < or >, solid means ≤ or ≥. The shaded side tells the direction. If the part above the line is shaded, y is greater. For the form ax + by, test a point of the shaded side to find the sign, because the sign can be the other way around there. For a vertical line, right means that x is greater."
+    },
+    {
+      "heading": "Example",
+      "text": "The boundary line is y = 10x + 50, it is solid, and the part below is shaded: **y ≤ 10x + 50**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The shaded part shows the solutions. Which inequality is it?",
+          "answer": "y ≤ −3/2 x + 3",
+          "wrong": [
+            {
+              "option": "y < −3/2 x + 3",
+              "text": "The line is solid, so its points are solutions, too: ≤ or ≥. The line crosses the y-axis at 3 and has the slope −3/2. The line is solid, and the part below it is shaded: y ≤."
+            },
+            {
+              "option": "y ≥ −3/2 x + 3",
+              "text": "The part below the line is shaded, so y is less. The line crosses the y-axis at 3 and has the slope −3/2. The line is solid, and the part below it is shaded: y ≤."
+            },
+            {
+              "option": "y ≤ −2/3 x + 3",
+              "text": "The slope of the boundary line is −3/2, not turned over. The line crosses the y-axis at 3 and has the slope −3/2. The line is solid, and the part below it is shaded: y ≤."
+            }
+          ],
+          "right": "y ≤ −3/2 x + 3. The line crosses the y-axis at 3 and has the slope −3/2. The line is solid, and the part below it is shaded: y ≤.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "hp": [
+              {
+                "p": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "s": -1
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which inequality belongs to this graph?",
+          "answer": "y ≥ −2",
+          "wrong": [
+            {
+              "option": "y > −2",
+              "text": "The line is solid, so its points are solutions, too: ≤ or ≥. The solid line is y = −2, and the part above it is shaded."
+            },
+            {
+              "option": "y ≤ −2",
+              "text": "The shaded points have a y that is greater than −2. The solid line is y = −2, and the part above it is shaded."
+            },
+            {
+              "option": "x ≥ −2",
+              "text": "On a horizontal line, all points have the same y. The solid line is y = −2, and the part above it is shaded."
+            }
+          ],
+          "right": "y ≥ −2. The solid line is y = −2, and the part above it is shaded.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "hp": [
+              {
+                "p": [
+                  [
+                    -1,
+                    -2
+                  ],
+                  [
+                    0,
+                    -2
+                  ]
+                ],
+                "s": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The boundary line is 2x + y = 3. Which inequality is shown?",
+          "answer": "2x + y < 3",
+          "wrong": [
+            {
+              "option": "2x + y ≤ 3",
+              "text": "The line is dashed, so its points are no solutions: < or >. The point (0, 0) is shaded, and it gives 0. The line is dashed, so the sign is <."
+            },
+            {
+              "option": "2x + y > 3",
+              "text": "Test the point (0, 0). It is shaded, so its value 0 must fit. The point (0, 0) is shaded, and it gives 0. The line is dashed, so the sign is <."
+            },
+            {
+              "option": "2x + y ≥ 3",
+              "text": "Test the point (0, 0), and look at the line: dashed. The point (0, 0) is shaded, and it gives 0. The line is dashed, so the sign is <."
+            }
+          ],
+          "right": "2x + y < 3. The point (0, 0) is shaded, and it gives 0. The line is dashed, so the sign is <.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "hp": [
+              {
+                "p": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "s": -1,
+                "d": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The answer has the form ax + by. Which inequality is it?",
+          "answer": "2x + 3y > −3",
+          "wrong": [
+            {
+              "option": "2x − 3y > −3",
+              "text": "Solved for y, the boundary line has the slope −2/3. The line is 2x + 3y = −3. Test (0, 0): 2 × 0 + 3 × 0 = 0, and 0 > −3 is true, so its side is shaded."
+            },
+            {
+              "option": "2x + 3y > 3",
+              "text": "The boundary line crosses the y-axis at −1. The line is 2x + 3y = −3. Test (0, 0): 2 × 0 + 3 × 0 = 0, and 0 > −3 is true, so its side is shaded."
+            },
+            {
+              "option": "2x + 3y < −3",
+              "text": "Test (0, 0): it is shaded. The line is 2x + 3y = −3. Test (0, 0): 2 × 0 + 3 × 0 = 0, and 0 > −3 is true, so its side is shaded."
+            }
+          ],
+          "right": "2x + 3y > −3. The line is 2x + 3y = −3. Test (0, 0): 2 × 0 + 3 × 0 = 0, and 0 > −3 is true, so its side is shaded.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "hp": [
+              {
+                "p": [
+                  [
+                    -3,
+                    1
+                  ],
+                  [
+                    0,
+                    -1
+                  ]
+                ],
+                "s": 1,
+                "d": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which inequality describes everything that does not belong to the graph?",
+          "answer": "y ≥ −x − 2",
+          "wrong": [
+            {
+              "option": "y < −x − 2",
+              "text": "That is the shaded part with its line. The graph shows y < −x − 2. The rest is on the other side, together with the line."
+            },
+            {
+              "option": "y > −x − 2",
+              "text": "The dashed line does not belong to the solution, so it belongs to the rest. The graph shows y < −x − 2. The rest is on the other side, together with the line."
+            },
+            {
+              "option": "y ≤ −x − 2",
+              "text": "That is the shaded side. Look at the other side. The graph shows y < −x − 2. The rest is on the other side, together with the line."
+            }
+          ],
+          "right": "y ≥ −x − 2. The graph shows y < −x − 2. The rest is on the other side, together with the line.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "hp": [
+              {
+                "p": [
+                  [
+                    -2,
+                    0
+                  ],
+                  [
+                    -1,
+                    -1
+                  ]
+                ],
+                "s": -1,
+                "d": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A solid line goes through (0, −8) and (6, −4). The side with the point (2, 4) is shaded. Which inequality has this graph?",
+          "answer": "y ≥ 2/3 x − 8",
+          "wrong": [
+            {
+              "option": "y ≥ 3/2 x − 8",
+              "text": "The slope is the change of y divided by the change of x. The slope is 2/3, and the y-intercept is −8. For (2, 4): 2/3 × 2 − 8 = −20/3, and 4 ≥ −20/3 is true."
+            },
+            {
+              "option": "y ≥ −2/3 x − 8",
+              "text": "From x = 0 to x = 6, y changes by 4. The slope is 2/3. The slope is 2/3, and the y-intercept is −8. For (2, 4): 2/3 × 2 − 8 = −20/3, and 4 ≥ −20/3 is true."
+            },
+            {
+              "option": "y ≤ 2/3 x − 8",
+              "text": "Test (2, 4): 2/3 × 2 − 8 = −20/3, and 4 ≥ −20/3 is true. This side is shaded. The slope is 2/3, and the y-intercept is −8. For (2, 4): 2/3 × 2 − 8 = −20/3, and 4 ≥ −20/3 is true."
+            }
+          ],
+          "right": "y ≥ 2/3 x − 8. The slope is 2/3, and the y-intercept is −8. For (2, 4): 2/3 × 2 − 8 = −20/3, and 4 ≥ −20/3 is true."
+        }
+      ]
+    }
+  ]
+}

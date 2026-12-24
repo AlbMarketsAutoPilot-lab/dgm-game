@@ -13,6 +13,7 @@ import { climbs, kindOf, kindsOfGrade, LEVELS, questionKind, repeatsBelow } from
 import { checkT1 } from "./alg1/check01";
 import { checkT2 } from "./alg1/check02";
 import { checkT3 } from "./alg1/check03";
+import { checkT4 } from "./alg1/check04";
 
 /** numbers compared without commas, no-break spaces as spaces */
 const dc = (t: string) => t.replace(/\u00a0/g, " ").replace(/(\d),(?=\d{3})/g, "$1");
@@ -25,6 +26,7 @@ function checkA1(q: Question, id: string): boolean {
   if (id.startsWith("alg1-1.")) { const t1 = checkT1(q, id); expect(t1, `a Topic 1 question this test does not know: ${q.question}`).not.toBeNull(); return t1!; }
   if (id.startsWith("alg1-2.")) { const t2 = checkT2(q, id); expect(t2, `a Topic 2 question this test does not know: ${q.question}`).not.toBeNull(); return t2!; }
   if (id.startsWith("alg1-3.")) { const t3 = checkT3(q, id); expect(t3, `a Topic 3 question this test does not know: ${q.question}`).not.toBeNull(); return t3!; }
+  if (id.startsWith("alg1-4.")) { const t4 = checkT4(q, id); expect(t4, `a Topic 4 question this test does not know: ${q.question}`).not.toBeNull(); return t4!; }
   return false;
 }
 

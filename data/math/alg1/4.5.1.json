@@ -1,0 +1,382 @@
+{
+  "id": "alg1-4.5.1",
+  "number": "4.5.1",
+  "name": "Solve systems of linear inequalities by graphing",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Where both parts meet",
+      "text": "Each inequality has its own half plane. A solution of the system must lie in both, so look for the part where the two shadings lie on each other. The boundary lines cross at the corner of this region. If the lines are parallel, there can be a strip between them, no solution at all, or simply one of the half planes. Three inequalities can enclose a triangle. For its area, find the three corners first."
+    },
+    {
+      "heading": "Example",
+      "text": "y > 100 and y < 50 have parallel lines: no number is above 100 and below 50. **No solution**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Green shows what solves y > x − 3 and y ≥ −2/3 x + 2. Which graph is right?",
+          "answer": "Dashed line through (0, −3) and (1, −2), shaded above; solid line through (0, 2) and (3, 0), shaded above",
+          "wrong": [
+            {
+              "option": "Dashed line through (0, −3) and (1, −2), shaded below; solid line through (0, 2) and (3, 0), shaded above",
+              "text": "The wrong side of the line of A is shaded here. A is the part above the dashed line, and B the part above the solid line. The solutions are where both parts lie on each other."
+            },
+            {
+              "option": "Solid line through (0, −3) and (1, −2), shaded above; solid line through (0, 2) and (3, 0), shaded above",
+              "text": "With < and >, the boundary line is not part of the solutions, so it is dashed. A is the part above the dashed line, and B the part above the solid line. The solutions are where both parts lie on each other."
+            },
+            {
+              "option": "Dashed line through (0, −3) and (1, −2), shaded above; solid line through (0, 2) and (3, 0), shaded below",
+              "text": "The wrong side of the line of B is shaded here. A is the part above the dashed line, and B the part above the solid line. The solutions are where both parts lie on each other."
+            }
+          ],
+          "right": "Dashed line through (0, −3) and (1, −2), shaded above; solid line through (0, 2) and (3, 0), shaded above. A is the part above the dashed line, and B the part above the solid line. The solutions are where both parts lie on each other.",
+          "optionPics": {
+            "Dashed line through (0, −3) and (1, −2), shaded above; solid line through (0, 2) and (3, 0), shaded above": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "hp": [
+                {
+                  "p": [
+                    [
+                      0,
+                      -3
+                    ],
+                    [
+                      1,
+                      -2
+                    ]
+                  ],
+                  "s": 1,
+                  "d": 1
+                },
+                {
+                  "p": [
+                    [
+                      0,
+                      2
+                    ],
+                    [
+                      3,
+                      0
+                    ]
+                  ],
+                  "s": 1
+                }
+              ]
+            },
+            "Dashed line through (0, −3) and (1, −2), shaded below; solid line through (0, 2) and (3, 0), shaded above": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "hp": [
+                {
+                  "p": [
+                    [
+                      0,
+                      -3
+                    ],
+                    [
+                      1,
+                      -2
+                    ]
+                  ],
+                  "s": -1,
+                  "d": 1
+                },
+                {
+                  "p": [
+                    [
+                      0,
+                      2
+                    ],
+                    [
+                      3,
+                      0
+                    ]
+                  ],
+                  "s": 1
+                }
+              ]
+            },
+            "Solid line through (0, −3) and (1, −2), shaded above; solid line through (0, 2) and (3, 0), shaded above": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "hp": [
+                {
+                  "p": [
+                    [
+                      0,
+                      -3
+                    ],
+                    [
+                      1,
+                      -2
+                    ]
+                  ],
+                  "s": 1
+                },
+                {
+                  "p": [
+                    [
+                      0,
+                      2
+                    ],
+                    [
+                      3,
+                      0
+                    ]
+                  ],
+                  "s": 1
+                }
+              ]
+            },
+            "Dashed line through (0, −3) and (1, −2), shaded above; solid line through (0, 2) and (3, 0), shaded below": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "hp": [
+                {
+                  "p": [
+                    [
+                      0,
+                      -3
+                    ],
+                    [
+                      1,
+                      -2
+                    ]
+                  ],
+                  "s": 1,
+                  "d": 1
+                },
+                {
+                  "p": [
+                    [
+                      0,
+                      2
+                    ],
+                    [
+                      3,
+                      0
+                    ]
+                  ],
+                  "s": -1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The green part shows the solutions. Which system is it?",
+          "answer": "y ≥ −3/2 x − 1 and y > −1/3 x − 1",
+          "wrong": [
+            {
+              "option": "y ≥ −3/2 x − 1 and y < −1/3 x − 1",
+              "text": "The sign of the line y = −1/3 x − 1 is the wrong way around. For y = −3/2 x − 1, the part above the solid line is shaded. For y = −1/3 x − 1, the part above the dashed line is shaded."
+            },
+            {
+              "option": "y ≥ −3/2 x − 1 and y ≥ −1/3 x − 1",
+              "text": "The line y = −1/3 x − 1 is dashed, so its points do not count. For y = −3/2 x − 1, the part above the solid line is shaded. For y = −1/3 x − 1, the part above the dashed line is shaded."
+            },
+            {
+              "option": "y ≤ −3/2 x − 1 and y < −1/3 x − 1",
+              "text": "Both signs are the wrong way around. For y = −3/2 x − 1, the part above the solid line is shaded. For y = −1/3 x − 1, the part above the dashed line is shaded."
+            }
+          ],
+          "right": "y ≥ −3/2 x − 1 and y > −1/3 x − 1. For y = −3/2 x − 1, the part above the solid line is shaded. For y = −1/3 x − 1, the part above the dashed line is shaded.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "hp": [
+              {
+                "p": [
+                  [
+                    -2,
+                    2
+                  ],
+                  [
+                    0,
+                    -1
+                  ]
+                ],
+                "s": 1
+              },
+              {
+                "p": [
+                  [
+                    -3,
+                    0
+                  ],
+                  [
+                    0,
+                    -1
+                  ]
+                ],
+                "s": 1,
+                "d": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Two inequalities are graphed. Which point solves the system?",
+          "answer": "Q",
+          "wrong": [
+            {
+              "option": "P",
+              "text": "This point is only in the yellow part. It lies in the green part, where both shaded parts lie on each other."
+            },
+            {
+              "option": "R",
+              "text": "This point is in no shaded part. It lies in the green part, where both shaded parts lie on each other."
+            },
+            {
+              "option": "S",
+              "text": "This point is only in the yellow part. It lies in the green part, where both shaded parts lie on each other."
+            }
+          ],
+          "right": "Q. It lies in the green part, where both shaded parts lie on each other.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [
+              [
+                -4,
+                -1,
+                "P"
+              ],
+              [
+                1,
+                -3,
+                "Q"
+              ],
+              [
+                4,
+                2,
+                "R"
+              ],
+              [
+                -1,
+                1,
+                "S"
+              ]
+            ],
+            "hp": [
+              {
+                "p": [
+                  [
+                    0,
+                    -1
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "s": -1,
+                "d": 1
+              },
+              {
+                "p": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "s": -1,
+                "d": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The boundary lines are parallel. What do the solutions of this system look like?\nA: y ≥ x + 1\nB: 2x − 2y ≤ 14",
+          "answer": "One of the two half planes",
+          "wrong": [
+            {
+              "option": "No point at all",
+              "text": "A is above its line, and B is above its line. B is y ≥ x − 7. Both parts lie on the same side of their lines, so one lies inside the other."
+            },
+            {
+              "option": "The strip between two lines",
+              "text": "A is above its line, and B is above its line. B is y ≥ x − 7. Both parts lie on the same side of their lines, so one lies inside the other."
+            },
+            {
+              "option": "All points of the plane",
+              "text": "A is above its line, and B is above its line. B is y ≥ x − 7. Both parts lie on the same side of their lines, so one lies inside the other."
+            }
+          ],
+          "right": "One of the two half planes. B is y ≥ x − 7. Both parts lie on the same side of their lines, so one lies inside the other."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Where is the corner of the region that solves both?\nA: y < 1/2 x − 4\nB: x + y ≤ −1",
+          "answer": "(2, −3)",
+          "wrong": [
+            {
+              "option": "(0, −1)",
+              "text": "This point is not on the boundary line of A: 1/2 × 0 − 4 = −4, but y is −1. The corner is where the boundary lines cross: 1/2 × 2 − 4 = −3, and 2 + (−3) = −1."
+            },
+            {
+              "option": "(−3, 2)",
+              "text": "This point is not on the boundary line of A: 1/2 × (−3) − 4 = −5.5, but y is 2. The corner is where the boundary lines cross: 1/2 × 2 − 4 = −3, and 2 + (−3) = −1."
+            },
+            {
+              "option": "(−2, −3)",
+              "text": "This point is not on the boundary line of A: 1/2 × (−2) − 4 = −5, but y is −3. The corner is where the boundary lines cross: 1/2 × 2 − 4 = −3, and 2 + (−3) = −1."
+            }
+          ],
+          "right": "(2, −3). The corner is where the boundary lines cross: 1/2 × 2 − 4 = −3, and 2 + (−3) = −1."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The solutions of A, B and C form a triangle. What is its area?\nA: x ≥ 5\nB: y ≥ −5\nC: 2x + 4y ≤ −2",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "That is 1 too little. The corners are (5, −5), (9, −5) and (5, −3): 4 × 2 ÷ 2 = 4."
+            },
+            {
+              "option": "2",
+              "text": "That is 2 too little. The corners are (5, −5), (9, −5) and (5, −3): 4 × 2 ÷ 2 = 4."
+            },
+            {
+              "option": "6",
+              "text": "Multiply base and height, do not add them. The corners are (5, −5), (9, −5) and (5, −3): 4 × 2 ÷ 2 = 4."
+            }
+          ],
+          "right": "4. The corners are (5, −5), (9, −5) and (5, −3): 4 × 2 ÷ 2 = 4."
+        }
+      ]
+    }
+  ]
+}

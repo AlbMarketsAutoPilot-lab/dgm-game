@@ -110,7 +110,7 @@ helper once, in Algebra 1's shared file, and look at it on a phone in the game's
   In `art-solid.ts` (Grade 8 Topic 8): `rsol` round solids to scale with their lengths: cylinder, its net, pipe, cone, cone in a cylinder,
   sphere, half sphere, balls in a tube, half sphere or cone on a cylinder, half sphere on a cone. In `g8/t08.ts` (add `export` for what you
   need) `pa` is an area or volume as an answer, a number times π written with π or with 3.14, and with its unit.
-- **Not there yet:** a dashed line and a shaded half plane (inequalities in x and y), a union or a piece of a number line with two ends, open and
+- **Not there yet:** a union or a piece of a number line with two ends, open and
   closed ends of pieces of a graph. Extend `quad4` and `ray` with an option when a chapter needs one. `quad4` has the same scale on both axes (`sc`): curves that
   grow fast (exponential, quadratic) need a scale of its own for y, or small numbers.
 - **A new kind only when a chapter needs it**: one kind
@@ -122,6 +122,10 @@ helper once, in Algebra 1's shared file, and look at it on a phone in the game's
 - Functions, sequences, data (Topic 3, `alg1/t03.ts`): `fQ` is a rule f(x) = mx + b as the answer, `rcQ` a recursive formula, `exQ` an
   explicit one, `tl` dots around a trend line; open circles are `opn` of `quad4`; write a₁, aₙ₋₁ with ₁ ₙ ₋.
   `test/alg1/check03.ts`: `rule` (any rule as a function), `terms` (a recursive formula, term by term).
+- Inequalities in x and y (Topic 4, `alg1/t04.ts`): `H` is ax + by < c (`hS` standard form, `hO` from slope and intercept, `hQ` one as the
+  answer, `hB` a slip of it), `hPic` its graph, `cr2` two that cross at a grid point; half planes are `hp: [{ p, s: 1 | -1, d?: 1 }]` of `quad4`.
+  `test/alg1/check04.ts`: `ineq` (any form), `planes` (from a picture), `solveN` (a system with 2 or 3 letters).
+- Pictures as answers need a short question: two lines "A: ..." and "B: ..." above them make them tiny at 844x390. Write both in the sentence.
 - A picture that is an answer is small on a phone: give the kind a narrow, high form (`sm` in `art-stat.ts`) before the screenshots.
 
 ## Setting up Algebra 1 (once, with Topic 1)

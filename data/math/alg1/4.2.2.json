@@ -1,0 +1,293 @@
+{
+  "id": "alg1-4.2.2",
+  "number": "4.2.2",
+  "name": "Solve a system of equations using substitution: word problems",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "One amount in terms of the other",
+      "text": "Read the story, and give each unknown a letter. Look for a sentence that tells one amount with the help of the other one: “50 more than 3 times y” is 3y + 50. Put this into the second fact, such as a total, a perimeter or an interest. Be careful: the larger amount is not always x. For ages, add the years to both people. Interest of 4% is 0.04 times the amount. At the end, answer the question that was asked."
+    },
+    {
+      "heading": "Example",
+      "text": "x is 100 more than 2 times y, and together they are 7,000: 2y + 100 + y = 7,000. So y is 2,300, and **x is 4,700**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A prize of $5,500 is split into x dollars and y dollars. The x dollars are $100 more than three times the y dollars. Which system fits?",
+          "answer": "x + y = 5,500 and x = 3y + 100",
+          "wrong": [
+            {
+              "option": "x + y = 5,500 and x = 3y − 100",
+              "text": "The $100 are added to 3 times y. Both parts together are $5,500. x is 3 times y, plus $100."
+            },
+            {
+              "option": "x + y = 5,500 and y = 3x + 100",
+              "text": "Here y is the larger part. The text says it about x. Both parts together are $5,500. x is 3 times y, plus $100."
+            },
+            {
+              "option": "x + y = 5,500 and y = 3x − 100",
+              "text": "Here y is the larger part. The text says it about x. Both parts together are $5,500. x is 3 times y, plus $100."
+            }
+          ],
+          "right": "x + y = 5,500 and x = 3y + 100. Both parts together are $5,500. x is 3 times y, plus $100."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A metal frame is a triangle with two equal sides. Each of them is 4 centimeters longer than 3 times the third side. The perimeter is 141 centimeters. How long is one of the equal sides, in centimeters?",
+          "answer": "61",
+          "wrong": [
+            {
+              "option": "19",
+              "text": "That is the third side. With b for the third side: 2(3b + 4) + b = 141, so b = 19. An equal side is 3 × 19 + 4 = 61."
+            },
+            {
+              "option": "51",
+              "text": "That is 10 too little. With b for the third side: 2(3b + 4) + b = 141, so b = 19. An equal side is 3 × 19 + 4 = 61."
+            },
+            {
+              "option": "41",
+              "text": "That is 20 too little. With b for the third side: 2(3b + 4) + b = 141, so b = 19. An equal side is 3 × 19 + 4 = 61."
+            }
+          ],
+          "right": "61. With b for the third side: 2(3b + 4) + b = 141, so b = 19. An equal side is 3 × 19 + 4 = 61."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "At a price of x dollars, people buy y = 145 − 5x caps a day, and makers offer y = 61 + 2x. How many caps are sold if both numbers are equal?",
+          "answer": "85",
+          "wrong": [
+            {
+              "option": "145",
+              "text": "That is the number for a price of $0. 145 − 5x = 61 + 2x. This gives 7x = 84, so x = 12. Then y = 145 − 5 × 12 = 85."
+            },
+            {
+              "option": "95",
+              "text": "That is 10 too much. 145 − 5x = 61 + 2x. This gives 7x = 84, so x = 12. Then y = 145 − 5 × 12 = 85."
+            },
+            {
+              "option": "105",
+              "text": "That is 20 too much. 145 − 5x = 61 + 2x. This gives 7x = 84, so x = 12. Then y = 145 − 5 × 12 = 85."
+            }
+          ],
+          "right": "85. 145 − 5x = 61 + 2x. This gives 7x = 84, so x = 12. Then y = 145 − 5 × 12 = 85."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Two angles together make a right angle. The larger one is 13° more than 6 times the smaller one. How many degrees does the smaller one have?",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "79",
+              "text": "That is the larger one. 6y + 13 + y = 90. This gives 7y = 77, so y = 11, and the larger one is 90 − 11 = 79."
+            },
+            {
+              "option": "101",
+              "text": "A right angle has 90°. 6y + 13 + y = 90. This gives 7y = 77, so y = 11, and the larger one is 90 − 11 = 79."
+            },
+            {
+              "option": "45",
+              "text": "The two angles are not equal. 6y + 13 + y = 90. This gives 7y = 77, so y = 11, and the larger one is 90 − 11 = 79."
+            }
+          ],
+          "right": "11. 6y + 13 + y = 90. This gives 7y = 77, so y = 11, and the larger one is 90 − 11 = 79."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A teacher is 4 times as old as the youngest student. In 24 years, the teacher will be only 2 times as old. How old is the youngest student now?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "Use both facts: 4 times now, and 2 times in 24 years. With y now for the younger one: 4y + 24 = 2(y + 24). This gives 2y = 24, so y = 12, and 4 × 12 = 48."
+            },
+            {
+              "option": "36",
+              "text": "That is the age in 24 years. With y now for the younger one: 4y + 24 = 2(y + 24). This gives 2y = 24, so y = 12, and 4 × 12 = 48."
+            },
+            {
+              "option": "48",
+              "text": "That is the age of the teacher. With y now for the younger one: 4y + 24 = 2(y + 24). This gives 2y = 24, so y = 12, and 4 × 12 = 48."
+            }
+          ],
+          "right": "12. With y now for the younger one: 4y + 24 = 2(y + 24). This gives 2y = 24, so y = 12, and 4 × 12 = 48."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Bond A pays 3% interest a year, and bond B pays 2%. You put $100 more than 2 times the money of A into B. After a year, the interest is $58. How many dollars are in A?",
+          "answer": "800",
+          "wrong": [
+            {
+              "option": "2,500",
+              "text": "That is the money in both bonds together. The extra $100 in B bring $2. For each $100 in A, there are 2 × $100 in B, which bring $3 + 2 × $2 = $7 together. $56 is 8 times as much, so A has $800."
+            },
+            {
+              "option": "1,700",
+              "text": "That is the money in B. The extra $100 in B bring $2. For each $100 in A, there are 2 × $100 in B, which bring $3 + 2 × $2 = $7 together. $56 is 8 times as much, so A has $800."
+            },
+            {
+              "option": "1,160",
+              "text": "B has 2 times as much, so its 2% count 2 times. The extra $100 in B bring $2. For each $100 in A, there are 2 × $100 in B, which bring $3 + 2 × $2 = $7 together. $56 is 8 times as much, so A has $800."
+            }
+          ],
+          "right": "800. The extra $100 in B bring $2. For each $100 in A, there are 2 × $100 in B, which bring $3 + 2 × $2 = $7 together. $56 is 8 times as much, so A has $800."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "One amount in terms of the other",
+        "text": "Read the story, and give each unknown a letter. Look for a sentence that tells one amount with the help of the other one: “50 more than 3 times y” is 3y + 50. Put this into the second fact, such as a total, a perimeter or an interest. Be careful: the larger amount is not always x. For ages, add the years to both people. Interest of 4% is 0.04 times the amount. At the end, answer the question that was asked."
+      },
+      {
+        "heading": "Example",
+        "text": "x is 100 more than 2 times y, and together they are 7,000: 2y + 100 + y = 7,000. So y is 2,300, and **x is 4,700**."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A prize of $9,900 is split into x dollars and y dollars. The x dollars are $100 less than four times the y dollars. Which two equations describe this?",
+            "answer": "x + y = 9,900 and x = 4y − 100",
+            "wrong": [
+              {
+                "option": "x + y = 9,900 and y = 4x + 100",
+                "text": "Here y is the larger part. The text says it about x. Both parts together are $9,900. x is 4 times y, minus $100."
+              },
+              {
+                "option": "x + y = 9,900 and x = 4y + 100",
+                "text": "The $100 are subtracted from 4 times y. Both parts together are $9,900. x is 4 times y, minus $100."
+              },
+              {
+                "option": "x + y = 9,900 and y = 4x − 100",
+                "text": "Here y is the larger part. The text says it about x. Both parts together are $9,900. x is 4 times y, minus $100."
+              }
+            ],
+            "right": "x + y = 9,900 and x = 4y − 100. Both parts together are $9,900. x is 4 times y, minus $100."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A metal frame is a triangle with two equal sides. Each of them is 4 inches shorter than 4 times the third side. The perimeter is 154 inches. How many inches long is the third side?",
+            "answer": "18",
+            "wrong": [
+              {
+                "option": "68",
+                "text": "That is one of the equal sides. With b for the third side: 2(4b − 4) + b = 154, so b = 18. An equal side is 4 × 18 − 4 = 68."
+              },
+              {
+                "option": "19",
+                "text": "That is 1 too much. With b for the third side: 2(4b − 4) + b = 154, so b = 18. An equal side is 4 × 18 − 4 = 68."
+              },
+              {
+                "option": "20",
+                "text": "That is 2 too much. With b for the third side: 2(4b − 4) + b = 154, so b = 18. An equal side is 4 × 18 − 4 = 68."
+              }
+            ],
+            "right": "18. With b for the third side: 2(4b − 4) + b = 154, so b = 18. An equal side is 4 × 18 − 4 = 68."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "At a price of x dollars, people buy y = 118 − 2x caps a day, and makers offer y = 22 + 2x. Which price in dollars makes both numbers equal?",
+            "answer": "24",
+            "wrong": [
+              {
+                "option": "23",
+                "text": "That is 1 too little. 118 − 2x = 22 + 2x. This gives 4x = 96, so x = 24. Then y = 118 − 2 × 24 = 70."
+              },
+              {
+                "option": "59",
+                "text": "At this price, nobody buys. 118 − 2x = 22 + 2x. This gives 4x = 96, so x = 24. Then y = 118 − 2 × 24 = 70."
+              },
+              {
+                "option": "35",
+                "text": "Subtract 22 on both sides, do not add it. 118 − 2x = 22 + 2x. This gives 4x = 96, so x = 24. Then y = 118 − 2 × 24 = 70."
+              }
+            ],
+            "right": "24. 118 − 2x = 22 + 2x. This gives 4x = 96, so x = 24. Then y = 118 − 2 × 24 = 70."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Two angles together make a straight angle. The larger one is 36° more than 2 times the smaller one. How many degrees does the larger one have?",
+            "answer": "132",
+            "wrong": [
+              {
+                "option": "120",
+                "text": "The 36° are left out. 2y + 36 + y = 180. This gives 3y = 144, so y = 48, and the larger one is 180 − 48 = 132."
+              },
+              {
+                "option": "142",
+                "text": "That is 10 too much. 2y + 36 + y = 180. This gives 3y = 144, so y = 48, and the larger one is 180 − 48 = 132."
+              },
+              {
+                "option": "152",
+                "text": "That is 20 too much. 2y + 36 + y = 180. This gives 3y = 144, so y = 48, and the larger one is 180 − 48 = 132."
+              }
+            ],
+            "right": "132. 2y + 36 + y = 180. This gives 3y = 144, so y = 48, and the larger one is 180 − 48 = 132."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A teacher is 4 times as old as the youngest student. In 22 years, the teacher will be only 2 times as old. How old is the teacher now?",
+            "answer": "44",
+            "wrong": [
+              {
+                "option": "11",
+                "text": "That is the age of the youngest student. With y now for the younger one: 4y + 22 = 2(y + 22). This gives 2y = 22, so y = 11, and 4 × 11 = 44."
+              },
+              {
+                "option": "66",
+                "text": "That is the age in 22 years. With y now for the younger one: 4y + 22 = 2(y + 22). This gives 2y = 22, so y = 11, and 4 × 11 = 44."
+              },
+              {
+                "option": "45",
+                "text": "That is 1 too much. With y now for the younger one: 4y + 22 = 2(y + 22). This gives 2y = 22, so y = 11, and 4 × 11 = 44."
+              }
+            ],
+            "right": "44. With y now for the younger one: 4y + 22 = 2(y + 22). This gives 2y = 22, so y = 11, and 4 × 11 = 44."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Bond A pays 4% interest a year, and bond B pays 6%. You put $100 more than 3 times the money of A into B. After a year, the interest is $292. How much money did you put into A?",
+            "answer": "1,300",
+            "wrong": [
+              {
+                "option": "4,000",
+                "text": "That is the money in B. The extra $100 in B bring $6. For each $100 in A, there are 3 × $100 in B, which bring $4 + 3 × $6 = $22 together. $286 is 13 times as much, so A has $1,300."
+              },
+              {
+                "option": "2,920",
+                "text": "B has 3 times as much, so its 6% count 3 times. The extra $100 in B bring $6. For each $100 in A, there are 3 × $100 in B, which bring $4 + 3 × $6 = $22 together. $286 is 13 times as much, so A has $1,300."
+              },
+              {
+                "option": "5,300",
+                "text": "That is the money in both bonds together. The extra $100 in B bring $6. For each $100 in A, there are 3 × $100 in B, which bring $4 + 3 × $6 = $22 together. $286 is 13 times as much, so A has $1,300."
+              }
+            ],
+            "right": "1,300. The extra $100 in B bring $6. For each $100 in A, there are 3 × $100 in B, which bring $4 + 3 × $6 = $22 together. $286 is 13 times as much, so A has $1,300."
+          }
+        ]
+      }
+    ]
+  }
+}

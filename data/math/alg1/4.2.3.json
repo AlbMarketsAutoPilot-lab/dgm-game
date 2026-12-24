@@ -1,0 +1,149 @@
+{
+  "id": "alg1-4.2.3",
+  "number": "4.2.3",
+  "name": "Find the number of solutions to a system of equations",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "What is left at the end?",
+      "text": "Solve a system, and look at what is left. If the letters are gone and the rest is true, such as 700 = 700, every point of the line is a solution. If the rest is false, such as 700 = 900, there is no solution. You can see this without solving, too. If one equation is a multiple of the other one on both sides, they are the same line. If only the left side is a multiple, the lines are parallel. In all other cases there is one solution."
+    },
+    {
+      "heading": "Example",
+      "text": "2x + 3y = 100 and 20x + 30y = 700: the left side is 10 times as large, the right side is not. **No solution**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "You put one equation of a system into the other one and get 9 = 9. How many solutions does the system have?",
+          "answer": "Infinitely many",
+          "wrong": [
+            {
+              "option": "Exactly one",
+              "text": "Every point of the line is a solution, not only one. This is always true, so every pair on the line is a solution."
+            },
+            {
+              "option": "Exactly two",
+              "text": "Two straight lines never meet at exactly two points. This is always true, so every pair on the line is a solution."
+            },
+            {
+              "option": "None",
+              "text": "Both equations belong to one line, so every point of it is a solution. This is always true, so every pair on the line is a solution."
+            }
+          ],
+          "right": "Infinitely many. This is always true, so every pair on the line is a solution."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many pairs solve both equations of this system?\nA: 2x − 4y = 2\nB: 6x − 3y = −3",
+          "answer": "Exactly one",
+          "wrong": [
+            {
+              "option": "None",
+              "text": "The slopes are different, so the lines meet somewhere. The slopes 1/2 and 2 are different, so the lines cross once."
+            },
+            {
+              "option": "Exactly two",
+              "text": "Two straight lines never meet at exactly two points. The slopes 1/2 and 2 are different, so the lines cross once."
+            },
+            {
+              "option": "Infinitely many",
+              "text": "The two lines are different, so they share only one point. The slopes 1/2 and 2 are different, so the lines cross once."
+            }
+          ],
+          "right": "Exactly one. The slopes 1/2 and 2 are different, so the lines cross once."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Order 1: 3 coffees and 5 teas for $19. Order 2: 12 coffees and 20 teas for $75. What follows for the two prices?",
+          "answer": "No prices fit both orders",
+          "wrong": [
+            {
+              "option": "Many pairs of prices fit",
+              "text": "Compare 4 times order 1 with order 2. Order 2 is 4 times order 1, so it should cost 4 × $19 = $76, not $75."
+            },
+            {
+              "option": "A coffee and a tea cost the same",
+              "text": "The orders do not say this. Order 2 is 4 times order 1, so it should cost 4 × $19 = $76, not $75."
+            },
+            {
+              "option": "Only one pair of prices fits",
+              "text": "Compare 4 times order 1 with order 2. Order 2 is 4 times order 1, so it should cost 4 × $19 = $76, not $75."
+            }
+          ],
+          "right": "No prices fit both orders. Order 2 is 4 times order 1, so it should cost 4 × $19 = $76, not $75."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Do not solve the systems. Which one has infinitely many solutions?",
+          "answer": "4x + 5y = 4 and −8x − 10y = −8",
+          "wrong": [
+            {
+              "option": "3x + y = −3 and 12x + 4y = −11",
+              "text": "The left side is 4 times the first one, the right side is not: no solution. The second equation is −2 times the first one: infinitely many solutions."
+            },
+            {
+              "option": "x + 5y = −7 and −x − 5y = 8",
+              "text": "The left side is −1 times the first one, the right side is not: no solution. The second equation is −2 times the first one: infinitely many solutions."
+            },
+            {
+              "option": "3x + 4y = −8 and 12x + 17y = −32",
+              "text": "The numbers in front of x and y are no multiples of each other: one solution. The second equation is −2 times the first one: infinitely many solutions."
+            }
+          ],
+          "right": "4x + 5y = 4 and −8x − 10y = −8. The second equation is −2 times the first one: infinitely many solutions."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "This system has exactly one solution for every k but one. Which k is it?\nA: y = kx − 6\nB: 3x + 3y = 2",
+          "answer": "−1",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "Watch the sign when you bring x to the right side. B solved for y has the slope −1. With this k, the lines never cross once: they are parallel or the same."
+            },
+            {
+              "option": "−3",
+              "text": "Solve B for y first: divide by 3. B solved for y has the slope −1. With this k, the lines never cross once: they are parallel or the same."
+            },
+            {
+              "option": "−2",
+              "text": "That is 1 too little. B solved for y has the slope −1. With this k, the lines never cross once: they are parallel or the same."
+            }
+          ],
+          "right": "−1. B solved for y has the slope −1. With this k, the lines never cross once: they are parallel or the same."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "For which a and c does this system have infinitely many solutions?\nA: 15x + 18y = −24\nB: ax − 12y = c",
+          "answer": "a = −10, c = 16",
+          "wrong": [
+            {
+              "option": "a = −10, c = −24",
+              "text": "The right side must be multiplied, too. This way the lines are parallel. From 18 to −12, the factor is −2/3. The same factor gives −10 and 16."
+            },
+            {
+              "option": "a = 16, c = −10",
+              "text": "Here a and c are switched. From 18 to −12, the factor is −2/3. The same factor gives −10 and 16."
+            },
+            {
+              "option": "a = 10, c = −16",
+              "text": "−12 is −2/3 times 18. Watch the sign. From 18 to −12, the factor is −2/3. The same factor gives −10 and 16."
+            }
+          ],
+          "right": "a = −10, c = 16. From 18 to −12, the factor is −2/3. The same factor gives −10 and 16."
+        }
+      ]
+    }
+  ]
+}

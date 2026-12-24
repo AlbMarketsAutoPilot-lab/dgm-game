@@ -1,0 +1,293 @@
+{
+  "id": "alg1-4.4.2",
+  "number": "4.4.2",
+  "name": "Write two-variable linear inequalities: word problems",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Limits in words",
+      "text": "“At most” and “no more than” mean ≤. “At least” means ≥. “Less than” and “more than” leave the limit itself out. Multiply each number of things by its price, weight or time, and add. If a part of the limit is already used, subtract it. All parts must have the same unit, for example minutes. For “at least 5 times as many x as y”, test with small numbers: x is the larger one, so x ≥ 5y."
+    },
+    {
+      "heading": "Example",
+      "text": "x tickets for $70 and y tickets for $90 bring at least $8,000: **70x + 90y ≥ 8,000**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A runner does x laps of 640 meters and y laps of 190 meters. The goal is more than 25,000 meters a week. Which inequality fits?",
+          "answer": "640x + 190y > 25,000",
+          "wrong": [
+            {
+              "option": "640x + 190y ≥ 25,000",
+              "text": "With “more than”, the limit itself does not count, so the sign is >. The total is 640x + 190y, and “more than” means >."
+            },
+            {
+              "option": "190x + 640y > 25,000",
+              "text": "Here x belongs to 640, and y to 190. The total is 640x + 190y, and “more than” means >."
+            },
+            {
+              "option": "x + y > 25,000",
+              "text": "Here x and y are numbers of things. Multiply them by 640 and 190. The total is 640x + 190y, and “more than” means >."
+            }
+          ],
+          "right": "640x + 190y > 25,000. The total is 640x + 190y, and “more than” means >."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A camp has x children and y guides. There must be at least one guide for every 11 children. Which inequality fits?",
+          "answer": "x ≤ 11y",
+          "wrong": [
+            {
+              "option": "y ≤ 11x",
+              "text": "The factor 11 stands with the wrong letter. Test it with 11 children and 1 of the guides. Each guide can look after 11 children, so 11 times y must be enough for x."
+            },
+            {
+              "option": "x ≥ 11y",
+              "text": "The sign is the wrong way around. Each guide can look after 11 children, so 11 times y must be enough for x."
+            },
+            {
+              "option": "y ≥ 11x",
+              "text": "The factor 11 stands with the wrong letter. Test it with 11 children and 1 of the guides. Each guide can look after 11 children, so 11 times y must be enough for x."
+            }
+          ],
+          "right": "x ≤ 11y. Each guide can look after 11 children, so 11 times y must be enough for x."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A van can carry at most 1,050 kilograms. The driver weighs 86 kilograms. It is loaded with x boxes of 14 kilograms and y boxes of 32 kilograms. Which inequality fits?",
+          "answer": "14x + 32y ≤ 964",
+          "wrong": [
+            {
+              "option": "14x + 32y ≤ 1,050",
+              "text": "The 86 are left out. 14x + 32y + 86 ≤ 1,050, and 1,050 − 86 = 964."
+            },
+            {
+              "option": "14x + 32y ≥ 964",
+              "text": "“At most” means ≤. 14x + 32y + 86 ≤ 1,050, and 1,050 − 86 = 964."
+            },
+            {
+              "option": "32x + 14y ≤ 964",
+              "text": "Here x belongs to 14, and y to 32. 14x + 32y + 86 ≤ 1,050, and 1,050 − 86 = 964."
+            }
+          ],
+          "right": "14x + 32y ≤ 964. 14x + 32y + 86 ≤ 1,050, and 1,050 − 86 = 964."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A theater group sells x tickets for $25 and y tickets for $6. It needs more than $1,979. Which pair is possible?",
+          "answer": "x = 70, y = 70",
+          "wrong": [
+            {
+              "option": "x = 50, y = 80",
+              "text": "25 × 50 + 6 × 80 = 1,730, and this is not more than 1,979. 25 × 70 + 6 × 70 = 2,170, and this is more than 1,979."
+            },
+            {
+              "option": "x = 50, y = 90",
+              "text": "25 × 50 + 6 × 90 = 1,790, and this is not more than 1,979. 25 × 70 + 6 × 70 = 2,170, and this is more than 1,979."
+            },
+            {
+              "option": "x = 60, y = 70",
+              "text": "25 × 60 + 6 × 70 = 1,920, and this is not more than 1,979. 25 × 70 + 6 × 70 = 2,170, and this is more than 1,979."
+            }
+          ],
+          "right": "x = 70, y = 70. 25 × 70 + 6 × 70 = 2,170, and this is more than 1,979."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A film takes 4 hours, and an episode takes 45 minutes. In 22 hours, you want to see x films and y episodes. All times in minutes: which inequality fits?",
+          "answer": "240x + 45y ≤ 1,320",
+          "wrong": [
+            {
+              "option": "4x + 45y ≤ 22",
+              "text": "The hours are not changed into minutes: 4 × 60 = 240. 4 hours are 240 minutes, and 22 hours are 22 × 60 = 1,320 minutes."
+            },
+            {
+              "option": "240x + 45y ≤ 22",
+              "text": "22 hours are 22 × 60 = 1,320 minutes. 4 hours are 240 minutes, and 22 hours are 22 × 60 = 1,320 minutes."
+            },
+            {
+              "option": "240x + 45y ≥ 1,320",
+              "text": "The time is a limit, so the sum may not be greater. 4 hours are 240 minutes, and 22 hours are 22 × 60 = 1,320 minutes."
+            }
+          ],
+          "right": "240x + 45y ≤ 1,320. 4 hours are 240 minutes, and 22 hours are 22 × 60 = 1,320 minutes."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A party has a budget of $97. A pizza costs $11, and a drink costs $3. You order 3 pizzas. What is the greatest number of drinks you can add?",
+          "answer": "21",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "The number of pizzas is fixed: 3. 11 × 3 + 3y ≤ 97, so 3y ≤ 64. 21 × $3 = $63 fits, but one more does not."
+            },
+            {
+              "option": "20",
+              "text": "One more is possible: 21 × $3 = $63. 11 × 3 + 3y ≤ 97, so 3y ≤ 64. 21 × $3 = $63 fits, but one more does not."
+            },
+            {
+              "option": "8",
+              "text": "Divide what is left by the price of the drinks, $3. 11 × 3 + 3y ≤ 97, so 3y ≤ 64. 21 × $3 = $63 fits, but one more does not."
+            }
+          ],
+          "right": "21. 11 × 3 + 3y ≤ 97, so 3y ≤ 64. 21 × $3 = $63 fits, but one more does not."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Limits in words",
+        "text": "“At most” and “no more than” mean ≤. “At least” means ≥. “Less than” and “more than” leave the limit itself out. Multiply each number of things by its price, weight or time, and add. If a part of the limit is already used, subtract it. All parts must have the same unit, for example minutes. For “at least 5 times as many x as y”, test with small numbers: x is the larger one, so x ≥ 5y."
+      },
+      {
+        "heading": "Example",
+        "text": "x tickets for $70 and y tickets for $90 bring at least $8,000: **70x + 90y ≥ 8,000**."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A drone carries x cameras of 8 ounces and y batteries of 4 ounces. The load must be at most 120 ounces. Which inequality fits?",
+            "answer": "8x + 4y ≤ 120",
+            "wrong": [
+              {
+                "option": "4x + 8y ≤ 120",
+                "text": "Here x belongs to 8, and y to 4. The total is 8x + 4y, and “at most” means ≤."
+              },
+              {
+                "option": "8x + 4y ≥ 120",
+                "text": "“At most” means ≤. The total is 8x + 4y, and “at most” means ≤."
+              },
+              {
+                "option": "x + y ≤ 120",
+                "text": "Here x and y are numbers of things. Multiply them by 8 and 4. The total is 8x + 4y, and “at most” means ≤."
+              }
+            ],
+            "right": "8x + 4y ≤ 120. The total is 8x + 4y, and “at most” means ≤."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A choir has x sopranos and y basses. It wants at most 7 times as many sopranos as basses. Which inequality fits?",
+            "answer": "x ≤ 7y",
+            "wrong": [
+              {
+                "option": "x + y ≤ 7",
+                "text": "7 is a factor, not a number of things in all. 7 times the number of basses is the greatest number of sopranos."
+              },
+              {
+                "option": "y ≥ 7x",
+                "text": "The factor 7 stands with the wrong letter. Test it with 7 sopranos and 1 of the basses. 7 times the number of basses is the greatest number of sopranos."
+              },
+              {
+                "option": "y ≤ 7x",
+                "text": "The factor 7 stands with the wrong letter. Test it with 7 sopranos and 1 of the basses. 7 times the number of basses is the greatest number of sopranos."
+              }
+            ],
+            "right": "x ≤ 7y. 7 times the number of basses is the greatest number of sopranos."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A van can carry at most 1,950 pounds. The driver weighs 168 pounds. It is loaded with x boxes of 44 pounds and y boxes of 93 pounds. Which inequality fits?",
+            "answer": "44x + 93y ≤ 1,782",
+            "wrong": [
+              {
+                "option": "44x + 93y ≥ 1,782",
+                "text": "“At most” means ≤. 44x + 93y + 168 ≤ 1,950, and 1,950 − 168 = 1,782."
+              },
+              {
+                "option": "93x + 44y ≤ 1,782",
+                "text": "Here x belongs to 44, and y to 93. 44x + 93y + 168 ≤ 1,950, and 1,950 − 168 = 1,782."
+              },
+              {
+                "option": "44x + 93y ≤ 2,118",
+                "text": "Subtract the 168: they use up a part of the limit. 44x + 93y + 168 ≤ 1,950, and 1,950 − 168 = 1,782."
+              }
+            ],
+            "right": "44x + 93y ≤ 1,782. 44x + 93y + 168 ≤ 1,950, and 1,950 − 168 = 1,782."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A theater group sells x tickets for $12 and y tickets for $7. It needs more than $1,109. Which pair is possible?",
+            "answer": "x = 40, y = 100",
+            "wrong": [
+              {
+                "option": "x = 30, y = 100",
+                "text": "12 × 30 + 7 × 100 = 1,060, and this is not more than 1,109. 12 × 40 + 7 × 100 = 1,180, and this is more than 1,109."
+              },
+              {
+                "option": "x = 40, y = 80",
+                "text": "12 × 40 + 7 × 80 = 1,040, and this is not more than 1,109. 12 × 40 + 7 × 100 = 1,180, and this is more than 1,109."
+              },
+              {
+                "option": "x = 30, y = 90",
+                "text": "12 × 30 + 7 × 90 = 990, and this is not more than 1,109. 12 × 40 + 7 × 100 = 1,180, and this is more than 1,109."
+              }
+            ],
+            "right": "x = 40, y = 100. 12 × 40 + 7 × 100 = 1,180, and this is more than 1,109."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A repair takes 3 hours, and a check takes 20 minutes. A mechanic has 17 hours for x repairs and y checks. All times in minutes: which inequality fits?",
+            "answer": "180x + 20y ≤ 1,020",
+            "wrong": [
+              {
+                "option": "180x + 20y ≤ 17",
+                "text": "17 hours are 17 × 60 = 1,020 minutes. 3 hours are 180 minutes, and 17 hours are 17 × 60 = 1,020 minutes."
+              },
+              {
+                "option": "180x + 20y ≥ 1,020",
+                "text": "The time is a limit, so the sum may not be greater. 3 hours are 180 minutes, and 17 hours are 17 × 60 = 1,020 minutes."
+              },
+              {
+                "option": "3x + 20y ≤ 17",
+                "text": "The hours are not changed into minutes: 3 × 60 = 180. 3 hours are 180 minutes, and 17 hours are 17 × 60 = 1,020 minutes."
+              }
+            ],
+            "right": "180x + 20y ≤ 1,020. 3 hours are 180 minutes, and 17 hours are 17 × 60 = 1,020 minutes."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A school has $663 for new gear. A headset costs $34, and a mouse costs $14. It buys 8 headsets. What is the greatest number of mice it can add?",
+            "answer": "27",
+            "wrong": [
+              {
+                "option": "391",
+                "text": "That is the money that is left. 34 × 8 + 14y ≤ 663, so 14y ≤ 391. 27 × $14 = $378 fits, but one more does not."
+              },
+              {
+                "option": "28",
+                "text": "28 would cost 28 × $14 = $392, but only $391 are left. 34 × 8 + 14y ≤ 663, so 14y ≤ 391. 27 × $14 = $378 fits, but one more does not."
+              },
+              {
+                "option": "47",
+                "text": "First pay for the 8 headsets: 8 × $34 = $272. 34 × 8 + 14y ≤ 663, so 14y ≤ 391. 27 × $14 = $378 fits, but one more does not."
+              }
+            ],
+            "right": "27. 34 × 8 + 14y ≤ 663, so 14y ≤ 391. 27 × $14 = $378 fits, but one more does not."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "id": "alg1-4.4.4",
+  "number": "4.4.4",
+  "name": "Does (x, y) satisfy the inequality?",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "True or false?",
+      "text": "To test a point, put its x and y into the inequality, and compare the two sides. If the statement is true, the point is a solution. If both sides are equal, the point is on the boundary line: then ≤ and ≥ are true, but < and > are false. A test point also shows which side to shade. It must not lie on the line itself. If a coordinate is missing, put in the other one and solve the inequality."
+    },
+    {
+      "heading": "Example",
+      "text": "Test (100, 20) in x − 3y > 40: the left side is 100 − 60, which is 40. 40 > 40 is **false**, so the point is no solution."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which pair (x, y) is a solution of 2x + 7y < 14?",
+          "answer": "(−7, −3)",
+          "wrong": [
+            {
+              "option": "(7, 1)",
+              "text": "2 × 7 + 7 × 1 = 21, and 21 < 14 is false. 2 × (−7) + 7 × (−3) = −35, and −35 < 14 is true."
+            },
+            {
+              "option": "(−2, 6)",
+              "text": "2 × (−2) + 7 × 6 = 38, and 38 < 14 is false. 2 × (−7) + 7 × (−3) = −35, and −35 < 14 is true."
+            },
+            {
+              "option": "(−4, 7)",
+              "text": "2 × (−4) + 7 × 7 = 41, and 41 < 14 is false. 2 × (−7) + 7 × (−3) = −35, and −35 < 14 is true."
+            }
+          ],
+          "right": "(−7, −3). 2 × (−7) + 7 × (−3) = −35, and −35 < 14 is true."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "(3, −5) is a solution of only one of these. Which one?",
+          "answer": "6x + 3y ≤ 5",
+          "wrong": [
+            {
+              "option": "4x − 3y ≤ 18",
+              "text": "4 × 3 − 3 × (−5) = 27, and 27 ≤ 18 is false. 6 × 3 + 3 × (−5) = 3, and 3 ≤ 5 is true."
+            },
+            {
+              "option": "y < −5x + 1",
+              "text": "−5 × 3 + 1 = −14, and −5 < −14 is false. 6 × 3 + 3 × (−5) = 3, and 3 ≤ 5 is true."
+            },
+            {
+              "option": "y < −4x − 4",
+              "text": "−4 × 3 − 4 = −16, and −5 < −16 is false. 6 × 3 + 3 × (−5) = 3, and 3 ≤ 5 is true."
+            }
+          ],
+          "right": "6x + 3y ≤ 5. 6 × 3 + 3 × (−5) = 3, and 3 ≤ 5 is true."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Test (4, −7) in 5x − 8y ≤ 76. What do you find?",
+          "answer": "76 ≤ 76, which is true",
+          "wrong": [
+            {
+              "option": "76 ≤ 76, which is false",
+              "text": "Both sides are equal, and ≤ allows this. 5 × 4 − 8 × (−7) = 76, and both sides are equal."
+            },
+            {
+              "option": "−36 ≤ 76, which is true",
+              "text": "Watch the signs when you multiply. 5 × 4 − 8 × (−7) = 76, and both sides are equal."
+            },
+            {
+              "option": "−67 ≤ 76, which is true",
+              "text": "Here x and y are switched. 5 × 4 − 8 × (−7) = 76, and both sides are equal."
+            }
+          ],
+          "right": "76 ≤ 76, which is true. 5 × 4 − 8 × (−7) = 76, and both sides are equal."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "You test (0, 0) to find the side to shade. For which inequality does this not work?",
+          "answer": "2x − 6y ≥ 0",
+          "wrong": [
+            {
+              "option": "4x − 3y < −1",
+              "text": "(0, 0) is not on this boundary line, so it shows the side: 0 < −1 is false. The boundary line goes through (0, 0). A test point must lie beside the line."
+            },
+            {
+              "option": "−8x + 6y ≥ 1",
+              "text": "(0, 0) is not on this boundary line, so it shows the side: 0 ≥ 1 is false. The boundary line goes through (0, 0). A test point must lie beside the line."
+            },
+            {
+              "option": "y < −3x − 7",
+              "text": "(0, 0) is not on this boundary line, so it shows the side: 0 < −7 is false. The boundary line goes through (0, 0). A test point must lie beside the line."
+            }
+          ],
+          "right": "2x − 6y ≥ 0. The boundary line goes through (0, 0). A test point must lie beside the line."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "(k, −3) is a solution of 8x + 2y > −85. Which is the smallest integer for k?",
+          "answer": "−9",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "The number is right, but its sign is wrong. With y = −3: 8k − 6 > −85, so 8k > −79. For k = −9, 8k is −72."
+            },
+            {
+              "option": "−8",
+              "text": "−9 works, too. With y = −3: 8k − 6 > −85, so 8k > −79. For k = −9, 8k is −72."
+            },
+            {
+              "option": "−7",
+              "text": "That is 2 too much. With y = −3: 8k − 6 > −85, so 8k > −79. For k = −9, 8k is −72."
+            }
+          ],
+          "right": "−9. With y = −3: 8k − 6 > −85, so 8k > −79. For k = −9, 8k is −72."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many pairs of positive whole numbers are solutions of 2x + 3y ≤ 12?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "19",
+              "text": "Here pairs with 0 are counted, too, but 0 is not positive. Go through x = 1, 2, 3, …: there are 3 + 2 + 2 + 1 = 8 values of y."
+            },
+            {
+              "option": "9",
+              "text": "That is 1 too much. Go through x = 1, 2, 3, …: there are 3 + 2 + 2 + 1 = 8 values of y."
+            },
+            {
+              "option": "10",
+              "text": "That is 2 too much. Go through x = 1, 2, 3, …: there are 3 + 2 + 2 + 1 = 8 values of y."
+            }
+          ],
+          "right": "8. Go through x = 1, 2, 3, …: there are 3 + 2 + 2 + 1 = 8 values of y."
+        }
+      ]
+    }
+  ]
+}

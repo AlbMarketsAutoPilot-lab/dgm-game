@@ -1,0 +1,149 @@
+{
+  "id": "alg1-4.1.4",
+  "number": "4.1.4",
+  "name": "Is (x, y) a solution to the system of equations?",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "It must fit everywhere",
+      "text": "A pair (x, y) solves a system only if it makes every equation true. Put x and y into each equation, with parentheses around negative numbers. One equation that fails is enough to say no. If a pair has a letter, such as (k, k + 2), put it in the same way, and solve for the letter. A pair that solves A and B also solves their sum. And if two different pairs solve both linear equations, both belong to the same line."
+    },
+    {
+      "heading": "Example",
+      "text": "x + y = 500 and x − y = 100: for (300, 200) both are true. For (400, 100), only the first one is. **(300, 200) is the solution**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Test the pair (−3.5, 1) in both equations. Which ones are true?\nA: 4x + 2y = −14\nB: 4x − y = −17",
+          "answer": "Neither is true",
+          "wrong": [
+            {
+              "option": "Only A is true",
+              "text": "A is false for this pair. In A, 4 × (−3.5) + 2 × 1 = −12, not −14. In B, 4 × (−3.5) − 1 = −15, not −17."
+            },
+            {
+              "option": "Both are true",
+              "text": "A is false for this pair. In A, 4 × (−3.5) + 2 × 1 = −12, not −14. In B, 4 × (−3.5) − 1 = −15, not −17."
+            },
+            {
+              "option": "Only B is true",
+              "text": "B is false for this pair. In A, 4 × (−3.5) + 2 × 1 = −12, not −14. In B, 4 × (−3.5) − 1 = −15, not −17."
+            }
+          ],
+          "right": "Neither is true. In A, 4 × (−3.5) + 2 × 1 = −12, not −14. In B, 4 × (−3.5) − 1 = −15, not −17."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which pair solves all three equations?\nA: 2x − 4y = −22\nB: 7x + 6y = −17\nC: 7x + 3y = −26",
+          "answer": "(−5, 3)",
+          "wrong": [
+            {
+              "option": "(5, 3)",
+              "text": "It does not fit A: 2 × 5 − 4 × 3 = −2, not −22. In A, 2 × (−5) − 4 × 3 = −22. In B, 7 × (−5) + 6 × 3 = −17. In C, 7 × (−5) + 3 × 3 = −26."
+            },
+            {
+              "option": "(−3, 4)",
+              "text": "It does not fit B: 7 × (−3) + 6 × 4 = 3, not −17. In A, 2 × (−5) − 4 × 3 = −22. In B, 7 × (−5) + 6 × 3 = −17. In C, 7 × (−5) + 3 × 3 = −26."
+            },
+            {
+              "option": "(−5, −3)",
+              "text": "It does not fit A: 2 × (−5) − 4 × (−3) = 2, not −22. In A, 2 × (−5) − 4 × 3 = −22. In B, 7 × (−5) + 6 × 3 = −17. In C, 7 × (−5) + 3 × 3 = −26."
+            }
+          ],
+          "right": "(−5, 3). In A, 2 × (−5) − 4 × 3 = −22. In B, 7 × (−5) + 6 × 3 = −17. In C, 7 × (−5) + 3 × 3 = −26."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The system of A: 3x + 7y = −67 and B has the solution (−6, −7). Which equation can B be?",
+          "answer": "5x + y = −37",
+          "wrong": [
+            {
+              "option": "5x + y = −41",
+              "text": "For (−6, −7), this is false: 5 × (−6) + (−7) = −37, not −41. Put the pair into B: 5 × (−6) + (−7) = −37."
+            },
+            {
+              "option": "5x − y = −37",
+              "text": "For (−6, −7), this is false: 5 × (−6) − (−7) = −23, not −37. Put the pair into B: 5 × (−6) + (−7) = −37."
+            },
+            {
+              "option": "5x + y = −36",
+              "text": "For (−6, −7), this is false: 5 × (−6) + (−7) = −37, not −36. Put the pair into B: 5 × (−6) + (−7) = −37."
+            }
+          ],
+          "right": "5x + y = −37. Put the pair into B: 5 × (−6) + (−7) = −37."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "For which k is (k, k − 5) the solution of this system?\nA: 2x + y = 4\nB: 4x − 3y = 18",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "−3",
+              "text": "The number is right, but its sign is wrong. In A: 2k + (k − 5) = 4. This gives 3k = 9, so k = 3. The pair (3, −2) also fits B: 4 × 3 − 3 × (−2) = 18."
+            },
+            {
+              "option": "4",
+              "text": "That is 1 too much. In A: 2k + (k − 5) = 4. This gives 3k = 9, so k = 3. The pair (3, −2) also fits B: 4 × 3 − 3 × (−2) = 18."
+            },
+            {
+              "option": "−2",
+              "text": "That is y. The question asks for k, which is x. In A: 2k + (k − 5) = 4. This gives 3k = 9, so k = 3. The pair (3, −2) also fits B: 4 × 3 − 3 × (−2) = 18."
+            }
+          ],
+          "right": "3. In A: 2k + (k − 5) = 4. This gives 3k = 9, so k = 3. The pair (3, −2) also fits B: 4 × 3 − 3 × (−2) = 18."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "(−1, 2) and (1, 6) both solve a system of two linear equations. How many solutions does the system have?",
+          "answer": "Infinitely many",
+          "wrong": [
+            {
+              "option": "None",
+              "text": "The pair (−1, 2) solves both equations. Both lines go through the same two points, so they are one line."
+            },
+            {
+              "option": "Exactly one",
+              "text": "Two different lines never share two points. Both lines go through the same two points, so they are one line."
+            },
+            {
+              "option": "Exactly two",
+              "text": "Two straight lines never have exactly two points in common. Both lines go through the same two points, so they are one line."
+            }
+          ],
+          "right": "Infinitely many. Both lines go through the same two points, so they are one line."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which equation must be true for the solution of this system?\nA: 5x − 4y = 31\nB: 5x + 3y = 38",
+          "answer": "10x − y = 69",
+          "wrong": [
+            {
+              "option": "10x − y = −7",
+              "text": "The right side is not worked out like the left side. Add A and B: this gives 10x − y = 69. It holds for every pair that solves both."
+            },
+            {
+              "option": "10x − y = 38",
+              "text": "Add A and B, also on the right side. Add A and B: this gives 10x − y = 69. It holds for every pair that solves both."
+            },
+            {
+              "option": "10x + y = 69",
+              "text": "The sign in front of y is wrong. Add A and B: this gives 10x − y = 69. It holds for every pair that solves both."
+            }
+          ],
+          "right": "10x − y = 69. Add A and B: this gives 10x − y = 69. It holds for every pair that solves both."
+        }
+      ]
+    }
+  ]
+}

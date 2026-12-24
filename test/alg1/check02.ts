@@ -27,6 +27,9 @@ const isN = (o: string) => /^−?[\d,]+(?:\.\d+)?(?:\/\d+)?$/.test(o);
 const low = (t: string) => [...t.matchAll(/(\d+)\/(\d+)/g)].every((m) => gcd(+m[1], +m[2]) === 1 && +m[2] > 1);
 const perp = (p: G, q: G) => eq(p[0] * q[0] + p[1] * q[1], 0), par = (p: G, q: G) => eq(p[0] * q[1], p[1] * q[0]);
 
+/** the common point of two lines, or how they lie to each other */
+const inter2 = (p: G, q: G): P | "none" | "all" => { const d = p[0] * q[1] - p[1] * q[0]; return abs(d) < 1e-9 ? (same(p, q) ? "all" : "none") : [(p[2] * q[1] - p[1] * q[2]) / d, (p[0] * q[2] - p[2] * q[0]) / d]; };
+
 export function checkT2(q0: Question, id: string): boolean | null {
   const q: Question = { ...q0, question: clean(q0.question), answer: clean(q0.answer), right: clean(q0.right), wrong: q0.wrong.map((w) => ({ option: clean(w.option), text: clean(w.text) })) };
   const s = q.question, pic = q.pic as CountPic | undefined, bad = q.wrong.map((w) => w.option), L = id.replace("/us", "").split("-")[1], rest = q.right.slice(q.answer.length), n = nums(s), E = eqs(s), pts = pairs(s);
@@ -158,3 +161,5 @@ export function checkT2(q0: Question, id: string): boolean | null {
   }
   return null;
 }
+// for later Topics: an equation in any form as a line ax + by = c
+export { type G, inter2, on, read, same, slope, thru, yi };

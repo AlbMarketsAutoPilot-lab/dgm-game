@@ -1,0 +1,410 @@
+{
+  "id": "alg1-4.1.1",
+  "number": "4.1.1",
+  "name": "Solve a system of equations by graphing",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Where two graphs meet",
+      "text": "The solution of a system is the point that lies on both lines. If an equation has the form ax + by = c, solve it for y first, or find where the line crosses the axes. The crossing point can also lie between the lines of the grid: then test it in both equations. An equation such as 2x + 1 = x + 4 can be solved with a graph, too. Draw each side as a line. Where the lines cross, f(x) and g(x) are equal, and x is the solution."
+    },
+    {
+      "heading": "Example",
+      "text": "x + y = 300 and y = 2x: the lines cross at (100, 200), because 100 and 200 together are 300. **x = 100, y = 200**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Read the solution (x, y). What is the value of 2x + 4y?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "−10",
+              "text": "The number is right, but its sign is wrong. The lines cross at (1, 2): 2 × 1 + 4 × 2 = 10."
+            },
+            {
+              "option": "2",
+              "text": "That uses the point where A crosses the y-axis. The lines cross at (1, 2): 2 × 1 + 4 × 2 = 10."
+            },
+            {
+              "option": "−6",
+              "text": "Watch the sign: + 4 × 2. The lines cross at (1, 2): 2 × 1 + 4 × 2 = 10."
+            }
+          ],
+          "right": "10. The lines cross at (1, 2): 2 × 1 + 4 × 2 = 10.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "lns": [
+              {
+                "p": [
+                  [
+                    -3,
+                    -2
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ],
+                "n": "A"
+              },
+              {
+                "p": [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    -2
+                  ]
+                ],
+                "n": "B"
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "You solve −6x − 1 = 2x − 17 by graphing. Which two lines do you draw?",
+          "answer": "y = −6x − 1 and y = 2x − 17",
+          "wrong": [
+            {
+              "option": "y = −6x − 17 and y = 2x − 1",
+              "text": "Each side of the equation is one line. Do not mix their parts. Each side of the equation is one line. They cross at x = 2, and this is the solution."
+            },
+            {
+              "option": "y = 6x − 1 and y = 2x − 17",
+              "text": "Keep the sign in front of 6x. Each side of the equation is one line. They cross at x = 2, and this is the solution."
+            },
+            {
+              "option": "y = −6x + 1 and y = 2x − 17",
+              "text": "Keep the sign of −1. Each side of the equation is one line. They cross at x = 2, and this is the solution."
+            }
+          ],
+          "right": "y = −6x − 1 and y = 2x − 17. Each side of the equation is one line. They cross at x = 2, and this is the solution."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which graph shows A: x − 2y = −6 and B: x + 2y = 2?",
+          "answer": "A through (0, 3) and (2, 4), B through (0, 1) and (2, 0)",
+          "wrong": [
+            {
+              "option": "A through (0, 3) and (2, 4), B through (0, 1) and (2, 2)",
+              "text": "Solved for y, B is y = −1/2 x + 1. A is y = 1/2 x + 3, and B is y = −1/2 x + 1. They cross at (−2, 2)."
+            },
+            {
+              "option": "A through (0, 3) and (2, 4), B through (0, −1) and (2, −2)",
+              "text": "B crosses the y-axis at 1. A is y = 1/2 x + 3, and B is y = −1/2 x + 1. They cross at (−2, 2)."
+            },
+            {
+              "option": "A through (−1, 1) and (0, 3), B through (0, 1) and (2, 0)",
+              "text": "Solved for y, A is y = 1/2 x + 3. The slope is turned over here. A is y = 1/2 x + 3, and B is y = −1/2 x + 1. They cross at (−2, 2)."
+            }
+          ],
+          "right": "A through (0, 3) and (2, 4), B through (0, 1) and (2, 0). A is y = 1/2 x + 3, and B is y = −1/2 x + 1. They cross at (−2, 2).",
+          "optionPics": {
+            "A through (0, 3) and (2, 4), B through (0, 1) and (2, 0)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      3
+                    ],
+                    [
+                      2,
+                      4
+                    ]
+                  ],
+                  "n": "A"
+                },
+                {
+                  "p": [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      2,
+                      0
+                    ]
+                  ],
+                  "n": "B"
+                }
+              ]
+            },
+            "A through (0, 3) and (2, 4), B through (0, 1) and (2, 2)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      3
+                    ],
+                    [
+                      2,
+                      4
+                    ]
+                  ],
+                  "n": "A"
+                },
+                {
+                  "p": [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      2,
+                      2
+                    ]
+                  ],
+                  "n": "B"
+                }
+              ]
+            },
+            "A through (0, 3) and (2, 4), B through (0, −1) and (2, −2)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      3
+                    ],
+                    [
+                      2,
+                      4
+                    ]
+                  ],
+                  "n": "A"
+                },
+                {
+                  "p": [
+                    [
+                      0,
+                      -1
+                    ],
+                    [
+                      2,
+                      -2
+                    ]
+                  ],
+                  "n": "B"
+                }
+              ]
+            },
+            "A through (−1, 1) and (0, 3), B through (0, 1) and (2, 0)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      -1,
+                      1
+                    ],
+                    [
+                      0,
+                      3
+                    ]
+                  ],
+                  "n": "A"
+                },
+                {
+                  "p": [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      2,
+                      0
+                    ]
+                  ],
+                  "n": "B"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A is y = f(x), B is y = g(x). For which x is f(x) = g(x) − 4?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "−4",
+              "text": "The number is right, but its sign is wrong. For x = 4, A is at the height −1 and B at 3."
+            },
+            {
+              "option": "2",
+              "text": "There the lines cross, so f(x) and g(x) are equal. For x = 4, A is at the height −1 and B at 3."
+            },
+            {
+              "option": "5",
+              "text": "That is 1 too much. For x = 4, A is at the height −1 and B at 3."
+            }
+          ],
+          "right": "4. For x = 4, A is at the height −1 and B at 3.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "lns": [
+              {
+                "p": [
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    3,
+                    0
+                  ]
+                ],
+                "n": "A"
+              },
+              {
+                "p": [
+                  [
+                    -1,
+                    -2
+                  ],
+                  [
+                    3,
+                    2
+                  ]
+                ],
+                "n": "B"
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The line B: 4x + 4y = −8 is missing. Where does it cross A?",
+          "answer": "(0.5, −2.5)",
+          "wrong": [
+            {
+              "option": "(2.5, −4.5)",
+              "text": "It fits B, but not A: −3 × 2.5 − 1 = −8.5, but y is −4.5. A is y = −3x − 1. With this y in B, x = 0.5, and then y = −2.5. Test B: 4 × 0.5 + 4 × (−2.5) = −8."
+            },
+            {
+              "option": "(−2.5, 0.5)",
+              "text": "The two numbers are switched: x comes first. A is y = −3x − 1. With this y in B, x = 0.5, and then y = −2.5. Test B: 4 × 0.5 + 4 × (−2.5) = −8."
+            },
+            {
+              "option": "(0.5, 2.5)",
+              "text": "It does not even fit A: −3 × 0.5 − 1 = −2.5, but y is 2.5. A is y = −3x − 1. With this y in B, x = 0.5, and then y = −2.5. Test B: 4 × 0.5 + 4 × (−2.5) = −8."
+            }
+          ],
+          "right": "(0.5, −2.5). A is y = −3x − 1. With this y in B, x = 0.5, and then y = −2.5. Test B: 4 × 0.5 + 4 × (−2.5) = −8.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "lns": [
+              {
+                "p": [
+                  [
+                    -1,
+                    2
+                  ],
+                  [
+                    0,
+                    -1
+                  ]
+                ],
+                "n": "A"
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is the area between the lines A and B and the x-axis?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "The base goes from −1 to 3: it is 4 long. The base goes from −1 to 3, and the lines cross at the height −2: 4 × 2 ÷ 2 = 4."
+            },
+            {
+              "option": "6",
+              "text": "The height is y of the crossing point, not x. The base goes from −1 to 3, and the lines cross at the height −2: 4 × 2 ÷ 2 = 4."
+            },
+            {
+              "option": "8",
+              "text": "Take half of base times height. The base goes from −1 to 3, and the lines cross at the height −2: 4 × 2 ÷ 2 = 4."
+            }
+          ],
+          "right": "4. The base goes from −1 to 3, and the lines cross at the height −2: 4 × 2 ÷ 2 = 4.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "lns": [
+              {
+                "p": [
+                  [
+                    -1,
+                    0
+                  ],
+                  [
+                    -3,
+                    -2
+                  ]
+                ],
+                "n": "A"
+              },
+              {
+                "p": [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    -3,
+                    -2
+                  ]
+                ],
+                "n": "B"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

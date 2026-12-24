@@ -1,0 +1,293 @@
+{
+  "id": "alg1-4.3.3",
+  "number": "4.3.3",
+  "name": "Solve a system of equations using elimination: word problems",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Compare two orders",
+      "text": "Write each fact as an equation with the same order of letters. If one thing appears equally often in both facts, subtract: the rest of the difference comes from the other thing. If not, multiply a fact first, like buying the same order twice. Then find the second price with one of the facts. If something takes points away, use a minus sign. Read what is asked: a price, a sum, or a time for both together."
+    },
+    {
+      "heading": "Example",
+      "text": "2 desks and 5 chairs cost $1,600, and 2 desks and 3 chairs cost $1,200. So 2 chairs cost $400, and **one chair costs $200**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Robot A works for 8 hours and robot B for 7 hours: they pack 894 boxes. In 2 hours of A and 7 hours of B, they pack 654. How many boxes does robot B pack in an hour?",
+          "answer": "82",
+          "wrong": [
+            {
+              "option": "240",
+              "text": "That is the number for 6 hours of A. Subtract: 6 hours of A bring 894 − 654 = 240, so one hour brings 40. For B it is then 82."
+            },
+            {
+              "option": "92",
+              "text": "Test it with both facts: it is 10 too many. Subtract: 6 hours of A bring 894 − 654 = 240, so one hour brings 40. For B it is then 82."
+            },
+            {
+              "option": "102",
+              "text": "That is 20 too much. Subtract: 6 hours of A bring 894 − 654 = 240, so one hour brings 40. For B it is then 82."
+            }
+          ],
+          "right": "82. Subtract: 6 hours of A bring 894 − 654 = 240, so one hour brings 40. For B it is then 82."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Order A: 2 adult tickets and 2 child tickets for $42. Order B: 6 adult tickets and 4 child tickets for $114. You take 3 times order A and subtract order B. What do you learn?",
+          "answer": "2 child tickets cost $12",
+          "wrong": [
+            {
+              "option": "2 adult tickets cost $12",
+              "text": "The adult tickets are equal in both, so they disappear. 3 times order A is 6 adult tickets and 6 child tickets for $126. Minus order B: $126 − $114 = $12."
+            },
+            {
+              "option": "2 child tickets cost $240",
+              "text": "Subtract the prices, too. 3 times order A is 6 adult tickets and 6 child tickets for $126. Minus order B: $126 − $114 = $12."
+            },
+            {
+              "option": "2 child tickets cost $72",
+              "text": "Take 3 times the price of order A first. 3 times order A is 6 adult tickets and 6 child tickets for $126. Minus order B: $126 − $114 = $12."
+            }
+          ],
+          "right": "2 child tickets cost $12. 3 times order A is 6 adult tickets and 6 child tickets for $126. Minus order B: $126 − $114 = $12."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "1 banana and 3 yogurts have 550 calories together. 3 bananas and 6 yogurts have 1,215. How many calories are in one banana?",
+          "answer": "115",
+          "wrong": [
+            {
+              "option": "435",
+              "text": "That is the number for 3 yogurts. 3 times the first fact is 3 bananas and 9 yogurts with 1,650 calories. Compare it with the second one: 3 yogurts have 435, so one has 145. Then one banana has 115."
+            },
+            {
+              "option": "145",
+              "text": "That is the number for one yogurt. 3 times the first fact is 3 bananas and 9 yogurts with 1,650 calories. Compare it with the second one: 3 yogurts have 435, so one has 145. Then one banana has 115."
+            },
+            {
+              "option": "125",
+              "text": "Test it with both facts: it is 10 too many. 3 times the first fact is 3 bananas and 9 yogurts with 1,650 calories. Compare it with the second one: 3 yogurts have 435, so one has 145. Then one banana has 115."
+            }
+          ],
+          "right": "115. 3 times the first fact is 3 bananas and 9 yogurts with 1,650 calories. Compare it with the second one: 3 yogurts have 435, so one has 145. Then one banana has 115."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A quiz has 34 questions, and you answer all of them. A right answer gives 5 points, and a wrong one takes away 1. You get 62 points in all. How many right answers do you have?",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "The minus points are subtracted: use 5x − y = 62. x + y = 34 and 5x − y = 62. Add both: 6x = 96, so x = 16."
+            },
+            {
+              "option": "15",
+              "text": "That is 1 too little. x + y = 34 and 5x − y = 62. Add both: 6x = 96, so x = 16."
+            },
+            {
+              "option": "18",
+              "text": "That is the number of the others, which take points away. x + y = 34 and 5x − y = 62. Add both: 6x = 96, so x = 16."
+            }
+          ],
+          "right": "16. x + y = 34 and 5x − y = 62. Add both: 6x = 96, so x = 16."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "5 steel beams and 4 wooden beams weigh 495 kilograms. 3 steel beams and 6 wooden beams weigh 459 kilograms. What is the weight of 3 steel beams and 5 wooden beams, in kilograms?",
+          "answer": "414",
+          "wrong": [
+            {
+              "option": "450",
+              "text": "The two numbers are switched. Solve 5x + 4y = 495 and 3x + 6y = 459. One steel beam weighs 63 kilograms, and one wooden beam weighs 45 kilograms: 3 × 63 + 5 × 45 = 414."
+            },
+            {
+              "option": "424",
+              "text": "The steel beams and the wooden beams do not weigh the same. Solve 5x + 4y = 495 and 3x + 6y = 459. One steel beam weighs 63 kilograms, and one wooden beam weighs 45 kilograms: 3 × 63 + 5 × 45 = 414."
+            },
+            {
+              "option": "434",
+              "text": "That is 20 too much. Solve 5x + 4y = 495 and 3x + 6y = 459. One steel beam weighs 63 kilograms, and one wooden beam weighs 45 kilograms: 3 × 63 + 5 × 45 = 414."
+            }
+          ],
+          "right": "414. Solve 5x + 4y = 495 and 3x + 6y = 459. One steel beam weighs 63 kilograms, and one wooden beam weighs 45 kilograms: 3 × 63 + 5 × 45 = 414."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Pump A runs for 4 hours and pump B for 6 hours: they move 1,720 liters. With 5 hours of A and 2 hours of B, it is 940 liters. Both pumps run at the same time. How many hours do they need for 3,520 liters?",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "That is the time for pump B alone. Solve 4x + 6y = 1,720 and 5x + 2y = 940. In an hour, pump A moves 100 liters, and pump B 220 liters. Together: 3,520 ÷ 320 = 11."
+            },
+            {
+              "option": "22",
+              "text": "Both pumps run at the same time, so add their rates. Solve 4x + 6y = 1,720 and 5x + 2y = 940. In an hour, pump A moves 100 liters, and pump B 220 liters. Together: 3,520 ÷ 320 = 11."
+            },
+            {
+              "option": "13",
+              "text": "In 13 hours, they move 4,160 liters. Solve 4x + 6y = 1,720 and 5x + 2y = 940. In an hour, pump A moves 100 liters, and pump B 220 liters. Together: 3,520 ÷ 320 = 11."
+            }
+          ],
+          "right": "11. Solve 4x + 6y = 1,720 and 5x + 2y = 940. In an hour, pump A moves 100 liters, and pump B 220 liters. Together: 3,520 ÷ 320 = 11."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Compare two orders",
+        "text": "Write each fact as an equation with the same order of letters. If one thing appears equally often in both facts, subtract: the rest of the difference comes from the other thing. If not, multiply a fact first, like buying the same order twice. Then find the second price with one of the facts. If something takes points away, use a minus sign. Read what is asked: a price, a sum, or a time for both together."
+      },
+      {
+        "heading": "Example",
+        "text": "2 desks and 5 chairs cost $1,600, and 2 desks and 3 chairs cost $1,200. So 2 chairs cost $400, and **one chair costs $200**."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Robot A works for 2 hours and robot B for 7 hours: they pack 749 boxes. In 2 hours of A and 3 hours of B, they pack 433. How many boxes does robot A pack in an hour?",
+            "answer": "98",
+            "wrong": [
+              {
+                "option": "79",
+                "text": "That is the number for B. Subtract: 4 hours of B bring 749 − 433 = 316, so one hour brings 79. For A it is then 98."
+              },
+              {
+                "option": "88",
+                "text": "Test it with both facts: it is 10 too few. Subtract: 4 hours of B bring 749 − 433 = 316, so one hour brings 79. For A it is then 98."
+              },
+              {
+                "option": "78",
+                "text": "That is 20 too little. Subtract: 4 hours of B bring 749 − 433 = 316, so one hour brings 79. For A it is then 98."
+              }
+            ],
+            "right": "98. Subtract: 4 hours of B bring 749 − 433 = 316, so one hour brings 79. For A it is then 98."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Order A: 3 large plants and 5 small plants for $102. Order B: 6 large plants and 3 small plants for $183. You take 2 times order A and subtract order B. What do you learn?",
+            "answer": "7 small plants cost $21",
+            "wrong": [
+              {
+                "option": "7 large plants cost $21",
+                "text": "The large plants are equal in both, so they disappear. 2 times order A is 6 large plants and 10 small plants for $204. Minus order B: $204 − $183 = $21."
+              },
+              {
+                "option": "7 small plants cost $387",
+                "text": "Subtract the prices, too. 2 times order A is 6 large plants and 10 small plants for $204. Minus order B: $204 − $183 = $21."
+              },
+              {
+                "option": "7 small plants cost $81",
+                "text": "Take 2 times the price of order A first. 2 times order A is 6 large plants and 10 small plants for $204. Minus order B: $204 − $183 = $21."
+              }
+            ],
+            "right": "7 small plants cost $21. 2 times order A is 6 large plants and 10 small plants for $204. Minus order B: $204 − $183 = $21."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "1 pancake and 3 sausages have 850 calories together. 3 pancakes and 1 sausage have 630. How many calories are in one pancake?",
+            "answer": "130",
+            "wrong": [
+              {
+                "option": "120",
+                "text": "Test it with both facts: it is 10 too few. 3 times the first fact is 3 pancakes and 9 sausages with 2,550 calories. Compare it with the second one: 8 sausages have 1,920, so one has 240. Then one pancake has 130."
+              },
+              {
+                "option": "1,920",
+                "text": "That is the number for 8 sausages. 3 times the first fact is 3 pancakes and 9 sausages with 2,550 calories. Compare it with the second one: 8 sausages have 1,920, so one has 240. Then one pancake has 130."
+              },
+              {
+                "option": "185",
+                "text": "That is the mean of all pieces together. 3 times the first fact is 3 pancakes and 9 sausages with 2,550 calories. Compare it with the second one: 8 sausages have 1,920, so one has 240. Then one pancake has 130."
+              }
+            ],
+            "right": "130. 3 times the first fact is 3 pancakes and 9 sausages with 2,550 calories. Compare it with the second one: 8 sausages have 1,920, so one has 240. Then one pancake has 130."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A game has 47 rounds. Each win gives 7 points, and each loss takes away 4. You get 164 points in all. How many rounds do you win?",
+            "answer": "32",
+            "wrong": [
+              {
+                "option": "15",
+                "text": "That is the number of the others, which take points away. x + y = 47 and 7x − 4y = 164. Add 4 times the first one: 11x = 352, so x = 32."
+              },
+              {
+                "option": "33",
+                "text": "That is 1 too much. x + y = 47 and 7x − 4y = 164. Add 4 times the first one: 11x = 352, so x = 32."
+              },
+              {
+                "option": "34",
+                "text": "That is 2 too much. x + y = 47 and 7x − 4y = 164. Add 4 times the first one: 11x = 352, so x = 32."
+              }
+            ],
+            "right": "32. x + y = 47 and 7x − 4y = 164. Add 4 times the first one: 11x = 352, so x = 32."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "5 steel beams and 3 wooden beams weigh 1,087 pounds. 3 steel beams and 7 wooden beams weigh 985 pounds. How many pounds do 2 steel beams and 2 wooden beams weigh?",
+            "answer": "486",
+            "wrong": [
+              {
+                "option": "102",
+                "text": "That is only the difference of the two weights. Solve 5x + 3y = 1,087 and 3x + 7y = 985. One steel beam weighs 179 pounds, and one wooden beam weighs 64 pounds: 2 × 179 + 2 × 64 = 486."
+              },
+              {
+                "option": "358",
+                "text": "The wooden beams are left out. Solve 5x + 3y = 1,087 and 3x + 7y = 985. One steel beam weighs 179 pounds, and one wooden beam weighs 64 pounds: 2 × 179 + 2 × 64 = 486."
+              },
+              {
+                "option": "243",
+                "text": "That is the weight of 1 steel beam and 1 wooden beam. Solve 5x + 3y = 1,087 and 3x + 7y = 985. One steel beam weighs 179 pounds, and one wooden beam weighs 64 pounds: 2 × 179 + 2 × 64 = 486."
+              }
+            ],
+            "right": "486. Solve 5x + 3y = 1,087 and 3x + 7y = 985. One steel beam weighs 179 pounds, and one wooden beam weighs 64 pounds: 2 × 179 + 2 × 64 = 486."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Pump A runs for 4 hours and pump B for 5 hours: they move 415 gallons. With 2 hours of A and 3 hours of B, it is 225 gallons. How many hours do both pumps together need for 855 gallons?",
+            "answer": "9",
+            "wrong": [
+              {
+                "option": "8",
+                "text": "In 8 hours, they move only 760 gallons. Solve 4x + 5y = 415 and 2x + 3y = 225. In an hour, pump A moves 60 gallons, and pump B 35 gallons. Together: 855 ÷ 95 = 9."
+              },
+              {
+                "option": "7",
+                "text": "That is 2 too little. Solve 4x + 5y = 415 and 2x + 3y = 225. In an hour, pump A moves 60 gallons, and pump B 35 gallons. Together: 855 ÷ 95 = 9."
+              },
+              {
+                "option": "6",
+                "text": "That is 3 too little. Solve 4x + 5y = 415 and 2x + 3y = 225. In an hour, pump A moves 60 gallons, and pump B 35 gallons. Together: 855 ÷ 95 = 9."
+              }
+            ],
+            "right": "9. Solve 4x + 5y = 415 and 2x + 3y = 225. In an hour, pump A moves 60 gallons, and pump B 35 gallons. Together: 855 ÷ 95 = 9."
+          }
+        ]
+      }
+    ]
+  }
+}

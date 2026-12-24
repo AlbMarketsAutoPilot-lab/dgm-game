@@ -194,7 +194,7 @@ const twoL = (r: Rnd, c: Cx) => re(() => {
   const sx = pick(r, c.sx), sy = pick(r, c.sy()), D2: XY[] = [[1, 1], [2, 1], [1, 2], [3, 1], [3, 2], [2, 3], [1, 0]], mk = () => { const [dx, d] = pick(r, D2), dy = c.fall && half(r) ? -d : d, b = int(r, 0, 6), p = lat(dx, dy, sx, sy, b).filter((q) => q[1] >= 0); return { dx, dy, b, p }; }, a = mk(), b = mk(), rd = (v: number) => (isInt(v) ? Math.round(v) : v), cx = rd((b.b - a.b) / (a.dy / a.dx - b.dy / b.dx)), cy = rd(a.b + (cx * a.dy) / a.dx);
   if ((!a.dy && !b.dy) || !isInt(cx) || !isInt(cy) || cx < 2 || cx > 4 || cy < 1 || cy > 5 || a.p.length < 3 || b.p.length < 3 || (c.fall && Math.sign(a.dy) === Math.sign(b.dy))) return undefined;
   const e = [a, b].map((v) => v.p[v.p.length - 1]); if (e.some((q) => q[0] <= cx * sx) || (abs(e[0][0] - e[1][0]) < 1.5 * sx && abs(e[0][1] - e[1][1]) < 1.2 * sy) || cx * sx === cy * sy) return undefined;
-  return { sx, sy, x: cx * sx, y: cy * sy, a0: a.b * sy, b0: b.b * sy, ka: (a.dy * sy) / (a.dx * sx), kb: (b.dy * sy) / (b.dx * sx), pic: pg([{ p: a.p, n: "A" }, { p: b.p, n: "B" }], sx, sy, { xl: c.xl, yl: c.yl() }) };
+  return { pa: a.p, sx, sy, x: cx * sx, y: cy * sy, a0: a.b * sy, b0: b.b * sy, ka: (a.dy * sy) / (a.dx * sx), kb: (b.dy * sy) / (b.dx * sx), pic: pg([{ p: a.p, n: "A" }, { p: b.p, n: "B" }], sx, sy, { xl: c.xl, yl: c.yl() }) };
 });
 type St = { t: (a: number, p: number, b: number, q: number) => string; v: () => [string, string]; a: XY; p: XY };
 const STG: St[] = [
@@ -499,3 +499,5 @@ export const CHAPTERS: GkChapter[] = [
 ];
 
 export { apart, type L2, lin4, pt, two, Z, Zp };
+// for Algebra 1 Topic 4: equations with their test, systems, their steps, two lines in a picture, stories with two lines
+export { AB, ang, at, both, cntQ, cross, type Cx, duo, duoO, e1, eL, type El, elW, fail, mk2, only, pQ, pr, putE, sameE, slo, sm, so, std, twoL, wK };

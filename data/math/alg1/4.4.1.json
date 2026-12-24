@@ -1,0 +1,454 @@
+{
+  "id": "alg1-4.4.1",
+  "number": "4.4.1",
+  "name": "Graph a two-variable linear inequality",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Half of the plane",
+      "text": "The solutions of an inequality with x and y are all points on one side of a line. First draw the boundary line, as if the sign were =. For < and >, the line is dashed, because its points do not count. For ≤ and ≥, it is solid. Then solve for y: y > … is above the line, and y < … is below it. Or test a point beside the line, such as (0, 0): if it fits, shade its side."
+    },
+    {
+      "heading": "Example",
+      "text": "y ≥ 20x − 100: for (0, 0) this is 0 ≥ −100, which is true. So the line is **solid**, and the side of (0, 0) is shaded."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which graph shows y < 1/2 x + 2?",
+          "answer": "Dashed line through (−2, 1) and (0, 2), shaded below",
+          "wrong": [
+            {
+              "option": "Solid line through (−2, 1) and (0, 2), shaded above",
+              "text": "Both the side and the kind of line are wrong. With < and >, the boundary line is not part of the solutions, so it is dashed. The boundary line starts at 2 with the slope 1/2. y < means below the line, and the line is dashed."
+            },
+            {
+              "option": "Dashed line through (−2, 1) and (0, 2), shaded above",
+              "text": "The wrong side is shaded. Test (0, 0): 1/2 × 0 + 2 = 2, and 0 < 2 is true, so its side is shaded. The boundary line starts at 2 with the slope 1/2. y < means below the line, and the line is dashed."
+            },
+            {
+              "option": "Solid line through (−2, 1) and (0, 2), shaded below",
+              "text": "With < and >, the boundary line is not part of the solutions, so it is dashed. The boundary line starts at 2 with the slope 1/2. y < means below the line, and the line is dashed."
+            }
+          ],
+          "right": "Dashed line through (−2, 1) and (0, 2), shaded below. The boundary line starts at 2 with the slope 1/2. y < means below the line, and the line is dashed.",
+          "optionPics": {
+            "Dashed line through (−2, 1) and (0, 2), shaded below": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "hp": [
+                {
+                  "p": [
+                    [
+                      -2,
+                      1
+                    ],
+                    [
+                      0,
+                      2
+                    ]
+                  ],
+                  "s": -1,
+                  "d": 1
+                }
+              ]
+            },
+            "Solid line through (−2, 1) and (0, 2), shaded above": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "hp": [
+                {
+                  "p": [
+                    [
+                      -2,
+                      1
+                    ],
+                    [
+                      0,
+                      2
+                    ]
+                  ],
+                  "s": 1
+                }
+              ]
+            },
+            "Dashed line through (−2, 1) and (0, 2), shaded above": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "hp": [
+                {
+                  "p": [
+                    [
+                      -2,
+                      1
+                    ],
+                    [
+                      0,
+                      2
+                    ]
+                  ],
+                  "s": 1,
+                  "d": 1
+                }
+              ]
+            },
+            "Solid line through (−2, 1) and (0, 2), shaded below": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "hp": [
+                {
+                  "p": [
+                    [
+                      -2,
+                      1
+                    ],
+                    [
+                      0,
+                      2
+                    ]
+                  ],
+                  "s": -1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which graph shows −6y − 1 < −7?",
+          "answer": "Dashed line through (−1, 1) and (0, 1), shaded above",
+          "wrong": [
+            {
+              "option": "Solid line through (−1, 1) and (0, 1), shaded above",
+              "text": "With < and >, the boundary line is not part of the solutions, so it is dashed. Solve it: y > 1. The boundary line is horizontal and dashed."
+            },
+            {
+              "option": "Dashed line through (−1, 1) and (0, 1), shaded below",
+              "text": "Dividing by −6 turns the sign around. Solve it: y > 1. The boundary line is horizontal and dashed."
+            },
+            {
+              "option": "Dashed line through (1, −1) and (1, 0), shaded on the right",
+              "text": "Here y > 1 has a horizontal boundary line. Solve it: y > 1. The boundary line is horizontal and dashed."
+            }
+          ],
+          "right": "Dashed line through (−1, 1) and (0, 1), shaded above. Solve it: y > 1. The boundary line is horizontal and dashed.",
+          "optionPics": {
+            "Dashed line through (−1, 1) and (0, 1), shaded above": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "hp": [
+                {
+                  "p": [
+                    [
+                      -1,
+                      1
+                    ],
+                    [
+                      0,
+                      1
+                    ]
+                  ],
+                  "s": 1,
+                  "d": 1
+                }
+              ]
+            },
+            "Solid line through (−1, 1) and (0, 1), shaded above": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "hp": [
+                {
+                  "p": [
+                    [
+                      -1,
+                      1
+                    ],
+                    [
+                      0,
+                      1
+                    ]
+                  ],
+                  "s": 1
+                }
+              ]
+            },
+            "Dashed line through (−1, 1) and (0, 1), shaded below": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "hp": [
+                {
+                  "p": [
+                    [
+                      -1,
+                      1
+                    ],
+                    [
+                      0,
+                      1
+                    ]
+                  ],
+                  "s": -1,
+                  "d": 1
+                }
+              ]
+            },
+            "Dashed line through (1, −1) and (1, 0), shaded on the right": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "hp": [
+                {
+                  "p": [
+                    [
+                      1,
+                      -1
+                    ],
+                    [
+                      1,
+                      0
+                    ]
+                  ],
+                  "s": 1,
+                  "d": 1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "You draw the boundary line of 9x − 2y < 6. What is right?",
+          "answer": "Dashed line, shade above it",
+          "wrong": [
+            {
+              "option": "Solid line, shade below it",
+              "text": "With < and >, the boundary line is not part of the solutions, so it is dashed. Solved for y, it is y > …, so shade above. With < and >, the boundary line is not part of the solutions, so it is dashed."
+            },
+            {
+              "option": "Solid line, shade above it",
+              "text": "With < and >, the boundary line is not part of the solutions, so it is dashed. Solved for y, it is y > …, so shade above. With < and >, the boundary line is not part of the solutions, so it is dashed."
+            },
+            {
+              "option": "Dashed line, shade below it",
+              "text": "Dividing by −2 turns the sign around. Solved for y, it is y > …, so shade above. With < and >, the boundary line is not part of the solutions, so it is dashed."
+            }
+          ],
+          "right": "Dashed line, shade above it. Solved for y, it is y > …, so shade above. With < and >, the boundary line is not part of the solutions, so it is dashed."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which graph shows 3x + 2y ≥ 4?",
+          "answer": "Solid line through (0, 2) and (2, −1), shaded above",
+          "wrong": [
+            {
+              "option": "Solid line through (−2, 1) and (0, −2), shaded above",
+              "text": "The boundary line crosses the y-axis at 2. Solved for y, it is y ≥ −3/2 x + 2: above a solid line."
+            },
+            {
+              "option": "Solid line through (0, 2) and (3, 0), shaded above",
+              "text": "The slope of the boundary line is −3/2, not turned over. Solved for y, it is y ≥ −3/2 x + 2: above a solid line."
+            },
+            {
+              "option": "Dashed line through (0, 2) and (2, −1), shaded above",
+              "text": "With ≤ and ≥, the boundary line belongs to the solutions, so it is solid. Solved for y, it is y ≥ −3/2 x + 2: above a solid line."
+            }
+          ],
+          "right": "Solid line through (0, 2) and (2, −1), shaded above. Solved for y, it is y ≥ −3/2 x + 2: above a solid line.",
+          "optionPics": {
+            "Solid line through (0, 2) and (2, −1), shaded above": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "hp": [
+                {
+                  "p": [
+                    [
+                      0,
+                      2
+                    ],
+                    [
+                      2,
+                      -1
+                    ]
+                  ],
+                  "s": 1
+                }
+              ]
+            },
+            "Solid line through (−2, 1) and (0, −2), shaded above": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "hp": [
+                {
+                  "p": [
+                    [
+                      -2,
+                      1
+                    ],
+                    [
+                      0,
+                      -2
+                    ]
+                  ],
+                  "s": 1
+                }
+              ]
+            },
+            "Solid line through (0, 2) and (3, 0), shaded above": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "hp": [
+                {
+                  "p": [
+                    [
+                      0,
+                      2
+                    ],
+                    [
+                      3,
+                      0
+                    ]
+                  ],
+                  "s": 1
+                }
+              ]
+            },
+            "Dashed line through (0, 2) and (2, −1), shaded above": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "hp": [
+                {
+                  "p": [
+                    [
+                      0,
+                      2
+                    ],
+                    [
+                      2,
+                      -1
+                    ]
+                  ],
+                  "s": 1,
+                  "d": 1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The line shows −2x − 3y = −6. Which point is a solution of −2x − 3y < −6?",
+          "answer": "R",
+          "wrong": [
+            {
+              "option": "P",
+              "text": "For P, (2, −2): −2 × 2 − 3 × (−2) = 2, and 2 < −6 is false. For this point, (3, 2): −2 × 3 − 3 × 2 = −12, and −12 < −6 is true."
+            },
+            {
+              "option": "Q",
+              "text": "For Q, (−3, 2): −2 × (−3) − 3 × 2 = 0, and 0 < −6 is false. For this point, (3, 2): −2 × 3 − 3 × 2 = −12, and −12 < −6 is true."
+            },
+            {
+              "option": "S",
+              "text": "For S, (−1, −1): −2 × (−1) − 3 × (−1) = 5, and 5 < −6 is false. For this point, (3, 2): −2 × 3 − 3 × 2 = −12, and −12 < −6 is true."
+            }
+          ],
+          "right": "R. For this point, (3, 2): −2 × 3 − 3 × 2 = −12, and −12 < −6 is true.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [
+              [
+                2,
+                -2,
+                "P"
+              ],
+              [
+                -3,
+                2,
+                "Q"
+              ],
+              [
+                3,
+                2,
+                "R"
+              ],
+              [
+                -1,
+                -1,
+                "S"
+              ]
+            ],
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    3,
+                    0
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The boundary line of 7x + ky ≤ 91 goes through (9, −4). What is k?",
+          "answer": "−7",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "The number is right, but its sign is wrong. On the boundary line, both sides are equal: 7 × 9 + (−4)k = 91, so (−4)k = 28, and k = −7."
+            },
+            {
+              "option": "−8",
+              "text": "That is 1 too little. On the boundary line, both sides are equal: 7 × 9 + (−4)k = 91, so (−4)k = 28, and k = −7."
+            },
+            {
+              "option": "28",
+              "text": "Divide by −4 at the end. On the boundary line, both sides are equal: 7 × 9 + (−4)k = 91, so (−4)k = 28, and k = −7."
+            }
+          ],
+          "right": "−7. On the boundary line, both sides are equal: 7 × 9 + (−4)k = 91, so (−4)k = 28, and k = −7."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "alg1-4.4.5",
+  "number": "4.4.5",
+  "name": "Linear inequalities: solve for y",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Get y alone",
+      "text": "Solve an inequality for y in the same steps as an equation. Bring x to the right side, and everything with y to the left. Then divide by the number in front of y. Only if you multiply or divide by a negative number, the sign turns around: < becomes >, and ≤ becomes ≥. Divide every part on the right side. With parentheses, multiply first. With fractions, multiply by the denominators."
+    },
+    {
+      "heading": "Example",
+      "text": "50x − 10y < 700: subtract 50x, and −10y < −50x + 700. Divide by −10 and turn the sign: **y > 5x − 70**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which inequality is 8x − 4y ≤ 12, solved for y?",
+          "answer": "y ≥ 2x − 3",
+          "wrong": [
+            {
+              "option": "y ≥ −2x − 3",
+              "text": "Watch the sign of 8x when you bring it to the right side. Subtract 8x: −4y ≤ −8x + 12. Divide by −4 and turn the sign around: y ≥ 2x − 3."
+            },
+            {
+              "option": "y ≤ −2x − 3",
+              "text": "The slope has the wrong sign, and the inequality sign is wrong, too. Subtract 8x: −4y ≤ −8x + 12. Divide by −4 and turn the sign around: y ≥ 2x − 3."
+            },
+            {
+              "option": "y ≥ 2x + 3",
+              "text": "Divide 12 by −4: this is −3. Subtract 8x: −4y ≤ −8x + 12. Divide by −4 and turn the sign around: y ≥ 2x − 3."
+            }
+          ],
+          "right": "y ≥ 2x − 3. Subtract 8x: −4y ≤ −8x + 12. Divide by −4 and turn the sign around: y ≥ 2x − 3."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "You have 4y > −3x + 12. What is the next step to solve it for y?",
+          "answer": "Divide by 4 and keep the sign",
+          "wrong": [
+            {
+              "option": "Subtract 4 on both sides",
+              "text": "4 is multiplied by y, so divide. This gives y > −3/4 x + 3."
+            },
+            {
+              "option": "Divide by 4 and turn the sign around",
+              "text": "4 is positive, so the sign stays as it is. This gives y > −3/4 x + 3."
+            },
+            {
+              "option": "Multiply by 4 and turn the sign around",
+              "text": "4 is multiplied by y, so divide, and keep the sign. This gives y > −3/4 x + 3."
+            }
+          ],
+          "right": "Divide by 4 and keep the sign. This gives y > −3/4 x + 3."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Solve 8y + 7x ≤ 2y − 5x − 36 for y.",
+          "answer": "y ≤ −2x − 6",
+          "wrong": [
+            {
+              "option": "y ≤ 1/3 x − 6",
+              "text": "Subtract 7x on both sides, do not add it. Bring y to the left and x to the right: 6y ≤ −12x − 36. Divide by 6: y ≤ −2x − 6."
+            },
+            {
+              "option": "y ≤ −2x + 6",
+              "text": "Divide −36 by 6: this is −6. Bring y to the left and x to the right: 6y ≤ −12x − 36. Divide by 6: y ≤ −2x − 6."
+            },
+            {
+              "option": "y ≤ 2x − 6",
+              "text": "Watch the signs when you bring x to the right side. Bring y to the left and x to the right: 6y ≤ −12x − 36. Divide by 6: y ≤ −2x − 6."
+            }
+          ],
+          "right": "y ≤ −2x − 6. Bring y to the left and x to the right: 6y ≤ −12x − 36. Divide by 6: y ≤ −2x − 6."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which inequality has the same solutions as y ≤ 3/2 x − 4?",
+          "answer": "3x − 2y ≥ 8",
+          "wrong": [
+            {
+              "option": "3x − 2y ≤ 8",
+              "text": "The sign is the wrong way around. Solve it for y and compare. Solve it for y to compare. Subtract 3x: −2y ≥ −3x + 8. Divide by −2 and turn the sign around: y ≤ 3/2 x − 4."
+            },
+            {
+              "option": "3x + 2y ≤ −8",
+              "text": "Solved for y, this has another slope. Solve it for y to compare. Subtract 3x: −2y ≥ −3x + 8. Divide by −2 and turn the sign around: y ≤ 3/2 x − 4."
+            },
+            {
+              "option": "3x − 2y ≥ −8",
+              "text": "Solved for y, this has another y-intercept. Solve it for y to compare. Subtract 3x: −2y ≥ −3x + 8. Divide by −2 and turn the sign around: y ≤ 3/2 x − 4."
+            }
+          ],
+          "right": "3x − 2y ≥ 8. Solve it for y to compare. Subtract 3x: −2y ≥ −3x + 8. Divide by −2 and turn the sign around: y ≤ 3/2 x − 4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Get rid of the parentheses, and solve 2(x − y) > −4x − 2 for y.",
+          "answer": "y < 3x + 1",
+          "wrong": [
+            {
+              "option": "y < −3x + 1",
+              "text": "Watch the signs when you bring x to the right side. Without parentheses: 2x − 2y > −4x − 2. Subtract 6x: −2y > −6x − 2. Divide by −2 and turn the sign around: y < 3x + 1."
+            },
+            {
+              "option": "y > 3x + 1",
+              "text": "You divide by −2, so the sign turns around. Without parentheses: 2x − 2y > −4x − 2. Subtract 6x: −2y > −6x − 2. Divide by −2 and turn the sign around: y < 3x + 1."
+            },
+            {
+              "option": "y < 5/2 x + 1",
+              "text": "Multiply x by 2, too. Without parentheses: 2x − 2y > −4x − 2. Subtract 6x: −2y > −6x − 2. Divide by −2 and turn the sign around: y < 3x + 1."
+            }
+          ],
+          "right": "y < 3x + 1. Without parentheses: 2x − 2y > −4x − 2. Subtract 6x: −2y > −6x − 2. Divide by −2 and turn the sign around: y < 3x + 1."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Solve x/4 + y/6 > 5 for y.",
+          "answer": "y > −3/2 x + 30",
+          "wrong": [
+            {
+              "option": "y > 3/2 x + 30",
+              "text": "Watch the sign when you bring x/4 to the right side. y/6 > −x/4 + 5. Multiply by 6: y > −3/2 x + 30."
+            },
+            {
+              "option": "y > −2/3 x + 30",
+              "text": "Multiply x/4 by 6: this is 3/2 times x. y/6 > −x/4 + 5. Multiply by 6: y > −3/2 x + 30."
+            },
+            {
+              "option": "y < −3/2 x + 30",
+              "text": "You multiply by 6, which is positive, so the sign stays. y/6 > −x/4 + 5. Multiply by 6: y > −3/2 x + 30."
+            }
+          ],
+          "right": "y > −3/2 x + 30. y/6 > −x/4 + 5. Multiply by 6: y > −3/2 x + 30."
+        }
+      ]
+    }
+  ]
+}

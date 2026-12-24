@@ -1,0 +1,149 @@
+{
+  "id": "alg1-4.3.4",
+  "number": "4.3.4",
+  "name": "Solve a system of equations using any method",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Choose your way",
+      "text": "First bring the equations to a simple form: get rid of parentheses and fractions. If a letter stands alone, use substitution. If the numbers in front of a letter are equal or opposite, use elimination. If the numbers in a system are letters, such as a and b, work in the same way, and treat them like numbers. If two fractions are equal, such as x/3 = y/5, then x is 3 times and y is 5 times the same number. Test your result in both equations."
+    },
+    {
+      "heading": "Example",
+      "text": "x/10 = y/30 and x + y = 800: x is 10k and y is 30k, so 40k = 800 and k is 20. **x = 200, y = 600**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Solve the system with any method. What is x + y?\nA: 7x + 3y = 84\nB: y = x − 2",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "−16",
+              "text": "Watch the signs of x and y. The solution is (9, 7): 9 + 7 = 16."
+            },
+            {
+              "option": "9",
+              "text": "That is only x. Work out x + y. The solution is (9, 7): 9 + 7 = 16."
+            },
+            {
+              "option": "2",
+              "text": "That is x − y. The solution is (9, 7): 9 + 7 = 16."
+            }
+          ],
+          "right": "16. The solution is (9, 7): 9 + 7 = 16."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The line ax + by = −8 goes through (−5, −3) and (3, 5). What are a and b?",
+          "answer": "a = 4, b = −4",
+          "wrong": [
+            {
+              "option": "a = 4, b = −3",
+              "text": "For (−5, −3), this gives 4 × (−5) − 3 × (−3) = −11, not −8. Each point gives an equation with a and b: 4 × (−5) − 4 × (−3) = −8, and 4 × 3 − 4 × 5 = −8."
+            },
+            {
+              "option": "a = 4, b = 4",
+              "text": "For (−5, −3), this gives 4 × (−5) + 4 × (−3) = −32, not −8. Each point gives an equation with a and b: 4 × (−5) − 4 × (−3) = −8, and 4 × 3 − 4 × 5 = −8."
+            },
+            {
+              "option": "a = 5, b = −4",
+              "text": "For (−5, −3), this gives 5 × (−5) − 4 × (−3) = −13, not −8. Each point gives an equation with a and b: 4 × (−5) − 4 × (−3) = −8, and 4 × 3 − 4 × 5 = −8."
+            }
+          ],
+          "right": "a = 4, b = −4. Each point gives an equation with a and b: 4 × (−5) − 4 × (−3) = −8, and 4 × 3 − 4 × 5 = −8."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Get rid of the parentheses, then solve. Which pair is right?\nA: 5(x + 5) + 2(y + 3) = 53\nB: 5x − 7y = 13",
+          "answer": "(4, 1)",
+          "wrong": [
+            {
+              "option": "(1, 4)",
+              "text": "The two numbers are switched: x comes first. Without parentheses, A is 5x + 2y = 22. Together with B, this gives x = 4 and y = 1."
+            },
+            {
+              "option": "(2, 6)",
+              "text": "It fits A, but not B: 5 × 2 − 7 × 6 = −32, not 13. Without parentheses, A is 5x + 2y = 22. Together with B, this gives x = 4 and y = 1."
+            },
+            {
+              "option": "(−4, 1)",
+              "text": "It does not even fit A: 5 × 1 + 2 × 4 = 13, not 53. Without parentheses, A is 5x + 2y = 22. Together with B, this gives x = 4 and y = 1."
+            }
+          ],
+          "right": "(4, 1). Without parentheses, A is 5x + 2y = 22. Together with B, this gives x = 4 and y = 1."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is y in the solution of this system?\nA: x/4 = y/3\nB: 2x + 4y = 80",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "−12",
+              "text": "The number is right, but its sign is wrong. With k for both fractions, x = 4k and y = 3k. In B: 8k + 12k = 80, so k = 4, and y = 12."
+            },
+            {
+              "option": "4",
+              "text": "That is the value of both fractions in A. With k for both fractions, x = 4k and y = 3k. In B: 8k + 12k = 80, so k = 4, and y = 12."
+            },
+            {
+              "option": "11",
+              "text": "That is 1 too little. With k for both fractions, x = 4k and y = 3k. In B: 8k + 12k = 80, so k = 4, and y = 12."
+            }
+          ],
+          "right": "12. With k for both fractions, x = 4k and y = 3k. In B: 8k + 12k = 80, so k = 4, and y = 12."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The letters p and q are numbers. What is x in the solution?\nA: y = px + 3\nB: y = qx",
+          "answer": "3/(q − p)",
+          "wrong": [
+            {
+              "option": "(q − p)/3",
+              "text": "The fraction is turned over. Set both equal: qx = px + 3, so (q − p)x = 3."
+            },
+            {
+              "option": "3/pq",
+              "text": "Take x out: qx − px = (q − p)x. Set both equal: qx = px + 3, so (q − p)x = 3."
+            },
+            {
+              "option": "3/(p − q)",
+              "text": "Subtract px on both sides: qx − px = 3. Set both equal: qx = px + 3, so (q − p)x = 3."
+            }
+          ],
+          "right": "3/(q − p). Set both equal: qx = px + 3, so (q − p)x = 3."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "For which k does the solution have y = −x?\nA: 6x + 7y = −7\nB: 9x + 6y = k",
+          "answer": "21",
+          "wrong": [
+            {
+              "option": "−21",
+              "text": "The number is right, but its sign is wrong. With y = −x, A gives −x = −7, so x = 7. The solution is (7, −7), and in B, 9 × 7 + 6 × (−7) = 21."
+            },
+            {
+              "option": "105",
+              "text": "Here y is −7. Watch the sign in B. With y = −x, A gives −x = −7, so x = 7. The solution is (7, −7), and in B, 9 × 7 + 6 × (−7) = 21."
+            },
+            {
+              "option": "22",
+              "text": "That is 1 too much. With y = −x, A gives −x = −7, so x = 7. The solution is (7, −7), and in B, 9 × 7 + 6 × (−7) = 21."
+            }
+          ],
+          "right": "21. With y = −x, A gives −x = −7, so x = 7. The solution is (7, −7), and in B, 9 × 7 + 6 × (−7) = 21."
+        }
+      ]
+    }
+  ]
+}

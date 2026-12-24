@@ -2027,6 +2027,14 @@
   curves and dots from the pictures, and measures r and the kind of a residual plot. **Pictures:** `quad4` can show open circles (`opn`).
   **Texts:** small numbers below the line (a₁, aₙ₋₁) are written with the letters ₁ ₙ ₋ and shown as `<sub>` (`src/ui/quiz.ts`, `quiz.css`).
   Years are no x-values, because every number past 999 gets a comma: "x years after ..." instead. Seen at 390x844, 360x640 and 844x390.
+- **Algebra 1 Topic 4 "Systems of Linear Equations and Inequalities" (M9, 24 Dec 2026), 19 chapters, 4.1.1 to 4.5.2** (owner's list; "Also consider" items
+  are chapters, "Checkpoint" is none), in `src/math/alg1/t04.ts`, 114 makers. **Standards:** A-REI.C.5, C.6, D.11, D.12, A-CED.A.2, A.3. **Past Grade 8:** f(x) = g(x)
+  as a system, areas between lines, a third line or a third equation, three letters, letters as numbers, fractions as solutions, the first
+  mistake in a solution; ages, angles, interest, mixtures, travel with wind, percent changes, break-even; inequalities in x and y:
+  graphed, written from graphs and stories, tested, solved for y; systems of them with strips, triangles and two limits.
+  **Metric and US:** 4.1.3, 4.2.2, 4.3.2, 4.3.3 and 4.4.2. **Tests:** `test/alg1/check04.ts` solves every system again with determinants, reads an
+  inequality in any form as a side of a line, reads the shading from the pictures, and tries every option out. **Pictures:** `quad4` can show
+  half planes (`hp`): the first is blue, the second yellow, and what both have in common is green. Seen at 390x844, 360x640 and 844x390.
 - **Next:** Algebra 1, Topic by Topic from the owner's lists: session card `docs/prompts/MathMode_M9_ALG1.md` (24 Dec 2026).
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.
