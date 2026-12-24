@@ -1988,8 +1988,12 @@
   **Metric and US:** all 6 chapters. **Tests:** `checkT8` in `test/g8/check08.ts` counts every area and volume as a number times π, checks
   the unit (cm, cm², cm³) of every option and the scale of every picture. **Pictures:** one new kind, `rsol` (`src/render/art-solid.ts`).
   Seen at 390x844, 360x640 and 844x390.
-- **Next:** the owner's next Grade 8 list, or the end-of-grade checks if Topic 8 was the last one (card
-  `docs/prompts/MathMode_M9_G8.md`, "End of the grade").
+- **Grade 8 end-of-grade checks (owner, 24 Dec 2026: Topic 8 was the last one):** Grade 8 is complete (Topics 1-8, 143 chapters).
+  Unit tests on every chapter of every grade passed, rules log empty, 4 parts at a time. With `MATH_ALL=1` in one run, Grades 2, 3 and 4
+  passed the 20-minute limit of their test on a slow machine (a timeout, no wrong answer); Topic by Topic (`G2_TOPIC`, `G3_TOPIC`, `G4_TOPIC`,
+  50 parts) all passed: run them that way from the start. Browser checks: 35 of 35 passed, with no change. Merged to main at the
+  owner's request.
+- **Next:** the owner's next grade or task.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),
