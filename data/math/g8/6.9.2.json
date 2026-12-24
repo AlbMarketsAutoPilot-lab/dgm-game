@@ -1,0 +1,287 @@
+{
+  "id": "g8-6.9.2",
+  "number": "6.9.2",
+  "name": "Triangle Angle-Sum Theorem",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Why always 180°?",
+      "text": "Draw a line through the top corner, parallel to the bottom side. At the top there are now three angles in a row. They make a straight line: 180°. The outer two are equal to the two angles at the bottom, as they are alternate interior angles. So the three angles of the triangle make 180°, too. With x, add all three expressions and set the sum equal to 180. With a ratio, add the parts and divide 180 by their number."
+    },
+    {
+      "heading": "Example",
+      "text": "The angles are x, 2x and 87x. Together that is 90x = 180, so x = 2. The greatest angle is 87 × 2, that is **174°**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which three angles can a triangle have?",
+          "answer": "38°, 88°, 54°",
+          "wrong": [
+            {
+              "option": "29°, 44°, 17°",
+              "text": "Together they make 90°. 38 + 88 + 54 = 180."
+            },
+            {
+              "option": "18°, 93°, 59°",
+              "text": "Together they make 170°. 38 + 88 + 54 = 180."
+            },
+            {
+              "option": "80°, 91°, 29°",
+              "text": "Together they make 200°. 38 + 88 + 54 = 180."
+            }
+          ],
+          "right": "38°, 88°, 54°. 38 + 88 + 54 = 180."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Angles 1, 2 and 3 make a straight line. Which three make 180°, too?",
+          "answer": "2, 4 and 5",
+          "wrong": [
+            {
+              "option": "2, 3 and 4",
+              "text": "Swap equal angles only: alternate interior angles at the parallel lines. These are the three angles of the triangle. Two of them are copies of angles at the top (alternate interior angles)."
+            },
+            {
+              "option": "3, 4 and 5",
+              "text": "Swap equal angles only: alternate interior angles at the parallel lines. These are the three angles of the triangle. Two of them are copies of angles at the top (alternate interior angles)."
+            },
+            {
+              "option": "1, 4 and 5",
+              "text": "Swap equal angles only: alternate interior angles at the parallel lines. These are the three angles of the triangle. Two of them are copies of angles at the top (alternate interior angles)."
+            }
+          ],
+          "right": "2, 4 and 5. These are the three angles of the triangle. Two of them are copies of angles at the top (alternate interior angles).",
+          "pic": {
+            "kind": "angs",
+            "p": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                0.3297780323547084,
+                0.6472258307841681
+              ],
+              [
+                -0.47022196764529167,
+                0.6472258307841681
+              ],
+              [
+                1.1297780323547084,
+                0.6472258307841681
+              ],
+              [
+                -0.3,
+                0
+              ],
+              [
+                1.35,
+                0
+              ]
+            ],
+            "seg": [
+              [
+                3,
+                4
+              ],
+              [
+                5,
+                6
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "labs": [
+              [
+                2,
+                3,
+                0,
+                "1"
+              ],
+              [
+                2,
+                0,
+                1,
+                "2"
+              ],
+              [
+                2,
+                1,
+                4,
+                "3"
+              ],
+              [
+                0,
+                1,
+                2,
+                "5"
+              ],
+              [
+                1,
+                2,
+                0,
+                "4"
+              ]
+            ],
+            "par": [
+              0,
+              1
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The angles of a triangle have the ratio 1:5:9. How large is the greatest one?",
+          "answer": "108°",
+          "wrong": [
+            {
+              "option": "60°",
+              "text": "That is the angle in the middle. 1 + 5 + 9 = 15 parts, and 180 ÷ 15 = 12. 9 × 12 = 108."
+            },
+            {
+              "option": "118°",
+              "text": "That is 10 too much. 1 + 5 + 9 = 15 parts, and 180 ÷ 15 = 12. 9 × 12 = 108."
+            },
+            {
+              "option": "54°",
+              "text": "The angles make 180°, not 90°. 1 + 5 + 9 = 15 parts, and 180 ÷ 15 = 12. 9 × 12 = 108."
+            }
+          ],
+          "right": "108°. 1 + 5 + 9 = 15 parts, and 180 ÷ 15 = 12. 9 × 12 = 108."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is x? (Angles in degrees)",
+          "answer": "37",
+          "wrong": [
+            {
+              "option": "73",
+              "text": "The three angles make 180°, not 360°. The three angles make 180°, so 5x − 5 = 180 and x = 37."
+            },
+            {
+              "option": "38",
+              "text": "That is 1 too much. The three angles make 180°, so 5x − 5 = 180 and x = 37."
+            },
+            {
+              "option": "39",
+              "text": "That is 2 too much. The three angles make 180°, so 5x − 5 = 180 and x = 37."
+            }
+          ],
+          "right": "37. The three angles make 180°, so 5x − 5 = 180 and x = 37.",
+          "pic": {
+            "kind": "angs",
+            "p": [
+              [
+                0,
+                0
+              ],
+              [
+                -1,
+                0
+              ],
+              [
+                -0.4118365096457675,
+                0.5881634903542324
+              ]
+            ],
+            "seg": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                0,
+                2
+              ]
+            ],
+            "labs": [
+              [
+                0,
+                2,
+                1,
+                "2x − 19"
+              ],
+              [
+                1,
+                0,
+                2,
+                "x + 8"
+              ],
+              [
+                2,
+                1,
+                0,
+                "2x + 6"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "In a triangle, angle B is 30° greater than 3 times angle A, and angle C is 30° greater than angle A. How large is angle B?",
+          "answer": "102°",
+          "wrong": [
+            {
+              "option": "48°",
+              "text": "Check the signs when you solve for x. A = x, so 5x + 60 = 180 and x = 24. The angles are 24°, 102°, 54°."
+            },
+            {
+              "option": "54°",
+              "text": "That is angle C. A = x, so 5x + 60 = 180 and x = 24. The angles are 24°, 102°, 54°."
+            },
+            {
+              "option": "24°",
+              "text": "That is angle A. A = x, so 5x + 60 = 180 and x = 24. The angles are 24°, 102°, 54°."
+            }
+          ],
+          "right": "102°. A = x, so 5x + 60 = 180 and x = 24. The angles are 24°, 102°, 54°."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The angles of a triangle are (x + 28)°, (2x + 44)° and (5x − 12)°. How large is the greatest one?",
+          "answer": "74°",
+          "wrong": [
+            {
+              "option": "84°",
+              "text": "Check the tens. The sum is 180, so x = 15. The angles are 43°, 74°, 63°."
+            },
+            {
+              "option": "94°",
+              "text": "That is 20 too much. The sum is 180, so x = 15. The angles are 43°, 74°, 63°."
+            },
+            {
+              "option": "43°",
+              "text": "That is the smallest angle. The sum is 180, so x = 15. The angles are 43°, 74°, 63°."
+            }
+          ],
+          "right": "74°. The sum is 180, so x = 15. The angles are 43°, 74°, 63°."
+        }
+      ]
+    }
+  ]
+}

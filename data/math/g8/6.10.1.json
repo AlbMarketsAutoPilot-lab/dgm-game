@@ -1,0 +1,348 @@
+{
+  "id": "g8-6.10.1",
+  "number": "6.10.1",
+  "name": "Angle-angle criterion for similar triangles",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two angles are enough",
+      "text": "Two triangles are similar if two angles of one are equal to two angles of the other. The third angles are then equal, too, as all three make 180°. You do not need the sides. If only one angle is the same, it is not enough. Often you must find the third angle first. In pictures, look for a shared angle, vertical angles, or equal angles at parallel lines. Write the letters in matching order."
+    },
+    {
+      "heading": "Example",
+      "text": "One triangle has 8° and 15°, another one 15° and 157°. 180 − 8 − 15 = 157, so all angles are equal: they are **similar**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Triangle 1 has angles of 71° and 55°. Triangle 2 has angles of 71° and 54°. Are they similar?",
+          "answer": "Yes, all three angles are equal",
+          "wrong": [
+            {
+              "option": "No, 55° and 54° are different",
+              "text": "Find the third angle of each triangle first. The third angles are 54° and 55°, so the angles are 71°, 55°, 54° and 71°, 54°, 55°."
+            },
+            {
+              "option": "No, the side lengths are missing",
+              "text": "You do not need the sides. The angles decide. The third angles are 54° and 55°, so the angles are 71°, 55°, 54° and 71°, 54°, 55°."
+            },
+            {
+              "option": "Yes, one equal angle is enough",
+              "text": "One equal angle is not enough. Two pairs must be equal. The third angles are 54° and 55°, so the angles are 71°, 55°, 54° and 71°, 54°, 55°."
+            }
+          ],
+          "right": "Yes, all three angles are equal. The third angles are 54° and 55°, so the angles are 71°, 55°, 54° and 71°, 54°, 55°."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "DE is parallel to BC. Why are triangles ADE and ABC similar?",
+          "answer": "They share angle A, and angles D and B are equal",
+          "wrong": [
+            {
+              "option": "Both have a right angle",
+              "text": "There is no right angle here. D and B are corresponding angles at parallel lines. Two pairs of equal angles are enough: the third pair is equal, too."
+            },
+            {
+              "option": "Angles D and E are equal",
+              "text": "These are two angles of one triangle. Compare angles of both triangles. D and B are corresponding angles at parallel lines. Two pairs of equal angles are enough: the third pair is equal, too."
+            },
+            {
+              "option": "AD and DB have the same length",
+              "text": "Similar triangles need equal angles, not equal sides. D and B are corresponding angles at parallel lines. Two pairs of equal angles are enough: the third pair is equal, too."
+            }
+          ],
+          "right": "They share angle A, and angles D and B are equal. D and B are corresponding angles at parallel lines. Two pairs of equal angles are enough: the third pair is equal, too.",
+          "pic": {
+            "kind": "angs",
+            "p": [
+              [
+                0.5740524602841238,
+                -0.7088957509068149
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                0.2583236071278557,
+                -0.3190030879080667
+              ],
+              [
+                0.8083236071278557,
+                -0.3190030879080667
+              ]
+            ],
+            "seg": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                0,
+                4
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "labs": [],
+            "n": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ],
+            "par": [
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A triangle has angles of 95° and 52°. Which angles belong to a similar triangle?",
+          "answer": "52° and 33°",
+          "wrong": [
+            {
+              "option": "95° and 43°",
+              "text": "The third angle is then 42°. The first triangle has 95°, 52°, 33°. The third angle of the first triangle is 33°, so it has 95°, 52°, 33°. Two pairs of equal angles are enough: the third pair is equal, too."
+            },
+            {
+              "option": "52° and 23°",
+              "text": "The third angle is then 105°. The first triangle has 95°, 52°, 33°. The third angle of the first triangle is 33°, so it has 95°, 52°, 33°. Two pairs of equal angles are enough: the third pair is equal, too."
+            },
+            {
+              "option": "100° and 52°",
+              "text": "The third angle is then 28°. The first triangle has 95°, 52°, 33°. The third angle of the first triangle is 33°, so it has 95°, 52°, 33°. Two pairs of equal angles are enough: the third pair is equal, too."
+            }
+          ],
+          "right": "52° and 33°. The third angle of the first triangle is 33°, so it has 95°, 52°, 33°. Two pairs of equal angles are enough: the third pair is equal, too."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The two triangles are similar. How large is the ? angle?",
+          "answer": "46°",
+          "wrong": [
+            {
+              "option": "97°",
+              "text": "Subtract the second angle, too. Matching angles are equal: 46°."
+            },
+            {
+              "option": "90°",
+              "text": "There is no right angle here. Matching angles are equal: 46°."
+            },
+            {
+              "option": "83°",
+              "text": "That is the other marked angle of the same triangle. Matching angles are equal: 46°."
+            }
+          ],
+          "right": "46°. Matching angles are equal: 46°.",
+          "pic": {
+            "kind": "angs",
+            "p": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                0.11280438103044196,
+                0.918717957705165
+              ],
+              [
+                1.216,
+                0
+              ],
+              [
+                2.016,
+                0
+              ],
+              [
+                1.3062435048243535,
+                0.734974366164132
+              ]
+            ],
+            "seg": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                3,
+                5
+              ]
+            ],
+            "labs": [
+              [
+                0,
+                1,
+                2,
+                "83°"
+              ],
+              [
+                1,
+                2,
+                0,
+                "46°"
+              ],
+              [
+                3,
+                4,
+                5,
+                "83°"
+              ],
+              [
+                4,
+                5,
+                3,
+                "?"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "PQ is parallel to RS. Which triangle is similar to OPQ, in this order?",
+          "answer": "ORS",
+          "wrong": [
+            {
+              "option": "RSO",
+              "text": "That matches O with R. The angles at O are vertical angles. The angles at O are vertical, and P and R are alternate interior angles. Two pairs of equal angles are enough: the third pair is equal, too."
+            },
+            {
+              "option": "SRO",
+              "text": "That matches O with S. The angles at O are vertical angles. The angles at O are vertical, and P and R are alternate interior angles. Two pairs of equal angles are enough: the third pair is equal, too."
+            },
+            {
+              "option": "OSR",
+              "text": "That matches P with S, but alternate interior angles lie at P and R. The angles at O are vertical, and P and R are alternate interior angles. Two pairs of equal angles are enough: the third pair is equal, too."
+            }
+          ],
+          "right": "ORS. The angles at O are vertical, and P and R are alternate interior angles. Two pairs of equal angles are enough: the third pair is equal, too.",
+          "pic": {
+            "kind": "angs",
+            "p": [
+              [
+                0,
+                0
+              ],
+              [
+                -0.4,
+                0.4828443874035371
+              ],
+              [
+                0.6,
+                0.4828443874035371
+              ],
+              [
+                0.26,
+                -0.3138488518122991
+              ],
+              [
+                -0.39,
+                -0.3138488518122991
+              ]
+            ],
+            "seg": [
+              [
+                1,
+                2
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                4
+              ]
+            ],
+            "labs": [],
+            "par": [
+              0,
+              1
+            ],
+            "n": [
+              "O",
+              "P",
+              "Q",
+              "R",
+              "S"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Two triangles are similar. One has angles of 56° and 76°, and the smallest angle of the other one is (6x − 48)°. Find x.",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "That is 1 too little. The third angle is 180 − 56 − 76 = 48. From 6x − 48 = 48 you get x = 16."
+            },
+            {
+              "option": "48",
+              "text": "That is the angle. Solve for x. The third angle is 180 − 56 − 76 = 48. From 6x − 48 = 48 you get x = 16."
+            },
+            {
+              "option": "96",
+              "text": "Divide by 6, too. The third angle is 180 − 56 − 76 = 48. From 6x − 48 = 48 you get x = 16."
+            }
+          ],
+          "right": "16. The third angle is 180 − 56 − 76 = 48. From 6x − 48 = 48 you get x = 16."
+        }
+      ]
+    }
+  ]
+}

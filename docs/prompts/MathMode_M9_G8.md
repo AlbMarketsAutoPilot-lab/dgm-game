@@ -92,6 +92,9 @@ nearest Topic alone (table below).
   In `art-biv.ts` (Grade 8 Topic 4): `scat` scatter plot (letters, lines, ringed places, axes that start at any number; `bare` without
   numbers), `tway` two-way table ("?" red); `sm: true` in both when the picture is an answer. `cloud` in `g8/t04.ts` draws dots of a
   wanted kind (`up`, `wdown`, `none`, `hill`, …) and measures them; export it there when needed.
+  `quad4` with `figs: [{ p, n }, { p, n, c: 1 }]` draws a figure (blue) and its image (orange, dashed) with letters, and `mir` a mirror
+  line (Grade 8 Topic 6). In `art-angle.ts`: `angs` lines, angles and triangles to scale: parallel lines with a line across, exterior
+  angles, triangles inside each other, lengths, right angles, equal sides.
 - **A new kind only when a chapter needs it**: one kind
   with options, not several alike; the look of the others; numbers readable at 844x390 (grids at most 6 spaces high,
   `quad4` 5 across and 3 up); texts in a picture question at most two lines on a phone.
@@ -169,6 +172,14 @@ Do as Grade 7 Topic 1 did, with g8. The model is its commit (print it without th
 - `check04.ts` measures dots (`fit`, `curve`, `kind`): export them there, do not copy them.
 - Systems of two lines are in `g8/t05.ts` (Topic 5; add `export` for what you need): `El` (an equation with its text), `std`, `slo`,
   `cross`, `subS` and `elW` (worked steps); `neat` and `apart` keep the line letters off the axes, the edges and the other line.
+- Figures that move are in `g8/t06.ts` (Topic 6; add `export` for what you need): a move `Mv` (`tr`, `mi`, `ro`, `di`, two in a row
+  `seq`) knows its words, its rule, its way back and its slips, which are moves themselves; `shape` and `scene` find figures that fit
+  the plane; `tri3` a triangle from two angles, `corn` an angle in it, `pair` two similar triangles, `flip` a mirrored drawing.
+- `check06.ts` reads a move from words or a rule (`move`), compares shapes (`ratio`) and measures angles: export them there, do not copy them.
+- Give the ends of parallel lines room past a triangle, or the arrow mark lies on a letter or an angle.
+- Two labels in one triangle need room: limit the angles or the size (about 160 px for two angles at one side).
+- A coordinate that is −0 makes the chapter file differ from the code: add `+ 0`.
+- Moves in words are long: options with two moves wrap on phones and shrink the picture; shorten them ("then reflect (y-axis)").
 - Two equations beside a wide graph make it tiny in landscape: write them in the question's one line.
 - Above four answers over the full width, a picture is only about 100 px high at 360x640: leave out axis numbers nobody needs.
 - A big table above four graphs makes them too small at 360x640: put the x-values into the question, or give the table 4 columns.

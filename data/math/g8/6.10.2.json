@@ -1,0 +1,427 @@
+{
+  "id": "g8-6.10.2",
+  "number": "6.10.2",
+  "name": "Side lengths and angle measures of similar triangles",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Match, divide, multiply",
+      "text": "In similar triangles, matching angles are equal, and matching sides have one scale factor. The letters show what matches. A line parallel to one side cuts off a smaller, similar triangle. Use whole sides: AB is AD + DB. Two lines that cross between parallel lines make similar triangles, too. Shadows work the same way, because the sun shines at one angle for all things. Find the factor with two matching sides, then multiply."
+    },
+    {
+      "heading": "Example",
+      "text": "DE is parallel to BC, AD = 50, DB = 100 and DE = 70. AB is 150, 3 times AD, so BC is 3 times DE: **210**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Triangles DEF and STU are similar, in this order. Angle D = 78°, angle T = 32°. What is angle U?",
+          "answer": "70°",
+          "wrong": [
+            {
+              "option": "32°",
+              "text": "That is angle T. Matching angles are equal, so the angles are 78°, 32°, 70°. The three angles make 180°. 180 − 78 − 32 = 70."
+            },
+            {
+              "option": "60°",
+              "text": "That is 10 too little. Matching angles are equal, so the angles are 78°, 32°, 70°. The three angles make 180°. 180 − 78 − 32 = 70."
+            },
+            {
+              "option": "102°",
+              "text": "Subtract 32°, too. Matching angles are equal, so the angles are 78°, 32°, 70°. The three angles make 180°. 180 − 78 − 32 = 70."
+            }
+          ],
+          "right": "70°. Matching angles are equal, so the angles are 78°, 32°, 70°. The three angles make 180°. 180 − 78 − 32 = 70."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Triangle KLM is similar to triangle STU. KL = 8 centimeters, LM = 4 centimeters and ST = 32 centimeters. How many centimeters long is TU?",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "That uses the scale factor the wrong way around. The scale factor is 32 ÷ 8 = 4, and 4 × 4 = 16."
+            },
+            {
+              "option": "4",
+              "text": "The figures are similar, not congruent. The scale factor is 32 ÷ 8 = 4, and 4 × 4 = 16."
+            },
+            {
+              "option": "15",
+              "text": "That is 1 too little. The scale factor is 32 ÷ 8 = 4, and 4 × 4 = 16."
+            }
+          ],
+          "right": "16. The scale factor is 32 ÷ 8 = 4, and 4 × 4 = 16."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "DE is parallel to BC (lengths in centimeters). How long is BC?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "The two parallel sides have different lengths. AB = 21 + 14 = 35. The scale factor is 35 ÷ 21 = 5/3, and 5/3 × 18 = 30."
+            },
+            {
+              "option": "32",
+              "text": "Do not add or subtract the difference. Multiply. AB = 21 + 14 = 35. The scale factor is 35 ÷ 21 = 5/3, and 5/3 × 18 = 30."
+            },
+            {
+              "option": "35",
+              "text": "That is the length of AB. AB = 21 + 14 = 35. The scale factor is 35 ÷ 21 = 5/3, and 5/3 × 18 = 30."
+            }
+          ],
+          "right": "30. AB = 21 + 14 = 35. The scale factor is 35 ÷ 21 = 5/3, and 5/3 × 18 = 30.",
+          "pic": {
+            "kind": "angs",
+            "p": [
+              [
+                0.4450461347581926,
+                0.685310950195244
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                0.17801845390327703,
+                0.27412438007809764
+              ],
+              [
+                0.7780184539032771,
+                0.27412438007809764
+              ]
+            ],
+            "seg": [
+              [
+                0,
+                3,
+                "21"
+              ],
+              [
+                3,
+                1,
+                "14"
+              ],
+              [
+                3,
+                4,
+                "18"
+              ],
+              [
+                1,
+                2,
+                "?"
+              ],
+              [
+                0,
+                4
+              ],
+              [
+                4,
+                2
+              ]
+            ],
+            "labs": [],
+            "n": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E"
+            ],
+            "par": [
+              2,
+              3
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A statue 3 meters high has a shadow of 6 meters. At the same time, the shadow of a tree is 36 meters long. How many meters high is the tree?",
+          "answer": "18",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "That is the scale factor. The sun makes equal angles, so the triangles are similar. 36 ÷ 6 = 6, and 6 × 3 = 18."
+            },
+            {
+              "option": "21",
+              "text": "Multiply only once. The sun makes equal angles, so the triangles are similar. 36 ÷ 6 = 6, and 6 × 3 = 18."
+            },
+            {
+              "option": "33",
+              "text": "Do not add the difference. Multiply by the scale factor. The sun makes equal angles, so the triangles are similar. 36 ÷ 6 = 6, and 6 × 3 = 18."
+            }
+          ],
+          "right": "18. The sun makes equal angles, so the triangles are similar. 36 ÷ 6 = 6, and 6 × 3 = 18."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Lines AC and BD cross at O, and AB is parallel to CD. In meters, OA = 16, OC = 12 and AB = 36. How long is CD?",
+          "answer": "27",
+          "wrong": [
+            {
+              "option": "26",
+              "text": "That is 1 too little. Triangles OAB and OCD are similar: vertical angles at O and alternate interior angles. The scale factor is 12 ÷ 16 = 3/4, and 3/4 × 36 = 27."
+            },
+            {
+              "option": "32",
+              "text": "Do not add the difference. Multiply by the scale factor. Triangles OAB and OCD are similar: vertical angles at O and alternate interior angles. The scale factor is 12 ÷ 16 = 3/4, and 3/4 × 36 = 27."
+            },
+            {
+              "option": "48",
+              "text": "That uses the scale factor the wrong way around. Triangles OAB and OCD are similar: vertical angles at O and alternate interior angles. The scale factor is 12 ÷ 16 = 3/4, and 3/4 × 36 = 27."
+            }
+          ],
+          "right": "27. Triangles OAB and OCD are similar: vertical angles at O and alternate interior angles. The scale factor is 12 ÷ 16 = 3/4, and 3/4 × 36 = 27."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "In triangle ABC, a line parallel to BC meets AB at D and AC at E. DE = 16 centimeters, BC = 24 centimeters and AE = 8 centimeters. Find EC, in centimeters.",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "That is 1 too little. The scale factor is 24 ÷ 16 = 3/2, so AC = 12. 12 − 8 = 4."
+            },
+            {
+              "option": "8",
+              "text": "EC and AE are not equal here. The scale factor is 24 ÷ 16 = 3/2, so AC = 12. 12 − 8 = 4."
+            },
+            {
+              "option": "12",
+              "text": "That is AC. Subtract AE. The scale factor is 24 ÷ 16 = 3/2, so AC = 12. 12 − 8 = 4."
+            }
+          ],
+          "right": "4. The scale factor is 24 ÷ 16 = 3/2, so AC = 12. 12 − 8 = 4."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Match, divide, multiply",
+        "text": "In similar triangles, matching angles are equal, and matching sides have one scale factor. The letters show what matches. A line parallel to one side cuts off a smaller, similar triangle. Use whole sides: AB is AD + DB. Two lines that cross between parallel lines make similar triangles, too. Shadows work the same way, because the sun shines at one angle for all things. Find the factor with two matching sides, then multiply."
+      },
+      {
+        "heading": "Example",
+        "text": "DE is parallel to BC, AD = 50, DB = 100 and DE = 70. AB is 150, 3 times AD, so BC is 3 times DE: **210**."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Triangle DEF is similar to triangle STU. Angle D is 56° and angle U is 89°. How large is angle T?",
+            "answer": "35°",
+            "wrong": [
+              {
+                "option": "34°",
+                "text": "That is 1 too little. Matching angles are equal, so the angles are 56°, 35°, 89°. The three angles make 180°. 180 − 56 − 89 = 35."
+              },
+              {
+                "option": "56°",
+                "text": "That is angle S. Matching angles are equal, so the angles are 56°, 35°, 89°. The three angles make 180°. 180 − 56 − 89 = 35."
+              },
+              {
+                "option": "89°",
+                "text": "That is angle U. Matching angles are equal, so the angles are 56°, 35°, 89°. The three angles make 180°. 180 − 56 − 89 = 35."
+              }
+            ],
+            "right": "35°. Matching angles are equal, so the angles are 56°, 35°, 89°. The three angles make 180°. 180 − 56 − 89 = 35."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Triangles DEF and PQR are similar. QR = 4 inches, EF = 6 inches and DE = 18 inches. Find PQ, in inches.",
+            "answer": "12",
+            "wrong": [
+              {
+                "option": "11",
+                "text": "That is 1 too little. The scale factor is 4 ÷ 6 = 2/3, and 2/3 × 18 = 12."
+              },
+              {
+                "option": "18",
+                "text": "The figures are similar, not congruent. The scale factor is 4 ÷ 6 = 2/3, and 2/3 × 18 = 12."
+              },
+              {
+                "option": "27",
+                "text": "That uses the scale factor the wrong way around. The scale factor is 4 ÷ 6 = 2/3, and 2/3 × 18 = 12."
+              }
+            ],
+            "right": "12. The scale factor is 4 ÷ 6 = 2/3, and 2/3 × 18 = 12."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "DE and BC are parallel. Find the length of BC, in inches.",
+            "answer": "20",
+            "wrong": [
+              {
+                "option": "21",
+                "text": "That is 1 too much. AB = 6 + 4 = 10. The scale factor is 10 ÷ 6 = 5/3, and 5/3 × 12 = 20."
+              },
+              {
+                "option": "8",
+                "text": "DB is no side of triangle ABC. Use AB = AD + DB. AB = 6 + 4 = 10. The scale factor is 10 ÷ 6 = 5/3, and 5/3 × 12 = 20."
+              },
+              {
+                "option": "16",
+                "text": "Do not add or subtract the difference. Multiply. AB = 6 + 4 = 10. The scale factor is 10 ÷ 6 = 5/3, and 5/3 × 12 = 20."
+              }
+            ],
+            "right": "20. AB = 6 + 4 = 10. The scale factor is 10 ÷ 6 = 5/3, and 5/3 × 12 = 20.",
+            "pic": {
+              "kind": "angs",
+              "p": [
+                [
+                  -0.640834618241896,
+                  0.9867987762301891
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  -1,
+                  0
+                ],
+                [
+                  -0.2563338472967584,
+                  0.39471951049207565
+                ],
+                [
+                  -0.8563338472967584,
+                  0.39471951049207565
+                ]
+              ],
+              "seg": [
+                [
+                  0,
+                  3,
+                  "6"
+                ],
+                [
+                  3,
+                  1,
+                  "4"
+                ],
+                [
+                  3,
+                  4,
+                  "12"
+                ],
+                [
+                  1,
+                  2,
+                  "?"
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  4,
+                  2
+                ]
+              ],
+              "labs": [],
+              "n": [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E"
+              ],
+              "par": [
+                2,
+                3
+              ]
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "At noon, a statue of 4 feet casts a shadow of 11 feet, and a building casts one of 77 feet. How high is the building, in feet?",
+            "answer": "28",
+            "wrong": [
+              {
+                "option": "7",
+                "text": "That is the scale factor. The sun makes equal angles, so the triangles are similar. 77 ÷ 11 = 7, and 7 × 4 = 28."
+              },
+              {
+                "option": "27",
+                "text": "That is 1 too little. The sun makes equal angles, so the triangles are similar. 77 ÷ 11 = 7, and 7 × 4 = 28."
+              },
+              {
+                "option": "77",
+                "text": "That is the shadow. The sun makes equal angles, so the triangles are similar. 77 ÷ 11 = 7, and 7 × 4 = 28."
+              }
+            ],
+            "right": "28. The sun makes equal angles, so the triangles are similar. 77 ÷ 11 = 7, and 7 × 4 = 28."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "To measure a river, a team walks two lines AC and BD that cross at O, with AB parallel to CD. OA is 18 feet, OC is 45 feet, and AB is 12 feet. How many feet is CD?",
+            "answer": "30",
+            "wrong": [
+              {
+                "option": "12",
+                "text": "The figures are similar, not congruent. Triangles OAB and OCD are similar: vertical angles at O and alternate interior angles. The scale factor is 45 ÷ 18 = 5/2, and 5/2 × 12 = 30."
+              },
+              {
+                "option": "67.5",
+                "text": "Those sides do not belong together. Triangles OAB and OCD are similar: vertical angles at O and alternate interior angles. The scale factor is 45 ÷ 18 = 5/2, and 5/2 × 12 = 30."
+              },
+              {
+                "option": "39",
+                "text": "Do not add the difference. Multiply by the scale factor. Triangles OAB and OCD are similar: vertical angles at O and alternate interior angles. The scale factor is 45 ÷ 18 = 5/2, and 5/2 × 12 = 30."
+              }
+            ],
+            "right": "30. Triangles OAB and OCD are similar: vertical angles at O and alternate interior angles. The scale factor is 45 ÷ 18 = 5/2, and 5/2 × 12 = 30."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "D lies on side AB and E on side AC of triangle ABC, with DE parallel to BC. AD = 24 inches, DE = 21 inches and BC = 35 inches. How many inches long is DB?",
+            "answer": "16",
+            "wrong": [
+              {
+                "option": "14",
+                "text": "That is the difference of the parallel sides, not the length of DB. The scale factor is 35 ÷ 21 = 5/3, so AB = 40. 40 − 24 = 16."
+              },
+              {
+                "option": "15",
+                "text": "That is 1 too little. The scale factor is 35 ÷ 21 = 5/3, so AB = 40. 40 − 24 = 16."
+              },
+              {
+                "option": "64",
+                "text": "Subtract AD, do not add it. The scale factor is 35 ÷ 21 = 5/3, so AB = 40. 40 − 24 = 16."
+              }
+            ],
+            "right": "16. The scale factor is 35 ÷ 21 = 5/3, so AB = 40. 40 − 24 = 16."
+          }
+        ]
+      }
+    ]
+  }
+}

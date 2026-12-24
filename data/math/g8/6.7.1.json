@@ -1,0 +1,407 @@
+{
+  "id": "g8-6.7.1",
+  "number": "6.7.1",
+  "name": "Determine if two figures are similar: justify your answer",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Same shape, any size",
+      "text": "Two figures are similar if a dilation, together with slides, flips and turns, takes one exactly onto the other. Then all angles are equal, and all sides change by the same scale factor. So divide matching sides and compare the quotients. Differences do not help: adding the same number to all sides changes the shape. Congruent figures are similar, too, with the scale factor 1. To find the moves, get the size right first, then look at the place."
+    },
+    {
+      "heading": "Example",
+      "text": "Rectangles of 20 by 70 and 30 by 105: 30 ÷ 20 and 105 ÷ 70 are both 3/2. They are **similar**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Rectangle A is 4 by 8, rectangle B is 10 by 14. Are they similar? Why?",
+          "answer": "No, 5/2 and 7/4 are different",
+          "wrong": [
+            {
+              "option": "Yes, both sides are 6 units longer",
+              "text": "Adding the same number changes the shape. Compare quotients. 10 ÷ 4 = 5/2, but 14 ÷ 8 = 7/4."
+            },
+            {
+              "option": "No, they have different sizes",
+              "text": "Similar figures may have different sizes. The shape must be the same. 10 ÷ 4 = 5/2, but 14 ÷ 8 = 7/4."
+            },
+            {
+              "option": "Yes, all rectangles are similar",
+              "text": "A long, thin rectangle and a square have different shapes. The sides must fit, too. 10 ÷ 4 = 5/2, but 14 ÷ 8 = 7/4."
+            }
+          ],
+          "right": "No, 5/2 and 7/4 are different. 10 ÷ 4 = 5/2, but 14 ÷ 8 = 7/4."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A rectangle is 7 by 13. Which one has the same shape?",
+          "answer": "21 by 39",
+          "wrong": [
+            {
+              "option": "14 by 13",
+              "text": "Only one side is longer. Both sides are 3 times as long."
+            },
+            {
+              "option": "14 by 39",
+              "text": "One side is multiplied by 2, the other one by 3. Both sides are 3 times as long."
+            },
+            {
+              "option": "22 by 39",
+              "text": "One side fits, the other one is a little too long. Both sides are 3 times as long."
+            }
+          ],
+          "right": "21 by 39. Both sides are 3 times as long."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Is the orange triangle similar to the blue one?",
+          "answer": "Yes: dilate by 2, then move it",
+          "wrong": [
+            {
+              "option": "No, because the sizes are different",
+              "text": "Similar figures may have different sizes. Every side is 2 times as long, and the angles are equal."
+            },
+            {
+              "option": "No, no dilation makes them fit",
+              "text": "Count the units: every side has the same scale factor. Every side is 2 times as long, and the angles are equal."
+            },
+            {
+              "option": "Yes, because both are triangles",
+              "text": "Triangles can have many shapes. The angles must be equal, too. Every side is 2 times as long, and the angles are equal."
+            }
+          ],
+          "right": "Yes: dilate by 2, then move it. Every side is 2 times as long, and the angles are equal.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "figs": [
+              {
+                "p": [
+                  [
+                    -1,
+                    2
+                  ],
+                  [
+                    -3,
+                    1
+                  ],
+                  [
+                    -1,
+                    3
+                  ]
+                ]
+              },
+              {
+                "p": [
+                  [
+                    -3,
+                    -1
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    -3,
+                    -3
+                  ]
+                ],
+                "c": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "On which graph do both triangles have the same shape?",
+          "answer": "(3, 0), (3, 2), (2, 0) and (−2, −2), (−2, 2), (0, −2)",
+          "wrong": [
+            {
+              "option": "(1, −1), (1, 0), (−1, 1) and (−1, −1), (−1, 1), (−3, 3)",
+              "text": "Only one direction is stretched, so the shape is different. Every side is 2 times as long, and the angles are equal."
+            },
+            {
+              "option": "(2, −4), (3, −3), (1, −4) and (−2, −4), (−1, −2), (−3, −4)",
+              "text": "Only one direction is stretched, so the shape is different. Every side is 2 times as long, and the angles are equal."
+            },
+            {
+              "option": "(0, 0), (1, −2), (0, −2) and (2, −2), (4, −4), (2, −4)",
+              "text": "Only one direction is stretched, so the shape is different. Every side is 2 times as long, and the angles are equal."
+            }
+          ],
+          "right": "(3, 0), (3, 2), (2, 0) and (−2, −2), (−2, 2), (0, −2). Every side is 2 times as long, and the angles are equal.",
+          "optionPics": {
+            "(3, 0), (3, 2), (2, 0) and (−2, −2), (−2, 2), (0, −2)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "figs": [
+                {
+                  "p": [
+                    [
+                      3,
+                      0
+                    ],
+                    [
+                      3,
+                      2
+                    ],
+                    [
+                      2,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "p": [
+                    [
+                      -2,
+                      -2
+                    ],
+                    [
+                      -2,
+                      2
+                    ],
+                    [
+                      0,
+                      -2
+                    ]
+                  ],
+                  "c": 1
+                }
+              ]
+            },
+            "(1, −1), (1, 0), (−1, 1) and (−1, −1), (−1, 1), (−3, 3)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "figs": [
+                {
+                  "p": [
+                    [
+                      1,
+                      -1
+                    ],
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      -1,
+                      1
+                    ]
+                  ]
+                },
+                {
+                  "p": [
+                    [
+                      -1,
+                      -1
+                    ],
+                    [
+                      -1,
+                      1
+                    ],
+                    [
+                      -3,
+                      3
+                    ]
+                  ],
+                  "c": 1
+                }
+              ]
+            },
+            "(2, −4), (3, −3), (1, −4) and (−2, −4), (−1, −2), (−3, −4)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "figs": [
+                {
+                  "p": [
+                    [
+                      2,
+                      -4
+                    ],
+                    [
+                      3,
+                      -3
+                    ],
+                    [
+                      1,
+                      -4
+                    ]
+                  ]
+                },
+                {
+                  "p": [
+                    [
+                      -2,
+                      -4
+                    ],
+                    [
+                      -1,
+                      -2
+                    ],
+                    [
+                      -3,
+                      -4
+                    ]
+                  ],
+                  "c": 1
+                }
+              ]
+            },
+            "(0, 0), (1, −2), (0, −2) and (2, −2), (4, −4), (2, −4)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "figs": [
+                {
+                  "p": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      1,
+                      -2
+                    ],
+                    [
+                      0,
+                      -2
+                    ]
+                  ]
+                },
+                {
+                  "p": [
+                    [
+                      2,
+                      -2
+                    ],
+                    [
+                      4,
+                      -4
+                    ],
+                    [
+                      2,
+                      -4
+                    ]
+                  ],
+                  "c": 1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The image should have the same shape, but another size. Which moves do that?",
+          "answer": "Rotate 90° counterclockwise about (0, 0), then dilate by 2 from (0, 0)",
+          "wrong": [
+            {
+              "option": "Rotate 90° clockwise about (0, 0), then move 4 up",
+              "text": "These moves keep all lengths, so the image is congruent. The dilation by 2 changes the size, and the shape stays the same."
+            },
+            {
+              "option": "Move 1 left, then rotate 90° counterclockwise about (0, 0)",
+              "text": "These moves keep all lengths, so the image is congruent. The dilation by 2 changes the size, and the shape stays the same."
+            },
+            {
+              "option": "Reflect across the y-axis, then move 1 left",
+              "text": "These moves keep all lengths, so the image is congruent. The dilation by 2 changes the size, and the shape stays the same."
+            }
+          ],
+          "right": "Rotate 90° counterclockwise about (0, 0), then dilate by 2 from (0, 0). The dilation by 2 changes the size, and the shape stays the same."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Dilate from (0, 0): which moves show that PQR is similar to P′Q′R′?",
+          "answer": "Dilate by 3/2, then reflect (y-axis)",
+          "wrong": [
+            {
+              "option": "Dilate by 3, then reflect (y-axis)",
+              "text": "That takes (0, 2) to (0, 6), not to (0, 3). First, (0, 2) goes to (0, 3), and then to (0, 3)."
+            },
+            {
+              "option": "Stretch to the sides only, by 3/2, then reflect (y-axis)",
+              "text": "That takes (0, 2) to (0, 2), not to (0, 3). First, (0, 2) goes to (0, 3), and then to (0, 3)."
+            },
+            {
+              "option": "Dilate by 1/2, then reflect (y-axis)",
+              "text": "That takes (0, 2) to (0, 1), not to (0, 3). First, (0, 2) goes to (0, 3), and then to (0, 3)."
+            }
+          ],
+          "right": "Dilate by 3/2, then reflect (y-axis). First, (0, 2) goes to (0, 3), and then to (0, 3).",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "figs": [
+              {
+                "p": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    2,
+                    -2
+                  ]
+                ],
+                "n": [
+                  "P",
+                  "Q",
+                  "R"
+                ]
+              },
+              {
+                "p": [
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    -3,
+                    3
+                  ],
+                  [
+                    -3,
+                    -3
+                  ]
+                ],
+                "n": [
+                  "P′",
+                  "Q′",
+                  "R′"
+                ],
+                "c": 1
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

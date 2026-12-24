@@ -745,3 +745,5 @@ export const CHAPTERS: GkChapter[] = [
   CH("8.5.1", "pa"), CU("8.5.2", "ci"), CU("8.6.1", "ar"), CU("8.6.2", "cw"), CU("8.6.3", "ac"), CU("8.6.4", "sh"), CH("8.7.1", "cs"),
   CU("8.8.1", "cf"), CU("8.8.2", "sp"), CU("8.9.1", "vp"), CU("8.9.2", "va"), CU("8.9.3", "vb"),
 ];
+
+export { dg };

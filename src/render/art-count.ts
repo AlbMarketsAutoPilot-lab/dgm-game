@@ -15,6 +15,7 @@ import { type AFig, afig, type Solid6, solid6 } from "./art-area";
 import { type BPlot, bplot, type DPlot, dplot, type Hist, hist } from "./art-stat";
 import { type Calc, calc } from "./art-calc";
 import { type Arrows, arrows, type Sketch, sketch } from "./art-func";
+import { type Angs, angs } from "./art-angle";
 import { type Scat, scat, type TWay, tway } from "./art-biv";
 import { type OGrid, ogrid, type OTree, otree, type Spin, spin } from "./art-prob";
 import { type Circ, circ, type Parts, parts, type Rays, rays, type Slice, slice } from "./art-round";
@@ -147,7 +148,7 @@ export type CountPic =
   | BPlot
   | Spin
   | OTree
-  | Calc | Arrows | Sketch | Scat | TWay
+  | Calc | Arrows | Sketch | Angs | Scat | TWay
   | OGrid
   | Circ
   | Parts
@@ -920,6 +921,7 @@ export function countPic(p: CountPic): string {
     case "calc": return calc(p);
     case "arrows": return arrows(p);
     case "sketch": return sketch(p);
+    case "angs": return angs(p);
     case "scat": return scat(p);
     case "tway": return tway(p);
     case "ogrid": return ogrid(p);

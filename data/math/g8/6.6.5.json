@@ -1,0 +1,395 @@
+{
+  "id": "g8-6.6.5",
+  "number": "6.6.5",
+  "name": "Classify dilations",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Larger or smaller?",
+      "text": "A dilation with a scale factor greater than 1 is an enlargement: the image is larger than the figure. With a scale factor less than 1, but greater than 0, it is a reduction. Divide image by figure to find the scale factor. A percent works, too: write it as a fraction of 100. Two dilations in a row are one dilation; multiply the scale factors first, then decide. A rule is a dilation only if both coordinates are multiplied by the same number."
+    },
+    {
+      "heading": "Example",
+      "text": "A copier set to 160% makes a line of 50 into one of 80. The scale factor is 8/5, greater than 1: an **enlargement**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What kind of dilation takes PQR to P′Q′R′?",
+          "answer": "Reduction, factor 1/2",
+          "wrong": [
+            {
+              "option": "Enlargement, factor 1/2",
+              "text": "A scale factor less than 1 makes a figure smaller. P(2, −2) goes to (1, −1). Image ÷ figure: 1 ÷ 2 = 1/2."
+            },
+            {
+              "option": "Enlargement, factor 2",
+              "text": "The image is smaller, so the scale factor is less than 1. P(2, −2) goes to (1, −1). Image ÷ figure: 1 ÷ 2 = 1/2."
+            },
+            {
+              "option": "Reduction, factor 2",
+              "text": "Divide the image by the figure, not the other way around. P(2, −2) goes to (1, −1). Image ÷ figure: 1 ÷ 2 = 1/2."
+            }
+          ],
+          "right": "Reduction, factor 1/2. P(2, −2) goes to (1, −1). Image ÷ figure: 1 ÷ 2 = 1/2.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "figs": [
+              {
+                "p": [
+                  [
+                    2,
+                    -2
+                  ],
+                  [
+                    -4,
+                    -2
+                  ],
+                  [
+                    2,
+                    2
+                  ]
+                ],
+                "n": [
+                  "P",
+                  "Q",
+                  "R"
+                ]
+              },
+              {
+                "p": [
+                  [
+                    1,
+                    -1
+                  ],
+                  [
+                    -2,
+                    -1
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "n": [
+                  "P′",
+                  "Q′",
+                  "R′"
+                ],
+                "c": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which scale factor gives an enlargement?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2/3",
+              "text": "2/3 is less than 1. It makes the figure smaller. 3 is greater than 1."
+            },
+            {
+              "option": "3/4",
+              "text": "3/4 is less than 1. It makes the figure smaller. 3 is greater than 1."
+            },
+            {
+              "option": "5/6",
+              "text": "5/6 is less than 1. It makes the figure smaller. 3 is greater than 1."
+            }
+          ],
+          "right": "3. 3 is greater than 1."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A side of a poster changes from 33 to 44 centimeters in a dilation. Classify it.",
+          "answer": "Enlargement, factor 4/3",
+          "wrong": [
+            {
+              "option": "Reduction, factor 4/3",
+              "text": "A scale factor greater than 1 makes a figure larger. Image ÷ figure: 44 ÷ 33 = 4/3."
+            },
+            {
+              "option": "Enlargement, factor 3/4",
+              "text": "Divide the image by the figure, not the other way around. Image ÷ figure: 44 ÷ 33 = 4/3."
+            },
+            {
+              "option": "Reduction, factor 3/4",
+              "text": "The image is larger, so the scale factor is greater than 1. Image ÷ figure: 44 ÷ 33 = 4/3."
+            }
+          ],
+          "right": "Enlargement, factor 4/3. Image ÷ figure: 44 ÷ 33 = 4/3."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which rule is NOT a dilation? (x, y) → ?",
+          "answer": "(x + 8, y + 8)",
+          "wrong": [
+            {
+              "option": "(1/8 x, 1/8 y)",
+              "text": "Both coordinates are multiplied by the same number: a dilation. A dilation multiplies both coordinates by the same number."
+            },
+            {
+              "option": "(9x, 9y)",
+              "text": "Both coordinates are multiplied by the same number: a dilation. A dilation multiplies both coordinates by the same number."
+            },
+            {
+              "option": "(8/9 x, 8/9 y)",
+              "text": "Both coordinates are multiplied by the same number: a dilation. A dilation multiplies both coordinates by the same number."
+            }
+          ],
+          "right": "(x + 8, y + 8). A dilation multiplies both coordinates by the same number."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A copier is set to 140%. What does it do to a 20-centimeter line?",
+          "answer": "Enlargement, factor 7/5",
+          "wrong": [
+            {
+              "option": "Reduction, factor 7/5",
+              "text": "A scale factor greater than 1 makes a figure larger. 140% is 7/5. The line is then 28 centimeters long."
+            },
+            {
+              "option": "Enlargement, factor 5/7",
+              "text": "Divide the image by the figure, not the other way around. 140% is 7/5. The line is then 28 centimeters long."
+            },
+            {
+              "option": "Reduction, factor 5/7",
+              "text": "The image is larger, so the scale factor is greater than 1. 140% is 7/5. The line is then 28 centimeters long."
+            }
+          ],
+          "right": "Enlargement, factor 7/5. 140% is 7/5. The line is then 28 centimeters long."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A figure is dilated by 1/2, and its image by 3/4. What is the whole change?",
+          "answer": "Reduction, factor 3/8",
+          "wrong": [
+            {
+              "option": "Enlargement, factor 3/8",
+              "text": "A scale factor less than 1 makes a figure smaller. 1/2 × 3/4 = 3/8, and that is less than 1."
+            },
+            {
+              "option": "Enlargement, factor 8/3",
+              "text": "The image is smaller, so the scale factor is less than 1. 1/2 × 3/4 = 3/8, and that is less than 1."
+            },
+            {
+              "option": "Reduction, factor 8/3",
+              "text": "Divide the image by the figure, not the other way around. 1/2 × 3/4 = 3/8, and that is less than 1."
+            }
+          ],
+          "right": "Reduction, factor 3/8. 1/2 × 3/4 = 3/8, and that is less than 1."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Larger or smaller?",
+        "text": "A dilation with a scale factor greater than 1 is an enlargement: the image is larger than the figure. With a scale factor less than 1, but greater than 0, it is a reduction. Divide image by figure to find the scale factor. A percent works, too: write it as a fraction of 100. Two dilations in a row are one dilation; multiply the scale factors first, then decide. A rule is a dilation only if both coordinates are multiplied by the same number."
+      },
+      {
+        "heading": "Example",
+        "text": "A copier set to 160% makes a line of 50 into one of 80. The scale factor is 8/5, greater than 1: an **enlargement**."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Classify the dilation from KLM to K′L′M′.",
+            "answer": "Reduction, factor 1/2",
+            "wrong": [
+              {
+                "option": "Enlargement, factor 1/2",
+                "text": "A scale factor less than 1 makes a figure smaller. K(2, 0) goes to (1, 0). Image ÷ figure: 1 ÷ 2 = 1/2."
+              },
+              {
+                "option": "Reduction, factor 2",
+                "text": "Divide the image by the figure, not the other way around. K(2, 0) goes to (1, 0). Image ÷ figure: 1 ÷ 2 = 1/2."
+              },
+              {
+                "option": "Enlargement, factor 2",
+                "text": "The image is smaller, so the scale factor is less than 1. K(2, 0) goes to (1, 0). Image ÷ figure: 1 ÷ 2 = 1/2."
+              }
+            ],
+            "right": "Reduction, factor 1/2. K(2, 0) goes to (1, 0). Image ÷ figure: 1 ÷ 2 = 1/2.",
+            "pic": {
+              "kind": "quad4",
+              "x": 5,
+              "y": 3,
+              "pts": [],
+              "figs": [
+                {
+                  "p": [
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      -2,
+                      -2
+                    ],
+                    [
+                      2,
+                      2
+                    ]
+                  ],
+                  "n": [
+                    "K",
+                    "L",
+                    "M"
+                  ]
+                },
+                {
+                  "p": [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      -1,
+                      -1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ],
+                  "n": [
+                    "K′",
+                    "L′",
+                    "M′"
+                  ],
+                  "c": 1
+                }
+              ]
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Which scale factor gives a reduction?",
+            "answer": "1/3",
+            "wrong": [
+              {
+                "option": "2",
+                "text": "2 is greater than 1. It makes the figure larger. 1/3 is less than 1."
+              },
+              {
+                "option": "10/9",
+                "text": "10/9 is greater than 1. It makes the figure larger. 1/3 is less than 1."
+              },
+              {
+                "option": "3/2",
+                "text": "3/2 is greater than 1. It makes the figure larger. 1/3 is less than 1."
+              }
+            ],
+            "right": "1/3. 1/3 is less than 1."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A side of a banner changes from 48 to 36 inches in a dilation. Classify it.",
+            "answer": "Reduction, factor 3/4",
+            "wrong": [
+              {
+                "option": "Reduction, factor 4/3",
+                "text": "Divide the image by the figure, not the other way around. Image ÷ figure: 36 ÷ 48 = 3/4."
+              },
+              {
+                "option": "Enlargement, factor 3/4",
+                "text": "A scale factor less than 1 makes a figure smaller. Image ÷ figure: 36 ÷ 48 = 3/4."
+              },
+              {
+                "option": "Enlargement, factor 4/3",
+                "text": "The image is smaller, so the scale factor is less than 1. Image ÷ figure: 36 ÷ 48 = 3/4."
+              }
+            ],
+            "right": "Reduction, factor 3/4. Image ÷ figure: 36 ÷ 48 = 3/4."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Which rule is NOT a dilation? (x, y) → ?",
+            "answer": "(2x, y)",
+            "wrong": [
+              {
+                "option": "(2x, 2y)",
+                "text": "Both coordinates are multiplied by the same number: a dilation. A dilation multiplies both coordinates by the same number."
+              },
+              {
+                "option": "(3x, 3y)",
+                "text": "Both coordinates are multiplied by the same number: a dilation. A dilation multiplies both coordinates by the same number."
+              },
+              {
+                "option": "(2/3 x, 2/3 y)",
+                "text": "Both coordinates are multiplied by the same number: a dilation. A dilation multiplies both coordinates by the same number."
+              }
+            ],
+            "right": "(2x, y). A dilation multiplies both coordinates by the same number."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A copier is set to 40%. What does it do to a 40-inch line?",
+            "answer": "Reduction, factor 2/5",
+            "wrong": [
+              {
+                "option": "Enlargement, factor 5/2",
+                "text": "The image is smaller, so the scale factor is less than 1. 40% is 2/5. The line is then 16 inches long."
+              },
+              {
+                "option": "Reduction, factor 5/2",
+                "text": "Divide the image by the figure, not the other way around. 40% is 2/5. The line is then 16 inches long."
+              },
+              {
+                "option": "Enlargement, factor 2/5",
+                "text": "A scale factor less than 1 makes a figure smaller. 40% is 2/5. The line is then 16 inches long."
+              }
+            ],
+            "right": "Reduction, factor 2/5. 40% is 2/5. The line is then 16 inches long."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "First a dilation by 5/3, then one by 1/2. Classify both together.",
+            "answer": "Reduction, factor 5/6",
+            "wrong": [
+              {
+                "option": "Enlargement, factor 6/5",
+                "text": "The image is smaller, so the scale factor is less than 1. 5/3 × 1/2 = 5/6, and that is less than 1."
+              },
+              {
+                "option": "Enlargement, factor 5/6",
+                "text": "A scale factor less than 1 makes a figure smaller. 5/3 × 1/2 = 5/6, and that is less than 1."
+              },
+              {
+                "option": "Reduction, factor 6/5",
+                "text": "Divide the image by the figure, not the other way around. 5/3 × 1/2 = 5/6, and that is less than 1."
+              }
+            ],
+            "right": "Reduction, factor 5/6. 5/3 × 1/2 = 5/6, and that is less than 1."
+          }
+        ]
+      }
+    ]
+  }
+}

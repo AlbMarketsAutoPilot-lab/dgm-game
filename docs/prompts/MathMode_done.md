@@ -1961,7 +1961,16 @@
   **Metric and US:** 5.2.2, 5.3.2, 5.4.2, 5.4.4. **Tests:** `checkT5` in `test/g8/check05.ts` solves every system itself, reads lines
   from the drawn graphs, and knows each story in its own words. **Pictures:** no new kind (`quad4`, `plane` with two lines, `rtab`).
   Seen at 390x844, 360x640 and 844x390.
-- **Next:** Grade 8 Topic 6, in a new session (medium effort), from its card `docs/prompts/MathMode_M9_G8.md`, which ends with the
+- **Grade 8 Topic 6 "Congruence and Similarity" (M9, 24 Dec 2026), 28 chapters, 6.1.1 to 6.10.2** (owner's list, 10 lessons; no
+  chapter created; the "Checkpoint opportunity" lines are no chapters; "Also consider" items follow their Lesson's own).
+  `src/math/g8/t06.ts`, one set of question makers for all four kinds of moves (Common Core 8.G.A.1-5): translations, reflections, rotations about the origin and
+  dilations, by a graph, by coordinates and by a rule, also back from the image, with a missing number or a mistake to find; two moves
+  in a row, in the right order; congruent and similar figures explained by moves; scale factors; angle pairs at parallel lines, with
+  measures and with x; the angles of a triangle and its exterior angles; the angle-angle criterion, sides and angles of similar triangles.
+  **Metric and US:** 6.6.3, 6.6.5, 6.7.2, 6.10.2. **Tests:** `checkT6` in `test/g8/check06.ts` reads every move in words or as a rule,
+  moves the drawn corners itself, and measures angles and sides in the drawings. **Pictures:** `angs` (`src/render/art-angle.ts`) is
+  new; `quad4` has figures with their images (`figs`) and a mirror line (`mir`). Seen at 390x844, 360x640 and 844x390.
+- **Next:** Grade 8 Topic 7, in a new session (medium effort), from its card `docs/prompts/MathMode_M9_G8.md`, which ends with the
   prompts to paste.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

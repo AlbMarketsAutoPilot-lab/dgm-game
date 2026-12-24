@@ -1,0 +1,200 @@
+{
+  "id": "g8-6.3.4",
+  "number": "6.3.4",
+  "name": "Reflections and rotations: write the rule",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Read the signs",
+      "text": "Take a corner whose two numbers are different and compare it with its image. The same order, one sign changed: a reflection across an axis. (x, −y) belongs to the x-axis, and (−x, y) to the y-axis. The same order, both signs changed: a rotation of 180°. The numbers are switched: with no new sign, it is a reflection across the line y = x; (−y, x) is a turn of 90° counterclockwise, and (y, −x) one of 90° clockwise. All turns here are about the origin."
+    },
+    {
+      "heading": "Example",
+      "text": "P(30, 20) goes to P′(20, −30). The numbers are switched, and the old x has a new sign. The rule is **(x, y) → (y, −x)**, a turn of 90° clockwise."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which rule takes ABC to A′B′C′? (x, y) → ?",
+          "answer": "(x, −y)",
+          "wrong": [
+            {
+              "option": "(−y, x)",
+              "text": "That is a quarter turn, not a reflection. Look at A: (2, 0) goes to (2, 0). The other corners move the same way."
+            },
+            {
+              "option": "(−x, −y)",
+              "text": "Both signs changed: that is a half turn. A reflection across an axis changes one sign. Look at A: (2, 0) goes to (2, 0). The other corners move the same way."
+            },
+            {
+              "option": "(y, x)",
+              "text": "The coordinates are not switched when you reflect across an axis. Look at A: (2, 0) goes to (2, 0). The other corners move the same way."
+            }
+          ],
+          "right": "(x, −y). Look at A: (2, 0) goes to (2, 0). The other corners move the same way.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "figs": [
+              {
+                "p": [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    2,
+                    3
+                  ]
+                ],
+                "n": [
+                  "A",
+                  "B",
+                  "C"
+                ]
+              },
+              {
+                "p": [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    0,
+                    -3
+                  ],
+                  [
+                    2,
+                    -3
+                  ]
+                ],
+                "n": [
+                  "A′",
+                  "B′",
+                  "C′"
+                ],
+                "c": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the rule of the reflection across the x-axis? (x, y) → ?",
+          "answer": "(x, −y)",
+          "wrong": [
+            {
+              "option": "(−x, y)",
+              "text": "That is the reflection across the y-axis. Across the x-axis, (x, y) goes to (x, −y), so (4, −8) goes to (4, 8)."
+            },
+            {
+              "option": "(y, x)",
+              "text": "The coordinates are not switched when you reflect across an axis. Across the x-axis, (x, y) goes to (x, −y), so (4, −8) goes to (4, 8)."
+            },
+            {
+              "option": "(−y, x)",
+              "text": "That is a quarter turn, not a reflection. Across the x-axis, (x, y) goes to (x, −y), so (4, −8) goes to (4, 8)."
+            }
+          ],
+          "right": "(x, −y). Across the x-axis, (x, y) goes to (x, −y), so (4, −8) goes to (4, 8)."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Q(−7, −8) goes to Q′(−7, 8) in a reflection or a rotation. Which rule fits? (x, y) → ?",
+          "answer": "(x, −y)",
+          "wrong": [
+            {
+              "option": "(−x, y)",
+              "text": "That is the reflection across the y-axis. Across the x-axis, (x, y) goes to (x, −y), so (−7, −8) goes to (−7, 8)."
+            },
+            {
+              "option": "(−x, −y)",
+              "text": "Both signs changed: that is a half turn. A reflection across an axis changes one sign. Across the x-axis, (x, y) goes to (x, −y), so (−7, −8) goes to (−7, 8)."
+            },
+            {
+              "option": "(−y, x)",
+              "text": "That is a quarter turn, not a reflection. Across the x-axis, (x, y) goes to (x, −y), so (−7, −8) goes to (−7, 8)."
+            }
+          ],
+          "right": "(x, −y). Across the x-axis, (x, y) goes to (x, −y), so (−7, −8) goes to (−7, 8)."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What does the rule (x, y) → (−y, x) do to a figure?",
+          "answer": "Rotation of 90° counterclockwise about the origin",
+          "wrong": [
+            {
+              "option": "Rotation of 180° about the origin",
+              "text": "That is a half turn, 180°. Turned 90° counterclockwise, (x, y) goes to (−y, x), so (−9, −1) goes to (1, −9)."
+            },
+            {
+              "option": "Reflection across the y-axis",
+              "text": "Only one sign changed: that is the reflection across the y-axis. Turned 90° counterclockwise, (x, y) goes to (−y, x), so (−9, −1) goes to (1, −9)."
+            },
+            {
+              "option": "Reflection across the line y = x",
+              "text": "The coordinates are only switched. That is a reflection. Turned 90° counterclockwise, (x, y) goes to (−y, x), so (−9, −1) goes to (1, −9)."
+            }
+          ],
+          "right": "Rotation of 90° counterclockwise about the origin. Turned 90° counterclockwise, (x, y) goes to (−y, x), so (−9, −1) goes to (1, −9)."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Undo the rule (x, y) → (y, −x). Which rule do you need? (x, y) → ?",
+          "answer": "(−y, x)",
+          "wrong": [
+            {
+              "option": "(y, x)",
+              "text": "The coordinates are only switched. That is a reflection. The first move is the rotation of 90° clockwise about the origin, so the way back is the rotation of 90° counterclockwise about the origin."
+            },
+            {
+              "option": "(x, −y)",
+              "text": "Only one sign changed: that is the reflection across the x-axis. The first move is the rotation of 90° clockwise about the origin, so the way back is the rotation of 90° counterclockwise about the origin."
+            },
+            {
+              "option": "(y, −x)",
+              "text": "That moves it once more. You need the opposite. The first move is the rotation of 90° clockwise about the origin, so the way back is the rotation of 90° counterclockwise about the origin."
+            }
+          ],
+          "right": "(−y, x). The first move is the rotation of 90° clockwise about the origin, so the way back is the rotation of 90° counterclockwise about the origin."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which pair belongs to the rule (x, y) → (−y, x)?",
+          "answer": "(−5, −3) → (3, −5)",
+          "wrong": [
+            {
+              "option": "(11, −8) → (−8, −11)",
+              "text": "That is the turn in the other direction. (11, −8) goes to (8, 11). Turned 90° counterclockwise, (x, y) goes to (−y, x), so (−5, −3) goes to (3, −5)."
+            },
+            {
+              "option": "(9, −10) → (9, 10)",
+              "text": "Only one sign changed: that is the reflection across the x-axis. (9, −10) goes to (10, 9). Turned 90° counterclockwise, (x, y) goes to (−y, x), so (−5, −3) goes to (3, −5)."
+            },
+            {
+              "option": "(−5, −1) → (−1, −5)",
+              "text": "The coordinates are only switched. That is a reflection. (−5, −1) goes to (1, −5). Turned 90° counterclockwise, (x, y) goes to (−y, x), so (−5, −3) goes to (3, −5)."
+            }
+          ],
+          "right": "(−5, −3) → (3, −5). Turned 90° counterclockwise, (x, y) goes to (−y, x), so (−5, −3) goes to (3, −5)."
+        }
+      ]
+    }
+  ]
+}

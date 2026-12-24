@@ -1,0 +1,390 @@
+{
+  "id": "g8-6.3.3",
+  "number": "6.3.3",
+  "name": "Identify reflections, rotations, and translations",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Slide, flip or turn?",
+      "text": "In a translation, every corner moves the same distance in the same direction. In a reflection, the image is a mirror image: if the letters A, B, C run clockwise, A′, B′, C′ run counterclockwise. In a rotation, the figure turns about a point, and the letters keep their direction. All three keep the size. A dilation changes the size, but not the shape. In a rule, + and − alone mean a slide. One changed sign means a flip across an axis, and switched numbers with one changed sign mean a quarter turn."
+    },
+    {
+      "heading": "Example",
+      "text": "K(20, 30) and L(50, 30) go to K′(−20, 30) and L′(−50, 30). Only x changes its sign: a flip across the y-axis, a **reflection**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which move takes DEF to D′E′F′?",
+          "answer": "Rotation",
+          "wrong": [
+            {
+              "option": "Dilation",
+              "text": "A dilation changes the size. The figure turned, and its letters still run around in the same direction."
+            },
+            {
+              "option": "Reflection",
+              "text": "A reflection is a mirror image: the letters run around in the other direction. The figure turned, and its letters still run around in the same direction."
+            },
+            {
+              "option": "Translation",
+              "text": "In a translation, all corners slide the same way, and nothing turns. The figure turned, and its letters still run around in the same direction."
+            }
+          ],
+          "right": "Rotation. The figure turned, and its letters still run around in the same direction.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "figs": [
+              {
+                "p": [
+                  [
+                    2,
+                    -3
+                  ],
+                  [
+                    1,
+                    -3
+                  ],
+                  [
+                    1,
+                    -1
+                  ]
+                ],
+                "n": [
+                  "D",
+                  "E",
+                  "F"
+                ]
+              },
+              {
+                "p": [
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    3,
+                    1
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "n": [
+                  "D′",
+                  "E′",
+                  "F′"
+                ],
+                "c": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which move fits best? A suitcase rides on a straight airport belt.",
+          "answer": "Translation",
+          "wrong": [
+            {
+              "option": "Rotation",
+              "text": "In a rotation, the figure turns about a point. In a translation, all corners slide the same way, and nothing turns."
+            },
+            {
+              "option": "Dilation",
+              "text": "A dilation changes the size. In a translation, all corners slide the same way, and nothing turns."
+            },
+            {
+              "option": "Reflection",
+              "text": "A reflection is a mirror image: the letters run around in the other direction. In a translation, all corners slide the same way, and nothing turns."
+            }
+          ],
+          "right": "Translation. In a translation, all corners slide the same way, and nothing turns."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "On which graph is the orange image a translation?",
+          "answer": "A′(0, −1), B′(−1, −1), C′(−2, −2)",
+          "wrong": [
+            {
+              "option": "A′(2, 3), B′(1, 3), C′(0, 4)",
+              "text": "That is a reflection. A reflection is a mirror image: the letters run around in the other direction. In a translation, all corners slide the same way, and nothing turns."
+            },
+            {
+              "option": "A′(−3, −2), B′(−3, −1), C′(−4, 0)",
+              "text": "That is a rotation. In a rotation, the figure turns about a point. In a translation, all corners slide the same way, and nothing turns."
+            },
+            {
+              "option": "A′(3, 2), B′(3, 1), C′(4, 0)",
+              "text": "That is a rotation. In a rotation, the figure turns about a point. In a translation, all corners slide the same way, and nothing turns."
+            }
+          ],
+          "right": "A′(0, −1), B′(−1, −1), C′(−2, −2). In a translation, all corners slide the same way, and nothing turns.",
+          "optionPics": {
+            "A′(0, −1), B′(−1, −1), C′(−2, −2)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "figs": [
+                {
+                  "p": [
+                    [
+                      2,
+                      -3
+                    ],
+                    [
+                      1,
+                      -3
+                    ],
+                    [
+                      0,
+                      -4
+                    ]
+                  ],
+                  "n": [
+                    "A"
+                  ]
+                },
+                {
+                  "p": [
+                    [
+                      0,
+                      -1
+                    ],
+                    [
+                      -1,
+                      -1
+                    ],
+                    [
+                      -2,
+                      -2
+                    ]
+                  ],
+                  "n": [
+                    "A′"
+                  ],
+                  "c": 1
+                }
+              ]
+            },
+            "A′(2, 3), B′(1, 3), C′(0, 4)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "figs": [
+                {
+                  "p": [
+                    [
+                      2,
+                      -3
+                    ],
+                    [
+                      1,
+                      -3
+                    ],
+                    [
+                      0,
+                      -4
+                    ]
+                  ],
+                  "n": [
+                    "A"
+                  ]
+                },
+                {
+                  "p": [
+                    [
+                      2,
+                      3
+                    ],
+                    [
+                      1,
+                      3
+                    ],
+                    [
+                      0,
+                      4
+                    ]
+                  ],
+                  "n": [
+                    "A′"
+                  ],
+                  "c": 1
+                }
+              ]
+            },
+            "A′(−3, −2), B′(−3, −1), C′(−4, 0)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "figs": [
+                {
+                  "p": [
+                    [
+                      2,
+                      -3
+                    ],
+                    [
+                      1,
+                      -3
+                    ],
+                    [
+                      0,
+                      -4
+                    ]
+                  ],
+                  "n": [
+                    "A"
+                  ]
+                },
+                {
+                  "p": [
+                    [
+                      -3,
+                      -2
+                    ],
+                    [
+                      -3,
+                      -1
+                    ],
+                    [
+                      -4,
+                      0
+                    ]
+                  ],
+                  "n": [
+                    "A′"
+                  ],
+                  "c": 1
+                }
+              ]
+            },
+            "A′(3, 2), B′(3, 1), C′(4, 0)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "figs": [
+                {
+                  "p": [
+                    [
+                      2,
+                      -3
+                    ],
+                    [
+                      1,
+                      -3
+                    ],
+                    [
+                      0,
+                      -4
+                    ]
+                  ],
+                  "n": [
+                    "A"
+                  ]
+                },
+                {
+                  "p": [
+                    [
+                      3,
+                      2
+                    ],
+                    [
+                      3,
+                      1
+                    ],
+                    [
+                      4,
+                      0
+                    ]
+                  ],
+                  "n": [
+                    "A′"
+                  ],
+                  "c": 1
+                }
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Triangle A(1, −3), B(−4, −3), C(6, 9) has the image A′(1, 3), B′(−4, 3), C′(6, −9). Which kind of move is it?",
+          "answer": "Reflection",
+          "wrong": [
+            {
+              "option": "Translation",
+              "text": "In a translation, all corners slide the same way, and nothing turns. Across the x-axis, (x, y) goes to (x, −y), so (1, −3) goes to (1, 3). It is the reflection across the x-axis."
+            },
+            {
+              "option": "Rotation",
+              "text": "In a rotation, the figure turns about a point. Across the x-axis, (x, y) goes to (x, −y), so (1, −3) goes to (1, 3). It is the reflection across the x-axis."
+            },
+            {
+              "option": "Dilation",
+              "text": "A dilation changes the size. Across the x-axis, (x, y) goes to (x, −y), so (1, −3) goes to (1, 3). It is the reflection across the x-axis."
+            }
+          ],
+          "right": "Reflection. Across the x-axis, (x, y) goes to (x, −y), so (1, −3) goes to (1, 3). It is the reflection across the x-axis."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which move does this describe? All angles stay the same, but every side gets twice as long.",
+          "answer": "Dilation",
+          "wrong": [
+            {
+              "option": "Rotation",
+              "text": "In a rotation, the figure turns about a point. A dilation changes the size."
+            },
+            {
+              "option": "Translation",
+              "text": "In a translation, all corners slide the same way, and nothing turns. A dilation changes the size."
+            },
+            {
+              "option": "Reflection",
+              "text": "A reflection is a mirror image: the letters run around in the other direction. A dilation changes the size."
+            }
+          ],
+          "right": "Dilation. A dilation changes the size."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A figure moves by the rule (x, y) → (y, x). What kind of move is it?",
+          "answer": "Reflection",
+          "wrong": [
+            {
+              "option": "Translation",
+              "text": "In a translation, all corners slide the same way, and nothing turns. It is the reflection across the line y = x."
+            },
+            {
+              "option": "Dilation",
+              "text": "A dilation changes the size. It is the reflection across the line y = x."
+            },
+            {
+              "option": "Rotation",
+              "text": "In a rotation, the figure turns about a point. It is the reflection across the line y = x."
+            }
+          ],
+          "right": "Reflection. It is the reflection across the line y = x."
+        }
+      ]
+    }
+  ]
+}

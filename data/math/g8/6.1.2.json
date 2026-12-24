@@ -1,0 +1,149 @@
+{
+  "id": "g8-6.1.2",
+  "number": "6.1.2",
+  "name": "Translations: find the coordinates",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Add to x, add to y",
+      "text": "A translation changes coordinates by adding or subtracting. Right adds to x, left subtracts from x. Up adds to y, down subtracts from y. All points of a figure change by the same two numbers. So one point and its image tell you everything: compare their x, then their y, and do the same with the next point. If you know the image and look for the point, go back: do the opposite."
+    },
+    {
+      "heading": "Example",
+      "text": "Point K(25, −40) slides 60 units left and 15 units up. x is now 25 − 60 = −35, and y is −40 + 15 = −25. The image is **K′(−35, −25)**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Point W(5, 1) is translated 12 units right and 9 units up. Where is its image W′?",
+          "answer": "(17, 10)",
+          "wrong": [
+            {
+              "option": "(18, 10)",
+              "text": "That is one unit too far to the side. Right changes x: 5 + 12 = 17. Up changes y: 1 + 9 = 10."
+            },
+            {
+              "option": "(17, 11)",
+              "text": "That is one unit too far up or down. Right changes x: 5 + 12 = 17. Up changes y: 1 + 9 = 10."
+            },
+            {
+              "option": "(−7, 10)",
+              "text": "That goes left. Right makes x greater. Right changes x: 5 + 12 = 17. Up changes y: 1 + 9 = 10."
+            }
+          ],
+          "right": "(17, 10). Right changes x: 5 + 12 = 17. Up changes y: 1 + 9 = 10."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "On a map grid, a drone hovers at (4, −2). It flies 6 units right and 10 units down. Where is it now?",
+          "answer": "(10, −12)",
+          "wrong": [
+            {
+              "option": "(−2, −12)",
+              "text": "That goes left. Right makes x greater. Right changes x: 4 + 6 = 10. Down changes y: −2 − 10 = −12."
+            },
+            {
+              "option": "(−2, 8)",
+              "text": "That is the way back. The direction is wrong. Right changes x: 4 + 6 = 10. Down changes y: −2 − 10 = −12."
+            },
+            {
+              "option": "(−6, 4)",
+              "text": "The two numbers are switched: left and right belong to x, up and down to y. Right changes x: 4 + 6 = 10. Down changes y: −2 − 10 = −12."
+            }
+          ],
+          "right": "(10, −12). Right changes x: 4 + 6 = 10. Down changes y: −2 − 10 = −12."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A figure moves by the rule (x, y) → (x − 12, y + 4). Where does its corner Q(−9, 2) go?",
+          "answer": "(−21, 6)",
+          "wrong": [
+            {
+              "option": "(−21, 7)",
+              "text": "That is one unit too far up or down. Left changes x: −9 − 12 = −21. Up changes y: 2 + 4 = 6."
+            },
+            {
+              "option": "(3, −2)",
+              "text": "That is the way back. The direction is wrong. Left changes x: −9 − 12 = −21. Up changes y: 2 + 4 = 6."
+            },
+            {
+              "option": "(−22, 6)",
+              "text": "That is one unit too far to the side. Left changes x: −9 − 12 = −21. Up changes y: 2 + 4 = 6."
+            }
+          ],
+          "right": "(−21, 6). Left changes x: −9 − 12 = −21. Up changes y: 2 + 4 = 6."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A′(−4, −12) is an image. Before that, point A was translated 2 units left and 2 units down. What were the coordinates of A?",
+          "answer": "(−2, −10)",
+          "wrong": [
+            {
+              "option": "(−6, −10)",
+              "text": "That goes left. Right makes x greater. Go back: move 2 right and 2 up. Right changes x: −4 + 2 = −2. Up changes y: −12 + 2 = −10."
+            },
+            {
+              "option": "(−1, −10)",
+              "text": "That is one unit too far to the side. Go back: move 2 right and 2 up. Right changes x: −4 + 2 = −2. Up changes y: −12 + 2 = −10."
+            },
+            {
+              "option": "(−2, −14)",
+              "text": "That goes down. Up makes y greater. Go back: move 2 right and 2 up. Right changes x: −4 + 2 = −2. Up changes y: −12 + 2 = −10."
+            }
+          ],
+          "right": "(−2, −10). Go back: move 2 right and 2 up. Right changes x: −4 + 2 = −2. Up changes y: −12 + 2 = −10."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "In a translation, A(4, −9) has the image A′(−6, −4). What is the image of B(3, −2)?",
+          "answer": "(−7, 3)",
+          "wrong": [
+            {
+              "option": "(8, −12)",
+              "text": "The two numbers are switched: left and right belong to x, up and down to y. It is the translation 10 units left and 5 units up. Left changes x: 3 − 10 = −7. Up changes y: −2 + 5 = 3."
+            },
+            {
+              "option": "(13, 3)",
+              "text": "That goes right. Left makes x smaller. It is the translation 10 units left and 5 units up. Left changes x: 3 − 10 = −7. Up changes y: −2 + 5 = 3."
+            },
+            {
+              "option": "(−7, 4)",
+              "text": "That is one unit too far up or down. It is the translation 10 units left and 5 units up. Left changes x: 3 − 10 = −7. Up changes y: −2 + 5 = 3."
+            }
+          ],
+          "right": "(−7, 3). It is the translation 10 units left and 5 units up. Left changes x: 3 − 10 = −7. Up changes y: −2 + 5 = 3."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "B(a, −12) is translated 10 units left and 8 units up and lands on B′(−15, b). Find a and b.",
+          "answer": "a = −5, b = −4",
+          "wrong": [
+            {
+              "option": "a = −5, b = 4",
+              "text": "The sign of b is wrong. The rule is (x, y) → (x − 10, y + 8). So (−5, −12) goes to (−15, −4)."
+            },
+            {
+              "option": "a = −4, b = −5",
+              "text": "Here a and b are switched. The rule is (x, y) → (x − 10, y + 8). So (−5, −12) goes to (−15, −4)."
+            },
+            {
+              "option": "a = −5, b = −20",
+              "text": "For b, go forward from the point to the image. The rule is (x, y) → (x − 10, y + 8). So (−5, −12) goes to (−15, −4)."
+            }
+          ],
+          "right": "a = −5, b = −4. The rule is (x, y) → (x − 10, y + 8). So (−5, −12) goes to (−15, −4)."
+        }
+      ]
+    }
+  ]
+}

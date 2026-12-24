@@ -1,0 +1,387 @@
+{
+  "id": "g8-6.9.1",
+  "number": "6.9.1",
+  "name": "Find missing angles in triangles",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Three angles, 180°",
+      "text": "The three angles of every triangle make 180° together. If you know two, subtract both from 180. A right triangle has one angle of 90°, so its two other angles make 90°. In a triangle with two equal sides, the two angles at the third side are equal. In a picture with several triangles, go from one to the next: angles on a straight line make 180°, and vertical angles are equal."
+    },
+    {
+      "heading": "Example",
+      "text": "A triangle has two angles of 5° and 11°. 180 − 5 − 11 = 164, so the third angle is **164°**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How large is the third angle of the triangle?",
+          "answer": "73°",
+          "wrong": [
+            {
+              "option": "25°",
+              "text": "The three angles make 180°, not 90°. The three angles make 180°. 180 − 65 − 42 = 73."
+            },
+            {
+              "option": "63°",
+              "text": "That is 10 too little. The three angles make 180°. 180 − 65 − 42 = 73."
+            },
+            {
+              "option": "107°",
+              "text": "That is the sum of the two angles. Subtract it from 180°. The three angles make 180°. 180 − 65 − 42 = 73."
+            }
+          ],
+          "right": "73°. The three angles make 180°. 180 − 65 − 42 = 73.",
+          "pic": {
+            "kind": "angs",
+            "p": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                0.29570783996792294,
+                -0.6341475092601437
+              ]
+            ],
+            "seg": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                0,
+                2
+              ]
+            ],
+            "labs": [
+              [
+                0,
+                2,
+                1,
+                "65°"
+              ],
+              [
+                1,
+                0,
+                2,
+                "42°"
+              ],
+              [
+                2,
+                1,
+                0,
+                "?"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "One angle of a right triangle measures 57°. What is the measure of the other acute angle?",
+          "answer": "33°",
+          "wrong": [
+            {
+              "option": "23°",
+              "text": "Check the tens. 90 + 57 = 147, and 180 − 147 = 33."
+            },
+            {
+              "option": "57°",
+              "text": "The two acute angles are equal only if both measure 45°. 90 + 57 = 147, and 180 − 147 = 33."
+            },
+            {
+              "option": "43°",
+              "text": "Check the tens. 90 + 57 = 147, and 180 − 147 = 33."
+            }
+          ],
+          "right": "33°. 90 + 57 = 147, and 180 − 147 = 33."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The marked sides are equal. What is the measure of the ? angle?",
+          "answer": "44°",
+          "wrong": [
+            {
+              "option": "54°",
+              "text": "Check the tens. The angles at the third side are equal: (180 − 92) ÷ 2 = 44."
+            },
+            {
+              "option": "92°",
+              "text": "The two equal angles lie at the third side. The angles at the third side are equal: (180 − 92) ÷ 2 = 44."
+            },
+            {
+              "option": "46°",
+              "text": "Subtract from 180° first. The angles at the third side are equal: (180 − 92) ÷ 2 = 44."
+            }
+          ],
+          "right": "44°. The angles at the third side are equal: (180 − 92) ÷ 2 = 44.",
+          "pic": {
+            "kind": "angs",
+            "p": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                0.5,
+                -0.48284438740353697
+              ]
+            ],
+            "seg": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                0,
+                2
+              ]
+            ],
+            "labs": [
+              [
+                1,
+                0,
+                2,
+                "?"
+              ],
+              [
+                2,
+                1,
+                0,
+                "92°"
+              ]
+            ],
+            "eq": [
+              1,
+              2
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A triangle has the angles 38° and 88°. Find the third angle.",
+          "answer": "54°",
+          "wrong": [
+            {
+              "option": "52°",
+              "text": "The three angles make 180°, not 90°. The three angles make 180°. 180 − 38 − 88 = 54."
+            },
+            {
+              "option": "53°",
+              "text": "That is 1 too little. The three angles make 180°. 180 − 38 − 88 = 54."
+            },
+            {
+              "option": "142°",
+              "text": "Subtract 88°, too. The three angles make 180°. 180 − 38 − 88 = 54."
+            }
+          ],
+          "right": "54°. The three angles make 180°. 180 − 38 − 88 = 54."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Two triangles stand side by side. Find the ? angle.",
+          "answer": "42°",
+          "wrong": [
+            {
+              "option": "24°",
+              "text": "The two parts at the top are not equal. The whole triangle: 180 − 76 − 38 = 66 at the top. 66 − 24 = 42."
+            },
+            {
+              "option": "41°",
+              "text": "That is 1 too little. The whole triangle: 180 − 76 − 38 = 66 at the top. 66 − 24 = 42."
+            },
+            {
+              "option": "80°",
+              "text": "That is the angle at the bottom of the other triangle. The whole triangle: 180 − 76 − 38 = 66 at the top. 66 − 24 = 42."
+            }
+          ],
+          "right": "42°. The whole triangle: 180 − 76 − 38 = 66 at the top. 66 − 24 = 42.",
+          "pic": {
+            "kind": "angs",
+            "p": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                0.16303730691498963,
+                -0.6539069220296717
+              ],
+              [
+                0.27833874014084725,
+                0
+              ]
+            ],
+            "seg": [
+              [
+                0,
+                3
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "labs": [
+              [
+                0,
+                2,
+                1,
+                "76°"
+              ],
+              [
+                1,
+                0,
+                2,
+                "38°"
+              ],
+              [
+                2,
+                3,
+                0,
+                "24°"
+              ],
+              [
+                2,
+                1,
+                3,
+                "?"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The two triangles touch where two straight lines cross. Find the ? angle.",
+          "answer": "53°",
+          "wrong": [
+            {
+              "option": "40°",
+              "text": "The sides are not parallel, so this angle is not equal. At the crossing: 180 − 70 − 40 = 70. The vertical angle is equal, so 180 − 70 − 57 = 53."
+            },
+            {
+              "option": "123°",
+              "text": "Subtract the angle at the crossing, 70°, too. At the crossing: 180 − 70 − 40 = 70. The vertical angle is equal, so 180 − 70 − 57 = 53."
+            },
+            {
+              "option": "70°",
+              "text": "The sides are not parallel, so this angle is not equal. At the crossing: 180 − 70 − 40 = 70. The vertical angle is equal, so 180 − 70 − 57 = 53."
+            }
+          ],
+          "right": "53°. At the crossing: 180 − 70 − 40 = 70. The vertical angle is equal, so 180 − 70 − 57 = 53.",
+          "pic": {
+            "kind": "angs",
+            "p": [
+              [
+                0,
+                0
+              ],
+              [
+                0.5603329991864708,
+                0.3923493899380224
+              ],
+              [
+                0.819152044288992,
+                -0.5735764363510458
+              ],
+              [
+                -0.6611255886087996,
+                0.4629251208472129
+              ],
+              [
+                -0.6942673671609728,
+                -0.4861312440191214
+              ]
+            ],
+            "seg": [
+              [
+                1,
+                4
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            "labs": [
+              [
+                1,
+                0,
+                2,
+                "70°"
+              ],
+              [
+                2,
+                1,
+                0,
+                "40°"
+              ],
+              [
+                3,
+                4,
+                0,
+                "57°"
+              ],
+              [
+                4,
+                0,
+                3,
+                "?"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

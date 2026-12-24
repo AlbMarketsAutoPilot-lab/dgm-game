@@ -497,3 +497,5 @@ export const CHAPTERS: GkChapter[] = [
   CH("5.3.1", "sub"), CU("5.3.2", "suw"),
   CH("5.4.1", "eli"), CU("5.4.2", "elw"), CH("5.4.3", "any"), CU("5.4.4", "anw"),
 ];
+
+export { pt, Z, Zp };

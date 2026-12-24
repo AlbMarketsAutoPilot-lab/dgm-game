@@ -1,0 +1,395 @@
+{
+  "id": "g8-6.6.3",
+  "number": "6.6.3",
+  "name": "Dilations: find the scale factor",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Image divided by figure",
+      "text": "The scale factor tells how many times as long the image is. Divide a length of the image by the matching length of the figure. You may use sides, perimeters or distances from the center, but always image divided by figure. With coordinates and the center at the origin, divide the new x by the old x. A result greater than 1 means larger, less than 1 means smaller. The way back has the reciprocal as its scale factor. Two dilations in a row: multiply the scale factors."
+    },
+    {
+      "heading": "Example",
+      "text": "A line of 50 becomes 350. 350 ÷ 50 = 7, so the scale factor is **7**, and the way back has 1/7."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "ABC is dilated from the origin. Find the scale factor.",
+          "answer": "1/3",
+          "wrong": [
+            {
+              "option": "2/3",
+              "text": "That compares only the change with the first length. A(3, 0) goes to (1, 0). Image ÷ figure: 1 ÷ 3 = 1/3."
+            },
+            {
+              "option": "4/3",
+              "text": "Do not add the lengths first. A(3, 0) goes to (1, 0). Image ÷ figure: 1 ÷ 3 = 1/3."
+            },
+            {
+              "option": "3",
+              "text": "That is the way back: divide the image by the figure, not the figure by the image. A(3, 0) goes to (1, 0). Image ÷ figure: 1 ÷ 3 = 1/3."
+            }
+          ],
+          "right": "1/3. A(3, 0) goes to (1, 0). Image ÷ figure: 1 ÷ 3 = 1/3.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "figs": [
+              {
+                "p": [
+                  [
+                    3,
+                    0
+                  ],
+                  [
+                    -3,
+                    -3
+                  ],
+                  [
+                    -3,
+                    0
+                  ]
+                ],
+                "n": [
+                  "A",
+                  "B",
+                  "C"
+                ]
+              },
+              {
+                "p": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    -1,
+                    -1
+                  ],
+                  [
+                    -1,
+                    0
+                  ]
+                ],
+                "n": [
+                  "A′",
+                  "B′",
+                  "C′"
+                ],
+                "c": 1
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A dilation from the origin takes W(3, −12) to W′(1, −4). What is the scale factor?",
+          "answer": "1/3",
+          "wrong": [
+            {
+              "option": "2/3",
+              "text": "That compares only the change with the first length. 1 ÷ 3 = 1/3, and −4 ÷ (−12) = 1/3."
+            },
+            {
+              "option": "4/3",
+              "text": "Do not add the lengths first. 1 ÷ 3 = 1/3, and −4 ÷ (−12) = 1/3."
+            },
+            {
+              "option": "3",
+              "text": "That is the way back: divide the image by the figure, not the figure by the image. 1 ÷ 3 = 1/3, and −4 ÷ (−12) = 1/3."
+            }
+          ],
+          "right": "1/3. 1 ÷ 3 = 1/3, and −4 ÷ (−12) = 1/3."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A designer dilates a photo. A line of 6 centimeters was 15 centimeters long before. Find the scale factor.",
+          "answer": "2/5",
+          "wrong": [
+            {
+              "option": "1/5",
+              "text": "That is 1/5 too little. Image ÷ figure: 6 ÷ 15 = 2/5."
+            },
+            {
+              "option": "9",
+              "text": "That is the difference. A scale factor is a quotient. Image ÷ figure: 6 ÷ 15 = 2/5."
+            },
+            {
+              "option": "7/5",
+              "text": "Do not add the lengths first. Image ÷ figure: 6 ÷ 15 = 2/5."
+            }
+          ],
+          "right": "2/5. Image ÷ figure: 6 ÷ 15 = 2/5."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The image of a rectangle of 25 by 30 meters has a perimeter of 44 meters. What scale factor was used?",
+          "answer": "2/5",
+          "wrong": [
+            {
+              "option": "1/5",
+              "text": "That is 1/5 too little. The first perimeter is 110. Image ÷ figure: 44 ÷ 110 = 2/5."
+            },
+            {
+              "option": "7/5",
+              "text": "Do not add the lengths first. The first perimeter is 110. Image ÷ figure: 44 ÷ 110 = 2/5."
+            },
+            {
+              "option": "3/5",
+              "text": "That compares only the change with the first length. The first perimeter is 110. Image ÷ figure: 44 ÷ 110 = 2/5."
+            }
+          ],
+          "right": "2/5. The first perimeter is 110. Image ÷ figure: 44 ÷ 110 = 2/5."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "O is the center of a dilation. A lies between O and A′, with OA = 3 centimeters and AA′ = 6 centimeters. What is the scale factor?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "3/2",
+              "text": "Divide OA′ by OA, not by AA′. OA′ = 3 + 6 = 9, and 9 ÷ 3 = 3."
+            },
+            {
+              "option": "1/3",
+              "text": "That is the way back: divide OA′ by OA. OA′ = 3 + 6 = 9, and 9 ÷ 3 = 3."
+            },
+            {
+              "option": "6",
+              "text": "That is a distance, not a quotient. OA′ = 3 + 6 = 9, and 9 ÷ 3 = 3."
+            }
+          ],
+          "right": "3. OA′ = 3 + 6 = 9, and 9 ÷ 3 = 3."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A side of 20 centimeters is dilated by 4/5, and its image is dilated again. Now it is 40 centimeters long. What was the second scale factor?",
+          "answer": "5/2",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "That is the scale factor of both dilations together. The first image is 4/5 × 20 = 16 long. 40 ÷ 16 = 5/2."
+            },
+            {
+              "option": "4/5",
+              "text": "That is the first scale factor. The first image is 4/5 × 20 = 16 long. 40 ÷ 16 = 5/2."
+            },
+            {
+              "option": "2/5",
+              "text": "That is the way back. The first image is 4/5 × 20 = 16 long. 40 ÷ 16 = 5/2."
+            }
+          ],
+          "right": "5/2. The first image is 4/5 × 20 = 16 long. 40 ÷ 16 = 5/2."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Image divided by figure",
+        "text": "The scale factor tells how many times as long the image is. Divide a length of the image by the matching length of the figure. You may use sides, perimeters or distances from the center, but always image divided by figure. With coordinates and the center at the origin, divide the new x by the old x. A result greater than 1 means larger, less than 1 means smaller. The way back has the reciprocal as its scale factor. Two dilations in a row: multiply the scale factors."
+      },
+      {
+        "heading": "Example",
+        "text": "A line of 50 becomes 350. 350 ÷ 50 = 7, so the scale factor is **7**, and the way back has 1/7."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "DEF is dilated from the origin. Find the scale factor.",
+            "answer": "1/2",
+            "wrong": [
+              {
+                "option": "3/2",
+                "text": "Do not add the lengths first. D(4, 0) goes to (2, 0). Image ÷ figure: 2 ÷ 4 = 1/2."
+              },
+              {
+                "option": "2",
+                "text": "That is the difference. A scale factor is a quotient. D(4, 0) goes to (2, 0). Image ÷ figure: 2 ÷ 4 = 1/2."
+              },
+              {
+                "option": "1",
+                "text": "That is 1/2 too much. D(4, 0) goes to (2, 0). Image ÷ figure: 2 ÷ 4 = 1/2."
+              }
+            ],
+            "right": "1/2. D(4, 0) goes to (2, 0). Image ÷ figure: 2 ÷ 4 = 1/2.",
+            "pic": {
+              "kind": "quad4",
+              "x": 5,
+              "y": 3,
+              "pts": [],
+              "figs": [
+                {
+                  "p": [
+                    [
+                      4,
+                      0
+                    ],
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      0,
+                      2
+                    ]
+                  ],
+                  "n": [
+                    "D",
+                    "E",
+                    "F"
+                  ]
+                },
+                {
+                  "p": [
+                    [
+                      2,
+                      0
+                    ],
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      0,
+                      1
+                    ]
+                  ],
+                  "n": [
+                    "D′",
+                    "E′",
+                    "F′"
+                  ],
+                  "c": 1
+                }
+              ]
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A dilation from the origin takes B(14, 5) to B′(42, 15). What is the scale factor?",
+            "answer": "3",
+            "wrong": [
+              {
+                "option": "1/3",
+                "text": "That is the way back: divide the image by the figure, not the figure by the image. 42 ÷ 14 = 3, and 15 ÷ 5 = 3."
+              },
+              {
+                "option": "4",
+                "text": "Do not add the lengths first. 42 ÷ 14 = 3, and 15 ÷ 5 = 3."
+              },
+              {
+                "option": "28",
+                "text": "That is the difference. A scale factor is a quotient. 42 ÷ 14 = 3, and 15 ÷ 5 = 3."
+              }
+            ],
+            "right": "3. 42 ÷ 14 = 3, and 15 ÷ 5 = 3."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A map is dilated. A side of 16 inches becomes 8 inches long. What is the scale factor?",
+            "answer": "1/2",
+            "wrong": [
+              {
+                "option": "3/2",
+                "text": "Do not add the lengths first. Image ÷ figure: 8 ÷ 16 = 1/2."
+              },
+              {
+                "option": "8",
+                "text": "That is the difference. A scale factor is a quotient. Image ÷ figure: 8 ÷ 16 = 1/2."
+              },
+              {
+                "option": "2",
+                "text": "That is the way back: divide the image by the figure, not the figure by the image. Image ÷ figure: 8 ÷ 16 = 1/2."
+              }
+            ],
+            "right": "1/2. Image ÷ figure: 8 ÷ 16 = 1/2."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The image of a rectangle of 16 by 24 feet has a perimeter of 60 feet. What scale factor was used?",
+            "answer": "3/4",
+            "wrong": [
+              {
+                "option": "5/32",
+                "text": "Compare the two perimeters, not a perimeter with an area. The first perimeter is 80. Image ÷ figure: 60 ÷ 80 = 3/4."
+              },
+              {
+                "option": "20",
+                "text": "That is the difference. A scale factor is a quotient. The first perimeter is 80. Image ÷ figure: 60 ÷ 80 = 3/4."
+              },
+              {
+                "option": "3/2",
+                "text": "You need the perimeter of the first rectangle: add all four sides. The first perimeter is 80. Image ÷ figure: 60 ÷ 80 = 3/4."
+              }
+            ],
+            "right": "3/4. The first perimeter is 80. Image ÷ figure: 60 ÷ 80 = 3/4."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A dilation has the center O. The distance from O to A is 27 inches, and A′ is 18 inches farther out. Find the scale factor.",
+            "answer": "5/3",
+            "wrong": [
+              {
+                "option": "3/5",
+                "text": "That is the way back: divide OA′ by OA. OA′ = 27 + 18 = 45, and 45 ÷ 27 = 5/3."
+              },
+              {
+                "option": "18",
+                "text": "That is a distance, not a quotient. OA′ = 27 + 18 = 45, and 45 ÷ 27 = 5/3."
+              },
+              {
+                "option": "5/2",
+                "text": "Divide OA′ by OA, not by AA′. OA′ = 27 + 18 = 45, and 45 ÷ 27 = 5/3."
+              }
+            ],
+            "right": "5/3. OA′ = 27 + 18 = 45, and 45 ÷ 27 = 5/3."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A side of 12 inches is dilated by 5/4, and its image is dilated again. Now it is 60 inches long. What was the second scale factor?",
+            "answer": "4",
+            "wrong": [
+              {
+                "option": "25/4",
+                "text": "Divide by 5/4, do not multiply. The first image is 5/4 × 12 = 15 long. 60 ÷ 15 = 4."
+              },
+              {
+                "option": "5",
+                "text": "That is the scale factor of both dilations together. The first image is 5/4 × 12 = 15 long. 60 ÷ 15 = 4."
+              },
+              {
+                "option": "6",
+                "text": "That is 2 too much. The first image is 5/4 × 12 = 15 long. 60 ÷ 15 = 4."
+              }
+            ],
+            "right": "4. The first image is 5/4 × 12 = 15 long. 60 ÷ 15 = 4."
+          }
+        ]
+      }
+    ]
+  }
+}
