@@ -89,6 +89,9 @@ nearest Topic alone (table below).
   In `art-func.ts` (Grade 8 Topic 3): `arrows` arrow diagram from inputs to outputs, `sketch` graph of a story without a scale, straight or
   curved parts, parts with letters (`names`) or whole x-values (`nx`); `sm: true` in both when the picture is an answer. `quad4` with
   `crv: [[[x, y], …]]` draws curves through close points (`shp` and `fn5` in `g8/t03.ts` make them; export them there when needed).
+  In `art-biv.ts` (Grade 8 Topic 4): `scat` scatter plot (letters, lines, ringed places, axes that start at any number; `bare` without
+  numbers), `tway` two-way table ("?" red); `sm: true` in both when the picture is an answer. `cloud` in `g8/t04.ts` draws dots of a
+  wanted kind (`up`, `wdown`, `none`, `hill`, …) and measures them; export it there when needed.
 - **A new kind only when a chapter needs it**: one kind
   with options, not several alike; the look of the others; numbers readable at 844x390 (grids at most 6 spaces high,
   `quad4` 5 across and 3 up); texts in a picture question at most two lines on a phone.
@@ -163,6 +166,8 @@ Do as Grade 7 Topic 1 did, with g8. The model is its commit (print it without th
 - `check02.ts` has readers for equations and lines (`root`, `lin`, `line`, `through`, `sameLine`): export them there, do not copy them.
 - `check03.ts` reads curves (`meet`: where a curve meets a vertical or horizontal line) and graphs of stories (`drawn`, `inWords`).
 - Two lines with the letters A and B must not end at the same place (`ends` in `t03.ts`), or one letter covers the other.
+- `check04.ts` measures dots (`fit`, `curve`, `kind`): export them there, do not copy them.
+- Above four answers over the full width, a picture is only about 100 px high at 360x640: leave out axis numbers nobody needs.
 - A big table above four graphs makes them too small at 360x640: put the x-values into the question, or give the table 4 columns.
 - `m · x` with a fraction m: multiply first, then divide (`(m[0] * x) / m[1]`), never `nv(m) * x`.
 - For screenshots use the built and previewed `quiz.html`; the dev server takes minutes.

@@ -1,0 +1,301 @@
+{
+  "id": "g8-4.1.3",
+  "number": "4.1.3",
+  "name": "Outliers in scatter plots",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Far from the pattern",
+      "text": "An outlier is a dot that lies far away from the pattern of the others. Think of a line or a band through most of the dots: a dot far above or below it is an outlier. A dot far to the right is no outlier if it still follows the pattern. If you know the line, find its y for the x of the dot, and compare. An outlier can be a mistake, or a special case. Read both of its numbers to see what it tells you."
+    },
+    {
+      "heading": "Example",
+      "text": "The dots lie close to y = 100x + 500. For x = 7, the line gives **1,200**. The dot (7, 1,190) is close to it, but (7, 300) is an outlier."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which dot is an outlier?",
+          "answer": "Dot D",
+          "wrong": [
+            {
+              "option": "Dot A",
+              "text": "This dot follows the pattern of the others. It lies far away from the pattern of all the other dots."
+            },
+            {
+              "option": "Dot B",
+              "text": "This dot follows the pattern of the others. It lies far away from the pattern of all the other dots."
+            },
+            {
+              "option": "Dot C",
+              "text": "This dot follows the pattern of the others. It lies far away from the pattern of all the other dots."
+            }
+          ],
+          "right": "Dot D. It lies far away from the pattern of all the other dots.",
+          "pic": {
+            "kind": "scat",
+            "nx": 10,
+            "ny": 6,
+            "sx": 2,
+            "sy": 10,
+            "pts": [
+              [
+                4,
+                48
+              ],
+              [
+                5,
+                41
+              ],
+              [
+                7,
+                37
+              ],
+              [
+                9,
+                32
+              ],
+              [
+                15,
+                18
+              ],
+              [
+                16,
+                13
+              ],
+              [
+                17,
+                8
+              ],
+              [
+                17,
+                35
+              ],
+              [
+                18,
+                12
+              ]
+            ],
+            "xl": "songs",
+            "yl": "minutes",
+            "lab": [
+              "",
+              "",
+              "C",
+              "A",
+              "",
+              "",
+              "",
+              "D",
+              "B"
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "(1, 20), (2, 24), (4, 13), (6, 40), (7, 44): which pair does not follow the pattern?",
+          "answer": "(4, 13)",
+          "wrong": [
+            {
+              "option": "(1, 20)",
+              "text": "This pair follows the pattern of the others. The second numbers rise by about 4 for each 1 across, but 13 is far from that."
+            },
+            {
+              "option": "(6, 40)",
+              "text": "This pair follows the pattern of the others. The second numbers rise by about 4 for each 1 across, but 13 is far from that."
+            },
+            {
+              "option": "(7, 44)",
+              "text": "This pair follows the pattern of the others. The second numbers rise by about 4 for each 1 across, but 13 is far from that."
+            }
+          ],
+          "right": "(4, 13). The second numbers rise by about 4 for each 1 across, but 13 is far from that."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Larger homes mostly have a higher rent. One outlier lies far to the left and high up in the plot. What do you know about it?",
+          "answer": "A small home with a high rent",
+          "wrong": [
+            {
+              "option": "A large home with a low rent",
+              "text": "That is far to the right and low down. Across you read the first thing, and up the second one."
+            },
+            {
+              "option": "A small home with a low rent",
+              "text": "That is far to the left and low down. Across you read the first thing, and up the second one."
+            },
+            {
+              "option": "A large home with a high rent",
+              "text": "That is far to the right and high up. Across you read the first thing, and up the second one."
+            }
+          ],
+          "right": "A small home with a high rent. Across you read the first thing, and up the second one."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many dots lie far away from the pattern?",
+          "answer": "0",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "All dots are close to one line, so none is an outlier. All the dots are close to one line."
+            },
+            {
+              "option": "2",
+              "text": "All dots are close to one line, so none is an outlier. All the dots are close to one line."
+            },
+            {
+              "option": "3",
+              "text": "All dots are close to one line, so none is an outlier. All the dots are close to one line."
+            }
+          ],
+          "right": "0. All the dots are close to one line.",
+          "pic": {
+            "kind": "scat",
+            "nx": 10,
+            "ny": 6,
+            "sx": 1,
+            "sy": 10,
+            "pts": [
+              [
+                1,
+                6
+              ],
+              [
+                1.5,
+                13
+              ],
+              [
+                2,
+                17
+              ],
+              [
+                3,
+                21
+              ],
+              [
+                3.5,
+                25
+              ],
+              [
+                5.5,
+                32
+              ],
+              [
+                8,
+                43
+              ],
+              [
+                8.5,
+                47
+              ],
+              [
+                9,
+                53
+              ]
+            ],
+            "xl": "hours",
+            "yl": "points"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The dots of a plot lie close to the line y = −4x + 86. Which dot is far away from this line?",
+          "answer": "(10, 26)",
+          "wrong": [
+            {
+              "option": "(8, 52)",
+              "text": "The line gives 54 for x = 8, so 52 is close. The line gives 46 for x = 10, and 26 is far from that."
+            },
+            {
+              "option": "(4, 68)",
+              "text": "The line gives 70 for x = 4, so 68 is close. The line gives 46 for x = 10, and 26 is far from that."
+            },
+            {
+              "option": "(11, 41)",
+              "text": "The line gives 42 for x = 11, so 41 is close. The line gives 46 for x = 10, and 26 is far from that."
+            }
+          ],
+          "right": "(10, 26). The line gives 46 for x = 10, and 26 is far from that."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which new dot would be an outlier here?",
+          "answer": "(8, 11)",
+          "wrong": [
+            {
+              "option": "(3, 48)",
+              "text": "This dot would lie in the pattern of the others. It would lie far away from the pattern of the dots."
+            },
+            {
+              "option": "(18, 11)",
+              "text": "This dot would lie in the pattern of the others. It would lie far away from the pattern of the dots."
+            },
+            {
+              "option": "(2, 53)",
+              "text": "This dot would lie in the pattern of the others. It would lie far away from the pattern of the dots."
+            }
+          ],
+          "right": "(8, 11). It would lie far away from the pattern of the dots.",
+          "pic": {
+            "kind": "scat",
+            "nx": 10,
+            "ny": 6,
+            "sx": 2,
+            "sy": 10,
+            "pts": [
+              [
+                2,
+                47
+              ],
+              [
+                3,
+                51
+              ],
+              [
+                5,
+                47
+              ],
+              [
+                6,
+                38
+              ],
+              [
+                9,
+                33
+              ],
+              [
+                11,
+                24
+              ],
+              [
+                14,
+                21
+              ],
+              [
+                16,
+                14
+              ],
+              [
+                18,
+                9
+              ]
+            ],
+            "xl": "weeks",
+            "yl": "minutes"
+          }
+        }
+      ]
+    }
+  ]
+}

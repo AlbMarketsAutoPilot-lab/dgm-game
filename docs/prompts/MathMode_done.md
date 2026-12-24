@@ -1942,7 +1942,17 @@
   **Metric and US:** 3.3.4, 3.4.3, 3.4.6. **Tests:** `checkT3` in `test/g8/check03.ts` reads the answer from the drawn arrows, curves, lines
   and tables, and knows each story in its own words. **Pictures** (`src/render/art-func.ts`): `arrows` and `sketch` are new, and `quad4`
   draws curves (`crv`). Seen at 390x844, 360x640 and 844x390.
-- **Next:** Grade 8 Topic 4, in a new session (medium effort), from its card `docs/prompts/MathMode_M9_G8.md`, which ends with the
+- **Grade 8 Topic 4 "Investigate Bivariate Data" (M9, 24 Dec 2026), 10 chapters, 4.1.1 to 4.5.1** (owner's list, 5 lessons; one
+  chapter created: 4.5.1 "Interpret two-way relative frequency tables", because the list has none for Lesson 4-5; the "Checkpoint
+  opportunity" lines are no chapters). `src/math/g8/t04.ts`, 60 question makers (Common Core 8.SP.A.1-4): dots from tables, scales and
+  mistakes in a plot; positive, negative and no association, clusters, gaps, counting dots; outliers, also in pairs and beside a line;
+  linear or not, strong or weak, and why two things that go together need not cause each other; the best of four lines, and what is
+  wrong with a line; slope and start in a story; predictions, also past the plot and backwards; equations of drawn lines, of two
+  points and of stories; two-way tables with missing numbers; percents of all, of a row and of a column, and association in a table.
+  **Metric and US:** 4.3.1, 4.3.2. **Tests:** `checkT4` in `test/g8/check04.ts` measures the kind of an association, the outliers and
+  the fit of a line from the drawn dots, and reads tables cell by cell. **Pictures** (`src/render/art-biv.ts`): `scat` and `tway` are
+  new. Seen at 390x844, 360x640 and 844x390.
+- **Next:** Grade 8 Topic 5, in a new session (medium effort), from its card `docs/prompts/MathMode_M9_G8.md`, which ends with the
   prompts to paste.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

@@ -1,0 +1,336 @@
+{
+  "id": "g8-4.1.1",
+  "number": "4.1.1",
+  "name": "Create scatter plots",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two numbers make one dot",
+      "text": "A scatter plot shows two facts about each person or thing, for example the age and the price of each car. Every pair of numbers is one dot: go across to the first number, then up to the second. Do not join the dots. First choose the scale: the step for each space must be large enough that all data fit, and small enough that they fill most of the axis. An axis may also start at a number other than 0; then count the spaces from there."
+    },
+    {
+      "heading": "Example",
+      "text": "The prices go up to 8,700, and the axis has 9 spaces. With 1,000 for each space it ends at 9,000, so all fit. A car with (12, 6,000) is a dot **6 spaces** up."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which data can you show in a scatter plot?",
+          "answer": "Steps per day and sleep of 30 adults",
+          "wrong": [
+            {
+              "option": "The favorite sport of 30 students",
+              "text": "A sport is no number, and there is only one fact for each student. Each dot needs two numbers that belong together."
+            },
+            {
+              "option": "The eye color of 30 people",
+              "text": "A color is no number. Each dot needs two numbers that belong together."
+            },
+            {
+              "option": "The heights of 30 trees",
+              "text": "That is only one number for each tree. Each dot needs two numbers that belong together."
+            }
+          ],
+          "right": "Steps per day and sleep of 30 adults. Each dot needs two numbers that belong together."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Plot the table, guests across. Which dot is wrong?",
+          "answer": "(39, 40)",
+          "wrong": [
+            {
+              "option": "(50, 13)",
+              "text": "This dot is right: 50 across and 13 up are in one column. The numbers are switched: 40 goes across and 39 up."
+            },
+            {
+              "option": "(80, 31)",
+              "text": "This dot is right: 80 across and 31 up are in one column. The numbers are switched: 40 goes across and 39 up."
+            },
+            {
+              "option": "(20, 20)",
+              "text": "This dot is right: 20 across and 20 up are in one column. The numbers are switched: 40 goes across and 39 up."
+            }
+          ],
+          "right": "(39, 40). The numbers are switched: 40 goes across and 39 up.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "guests",
+              "drinks"
+            ],
+            "rows": [
+              [
+                20,
+                50,
+                80,
+                40
+              ],
+              [
+                20,
+                13,
+                31,
+                39
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "(2, 3), (3, 5), (5, 1), (6, 2): which scatter plot is it?",
+          "answer": "Dots at (2, 3), (3, 5), (5, 1), (6, 2)",
+          "wrong": [
+            {
+              "option": "Dots at (2, 5), (3, 5), (5, 1), (6, 2)",
+              "text": "Look above 2: the dot should be at 3. Go across to the first number, then up to the second."
+            },
+            {
+              "option": "Dots at (2, 4), (3, 2), (5, 6), (6, 5)",
+              "text": "Here the heights are counted from the top. Go across to the first number, then up to the second."
+            },
+            {
+              "option": "Dots at (1, 5), (2, 6), (3, 2), (5, 3)",
+              "text": "Here the two numbers of each pair are switched. The first number goes across. Go across to the first number, then up to the second."
+            }
+          ],
+          "right": "Dots at (2, 3), (3, 5), (5, 1), (6, 2). Go across to the first number, then up to the second.",
+          "optionPics": {
+            "Dots at (2, 3), (3, 5), (5, 1), (6, 2)": {
+              "kind": "scat",
+              "nx": 6,
+              "ny": 6,
+              "sx": 1,
+              "sy": 1,
+              "pts": [
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ]
+              ],
+              "sm": true
+            },
+            "Dots at (2, 5), (3, 5), (5, 1), (6, 2)": {
+              "kind": "scat",
+              "nx": 6,
+              "ny": 6,
+              "sx": 1,
+              "sy": 1,
+              "pts": [
+                [
+                  2,
+                  5
+                ],
+                [
+                  3,
+                  5
+                ],
+                [
+                  5,
+                  1
+                ],
+                [
+                  6,
+                  2
+                ]
+              ],
+              "sm": true
+            },
+            "Dots at (2, 4), (3, 2), (5, 6), (6, 5)": {
+              "kind": "scat",
+              "nx": 6,
+              "ny": 6,
+              "sx": 1,
+              "sy": 1,
+              "pts": [
+                [
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  5,
+                  6
+                ],
+                [
+                  6,
+                  5
+                ]
+              ],
+              "sm": true
+            },
+            "Dots at (1, 5), (2, 6), (3, 2), (5, 3)": {
+              "kind": "scat",
+              "nx": 6,
+              "ny": 6,
+              "sx": 1,
+              "sy": 1,
+              "pts": [
+                [
+                  1,
+                  5
+                ],
+                [
+                  2,
+                  6
+                ],
+                [
+                  3,
+                  2
+                ],
+                [
+                  5,
+                  3
+                ]
+              ],
+              "sm": true
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The weights go from 4 to 36. The axis starts at 0 and has 8 spaces. Which step for each space fits best?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "All data fit, but they fill a smaller part of the axis than needed. Then the axis ends at 40, just past 36."
+            },
+            {
+              "option": "20",
+              "text": "All data fit, but they fill a smaller part of the axis than needed. Then the axis ends at 40, just past 36."
+            },
+            {
+              "option": "25",
+              "text": "All data fit, but they fill a smaller part of the axis than needed. Then the axis ends at 40, just past 36."
+            }
+          ],
+          "right": "5. Then the axis ends at 40, just past 36."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which row of the table has its dot in the wrong place?",
+          "answer": "(6, 20)",
+          "wrong": [
+            {
+              "option": "(10, 30)",
+              "text": "This dot is in its place: 10 across and 30 up. Above 6 the plot has 40, but the table says 20."
+            },
+            {
+              "option": "(12, 40)",
+              "text": "This dot is in its place: 12 across and 40 up. Above 6 the plot has 40, but the table says 20."
+            },
+            {
+              "option": "(16, 40)",
+              "text": "This dot is in its place: 16 across and 40 up. Above 6 the plot has 40, but the table says 20."
+            }
+          ],
+          "right": "(6, 20). Above 6 the plot has 40, but the table says 20.",
+          "pic": {
+            "kind": "plane",
+            "x": 8,
+            "y": 6,
+            "sx": 2,
+            "sy": 10,
+            "pts": [
+              [
+                6,
+                40
+              ],
+              [
+                8,
+                20
+              ],
+              [
+                10,
+                30
+              ],
+              [
+                12,
+                40
+              ],
+              [
+                16,
+                40
+              ]
+            ],
+            "xl": "games",
+            "yl": "goals",
+            "tab": {
+              "head": [
+                "games",
+                "goals"
+              ],
+              "rows": [
+                [
+                  6,
+                  20
+                ],
+                [
+                  8,
+                  20
+                ],
+                [
+                  10,
+                  30
+                ],
+                [
+                  12,
+                  40
+                ],
+                [
+                  16,
+                  40
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "One axis starts at 20 absences, the other at 60 points. One space is 2 absences across and 10 points up. A dot is 5 spaces across and 7 up. Which data does it show?",
+          "answer": "(30, 130)",
+          "wrong": [
+            {
+              "option": "(10, 70)",
+              "text": "Add the starts of the axes, 20 and 60. 20 + 5 × 2 = 30, and 60 + 7 × 10 = 130."
+            },
+            {
+              "option": "(34, 110)",
+              "text": "The dot is 5 spaces across and 7 up, not the other way around. 20 + 5 × 2 = 30, and 60 + 7 × 10 = 130."
+            },
+            {
+              "option": "(25, 67)",
+              "text": "One space is 2 across and 10 up, not 1. 20 + 5 × 2 = 30, and 60 + 7 × 10 = 130."
+            }
+          ],
+          "right": "(30, 130). 20 + 5 × 2 = 30, and 60 + 7 × 10 = 130."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,512 @@
+{
+  "id": "g8-4.2.2",
+  "number": "4.2.2",
+  "name": "Identify lines of best fit",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "A line through the middle",
+      "text": "A line of best fit shows the pattern of the dots with one straight line. It follows their direction and runs through the middle of them, with about as many dots above as below. It need not pass through any dot, and not through (0, 0). It is only useful for a linear association. To test an equation, put in the x of some dots: the results should be close to their y. The difference shows how far a dot is above or below the line."
+    },
+    {
+      "heading": "Example",
+      "text": "The line is y = 200x + 300, and one dot is (4, 1,150). The line gives 1,100 for x = 4, so the dot is **50 above** it."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "In which plot is the line of best fit?",
+          "answer": "A line through the middle of the dots",
+          "wrong": [
+            {
+              "option": "A line below the dots",
+              "text": "Nearly all the dots lie above this line. The dots lie close to it on both sides."
+            },
+            {
+              "option": "A line above the dots",
+              "text": "Nearly all the dots lie below this line. The dots lie close to it on both sides."
+            },
+            {
+              "option": "A line that is too steep",
+              "text": "This line is steeper than the pattern of the dots. The dots lie close to it on both sides."
+            }
+          ],
+          "right": "A line through the middle of the dots. The dots lie close to it on both sides.",
+          "optionPics": {
+            "A line through the middle of the dots": {
+              "kind": "scat",
+              "nx": 10,
+              "ny": 6,
+              "sx": 1,
+              "sy": 1,
+              "pts": [
+                [
+                  1,
+                  5.2
+                ],
+                [
+                  1.5,
+                  4.7
+                ],
+                [
+                  2,
+                  4.3
+                ],
+                [
+                  3,
+                  3.8
+                ],
+                [
+                  4,
+                  3.8
+                ],
+                [
+                  6,
+                  2.8
+                ],
+                [
+                  7,
+                  1.6
+                ],
+                [
+                  7.5,
+                  2
+                ],
+                [
+                  8,
+                  1.3
+                ]
+              ],
+              "bare": true,
+              "sm": true,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      5.53
+                    ],
+                    [
+                      10,
+                      0.46
+                    ]
+                  ]
+                }
+              ]
+            },
+            "A line below the dots": {
+              "kind": "scat",
+              "nx": 10,
+              "ny": 6,
+              "sx": 1,
+              "sy": 1,
+              "pts": [
+                [
+                  1,
+                  5.2
+                ],
+                [
+                  1.5,
+                  4.7
+                ],
+                [
+                  2,
+                  4.3
+                ],
+                [
+                  3,
+                  3.8
+                ],
+                [
+                  4,
+                  3.8
+                ],
+                [
+                  6,
+                  2.8
+                ],
+                [
+                  7,
+                  1.6
+                ],
+                [
+                  7.5,
+                  2
+                ],
+                [
+                  8,
+                  1.3
+                ]
+              ],
+              "bare": true,
+              "sm": true,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      4.18
+                    ],
+                    [
+                      10,
+                      -0.89
+                    ]
+                  ]
+                }
+              ]
+            },
+            "A line above the dots": {
+              "kind": "scat",
+              "nx": 10,
+              "ny": 6,
+              "sx": 1,
+              "sy": 1,
+              "pts": [
+                [
+                  1,
+                  5.2
+                ],
+                [
+                  1.5,
+                  4.7
+                ],
+                [
+                  2,
+                  4.3
+                ],
+                [
+                  3,
+                  3.8
+                ],
+                [
+                  4,
+                  3.8
+                ],
+                [
+                  6,
+                  2.8
+                ],
+                [
+                  7,
+                  1.6
+                ],
+                [
+                  7.5,
+                  2
+                ],
+                [
+                  8,
+                  1.3
+                ]
+              ],
+              "bare": true,
+              "sm": true,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      6.88
+                    ],
+                    [
+                      10,
+                      1.81
+                    ]
+                  ]
+                }
+              ]
+            },
+            "A line that is too steep": {
+              "kind": "scat",
+              "nx": 10,
+              "ny": 6,
+              "sx": 1,
+              "sy": 1,
+              "pts": [
+                [
+                  1,
+                  5.2
+                ],
+                [
+                  1.5,
+                  4.7
+                ],
+                [
+                  2,
+                  4.3
+                ],
+                [
+                  3,
+                  3.8
+                ],
+                [
+                  4,
+                  3.8
+                ],
+                [
+                  6,
+                  2.8
+                ],
+                [
+                  7,
+                  1.6
+                ],
+                [
+                  7.5,
+                  2
+                ],
+                [
+                  8,
+                  1.3
+                ]
+              ],
+              "bare": true,
+              "sm": true,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      9.13
+                    ],
+                    [
+                      10,
+                      -4.04
+                    ]
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which sentence about a line of best fit is false?",
+          "answer": "It must be level",
+          "wrong": [
+            {
+              "option": "It follows the direction of the dots",
+              "text": "This is true for a line of best fit. It follows the dots, so it can rise or fall."
+            },
+            {
+              "option": "It is as close as possible to all the dots",
+              "text": "This is true for a line of best fit. It follows the dots, so it can rise or fall."
+            },
+            {
+              "option": "About half of the dots lie above it",
+              "text": "This is true for a line of best fit. It follows the dots, so it can rise or fall."
+            }
+          ],
+          "right": "It must be level. It follows the dots, so it can rise or fall."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which equation fits these dots best?",
+          "answer": "y = 4x + 5",
+          "wrong": [
+            {
+              "option": "y = −4x + 5",
+              "text": "The dots rise, so the slope is positive. The line starts near 5 and rises by about 4 for each 1 across."
+            },
+            {
+              "option": "y = x + 5",
+              "text": "This line is much flatter than the dots. The line starts near 5 and rises by about 4 for each 1 across."
+            },
+            {
+              "option": "y = −4x + 55",
+              "text": "The dots rise, so the slope is positive. The line starts near 5 and rises by about 4 for each 1 across."
+            }
+          ],
+          "right": "y = 4x + 5. The line starts near 5 and rises by about 4 for each 1 across.",
+          "pic": {
+            "kind": "scat",
+            "nx": 10,
+            "ny": 6,
+            "sx": 1,
+            "sy": 10,
+            "pts": [
+              [
+                1,
+                10
+              ],
+              [
+                2,
+                14
+              ],
+              [
+                3.5,
+                19
+              ],
+              [
+                4,
+                23
+              ],
+              [
+                5.5,
+                25
+              ],
+              [
+                6,
+                32
+              ],
+              [
+                7,
+                34
+              ],
+              [
+                8,
+                40
+              ],
+              [
+                8.5,
+                36
+              ],
+              [
+                9,
+                41
+              ]
+            ],
+            "xl": "x",
+            "yl": "y"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Is this a good line of best fit? What is wrong?",
+          "answer": "Nothing: it fits well",
+          "wrong": [
+            {
+              "option": "It lies too low",
+              "text": "Then nearly all the dots would lie above the line. The dots lie close to it on both sides."
+            },
+            {
+              "option": "It lies too high",
+              "text": "Then nearly all the dots would lie below the line. The dots lie close to it on both sides."
+            },
+            {
+              "option": "It is too steep",
+              "text": "Then the line would be steeper than the pattern of the dots. The dots lie close to it on both sides."
+            }
+          ],
+          "right": "Nothing: it fits well. The dots lie close to it on both sides.",
+          "pic": {
+            "kind": "scat",
+            "nx": 10,
+            "ny": 6,
+            "sx": 10,
+            "sy": 50,
+            "pts": [
+              [
+                15,
+                260
+              ],
+              [
+                40,
+                194
+              ],
+              [
+                45,
+                160
+              ],
+              [
+                50,
+                133
+              ],
+              [
+                55,
+                151
+              ],
+              [
+                65,
+                96
+              ],
+              [
+                75,
+                103
+              ],
+              [
+                80,
+                56
+              ],
+              [
+                85,
+                76
+              ],
+              [
+                90,
+                53
+              ]
+            ],
+            "xl": "guests",
+            "yl": "drinks",
+            "bare": true,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    290.99
+                  ],
+                  [
+                    100,
+                    19.67
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "(1, 97), (6, 51), (7, 43), (9, 24): which line is the closest to all four pairs?",
+          "answer": "y = −9x + 105",
+          "wrong": [
+            {
+              "option": "y = −9x",
+              "text": "The start, about 105, is missing. Put in the x-values: it gives 96, 51, 42, 24."
+            },
+            {
+              "option": "y = 9x + 105",
+              "text": "The second numbers fall, so the slope is negative. Put in the x-values: it gives 96, 51, 42, 24."
+            },
+            {
+              "option": "y = −x + 105",
+              "text": "Test x = 9: this line is far away from 24. Put in the x-values: it gives 96, 51, 42, 24."
+            }
+          ],
+          "right": "y = −9x + 105. Put in the x-values: it gives 96, 51, 42, 24."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A line of best fit is y = 3x + 18. How far above or below the line is the dot (8, 49)?",
+          "answer": "7 above",
+          "wrong": [
+            {
+              "option": "13 above",
+              "text": "That compares with the line at x = 6, not at x = 8. For x = 8, the line gives 42, and 49 is 7 more."
+            },
+            {
+              "option": "10 above",
+              "text": "That compares with the line at x = 7, not at x = 8. For x = 8, the line gives 42, and 49 is 7 more."
+            },
+            {
+              "option": "31 above",
+              "text": "That compares with the start, not with the line at x = 8. For x = 8, the line gives 42, and 49 is 7 more."
+            }
+          ],
+          "right": "7 above. For x = 8, the line gives 42, and 49 is 7 more."
+        }
+      ]
+    }
+  ]
+}

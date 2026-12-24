@@ -1,0 +1,659 @@
+{
+  "id": "g8-4.3.2",
+  "number": "4.3.2",
+  "name": "Make predictions with scatter plots",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Use the line, not the dots",
+      "text": "To predict a value, use the line of best fit. In a plot, go up from x to the line, and then across to y. If y is given, go across to the line, and then down to x. With an equation, put in x, or solve for x. Past the edge of the plot, go on with the slope. A prediction is only about right: the real value can lie above or below it. It is safest between the data, and less safe far outside."
+    },
+    {
+      "heading": "Example",
+      "text": "y = 300x + 2,000: for x = 15, the line predicts 4,500 + 2,000 = **6,500**. If the real value is 6,900, the prediction misses it by 400."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What does the line predict for 4 ads?",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "One space up stands for 20, not 1. Go up from 4 to the line, and then across to 20."
+            },
+            {
+              "option": "100",
+              "text": "That is the prediction for 20 ads. Go up from 4 to the line, and then across to 20."
+            },
+            {
+              "option": "40",
+              "text": "That is the prediction for 8 ads. Go up from 4 to the line, and then across to 20."
+            }
+          ],
+          "right": "20. Go up from 4 to the line, and then across to 20.",
+          "pic": {
+            "kind": "scat",
+            "nx": 10,
+            "ny": 6,
+            "sx": 2,
+            "sy": 20,
+            "pts": [
+              [
+                3,
+                7
+              ],
+              [
+                7,
+                49
+              ],
+              [
+                9,
+                50
+              ],
+              [
+                10,
+                43
+              ],
+              [
+                11,
+                64
+              ],
+              [
+                13,
+                59
+              ],
+              [
+                14,
+                81
+              ],
+              [
+                15,
+                65
+              ],
+              [
+                18,
+                78
+              ]
+            ],
+            "xl": "ads",
+            "yl": "customers",
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    20,
+                    100
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A line of best fit is y = 14x + 54. Here x is the number of ads, and y is the number of customers. What does it predict for 10 ads?",
+          "answer": "194",
+          "wrong": [
+            {
+              "option": "140",
+              "text": "The start, 54, is missing. 14 × 10 + 54 = 194."
+            },
+            {
+              "option": "180",
+              "text": "That is the prediction for x = 9. 14 × 10 + 54 = 194."
+            },
+            {
+              "option": "208",
+              "text": "That is the prediction for x = 11. 14 × 10 + 54 = 194."
+            }
+          ],
+          "right": "194. 14 × 10 + 54 = 194."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "For how many ads does the line predict 60 customers?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "Go from 60 across to the line, not to a dot. Go from 60 across to the line, and then down to 10."
+            },
+            {
+              "option": "5",
+              "text": "One space across stands for 2, not 1. Go from 60 across to the line, and then down to 10."
+            },
+            {
+              "option": "3",
+              "text": "That counts the spaces up. Read across. Go from 60 across to the line, and then down to 10."
+            }
+          ],
+          "right": "10. Go from 60 across to the line, and then down to 10.",
+          "pic": {
+            "kind": "scat",
+            "nx": 10,
+            "ny": 6,
+            "sx": 2,
+            "sy": 20,
+            "pts": [
+              [
+                2,
+                16
+              ],
+              [
+                3,
+                23
+              ],
+              [
+                4,
+                43
+              ],
+              [
+                5,
+                31
+              ],
+              [
+                8,
+                41
+              ],
+              [
+                11,
+                69
+              ],
+              [
+                12,
+                79
+              ],
+              [
+                16,
+                77
+              ],
+              [
+                18,
+                102
+              ]
+            ],
+            "xl": "ads",
+            "yl": "customers",
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    20
+                  ],
+                  [
+                    20,
+                    100
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A line of best fit is y = 7x + 19. Here x is the time in weeks, and y is the height of a plant in centimeters. For how many weeks does it predict 61 centimeters?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "That is the change for each 1 of x. 61 − 19 = 42, and 42 ÷ 7 = 6."
+            },
+            {
+              "option": "42",
+              "text": "Then divide by 7, too. 61 − 19 = 42, and 42 ÷ 7 = 6."
+            },
+            {
+              "option": "8",
+              "text": "That is 2 too much. 61 − 19 = 42, and 42 ÷ 7 = 6."
+            }
+          ],
+          "right": "6. 61 − 19 = 42, and 42 ÷ 7 = 6."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Extend the line. What does it predict for 18 hours?",
+          "answer": "82",
+          "wrong": [
+            {
+              "option": "50",
+              "text": "That is the prediction for 10 hours of study, at the edge of the plot. The line starts at 10 and adds 4 for each hour of study: 10 + 18 × 4 = 82."
+            },
+            {
+              "option": "78",
+              "text": "That is one space too few across. The line starts at 10 and adds 4 for each hour of study: 10 + 18 × 4 = 82."
+            },
+            {
+              "option": "72",
+              "text": "The line starts at 10, not at 0. The line starts at 10 and adds 4 for each hour of study: 10 + 18 × 4 = 82."
+            }
+          ],
+          "right": "82. The line starts at 10 and adds 4 for each hour of study: 10 + 18 × 4 = 82.",
+          "pic": {
+            "kind": "scat",
+            "nx": 10,
+            "ny": 6,
+            "sx": 1,
+            "sy": 10,
+            "pts": [
+              [
+                1,
+                8
+              ],
+              [
+                2,
+                14
+              ],
+              [
+                4,
+                31
+              ],
+              [
+                4.5,
+                35
+              ],
+              [
+                5,
+                25
+              ],
+              [
+                6,
+                39
+              ],
+              [
+                6.5,
+                30
+              ],
+              [
+                7,
+                43
+              ],
+              [
+                7.5,
+                36
+              ]
+            ],
+            "xl": "hours",
+            "yl": "points",
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    10
+                  ],
+                  [
+                    10,
+                    50
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A line of best fit shows the test score. Its data go from 2 to 11 hours of study. Which prediction is the safest one?",
+          "answer": "For 9 hours of study",
+          "wrong": [
+            {
+              "option": "For 29 hours of study",
+              "text": "29 is far outside the data, and the pattern may change there. It lies between the data, where the pattern is known."
+            },
+            {
+              "option": "For 37 hours of study",
+              "text": "37 is far outside the data, and the pattern may change there. It lies between the data, where the pattern is known."
+            },
+            {
+              "option": "For 64 hours of study",
+              "text": "64 is far outside the data, and the pattern may change there. It lies between the data, where the pattern is known."
+            }
+          ],
+          "right": "For 9 hours of study. It lies between the data, where the pattern is known."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Use the line, not the dots",
+        "text": "To predict a value, use the line of best fit. In a plot, go up from x to the line, and then across to y. If y is given, go across to the line, and then down to x. With an equation, put in x, or solve for x. Past the edge of the plot, go on with the slope. A prediction is only about right: the real value can lie above or below it. It is safest between the data, and less safe far outside."
+      },
+      {
+        "heading": "Example",
+        "text": "y = 300x + 2,000: for x = 15, the line predicts 4,500 + 2,000 = **6,500**. If the real value is 6,900, the prediction misses it by 400."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Use the line: about how many buyers for 8 dollars?",
+            "answer": "120",
+            "wrong": [
+              {
+                "option": "80",
+                "text": "Read the height of the line, not of a dot. Go up from 8 to the line, and then across to 120."
+              },
+              {
+                "option": "160",
+                "text": "That is the prediction for 0 dollars. Go up from 8 to the line, and then across to 120."
+              },
+              {
+                "option": "130",
+                "text": "That is 10 too much. Go up from 8 to the line, and then across to 120."
+              }
+            ],
+            "right": "120. Go up from 8 to the line, and then across to 120.",
+            "pic": {
+              "kind": "scat",
+              "nx": 10,
+              "ny": 6,
+              "sx": 2,
+              "sy": 40,
+              "pts": [
+                [
+                  2,
+                  172
+                ],
+                [
+                  3,
+                  119
+                ],
+                [
+                  8,
+                  139
+                ],
+                [
+                  9,
+                  88
+                ],
+                [
+                  10,
+                  120
+                ],
+                [
+                  12,
+                  113
+                ],
+                [
+                  13,
+                  72
+                ],
+                [
+                  15,
+                  71
+                ],
+                [
+                  17,
+                  58
+                ]
+              ],
+              "xl": "dollars",
+              "yl": "buyers",
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      160
+                    ],
+                    [
+                      16,
+                      80
+                    ]
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A line of best fit is y = 13x + 53. Here x is the number of ads, and y is the number of customers. Predict y for 3 ads.",
+            "answer": "92",
+            "wrong": [
+              {
+                "option": "105",
+                "text": "That is the prediction for x = 4. 13 × 3 + 53 = 92."
+              },
+              {
+                "option": "728",
+                "text": "Multiply only x by the slope. 13 × 3 + 53 = 92."
+              },
+              {
+                "option": "102",
+                "text": "That is 10 too much. 13 × 3 + 53 = 92."
+              }
+            ],
+            "right": "92. 13 × 3 + 53 = 92."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The line predicts 60 pounds. For how many months?",
+            "answer": "10",
+            "wrong": [
+              {
+                "option": "8",
+                "text": "Go from 60 across to the line, not to a dot. Go from 60 across to the line, and then down to 10."
+              },
+              {
+                "option": "3",
+                "text": "That counts the spaces up. Read across. Go from 60 across to the line, and then down to 10."
+              },
+              {
+                "option": "20",
+                "text": "There the line is at 100. Go from 60 across to the line, and then down to 10."
+              }
+            ],
+            "right": "10. Go from 60 across to the line, and then down to 10.",
+            "pic": {
+              "kind": "scat",
+              "nx": 10,
+              "ny": 6,
+              "sx": 2,
+              "sy": 20,
+              "pts": [
+                [
+                  2,
+                  19
+                ],
+                [
+                  7,
+                  57
+                ],
+                [
+                  8,
+                  42
+                ],
+                [
+                  9,
+                  49
+                ],
+                [
+                  11,
+                  56
+                ],
+                [
+                  12,
+                  77
+                ],
+                [
+                  13,
+                  58
+                ],
+                [
+                  14,
+                  85
+                ],
+                [
+                  16,
+                  93
+                ]
+              ],
+              "xl": "months",
+              "yl": "pounds",
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      20
+                    ],
+                    [
+                      20,
+                      100
+                    ]
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A line of best fit is y = 3x + 14. Here x is the time in weeks, and y is the height of a plant in inches. For how many weeks does it predict 44 inches?",
+            "answer": "10",
+            "wrong": [
+              {
+                "option": "11",
+                "text": "For x = 11, y is 47. 44 − 14 = 30, and 30 ÷ 3 = 10."
+              },
+              {
+                "option": "30",
+                "text": "Then divide by 3, too. 44 − 14 = 30, and 30 ÷ 3 = 10."
+              },
+              {
+                "option": "12",
+                "text": "That is 2 too much. 44 − 14 = 30, and 30 ÷ 3 = 10."
+              }
+            ],
+            "right": "10. 44 − 14 = 30, and 30 ÷ 3 = 10."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Go on past the plot: how many pounds for 32 months?",
+            "answer": "148",
+            "wrong": [
+              {
+                "option": "100",
+                "text": "That is the prediction for 20 months, at the edge of the plot. The line starts at 20 and adds 4 for each month: 20 + 32 × 4 = 148."
+              },
+              {
+                "option": "156",
+                "text": "That is one space too many across. The line starts at 20 and adds 4 for each month: 20 + 32 × 4 = 148."
+              },
+              {
+                "option": "160",
+                "text": "Twice as many months do not give twice as much, because the line starts at 20. The line starts at 20 and adds 4 for each month: 20 + 32 × 4 = 148."
+              }
+            ],
+            "right": "148. The line starts at 20 and adds 4 for each month: 20 + 32 × 4 = 148.",
+            "pic": {
+              "kind": "scat",
+              "nx": 10,
+              "ny": 6,
+              "sx": 2,
+              "sy": 20,
+              "pts": [
+                [
+                  3,
+                  21
+                ],
+                [
+                  4,
+                  31
+                ],
+                [
+                  6,
+                  58
+                ],
+                [
+                  7,
+                  43
+                ],
+                [
+                  9,
+                  61
+                ],
+                [
+                  10,
+                  74
+                ],
+                [
+                  13,
+                  81
+                ],
+                [
+                  14,
+                  62
+                ],
+                [
+                  18,
+                  78
+                ]
+              ],
+              "xl": "months",
+              "yl": "pounds",
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      20
+                    ],
+                    [
+                      20,
+                      100
+                    ]
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A line of best fit is y = −2x + 88. Here x is the weeks of training, and y is the time for a race in minutes. The real value for 8 weeks of training is 53 minutes. By how many minutes does the prediction miss it?",
+            "answer": "19",
+            "wrong": [
+              {
+                "option": "17",
+                "text": "Check the prediction for x = 8. The prediction is −2 × 8 + 88 = 72, and the difference to 53 is 19."
+              },
+              {
+                "option": "35",
+                "text": "That compares with the start, not with the prediction for 8. The prediction is −2 × 8 + 88 = 72, and the difference to 53 is 19."
+              },
+              {
+                "option": "72",
+                "text": "That is the prediction. Compare it with the real value. The prediction is −2 × 8 + 88 = 72, and the difference to 53 is 19."
+              }
+            ],
+            "right": "19. The prediction is −2 × 8 + 88 = 72, and the difference to 53 is 19."
+          }
+        ]
+      }
+    ]
+  }
+}

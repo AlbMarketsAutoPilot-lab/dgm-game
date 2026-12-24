@@ -1,0 +1,329 @@
+{
+  "id": "g8-4.5.1",
+  "number": "4.5.1",
+  "name": "Interpret two-way relative frequency tables",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Percent of what?",
+      "text": "A relative frequency is a part of a whole, often in percent. In a two-way table there are three possible wholes: all people, one row or one column. “Of the teens” means: divide by the total of the teens. “Of all” means: divide by the number in the corner. To see if there is an association, compare the percents of the rows, not the counts. If they are far apart, there is an association. If they are about the same, there is none."
+    },
+    {
+      "heading": "Example",
+      "text": "900 of 1,000 boats and 540 of 600 trucks are clean. The counts differ, but both rows have **90% clean** ones: no association."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Laptops that are used: which percent of the 400?",
+          "answer": "20%",
+          "wrong": [
+            {
+              "option": "19%",
+              "text": "That is 1% too little. 80 ÷ 400 = 20%."
+            },
+            {
+              "option": "56%",
+              "text": "That is the percent of all laptops. 80 ÷ 400 = 20%."
+            },
+            {
+              "option": "36%",
+              "text": "Look at the column Used. 80 ÷ 400 = 20%."
+            }
+          ],
+          "right": "20%. 80 ÷ 400 = 20%.",
+          "pic": {
+            "kind": "tway",
+            "cols": [
+              "New",
+              "Used",
+              "Total"
+            ],
+            "rows": [
+              "Phones",
+              "Laptops",
+              "Total"
+            ],
+            "v": [
+              [
+                "104",
+                "72",
+                "176"
+              ],
+              [
+                "144",
+                "80",
+                "224"
+              ],
+              [
+                "248",
+                "152",
+                "400"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Percents of all: which one is missing?",
+          "answer": "13%",
+          "wrong": [
+            {
+              "option": "34%",
+              "text": "The 21% must be subtracted, too. All four parts are 100% together: 100% − 25% − 21% − 41% = 13%."
+            },
+            {
+              "option": "25%",
+              "text": "That is the percent beside it. All four parts are 100% together: 100% − 25% − 21% − 41% = 13%."
+            },
+            {
+              "option": "75%",
+              "text": "Subtract all three other percents, not only one. All four parts are 100% together: 100% − 25% − 21% − 41% = 13%."
+            }
+          ],
+          "right": "13%. All four parts are 100% together: 100% − 25% − 21% − 41% = 13%.",
+          "pic": {
+            "kind": "tway",
+            "cols": [
+              "New",
+              "Used",
+              "Total"
+            ],
+            "rows": [
+              "Phones",
+              "Laptops",
+              "Total"
+            ],
+            "v": [
+              [
+                "25%",
+                "?",
+                ""
+              ],
+              [
+                "21%",
+                "41%",
+                ""
+              ],
+              [
+                "",
+                "",
+                "100%"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Only the teens: what percent prefer movies?",
+          "answer": "30%",
+          "wrong": [
+            {
+              "option": "25%",
+              "text": "That is the percent of all people. Of 200 teens, it is 60: 60 ÷ 200 = 30%."
+            },
+            {
+              "option": "29%",
+              "text": "That is 1% too little. Of 200 teens, it is 60: 60 ÷ 200 = 30%."
+            },
+            {
+              "option": "60%",
+              "text": "60 is the count. Divide it by 200. Of 200 teens, it is 60: 60 ÷ 200 = 30%."
+            }
+          ],
+          "right": "30%. Of 200 teens, it is 60: 60 ÷ 200 = 30%.",
+          "pic": {
+            "kind": "tway",
+            "cols": [
+              "Movies",
+              "Series",
+              "Total"
+            ],
+            "rows": [
+              "Teens",
+              "Adults",
+              "Total"
+            ],
+            "v": [
+              [
+                "60",
+                "140",
+                "200"
+              ],
+              [
+                "18",
+                "22",
+                "40"
+              ],
+              [
+                "78",
+                "162",
+                "240"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Of 320 students, how many are non-athletes who play no music?",
+          "answer": "48",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "That is the percent. Take 15% of 320. 15% of 320 is 0.15 × 320 = 48."
+            },
+            {
+              "option": "32",
+              "text": "Look at the row No sport. 15% of 320 is 0.15 × 320 = 48."
+            },
+            {
+              "option": "47",
+              "text": "That is 1 too little. 15% of 320 is 0.15 × 320 = 48."
+            }
+          ],
+          "right": "48. 15% of 320 is 0.15 × 320 = 48.",
+          "pic": {
+            "kind": "tway",
+            "cols": [
+              "Music",
+              "No music",
+              "Total"
+            ],
+            "rows": [
+              "Sport",
+              "No sport",
+              "Total"
+            ],
+            "v": [
+              [
+                "35%",
+                "10%",
+                "45%"
+              ],
+              [
+                "40%",
+                "15%",
+                "55%"
+              ],
+              [
+                "75%",
+                "25%",
+                "100%"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Is there an association between rows and columns?",
+          "answer": "Yes: Movies is 20% and 40% of the rows",
+          "wrong": [
+            {
+              "option": "No: Movies is 40% of both rows",
+              "text": "In the first row it is 20%. 40 ÷ 200 = 20% and 48 ÷ 120 = 40%: the shares are far apart."
+            },
+            {
+              "option": "Yes: Movies is 80% and 60% of the rows",
+              "text": "Those are the percents of Series. 40 ÷ 200 = 20% and 48 ÷ 120 = 40%: the shares are far apart."
+            },
+            {
+              "option": "No: Movies is 20% of both rows",
+              "text": "In the second row it is 40%. 40 ÷ 200 = 20% and 48 ÷ 120 = 40%: the shares are far apart."
+            }
+          ],
+          "right": "Yes: Movies is 20% and 40% of the rows. 40 ÷ 200 = 20% and 48 ÷ 120 = 40%: the shares are far apart.",
+          "pic": {
+            "kind": "tway",
+            "cols": [
+              "Movies",
+              "Series",
+              "Total"
+            ],
+            "rows": [
+              "Teens",
+              "Adults",
+              "Total"
+            ],
+            "v": [
+              [
+                "40",
+                "160",
+                "200"
+              ],
+              [
+                "48",
+                "72",
+                "120"
+              ],
+              [
+                "88",
+                "232",
+                "320"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "78 ÷ 120 = 65%. What does the 65% mean here?",
+          "answer": "65% of the non-athletes play no music",
+          "wrong": [
+            {
+              "option": "65% of the non-musicians play no sport",
+              "text": "Then you divide by the 110 non-musicians. 120 is the number of all non-athletes, and 78 is a part of them."
+            },
+            {
+              "option": "65% of all students play no music",
+              "text": "For all students you divide by 160. 120 is the number of all non-athletes, and 78 is a part of them."
+            },
+            {
+              "option": "65% of the non-athletes play music",
+              "text": "78 is the number of non-athletes who play no music. 120 is the number of all non-athletes, and 78 is a part of them."
+            }
+          ],
+          "right": "65% of the non-athletes play no music. 120 is the number of all non-athletes, and 78 is a part of them.",
+          "pic": {
+            "kind": "tway",
+            "cols": [
+              "Music",
+              "No music",
+              "Total"
+            ],
+            "rows": [
+              "Sport",
+              "No sport",
+              "Total"
+            ],
+            "v": [
+              [
+                "8",
+                "32",
+                "40"
+              ],
+              [
+                "42",
+                "78",
+                "120"
+              ],
+              [
+                "50",
+                "110",
+                "160"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
