@@ -167,6 +167,9 @@ Do as Grade 7 Topic 1 did, with g8. The model is its commit (print it without th
 - `check03.ts` reads curves (`meet`: where a curve meets a vertical or horizontal line) and graphs of stories (`drawn`, `inWords`).
 - Two lines with the letters A and B must not end at the same place (`ends` in `t03.ts`), or one letter covers the other.
 - `check04.ts` measures dots (`fit`, `curve`, `kind`): export them there, do not copy them.
+- Systems of two lines are in `g8/t05.ts` (Topic 5; add `export` for what you need): `El` (an equation with its text), `std`, `slo`,
+  `cross`, `subS` and `elW` (worked steps); `neat` and `apart` keep the line letters off the axes, the edges and the other line.
+- Two equations beside a wide graph make it tiny in landscape: write them in the question's one line.
 - Above four answers over the full width, a picture is only about 100 px high at 360x640: leave out axis numbers nobody needs.
 - A big table above four graphs makes them too small at 360x640: put the x-values into the question, or give the table 4 columns.
 - `m · x` with a fraction m: multiply first, then divide (`(m[0] * x) / m[1]`), never `nv(m) * x`.

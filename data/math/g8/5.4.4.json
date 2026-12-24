@@ -1,0 +1,293 @@
+{
+  "id": "g8-5.4.4",
+  "number": "5.4.4",
+  "name": "Solve a system of equations using any method: word problems",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two facts, two equations",
+      "text": "First say what x and y stand for. Then look for two facts, and write one equation for each. Often one equation counts things, x + y, and the other one adds up their value: price times number, percent times amount, or speed times time. Do not mix them up: a number of things is never equal to a number of dollars. Solve the system with any method, answer the question, and test your answer in the story, not only in the equations."
+    },
+    {
+      "heading": "Example",
+      "text": "200 coins, quarters and dimes, are worth 3,500 cents: x + y = 200 and 25x + 10y = 3,500. All dimes would be 2,000 cents. 1,500 ÷ 15 = 100, so there are **100 quarters**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "119 bikes and cars are in a garage. A car pays $7, a bike $4, and together they pay $656. Which system fits x cars and y bikes?",
+          "answer": "x + y = 119 and 7x + 4y = 656",
+          "wrong": [
+            {
+              "option": "x + y = 119 and 4x + 7y = 656",
+              "text": "The 7 belongs to a car, so it is multiplied by x. x + y counts all 119, and 7x + 4y gives the total of 656."
+            },
+            {
+              "option": "x + y = 656 and 7x + 4y = 119",
+              "text": "119 is the number of all, so it belongs to x + y. x + y counts all 119, and 7x + 4y gives the total of 656."
+            },
+            {
+              "option": "x + y = 119 and 7x − 4y = 656",
+              "text": "Both groups count for the total, so add them. x + y counts all 119, and 7x + 4y gives the total of 656."
+            }
+          ],
+          "right": "x + y = 119 and 7x + 4y = 656. x + y counts all 119, and 7x + 4y gives the total of 656."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A farmer packs 606 eggs into 44 boxes. Large boxes hold 23 eggs, small ones 9. How many large boxes are there?",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "29",
+              "text": "Test it: then the total is not 606. x + y = 44 and 23x + 9y = 606. If all were small boxes, the total would be 9 × 44 = 396. The other 210 come from 210 ÷ 14 = 15 large boxes."
+            },
+            {
+              "option": "22",
+              "text": "The two numbers do not have to be equal. x + y = 44 and 23x + 9y = 606. If all were small boxes, the total would be 9 × 44 = 396. The other 210 come from 210 ÷ 14 = 15 large boxes."
+            },
+            {
+              "option": "26",
+              "text": "Then all would be large boxes. x + y = 44 and 23x + 9y = 606. If all were small boxes, the total would be 9 × 44 = 396. The other 210 come from 210 ÷ 14 = 15 large boxes."
+            }
+          ],
+          "right": "15. x + y = 44 and 23x + 9y = 606. If all were small boxes, the total would be 9 × 44 = 396. The other 210 come from 210 ÷ 14 = 15 large boxes."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The digits of a two-digit number have the sum 10. If you switch the digits, the number gets 18 greater. What is the number?",
+          "answer": "46",
+          "wrong": [
+            {
+              "option": "64",
+              "text": "The digits are switched. With the tens digit t and the ones digit n: t + n = 10, and the number changes by 9 times the difference of the digits, so n − t = 2. That gives n = 6 and t = 4."
+            },
+            {
+              "option": "57",
+              "text": "The difference of its digits is right, but the sum is 12. With the tens digit t and the ones digit n: t + n = 10, and the number changes by 9 times the difference of the digits, so n − t = 2. That gives n = 6 and t = 4."
+            },
+            {
+              "option": "55",
+              "text": "The sum of its digits is 10, but the difference is wrong. With the tens digit t and the ones digit n: t + n = 10, and the number changes by 9 times the difference of the digits, so n − t = 2. That gives n = 6 and t = 4."
+            }
+          ],
+          "right": "46. With the tens digit t and the ones digit n: t + n = 10, and the number changes by 9 times the difference of the digits, so n − t = 2. That gives n = 6 and t = 4."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A shop mixes nuts at $16 and raisins at $8 a kilogram. It gets 36 kilograms worth $10 a kilogram. How many kilograms of raisins are in it?",
+          "answer": "27",
+          "wrong": [
+            {
+              "option": "25",
+              "text": "Test it: then the mix is not worth $10 a kilogram. x + y = 36 and 16x + 8y = 10 × 36 = 360. Put y = 36 − x into it: 8x = 72, so x = 9 and y = 27."
+            },
+            {
+              "option": "29",
+              "text": "Test it: then the mix is not worth $10 a kilogram. x + y = 36 and 16x + 8y = 10 × 36 = 360. Put y = 36 − x into it: 8x = 72, so x = 9 and y = 27."
+            },
+            {
+              "option": "28",
+              "text": "That is 1 too much. x + y = 36 and 16x + 8y = 10 × 36 = 360. Put y = 36 − x into it: 8x = 72, so x = 9 and y = 27."
+            }
+          ],
+          "right": "27. x + y = 36 and 16x + 8y = 10 × 36 = 360. Put y = 36 − x into it: 8x = 72, so x = 9 and y = 27."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "One drink has 50% juice, another one 20%. Mixed, they give 15 liters with 42% juice. How many liters of the weaker one are in it?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "Test it: then the mix does not have 42%. x + y = 15 and 50x + 20y = 42 × 15 = 630. Put y = 15 − x into it: 30x = 330, so x = 11 and y = 4."
+            },
+            {
+              "option": "2",
+              "text": "That is 2 too little. x + y = 15 and 50x + 20y = 42 × 15 = 630. Put y = 15 − x into it: 30x = 330, so x = 11 and y = 4."
+            },
+            {
+              "option": "5",
+              "text": "Test it: then the mix does not have 42%. x + y = 15 and 50x + 20y = 42 × 15 = 630. Put y = 15 − x into it: 30x = 330, so x = 11 and y = 4."
+            }
+          ],
+          "right": "4. x + y = 15 and 50x + 20y = 42 × 15 = 630. Put y = 15 − x into it: 30x = 330, so x = 11 and y = 4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A ship leaves at 27 kilometers an hour. 3 hours later, a speedboat follows on the same way at 54 kilometers an hour. How many hours does the speedboat need to catch it?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "Test it: then the speedboat is still behind. The ship is 27 × 3 = 81 kilometers ahead, and the speedboat gains 54 − 27 = 27 each hour: 81 ÷ 27 = 3 hours."
+            },
+            {
+              "option": "1",
+              "text": "That is 2 too little. The ship is 27 × 3 = 81 kilometers ahead, and the speedboat gains 54 − 27 = 27 each hour: 81 ÷ 27 = 3 hours."
+            },
+            {
+              "option": "27",
+              "text": "That is how many kilometers it gains each hour. The ship is 27 × 3 = 81 kilometers ahead, and the speedboat gains 54 − 27 = 27 each hour: 81 ÷ 27 = 3 hours."
+            }
+          ],
+          "right": "3. The ship is 27 × 3 = 81 kilometers ahead, and the speedboat gains 54 − 27 = 27 each hour: 81 ÷ 27 = 3 hours."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Two facts, two equations",
+        "text": "First say what x and y stand for. Then look for two facts, and write one equation for each. Often one equation counts things, x + y, and the other one adds up their value: price times number, percent times amount, or speed times time. Do not mix them up: a number of things is never equal to a number of dollars. Solve the system with any method, answer the question, and test your answer in the story, not only in the equations."
+      },
+      {
+        "heading": "Example",
+        "text": "200 coins, quarters and dimes, are worth 3,500 cents: x + y = 200 and 25x + 10y = 3,500. All dimes would be 2,000 cents. 1,500 ÷ 15 = 100, so there are **100 quarters**."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A farmer packs 891 eggs into 65 boxes. Large boxes hold 27 eggs, small ones 9. Which system fits x large boxes and y small boxes?",
+            "answer": "x + y = 65 and 27x + 9y = 891",
+            "wrong": [
+              {
+                "option": "x − y = 65 and 27x + 9y = 891",
+                "text": "Both groups together are 65: use a sum. x + y counts all 65, and 27x + 9y gives the total of 891."
+              },
+              {
+                "option": "x + y = 65 and 9x + 27y = 891",
+                "text": "The 27 belongs to a large box, so it is multiplied by x. x + y counts all 65, and 27x + 9y gives the total of 891."
+              },
+              {
+                "option": "x + y = 65 and 27x − 9y = 891",
+                "text": "Both groups count for the total, so add them. x + y counts all 65, and 27x + 9y gives the total of 891."
+              }
+            ],
+            "right": "x + y = 65 and 27x + 9y = 891. x + y counts all 65, and 27x + 9y gives the total of 891."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A museum sells 103 tickets for $1,209. Adults pay $18, children $3. How many children are there?",
+            "answer": "43",
+            "wrong": [
+              {
+                "option": "58",
+                "text": "Test it: then the total is not 1,209. x + y = 103 and 18x + 3y = 1,209. If all were children, the total would be 3 × 103 = 309. The other 900 come from 900 ÷ 15 = 60 adults, so there are 103 − 60 = 43 children."
+              },
+              {
+                "option": "60",
+                "text": "That is the number of adults. x + y = 103 and 18x + 3y = 1,209. If all were children, the total would be 3 × 103 = 309. The other 900 come from 900 ÷ 15 = 60 adults, so there are 103 − 60 = 43 children."
+              },
+              {
+                "option": "300",
+                "text": "Each of the adults changes the total by 18 − 3 = 15. x + y = 103 and 18x + 3y = 1,209. If all were children, the total would be 3 × 103 = 309. The other 900 come from 900 ÷ 15 = 60 adults, so there are 103 − 60 = 43 children."
+              }
+            ],
+            "right": "43. x + y = 103 and 18x + 3y = 1,209. If all were children, the total would be 3 × 103 = 309. The other 900 come from 900 ÷ 15 = 60 adults, so there are 103 − 60 = 43 children."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The digits of a two-digit number have the sum 9. If you switch the digits, the number gets 45 greater. Which number is it?",
+            "answer": "27",
+            "wrong": [
+              {
+                "option": "16",
+                "text": "The difference of its digits is right, but the sum is 7. With the tens digit t and the ones digit n: t + n = 9, and the number changes by 9 times the difference of the digits, so n − t = 5. That gives n = 7 and t = 2."
+              },
+              {
+                "option": "36",
+                "text": "The sum of its digits is 9, but the difference is wrong. With the tens digit t and the ones digit n: t + n = 9, and the number changes by 9 times the difference of the digits, so n − t = 5. That gives n = 7 and t = 2."
+              },
+              {
+                "option": "38",
+                "text": "The difference of its digits is right, but the sum is 11. With the tens digit t and the ones digit n: t + n = 9, and the number changes by 9 times the difference of the digits, so n − t = 5. That gives n = 7 and t = 2."
+              }
+            ],
+            "right": "27. With the tens digit t and the ones digit n: t + n = 9, and the number changes by 9 times the difference of the digits, so n − t = 5. That gives n = 7 and t = 2."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A tea house mixes black tea at $19 and green tea at $3 a pound. It gets 24 pounds worth $7 a pound. How many pounds of black tea does it need?",
+            "answer": "6",
+            "wrong": [
+              {
+                "option": "4",
+                "text": "Test it: then the mix is not worth $7 a pound. x + y = 24 and 19x + 3y = 7 × 24 = 168. Put y = 24 − x into it: 16x = 96, so x = 6."
+              },
+              {
+                "option": "3",
+                "text": "Do not share the weight like the prices. Write one equation for the weight and one for the money. x + y = 24 and 19x + 3y = 7 × 24 = 168. Put y = 24 − x into it: 16x = 96, so x = 6."
+              },
+              {
+                "option": "8",
+                "text": "Test it: then the mix is not worth $7 a pound. x + y = 24 and 19x + 3y = 7 × 24 = 168. Put y = 24 − x into it: 16x = 96, so x = 6."
+              }
+            ],
+            "right": "6. x + y = 24 and 19x + 3y = 7 × 24 = 168. Put y = 24 − x into it: 16x = 96, so x = 6."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "One cleaner has 60% alcohol, another one 10%. Mixed, they give 30 gallons with 20% alcohol. How many gallons of the stronger one are in it?",
+            "answer": "6",
+            "wrong": [
+              {
+                "option": "5",
+                "text": "Test it: then the mix does not have 20%. x + y = 30 and 60x + 10y = 20 × 30 = 600. Put y = 30 − x into it: 50x = 300, so x = 6."
+              },
+              {
+                "option": "4",
+                "text": "That is 2 too little. x + y = 30 and 60x + 10y = 20 × 30 = 600. Put y = 30 − x into it: 50x = 300, so x = 6."
+              },
+              {
+                "option": "7",
+                "text": "Test it: then the mix does not have 20%. x + y = 30 and 60x + 10y = 20 × 30 = 600. Put y = 30 − x into it: 50x = 300, so x = 6."
+              }
+            ],
+            "right": "6. x + y = 30 and 60x + 10y = 20 × 30 = 600. Put y = 30 − x into it: 50x = 300, so x = 6."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A ship leaves at 18 miles an hour. 3 hours later, a speedboat follows on the same way at 45 miles an hour. How many miles from the start does the speedboat catch it?",
+            "answer": "90",
+            "wrong": [
+              {
+                "option": "225",
+                "text": "The speedboat starts 3 hours later. The ship is 18 × 3 = 54 miles ahead, and the speedboat gains 45 − 18 = 27 each hour: 54 ÷ 27 = 2 hours. Then it has gone 45 × 2 = 90 miles."
+              },
+              {
+                "option": "135",
+                "text": "The speedboat needs 2 hours, not 3. The ship is 18 × 3 = 54 miles ahead, and the speedboat gains 45 − 18 = 27 each hour: 54 ÷ 27 = 2 hours. Then it has gone 45 × 2 = 90 miles."
+              },
+              {
+                "option": "100",
+                "text": "That is 10 too much. The ship is 18 × 3 = 54 miles ahead, and the speedboat gains 45 − 18 = 27 each hour: 54 ÷ 27 = 2 hours. Then it has gone 45 × 2 = 90 miles."
+              }
+            ],
+            "right": "90. The ship is 18 × 3 = 54 miles ahead, and the speedboat gains 45 − 18 = 27 each hour: 54 ÷ 27 = 2 hours. Then it has gone 45 × 2 = 90 miles."
+          }
+        ]
+      }
+    ]
+  }
+}

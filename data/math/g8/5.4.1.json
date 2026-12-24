@@ -1,0 +1,149 @@
+{
+  "id": "g8-5.4.1",
+  "number": "5.4.1",
+  "name": "Solve a system of equations using elimination",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Make one letter disappear",
+      "text": "You may add two equations, or subtract one from the other: left side and right side. If the numbers in front of a letter are opposite, such as 3 and −3, adding makes this letter disappear. If they are equal, subtract. If they do not fit yet, multiply every term of one equation, or of both, by a number. Then solve for the letter that is left, and find the other one. If both letters disappear, look at what is left: 0 = 0 is always true, and 0 = 7 never."
+    },
+    {
+      "heading": "Example",
+      "text": "20x + 30y = 800 and 10x − 30y = 100. Add them: 30x = 900, so x = 30. Then 600 + 30y = 800, and y is **20/3**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Subtract B from A. Which equation do you get?\nA: 2x − 4y = −4\nB: −8x − 4y = 36",
+          "answer": "10x = −40",
+          "wrong": [
+            {
+              "option": "−6x = 32",
+              "text": "Here the equations are added for x, but subtracted for y. y is gone, because −4 − (−4) = 0. And −4 − 36 = −40."
+            },
+            {
+              "option": "10x = 32",
+              "text": "Subtract the right sides, too: −4 − 36 = −40. y is gone, because −4 − (−4) = 0. And −4 − 36 = −40."
+            },
+            {
+              "option": "10x − 8y = −40",
+              "text": "The terms with y give 0: −4 − (−4) = 0. y is gone, because −4 − (−4) = 0. And −4 − 36 = −40."
+            }
+          ],
+          "right": "10x = −40. y is gone, because −4 − (−4) = 0. And −4 − 36 = −40."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Add or subtract the equations. What is the solution?\nA: 4x + y = 17\nB: −4x + y = −15",
+          "answer": "(4, 1)",
+          "wrong": [
+            {
+              "option": "(−4, 1)",
+              "text": "It does not even fit A: 4 × (−4) + 1 = −15, not 17. Add A and B: 2y = 2, so y = 1. Put y = 1 into A: 4x + 1 = 17, so x = 4."
+            },
+            {
+              "option": "(1, 4)",
+              "text": "The two numbers are switched: x comes first. Add A and B: 2y = 2, so y = 1. Put y = 1 into A: 4x + 1 = 17, so x = 4."
+            },
+            {
+              "option": "(3, −3)",
+              "text": "It fits B, but not A: 4 × 3 + (−3) = 9, not 17. Add A and B: 2y = 2, so y = 1. Put y = 1 into A: 4x + 1 = 17, so x = 4."
+            }
+          ],
+          "right": "(4, 1). Add A and B: 2y = 2, so y = 1. Put y = 1 into A: 4x + 1 = 17, so x = 4."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which step makes x disappear?\nA: −20x + 6y = −44\nB: −4x + 5y = −24",
+          "answer": "Multiply B by 5, then subtract",
+          "wrong": [
+            {
+              "option": "Multiply B by 6, then subtract",
+              "text": "Then 4x is left. 5 × (−4) = −20, and −20 − (−20) = 0."
+            },
+            {
+              "option": "Multiply B by 5, then add",
+              "text": "Then −40x is left. The signs are the same, so subtract. 5 × (−4) = −20, and −20 − (−20) = 0."
+            },
+            {
+              "option": "Subtract B from A at once",
+              "text": "Then −16x is left. 5 × (−4) = −20, and −20 − (−20) = 0."
+            }
+          ],
+          "right": "Multiply B by 5, then subtract. 5 × (−4) = −20, and −20 − (−20) = 0."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is x in the solution of this system?\nA: x + 5y = −17\nB: −6x + 20y = −148",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "−8",
+              "text": "The number is right, but its sign is wrong. Multiply A by 4, and subtract B: 10x = 80, so x = 8. Put x = 8 into A: 8 + 5y = −17, so y = −5."
+            },
+            {
+              "option": "9",
+              "text": "That is 1 too much. Multiply A by 4, and subtract B: 10x = 80, so x = 8. Put x = 8 into A: 8 + 5y = −17, so y = −5."
+            },
+            {
+              "option": "−5",
+              "text": "That is y. Multiply A by 4, and subtract B: 10x = 80, so x = 8. Put x = 8 into A: 8 + 5y = −17, so y = −5."
+            }
+          ],
+          "right": "8. Multiply A by 4, and subtract B: 10x = 80, so x = 8. Put x = 8 into A: 8 + 5y = −17, so y = −5."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Multiply both equations first. What is the solution?\nA: 5x − 3y = −25\nB: −9x − 2y = 8",
+          "answer": "(−2, 5)",
+          "wrong": [
+            {
+              "option": "(2, 5)",
+              "text": "It does not even fit A: 5 × 2 − 3 × 5 = −5, not −25. Multiply A by 2 and B by 3, then subtract: 37x = −74, so x = −2. Put x = −2 into A: 5 × (−2) − 3y = −25, so y = 5."
+            },
+            {
+              "option": "(0, −4)",
+              "text": "It fits B, but not A: 5 × 0 − 3 × (−4) = 12, not −25. Multiply A by 2 and B by 3, then subtract: 37x = −74, so x = −2. Put x = −2 into A: 5 × (−2) − 3y = −25, so y = 5."
+            },
+            {
+              "option": "(−5, 0)",
+              "text": "It fits A, but not B: −9 × (−5) − 2 × 0 = 45, not 8. Multiply A by 2 and B by 3, then subtract: 37x = −74, so x = −2. Put x = −2 into A: 5 × (−2) − 3y = −25, so y = 5."
+            }
+          ],
+          "right": "(−2, 5). Multiply A by 2 and B by 3, then subtract: 37x = −74, so x = −2. Put x = −2 into A: 5 × (−2) − 3y = −25, so y = 5."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Multiply A by 5 and subtract B. What do you get, and what does it mean?\nA: 2x − 5y = −10\nB: 10x − 25y = −10",
+          "answer": "0 = −40, so no solution",
+          "wrong": [
+            {
+              "option": "0 = −40, so exactly one solution",
+              "text": "This equation is never true, so not even one pair solves the system. 5 times A is 10x − 25y = −50. The left sides are equal, and −50 − (−10) = −40."
+            },
+            {
+              "option": "0 = 0, so infinitely many solutions",
+              "text": "The right sides are not equal: −50 − (−10) = −40. 5 times A is 10x − 25y = −50. The left sides are equal, and −50 − (−10) = −40."
+            },
+            {
+              "option": "0 = −40, so infinitely many solutions",
+              "text": "This equation is never true, so no pair can solve the system. 5 times A is 10x − 25y = −50. The left sides are equal, and −50 − (−10) = −40."
+            }
+          ],
+          "right": "0 = −40, so no solution. 5 times A is 10x − 25y = −50. The left sides are equal, and −50 − (−10) = −40."
+        }
+      ]
+    }
+  ]
+}

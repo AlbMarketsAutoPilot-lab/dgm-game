@@ -1,0 +1,387 @@
+{
+  "id": "g8-5.2.3",
+  "number": "5.2.3",
+  "name": "Find the number of solutions to a system of equations by graphing",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Cross, parallel or the same",
+      "text": "The graph shows how many solutions a system has. Lines that cross have one solution. Parallel lines have none. If both equations give the same line, there are infinitely many. Take care: lines can cross outside the picture. If two lines do not meet in the picture, compare their slopes. Only equal slopes make them parallel. If the slopes are different, the lines meet on the side where they come closer to each other. Two different straight lines never cross twice."
+    },
+    {
+      "heading": "Example",
+      "text": "Line A goes through (0, 10) and (30, 70), line B through (0, 50) and (30, 110). Both rise by 60 for 30 to the right: the slopes are equal, so there is **no solution at all**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The graph shows a system. How many solutions does it have?",
+          "answer": "Infinitely many",
+          "wrong": [
+            {
+              "option": "Exactly one",
+              "text": "Every point of the line is a solution, not only one. The second line lies on top of the first one, so they share every point."
+            },
+            {
+              "option": "Exactly two",
+              "text": "Two straight lines never meet at exactly two points. The second line lies on top of the first one, so they share every point."
+            },
+            {
+              "option": "None",
+              "text": "Both equations belong to one line, so every point of it is a solution. The second line lies on top of the first one, so they share every point."
+            }
+          ],
+          "right": "Infinitely many. The second line lies on top of the first one, so they share every point.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "lns": [
+              {
+                "p": [
+                  [
+                    -2,
+                    3
+                  ],
+                  [
+                    4,
+                    -3
+                  ]
+                ]
+              },
+              {
+                "p": [
+                  [
+                    -1,
+                    2
+                  ],
+                  [
+                    3,
+                    -2
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which graph shows a system with exactly one solution?",
+          "answer": "One line through (1, −3) and (2, 0), one through (0, −2) and (1, −3)",
+          "wrong": [
+            {
+              "option": "One line through (0, 3) and (2, 2), one through (−2, 4) and (4, 1)",
+              "text": "The two lines lie on top of each other: infinitely many solutions. The lines cross at exactly one point."
+            },
+            {
+              "option": "One line through (0, −1) and (1, −2), one through (0, −3) and (1, −4)",
+              "text": "These lines are parallel: no solution. The lines cross at exactly one point."
+            },
+            {
+              "option": "One line through (0, 3) and (2, 0), one through (0, −1) and (2, −4)",
+              "text": "These lines are parallel: no solution. The lines cross at exactly one point."
+            }
+          ],
+          "right": "One line through (1, −3) and (2, 0), one through (0, −2) and (1, −3). The lines cross at exactly one point.",
+          "optionPics": {
+            "One line through (1, −3) and (2, 0), one through (0, −2) and (1, −3)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      1,
+                      -3
+                    ],
+                    [
+                      2,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "p": [
+                    [
+                      0,
+                      -2
+                    ],
+                    [
+                      1,
+                      -3
+                    ]
+                  ]
+                }
+              ]
+            },
+            "One line through (0, 3) and (2, 2), one through (−2, 4) and (4, 1)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      3
+                    ],
+                    [
+                      2,
+                      2
+                    ]
+                  ]
+                },
+                {
+                  "p": [
+                    [
+                      -2,
+                      4
+                    ],
+                    [
+                      4,
+                      1
+                    ]
+                  ]
+                }
+              ]
+            },
+            "One line through (0, −1) and (1, −2), one through (0, −3) and (1, −4)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      -1
+                    ],
+                    [
+                      1,
+                      -2
+                    ]
+                  ]
+                },
+                {
+                  "p": [
+                    [
+                      0,
+                      -3
+                    ],
+                    [
+                      1,
+                      -4
+                    ]
+                  ]
+                }
+              ]
+            },
+            "One line through (0, 3) and (2, 0), one through (0, −1) and (2, −4)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      3
+                    ],
+                    [
+                      2,
+                      0
+                    ]
+                  ]
+                },
+                {
+                  "p": [
+                    [
+                      0,
+                      -1
+                    ],
+                    [
+                      2,
+                      -4
+                    ]
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What does the graph of this system look like?\nA: −x + 4y = −20\nB: y = −1/4 x − 5",
+          "answer": "Two lines that cross once",
+          "wrong": [
+            {
+              "option": "One and the same line",
+              "text": "The slopes are different, so these are two lines. A is y = 1/4 x − 5. The slopes 1/4 and −1/4 are different, so the lines cross once."
+            },
+            {
+              "option": "Two parallel lines",
+              "text": "The slopes are different, so the lines are not parallel. A is y = 1/4 x − 5. The slopes 1/4 and −1/4 are different, so the lines cross once."
+            },
+            {
+              "option": "Two lines that cross twice",
+              "text": "Straight lines cross at most once. A is y = 1/4 x − 5. The slopes 1/4 and −1/4 are different, so the lines cross once."
+            }
+          ],
+          "right": "Two lines that cross once. A is y = 1/4 x − 5. The slopes 1/4 and −1/4 are different, so the lines cross once."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A and B have infinitely many solutions. Which line is B?",
+          "answer": "2y = 6x − 2",
+          "wrong": [
+            {
+              "option": "2y = 6x − 1",
+              "text": "2y = 6x − 1 means y = 3x − 1/2. This line is parallel to A: no solution. A is y = 3x − 1. 2y = 6x − 2 means y = 3x − 1. That is the same line."
+            },
+            {
+              "option": "2y = 3x − 2",
+              "text": "2y = 3x − 2 means y = 3/2 x − 1. It has another slope than A: one solution. A is y = 3x − 1. 2y = 6x − 2 means y = 3x − 1. That is the same line."
+            },
+            {
+              "option": "2y = −6x − 2",
+              "text": "2y = −6x − 2 means y = −3x − 1. It has another slope than A: one solution. A is y = 3x − 1. 2y = 6x − 2 means y = 3x − 1. That is the same line."
+            }
+          ],
+          "right": "2y = 6x − 2. A is y = 3x − 1. 2y = 6x − 2 means y = 3x − 1. That is the same line.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    -1
+                  ],
+                  [
+                    1,
+                    2
+                  ]
+                ],
+                "n": "A"
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many solutions does this system have, and where?",
+          "answer": "None",
+          "wrong": [
+            {
+              "option": "One, to the right of the picture",
+              "text": "A has the slope −1/2 and B the slope −1/2: they stay at the same distance. A has the slope −1/2 and B the slope −1/2: the lines are parallel."
+            },
+            {
+              "option": "Infinitely many",
+              "text": "These are two different lines. A has the slope −1/2 and B the slope −1/2: the lines are parallel."
+            },
+            {
+              "option": "One, to the left of the picture",
+              "text": "A has the slope −1/2 and B the slope −1/2: they stay at the same distance. A has the slope −1/2 and B the slope −1/2: the lines are parallel."
+            }
+          ],
+          "right": "None. A has the slope −1/2 and B the slope −1/2: the lines are parallel.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "lns": [
+              {
+                "p": [
+                  [
+                    -2,
+                    -1
+                  ],
+                  [
+                    2,
+                    -3
+                  ]
+                ],
+                "n": "A"
+              },
+              {
+                "p": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "n": "B"
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Line B has two points. For which k is there no solution?\nB: (0, 2) and (6, k)",
+          "answer": "−7",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "The number is right, but its sign is wrong. B must be parallel to A, with the slope −3/2: 2 + (−3/2) × 6 = −7."
+            },
+            {
+              "option": "−10",
+              "text": "That point lies on the line A itself. B must be parallel to A, with the slope −3/2: 2 + (−3/2) × 6 = −7."
+            },
+            {
+              "option": "−9",
+              "text": "That is how much y changes. Start at 2. B must be parallel to A, with the slope −3/2: 2 + (−3/2) × 6 = −7."
+            }
+          ],
+          "right": "−7. B must be parallel to A, with the slope −3/2: 2 + (−3/2) × 6 = −7.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "lns": [
+              {
+                "p": [
+                  [
+                    -2,
+                    2
+                  ],
+                  [
+                    0,
+                    -1
+                  ]
+                ],
+                "n": "A"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

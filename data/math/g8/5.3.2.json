@@ -1,0 +1,293 @@
+{
+  "id": "g8-5.3.2",
+  "number": "5.3.2",
+  "name": "Solve a system of equations using substitution: word problems",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "One amount told by the other",
+      "text": "Many stories tell one amount with the help of another one: “5 more than twice as many”. Choose a letter for the smaller unknown amount, and write the other one with it. The second fact is often a total: a sum, a perimeter or an amount of money. Put the first equation into the second one, and solve. If things have a price, multiply each number by its own price. Read the question again at the end: which of the two amounts does it ask for?"
+    },
+    {
+      "heading": "Example",
+      "text": "Two ships carry 7,000 boxes. One has 1,000 more than twice as many as the other. x + 2x + 1,000 = 7,000, so x = 2,000, and the other ship has **5,000 boxes**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A camera and its case cost $148 together. The camera costs $7 more than twice the price of the case. How much does the camera cost?",
+          "answer": "$101",
+          "wrong": [
+            {
+              "option": "$47",
+              "text": "That is the amount of the case. With x for the case: x + (2x + 7) = 148. This gives 3x = 141, so x = 47, and the camera is 148 − 47 = 101."
+            },
+            {
+              "option": "$74",
+              "text": "The two parts are not equal. With x for the case: x + (2x + 7) = 148. This gives 3x = 141, so x = 47, and the camera is 148 − 47 = 101."
+            },
+            {
+              "option": "$94",
+              "text": "The 7 more is missing. With x for the case: x + (2x + 7) = 148. This gives 3x = 141, so x = 47, and the camera is 148 − 47 = 101."
+            }
+          ],
+          "right": "$101. With x for the case: x + (2x + 7) = 148. This gives 3x = 141, so x = 47, and the camera is 148 − 47 = 101."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A team won x and lost y of its 74 games. It won 4 more than 4 times as many games as it lost. Which system describes this?",
+          "answer": "x = 4y + 4 and x + y = 74",
+          "wrong": [
+            {
+              "option": "x = y + 8 and x + y = 74",
+              "text": "“4 times” means a multiplication by 4. x is 4 times y, plus 4, and both together are 74."
+            },
+            {
+              "option": "x = 4y − 4 and x + y = 74",
+              "text": "Then x would be 4 less than 4 times y. x is 4 times y, plus 4, and both together are 74."
+            },
+            {
+              "option": "x = 4y + 4 and x − y = 74",
+              "text": "74 is the sum of x and y, not their difference. x is 4 times y, plus 4, and both together are 74."
+            }
+          ],
+          "right": "x = 4y + 4 and x + y = 74. x is 4 times y, plus 4, and both together are 74."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The perimeter of a rectangular swimming pool is 140 meters. Its length is 2 meters less than twice its width. How many meters long is it?",
+          "answer": "46",
+          "wrong": [
+            {
+              "option": "48",
+              "text": "The 2 meters less are left out. Length and width together are 140 ÷ 2 = 70. So w + (2w − 2) = 70, 3w = 72, so w = 24, and the length is 70 − 24 = 46."
+            },
+            {
+              "option": "70",
+              "text": "That is one length and one width together. Length and width together are 140 ÷ 2 = 70. So w + (2w − 2) = 70, 3w = 72, so w = 24, and the length is 70 − 24 = 46."
+            },
+            {
+              "option": "47",
+              "text": "That is 1 too much. Length and width together are 140 ÷ 2 = 70. So w + (2w − 2) = 70, 3w = 72, so w = 24, and the length is 70 − 24 = 46."
+            }
+          ],
+          "right": "46. Length and width together are 140 ÷ 2 = 70. So w + (2w − 2) = 70, 3w = 72, so w = 24, and the length is 70 − 24 = 46."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A bike park sells 4 times as many day passes at $18 as hour passes at $11. It takes in $4,897. What is the number of hour passes?",
+          "answer": "59",
+          "wrong": [
+            {
+              "option": "295",
+              "text": "That is the number of both together. With y hour passes, there are 4y day passes: 18(4y) + 11y = 4,897. This gives 83y = 4,897, so y = 59."
+            },
+            {
+              "option": "236",
+              "text": "That is the number of day passes. With y hour passes, there are 4y day passes: 18(4y) + 11y = 4,897. This gives 83y = 4,897, so y = 59."
+            },
+            {
+              "option": "60",
+              "text": "That is 1 too much. With y hour passes, there are 4y day passes: 18(4y) + 11y = 4,897. This gives 83y = 4,897, so y = 59."
+            }
+          ],
+          "right": "59. With y hour passes, there are 4y day passes: 18(4y) + 11y = 4,897. This gives 83y = 4,897, so y = 59."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A café sells 9 fewer than 3 times as many small as large drinks. A small one costs $5, a large one $11. It takes in $1,489. How many small drinks does it sell?",
+          "answer": "168",
+          "wrong": [
+            {
+              "option": "227",
+              "text": "That is the number of both together. With y large drinks: 5(3y − 9) + 11y = 1,489. This gives 26y = 1,534, so y = 59, and 3 × 59 − 9 = 168."
+            },
+            {
+              "option": "177",
+              "text": "The 9 fewer are left out. With y large drinks: 5(3y − 9) + 11y = 1,489. This gives 26y = 1,534, so y = 59, and 3 × 59 − 9 = 168."
+            },
+            {
+              "option": "178",
+              "text": "That is 10 too much. With y large drinks: 5(3y − 9) + 11y = 1,489. This gives 26y = 1,534, so y = 59, and 3 × 59 − 9 = 168."
+            }
+          ],
+          "right": "168. With y large drinks: 5(3y − 9) + 11y = 1,489. This gives 26y = 1,534, so y = 59, and 3 × 59 − 9 = 168."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Tao bikes at 17 kilometers an hour and walks at 4 kilometers an hour. The trip is 59 kilometers long, and Tao bikes 1 hour longer than Tao walks. How many kilometers is the biking part?",
+          "answer": "51",
+          "wrong": [
+            {
+              "option": "34",
+              "text": "Tao bikes for 3 hours. With t hours of walking: 17(t + 1) + 4t = 59. This gives 21t = 42, so t = 2, and 17 × 3 = 51."
+            },
+            {
+              "option": "8",
+              "text": "That is the walking part. With t hours of walking: 17(t + 1) + 4t = 59. This gives 21t = 42, so t = 2, and 17 × 3 = 51."
+            },
+            {
+              "option": "52",
+              "text": "That is 1 too much. With t hours of walking: 17(t + 1) + 4t = 59. This gives 21t = 42, so t = 2, and 17 × 3 = 51."
+            }
+          ],
+          "right": "51. With t hours of walking: 17(t + 1) + 4t = 59. This gives 21t = 42, so t = 2, and 17 × 3 = 51."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "One amount told by the other",
+        "text": "Many stories tell one amount with the help of another one: “5 more than twice as many”. Choose a letter for the smaller unknown amount, and write the other one with it. The second fact is often a total: a sum, a perimeter or an amount of money. Put the first equation into the second one, and solve. If things have a price, multiply each number by its own price. Read the question again at the end: which of the two amounts does it ask for?"
+      },
+      {
+        "heading": "Example",
+        "text": "Two ships carry 7,000 boxes. One has 1,000 more than twice as many as the other. x + 2x + 1,000 = 7,000, so x = 2,000, and the other ship has **5,000 boxes**."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "830 people live on two islands. The large island has 10 fewer than 5 times as many people as the small one. How many people live on the small island?",
+            "answer": "140",
+            "wrong": [
+              {
+                "option": "130",
+                "text": "That is 10 too little. With x for the small island: x + (5x − 10) = 830. This gives 6x = 840, so x = 140, and the large island is 830 − 140 = 690."
+              },
+              {
+                "option": "120",
+                "text": "That is 20 too little. With x for the small island: x + (5x − 10) = 830. This gives 6x = 840, so x = 140, and the large island is 830 − 140 = 690."
+              },
+              {
+                "option": "110",
+                "text": "That is 30 too little. With x for the small island: x + (5x − 10) = 830. This gives 6x = 840, so x = 140, and the large island is 830 − 140 = 690."
+              }
+            ],
+            "right": "140. With x for the small island: x + (5x − 10) = 830. This gives 6x = 840, so x = 140, and the large island is 830 − 140 = 690."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Mei read x pages on Saturday and y pages on Sunday, 49 in all. On Saturday it was 7 more than twice the number of Sunday. Which system describes this?",
+            "answer": "x = 2y + 7 and x + y = 49",
+            "wrong": [
+              {
+                "option": "x = 2y + 7 and x − y = 49",
+                "text": "49 is the sum of x and y, not their difference. x is twice y, plus 7, and both together are 49."
+              },
+              {
+                "option": "y = 2x + 7 and x + y = 49",
+                "text": "Here x is the greater number here: there are more pages on Saturday. x is twice y, plus 7, and both together are 49."
+              },
+              {
+                "option": "x = 2y − 7 and x + y = 49",
+                "text": "Then x would be 7 less than twice y. x is twice y, plus 7, and both together are 49."
+              }
+            ],
+            "right": "x = 2y + 7 and x + y = 49. x is twice y, plus 7, and both together are 49."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The perimeter of a rectangular parking lot is 174 feet. Its length is 3 feet more than 3 times its width. How many feet long is it?",
+            "answer": "66",
+            "wrong": [
+              {
+                "option": "21",
+                "text": "That is the width. Length and width together are 174 ÷ 2 = 87. So w + (3w + 3) = 87, 4w = 84, so w = 21, and the length is 87 − 21 = 66."
+              },
+              {
+                "option": "87",
+                "text": "That is one length and one width together. Length and width together are 174 ÷ 2 = 87. So w + (3w + 3) = 87, 4w = 84, so w = 21, and the length is 87 − 21 = 66."
+              },
+              {
+                "option": "76",
+                "text": "That is 10 too much. Length and width together are 174 ÷ 2 = 87. So w + (3w + 3) = 87, 4w = 84, so w = 21, and the length is 87 − 21 = 66."
+              }
+            ],
+            "right": "66. Length and width together are 174 ÷ 2 = 87. So w + (3w + 3) = 87, 4w = 84, so w = 21, and the length is 87 − 21 = 66."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A hotel sells 4 times as many lunches at $19 as breakfasts at $5. It takes in $4,293. How many lunches does it sell?",
+            "answer": "212",
+            "wrong": [
+              {
+                "option": "53",
+                "text": "That is the number of breakfasts. With y breakfasts, there are 4y lunches: 19(4y) + 5y = 4,293. This gives 81y = 4,293, so y = 53, and 4 × 53 = 212."
+              },
+              {
+                "option": "265",
+                "text": "That is the number of both together. With y breakfasts, there are 4y lunches: 19(4y) + 5y = 4,293. This gives 81y = 4,293, so y = 53, and 4 × 53 = 212."
+              },
+              {
+                "option": "222",
+                "text": "That is 10 too much. With y breakfasts, there are 4y lunches: 19(4y) + 5y = 4,293. This gives 81y = 4,293, so y = 53, and 4 × 53 = 212."
+              }
+            ],
+            "right": "212. With y breakfasts, there are 4y lunches: 19(4y) + 5y = 4,293. This gives 81y = 4,293, so y = 53, and 4 × 53 = 212."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A café sells 10 more than twice as many small as large drinks. A small one costs $5, a large one $11. It takes in $365. How many large drinks does it sell?",
+            "answer": "15",
+            "wrong": [
+              {
+                "option": "14",
+                "text": "That is 1 too little. With y large drinks: 5(2y + 10) + 11y = 365. This gives 21y = 315, so y = 15."
+              },
+              {
+                "option": "13",
+                "text": "That is 2 too little. With y large drinks: 5(2y + 10) + 11y = 365. This gives 21y = 315, so y = 15."
+              },
+              {
+                "option": "12",
+                "text": "That is 3 too little. With y large drinks: 5(2y + 10) + 11y = 365. This gives 21y = 315, so y = 15."
+              }
+            ],
+            "right": "15. With y large drinks: 5(2y + 10) + 11y = 365. This gives 21y = 315, so y = 15."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Tao skates at 8 miles an hour and walks at 4 miles an hour. The trip is 36 miles long, and Tao skates 3 hours longer than Tao walks. How many miles does Tao walk?",
+            "answer": "4",
+            "wrong": [
+              {
+                "option": "1",
+                "text": "That is the number of hours of walking. Multiply it by the speed. With t hours of walking: 8(t + 3) + 4t = 36. This gives 12t = 12, so t = 1, and 4 × 1 = 4."
+              },
+              {
+                "option": "32",
+                "text": "That is the skating part. With t hours of walking: 8(t + 3) + 4t = 36. This gives 12t = 12, so t = 1, and 4 × 1 = 4."
+              },
+              {
+                "option": "18",
+                "text": "The two parts are not equal. With t hours of walking: 8(t + 3) + 4t = 36. This gives 12t = 12, so t = 1, and 4 × 1 = 4."
+              }
+            ],
+            "right": "4. With t hours of walking: 8(t + 3) + 4t = 36. This gives 12t = 12, so t = 1, and 4 × 1 = 4."
+          }
+        ]
+      }
+    ]
+  }
+}

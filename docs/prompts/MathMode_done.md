@@ -1952,7 +1952,16 @@
   **Metric and US:** 4.3.1, 4.3.2. **Tests:** `checkT4` in `test/g8/check04.ts` measures the kind of an association, the outliers and
   the fit of a line from the drawn dots, and reads tables cell by cell. **Pictures** (`src/render/art-biv.ts`): `scat` and `tway` are
   new. Seen at 390x844, 360x640 and 844x390.
-- **Next:** Grade 8 Topic 5, in a new session (medium effort), from its card `docs/prompts/MathMode_M9_G8.md`, which ends with the
+- **Grade 8 Topic 5 "Analyze and Solve Systems of Linear Equations" (M9, 24 Dec 2026), 11 chapters, 5.1.1 to 5.4.4** (owner's list,
+  4 lessons; no chapter created; the "Checkpoint opportunity" lines are no chapters). `src/math/g8/t05.ts`, 66 question makers (Common
+  Core 8.EE.C.8a-c): one, no or infinitely many solutions from slopes and y-intercepts, also with a missing number; testing a point in
+  both equations; reading, drawing and matching graphs, exact solutions between grid lines, the solution in a story and what it means;
+  the number of solutions in a graph, also outside the picture; substitution and elimination, with the first step, the next step and
+  the mistake to find; stories with two unknowns; choosing the best method, or the graph, for a system.
+  **Metric and US:** 5.2.2, 5.3.2, 5.4.2, 5.4.4. **Tests:** `checkT5` in `test/g8/check05.ts` solves every system itself, reads lines
+  from the drawn graphs, and knows each story in its own words. **Pictures:** no new kind (`quad4`, `plane` with two lines, `rtab`).
+  Seen at 390x844, 360x640 and 844x390.
+- **Next:** Grade 8 Topic 6, in a new session (medium effort), from its card `docs/prompts/MathMode_M9_G8.md`, which ends with the
   prompts to paste.
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

@@ -1,0 +1,149 @@
+{
+  "id": "g8-5.1.1",
+  "number": "5.1.1",
+  "name": "Find the number of solutions to a system of equations",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Compare slopes and y-intercepts",
+      "text": "A system is two equations that must both be true. Each equation is a line, and a solution is a point on both lines. Write both equations as y = mx + b and compare. Different slopes: the lines cross, so there is one solution. Equal slopes and different y-intercepts: the lines are parallel, so there is none. Both equal: it is one line, and every point on it is a solution. You can also compare ax + by = c directly: multiply all of one equation, and look what is different."
+    },
+    {
+      "heading": "Example",
+      "text": "A: 11x + 13y = 200 and B: 33x + 39y = 500. Three times A is 33x + 39y = 600, but B has 500. The lines are parallel: **no solution**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How many pairs (x, y) solve both equations?\nA: y = 5x − 30\nB: y = −5(x − 6)",
+          "answer": "Exactly one",
+          "wrong": [
+            {
+              "option": "None",
+              "text": "The slopes are different, so the lines meet somewhere. B is y = −5x + 30. The slopes 5 and −5 are different, so the lines cross once."
+            },
+            {
+              "option": "Exactly two",
+              "text": "Two straight lines never meet at exactly two points. B is y = −5x + 30. The slopes 5 and −5 are different, so the lines cross once."
+            },
+            {
+              "option": "Infinitely many",
+              "text": "The two lines are different, so they share only one point. B is y = −5x + 30. The slopes 5 and −5 are different, so the lines cross once."
+            }
+          ],
+          "right": "Exactly one. B is y = −5x + 30. The slopes 5 and −5 are different, so the lines cross once."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Compare the lines A and B. What is true?\nA: y = 5x − 4\nB: y = −4 − 4x",
+          "answer": "Different slopes, same y-intercept",
+          "wrong": [
+            {
+              "option": "Same slope, different y-intercepts",
+              "text": "The slopes 5 and −4 are different. The slope is the number in front of x. The slopes are 5 and −4, the y-intercepts −4 and −4. So there is one solution."
+            },
+            {
+              "option": "Same slope and same y-intercept",
+              "text": "The slopes 5 and −4 are different. The slope is the number in front of x. The slopes are 5 and −4, the y-intercepts −4 and −4. So there is one solution."
+            },
+            {
+              "option": "Different slopes and y-intercepts",
+              "text": "The y-intercepts are both −4. The slope is the number in front of x. The slopes are 5 and −4, the y-intercepts −4 and −4. So there is one solution."
+            }
+          ],
+          "right": "Different slopes, same y-intercept. The slopes are 5 and −4, the y-intercepts −4 and −4. So there is one solution."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which system has infinitely many solutions?",
+          "answer": "y = 3x − 4 and 4y = 12x − 16",
+          "wrong": [
+            {
+              "option": "y = 2x − 5 and 2y = 2x − 10",
+              "text": "2y = 2x − 10 means y = x − 5. The slopes are different: one solution. 4y = 12x − 16 means y = 3x − 4. That is the same line: infinitely many solutions."
+            },
+            {
+              "option": "y = 5x + 3 and 3y = 15x + 3",
+              "text": "3y = 15x + 3 means y = 5x + 1. That line is parallel to the first one: no solution. 4y = 12x − 16 means y = 3x − 4. That is the same line: infinitely many solutions."
+            },
+            {
+              "option": "y = 5x + 6 and 4y = 20x + 6",
+              "text": "4y = 20x + 6 means y = 5x + 3/2. That line is parallel to the first one: no solution. 4y = 12x − 16 means y = 3x − 4. That is the same line: infinitely many solutions."
+            }
+          ],
+          "right": "y = 3x − 4 and 4y = 12x − 16. 4y = 12x − 16 means y = 3x − 4. That is the same line: infinitely many solutions."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The equations have different forms. How many solutions does the system have?\nA: −4x − 2y = −10\nB: y = −2x + 5",
+          "answer": "Infinitely many",
+          "wrong": [
+            {
+              "option": "None",
+              "text": "Both equations belong to one line, so every point of it is a solution. A is y = −2x + 5. Both have the slope −2 and the y-intercept 5: it is the same line."
+            },
+            {
+              "option": "Exactly one",
+              "text": "Every point of the line is a solution, not only one. A is y = −2x + 5. Both have the slope −2 and the y-intercept 5: it is the same line."
+            },
+            {
+              "option": "Exactly two",
+              "text": "Two straight lines never meet at exactly two points. A is y = −2x + 5. Both have the slope −2 and the y-intercept 5: it is the same line."
+            }
+          ],
+          "right": "Infinitely many. A is y = −2x + 5. Both have the slope −2 and the y-intercept 5: it is the same line."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "For which k does this system have infinitely many solutions?\nA: 3x + 4y = 8\nB: 12x + 16y = k",
+          "answer": "32",
+          "wrong": [
+            {
+              "option": "−32",
+              "text": "Both sides of A are multiplied by 4, so the sign stays. 12 ÷ 3 = 4, and 4 × 8 = 32. Then B is the same line as A."
+            },
+            {
+              "option": "17",
+              "text": "Multiply by 4. Adding the same number to every part gives another line. 12 ÷ 3 = 4, and 4 × 8 = 32. Then B is the same line as A."
+            },
+            {
+              "option": "24",
+              "text": "Compare the numbers in front of x: 12 ÷ 3 = 4. Multiply by 4. 12 ÷ 3 = 4, and 4 × 8 = 32. Then B is the same line as A."
+            }
+          ],
+          "right": "32. 12 ÷ 3 = 4, and 4 × 8 = 32. Then B is the same line as A."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A: 7x + 2y = −6. With which equation B does the system have infinitely many solutions?",
+          "answer": "21x + 6y = −18",
+          "wrong": [
+            {
+              "option": "10x + 5y = −3",
+              "text": "Adding the same number everywhere changes the slope: one solution. Every part of A is multiplied by 3, so B is the same line."
+            },
+            {
+              "option": "6x + 21y = −18",
+              "text": "The numbers in front of x and y are switched, so the slope is different: one solution. Every part of A is multiplied by 3, so B is the same line."
+            },
+            {
+              "option": "21x + 6y = −6",
+              "text": "The left side is 3 times as large, but the right side is not: no solution. Every part of A is multiplied by 3, so B is the same line."
+            }
+          ],
+          "right": "21x + 6y = −18. Every part of A is multiplied by 3, so B is the same line."
+        }
+      ]
+    }
+  ]
+}

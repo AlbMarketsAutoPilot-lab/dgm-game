@@ -1,0 +1,293 @@
+{
+  "id": "g8-5.4.2",
+  "number": "5.4.2",
+  "name": "Solve a system of equations using elimination: word problems",
+  "description": "Grade 8 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Grade 8 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/g8/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g8/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Compare two totals",
+      "text": "Sometimes a story gives two totals of the same two things, such as two orders in a café. If the number of one thing is the same in both, subtract: the difference comes only from the other thing. If not, take one order two or three times, until one number is the same. With a sum and a difference, add both: the second amount disappears, and two times the first one is left. With and against a current is such a story, too: the speeds are x + y and x − y."
+    },
+    {
+      "heading": "Example",
+      "text": "3 lamps and 10 chairs cost $1,300. 3 lamps and 15 chairs cost $1,800. So 5 chairs cost $500, one chair costs $100, and a lamp costs **$100**, too."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "7 tacos and 8 salads cost $98. 7 tacos and 5 salads cost $77. How much is one salad?",
+          "answer": "$7",
+          "wrong": [
+            {
+              "option": "$6",
+              "text": "That is the price of one taco. The number of tacos is the same. So 8 − 5 = 3 salads cost $98 − $77 = $21, and one costs $7."
+            },
+            {
+              "option": "$5",
+              "text": "That is $2 too little. The number of tacos is the same. So 8 − 5 = 3 salads cost $98 − $77 = $21, and one costs $7."
+            },
+            {
+              "option": "$21",
+              "text": "That is the price of 3 salads. The number of tacos is the same. So 8 − 5 = 3 salads cost $98 − $77 = $21, and one costs $7."
+            }
+          ],
+          "right": "$7. The number of tacos is the same. So 8 − 5 = 3 salads cost $98 − $77 = $21, and one costs $7."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Two numbers have the sum 447 and the difference 121. What is the greater number?",
+          "answer": "284",
+          "wrong": [
+            {
+              "option": "121",
+              "text": "That is only the difference. Add x + y = 447 and x − y = 121: 2x = 568, so x = 284."
+            },
+            {
+              "option": "326",
+              "text": "447 − 121 is not the smaller number yet, but two times it. Add x + y = 447 and x − y = 121: 2x = 568, so x = 284."
+            },
+            {
+              "option": "294",
+              "text": "That is 10 too much. Add x + y = 447 and x − y = 121: 2x = 568, so x = 284."
+            }
+          ],
+          "right": "284. Add x + y = 447 and x − y = 121: 2x = 568, so x = 284."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "2 notebooks and 4 pens cost $22. 4 notebooks and 3 pens cost $34. What does one pen cost?",
+          "answer": "$2",
+          "wrong": [
+            {
+              "option": "$1",
+              "text": "Test it: then the first line does not cost $22. Take the first line 2 times: $44. Subtract the second line: 5 pens cost $10, so one costs $2."
+            },
+            {
+              "option": "$7",
+              "text": "That is the price of one notebook. Take the first line 2 times: $44. Subtract the second line: 5 pens cost $10, so one costs $2."
+            },
+            {
+              "option": "$12",
+              "text": "The numbers of notebooks are not equal yet. Multiply the first line by 2. Take the first line 2 times: $44. Subtract the second line: 5 pens cost $10, so one costs $2."
+            }
+          ],
+          "right": "$2. Take the first line 2 times: $44. Subtract the second line: 5 pens cost $10, so one costs $2."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A boat goes 44 kilometers in 2 hours with the current, and 80 kilometers in 5 hours against it. What is the speed of the boat in still water, in kilometers an hour?",
+          "answer": "19",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "That is the speed of the current. Each hour it goes 44 ÷ 2 = 22 with the current and 80 ÷ 5 = 16 against the current. Add x + y = 22 and x − y = 16: 2x = 38, so x = 19."
+            },
+            {
+              "option": "16",
+              "text": "That is the speed against the current. Each hour it goes 44 ÷ 2 = 22 with the current and 80 ÷ 5 = 16 against the current. Add x + y = 22 and x − y = 16: 2x = 38, so x = 19."
+            },
+            {
+              "option": "38",
+              "text": "The sum of the two speeds is two times the speed. Divide by 2. Each hour it goes 44 ÷ 2 = 22 with the current and 80 ÷ 5 = 16 against the current. Add x + y = 22 and x − y = 16: 2x = 38, so x = 19."
+            }
+          ],
+          "right": "19. Each hour it goes 44 ÷ 2 = 22 with the current and 80 ÷ 5 = 16 against the current. Add x + y = 22 and x − y = 16: 2x = 38, so x = 19."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "3 notebooks and 4 pens cost $31. 4 notebooks and 3 pens cost $39. How much are 1 notebook and 2 pens together?",
+          "answer": "$11",
+          "wrong": [
+            {
+              "option": "$10",
+              "text": "That is the price of one notebook and one pen. Take the first line 3 times and the second one 4 times: both have 12 pens. The difference is 7 notebooks for $63, so one costs $9, and one pen costs $1. Together: $11."
+            },
+            {
+              "option": "$8",
+              "text": "That is only the difference of the two lines. Take the first line 3 times and the second one 4 times: both have 12 pens. The difference is 7 notebooks for $63, so one costs $9, and one pen costs $1. Together: $11."
+            },
+            {
+              "option": "$9",
+              "text": "That is the price of one notebook only. Take the first line 3 times and the second one 4 times: both have 12 pens. The difference is 7 notebooks for $63, so one costs $9, and one pen costs $1. Together: $11."
+            }
+          ],
+          "right": "$11. Take the first line 3 times and the second one 4 times: both have 12 pens. The difference is 7 notebooks for $63, so one costs $9, and one pen costs $1. Together: $11."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "4 large crates and 5 small crates weigh 148 kilograms. 3 large crates and 3 small crates weigh 102 kilograms. How many kilograms heavier is a large crate than a small crate?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "That is 1 too little. Take the first sum 3 times and the second one 5 times: both have 15 small crates. The difference is 3 large crates with 66 kilograms. So a large crate has 22 kilograms, a small crate 12 kilograms, and 22 − 12 = 10."
+            },
+            {
+              "option": "8",
+              "text": "That is 2 too little. Take the first sum 3 times and the second one 5 times: both have 15 small crates. The difference is 3 large crates with 66 kilograms. So a large crate has 22 kilograms, a small crate 12 kilograms, and 22 − 12 = 10."
+            },
+            {
+              "option": "7",
+              "text": "That is 3 too little. Take the first sum 3 times and the second one 5 times: both have 15 small crates. The difference is 3 large crates with 66 kilograms. So a large crate has 22 kilograms, a small crate 12 kilograms, and 22 − 12 = 10."
+            }
+          ],
+          "right": "10. Take the first sum 3 times and the second one 5 times: both have 15 small crates. The difference is 3 large crates with 66 kilograms. So a large crate has 22 kilograms, a small crate 12 kilograms, and 22 − 12 = 10."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Compare two totals",
+        "text": "Sometimes a story gives two totals of the same two things, such as two orders in a café. If the number of one thing is the same in both, subtract: the difference comes only from the other thing. If not, take one order two or three times, until one number is the same. With a sum and a difference, add both: the second amount disappears, and two times the first one is left. With and against a current is such a story, too: the speeds are x + y and x − y."
+      },
+      {
+        "heading": "Example",
+        "text": "3 lamps and 10 chairs cost $1,300. 3 lamps and 15 chairs cost $1,800. So 5 chairs cost $500, one chair costs $100, and a lamp costs **$100**, too."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "6 adult tickets and 7 child tickets cost $172. 4 adult tickets and 7 child tickets cost $124. How much is one adult ticket?",
+            "answer": "$24",
+            "wrong": [
+              {
+                "option": "$4",
+                "text": "That is the price of one child ticket. The number of child tickets is the same. So 6 − 4 = 2 adult tickets cost $172 − $124 = $48, and one costs $24."
+              },
+              {
+                "option": "$48",
+                "text": "That is the price of 2 adult tickets. The number of child tickets is the same. So 6 − 4 = 2 adult tickets cost $172 − $124 = $48, and one costs $24."
+              },
+              {
+                "option": "$29.60",
+                "text": "The child tickets are in both prices. Subtract, so that they go away. The number of child tickets is the same. So 6 − 4 = 2 adult tickets cost $172 − $124 = $48, and one costs $24."
+              }
+            ],
+            "right": "$24. The number of child tickets is the same. So 6 − 4 = 2 adult tickets cost $172 − $124 = $48, and one costs $24."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A train has 751 passengers. 93 more of them sit than stand. How many passengers sit?",
+            "answer": "422",
+            "wrong": [
+              {
+                "option": "93",
+                "text": "That is only the difference. Add x + y = 751 and x − y = 93: 2x = 844, so x = 422."
+              },
+              {
+                "option": "329",
+                "text": "That is the smaller group. Add x + y = 751 and x − y = 93: 2x = 844, so x = 422."
+              },
+              {
+                "option": "658",
+                "text": "751 − 93 is not the smaller group yet, but two times it. Add x + y = 751 and x − y = 93: 2x = 844, so x = 422."
+              }
+            ],
+            "right": "422. Add x + y = 751 and x − y = 93: 2x = 844, so x = 422."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "2 muffins and 6 coffees cost $42. 4 muffins and 2 coffees cost $24. How much is one coffee?",
+            "answer": "$6",
+            "wrong": [
+              {
+                "option": "$3",
+                "text": "That is the price of one muffin. Take the first line 2 times: $84. Subtract the second line: 10 coffees cost $60, so one costs $6."
+              },
+              {
+                "option": "$5",
+                "text": "Test it: then the first line does not cost $42. Take the first line 2 times: $84. Subtract the second line: 10 coffees cost $60, so one costs $6."
+              },
+              {
+                "option": "$60",
+                "text": "That is the price of 10 coffees. Take the first line 2 times: $84. Subtract the second line: 10 coffees cost $60, so one costs $6."
+              }
+            ],
+            "right": "$6. Take the first line 2 times: $84. Subtract the second line: 10 coffees cost $60, so one costs $6."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A boat goes 100 miles in 5 hours with the current, and 32 miles in 4 hours against it. How fast is the current, in miles an hour?",
+            "answer": "6",
+            "wrong": [
+              {
+                "option": "5",
+                "text": "That is 1 too little. Each hour it goes 100 ÷ 5 = 20 with the current and 32 ÷ 4 = 8 against the current. Subtract x − y = 8 from x + y = 20: 2y = 12, so y = 6."
+              },
+              {
+                "option": "14",
+                "text": "That is the speed of the boat in still water. Each hour it goes 100 ÷ 5 = 20 with the current and 32 ÷ 4 = 8 against the current. Subtract x − y = 8 from x + y = 20: 2y = 12, so y = 6."
+              },
+              {
+                "option": "8",
+                "text": "That is the speed against the current. Each hour it goes 100 ÷ 5 = 20 with the current and 32 ÷ 4 = 8 against the current. Subtract x − y = 8 from x + y = 20: 2y = 12, so y = 6."
+              }
+            ],
+            "right": "6. Each hour it goes 100 ÷ 5 = 20 with the current and 32 ÷ 4 = 8 against the current. Subtract x − y = 8 from x + y = 20: 2y = 12, so y = 6."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "7 notebooks and 5 pens cost $78. 4 notebooks and 2 pens cost $42. How much are 1 notebook and 2 pens together?",
+            "answer": "$15",
+            "wrong": [
+              {
+                "option": "$9",
+                "text": "That is the price of one notebook only. Take the first line 2 times and the second one 5 times: both have 10 pens. The difference is 6 notebooks for $54, so one costs $9, and one pen costs $3. Together: $15."
+              },
+              {
+                "option": "$3",
+                "text": "That is the price of one pen only. Take the first line 2 times and the second one 5 times: both have 10 pens. The difference is 6 notebooks for $54, so one costs $9, and one pen costs $3. Together: $15."
+              },
+              {
+                "option": "$12",
+                "text": "That is the price of one notebook and one pen. Take the first line 2 times and the second one 5 times: both have 10 pens. The difference is 6 notebooks for $54, so one costs $9, and one pen costs $3. Together: $15."
+              }
+            ],
+            "right": "$15. Take the first line 2 times and the second one 5 times: both have 10 pens. The difference is 6 notebooks for $54, so one costs $9, and one pen costs $3. Together: $15."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "6 large crates and 4 small crates weigh 362 pounds. 4 large crates and 3 small crates weigh 245 pounds. By how many pounds is a large crate heavier than a small crate?",
+            "answer": "42",
+            "wrong": [
+              {
+                "option": "11",
+                "text": "That is the weight of a small crate. Take the first sum 3 times and the second one 4 times: both have 12 small crates. The difference is 2 large crates with 106 pounds. So a large crate has 53 pounds, a small crate 11 pounds, and 53 − 11 = 42."
+              },
+              {
+                "option": "41",
+                "text": "That is 1 too little. Take the first sum 3 times and the second one 4 times: both have 12 small crates. The difference is 2 large crates with 106 pounds. So a large crate has 53 pounds, a small crate 11 pounds, and 53 − 11 = 42."
+              },
+              {
+                "option": "40",
+                "text": "That is 2 too little. Take the first sum 3 times and the second one 4 times: both have 12 small crates. The difference is 2 large crates with 106 pounds. So a large crate has 53 pounds, a small crate 11 pounds, and 53 − 11 = 42."
+              }
+            ],
+            "right": "42. Take the first sum 3 times and the second one 4 times: both have 12 small crates. The difference is 2 large crates with 106 pounds. So a large crate has 53 pounds, a small crate 11 pounds, and 53 − 11 = 42."
+          }
+        ]
+      }
+    ]
+  }
+}
