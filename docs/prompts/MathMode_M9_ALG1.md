@@ -144,6 +144,11 @@ helper once, in Algebra 1's shared file, and look at it on a phone in the game's
   vertex form, `sT` and `sF` standard form, `fT` factored form, `xx` two solutions as text; `rQ` a rule as the answer; `line` the curve, `dots` its grid
   points, `gA` a graph as an answer (x from −3 to 3, y from −5 to 5, or it is too small on a phone), `gB` one beside a question. `win` also has open
   circles (`opn`) and dots without a curve (`crv: []`). `check08.ts` has the readers: `quad`, `curve` (a parabola from a picture), `set` (y ≥ 3).
+- **Quadratic equations (Topic 9):** exports of `t09.ts`: `Sl` is a set of solutions, as text and as values: `sl` from numbers and fractions
+  ("−2 and 5", "Only 3"), `su(p, n, q)` is (p ± √n)/q in simplest form, `qs(a, b, c)` solves an equation; `solQ` asks with such options and leaves
+  out equal ones; `red` and `rT` simplify a square root, `fx` a fraction. A number with a raised exponent before a root needs a × ("m⁴ × √(5m)"):
+  "m⁴√(5m)" is drawn as a fourth root. `tab` of `g8/t02.ts` can write decimals as 19.760: use `dtab` here. `check09.ts` has the readers: `poly`,
+  `roots`, `solve`, `nums` (an option's numbers), `simple` (simplest form), `cond` ("k < 9").
 - A picture that is an answer is small on a phone: give the kind a narrow, high form (`sm` in `art-stat.ts`) before the screenshots.
 
 ## Setting up Algebra 1 (once, with Topic 1)

@@ -1,0 +1,149 @@
+{
+  "id": "alg1-9.5.2",
+  "number": "9.5.2",
+  "name": "Solve a quadratic equation by completing the square",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Make a square on the left",
+      "text": "Bring the number without x to the right side. If a number stands in front of x², divide by it. Now take half of the number in front of x and square it. Add this square on both sides. The left side is now a perfect square, (x + half)². Take the square root of both sides, with ±, and solve for x. This works for every quadratic equation, also when you cannot factor it. Simplify the root at the end."
+    },
+    {
+      "heading": "Example",
+      "text": "x² − 40x = 11: half of 40 is 20, so add 400. (x − 20)² = 411, and the solutions are **20 ± √411**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which equation has the same solutions as x² + 2x = 31?",
+          "answer": "(x + 1)² = 32",
+          "wrong": [
+            {
+              "option": "(x + 1)² = 33",
+              "text": "Add the square of 1. Do not add its double. Half of 2 is 1. Add 1 on both sides: (x + 1)² = 32."
+            },
+            {
+              "option": "(x + 1)² = 31",
+              "text": "Add 1 on the right side, too. Half of 2 is 1. Add 1 on both sides: (x + 1)² = 32."
+            },
+            {
+              "option": "(x + 1)² = −30",
+              "text": "Check the sign of the 31 on the right side. Half of 2 is 1. Add 1 on both sides: (x + 1)² = 32."
+            }
+          ],
+          "right": "(x + 1)² = 32. Half of 2 is 1. Add 1 on both sides: (x + 1)² = 32."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Solve x² + 16x = 36 by completing the square.",
+          "answer": "−18 and 2",
+          "wrong": [
+            {
+              "option": "Only 2",
+              "text": "The root can also be −10. Half of 16 is 8. Add 64 on both sides: (x + 8)² = 100."
+            },
+            {
+              "option": "−26 and −6",
+              "text": "Half of −16 belongs in the parentheses. Half of 16 is 8. Add 64 on both sides: (x + 8)² = 100."
+            },
+            {
+              "option": "−10 and 10",
+              "text": "These are the values of x + 8, not of x. Half of 16 is 8. Add 64 on both sides: (x + 8)² = 100."
+            }
+          ],
+          "right": "−18 and 2. Half of 16 is 8. Add 64 on both sides: (x + 8)² = 100."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Solve x² − 8x + 3 = 0 by completing the square.",
+          "answer": "4 ± √13",
+          "wrong": [
+            {
+              "option": "8 ± √13",
+              "text": "Take half of −8 for the parentheses. Half of −8 is −4. Add 16 on both sides: (x − 4)² = 13."
+            },
+            {
+              "option": "4 ± √3",
+              "text": "Add 16 on the right side, too. Half of −8 is −4. Add 16 on both sides: (x − 4)² = 13."
+            },
+            {
+              "option": "4 ± √19",
+              "text": "Bring 3 to the right side with the other sign. Half of −8 is −4. Add 16 on both sides: (x − 4)² = 13."
+            }
+          ],
+          "right": "4 ± √13. Half of −8 is −4. Add 16 on both sides: (x − 4)² = 13."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Complete the square: what are the solutions of x² = −6x + 15?",
+          "answer": "−3 ± 2√6",
+          "wrong": [
+            {
+              "option": "−3 ± 6√2",
+              "text": "2 comes out of the root, and 6 stays. x² + 6x = 15. Half of 6 is 3. Add 9 on both sides: (x + 3)² = 24. 24 is 4 times 6, and the root of 4 is 2."
+            },
+            {
+              "option": "−6 ± 2√6",
+              "text": "Take half of 6 for the parentheses. x² + 6x = 15. Half of 6 is 3. Add 9 on both sides: (x + 3)² = 24. 24 is 4 times 6, and the root of 4 is 2."
+            },
+            {
+              "option": "−3 ± 4√6",
+              "text": "The root of 4 is 2. x² + 6x = 15. Half of 6 is 3. Add 9 on both sides: (x + 3)² = 24. 24 is 4 times 6, and the root of 4 is 2."
+            }
+          ],
+          "right": "−3 ± 2√6. x² + 6x = 15. Half of 6 is 3. Add 9 on both sides: (x + 3)² = 24. 24 is 4 times 6, and the root of 4 is 2."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Solve −2x² + 24x − 58 = 0 by completing the square.",
+          "answer": "6 ± √7",
+          "wrong": [
+            {
+              "option": "6 ± √65",
+              "text": "Bring 29 to the right side with the other sign. Divide by −2: x² − 12x + 29 = 0. Half of −12 is −6. Add 36 on both sides: (x − 6)² = 7."
+            },
+            {
+              "option": "−1 and 13",
+              "text": "Take the square root of 7. Divide by −2: x² − 12x + 29 = 0. Half of −12 is −6. Add 36 on both sides: (x − 6)² = 7."
+            },
+            {
+              "option": "12 ± √7",
+              "text": "Take half of −12 for the parentheses. Divide by −2: x² − 12x + 29 = 0. Half of −12 is −6. Add 36 on both sides: (x − 6)² = 7."
+            }
+          ],
+          "right": "6 ± √7. Divide by −2: x² − 12x + 29 = 0. Half of −12 is −6. Add 36 on both sides: (x − 6)² = 7."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Sam makes one mistake with x² + 18x + 52 = 0. Where?\nLine 1: x² + 18x = −52\nLine 2: x² + 18x + 81 = 29\nLine 3: (x + 9)² = 29\nLine 4: x = 9 ± √29",
+          "answer": "Line 4",
+          "wrong": [
+            {
+              "option": "Line 2",
+              "text": "Line 2 is still right. The opposite of 9 is −9, so x = −9 ± √29."
+            },
+            {
+              "option": "Line 3",
+              "text": "Line 3 is still right. The opposite of 9 is −9, so x = −9 ± √29."
+            },
+            {
+              "option": "Line 1",
+              "text": "Line 1 is still right. The opposite of 9 is −9, so x = −9 ± √29."
+            }
+          ],
+          "right": "Line 4. The opposite of 9 is −9, so x = −9 ± √29."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,309 @@
+{
+  "id": "alg1-9.1.1",
+  "number": "9.1.1",
+  "name": "Find solutions using a table",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Look for the right y",
+      "text": "A table shows the value y for each x. To solve an equation such as f(x) = 0, look for 0 in the row of y and read the x above it. A quadratic equation can have two solutions, so look at the whole row. If the right side is another number, look for that number. If the equation looks different from the rule of the table, compare them first: add, subtract or divide on both sides until one side is the rule. A parabola is symmetric, so equal values lie equally far from the axis."
+    },
+    {
+      "heading": "Example",
+      "text": "y = x² − 100x is −900 at x = 10 and at x = 90. So x² − 100x = −900 has the solutions **10 and 90**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "This is y = x² − 11x + 24. For which x is it 0?",
+          "answer": "3 and 8",
+          "wrong": [
+            {
+              "option": "4 and 7",
+              "text": "There y is −4, not 0. y is 0 at x = 3 and at x = 8."
+            },
+            {
+              "option": "−8 and −3",
+              "text": "Read the signs in the row of x again. y is 0 at x = 3 and at x = 8."
+            },
+            {
+              "option": "Only 8",
+              "text": "There is a second 0 in the row of y. y is 0 at x = 3 and at x = 8."
+            }
+          ],
+          "right": "3 and 8. y is 0 at x = 3 and at x = 8.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                "3",
+                "4",
+                "5",
+                "6",
+                "7",
+                "8"
+              ],
+              [
+                "0",
+                "−4",
+                "−6",
+                "−6",
+                "−4",
+                "0"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The table is for y = x² + 6x + 18. Solve x² + 6x + 18 = 10.",
+          "answer": "−4 and −2",
+          "wrong": [
+            {
+              "option": "Only 10",
+              "text": "10 is the value of y. Look for the x-values below which it stands. y is 10 at x = −4 and at x = −2."
+            },
+            {
+              "option": "Only −3",
+              "text": "There y is 9, not 10. y is 10 at x = −4 and at x = −2."
+            },
+            {
+              "option": "Only −4",
+              "text": "10 stands a second time in the row of y. y is 10 at x = −4 and at x = −2."
+            }
+          ],
+          "right": "−4 and −2. y is 10 at x = −4 and at x = −2.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                "−7",
+                "−6",
+                "−5",
+                "−4",
+                "−3",
+                "−2"
+              ],
+              [
+                "25",
+                "18",
+                "13",
+                "10",
+                "9",
+                "10"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "−3 is one zero of this quadratic function f. Where is the other zero?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "−4",
+              "text": "The number is right, but its sign is wrong. x = 0 and x = 1 have the same value, so the axis lies in the middle between them. −3 and 4 are equally far from it."
+            },
+            {
+              "option": "1",
+              "text": "There the value is −24, not 0. x = 0 and x = 1 have the same value, so the axis lies in the middle between them. −3 and 4 are equally far from it."
+            },
+            {
+              "option": "2",
+              "text": "The table stops at 1, but the next value is not 0 yet. x = 0 and x = 1 have the same value, so the axis lies in the middle between them. −3 and 4 are equally far from it."
+            }
+          ],
+          "right": "4. x = 0 and x = 1 have the same value, so the axis lies in the middle between them. −3 and 4 are equally far from it.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "f(x)"
+            ],
+            "rows": [
+              [
+                "−3",
+                "−2",
+                "−1",
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "−12",
+                "−20",
+                "−24",
+                "−24"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The table is for y = x² + 4x − 5. Use it to solve x² + 4x + 3 = 0.",
+          "answer": "−3 and −1",
+          "wrong": [
+            {
+              "option": "Only −2",
+              "text": "There y is −9, not −8. x² + 4x + 3 is 8 more than y, so it is 0 where y is −8."
+            },
+            {
+              "option": "1 and 3",
+              "text": "Read the signs in the row of x again. x² + 4x + 3 is 8 more than y, so it is 0 where y is −8."
+            },
+            {
+              "option": "Only 1",
+              "text": "These x solve x² + 4x − 5 = 0. x² + 4x + 3 is 8 more than y, so it is 0 where y is −8."
+            }
+          ],
+          "right": "−3 and −1. x² + 4x + 3 is 8 more than y, so it is 0 where y is −8.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                "−3",
+                "−2",
+                "−1",
+                "0",
+                "1",
+                "2"
+              ],
+              [
+                "−8",
+                "−9",
+                "−8",
+                "−5",
+                "0",
+                "7"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "For which x is x² − 3x − 7 = −5x − 7? Look at the table.",
+          "answer": "−2 and 0",
+          "wrong": [
+            {
+              "option": "Only 0",
+              "text": "The two sides are equal in a second place, too. Both sides are 3 at x = −2 and −7 at x = 0."
+            },
+            {
+              "option": "−7 and 3",
+              "text": "These are the values of both sides. The solutions are the x-values. Both sides are 3 at x = −2 and −7 at x = 0."
+            },
+            {
+              "option": "0 and 2",
+              "text": "Read the signs in the row of x again. Both sides are 3 at x = −2 and −7 at x = 0."
+            }
+          ],
+          "right": "−2 and 0. Both sides are 3 at x = −2 and −7 at x = 0.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "x² − 3x − 7",
+              "−5x − 7"
+            ],
+            "rows": [
+              [
+                "−4",
+                "−3",
+                "−2",
+                "−1",
+                "0"
+              ],
+              [
+                "21",
+                "11",
+                "3",
+                "−3",
+                "−7"
+              ],
+              [
+                "13",
+                "8",
+                "3",
+                "−2",
+                "−7"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The table is for y = x² − 8x. Use it to solve −2x² + 16x = 24.",
+          "answer": "2 and 6",
+          "wrong": [
+            {
+              "option": "Only 6",
+              "text": "The value stands twice in the row of y. Divide both sides by −2: y must be −12."
+            },
+            {
+              "option": "3 and 5",
+              "text": "There y is −15, not −12. Divide both sides by −2: y must be −12."
+            },
+            {
+              "option": "−6 and −2",
+              "text": "Read the signs in the row of x again. Divide both sides by −2: y must be −12."
+            }
+          ],
+          "right": "2 and 6. Divide both sides by −2: y must be −12.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6"
+              ],
+              [
+                "−7",
+                "−12",
+                "−15",
+                "−16",
+                "−15",
+                "−12"
+              ]
+            ],
+            "xy": true
+          }
+        }
+      ]
+    }
+  ]
+}

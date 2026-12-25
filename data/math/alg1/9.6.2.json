@@ -1,0 +1,911 @@
+{
+  "id": "alg1-9.6.2",
+  "number": "9.6.2",
+  "name": "Using the discriminant",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The number under the root",
+      "text": "In the quadratic formula, b² − 4ac stands under the root. It is called the discriminant. If it is positive, there are two real solutions. If it is also a square number, they are rational, or else irrational. If it is 0, there is exactly one solution, and the parabola touches the x-axis. If it is negative, there is no real solution, and the parabola does not meet the x-axis. If an unknown number k is in the equation, write the discriminant with k first."
+    },
+    {
+      "heading": "Example",
+      "text": "x² + 60x + k = 0 has exactly one solution if 3,600 − 4k = 0. So k = **900**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the discriminant of −6x² + 3x − 4 = 0?",
+          "answer": "−87",
+          "wrong": [
+            {
+              "option": "87",
+              "text": "The number is right, but its sign is wrong. b² − 4ac = 9 − 4 × (−6) × (−4) = −87."
+            },
+            {
+              "option": "−15",
+              "text": "The factor 4 is missing. b² − 4ac = 9 − 4 × (−6) × (−4) = −87."
+            },
+            {
+              "option": "105",
+              "text": "Watch the signs: the discriminant is b² − 4ac. b² − 4ac = 9 − 4 × (−6) × (−4) = −87."
+            }
+          ],
+          "right": "−87. b² − 4ac = 9 − 4 × (−6) × (−4) = −87."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "a is negative, and the discriminant is positive. Which graph fits?",
+          "answer": "Vertex (2, 1), through (3, 0)",
+          "wrong": [
+            {
+              "option": "Vertex (0, −3), through (1, −2)",
+              "text": "This parabola opens up, so a is positive. If the discriminant is positive, the parabola meets the x-axis twice. It opens down, because a is negative."
+            },
+            {
+              "option": "Vertex (−2, −1), through (−1, −2)",
+              "text": "Here the parabola does not meet the x-axis, so the discriminant is negative. If the discriminant is positive, the parabola meets the x-axis twice. It opens down, because a is negative."
+            },
+            {
+              "option": "Vertex (−2, 0), through (−1, −1)",
+              "text": "Here the parabola only touches the x-axis, so the discriminant is 0. If the discriminant is positive, the parabola meets the x-axis twice. It opens down, because a is negative."
+            }
+          ],
+          "right": "Vertex (2, 1), through (3, 0). If the discriminant is positive, the parabola meets the x-axis twice. It opens down, because a is negative.",
+          "optionPics": {
+            "Vertex (2, 1), through (3, 0)": {
+              "kind": "win",
+              "x": [
+                -3,
+                3
+              ],
+              "y": [
+                -5,
+                5
+              ],
+              "crv": [
+                [
+                  [
+                    -0.449,
+                    -5
+                  ],
+                  [
+                    -0.4,
+                    -4.76
+                  ],
+                  [
+                    -0.3,
+                    -4.29
+                  ],
+                  [
+                    -0.2,
+                    -3.84
+                  ],
+                  [
+                    -0.1,
+                    -3.41
+                  ],
+                  [
+                    0,
+                    -3
+                  ],
+                  [
+                    0.1,
+                    -2.61
+                  ],
+                  [
+                    0.2,
+                    -2.24
+                  ],
+                  [
+                    0.3,
+                    -1.89
+                  ],
+                  [
+                    0.4,
+                    -1.56
+                  ],
+                  [
+                    0.5,
+                    -1.25
+                  ],
+                  [
+                    0.6,
+                    -0.96
+                  ],
+                  [
+                    0.7,
+                    -0.69
+                  ],
+                  [
+                    0.8,
+                    -0.44
+                  ],
+                  [
+                    0.9,
+                    -0.21
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1.1,
+                    0.19
+                  ],
+                  [
+                    1.2,
+                    0.36
+                  ],
+                  [
+                    1.3,
+                    0.51
+                  ],
+                  [
+                    1.4,
+                    0.64
+                  ],
+                  [
+                    1.5,
+                    0.75
+                  ],
+                  [
+                    1.6,
+                    0.84
+                  ],
+                  [
+                    1.7,
+                    0.91
+                  ],
+                  [
+                    1.8,
+                    0.96
+                  ],
+                  [
+                    1.9,
+                    0.99
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2.1,
+                    0.99
+                  ],
+                  [
+                    2.2,
+                    0.96
+                  ],
+                  [
+                    2.3,
+                    0.91
+                  ],
+                  [
+                    2.4,
+                    0.84
+                  ],
+                  [
+                    2.5,
+                    0.75
+                  ],
+                  [
+                    2.6,
+                    0.64
+                  ],
+                  [
+                    2.7,
+                    0.51
+                  ],
+                  [
+                    2.8,
+                    0.36
+                  ],
+                  [
+                    2.9,
+                    0.19
+                  ],
+                  [
+                    3,
+                    0
+                  ]
+                ]
+              ],
+              "pts": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  3,
+                  0
+                ]
+              ],
+              "sm": true
+            },
+            "Vertex (0, −3), through (1, −2)": {
+              "kind": "win",
+              "x": [
+                -3,
+                3
+              ],
+              "y": [
+                -5,
+                5
+              ],
+              "crv": [
+                [
+                  [
+                    -2.828,
+                    5
+                  ],
+                  [
+                    -2.8,
+                    4.84
+                  ],
+                  [
+                    -2.7,
+                    4.29
+                  ],
+                  [
+                    -2.6,
+                    3.76
+                  ],
+                  [
+                    -2.5,
+                    3.25
+                  ],
+                  [
+                    -2.4,
+                    2.76
+                  ],
+                  [
+                    -2.3,
+                    2.29
+                  ],
+                  [
+                    -2.2,
+                    1.84
+                  ],
+                  [
+                    -2.1,
+                    1.41
+                  ],
+                  [
+                    -2,
+                    1
+                  ],
+                  [
+                    -1.9,
+                    0.61
+                  ],
+                  [
+                    -1.8,
+                    0.24
+                  ],
+                  [
+                    -1.7,
+                    -0.11
+                  ],
+                  [
+                    -1.6,
+                    -0.44
+                  ],
+                  [
+                    -1.5,
+                    -0.75
+                  ],
+                  [
+                    -1.4,
+                    -1.04
+                  ],
+                  [
+                    -1.3,
+                    -1.31
+                  ],
+                  [
+                    -1.2,
+                    -1.56
+                  ],
+                  [
+                    -1.1,
+                    -1.79
+                  ],
+                  [
+                    -1,
+                    -2
+                  ],
+                  [
+                    -0.9,
+                    -2.19
+                  ],
+                  [
+                    -0.8,
+                    -2.36
+                  ],
+                  [
+                    -0.7,
+                    -2.51
+                  ],
+                  [
+                    -0.6,
+                    -2.64
+                  ],
+                  [
+                    -0.5,
+                    -2.75
+                  ],
+                  [
+                    -0.4,
+                    -2.84
+                  ],
+                  [
+                    -0.3,
+                    -2.91
+                  ],
+                  [
+                    -0.2,
+                    -2.96
+                  ],
+                  [
+                    -0.1,
+                    -2.99
+                  ],
+                  [
+                    0,
+                    -3
+                  ],
+                  [
+                    0.1,
+                    -2.99
+                  ],
+                  [
+                    0.2,
+                    -2.96
+                  ],
+                  [
+                    0.3,
+                    -2.91
+                  ],
+                  [
+                    0.4,
+                    -2.84
+                  ],
+                  [
+                    0.5,
+                    -2.75
+                  ],
+                  [
+                    0.6,
+                    -2.64
+                  ],
+                  [
+                    0.7,
+                    -2.51
+                  ],
+                  [
+                    0.8,
+                    -2.36
+                  ],
+                  [
+                    0.9,
+                    -2.19
+                  ],
+                  [
+                    1,
+                    -2
+                  ],
+                  [
+                    1.1,
+                    -1.79
+                  ],
+                  [
+                    1.2,
+                    -1.56
+                  ],
+                  [
+                    1.3,
+                    -1.31
+                  ],
+                  [
+                    1.4,
+                    -1.04
+                  ],
+                  [
+                    1.5,
+                    -0.75
+                  ],
+                  [
+                    1.6,
+                    -0.44
+                  ],
+                  [
+                    1.7,
+                    -0.11
+                  ],
+                  [
+                    1.8,
+                    0.24
+                  ],
+                  [
+                    1.9,
+                    0.61
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2.1,
+                    1.41
+                  ],
+                  [
+                    2.2,
+                    1.84
+                  ],
+                  [
+                    2.3,
+                    2.29
+                  ],
+                  [
+                    2.4,
+                    2.76
+                  ],
+                  [
+                    2.5,
+                    3.25
+                  ],
+                  [
+                    2.6,
+                    3.76
+                  ],
+                  [
+                    2.7,
+                    4.29
+                  ],
+                  [
+                    2.8,
+                    4.84
+                  ],
+                  [
+                    2.828,
+                    5
+                  ]
+                ]
+              ],
+              "pts": [
+                [
+                  -1,
+                  -2
+                ],
+                [
+                  0,
+                  -3
+                ],
+                [
+                  1,
+                  -2
+                ]
+              ],
+              "sm": true
+            },
+            "Vertex (−2, −1), through (−1, −2)": {
+              "kind": "win",
+              "x": [
+                -3,
+                3
+              ],
+              "y": [
+                -5,
+                5
+              ],
+              "crv": [
+                [
+                  [
+                    -3,
+                    -2
+                  ],
+                  [
+                    -2.9,
+                    -1.81
+                  ],
+                  [
+                    -2.8,
+                    -1.64
+                  ],
+                  [
+                    -2.7,
+                    -1.49
+                  ],
+                  [
+                    -2.6,
+                    -1.36
+                  ],
+                  [
+                    -2.5,
+                    -1.25
+                  ],
+                  [
+                    -2.4,
+                    -1.16
+                  ],
+                  [
+                    -2.3,
+                    -1.09
+                  ],
+                  [
+                    -2.2,
+                    -1.04
+                  ],
+                  [
+                    -2.1,
+                    -1.01
+                  ],
+                  [
+                    -2,
+                    -1
+                  ],
+                  [
+                    -1.9,
+                    -1.01
+                  ],
+                  [
+                    -1.8,
+                    -1.04
+                  ],
+                  [
+                    -1.7,
+                    -1.09
+                  ],
+                  [
+                    -1.6,
+                    -1.16
+                  ],
+                  [
+                    -1.5,
+                    -1.25
+                  ],
+                  [
+                    -1.4,
+                    -1.36
+                  ],
+                  [
+                    -1.3,
+                    -1.49
+                  ],
+                  [
+                    -1.2,
+                    -1.64
+                  ],
+                  [
+                    -1.1,
+                    -1.81
+                  ],
+                  [
+                    -1,
+                    -2
+                  ],
+                  [
+                    -0.9,
+                    -2.21
+                  ],
+                  [
+                    -0.8,
+                    -2.44
+                  ],
+                  [
+                    -0.7,
+                    -2.69
+                  ],
+                  [
+                    -0.6,
+                    -2.96
+                  ],
+                  [
+                    -0.5,
+                    -3.25
+                  ],
+                  [
+                    -0.4,
+                    -3.56
+                  ],
+                  [
+                    -0.3,
+                    -3.89
+                  ],
+                  [
+                    -0.2,
+                    -4.24
+                  ],
+                  [
+                    -0.1,
+                    -4.61
+                  ],
+                  [
+                    0,
+                    -5
+                  ]
+                ]
+              ],
+              "pts": [
+                [
+                  -3,
+                  -2
+                ],
+                [
+                  -2,
+                  -1
+                ],
+                [
+                  -1,
+                  -2
+                ]
+              ],
+              "sm": true
+            },
+            "Vertex (−2, 0), through (−1, −1)": {
+              "kind": "win",
+              "x": [
+                -3,
+                3
+              ],
+              "y": [
+                -5,
+                5
+              ],
+              "crv": [
+                [
+                  [
+                    -3,
+                    -1
+                  ],
+                  [
+                    -2.9,
+                    -0.81
+                  ],
+                  [
+                    -2.8,
+                    -0.64
+                  ],
+                  [
+                    -2.7,
+                    -0.49
+                  ],
+                  [
+                    -2.6,
+                    -0.36
+                  ],
+                  [
+                    -2.5,
+                    -0.25
+                  ],
+                  [
+                    -2.4,
+                    -0.16
+                  ],
+                  [
+                    -2.3,
+                    -0.09
+                  ],
+                  [
+                    -2.2,
+                    -0.04
+                  ],
+                  [
+                    -2.1,
+                    -0.01
+                  ],
+                  [
+                    -2,
+                    0
+                  ],
+                  [
+                    -1.9,
+                    -0.01
+                  ],
+                  [
+                    -1.8,
+                    -0.04
+                  ],
+                  [
+                    -1.7,
+                    -0.09
+                  ],
+                  [
+                    -1.6,
+                    -0.16
+                  ],
+                  [
+                    -1.5,
+                    -0.25
+                  ],
+                  [
+                    -1.4,
+                    -0.36
+                  ],
+                  [
+                    -1.3,
+                    -0.49
+                  ],
+                  [
+                    -1.2,
+                    -0.64
+                  ],
+                  [
+                    -1.1,
+                    -0.81
+                  ],
+                  [
+                    -1,
+                    -1
+                  ],
+                  [
+                    -0.9,
+                    -1.21
+                  ],
+                  [
+                    -0.8,
+                    -1.44
+                  ],
+                  [
+                    -0.7,
+                    -1.69
+                  ],
+                  [
+                    -0.6,
+                    -1.96
+                  ],
+                  [
+                    -0.5,
+                    -2.25
+                  ],
+                  [
+                    -0.4,
+                    -2.56
+                  ],
+                  [
+                    -0.3,
+                    -2.89
+                  ],
+                  [
+                    -0.2,
+                    -3.24
+                  ],
+                  [
+                    -0.1,
+                    -3.61
+                  ],
+                  [
+                    0,
+                    -4
+                  ],
+                  [
+                    0.1,
+                    -4.41
+                  ],
+                  [
+                    0.2,
+                    -4.84
+                  ],
+                  [
+                    0.236,
+                    -5
+                  ]
+                ]
+              ],
+              "pts": [
+                [
+                  -3,
+                  -1
+                ],
+                [
+                  -2,
+                  0
+                ],
+                [
+                  -1,
+                  -1
+                ]
+              ],
+              "sm": true
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What does the discriminant tell about the solutions of 4x² − 2x + 11 = 0?",
+          "answer": "No real solution",
+          "wrong": [
+            {
+              "option": "Two rational solutions",
+              "text": "The discriminant would be a square number. b² − 4ac = 4 − 4 × 4 × 11 = −172. A negative number has no real root."
+            },
+            {
+              "option": "One real solution",
+              "text": "The discriminant would be 0. b² − 4ac = 4 − 4 × 4 × 11 = −172. A negative number has no real root."
+            },
+            {
+              "option": "Two irrational solutions",
+              "text": "The discriminant would be positive, but no square number. b² − 4ac = 4 − 4 × 4 × 11 = −172. A negative number has no real root."
+            }
+          ],
+          "right": "No real solution. b² − 4ac = 4 − 4 × 4 × 11 = −172. A negative number has no real root."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "For which k does 9x² + 18x + k = 0 have exactly one real solution?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "−9",
+              "text": "The number is right, but its sign is wrong. The discriminant must be 0: 324 − 4 × 9 × k = 0, so k = 324 ÷ 36 = 9."
+            },
+            {
+              "option": "1",
+              "text": "Multiply by a = 9. The discriminant must be 0: 324 − 4 × 9 × k = 0, so k = 324 ÷ 36 = 9."
+            },
+            {
+              "option": "8",
+              "text": "That is 1 too little. The discriminant must be 0: 324 − 4 × 9 × k = 0, so k = 324 ÷ 36 = 9."
+            }
+          ],
+          "right": "9. The discriminant must be 0: 324 − 4 × 9 × k = 0, so k = 324 ÷ 36 = 9."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "x² − 10x + k = 0 has no real solution. What is true for k?",
+          "answer": "k > 25",
+          "wrong": [
+            {
+              "option": "k < 25",
+              "text": "Then the discriminant is positive. Test one number for k. The discriminant is 100 − 4k. It is 0 at k = 25, and it must be negative."
+            },
+            {
+              "option": "k > 0",
+              "text": "The border is where the discriminant is 0, and that is at k = 25. The discriminant is 100 − 4k. It is 0 at k = 25, and it must be negative."
+            },
+            {
+              "option": "k = 25",
+              "text": "Then the discriminant is 0, and there is exactly one solution. The discriminant is 100 − 4k. It is 0 at k = 25, and it must be negative."
+            }
+          ],
+          "right": "k > 25. The discriminant is 100 − 4k. It is 0 at k = 25, and it must be negative."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "For which k does x² + kx + 9 = 0 have no real solution?",
+          "answer": "−6 < k < 6",
+          "wrong": [
+            {
+              "option": "k < 6",
+              "text": "A negative k far from 0 makes the discriminant positive. The discriminant is k² − 36. It is 0 at −6 and 6, and it must be negative."
+            },
+            {
+              "option": "−3 < k < 3",
+              "text": "Here k² is compared with 4ac, not with ac. The discriminant is k² − 36. It is 0 at −6 and 6, and it must be negative."
+            },
+            {
+              "option": "−12 < k < 12",
+              "text": "The square of 12 is 144, not 36. The discriminant is k² − 36. It is 0 at −6 and 6, and it must be negative."
+            }
+          ],
+          "right": "−6 < k < 6. The discriminant is k² − 36. It is 0 at −6 and 6, and it must be negative."
+        }
+      ]
+    }
+  ]
+}

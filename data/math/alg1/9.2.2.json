@@ -1,0 +1,149 @@
+{
+  "id": "alg1-9.2.2",
+  "number": "9.2.2",
+  "name": "Solve a quadratic equation using the zero product property",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "One factor must be 0",
+      "text": "If a product is 0, at least one of its factors is 0. So you can split the equation: set each factor with x equal to 0 and solve it. A number in front, such as 5, is never 0 and gives no solution. A factor that comes twice gives the same solution twice. If the other side is not 0, the rule does not work: multiply out and bring everything to one side first. If both sides have the same factor, do not divide by it. It can be 0."
+    },
+    {
+      "heading": "Example",
+      "text": "7(x − 50)(2x + 90) = 0: x − 50 = 0 or 2x + 90 = 0. The solutions are **−45 and 50**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Solve −5(x + 6)(x − 10) = 0.",
+          "answer": "−6 and 10",
+          "wrong": [
+            {
+              "option": "6 and 10",
+              "text": "The sign of 6 is wrong. A product is 0 if one factor is 0. −5 is never 0, so one of the parentheses must be."
+            },
+            {
+              "option": "−10 and −6",
+              "text": "The sign of 10 is wrong. A product is 0 if one factor is 0. −5 is never 0, so one of the parentheses must be."
+            },
+            {
+              "option": "−6, 0 and 10",
+              "text": "At x = 0, the product is 300, not 0. A product is 0 if one factor is 0. −5 is never 0, so one of the parentheses must be."
+            }
+          ],
+          "right": "−6 and 10. A product is 0 if one factor is 0. −5 is never 0, so one of the parentheses must be."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "In (p + 1)(q + 11) = 0, the first factor is not 0. Which number is q?",
+          "answer": "−11",
+          "wrong": [
+            {
+              "option": "11",
+              "text": "Here q + 11 must be 0. The first factor is not 0, so the second one must be: q + 11 = 0."
+            },
+            {
+              "option": "−1",
+              "text": "That belongs to the first factor. The first factor is not 0, so the second one must be: q + 11 = 0."
+            },
+            {
+              "option": "1",
+              "text": "That belongs to the first factor. The first factor is not 0, so the second one must be: q + 11 = 0."
+            }
+          ],
+          "right": "−11. The first factor is not 0, so the second one must be: q + 11 = 0."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Solve (7x − 10)(2x − 9) = 0.",
+          "answer": "10/7 and 9/2",
+          "wrong": [
+            {
+              "option": "−9/2 and −10/7",
+              "text": "The signs are switched. Set each factor equal to 0. Either 7x = 10 or 2x = 9."
+            },
+            {
+              "option": "−9/2 and 10/7",
+              "text": "Check 2x − 9 = 0 again. Either 7x = 10 or 2x = 9."
+            },
+            {
+              "option": "9 and 10",
+              "text": "Divide by the number in front of x, too. Either 7x = 10 or 2x = 9."
+            }
+          ],
+          "right": "10/7 and 9/2. Either 7x = 10 or 2x = 9."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many different numbers solve x(x + 1)²(2x + 2) = 0?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "Set every factor equal to 0, also a factor x alone. The factors are 0 at 0 or at −1."
+            },
+            {
+              "option": "4",
+              "text": "Count the different numbers, not the factors. The factors are 0 at 0 or at −1."
+            },
+            {
+              "option": "3",
+              "text": "Two factors can be 0 at the same number, and a number in front is never 0. The factors are 0 at 0 or at −1."
+            }
+          ],
+          "right": "2. The factors are 0 at 0 or at −1."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What are the solutions of (x² − 64)(x + 10) = 0?",
+          "answer": "−10, −8 and 8",
+          "wrong": [
+            {
+              "option": "−10 and 64",
+              "text": "Here x² must be 64, not x. x² − 64 = 0 gives −8 and 8, and the other factor gives −10."
+            },
+            {
+              "option": "−10 and 8",
+              "text": "Here x² = 64 has a negative solution, too. x² − 64 = 0 gives −8 and 8, and the other factor gives −10."
+            },
+            {
+              "option": "−8, 8 and 10",
+              "text": "Here x + 10 is 0 at x = −10. x² − 64 = 0 gives −8 and 8, and the other factor gives −10."
+            }
+          ],
+          "right": "−10, −8 and 8. x² − 64 = 0 gives −8 and 8, and the other factor gives −10."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which numbers solve (x − 2)(4x − 6) = (x − 2)(3x + 2)?",
+          "answer": "2 and 8",
+          "wrong": [
+            {
+              "option": "Only 8",
+              "text": "Do not divide by (x − 2): it can be 0. At x = 2 both sides are 0. If not, 4x − 6 = 3x + 2 must hold, so x = 8."
+            },
+            {
+              "option": "−2 and 8",
+              "text": "(x − 2) is 0 at x = 2. At x = 2 both sides are 0. If not, 4x − 6 = 3x + 2 must hold, so x = 8."
+            },
+            {
+              "option": "−4 and 2",
+              "text": "Subtract (−6) on both sides. At x = 2 both sides are 0. If not, 4x − 6 = 3x + 2 must hold, so x = 8."
+            }
+          ],
+          "right": "2 and 8. At x = 2 both sides are 0. If not, 4x − 6 = 3x + 2 must hold, so x = 8."
+        }
+      ]
+    }
+  ]
+}

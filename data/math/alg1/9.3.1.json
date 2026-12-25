@@ -1,0 +1,149 @@
+{
+  "id": "alg1-9.3.1",
+  "number": "9.3.1",
+  "name": "Simplify radical expressions with variables: square roots",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Pairs come out of the root",
+      "text": "A root takes out everything that comes twice. The root of x² is x, for a positive x, and the root of x⁶ is x³: the exponent is halved. If the exponent is odd, one letter is left over and stays under the root. Do the same with the number: find its greatest square factor, and take its root out. Then multiply with what stands in front of the root. For a fraction, take the root above and below. Terms with the same root are like terms, and you can add them."
+    },
+    {
+      "heading": "Example",
+      "text": "√(1,700x²³) = √(100 × 17 × x²² × x), so it is **10x¹¹√(17x)**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is √(64a²b⁶) in simplest form, for positive a and b?",
+          "answer": "8ab³",
+          "wrong": [
+            {
+              "option": "64ab³",
+              "text": "Take the root of 64, too. The root of 64 is 8. The root of a² is a. The root of b⁶ is b³."
+            },
+            {
+              "option": "8b³",
+              "text": "Do not subtract from the exponent. Halve it. The root of 64 is 8. The root of a² is a. The root of b⁶ is b³."
+            },
+            {
+              "option": "32ab³",
+              "text": "The root of 64 is not a half of it. It is the number whose square is 64. The root of 64 is 8. The root of a² is a. The root of b⁶ is b³."
+            }
+          ],
+          "right": "8ab³. The root of 64 is 8. The root of a² is a. The root of b⁶ is b³."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Simplify √(54p³) for positive p.",
+          "answer": "3p√(6p)",
+          "wrong": [
+            {
+              "option": "3p² × √(6p)",
+              "text": "The root of p² is p, because the exponent is halved. 54 is 9 times 6, and the root of 9 is 3. p³ is p² times p, and the root of p² is p."
+            },
+            {
+              "option": "3p√6",
+              "text": "One p has no partner. It stays under the root. 54 is 9 times 6, and the root of 9 is 3. p³ is p² times p, and the root of p² is p."
+            },
+            {
+              "option": "9p√(6p)",
+              "text": "Only the root of 9 comes out, and that is 3. 54 is 9 times 6, and the root of 9 is 3. p³ is p² times p, and the root of p² is p."
+            }
+          ],
+          "right": "3p√(6p). 54 is 9 times 6, and the root of 9 is 3. p³ is p² times p, and the root of p² is p."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Simplify √(704p⁷q²) for positive p and q.",
+          "answer": "8p³q√(11p)",
+          "wrong": [
+            {
+              "option": "8p³q² × √(11p)",
+              "text": "The root of q² is q. 704 is 64 times 11, and the root of 64 is 8. p⁷ is p⁶ times p, and the root of p⁶ is p³. The root of q² is q."
+            },
+            {
+              "option": "8p³q√(11q)",
+              "text": "The odd exponent leaves one letter under the root. That is p. 704 is 64 times 11, and the root of 64 is 8. p⁷ is p⁶ times p, and the root of p⁶ is p³. The root of q² is q."
+            },
+            {
+              "option": "64p³q√(11p)",
+              "text": "Only the root of 64 comes out, and that is 8. 704 is 64 times 11, and the root of 64 is 8. p⁷ is p⁶ times p, and the root of p⁶ is p³. The root of q² is q."
+            }
+          ],
+          "right": "8p³q√(11p). 704 is 64 times 11, and the root of 64 is 8. p⁷ is p⁶ times p, and the root of p⁶ is p³. The root of q² is q."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is 6p√(360p⁷) in simplest form, for positive p?",
+          "answer": "36p⁴ × √(10p)",
+          "wrong": [
+            {
+              "option": "216p⁴ × √(10p)",
+              "text": "Only the root of 36 comes out, and that is 6. 360 is 36 times 10, and the root of 36 is 6. p⁷ is p⁶ times p, and the root of p⁶ is p³. Multiply with what stands in front."
+            },
+            {
+              "option": "6p³ × √(10p)",
+              "text": "The 6p in front is missing. 360 is 36 times 10, and the root of 36 is 6. p⁷ is p⁶ times p, and the root of p⁶ is p³. Multiply with what stands in front."
+            },
+            {
+              "option": "36p³ × √(10p)",
+              "text": "Multiply powers by adding their exponents. 360 is 36 times 10, and the root of 36 is 6. p⁷ is p⁶ times p, and the root of p⁶ is p³. Multiply with what stands in front."
+            }
+          ],
+          "right": "36p⁴ × √(10p). 360 is 36 times 10, and the root of 36 is 6. p⁷ is p⁶ times p, and the root of p⁶ is p³. Multiply with what stands in front."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is √(275p³/(9q⁴)) in simplest form, for positive p and q?",
+          "answer": "5p√(11p)/(3q²)",
+          "wrong": [
+            {
+              "option": "5p√11/(3q²)",
+              "text": "One p has no partner. It stays under the root. Take the root above and below. 275 is 25 times 11, and the root of 25 is 5. p³ is p² times p, and the root of p² is p. Below, the root is 3q²."
+            },
+            {
+              "option": "5p√(11p)/(3q⁴)",
+              "text": "The root of q⁴ is q². Take the root above and below. 275 is 25 times 11, and the root of 25 is 5. p³ is p² times p, and the root of p² is p. Below, the root is 3q²."
+            },
+            {
+              "option": "25p√(11p)/(3q²)",
+              "text": "Only the root of 25 comes out, and that is 5. Take the root above and below. 275 is 25 times 11, and the root of 25 is 5. p³ is p² times p, and the root of p² is p. Below, the root is 3q²."
+            }
+          ],
+          "right": "5p√(11p)/(3q²). Take the root above and below. 275 is 25 times 11, and the root of 25 is 5. p³ is p² times p, and the root of p² is p. Below, the root is 3q²."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Simplify √(125m³) + m√(320m) for positive m.",
+          "answer": "13m√(5m)",
+          "wrong": [
+            {
+              "option": "40m√(5m)",
+              "text": "Like terms are added, not multiplied. The terms are 5m√(5m) and 8m√(5m). They are like terms."
+            },
+            {
+              "option": "13m√(10m)",
+              "text": "The root is only the common part. It stays as it is. The terms are 5m√(5m) and 8m√(5m). They are like terms."
+            },
+            {
+              "option": "3m√(5m)",
+              "text": "Look at the sign between the two terms. The terms are 5m√(5m) and 8m√(5m). They are like terms."
+            }
+          ],
+          "right": "13m√(5m). The terms are 5m√(5m) and 8m√(5m). They are like terms."
+        }
+      ]
+    }
+  ]
+}

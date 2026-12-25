@@ -1,0 +1,149 @@
+{
+  "id": "alg1-9.3.3",
+  "number": "9.3.3",
+  "name": "Simplify square roots",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Take out the square factor",
+      "text": "Look for the greatest square number that divides the number under the root: 4, 9, 16, 25, 36 and so on. Its root comes out, and the other factor stays. To go back, square the number in front and multiply it under the root. For a fraction, take the root above and below. If a root stands below the line, multiply above and below by the same root. Only equal roots can be added, so simplify each root first. To compare roots, compare their squares."
+    },
+    {
+      "heading": "Example",
+      "text": "√1,900 = √(100 × 19), so it is **10√19**. To test it, square it: 100 × 19 = 1,900."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is √243 in simplest form?",
+          "answer": "9√3",
+          "wrong": [
+            {
+              "option": "10√3",
+              "text": "The square of 10 is 100, not 81. 243 is 81 times 3, and the root of 81 is 9."
+            },
+            {
+              "option": "18√3",
+              "text": "The square of 18 is 324, not 81. 243 is 81 times 3, and the root of 81 is 9."
+            },
+            {
+              "option": "9√27",
+              "text": "27 has one factor 9 too many. 243 is 81 times 3, and the root of 81 is 9."
+            }
+          ],
+          "right": "9√3. 243 is 81 times 3, and the root of 81 is 9."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Simplify 2√180.",
+          "answer": "12√5",
+          "wrong": [
+            {
+              "option": "72√5",
+              "text": "The root of 36 is 6. 180 is 36 times 5, and the root of 36 is 6. 2 × 6 = 12."
+            },
+            {
+              "option": "10√6",
+              "text": "6 comes out of the root, and 5 stays. 180 is 36 times 5, and the root of 36 is 6. 2 × 6 = 12."
+            },
+            {
+              "option": "6√5",
+              "text": "The factor 2 in front is missing. 180 is 36 times 5, and the root of 36 is 6. 2 × 6 = 12."
+            }
+          ],
+          "right": "12√5. 180 is 36 times 5, and the root of 36 is 6. 2 × 6 = 12."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Write 10/√5 without a root in the denominator.",
+          "answer": "2√5",
+          "wrong": [
+            {
+              "option": "10√5",
+              "text": "Below the line, √5 × √5 = 5. Divide by it. Multiply above and below by √5: that gives 10√5 above and 5 below."
+            },
+            {
+              "option": "2",
+              "text": "Multiply above and below by the root. It stays above the line. Multiply above and below by √5: that gives 10√5 above and 5 below."
+            },
+            {
+              "option": "√5/2",
+              "text": "The number in front is upside down. Multiply above and below by √5: that gives 10√5 above and 5 below."
+            }
+          ],
+          "right": "2√5. Multiply above and below by √5: that gives 10√5 above and 5 below."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "9√2 is the square root of which number?",
+          "answer": "162",
+          "wrong": [
+            {
+              "option": "83",
+              "text": "81 and 2 are factors. Multiply them. 9 is √81, and 81 × 2 = 162."
+            },
+            {
+              "option": "36",
+              "text": "Square 9, not 2. 9 is √81, and 81 × 2 = 162."
+            },
+            {
+              "option": "324",
+              "text": "2 stands under the root already. Do not square it. 9 is √81, and 81 × 2 = 162."
+            }
+          ],
+          "right": "162. 9 is √81, and 81 × 2 = 162."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is 2√90 + √250 in simplest form?",
+          "answer": "11√10",
+          "wrong": [
+            {
+              "option": "8√10",
+              "text": "The factor 2 in front is missing. √90 = 3√10 and √250 = 5√10. So it is 6√10 + 5√10."
+            },
+            {
+              "option": "√10",
+              "text": "Look at the sign between the two terms. √90 = 3√10 and √250 = 5√10. So it is 6√10 + 5√10."
+            },
+            {
+              "option": "16√10",
+              "text": "The 2 belongs only to the first root. √90 = 3√10 and √250 = 5√10. So it is 6√10 + 5√10."
+            }
+          ],
+          "right": "11√10. √90 = 3√10 and √250 = 5√10. So it is 6√10 + 5√10."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Compare without a calculator: which number is the greatest?",
+          "answer": "5√6",
+          "wrong": [
+            {
+              "option": "7√3",
+              "text": "Its square is 49 × 3 = 147. Compare the squares. Here it is 25 × 6 = 150, the greatest of the four."
+            },
+            {
+              "option": "3√11",
+              "text": "Its square is 9 × 11 = 99. Compare the squares. Here it is 25 × 6 = 150, the greatest of the four."
+            },
+            {
+              "option": "3√15",
+              "text": "Its square is 9 × 15 = 135. Compare the squares. Here it is 25 × 6 = 150, the greatest of the four."
+            }
+          ],
+          "right": "5√6. Compare the squares. Here it is 25 × 6 = 150, the greatest of the four."
+        }
+      ]
+    }
+  ]
+}

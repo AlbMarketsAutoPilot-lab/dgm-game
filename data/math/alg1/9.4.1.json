@@ -1,0 +1,149 @@
+{
+  "id": "alg1-9.4.1",
+  "number": "9.4.1",
+  "name": "Solve a quadratic equation using square roots",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Undo everything around the square",
+      "text": "If x stands only in a square, you do not need to factor. Undo the numbers around the square step by step: first what is added, then what is multiplied. Then take the square root of both sides. A positive number has two square roots, so write ±. At the end, undo what is left with x. If a square would have to be negative, there is no real solution, and if it is 0, there is exactly one. Simplify the root if you can."
+    },
+    {
+      "heading": "Example",
+      "text": "3(x − 50)² = 1,200: (x − 50)² = 400, so x − 50 is 20 or −20. The solutions are **30 and 70**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which numbers solve 7x² + 40 = 887?",
+          "answer": "−11 and 11",
+          "wrong": [
+            {
+              "option": "Only 11",
+              "text": "The square of −11 is 121, too. 7x² = 847, so x² = 121."
+            },
+            {
+              "option": "−13 and 13",
+              "text": "The square of 13 is 169, not 121. 7x² = 847, so x² = 121."
+            },
+            {
+              "option": "−12 and 12",
+              "text": "Look for the number whose square is 121, not for a half of it. 7x² = 847, so x² = 121."
+            }
+          ],
+          "right": "−11 and 11. 7x² = 847, so x² = 121."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What are the solutions of 3x² = 225?",
+          "answer": "±5√3",
+          "wrong": [
+            {
+              "option": "5√3",
+              "text": "The negative root is a solution, too. x² = 75. 75 is 25 times 3, and the root of 25 is 5."
+            },
+            {
+              "option": "±25√3",
+              "text": "The root of 25 is 5. x² = 75. 75 is 25 times 3, and the root of 25 is 5."
+            },
+            {
+              "option": "−75 and 75",
+              "text": "Here x² is 75. Take the square root. x² = 75. 75 is 25 times 3, and the root of 25 is 5."
+            }
+          ],
+          "right": "±5√3. x² = 75. 75 is 25 times 3, and the root of 25 is 5."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Solve (x + 10)² = 48.",
+          "answer": "−10 ± 4√3",
+          "wrong": [
+            {
+              "option": "−10 ± 16√3",
+              "text": "The root of 16 is 4. x + 10 is √48 or −√48. √48 = 4√3. Subtract 10."
+            },
+            {
+              "option": "−10 + 4√3",
+              "text": "The root can also be negative, so there are two solutions. x + 10 is √48 or −√48. √48 = 4√3. Subtract 10."
+            },
+            {
+              "option": "−58 and 38",
+              "text": "Take the square root of 48. x + 10 is √48 or −√48. √48 = 4√3. Subtract 10."
+            }
+          ],
+          "right": "−10 ± 4√3. x + 10 is √48 or −√48. √48 = 4√3. Subtract 10."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What are the solutions of 4(x − 1)² + 8 = 204?",
+          "answer": "−6 and 8",
+          "wrong": [
+            {
+              "option": "−48 and 50",
+              "text": "The square is 49, so take its root. (x − 1)² = 49, so x − 1 is 7 or −7."
+            },
+            {
+              "option": "−7 and 7",
+              "text": "These are the values of x − 1, not of x. (x − 1)² = 49, so x − 1 is 7 or −7."
+            },
+            {
+              "option": "−8 and 6",
+              "text": "Here x − 1 is 7 or −7. Do the opposite with (−1). (x − 1)² = 49, so x − 1 is 7 or −7."
+            }
+          ],
+          "right": "−6 and 8. (x − 1)² = 49, so x − 1 is 7 or −7."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "In 2 years, $1,600 grows to $2,304, by the same percent each year. By which percent?",
+          "answer": "20%",
+          "wrong": [
+            {
+              "option": "120%",
+              "text": "That is the new value after one year. Take away the 100% at the start. 1,600(1 + x)² = 2,304, so (1 + x)² = 1.44 and 1 + x = 1.2."
+            },
+            {
+              "option": "40%",
+              "text": "With 40%, the money would grow faster. 1,600(1 + x)² = 2,304, so (1 + x)² = 1.44 and 1 + x = 1.2."
+            },
+            {
+              "option": "44%",
+              "text": "That is the growth in both years together. 1,600(1 + x)² = 2,304, so (1 + x)² = 1.44 and 1 + x = 1.2."
+            }
+          ],
+          "right": "20%. 1,600(1 + x)² = 2,304, so (1 + x)² = 1.44 and 1 + x = 1.2."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Solve (5x − 8)² = 175.",
+          "answer": "(8 ± 5√7)/5",
+          "wrong": [
+            {
+              "option": "8 ± 5√7/5",
+              "text": "Divide 8 by 5, too. 5x − 8 is √175 or −√175. Add 8, then divide by 5."
+            },
+            {
+              "option": "(8 ± 5√7)/10",
+              "text": "Divide by 5, not by 10. 5x − 8 is √175 or −√175. Add 8, then divide by 5."
+            },
+            {
+              "option": "−167/5 and 183/5",
+              "text": "Take the square root of 175. 5x − 8 is √175 or −√175. Add 8, then divide by 5."
+            }
+          ],
+          "right": "(8 ± 5√7)/5. 5x − 8 is √175 or −√175. Add 8, then divide by 5."
+        }
+      ]
+    }
+  ]
+}

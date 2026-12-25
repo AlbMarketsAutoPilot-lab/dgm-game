@@ -2072,6 +2072,17 @@
   with the data. **New:** open circles (`opn`) and dots without a curve in the picture kind `win`. Seen at 390x844, 360x640 and 844x390;
   the screenshots found graphs that were too small as answers. The checks found a throw downward, where the start was the
   highest point, too, and a table that was exponential by chance.
+- **Algebra 1 Topic 9 "Solving Quadratic Equations" (M9, 25 Dec 2026), 17 chapters, 9.1.1 to 9.7.2** (owner's list, every Lesson has
+  chapters; "Also consider" items are chapters, "Checkpoint" is none), in `src/math/alg1/t09.ts`, 102 makers. **Standards:** A-REI.B.4a, B.4b,
+  C.7, D.11, A-SSE.B.3a, B.3b, A-APR.B.3, A-CED.A.1, N-RN.A.2. **Past Grade 8 and Topics 7 and 8:** solutions read from a table, also of
+  two sides that are equal, and to a tenth; the zero product property with more factors and its typical mistakes; a rule from its zeros and
+  a point or a least value; roots with letters, products and fractions of roots; vertex form by completing the square, also with halves;
+  the quadratic formula with irrational solutions; the discriminant for the kind of solutions and for a missing k; a line and a parabola
+  as graph and as equations; when a line only touches. **Metric and US:** 9.6.3. **Tests:** `test/alg1/check09.ts` solves every equation and
+  system again and compares sets of solutions; tried out with 3,888 wrong answers in the place of the right ones, it found them all.
+  **New:** no picture kind (tables with three rows, algebra tiles, `win` with a line); answers such as (11 ± √61)/10 stand in one column
+  (`src/ui/quiz.ts`), because they broke in the middle on a phone. Seen at 390x844, 360x640 and 844x390. The checks found
+  "m⁴√(5m)", which the game draws as a fourth root (now "m⁴ × √(5m)"), and decimals in tables with a 0 too many.
 - **Next:** Algebra 1, Topic by Topic from the owner's lists: session card `docs/prompts/MathMode_M9_ALG1.md` (24 Dec 2026).
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.
