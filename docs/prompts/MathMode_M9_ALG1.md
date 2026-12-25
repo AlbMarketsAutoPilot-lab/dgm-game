@@ -149,6 +149,10 @@ helper once, in Algebra 1's shared file, and look at it on a phone in the game's
   out equal ones; `red` and `rT` simplify a square root, `fx` a fraction. A number with a raised exponent before a root needs a × ("m⁴ × √(5m)"):
   "m⁴√(5m)" is drawn as a fourth root. `tab` of `g8/t02.ts` can write decimals as 19.760: use `dtab` here. `check09.ts` has the readers: `poly`,
   `roots`, `solve`, `nums` (an option's numbers), `simple` (simplest form), `cond` ("k < 9").
+- **Working with functions (Topic 10):** exports of `t10.ts`: `fu(t, a, h, k, b, g)` is a·core(b(x − h)) + k with t = "r" (√), "c" (∛), "a" (|x|),
+  "e" (gˣ) or "q" (x²); `fv` its value, `bT` its text, `dmT`/`rgT` domain and range as text, `fuQ` a question with a rule as the answer; `fgA` a
+  graph as an answer (−4 to 4), `fgB` a graph beside the question; `mvF`, `rfX`, `rfY`, `stV`, `stH` move, mirror and stretch it.
+  `test/alg1/check10.ts` reads the kind of function from any curve.
 - A picture that is an answer is small on a phone: give the kind a narrow, high form (`sm` in `art-stat.ts`) before the screenshots.
 
 ## Setting up Algebra 1 (once, with Topic 1)

@@ -1,0 +1,738 @@
+{
+  "id": "alg1-10.6.1",
+  "number": "10.6.1",
+  "name": "Add and subtract functions",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Add the heights",
+      "text": "(f + g)(x) means f(x) + g(x): at each x, add the two values. (f − g)(x) means f(x) − g(x). With rules, combine the terms with the same power of x. When you subtract, put the second function in parentheses: the minus sign belongs to each of its terms. With graphs, read both heights at the same x. A profit is a difference, too: the income minus the costs. If you know the sum and one of the functions, subtract to find the other one."
+    },
+    {
+      "heading": "Example",
+      "text": "f(x) = 40x + 70 and g(x) = 15x − 20. Then (f − g)(x) = 40x + 70 − (15x − 20) = **25x + 90**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "f(x) = x² − 3x − 12 and g(x) = 4x² + x − 3. What is (f + g)(x)?",
+          "answer": "5x² − 2x − 15",
+          "wrong": [
+            {
+              "option": "5x² − 2x − 9",
+              "text": "Check the numbers without x: add them with their signs. Add the terms with the same power of x: −3 + 1 = −2 for x, and −12 + (−3) = −15 at the end."
+            },
+            {
+              "option": "−3x² − 2x − 15",
+              "text": "Check the terms with x²: add them with their signs. Add the terms with the same power of x: −3 + 1 = −2 for x, and −12 + (−3) = −15 at the end."
+            },
+            {
+              "option": "5x² − 4x − 15",
+              "text": "Check the terms with x: add them with their signs. Add the terms with the same power of x: −3 + 1 = −2 for x, and −12 + (−3) = −15 at the end."
+            }
+          ],
+          "right": "5x² − 2x − 15. Add the terms with the same power of x: −3 + 1 = −2 for x, and −12 + (−3) = −15 at the end."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Work out (g − f)(x) for f(x) = 3x² − 7x + 3 and g(x) = −x² + x − 12.",
+          "answer": "−4x² + 8x − 15",
+          "wrong": [
+            {
+              "option": "−4x² + 8x − 9",
+              "text": "The minus sign belongs to the last number, too. Subtract every term of f: 1 − (−7) = 8 for x, and −12 − 3 = −15 at the end."
+            },
+            {
+              "option": "−4x² − 6x − 9",
+              "text": "The minus sign belongs to every term of the second function, not only to the first one. Subtract every term of f: 1 − (−7) = 8 for x, and −12 − 3 = −15 at the end."
+            },
+            {
+              "option": "4x² − 8x + 15",
+              "text": "The order is switched: that is the opposite. Subtract every term of f: 1 − (−7) = 8 for x, and −12 − 3 = −15 at the end."
+            }
+          ],
+          "right": "−4x² + 8x − 15. Subtract every term of f: 1 − (−7) = 8 for x, and −12 − 3 = −15 at the end."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "f(x) = 3 × 2^(x + 5) + 2 and g(x) = 6x + 9. What is (f + g)(−4)?",
+          "answer": "−7",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "Check the signs of the two values. f(−4) = 8, and g(−4) = −15. Then 8 + (−15) = −7."
+            },
+            {
+              "option": "−25",
+              "text": "Check the last number of g and its sign. f(−4) = 8, and g(−4) = −15. Then 8 + (−15) = −7."
+            },
+            {
+              "option": "−120",
+              "text": "Add the two values. Do not multiply them. f(−4) = 8, and g(−4) = −15. Then 8 + (−15) = −7."
+            }
+          ],
+          "right": "−7. f(−4) = 8, and g(−4) = −15. Then 8 + (−15) = −7."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Read the graphs: what is (f + g)(4)?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "−8",
+              "text": "The number is right, but its sign is wrong. At x = 4, f has the height 3, and g has the height 5: 3 + 5 = 8."
+            },
+            {
+              "option": "15",
+              "text": "Add the two heights. Do not multiply them. At x = 4, f has the height 3, and g has the height 5: 3 + 5 = 8."
+            },
+            {
+              "option": "9",
+              "text": "That is 1 too much. At x = 4, f has the height 3, and g has the height 5: 3 + 5 = 8."
+            }
+          ],
+          "right": "8. At x = 4, f has the height 3, and g has the height 5: 3 + 5 = 8.",
+          "pic": {
+            "kind": "win",
+            "x": [
+              -4,
+              5
+            ],
+            "y": [
+              -5,
+              5
+            ],
+            "crv": [
+              [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0.003,
+                  1.055
+                ],
+                [
+                  0.015,
+                  1.122
+                ],
+                [
+                  0.04,
+                  1.2
+                ],
+                [
+                  0.1,
+                  1.316
+                ],
+                [
+                  0.2,
+                  1.447
+                ],
+                [
+                  0.3,
+                  1.548
+                ],
+                [
+                  0.4,
+                  1.632
+                ],
+                [
+                  0.5,
+                  1.707
+                ],
+                [
+                  0.6,
+                  1.775
+                ],
+                [
+                  0.7,
+                  1.837
+                ],
+                [
+                  0.8,
+                  1.894
+                ],
+                [
+                  0.9,
+                  1.949
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1.1,
+                  2.049
+                ],
+                [
+                  1.2,
+                  2.095
+                ],
+                [
+                  1.3,
+                  2.14
+                ],
+                [
+                  1.4,
+                  2.183
+                ],
+                [
+                  1.5,
+                  2.225
+                ],
+                [
+                  1.6,
+                  2.265
+                ],
+                [
+                  1.7,
+                  2.304
+                ],
+                [
+                  1.8,
+                  2.342
+                ],
+                [
+                  1.9,
+                  2.378
+                ],
+                [
+                  2,
+                  2.414
+                ],
+                [
+                  2.1,
+                  2.449
+                ],
+                [
+                  2.2,
+                  2.483
+                ],
+                [
+                  2.3,
+                  2.517
+                ],
+                [
+                  2.4,
+                  2.549
+                ],
+                [
+                  2.5,
+                  2.581
+                ],
+                [
+                  2.6,
+                  2.612
+                ],
+                [
+                  2.7,
+                  2.643
+                ],
+                [
+                  2.8,
+                  2.673
+                ],
+                [
+                  2.9,
+                  2.703
+                ],
+                [
+                  3,
+                  2.732
+                ],
+                [
+                  3.1,
+                  2.761
+                ],
+                [
+                  3.2,
+                  2.789
+                ],
+                [
+                  3.3,
+                  2.817
+                ],
+                [
+                  3.4,
+                  2.844
+                ],
+                [
+                  3.5,
+                  2.871
+                ],
+                [
+                  3.6,
+                  2.897
+                ],
+                [
+                  3.7,
+                  2.924
+                ],
+                [
+                  3.8,
+                  2.949
+                ],
+                [
+                  3.9,
+                  2.975
+                ],
+                [
+                  4,
+                  3
+                ],
+                [
+                  4.1,
+                  3.025
+                ],
+                [
+                  4.2,
+                  3.049
+                ],
+                [
+                  4.3,
+                  3.074
+                ],
+                [
+                  4.4,
+                  3.098
+                ],
+                [
+                  4.5,
+                  3.121
+                ],
+                [
+                  4.6,
+                  3.145
+                ],
+                [
+                  4.7,
+                  3.168
+                ],
+                [
+                  4.8,
+                  3.191
+                ],
+                [
+                  4.9,
+                  3.214
+                ],
+                [
+                  5,
+                  3.236
+                ]
+              ],
+              [
+                [
+                  -4,
+                  5
+                ],
+                [
+                  -3.9,
+                  4.9
+                ],
+                [
+                  -3.8,
+                  4.8
+                ],
+                [
+                  -3.7,
+                  4.7
+                ],
+                [
+                  -3.6,
+                  4.6
+                ],
+                [
+                  -3.5,
+                  4.5
+                ],
+                [
+                  -3.4,
+                  4.4
+                ],
+                [
+                  -3.3,
+                  4.3
+                ],
+                [
+                  -3.2,
+                  4.2
+                ],
+                [
+                  -3.1,
+                  4.1
+                ],
+                [
+                  -3,
+                  4
+                ],
+                [
+                  -2.9,
+                  3.9
+                ],
+                [
+                  -2.8,
+                  3.8
+                ],
+                [
+                  -2.7,
+                  3.7
+                ],
+                [
+                  -2.6,
+                  3.6
+                ],
+                [
+                  -2.5,
+                  3.5
+                ],
+                [
+                  -2.4,
+                  3.4
+                ],
+                [
+                  -2.3,
+                  3.3
+                ],
+                [
+                  -2.2,
+                  3.2
+                ],
+                [
+                  -2.1,
+                  3.1
+                ],
+                [
+                  -2,
+                  3
+                ],
+                [
+                  -1.9,
+                  2.9
+                ],
+                [
+                  -1.8,
+                  2.8
+                ],
+                [
+                  -1.7,
+                  2.7
+                ],
+                [
+                  -1.6,
+                  2.6
+                ],
+                [
+                  -1.5,
+                  2.5
+                ],
+                [
+                  -1.4,
+                  2.4
+                ],
+                [
+                  -1.3,
+                  2.3
+                ],
+                [
+                  -1.2,
+                  2.2
+                ],
+                [
+                  -1.1,
+                  2.1
+                ],
+                [
+                  -1,
+                  2
+                ],
+                [
+                  -0.9,
+                  1.9
+                ],
+                [
+                  -0.8,
+                  1.8
+                ],
+                [
+                  -0.7,
+                  1.7
+                ],
+                [
+                  -0.6,
+                  1.6
+                ],
+                [
+                  -0.5,
+                  1.5
+                ],
+                [
+                  -0.4,
+                  1.4
+                ],
+                [
+                  -0.3,
+                  1.3
+                ],
+                [
+                  -0.2,
+                  1.2
+                ],
+                [
+                  -0.1,
+                  1.1
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  0.1,
+                  1.1
+                ],
+                [
+                  0.2,
+                  1.2
+                ],
+                [
+                  0.3,
+                  1.3
+                ],
+                [
+                  0.4,
+                  1.4
+                ],
+                [
+                  0.5,
+                  1.5
+                ],
+                [
+                  0.6,
+                  1.6
+                ],
+                [
+                  0.7,
+                  1.7
+                ],
+                [
+                  0.8,
+                  1.8
+                ],
+                [
+                  0.9,
+                  1.9
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1.1,
+                  2.1
+                ],
+                [
+                  1.2,
+                  2.2
+                ],
+                [
+                  1.3,
+                  2.3
+                ],
+                [
+                  1.4,
+                  2.4
+                ],
+                [
+                  1.5,
+                  2.5
+                ],
+                [
+                  1.6,
+                  2.6
+                ],
+                [
+                  1.7,
+                  2.7
+                ],
+                [
+                  1.8,
+                  2.8
+                ],
+                [
+                  1.9,
+                  2.9
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2.1,
+                  3.1
+                ],
+                [
+                  2.2,
+                  3.2
+                ],
+                [
+                  2.3,
+                  3.3
+                ],
+                [
+                  2.4,
+                  3.4
+                ],
+                [
+                  2.5,
+                  3.5
+                ],
+                [
+                  2.6,
+                  3.6
+                ],
+                [
+                  2.7,
+                  3.7
+                ],
+                [
+                  2.8,
+                  3.8
+                ],
+                [
+                  2.9,
+                  3.9
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3.1,
+                  4.1
+                ],
+                [
+                  3.2,
+                  4.2
+                ],
+                [
+                  3.3,
+                  4.3
+                ],
+                [
+                  3.4,
+                  4.4
+                ],
+                [
+                  3.5,
+                  4.5
+                ],
+                [
+                  3.6,
+                  4.6
+                ],
+                [
+                  3.7,
+                  4.7
+                ],
+                [
+                  3.8,
+                  4.8
+                ],
+                [
+                  3.9,
+                  4.9
+                ],
+                [
+                  4,
+                  5
+                ]
+              ]
+            ],
+            "pts": [
+              [
+                4,
+                3
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "pt2": [
+              [
+                4,
+                5
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "n": [
+              "f",
+              "g"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "For x posters, a print shop takes in R(x) = 104x − 2x² dollars. The costs are C(x) = 9x + 765 dollars. What is the profit (R − C)(x)?",
+          "answer": "−2x² + 95x − 765",
+          "wrong": [
+            {
+              "option": "−2x² + 113x + 765",
+              "text": "Profit is what is left: subtract the costs. Do not add them. Profit is income minus costs. The minus sign belongs to both parts of C(x): −9x − 765."
+            },
+            {
+              "option": "2x² − 95x + 765",
+              "text": "That is the costs minus the income. Profit is income minus costs. The minus sign belongs to both parts of C(x): −9x − 765."
+            },
+            {
+              "option": "−2x² + 113x − 765",
+              "text": "The 9x of the costs is subtracted, too. Profit is income minus costs. The minus sign belongs to both parts of C(x): −9x − 765."
+            }
+          ],
+          "right": "−2x² + 95x − 765. Profit is income minus costs. The minus sign belongs to both parts of C(x): −9x − 765."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "f(x) = −11x + 9 and g(x) = 7x + 7. For which x is (f + g)(x) = 4?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "−3",
+              "text": "The number is right, but its sign is wrong. (f + g)(x) is −4x + 16. −4x + 16 = 4 gives x = 3."
+            },
+            {
+              "option": "4",
+              "text": "Put this value on one side, and solve for x. (f + g)(x) is −4x + 16. −4x + 16 = 4 gives x = 3."
+            },
+            {
+              "option": "5",
+              "text": "That is 2 too much. (f + g)(x) is −4x + 16. −4x + 16 = 4 gives x = 3."
+            }
+          ],
+          "right": "3. (f + g)(x) is −4x + 16. −4x + 16 = 4 gives x = 3."
+        }
+      ]
+    }
+  ]
+}

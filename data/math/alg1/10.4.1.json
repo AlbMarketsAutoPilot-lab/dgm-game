@@ -1,0 +1,848 @@
+{
+  "id": "alg1-10.4.1",
+  "number": "10.4.1",
+  "name": "Translations of functions",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Move a graph, change the rule",
+      "text": "g(x) = f(x − h) + k moves the graph of f without turning it. The number at the end moves it up or down, as you expect. The number next to x moves it left or right, against its sign: x − 5 means 5 to the right. In a rule, replace every x, also in the middle term, and use parentheses. With a table, first work out the number inside f, look it up, and then add the last number. Domain and range move, too: left and right change the domain, up and down change the range."
+    },
+    {
+      "heading": "Example",
+      "text": "f(x) = √(x + 40) + 60 moves 70 right and 80 down. The new rule is **√(x − 30) − 20**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The graph of f(x) = 5^(x − 3) + 1 moves 7 units right and 2 units up. What is the new rule g(x)?",
+          "answer": "5^(x − 10) + 3",
+          "wrong": [
+            {
+              "option": "5^(x + 4) − 1",
+              "text": "Both moves go the wrong way. Replace x by x − 7, and add 2 at the end."
+            },
+            {
+              "option": "5^(x − 10) − 1",
+              "text": "Moving up adds 2. Replace x by x − 7, and add 2 at the end."
+            },
+            {
+              "option": "5^(x − 7) + 2",
+              "text": "The graph of f is not at the origin. Start from its own numbers. Replace x by x − 7, and add 2 at the end."
+            }
+          ],
+          "right": "5^(x − 10) + 3. Replace x by x − 7, and add 2 at the end."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "f(x) = −∛(x − 8) + 3 and g(x) = −∛(x − 11) + 8. Which move takes the graph of f to the graph of g?",
+          "answer": "3 right and 5 up",
+          "wrong": [
+            {
+              "option": "5 right and 3 up",
+              "text": "The two moves are switched. The number next to x belongs to left and right. The expression under the root is 0 at x = 8 for f and at x = 11 for g. The number at the end changes by 5."
+            },
+            {
+              "option": "3 right and 5 down",
+              "text": "At the end, the number changes from 3 to 8. The expression under the root is 0 at x = 8 for f and at x = 11 for g. The number at the end changes by 5."
+            },
+            {
+              "option": "3 left and 5 down",
+              "text": "That is the way back, from g to f. The expression under the root is 0 at x = 8 for f and at x = 11 for g. The number at the end changes by 5."
+            }
+          ],
+          "right": "3 right and 5 up. The expression under the root is 0 at x = 8 for f and at x = 11 for g. The number at the end changes by 5."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Red is f after a move. What is g(x)?",
+          "answer": "f(x − 3) + 4",
+          "wrong": [
+            {
+              "option": "f(x − 3) − 4",
+              "text": "The graph of g is higher than the graph of f. The point (−1, −1) goes to (2, 3). That is 3 right and 4 up."
+            },
+            {
+              "option": "f(x + 3) − 4",
+              "text": "That is the way back from g to f. The point (−1, −1) goes to (2, 3). That is 3 right and 4 up."
+            },
+            {
+              "option": "f(x + 3) + 4",
+              "text": "A move to the right is written with x − 3. The point (−1, −1) goes to (2, 3). That is 3 right and 4 up."
+            }
+          ],
+          "right": "f(x − 3) + 4. The point (−1, −1) goes to (2, 3). That is 3 right and 4 up.",
+          "pic": {
+            "kind": "win",
+            "x": [
+              -5,
+              5
+            ],
+            "y": [
+              -5,
+              5
+            ],
+            "crv": [
+              [
+                [
+                  -5,
+                  -1.937
+                ],
+                [
+                  -4.9,
+                  -1.933
+                ],
+                [
+                  -4.8,
+                  -1.928
+                ],
+                [
+                  -4.7,
+                  -1.923
+                ],
+                [
+                  -4.6,
+                  -1.918
+                ],
+                [
+                  -4.5,
+                  -1.912
+                ],
+                [
+                  -4.4,
+                  -1.905
+                ],
+                [
+                  -4.3,
+                  -1.898
+                ],
+                [
+                  -4.2,
+                  -1.891
+                ],
+                [
+                  -4.1,
+                  -1.883
+                ],
+                [
+                  -4,
+                  -1.875
+                ],
+                [
+                  -3.9,
+                  -1.866
+                ],
+                [
+                  -3.8,
+                  -1.856
+                ],
+                [
+                  -3.7,
+                  -1.846
+                ],
+                [
+                  -3.6,
+                  -1.835
+                ],
+                [
+                  -3.5,
+                  -1.823
+                ],
+                [
+                  -3.4,
+                  -1.811
+                ],
+                [
+                  -3.3,
+                  -1.797
+                ],
+                [
+                  -3.2,
+                  -1.782
+                ],
+                [
+                  -3.1,
+                  -1.767
+                ],
+                [
+                  -3,
+                  -1.75
+                ],
+                [
+                  -2.9,
+                  -1.732
+                ],
+                [
+                  -2.8,
+                  -1.713
+                ],
+                [
+                  -2.7,
+                  -1.692
+                ],
+                [
+                  -2.6,
+                  -1.67
+                ],
+                [
+                  -2.5,
+                  -1.646
+                ],
+                [
+                  -2.4,
+                  -1.621
+                ],
+                [
+                  -2.3,
+                  -1.594
+                ],
+                [
+                  -2.2,
+                  -1.565
+                ],
+                [
+                  -2.1,
+                  -1.533
+                ],
+                [
+                  -2,
+                  -1.5
+                ],
+                [
+                  -1.9,
+                  -1.464
+                ],
+                [
+                  -1.8,
+                  -1.426
+                ],
+                [
+                  -1.7,
+                  -1.384
+                ],
+                [
+                  -1.6,
+                  -1.34
+                ],
+                [
+                  -1.5,
+                  -1.293
+                ],
+                [
+                  -1.4,
+                  -1.242
+                ],
+                [
+                  -1.3,
+                  -1.188
+                ],
+                [
+                  -1.2,
+                  -1.129
+                ],
+                [
+                  -1.1,
+                  -1.067
+                ],
+                [
+                  -1,
+                  -1
+                ],
+                [
+                  -0.9,
+                  -0.928
+                ],
+                [
+                  -0.8,
+                  -0.851
+                ],
+                [
+                  -0.7,
+                  -0.769
+                ],
+                [
+                  -0.6,
+                  -0.68
+                ],
+                [
+                  -0.5,
+                  -0.586
+                ],
+                [
+                  -0.4,
+                  -0.484
+                ],
+                [
+                  -0.3,
+                  -0.375
+                ],
+                [
+                  -0.2,
+                  -0.259
+                ],
+                [
+                  -0.1,
+                  -0.134
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.1,
+                  0.144
+                ],
+                [
+                  0.2,
+                  0.297
+                ],
+                [
+                  0.3,
+                  0.462
+                ],
+                [
+                  0.4,
+                  0.639
+                ],
+                [
+                  0.5,
+                  0.828
+                ],
+                [
+                  0.6,
+                  1.031
+                ],
+                [
+                  0.7,
+                  1.249
+                ],
+                [
+                  0.8,
+                  1.482
+                ],
+                [
+                  0.9,
+                  1.732
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1.1,
+                  2.287
+                ],
+                [
+                  1.2,
+                  2.595
+                ],
+                [
+                  1.3,
+                  2.925
+                ],
+                [
+                  1.4,
+                  3.278
+                ],
+                [
+                  1.5,
+                  3.657
+                ],
+                [
+                  1.6,
+                  4.063
+                ],
+                [
+                  1.7,
+                  4.498
+                ],
+                [
+                  1.8,
+                  4.964
+                ],
+                [
+                  1.807,
+                  5
+                ]
+              ],
+              [
+                [
+                  -5,
+                  2.008
+                ],
+                [
+                  -4.9,
+                  2.008
+                ],
+                [
+                  -4.8,
+                  2.009
+                ],
+                [
+                  -4.7,
+                  2.01
+                ],
+                [
+                  -4.6,
+                  2.01
+                ],
+                [
+                  -4.5,
+                  2.011
+                ],
+                [
+                  -4.4,
+                  2.012
+                ],
+                [
+                  -4.3,
+                  2.013
+                ],
+                [
+                  -4.2,
+                  2.014
+                ],
+                [
+                  -4.1,
+                  2.015
+                ],
+                [
+                  -4,
+                  2.016
+                ],
+                [
+                  -3.9,
+                  2.017
+                ],
+                [
+                  -3.8,
+                  2.018
+                ],
+                [
+                  -3.7,
+                  2.019
+                ],
+                [
+                  -3.6,
+                  2.021
+                ],
+                [
+                  -3.5,
+                  2.022
+                ],
+                [
+                  -3.4,
+                  2.024
+                ],
+                [
+                  -3.3,
+                  2.025
+                ],
+                [
+                  -3.2,
+                  2.027
+                ],
+                [
+                  -3.1,
+                  2.029
+                ],
+                [
+                  -3,
+                  2.031
+                ],
+                [
+                  -2.9,
+                  2.033
+                ],
+                [
+                  -2.8,
+                  2.036
+                ],
+                [
+                  -2.7,
+                  2.038
+                ],
+                [
+                  -2.6,
+                  2.041
+                ],
+                [
+                  -2.5,
+                  2.044
+                ],
+                [
+                  -2.4,
+                  2.047
+                ],
+                [
+                  -2.3,
+                  2.051
+                ],
+                [
+                  -2.2,
+                  2.054
+                ],
+                [
+                  -2.1,
+                  2.058
+                ],
+                [
+                  -2,
+                  2.063
+                ],
+                [
+                  -1.9,
+                  2.067
+                ],
+                [
+                  -1.8,
+                  2.072
+                ],
+                [
+                  -1.7,
+                  2.077
+                ],
+                [
+                  -1.6,
+                  2.082
+                ],
+                [
+                  -1.5,
+                  2.088
+                ],
+                [
+                  -1.4,
+                  2.095
+                ],
+                [
+                  -1.3,
+                  2.102
+                ],
+                [
+                  -1.2,
+                  2.109
+                ],
+                [
+                  -1.1,
+                  2.117
+                ],
+                [
+                  -1,
+                  2.125
+                ],
+                [
+                  -0.9,
+                  2.134
+                ],
+                [
+                  -0.8,
+                  2.144
+                ],
+                [
+                  -0.7,
+                  2.154
+                ],
+                [
+                  -0.6,
+                  2.165
+                ],
+                [
+                  -0.5,
+                  2.177
+                ],
+                [
+                  -0.4,
+                  2.189
+                ],
+                [
+                  -0.3,
+                  2.203
+                ],
+                [
+                  -0.2,
+                  2.218
+                ],
+                [
+                  -0.1,
+                  2.233
+                ],
+                [
+                  0,
+                  2.25
+                ],
+                [
+                  0.1,
+                  2.268
+                ],
+                [
+                  0.2,
+                  2.287
+                ],
+                [
+                  0.3,
+                  2.308
+                ],
+                [
+                  0.4,
+                  2.33
+                ],
+                [
+                  0.5,
+                  2.354
+                ],
+                [
+                  0.6,
+                  2.379
+                ],
+                [
+                  0.7,
+                  2.406
+                ],
+                [
+                  0.8,
+                  2.435
+                ],
+                [
+                  0.9,
+                  2.467
+                ],
+                [
+                  1,
+                  2.5
+                ],
+                [
+                  1.1,
+                  2.536
+                ],
+                [
+                  1.2,
+                  2.574
+                ],
+                [
+                  1.3,
+                  2.616
+                ],
+                [
+                  1.4,
+                  2.66
+                ],
+                [
+                  1.5,
+                  2.707
+                ],
+                [
+                  1.6,
+                  2.758
+                ],
+                [
+                  1.7,
+                  2.812
+                ],
+                [
+                  1.8,
+                  2.871
+                ],
+                [
+                  1.9,
+                  2.933
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  2.1,
+                  3.072
+                ],
+                [
+                  2.2,
+                  3.149
+                ],
+                [
+                  2.3,
+                  3.231
+                ],
+                [
+                  2.4,
+                  3.32
+                ],
+                [
+                  2.5,
+                  3.414
+                ],
+                [
+                  2.6,
+                  3.516
+                ],
+                [
+                  2.7,
+                  3.625
+                ],
+                [
+                  2.8,
+                  3.741
+                ],
+                [
+                  2.9,
+                  3.866
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  3.1,
+                  4.144
+                ],
+                [
+                  3.2,
+                  4.297
+                ],
+                [
+                  3.3,
+                  4.462
+                ],
+                [
+                  3.4,
+                  4.639
+                ],
+                [
+                  3.5,
+                  4.828
+                ],
+                [
+                  3.585,
+                  5
+                ]
+              ]
+            ],
+            "pts": [
+              [
+                -1,
+                -1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "pt2": [
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ]
+            ],
+            "n": [
+              "f",
+              "g"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "This is a table for f. What is g(2) for g(x) = f(x + 4) + 7?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "−2",
+              "text": "The number is right, but its sign is wrong. Look up f(6) = −5. Then −5 + 7 = 2."
+            },
+            {
+              "option": "18",
+              "text": "Look up f at x + 4, not at x. Look up f(6) = −5. Then −5 + 7 = 2."
+            },
+            {
+              "option": "11",
+              "text": "That is f, not g. Look up f(6) = −5. Then −5 + 7 = 2."
+            }
+          ],
+          "right": "2. Look up f(6) = −5. Then −5 + 7 = 2.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "f(x)"
+            ],
+            "rows": [
+              [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6"
+              ],
+              [
+                "−1",
+                "11",
+                "−7",
+                "6",
+                "10",
+                "−5"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The graph of f(x) = x² − 9x − 8 moves 3 units left and 4 units up. What is the new rule in standard form?",
+          "answer": "x² − 3x − 22",
+          "wrong": [
+            {
+              "option": "x² − 9x − 22",
+              "text": "The square of x + 3 has a middle term. Replace each x by x + 3: (x + 3)² − 9(x + 3) − 8, and add 4. Then multiply out."
+            },
+            {
+              "option": "x² − 15x + 32",
+              "text": "For a move to the left, replace x by x + 3. Replace each x by x + 3: (x + 3)² − 9(x + 3) − 8, and add 4. Then multiply out."
+            },
+            {
+              "option": "x² − 9x − 1",
+              "text": "That moves the graph up. Replace each x instead. Replace each x by x + 3: (x + 3)² − 9(x + 3) − 8, and add 4. Then multiply out."
+            }
+          ],
+          "right": "x² − 3x − 22. Replace each x by x + 3: (x + 3)² − 9(x + 3) − 8, and add 4. Then multiply out."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "f has the domain 6 ≤ x ≤ 19 and the range 4 ≤ y ≤ 18. What is the range of g(x) = f(x − 6) + 3?",
+          "answer": "7 ≤ y ≤ 21",
+          "wrong": [
+            {
+              "option": "4 ≤ y ≤ 18",
+              "text": "That belongs to f. The graph of g is moved. The graph moves 6 right and 3 up. So each height changes by 3."
+            },
+            {
+              "option": "1 ≤ y ≤ 15",
+              "text": "The graph moves up. The graph moves 6 right and 3 up. So each height changes by 3."
+            },
+            {
+              "option": "10 ≤ y ≤ 24",
+              "text": "Next to x, the number changes the domain. At the end, it changes the range. The graph moves 6 right and 3 up. So each height changes by 3."
+            }
+          ],
+          "right": "7 ≤ y ≤ 21. The graph moves 6 right and 3 up. So each height changes by 3."
+        }
+      ]
+    }
+  ]
+}

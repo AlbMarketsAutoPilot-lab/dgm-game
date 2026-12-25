@@ -2083,6 +2083,17 @@
   **New:** no picture kind (tables with three rows, algebra tiles, `win` with a line); answers such as (11 ± √61)/10 stand in one column
   (`src/ui/quiz.ts`), because they broke in the middle on a phone. Seen at 390x844, 360x640 and 844x390. The checks found
   "m⁴√(5m)", which the game draws as a fourth root (now "m⁴ × √(5m)"), and decimals in tables with a 0 too many.
+- **Algebra 1 Topic 10 "Working with Functions" (M9, 25 Dec 2026), 16 chapters, 10.1.1 to 10.7.3** (owner's list, every Lesson has
+  chapters; "Also consider" items are chapters, "Checkpoint" is none), in `src/math/alg1/t10.ts`, 96 makers. **Standards:** F-IF.B.5, B.6,
+  C.7b, C.7e, F-BF.A.1b, B.3, B.4a, B.4c, A-REI.A.2, N-RN.A.2. **Past Topics 3, 5, 6, 8 and 9:** graphs of √x and ∛x from their start or
+  middle, also mirrored; domains with one root, two roots or a root below a fraction line, and of pieces with an open end; average rates of
+  change of curved graphs, estimated and compared; cube roots with letters and in equations; domain and range across five kinds of
+  functions; moves, reflections, stretches and their order for any f, by rule, point, table and graph; sums, differences and products of
+  functions, also backward and as profit and income; inverses from tables, rules and graphs, and when there is none. **Metric and US:**
+  none needed. **Tests:** `test/alg1/check10.ts` finds out from a curve which kind of function it is, does every move again, tries sets
+  number by number, and undoes each function with its inverse; tried out with 11,520 wrong answers in the place of the right ones, it
+  accepted none. **New:** no picture kind (`win` and `rtab`). Seen at 390x844, 360x640 and 844x390; the screenshots found a graph of f
+  that was only a tiny piece at the edge. The checks found the wrong option "−2 ≤ y ≤ −2", which is no range written well.
 - **Next:** Algebra 1, Topic by Topic from the owner's lists: session card `docs/prompts/MathMode_M9_ALG1.md` (24 Dec 2026).
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

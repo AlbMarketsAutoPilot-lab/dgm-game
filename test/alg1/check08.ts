@@ -18,7 +18,7 @@ const body = (t: string) => t.replace(/^[a-zA-Z]\([a-z]\) = |^y = /, "");
 const fun = (t: string, v = "x"): F => { const e = body(t); expect(Number.isFinite(val(e, { [v]: 1.3 })), `a rule: ${t}`).toBe(true); return (x) => val(e, { [v]: x }); };
 const quad = (f: F): Q2 => { const c = f(0), a = (f(1) + f(-1)) / 2 - c, b = (f(1) - f(-1)) / 2; for (const x of [2, 5.5, -7]) expect(eq(f(x), a * x * x + b * x + c), "quadratic").toBe(true); expect(abs(a) > 1e-9, "quadratic").toBe(true); const h = -b / (2 * a); return { a, b, c, h: h + 0, k: c - a * h * h }; };
 /** numbers for x or y that satisfy a text such as "−4 ≤ y < 5" or "x < 1 or x > 3" */
-const set = (t: string, v: string): Dom | undefined => {
+export const set = (t: string, v: string): Dom | undefined => {
   if (t === "All real numbers" || t === "all real numbers") return () => true; const l = t.split(" or ").map((e): Dom | undefined => {
     let m = new RegExp(`^(${N1}) ([<≤]) ${v} ([<≤]) (${N1})$`).exec(e); if (m) { const [a, b] = [val(m[1]), val(m[4])], [p, q] = [m[2] === "≤", m[3] === "≤"]; expect(a < b, t).toBe(true); return (x) => (p ? x >= a : x > a) && (q ? x <= b : x < b); }
     m = new RegExp(`^${v} ([<≤>≥=]) (${N1})$`).exec(e); if (!m) return undefined; const n = val(m[2]); return { "<": (x: number) => x < n, "≤": (x: number) => x <= n, ">": (x: number) => x > n, "≥": (x: number) => x >= n, "=": (x: number) => x === n }[m[1]]!;
