@@ -1,0 +1,362 @@
+{
+  "id": "alg1-8.2.3",
+  "number": "8.2.3",
+  "name": "Write a quadratic function in vertex form from its vertex and another point",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two points are enough",
+      "text": "The vertex (h, k) gives almost the whole rule: f(x) = a(x − h)² + k. Only a is missing. Put the x and the y of the second point into the rule. Work out the square first, move k to the other side, and divide by the square. If the second point is higher than the vertex, a is positive, and if it is lower, a is negative. At the end, test the rule with the point. With the finished rule, you can find any other value."
+    },
+    {
+      "heading": "Example",
+      "text": "Vertex (50, 70), point (60, 270): 270 = a × 10² + 70, so 100a = 200 and a = 2. The rule is **2(x − 50)² + 70**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A parabola has the vertex (10, −9) and goes through (9, −21). What is f(x)?",
+          "answer": "−12(x − 10)² − 9",
+          "wrong": [
+            {
+              "option": "−12(x + 9)² + 10",
+              "text": "The x-value of the vertex belongs in the parentheses, its height after them. Put the point in: −21 = a × 1 − 9. So a = −12."
+            },
+            {
+              "option": "−12(x + 10)² − 9",
+              "text": "The parentheses must be 0 at x = 10. Put the point in: −21 = a × 1 − 9. So a = −12."
+            },
+            {
+              "option": "12(x − 10)² − 9",
+              "text": "The point is below the vertex, so the graph opens down. Put the point in: −21 = a × 1 − 9. So a = −12."
+            }
+          ],
+          "right": "−12(x − 10)² − 9. Put the point in: −21 = a × 1 − 9. So a = −12."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The graph of f(x) = a(x + 4)² − 18 goes through (0, −130). What is a?",
+          "answer": "−7",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "The number is right, but its sign is wrong. For x = 0, the square is 16. So 16a = −112."
+            },
+            {
+              "option": "−6",
+              "text": "That is 1 too much. For x = 0, the square is 16. So 16a = −112."
+            },
+            {
+              "option": "−28",
+              "text": "4 must be squared: 16. For x = 0, the square is 16. So 16a = −112."
+            }
+          ],
+          "right": "−7. For x = 0, the square is 16. So 16a = −112."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The graph of f turns at (3, −1) and passes through (−1, −17). Which rule is right?",
+          "answer": "−(x − 3)² − 1",
+          "wrong": [
+            {
+              "option": "−(x − 3)² + 1",
+              "text": "The height of the vertex is −1. Put the point in: −17 = a × 4² − 1. So 16a = −16, and a = −1."
+            },
+            {
+              "option": "−(x + 1)² + 3",
+              "text": "The x-value of the vertex belongs in the parentheses, its height after them. Put the point in: −17 = a × 4² − 1. So 16a = −16, and a = −1."
+            },
+            {
+              "option": "−2(x − 3)² − 1",
+              "text": "Test x = −1: the value must be −17. Put the point in: −17 = a × 4² − 1. So 16a = −16, and a = −1."
+            }
+          ],
+          "right": "−(x − 3)² − 1. Put the point in: −17 = a × 4² − 1. So 16a = −16, and a = −1."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The dots show the vertex and one more point. What is f(x)?",
+          "answer": "−(x + 1)² − 4",
+          "wrong": [
+            {
+              "option": "−(x + 4)² − 1",
+              "text": "The x-value of the vertex belongs in the parentheses, its height after them. The vertex is (−1, −4), and the other dot is (−2, −5). Put the point in: −5 = a × 1 − 4. So a = −1."
+            },
+            {
+              "option": "−2(x + 1)² − 4",
+              "text": "Test x = −2: the value must be −5. The vertex is (−1, −4), and the other dot is (−2, −5). Put the point in: −5 = a × 1 − 4. So a = −1."
+            },
+            {
+              "option": "−(x − 1)² − 4",
+              "text": "The parentheses must be 0 at x = −1. The vertex is (−1, −4), and the other dot is (−2, −5). Put the point in: −5 = a × 1 − 4. So a = −1."
+            }
+          ],
+          "right": "−(x + 1)² − 4. The vertex is (−1, −4), and the other dot is (−2, −5). Put the point in: −5 = a × 1 − 4. So a = −1.",
+          "pic": {
+            "kind": "win",
+            "x": [
+              -4,
+              2
+            ],
+            "y": [
+              -9,
+              1
+            ],
+            "crv": [
+              [
+                [
+                  -3.236,
+                  -9
+                ],
+                [
+                  -3.2,
+                  -8.84
+                ],
+                [
+                  -3.1,
+                  -8.41
+                ],
+                [
+                  -3,
+                  -8
+                ],
+                [
+                  -2.9,
+                  -7.61
+                ],
+                [
+                  -2.8,
+                  -7.24
+                ],
+                [
+                  -2.7,
+                  -6.89
+                ],
+                [
+                  -2.6,
+                  -6.56
+                ],
+                [
+                  -2.5,
+                  -6.25
+                ],
+                [
+                  -2.4,
+                  -5.96
+                ],
+                [
+                  -2.3,
+                  -5.69
+                ],
+                [
+                  -2.2,
+                  -5.44
+                ],
+                [
+                  -2.1,
+                  -5.21
+                ],
+                [
+                  -2,
+                  -5
+                ],
+                [
+                  -1.9,
+                  -4.81
+                ],
+                [
+                  -1.8,
+                  -4.64
+                ],
+                [
+                  -1.7,
+                  -4.49
+                ],
+                [
+                  -1.6,
+                  -4.36
+                ],
+                [
+                  -1.5,
+                  -4.25
+                ],
+                [
+                  -1.4,
+                  -4.16
+                ],
+                [
+                  -1.3,
+                  -4.09
+                ],
+                [
+                  -1.2,
+                  -4.04
+                ],
+                [
+                  -1.1,
+                  -4.01
+                ],
+                [
+                  -1,
+                  -4
+                ],
+                [
+                  -0.9,
+                  -4.01
+                ],
+                [
+                  -0.8,
+                  -4.04
+                ],
+                [
+                  -0.7,
+                  -4.09
+                ],
+                [
+                  -0.6,
+                  -4.16
+                ],
+                [
+                  -0.5,
+                  -4.25
+                ],
+                [
+                  -0.4,
+                  -4.36
+                ],
+                [
+                  -0.3,
+                  -4.49
+                ],
+                [
+                  -0.2,
+                  -4.64
+                ],
+                [
+                  -0.1,
+                  -4.81
+                ],
+                [
+                  0,
+                  -5
+                ],
+                [
+                  0.1,
+                  -5.21
+                ],
+                [
+                  0.2,
+                  -5.44
+                ],
+                [
+                  0.3,
+                  -5.69
+                ],
+                [
+                  0.4,
+                  -5.96
+                ],
+                [
+                  0.5,
+                  -6.25
+                ],
+                [
+                  0.6,
+                  -6.56
+                ],
+                [
+                  0.7,
+                  -6.89
+                ],
+                [
+                  0.8,
+                  -7.24
+                ],
+                [
+                  0.9,
+                  -7.61
+                ],
+                [
+                  1,
+                  -8
+                ],
+                [
+                  1.1,
+                  -8.41
+                ],
+                [
+                  1.2,
+                  -8.84
+                ],
+                [
+                  1.236,
+                  -9
+                ]
+              ]
+            ],
+            "pts": [
+              [
+                -1,
+                -4
+              ],
+              [
+                -2,
+                -5
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A parabola has the vertex (15, 19) and goes through (13, 29). What is f(x)?",
+          "answer": "2.5(x − 15)² + 19",
+          "wrong": [
+            {
+              "option": "2.5(x − 19)² + 15",
+              "text": "The x-value of the vertex belongs in the parentheses, its height after them. Put the point in: 29 = a × 2² + 19. So 4a = 10, and a = 2.5."
+            },
+            {
+              "option": "(x − 15)² + 19",
+              "text": "The number a is missing. Test x = 13: the value must be 29. Put the point in: 29 = a × 2² + 19. So 4a = 10, and a = 2.5."
+            },
+            {
+              "option": "2.5(x + 15)² + 19",
+              "text": "The parentheses must be 0 at x = 15. Put the point in: 29 = a × 2² + 19. So 4a = 10, and a = 2.5."
+            }
+          ],
+          "right": "2.5(x − 15)² + 19. Put the point in: 29 = a × 2² + 19. So 4a = 10, and a = 2.5."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A quadratic function has the vertex (4, 4), and f(6) = −8. What is f(−3)?",
+          "answer": "−143",
+          "wrong": [
+            {
+              "option": "143",
+              "text": "The number is right, but its sign is wrong. From (6, −8): 4a = −12, so a = −3. At x = −3, the square is 49, and −3 × 49 + 4 = −143."
+            },
+            {
+              "option": "−151",
+              "text": "Watch the sign of the 4. From (6, −8): 4a = −12, so a = −3. At x = −3, the square is 49, and −3 × 49 + 4 = −143."
+            },
+            {
+              "option": "−38",
+              "text": "That would be a straight line from the vertex. From (6, −8): 4a = −12, so a = −3. At x = −3, the square is 49, and −3 × 49 + 4 = −143."
+            }
+          ],
+          "right": "−143. From (6, −8): 4a = −12, so a = −3. At x = −3, the square is 49, and −3 × 49 + 4 = −143."
+        }
+      ]
+    }
+  ]
+}

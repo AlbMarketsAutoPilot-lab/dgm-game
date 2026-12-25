@@ -140,6 +140,10 @@ helper once, in Algebra 1's shared file, and look at it on a phone in the game's
   pair, `can` whether it can be factored; `pq` makes the question. Kinds in `art-poly.ts`: `atiles` algebra tiles, loose (`sets`) or as a
   rectangle (`top`, `left`, `bare`, `open`), `sm` for answers; `agrid` an area model with "?". `check07.ts` has the readers. "Factored
   completely" and "can be factored" need every wrong option tested: a leftover x² − 1 or a second b makes a second right answer.
+- **Quadratic functions (Topic 8):** exports of `t08.ts`: `Qd` is a(x − h)² + k (`qd` makes one, `qv` a value, `cf` its a, b, c); `vT` and `vF`
+  vertex form, `sT` and `sF` standard form, `fT` factored form, `xx` two solutions as text; `rQ` a rule as the answer; `line` the curve, `dots` its grid
+  points, `gA` a graph as an answer (x from −3 to 3, y from −5 to 5, or it is too small on a phone), `gB` one beside a question. `win` also has open
+  circles (`opn`) and dots without a curve (`crv: []`). `check08.ts` has the readers: `quad`, `curve` (a parabola from a picture), `set` (y ≥ 3).
 - A picture that is an answer is small on a phone: give the kind a narrow, high form (`sm` in `art-stat.ts`) before the screenshots.
 
 ## Setting up Algebra 1 (once, with Topic 1)

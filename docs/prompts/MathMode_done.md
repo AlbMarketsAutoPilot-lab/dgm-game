@@ -2062,6 +2062,16 @@
   (area model) in `src/render/art-poly.ts`; products such as (x + 3)(x − 2) as answers stand in one column (`src/ui/quiz.ts`), because they
   broke in the middle on a phone. Seen at 390x844, 360x640 and 844x390; the screenshots also found tiles that were too small as
   answers and an L-shape with crowded lengths.
+- **Algebra 1 Topic 8 "Quadratic Functions" (M9, 25 Dec 2026), 14 chapters, 8.1.1 to 8.5.4** (owner's list, every Lesson has
+  chapters; "Also consider" items are chapters, "Checkpoint" is none), in `src/math/alg1/t08.ts`, 84 makers. **Standards:** F-IF.B.4 to B.6,
+  C.7a, C.8a, C.9, F-BF.A.1, B.3, A-SSE.A.1, B.3, F-LE.A.1, A.3, B.5, S-ID.B.6a. **Past Grade 8:** vertex, axis, zeros, where a parabola
+  rises or is above the x-axis; domain and range, also of a piece with an open end; moves and stretches of x² and of any f; vertex,
+  standard and factored form, as graph and as rule; what each part of a quadratic expression means in a story; the kind of a function from
+  differences, second differences and quotients; average rates of change; regression with predictions and residuals. **Metric and US:**
+  8.4.1. **Tests:** `test/alg1/check08.ts` reads each parabola from its curve, tries every set number by number, and compares every rule
+  with the data. **New:** open circles (`opn`) and dots without a curve in the picture kind `win`. Seen at 390x844, 360x640 and 844x390;
+  the screenshots found graphs that were too small as answers. The checks found a throw downward, where the start was the
+  highest point, too, and a table that was exponential by chance.
 - **Next:** Algebra 1, Topic by Topic from the owner's lists: session card `docs/prompts/MathMode_M9_ALG1.md` (24 Dec 2026).
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

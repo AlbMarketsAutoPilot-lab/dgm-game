@@ -53,7 +53,7 @@ export function sketch(p: Sketch): string {
   return card([8, 8, W - 8, H - 8], `A graph of the ${p.yl} over the ${p.xl}: it ${say.join(", then it ")}.`, s);
 }
 
-export type Win = { kind: "win"; x: XY; y: XY; sy?: number; crv: XY[][]; n?: string[]; pts?: XY[]; pt2?: XY[]; sm?: true; low?: true };
+export type Win = { kind: "win"; x: XY; y: XY; sy?: number; crv: XY[][]; n?: string[]; pts?: XY[]; pt2?: XY[]; opn?: XY[]; sm?: true; low?: true };
 const sgn = (n: number) => (n < 0 ? `−${-n}` : String(n));
 export function win(p: Win): string {
   const [x0, x1] = p.x, sy = p.sy ?? 1, [y0, y1] = [p.y[0] / sy, p.y[1] / sy], cw = p.sm ? 30 : p.low ? 50 : 38, ch = Math.min(p.sm ? 26 : 25, (p.sm ? 190 : p.low ? 108 : 164) / (y1 - y0)), L = p.low ? 38 : 30, top = 24, X = (v: number) => L + (v - x0) * cw, Y = (v: number) => top + (y1 - v / sy) * ch, ox = X(0), oy = Y(0), R = X(x1), B = Y(p.y[0]);
@@ -68,8 +68,9 @@ export function win(p: Win): string {
   for (let i = y0; i <= y1; i++) if (i && i % st === 0) s += txt(ox - 5, Y(i * sy) + 6, sgn(i * sy), "end", FS);
   s += txt(R + 14, oy - 9, "x", "middle", 18) + txt(ox + 13, top - 3, "y", "middle", 18);
   [p.pts ?? [], p.pt2 ?? []].forEach((l, i) => { for (const [x, y] of l) s += `<circle cx="${f1(X(x))}" cy="${f1(Y(y))}" r="${p.sm ? 7.4 : 5.6}" fill="${ink(i)}" stroke="#ffffff" stroke-width="1.6"/>`; });
+  for (const [x, y] of p.opn ?? []) s += `<circle cx="${f1(X(x))}" cy="${f1(Y(y))}" r="${p.sm ? 7.4 : 6.2}" fill="#ffffff" stroke="${ink(0)}" stroke-width="3"/>`;
   (p.n ?? []).forEach((n, i) => { const c = p.crv[i], a = c[0], b = c[c.length - 1], e = Math.abs(Y(b[1]) - oy) > Math.abs(Y(a[1]) - oy) ? b : a, up = Y(e[1]) < oy; const x = X(e[0]), out = e === b ? 13 : -13, ok = [out, out > 0 ? -18 : 18].filter((d) => x + d > L + 6 && x + d < R - 6);
     const d = ok.find((v) => x + v < ox - 30 || x + v > ox + 24) ?? ok[0]; s += txt(x + d, Y(e[1]) + (up ? 15 : -3), n, "middle", 22, ink(i)); });
-  const say = p.crv.map((_, i) => `${i ? "; a second curve" : "a curve"} ${p.n?.[i] ?? ""} through ${((i ? p.pt2 : p.pts) ?? []).map(([x, y]) => `(${sgn(x)}, ${sgn(y)})`).join(", ")}`).join("");
+  const say = p.crv.map((_, i) => `${i ? "; a second curve" : "a curve"} ${p.n?.[i] ?? ""} through ${((i ? p.pt2 : p.pts) ?? []).map(([x, y]) => `(${sgn(x)}, ${sgn(y)})`).join(", ")}`).join("") + (p.opn?.length ? `, open circle at ${p.opn.map(([x, y]) => `(${sgn(x)}, ${sgn(y)})`).join(", ")}` : "") + (p.crv.length ? "" : `dots at ${(p.pts ?? []).map(([x, y]) => `(${sgn(x)}, ${sgn(y)})`).join(", ")}`);
   return card([14, 8, R + 14, B + (y0 < 0 ? 4 : 16)], `A coordinate plane with ${say}.`, s);
 }

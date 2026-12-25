@@ -1,0 +1,149 @@
+{
+  "id": "alg1-8.5.2",
+  "number": "8.5.2",
+  "name": "Compare linear, exponential, and quadratic growth",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Who wins in the end?",
+      "text": "A linear function adds the same amount in each step. A quadratic function adds more each time. An exponential function with a base greater than 1 is multiplied each time, so it passes every linear and quadratic function in the end, even if it starts far behind. The average rate of change compares two places: divide the change of the value by the change of x. For a line it is always the same. If x is doubled, 5x doubles, 5x² is multiplied by 4, and 5^(x) is squared."
+    },
+    {
+      "heading": "Example",
+      "text": "x² from x = 100 to x = 300: the value changes by 80,000, and x by 200. The rate is **400**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which expression has the greatest value at x = 3?",
+          "answer": "5x + 240",
+          "wrong": [
+            {
+              "option": "4x²",
+              "text": "At x = 3, its value is 36. Another one is greater. At x = 3, its value is 255. The others are 177, 36, 27."
+            },
+            {
+              "option": "3^(x)",
+              "text": "At x = 3, its value is 27. Another one is greater. At x = 3, its value is 255. The others are 177, 36, 27."
+            },
+            {
+              "option": "59x",
+              "text": "At x = 3, its value is 177. Another one is greater. At x = 3, its value is 255. The others are 177, 36, 27."
+            }
+          ],
+          "right": "5x + 240. At x = 3, its value is 255. The others are 177, 36, 27."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the average rate of change of f(x) = 3x² − 2x from x = 3 to x = 5?",
+          "answer": "22",
+          "wrong": [
+            {
+              "option": "−22",
+              "text": "The number is right, but its sign is wrong. f(3) = 21 and f(5) = 65. The change is 44, and 44 ÷ 2 = 22."
+            },
+            {
+              "option": "13",
+              "text": "Both the values and the x-values must be subtracted. f(3) = 21 and f(5) = 65. The change is 44, and 44 ÷ 2 = 22."
+            },
+            {
+              "option": "43",
+              "text": "Subtract the two values. Do not add them. f(3) = 21 and f(5) = 65. The change is 44, and 44 ÷ 2 = 22."
+            }
+          ],
+          "right": "22. f(3) = 21 and f(5) = 65. The change is 44, and 44 ÷ 2 = 22."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "x grows without end. Which function is above the others in the end?",
+          "answer": "1.1^(x)",
+          "wrong": [
+            {
+              "option": "9,000x",
+              "text": "It is linear. It grows by the same amount in each step. Exponential growth passes it in the end. The base 1.1 is greater than 1. Exponential growth passes every linear and quadratic function in the end."
+            },
+            {
+              "option": "900 × 0.8^(x)",
+              "text": "The base is less than 1, so the values fall and come close to 0. Exponential growth passes it in the end. The base 1.1 is greater than 1. Exponential growth passes every linear and quadratic function in the end."
+            },
+            {
+              "option": "500x²",
+              "text": "It is quadratic. Its value is multiplied by 4 when x doubles. Exponential growth passes it in the end. The base 1.1 is greater than 1. Exponential growth passes every linear and quadratic function in the end."
+            }
+          ],
+          "right": "1.1^(x). The base 1.1 is greater than 1. Exponential growth passes every linear and quadratic function in the end."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "x is replaced by 6x. What happens to the value of 11x²?",
+          "answer": "It is multiplied by 36",
+          "wrong": [
+            {
+              "option": "It is raised to the power 6",
+              "text": "That holds for an exponential function such as 11^(x). (6x)² = 36x², so the value is 36 times as great."
+            },
+            {
+              "option": "It grows by 6",
+              "text": "Here x is multiplied, not only made larger by a number. (6x)² = 36x², so the value is 36 times as great."
+            },
+            {
+              "option": "It is multiplied by 6",
+              "text": "That holds for a linear function such as 11x. (6x)² = 36x², so the value is 36 times as great."
+            }
+          ],
+          "right": "It is multiplied by 36. (6x)² = 36x², so the value is 36 times as great."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "From which whole number x on is 2^(x) always greater than 21x² + 4?",
+          "answer": "12",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "At x = 10, the values are still 1,024 and 2,104. At x = 11: 2,048 and 2,545. At x = 12: 4,096 and 3,028. After that, the power grows faster."
+            },
+            {
+              "option": "8",
+              "text": "Square x: at x = 8, 21x² + 4 is 1,348. At x = 11: 2,048 and 2,545. At x = 12: 4,096 and 3,028. After that, the power grows faster."
+            },
+            {
+              "option": "11",
+              "text": "At x = 11, the values are still 2,048 and 2,545. At x = 11: 2,048 and 2,545. At x = 12: 4,096 and 3,028. After that, the power grows faster."
+            }
+          ],
+          "right": "12. At x = 11: 2,048 and 2,545. At x = 12: 4,096 and 3,028. After that, the power grows faster."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Compare f(x) = 5x² and g(x) = 3^(x) from x = 1 to x = 5. By how much is the average rate of change of g greater?",
+          "answer": "30",
+          "wrong": [
+            {
+              "option": "29",
+              "text": "That is 1 too little. g changes by 240, so its rate is 240 ÷ 4 = 60. f changes by 120, so its rate is 120 ÷ 4 = 30."
+            },
+            {
+              "option": "60",
+              "text": "That is the rate of g. Subtract the rate of f, 30. g changes by 240, so its rate is 240 ÷ 4 = 60. f changes by 120, so its rate is 120 ÷ 4 = 30."
+            },
+            {
+              "option": "118",
+              "text": "That compares only the values at x = 5. g changes by 240, so its rate is 240 ÷ 4 = 60. f changes by 120, so its rate is 120 ÷ 4 = 30."
+            }
+          ],
+          "right": "30. g changes by 240, so its rate is 240 ÷ 4 = 60. f changes by 120, so its rate is 120 ÷ 4 = 30."
+        }
+      ]
+    }
+  ]
+}

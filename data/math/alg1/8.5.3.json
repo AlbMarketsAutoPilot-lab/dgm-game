@@ -1,0 +1,269 @@
+{
+  "id": "alg1-8.5.3",
+  "number": "8.5.3",
+  "name": "Identify linear, quadratic, and exponential functions from tables",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Three tests",
+      "text": "First look at the x-values: do they grow in equal steps? Then test the values. Equal differences mean linear. Equal second differences, the differences of the differences, mean quadratic. Equal quotients mean exponential. Test all values, not only the first ones: some tables fit no test. If the steps of x are not equal, divide each change of the value by the change of x. For steps of 1, the second differences are 2a. For steps of n, they are 2a × n²."
+    },
+    {
+      "heading": "Example",
+      "text": "0, 100, 400, 900: the differences are 100, 300, 500. The second differences are **all 200**, so the function is quadratic."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Is this function linear, quadratic or exponential?",
+          "answer": "Quadratic",
+          "wrong": [
+            {
+              "option": "Exponential",
+              "text": "The quotients would be equal for equal steps of x. The differences are 18, 24, 30, 36, and the second differences are all 6."
+            },
+            {
+              "option": "None of these three",
+              "text": "One of the three tests works here. The differences are 18, 24, 30, 36, and the second differences are all 6."
+            },
+            {
+              "option": "Linear",
+              "text": "The differences would be equal for equal steps of x. The differences are 18, 24, 30, 36, and the second differences are all 6."
+            }
+          ],
+          "right": "Quadratic. The differences are 18, 24, 30, 36, and the second differences are all 6.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "f(x)"
+            ],
+            "rows": [
+              [
+                "2",
+                "3",
+                "4",
+                "5",
+                "6"
+              ],
+              [
+                "23",
+                "41",
+                "65",
+                "95",
+                "131"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Four functions have these values for x = 0, 1, 2, 3, 4. Which one is quadratic?",
+          "answer": "4, 6, 10, 16, 24",
+          "wrong": [
+            {
+              "option": "4, 19, 34, 49, 64",
+              "text": "Each step adds 15, so it is linear. The second differences are all 2, so it is quadratic."
+            },
+            {
+              "option": "6, 12, 24, 48, 96",
+              "text": "Each step multiplies by 2, so it is exponential. The second differences are all 2, so it is quadratic."
+            },
+            {
+              "option": "4, 5, 12, 31, 68",
+              "text": "The differences grow, but neither the second differences nor the quotients are equal. The second differences are all 2, so it is quadratic."
+            }
+          ],
+          "right": "4, 6, 10, 16, 24. The second differences are all 2, so it is quadratic."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What shows that this function is exponential?",
+          "answer": "The quotients are all 2",
+          "wrong": [
+            {
+              "option": "The second differences are all 2",
+              "text": "The second differences are 4, 8, 16. Equal quotients belong to an exponential function."
+            },
+            {
+              "option": "The quotients are all 3",
+              "text": "Test the first step: from 4 to 8. Equal quotients belong to an exponential function."
+            },
+            {
+              "option": "The differences are all 2",
+              "text": "The differences are 4, 8, 16, 32. Equal quotients belong to an exponential function."
+            }
+          ],
+          "right": "The quotients are all 2. Equal quotients belong to an exponential function.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "f(x)"
+            ],
+            "rows": [
+              [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              [
+                "4",
+                "8",
+                "16",
+                "32",
+                "64"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "This function is exponential. What is the missing number?",
+          "answer": "54",
+          "wrong": [
+            {
+              "option": "−54",
+              "text": "The number is right, but its sign is wrong. Each value is the one before it times 3: 18 × 3 = 54."
+            },
+            {
+              "option": "72",
+              "text": "Divide two values next to each other: the factor is 3. Each value is the one before it times 3: 18 × 3 = 54."
+            },
+            {
+              "option": "90",
+              "text": "That would be linear. Here each step multiplies. Each value is the one before it times 3: 18 × 3 = 54."
+            }
+          ],
+          "right": "54. Each value is the one before it times 3: 18 × 3 = 54.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "f(x)"
+            ],
+            "rows": [
+              [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              [
+                "6",
+                "18",
+                "?",
+                "162",
+                "486"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Look at the x-values, too. Which kind of function is it?",
+          "answer": "Quadratic",
+          "wrong": [
+            {
+              "option": "None of these three",
+              "text": "One of the three tests works here. x grows by 3 each time. The differences are 30, 84, 138, 192, and the second differences are all 54."
+            },
+            {
+              "option": "Exponential",
+              "text": "The quotients would be equal for equal steps of x. x grows by 3 each time. The differences are 30, 84, 138, 192, and the second differences are all 54."
+            },
+            {
+              "option": "Linear",
+              "text": "The differences would be equal for equal steps of x. x grows by 3 each time. The differences are 30, 84, 138, 192, and the second differences are all 54."
+            }
+          ],
+          "right": "Quadratic. x grows by 3 each time. The differences are 30, 84, 138, 192, and the second differences are all 54.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "f(x)"
+            ],
+            "rows": [
+              [
+                "0",
+                "3",
+                "6",
+                "9",
+                "12"
+              ],
+              [
+                "−5",
+                "25",
+                "109",
+                "247",
+                "439"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "These are values of f(x) = ax² + bx + c. What is a?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "−4",
+              "text": "The number is right, but its sign is wrong. The second differences are all 128. For steps of 4, they are 2a × 4², so a = 128 ÷ 32."
+            },
+            {
+              "option": "−6",
+              "text": "That is b, the number in front of x. The second differences are all 128. For steps of 4, they are 2a × 4², so a = 128 ÷ 32."
+            },
+            {
+              "option": "3",
+              "text": "That is 1 too little. The second differences are all 128. For steps of 4, they are 2a × 4², so a = 128 ÷ 32."
+            }
+          ],
+          "right": "4. The second differences are all 128. For steps of 4, they are 2a × 4², so a = 128 ÷ 32.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "f(x)"
+            ],
+            "rows": [
+              [
+                "0",
+                "4",
+                "8",
+                "12",
+                "16"
+              ],
+              [
+                "−8",
+                "32",
+                "200",
+                "496",
+                "920"
+              ]
+            ],
+            "xy": true
+          }
+        }
+      ]
+    }
+  ]
+}
