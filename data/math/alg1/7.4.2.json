@@ -1,0 +1,149 @@
+{
+  "id": "alg1-7.4.2",
+  "number": "7.4.2",
+  "name": "Factor out a monomial",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The GCF goes in front",
+      "text": "Factoring is multiplying backward. Find the GCF of all terms and write it in front of parentheses. Then divide each term by it: divide the numbers and subtract the exponents. If a term is equal to the GCF, a 1 stays in its place. If you take out a negative factor, every sign in the parentheses changes. A polynomial is factored completely when the terms in the parentheses have nothing in common any more. Multiply back to check."
+    },
+    {
+      "heading": "Example",
+      "text": "700x⁵ − 300x³: the greatest number is 100, and the lowest exponent is 3. The GCF is 100x³, so it is **100x³(7x² − 3)**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Factor out the GCF of 108x⁵ + 48x². Which product do you get?",
+          "answer": "12x²(9x³ + 4)",
+          "wrong": [
+            {
+              "option": "12x²(9x⁵ + 4x²)",
+              "text": "Divide the letters, too: subtract the exponents. The GCF is 12x². Divide each term by it: 9x³ and 4."
+            },
+            {
+              "option": "12x²(−9x³ + 4)",
+              "text": "Check the sign of the term with x³. The GCF is 12x². Divide each term by it: 9x³ and 4."
+            },
+            {
+              "option": "12x²(9x⁴ + 4)",
+              "text": "Subtract the exponents of the first term again. The GCF is 12x². Divide each term by it: 9x³ and 4."
+            }
+          ],
+          "right": "12x²(9x³ + 4). The GCF is 12x². Divide each term by it: 9x³ and 4."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Factor out the GCF of 42x⁴ − 18x² + 36x. Which product do you get?",
+          "answer": "6x(7x³ − 3x + 6)",
+          "wrong": [
+            {
+              "option": "6x(7x³ − 3x + 7)",
+              "text": "Divide the last term again. The GCF is 6x. Divide each term by it: 7x³, −3x and 6."
+            },
+            {
+              "option": "6x(7x³ + 3x + 6)",
+              "text": "Check the sign of the term with x. The GCF is 6x. Divide each term by it: 7x³, −3x and 6."
+            },
+            {
+              "option": "6x(−7x³ − 3x + 6)",
+              "text": "Check the sign of the term with x³. The GCF is 6x. Divide each term by it: 7x³, −3x and 6."
+            }
+          ],
+          "right": "6x(7x³ − 3x + 6). The GCF is 6x. Divide each term by it: 7x³, −3x and 6."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Factor out the GCF of 54p³q − 18p²q² + 9pq³. Which product do you get?",
+          "answer": "9pq(6p² − 2pq + q²)",
+          "wrong": [
+            {
+              "option": "9pq(6p³ − 2pq + q²)",
+              "text": "Subtract the exponents of the first term again. The GCF is 9pq. Divide each term by it: 6p², −2pq and q²."
+            },
+            {
+              "option": "9pq(6p² − 2pq + 2q²)",
+              "text": "Divide the last term again. The GCF is 9pq. Divide each term by it: 6p², −2pq and q²."
+            },
+            {
+              "option": "9pq(−6p² − 2pq + q²)",
+              "text": "Check the sign of the term with p². The GCF is 9pq. Divide each term by it: 6p², −2pq and q²."
+            }
+          ],
+          "right": "9pq(6p² − 2pq + q²). The GCF is 9pq. Divide each term by it: 6p², −2pq and q²."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "You take 3k out of 3k⁵ − 21k² − 3k. What stays in the parentheses?",
+          "answer": "k⁴ − 7k − 1",
+          "wrong": [
+            {
+              "option": "k⁵ − 7k − 1",
+              "text": "Subtract the exponents of the first term again. Divide each term by 3k."
+            },
+            {
+              "option": "k⁴ − 21k² − 3k",
+              "text": "Divide every term by 3k, not only the first one. Divide each term by 3k."
+            },
+            {
+              "option": "k⁴ − 7k",
+              "text": "−3k divided by 3k is −1. This term may not disappear. Divide each term by 3k."
+            }
+          ],
+          "right": "k⁴ − 7k − 1. Divide each term by 3k."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Factor out −4a from −28a³ + 16a² − 32a. Which product do you get?",
+          "answer": "−4a(7a² − 4a + 8)",
+          "wrong": [
+            {
+              "option": "4a(7a² − 4a + 8)",
+              "text": "The factor in front is negative. Divide each term by −4a: 7a², −4a and 8."
+            },
+            {
+              "option": "−4a(7a² − 4a − 8)",
+              "text": "Check the sign of the last term. Divide each term by −4a: 7a², −4a and 8."
+            },
+            {
+              "option": "−4a(7a² + 16a² − 32a)",
+              "text": "Divide every term by −4a, not only the first one. Divide each term by −4a: 7a², −4a and 8."
+            }
+          ],
+          "right": "−4a(7a² − 4a + 8). Divide each term by −4a: 7a², −4a and 8."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "All four products are equal to 40m⁵ − 32m⁴. Which one is factored completely?",
+          "answer": "8m⁴(5m − 4)",
+          "wrong": [
+            {
+              "option": "4m⁴(10m − 8)",
+              "text": "The terms in the parentheses still have the factor 2 in common. The GCF is 8m⁴. Divide each term by it: 5m and −4."
+            },
+            {
+              "option": "8m³(5m² − 4m)",
+              "text": "The terms in the parentheses still have the factor m in common. The GCF is 8m⁴. Divide each term by it: 5m and −4."
+            },
+            {
+              "option": "4m³(10m² − 8m)",
+              "text": "The terms in the parentheses still have 2m in common. The GCF is 8m⁴. Divide each term by it: 5m and −4."
+            }
+          ],
+          "right": "8m⁴(5m − 4). The GCF is 8m⁴. Divide each term by it: 5m and −4."
+        }
+      ]
+    }
+  ]
+}

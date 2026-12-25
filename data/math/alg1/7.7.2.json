@@ -1,0 +1,149 @@
+{
+  "id": "alg1-7.7.2",
+  "number": "7.7.2",
+  "name": "Factor polynomials",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Step by step to the end",
+      "text": "First take out the GCF of all terms. Then count the terms that are left. With two terms, look for a difference of squares. With three terms, look for a perfect square or for two numbers with the right product and sum. In x⁴ + 5x² + 6, treat x² like one letter. With four terms, make groups. After each step, look at every factor again: a difference of squares can hide there. It is factored completely when no factor can be split any more."
+    },
+    {
+      "heading": "Example",
+      "text": "10x³ − 1,000x: take out 10x, and x² − 100 is left. That is a difference of squares, so it is **10x(x + 10)(x − 10)**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Factor 3m⁴ − 27m² completely.",
+          "answer": "3m²(m + 3)(m − 3)",
+          "wrong": [
+            {
+              "option": "3m²(m + 3)²",
+              "text": "A difference of squares needs a plus sign and a minus sign. First take 3m² out: m² − 9 is left. That is a difference of squares."
+            },
+            {
+              "option": "(m + 3)(m − 3)",
+              "text": "The common factor 3m² is missing. First take 3m² out: m² − 9 is left. That is a difference of squares."
+            },
+            {
+              "option": "3m²(m² − 9)",
+              "text": "That is right so far, but m² − 9 is a difference of squares. First take 3m² out: m² − 9 is left. That is a difference of squares."
+            }
+          ],
+          "right": "3m²(m + 3)(m − 3). First take 3m² out: m² − 9 is left. That is a difference of squares."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which product is 5x² − 10x − 15, factored completely?",
+          "answer": "5(x − 3)(x + 1)",
+          "wrong": [
+            {
+              "option": "5(x + 3)(x − 1)",
+              "text": "The sum of the two numbers must be −2. First take 5 out: x² − 2x − 3 is left. The numbers −3 and 1 have the product −3 and the sum −2."
+            },
+            {
+              "option": "5(x − 3)(x − 1)",
+              "text": "The product of the two numbers must be −3. First take 5 out: x² − 2x − 3 is left. The numbers −3 and 1 have the product −3 and the sum −2."
+            },
+            {
+              "option": "5(x² − 2x − 3)",
+              "text": "That is right so far, but x² − 2x − 3 can be factored, too. First take 5 out: x² − 2x − 3 is left. The numbers −3 and 1 have the product −3 and the sum −2."
+            }
+          ],
+          "right": "5(x − 3)(x + 1). First take 5 out: x² − 2x − 3 is left. The numbers −3 and 1 have the product −3 and the sum −2."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How do you factor t⁴ + 15t² + 56?",
+          "answer": "(t² + 8)(t² + 7)",
+          "wrong": [
+            {
+              "option": "(t² − 8)(t² + 7)",
+              "text": "Multiplied out, that is t⁴ − t² − 56. Think of t² as one letter. The numbers 8 and 7 have the product 56 and the sum 15."
+            },
+            {
+              "option": "(t² − 1)(t² − 56)",
+              "text": "The first and the last term fit, but the middle term would be −57t². Think of t² as one letter. The numbers 8 and 7 have the product 56 and the sum 15."
+            },
+            {
+              "option": "(t² − 8)(t² − 7)",
+              "text": "The first and the last term fit, but the middle term would be −15t². Think of t² as one letter. The numbers 8 and 7 have the product 56 and the sum 15."
+            }
+          ],
+          "right": "(t² + 8)(t² + 7). Think of t² as one letter. The numbers 8 and 7 have the product 56 and the sum 15."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Three of these are factors of 2x³ + 22x² + 48x. Which one is not?",
+          "answer": "x − 3",
+          "wrong": [
+            {
+              "option": "2x",
+              "text": "2x is a factor: 2x³ + 22x² + 48x is 2x(x + 3)(x + 8). Factored completely, it is 2x(x + 3)(x + 8)."
+            },
+            {
+              "option": "x + 3",
+              "text": "Here x + 3 is a factor: 2x³ + 22x² + 48x is 2x(x + 3)(x + 8). Factored completely, it is 2x(x + 3)(x + 8)."
+            },
+            {
+              "option": "x + 8",
+              "text": "Here x + 8 is a factor: 2x³ + 22x² + 48x is 2x(x + 3)(x + 8). Factored completely, it is 2x(x + 3)(x + 8)."
+            }
+          ],
+          "right": "x − 3. Factored completely, it is 2x(x + 3)(x + 8)."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Factor 9a³ − 36a² − 4a + 16 completely.",
+          "answer": "(3a + 2)(3a − 2)(a − 4)",
+          "wrong": [
+            {
+              "option": "(3a + 2)(3a − 2)(a + 4)",
+              "text": "Check the sign of −4. It stands in both groups. Grouping gives (9a² − 4)(a − 4), and 9a² − 4 is a difference of squares."
+            },
+            {
+              "option": "(3a − 2)²(a − 4)",
+              "text": "9a² − 4 needs a plus sign and a minus sign. Grouping gives (9a² − 4)(a − 4), and 9a² − 4 is a difference of squares."
+            },
+            {
+              "option": "(3a + 2)²(a − 4)",
+              "text": "9a² − 4 needs a plus sign and a minus sign. Grouping gives (9a² − 4)(a − 4), and 9a² − 4 is a difference of squares."
+            }
+          ],
+          "right": "(3a + 2)(3a − 2)(a − 4). Grouping gives (9a² − 4)(a − 4), and 9a² − 4 is a difference of squares."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The volume of a container is 18x³ + 78x² + 24x, its height 6x, and its width x + 4. Which binomial is its length?",
+          "answer": "3x + 1",
+          "wrong": [
+            {
+              "option": "3x + 4",
+              "text": "Divide by the 4 of the width, too. Divided by 6x, the volume gives 3x² + 13x + 4. That is the length times (x + 4)."
+            },
+            {
+              "option": "3x² + 13x + 4",
+              "text": "That is the length times the width. Divide by the width, too. Divided by 6x, the volume gives 3x² + 13x + 4. That is the length times (x + 4)."
+            },
+            {
+              "option": "18x + 6",
+              "text": "Divide by the 6 of the height, too. Divided by 6x, the volume gives 3x² + 13x + 4. That is the length times (x + 4)."
+            }
+          ],
+          "right": "3x + 1. Divided by 6x, the volume gives 3x² + 13x + 4. That is the length times (x + 4)."
+        }
+      ]
+    }
+  ]
+}

@@ -835,4 +835,4 @@ export const CHAPTERS: GkChapter[] = [
   CH("6.4.1", "iag"), CH("6.4.2", "wvg"), CH("6.4.3", "rcg"), CH("6.4.4", "cer"), CH("6.4.5", "gsq"), CH("6.5.1", "ma2"),
 ];
 // for later Topics: powers and roots as texts, exponential functions with their graphs, geometric sequences
-export { eB, type Ef, ef, eT, eV, type Gs, gR, gs, gX, pE, rad, wB, wG };
+export { iQ, nQ, eB, type Ef, ef, eT, eV, type Gs, gR, gs, gX, pE, rad, wB, wG };

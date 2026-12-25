@@ -1,0 +1,149 @@
+{
+  "id": "alg1-7.1.2",
+  "number": "7.1.2",
+  "name": "Add and subtract polynomials",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Combine like terms",
+      "text": "Like terms have the same letters with the same exponents. To add polynomials, add the numbers in front of like terms. The exponents do not change: 3x² and 4x² make 7x². To subtract a polynomial, change the sign of every term in its parentheses, and then add. If a polynomial is missing in a sum, subtract the one you know from the sum. For a profit, subtract the costs from the money that comes in."
+    },
+    {
+      "heading": "Example",
+      "text": "(100x² − 20x) − (30x² − 50x + 40): the signs change to −30x², +50x and −40. The result is **70x² + 30x − 40**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which polynomial is equal to (7x² − 8x + 3) + (7x² + 7x − 4)?",
+          "answer": "14x² − x − 1",
+          "wrong": [
+            {
+              "option": "14x² − 15x + 7",
+              "text": "Add every term of the second polynomial. Only its own signs count. 7x² + 7x² = 14x², −8x + 7x = −x and 3 − 4 = −1."
+            },
+            {
+              "option": "14x² − x + 1",
+              "text": "Check the sign of the number without a letter. 7x² + 7x² = 14x², −8x + 7x = −x and 3 − 4 = −1."
+            },
+            {
+              "option": "14x² + x − 1",
+              "text": "Check the sign of the term with x. 7x² + 7x² = 14x², −8x + 7x = −x and 3 − 4 = −1."
+            }
+          ],
+          "right": "14x² − x − 1. 7x² + 7x² = 14x², −8x + 7x = −x and 3 − 4 = −1."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Subtract: (−7n² + 3n + 5) − (8n² + 14n + 9). Which polynomial do you get?",
+          "answer": "−15n² − 11n − 4",
+          "wrong": [
+            {
+              "option": "15n² + 11n + 4",
+              "text": "The order is switched: the second polynomial is subtracted from the first one. Change every sign of the second polynomial, then combine: −7n² − 8n² = −15n², 3n − 14n = −11n and 5 − 9 = −4."
+            },
+            {
+              "option": "n² + 17n + 14",
+              "text": "That is the sum. Here the second polynomial is subtracted. Change every sign of the second polynomial, then combine: −7n² − 8n² = −15n², 3n − 14n = −11n and 5 − 9 = −4."
+            },
+            {
+              "option": "−15n² + 17n + 14",
+              "text": "The minus sign belongs to every term in the second parentheses, not only to the first one. Change every sign of the second polynomial, then combine: −7n² − 8n² = −15n², 3n − 14n = −11n and 5 − 9 = −4."
+            }
+          ],
+          "right": "−15n² − 11n − 4. Change every sign of the second polynomial, then combine: −7n² − 8n² = −15n², 3n − 14n = −11n and 5 − 9 = −4."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Add: (−9t + 11t³ − 3) + (11t − 6t³ + 12t²). Which polynomial do you get?",
+          "answer": "5t³ + 12t² + 2t − 3",
+          "wrong": [
+            {
+              "option": "17t³ − 12t² + 2t − 3",
+              "text": "Add every term of the second polynomial. Only its own signs count. 11t³ − 6t³ = 5t³ and −9t + 11t = 2t."
+            },
+            {
+              "option": "5t⁶ + 12t⁴ + 2t² − 3",
+              "text": "Like terms keep their exponent. Only the numbers in front are added. 11t³ − 6t³ = 5t³ and −9t + 11t = 2t."
+            },
+            {
+              "option": "5t³ − 12t² + 2t − 3",
+              "text": "Check the sign of the term with t². 11t³ − 6t³ = 5t³ and −9t + 11t = 2t."
+            }
+          ],
+          "right": "5t³ + 12t² + 2t − 3. 11t³ − 6t³ = 5t³ and −9t + 11t = 2t."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which polynomial do you subtract from −8n² + 6n − 13 to get −2n² − 4n − 5?",
+          "answer": "−6n² + 10n − 8",
+          "wrong": [
+            {
+              "option": "6n² − 10n + 8",
+              "text": "All signs are the other way around. Start with the first polynomial, and subtract the result. Subtract the result from the first polynomial: −8n² + 2n² = −6n², 6n + 4n = 10n and −13 + 5 = −8."
+            },
+            {
+              "option": "−6n² + 2n − 18",
+              "text": "Subtract every term of the result, not only the first one. Subtract the result from the first polynomial: −8n² + 2n² = −6n², 6n + 4n = 10n and −13 + 5 = −8."
+            },
+            {
+              "option": "−10n² + 2n − 18",
+              "text": "Take the result away from the first polynomial. Do not add it. Subtract the result from the first polynomial: −8n² + 2n² = −6n², 6n + 4n = 10n and −13 + 5 = −8."
+            }
+          ],
+          "right": "−6n² + 10n − 8. Subtract the result from the first polynomial: −8n² + 2n² = −6n², 6n + 4n = 10n and −13 + 5 = −8."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which polynomial is equal to (3p² − 6pq + 12q²) − (−3p² + 9pq + 2q²)?",
+          "answer": "6p² − 15pq + 10q²",
+          "wrong": [
+            {
+              "option": "−6p² + 15pq − 10q²",
+              "text": "The order is switched: the second polynomial is subtracted from the first one. Change every sign of the second polynomial, then combine: 3p² + 3p² = 6p², −6pq − 9pq = −15pq and 12q² − 2q² = 10q²."
+            },
+            {
+              "option": "3pq + 14q²",
+              "text": "That is the sum. Here the second polynomial is subtracted. Change every sign of the second polynomial, then combine: 3p² + 3p² = 6p², −6pq − 9pq = −15pq and 12q² − 2q² = 10q²."
+            },
+            {
+              "option": "6p² + 3pq + 14q²",
+              "text": "The minus sign belongs to every term in the second parentheses, not only to the first one. Change every sign of the second polynomial, then combine: 3p² + 3p² = 6p², −6pq − 9pq = −15pq and 12q² − 2q² = 10q²."
+            }
+          ],
+          "right": "6p² − 15pq + 10q². Change every sign of the second polynomial, then combine: 3p² + 3p² = 6p², −6pq − 9pq = −15pq and 12q² − 2q² = 10q²."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which polynomial is equal to (4m² − 7m + 2) − (m² − 9m − 6) + (6m² + 6m + 3)?",
+          "answer": "9m² + 8m + 11",
+          "wrong": [
+            {
+              "option": "11m² − 10m − 1",
+              "text": "The second polynomial is subtracted, not added. Change every sign of the second polynomial, then combine: 4m² − m² + 6m² = 9m², −7m + 9m + 6m = 8m and 2 + 6 + 3 = 11."
+            },
+            {
+              "option": "−3m² − 4m + 5",
+              "text": "The minus sign belongs only to the second polynomial. The third one is added. Change every sign of the second polynomial, then combine: 4m² − m² + 6m² = 9m², −7m + 9m + 6m = 8m and 2 + 6 + 3 = 11."
+            },
+            {
+              "option": "9m² − 10m − 1",
+              "text": "The minus sign belongs to every term of the second polynomial. Change every sign of the second polynomial, then combine: 4m² − m² + 6m² = 9m², −7m + 9m + 6m = 8m and 2 + 6 + 3 = 11."
+            }
+          ],
+          "right": "9m² + 8m + 11. Change every sign of the second polynomial, then combine: 4m² − m² + 6m² = 9m², −7m + 9m + 6m = 8m and 2 + 6 + 3 = 11."
+        }
+      ]
+    }
+  ]
+}

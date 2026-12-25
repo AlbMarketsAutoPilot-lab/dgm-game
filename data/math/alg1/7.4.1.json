@@ -1,0 +1,149 @@
+{
+  "id": "alg1-7.4.1",
+  "number": "7.4.1",
+  "name": "GCF of monomials",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Largest number, lowest exponents",
+      "text": "The GCF is the greatest common factor: the largest monomial that divides all the given ones. Find the greatest number that divides all numbers in front. Then look at each letter: take its lowest exponent, because x² divides x⁵, but x⁵ does not divide x². A letter that is missing in one of the monomials does not belong to the GCF. To find the other factor, divide the monomial by the GCF: divide the numbers and subtract the exponents."
+    },
+    {
+      "heading": "Example",
+      "text": "100x⁹y² and 150x⁷y³: the number is 50, and the lowest exponents are 7 and 2. The GCF is **50x⁷y²**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Find the greatest common factor (GCF) of 16m⁹ and 28m³.",
+          "answer": "4m³",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "That is only the number. The letters have a common factor, too. The greatest number that divides 16 and 28 is 4. The lowest exponent of m is 3."
+            },
+            {
+              "option": "4m⁹",
+              "text": "Take the lowest exponent of each letter. The highest one does not divide every term. The greatest number that divides 16 and 28 is 4. The lowest exponent of m is 3."
+            },
+            {
+              "option": "2m³",
+              "text": "That is a common factor, but the numbers have 2 more in common. The greatest number that divides 16 and 28 is 4. The lowest exponent of m is 3."
+            }
+          ],
+          "right": "4m³. The greatest number that divides 16 and 28 is 4. The lowest exponent of m is 3."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which monomial is the GCF of 10pq⁴ and 25p⁷q³?",
+          "answer": "5pq³",
+          "wrong": [
+            {
+              "option": "5p⁷q⁴",
+              "text": "Take the lowest exponent of each letter. The highest one does not divide every term. The greatest number that divides 10 and 25 is 5. The lowest exponents are 1 for p and 3 for q."
+            },
+            {
+              "option": "5",
+              "text": "That is only the number. The letters have a common factor, too. The greatest number that divides 10 and 25 is 5. The lowest exponents are 1 for p and 3 for q."
+            },
+            {
+              "option": "50pq³",
+              "text": "That number is a common multiple. A common factor must divide every number. The greatest number that divides 10 and 25 is 5. The lowest exponents are 1 for p and 3 for q."
+            }
+          ],
+          "right": "5pq³. The greatest number that divides 10 and 25 is 5. The lowest exponents are 1 for p and 3 for q."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find the greatest common factor (GCF) of 63x²y, 27x³y and 18x²y⁴.",
+          "answer": "9x²y",
+          "wrong": [
+            {
+              "option": "3x²y",
+              "text": "That is a common factor, but the numbers have 3 more in common. The greatest number that divides 63, 27 and 18 is 9. The lowest exponents are 2 for x and 1 for y."
+            },
+            {
+              "option": "9xy",
+              "text": "That is a common factor, but every term has one more x. The greatest number that divides 63, 27 and 18 is 9. The lowest exponents are 2 for x and 1 for y."
+            },
+            {
+              "option": "9",
+              "text": "That is only the number. The letters have a common factor, too. The greatest number that divides 63, 27 and 18 is 9. The lowest exponents are 2 for x and 1 for y."
+            }
+          ],
+          "right": "9x²y. The greatest number that divides 63, 27 and 18 is 9. The lowest exponents are 2 for x and 1 for y."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which monomial has the GCF 4p⁶q⁴ with 20p⁷q⁴?",
+          "answer": "12p⁶q⁶",
+          "wrong": [
+            {
+              "option": "12p⁸q⁶",
+              "text": "Its GCF with 20p⁷q⁴ is 4p⁷q⁴. The greatest number that divides 20 and 12 is 4. The lowest exponents are 6 for p and 4 for q."
+            },
+            {
+              "option": "40p⁶q⁶",
+              "text": "Its GCF with 20p⁷q⁴ is 20p⁶q⁴. The greatest number that divides 20 and 12 is 4. The lowest exponents are 6 for p and 4 for q."
+            },
+            {
+              "option": "12p⁵q⁶",
+              "text": "Its GCF with 20p⁷q⁴ is 4p⁵q⁴. The greatest number that divides 20 and 12 is 4. The lowest exponents are 6 for p and 4 for q."
+            }
+          ],
+          "right": "12p⁶q⁶. The greatest number that divides 20 and 12 is 4. The lowest exponents are 6 for p and 4 for q."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The GCF of 28x^(k)y¹⁰ and 20x⁶y^(p) is 4x⁵y⁶. What is k + p?",
+          "answer": "11",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "That is only k. Add p, too. The GCF has the lowest exponents. 6 and 10 are too high, so k = 5 and p = 6."
+            },
+            {
+              "option": "10",
+              "text": "That is 1 too little. The GCF has the lowest exponents. 6 and 10 are too high, so k = 5 and p = 6."
+            },
+            {
+              "option": "9",
+              "text": "That is 2 too little. The GCF has the lowest exponents. 6 and 10 are too high, so k = 5 and p = 6."
+            }
+          ],
+          "right": "11. The GCF has the lowest exponents. 6 and 10 are too high, so k = 5 and p = 6."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Two rectangles have the areas 45x³ and 18x. Their common width is the GCF. How long is the first one?",
+          "answer": "5x²",
+          "wrong": [
+            {
+              "option": "36x²",
+              "text": "The numbers are divided, not subtracted. The GCF is 9x. Divide 45x³ by it."
+            },
+            {
+              "option": "2",
+              "text": "That is the length of the second one. The GCF is 9x. Divide 45x³ by it."
+            },
+            {
+              "option": "9x",
+              "text": "That is the width. Divide the first area by it. The GCF is 9x. Divide 45x³ by it."
+            }
+          ],
+          "right": "5x². The GCF is 9x. Divide 45x³ by it."
+        }
+      ]
+    }
+  ]
+}

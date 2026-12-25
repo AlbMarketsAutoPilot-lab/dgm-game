@@ -1,0 +1,320 @@
+{
+  "id": "alg1-7.1.3",
+  "number": "7.1.3",
+  "name": "Add and subtract polynomials using algebra tiles",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Tiles for x², x and 1",
+      "text": "The large square is x², the long tile is x, and the small square is 1. Red tiles are negative. A tile and a red tile of the same size make a zero pair: together they are 0, so you can remove them. To add, put all tiles together and remove the zero pairs. To subtract, turn every tile of the second polynomial over, so that its sign changes, and then add. What is left shows the result."
+    },
+    {
+      "heading": "Example",
+      "text": "10 long tiles and 30 red long tiles: 10 zero pairs go away, and 20 red ones are left. They show **−20x**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which polynomial do these algebra tiles show?",
+          "answer": "−x² + 2x + 1",
+          "wrong": [
+            {
+              "option": "−x² + 4x + 1",
+              "text": "A blue or green tile and a red one of the same size make 0. Remove these pairs first. After removing the pairs, these are left: −x², 2x and 1."
+            },
+            {
+              "option": "−x² − 2x + 1",
+              "text": "Count the long tiles again. Red ones are negative. After removing the pairs, these are left: −x², 2x and 1."
+            },
+            {
+              "option": "−x² + 2x − 1",
+              "text": "Count the small squares again. Red ones are negative. After removing the pairs, these are left: −x², 2x and 1."
+            }
+          ],
+          "right": "−x² + 2x + 1. After removing the pairs, these are left: −x², 2x and 1.",
+          "pic": {
+            "kind": "atiles",
+            "sets": [
+              [
+                0,
+                1,
+                3,
+                1,
+                1,
+                0
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Put both rows together. Which polynomial is the sum?",
+          "answer": "x² − 5x + 8",
+          "wrong": [
+            {
+              "option": "x² + 5x + 8",
+              "text": "Red tiles are negative. They cancel the same number of others. The rows show −x² − x + 5 and 2x² − 4x + 3. −x² + 2x² = x², −x − 4x = −5x and 5 + 3 = 8."
+            },
+            {
+              "option": "−3x² + 3x + 2",
+              "text": "That is the difference. Here the rows are put together. The rows show −x² − x + 5 and 2x² − 4x + 3. −x² + 2x² = x², −x − 4x = −5x and 5 + 3 = 8."
+            },
+            {
+              "option": "−x² − 5x + 8",
+              "text": "Check the sign of the term with x². The rows show −x² − x + 5 and 2x² − 4x + 3. −x² + 2x² = x², −x − 4x = −5x and 5 + 3 = 8."
+            }
+          ],
+          "right": "x² − 5x + 8. The rows show −x² − x + 5 and 2x² − 4x + 3. −x² + 2x² = x², −x − 4x = −5x and 5 + 3 = 8.",
+          "pic": {
+            "kind": "atiles",
+            "sets": [
+              [
+                0,
+                1,
+                0,
+                1,
+                5,
+                0
+              ],
+              [
+                2,
+                0,
+                0,
+                4,
+                3,
+                0
+              ]
+            ],
+            "names": [
+              "First",
+              "Second"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Put the rows together. How many zero pairs can you remove?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "That is the number of single tiles. Two tiles make one zero pair. Pairs of the same size: 2 of large squares and 2 of small squares."
+            },
+            {
+              "option": "9",
+              "text": "That is the number of red tiles. Not every red tile has a partner. Pairs of the same size: 2 of large squares and 2 of small squares."
+            },
+            {
+              "option": "5",
+              "text": "That is 1 too much. Pairs of the same size: 2 of large squares and 2 of small squares."
+            }
+          ],
+          "right": "4. Pairs of the same size: 2 of large squares and 2 of small squares.",
+          "pic": {
+            "kind": "atiles",
+            "sets": [
+              [
+                0,
+                2,
+                0,
+                1,
+                4,
+                0
+              ],
+              [
+                2,
+                0,
+                0,
+                4,
+                0,
+                2
+              ]
+            ],
+            "names": [
+              "First",
+              "Second"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Subtract the second row from the first. What is left?",
+          "answer": "3x² + x − 2",
+          "wrong": [
+            {
+              "option": "3x² + 3x − 4",
+              "text": "The minus sign belongs to every term in the second parentheses, not only to the first one. The rows show x² + 2x − 3 and −2x² + x − 1. Turn every tile of the second row over, then add: x² + 2x² = 3x², 2x − x = x and −3 + 1 = −2."
+            },
+            {
+              "option": "−3x² − x + 2",
+              "text": "The order is switched: the second polynomial is subtracted from the first one. The rows show x² + 2x − 3 and −2x² + x − 1. Turn every tile of the second row over, then add: x² + 2x² = 3x², 2x − x = x and −3 + 1 = −2."
+            },
+            {
+              "option": "−x² + 3x − 4",
+              "text": "That is the sum. Here the second polynomial is subtracted. The rows show x² + 2x − 3 and −2x² + x − 1. Turn every tile of the second row over, then add: x² + 2x² = 3x², 2x − x = x and −3 + 1 = −2."
+            }
+          ],
+          "right": "3x² + x − 2. The rows show x² + 2x − 3 and −2x² + x − 1. Turn every tile of the second row over, then add: x² + 2x² = 3x², 2x − x = x and −3 + 1 = −2.",
+          "pic": {
+            "kind": "atiles",
+            "sets": [
+              [
+                1,
+                0,
+                2,
+                0,
+                0,
+                3
+              ],
+              [
+                0,
+                2,
+                1,
+                0,
+                0,
+                1
+              ]
+            ],
+            "names": [
+              "First",
+              "Second"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which polynomial do you add to the first to get the sum?",
+          "answer": "−2x² + 3x + 6",
+          "wrong": [
+            {
+              "option": "2x² − 3x − 6",
+              "text": "The signs are the other way around: start with the sum. The sum is −3x² + x + 5, and the first polynomial is −x² − 2x − 1. −3x² + x² = −2x², x + 2x = 3x and 5 + 1 = 6."
+            },
+            {
+              "option": "−2x² − x + 4",
+              "text": "Subtract every kind of tile, not only the large squares. The sum is −3x² + x + 5, and the first polynomial is −x² − 2x − 1. −3x² + x² = −2x², x + 2x = 3x and 5 + 1 = 6."
+            },
+            {
+              "option": "−4x² − x + 4",
+              "text": "Subtract the first polynomial from the sum. Do not add them. The sum is −3x² + x + 5, and the first polynomial is −x² − 2x − 1. −3x² + x² = −2x², x + 2x = 3x and 5 + 1 = 6."
+            }
+          ],
+          "right": "−2x² + 3x + 6. The sum is −3x² + x + 5, and the first polynomial is −x² − 2x − 1. −3x² + x² = −2x², x + 2x = 3x and 5 + 1 = 6.",
+          "pic": {
+            "kind": "atiles",
+            "sets": [
+              [
+                0,
+                1,
+                0,
+                2,
+                0,
+                1
+              ],
+              [
+                0,
+                3,
+                1,
+                0,
+                5,
+                0
+              ]
+            ],
+            "names": [
+              "First",
+              "Sum"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which tiles show (x² − 4x − 2) − (−x² − x − 6)?",
+          "answer": "Tiles for 2x² − 3x + 4",
+          "wrong": [
+            {
+              "option": "Tiles for −2x² − 3x + 4",
+              "text": "Look at the large squares again. Their sign is wrong. The result is 2x² − 3x + 4."
+            },
+            {
+              "option": "Tiles for 2x² + 3x + 4",
+              "text": "Look at the long tiles again. Their sign is wrong. The result is 2x² − 3x + 4."
+            },
+            {
+              "option": "Tiles for 2x² − 3x − 4",
+              "text": "Look at the small squares again. Their sign is wrong. The result is 2x² − 3x + 4."
+            }
+          ],
+          "right": "Tiles for 2x² − 3x + 4. The result is 2x² − 3x + 4.",
+          "optionPics": {
+            "Tiles for 2x² − 3x + 4": {
+              "kind": "atiles",
+              "sets": [
+                [
+                  2,
+                  0,
+                  0,
+                  3,
+                  4,
+                  0
+                ]
+              ],
+              "sm": true
+            },
+            "Tiles for −2x² − 3x + 4": {
+              "kind": "atiles",
+              "sets": [
+                [
+                  0,
+                  2,
+                  0,
+                  3,
+                  4,
+                  0
+                ]
+              ],
+              "sm": true
+            },
+            "Tiles for 2x² + 3x + 4": {
+              "kind": "atiles",
+              "sets": [
+                [
+                  2,
+                  0,
+                  3,
+                  0,
+                  4,
+                  0
+                ]
+              ],
+              "sm": true
+            },
+            "Tiles for 2x² − 3x − 4": {
+              "kind": "atiles",
+              "sets": [
+                [
+                  2,
+                  0,
+                  0,
+                  3,
+                  0,
+                  4
+                ]
+              ],
+              "sm": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

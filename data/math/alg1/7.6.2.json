@@ -1,0 +1,149 @@
+{
+  "id": "alg1-7.6.2",
+  "number": "7.6.2",
+  "name": "Factor by grouping",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two groups, one common factor",
+      "text": "With four terms, make two groups of two. Take the GCF out of each group. If both groups now have the same binomial in parentheses, it is a common factor: take it out, too. What stood in front of the parentheses makes the second factor. If the third term is negative, take out a negative number, and mind the signs. If the binomials are not equal, change the order of the terms. Take out a factor that all four terms have first."
+    },
+    {
+      "heading": "Example",
+      "text": "x³ + 20x² + 30x + 600: the groups are x²(x + 20) and 30(x + 20). So it is **(x² + 30)(x + 20)**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Factor 3y(y − 9) + 8(y − 9). Which product is it?",
+          "answer": "(3y + 8)(y − 9)",
+          "wrong": [
+            {
+              "option": "(3y − 8)(y − 9)",
+              "text": "The second group has the factor 8. Both parts have the factor y − 9. In front of it stand 3y and 8."
+            },
+            {
+              "option": "(3y + 8)(y − 9)²",
+              "text": "The common factor is taken out once. It does not stay twice. Both parts have the factor y − 9. In front of it stand 3y and 8."
+            },
+            {
+              "option": "24y(y − 9)",
+              "text": "The two factors in front are added, not multiplied. Both parts have the factor y − 9. In front of it stand 3y and 8."
+            }
+          ],
+          "right": "(3y + 8)(y − 9). Both parts have the factor y − 9. In front of it stand 3y and 8."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which product do you get for y³ + 3y² + 7y + 21 by grouping?",
+          "answer": "(y² + 7)(y + 3)",
+          "wrong": [
+            {
+              "option": "(y² − 7)(y − 3)",
+              "text": "Both signs are wrong. Multiply back to check. The groups are y²(y + 3) and 7(y + 3). Take the common factor y + 3 out."
+            },
+            {
+              "option": "(y² + 7)(y − 3)",
+              "text": "Check the sign of 3: it stands in both groups. The groups are y²(y + 3) and 7(y + 3). Take the common factor y + 3 out."
+            },
+            {
+              "option": "(y² − 7)(y + 3)",
+              "text": "Check the sign of 7: it comes from the last two terms. The groups are y²(y + 3) and 7(y + 3). Take the common factor y + 3 out."
+            }
+          ],
+          "right": "(y² + 7)(y + 3). The groups are y²(y + 3) and 7(y + 3). Take the common factor y + 3 out."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which product do you get for 4y³ + 3y² − 24y − 18 by grouping?",
+          "answer": "(y² − 6)(4y + 3)",
+          "wrong": [
+            {
+              "option": "(y² − 6)(4y − 3)",
+              "text": "Check the sign of 3: it stands in both groups. The groups are y²(4y + 3) and −6(4y + 3). Take the common factor 4y + 3 out."
+            },
+            {
+              "option": "(y² + 6)(4y − 3)",
+              "text": "Both signs are wrong. Multiply back to check. The groups are y²(4y + 3) and −6(4y + 3). Take the common factor 4y + 3 out."
+            },
+            {
+              "option": "(y² + 6)(4y + 3)",
+              "text": "Check the sign of −6: it comes from the last two terms. The groups are y²(4y + 3) and −6(4y + 3). Take the common factor 4y + 3 out."
+            }
+          ],
+          "right": "(y² − 6)(4y + 3). The groups are y²(4y + 3) and −6(4y + 3). Take the common factor 4y + 3 out."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "You group 4x³ + 18x² − 14x − 63 as 2x²(2x + 9) − 7( ? ). Which binomial is missing?",
+          "answer": "2x + 9",
+          "wrong": [
+            {
+              "option": "2x − 63",
+              "text": "Divide the last term by −7, too. The last two terms are −14x − 63. Divided by −7, they give the same binomial as in the first group."
+            },
+            {
+              "option": "−14x + 9",
+              "text": "Divide the term with x by −7, too. The last two terms are −14x − 63. Divided by −7, they give the same binomial as in the first group."
+            },
+            {
+              "option": "−14x − 63",
+              "text": "Divide both terms by −7. The last two terms are −14x − 63. Divided by −7, they give the same binomial as in the first group."
+            }
+          ],
+          "right": "2x + 9. The last two terms are −14x − 63. Divided by −7, they give the same binomial as in the first group."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which product do you get for 3ab + 8a + 27b + 72 by grouping?",
+          "answer": "(a + 9)(3b + 8)",
+          "wrong": [
+            {
+              "option": "(a − 9)(3b − 8)",
+              "text": "Both signs are wrong. Multiply back to check. The terms with b give 3b(a + 9), and the others 8(a + 9)."
+            },
+            {
+              "option": "(a + 8)(3b + 9)",
+              "text": "The two numbers are switched. Multiply back to check. The terms with b give 3b(a + 9), and the others 8(a + 9)."
+            },
+            {
+              "option": "(a + 9)(3b − 8)",
+              "text": "Check the sign of the term with a. The terms with b give 3b(a + 9), and the others 8(a + 9)."
+            }
+          ],
+          "right": "(a + 9)(3b + 8). The terms with b give 3b(a + 9), and the others 8(a + 9)."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "x³ + 4x² + kx + 20 has the factor x + 4. What is k?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "−5",
+              "text": "Here k times 4 must give 20. Check the sign. The first group is x²(x + 4). So the last two terms are k(x + 4), and k is 20 ÷ 4."
+            },
+            {
+              "option": "4",
+              "text": "That number stands in the common factor. The first group is x²(x + 4). So the last two terms are k(x + 4), and k is 20 ÷ 4."
+            },
+            {
+              "option": "3",
+              "text": "That is 2 too little. The first group is x²(x + 4). So the last two terms are k(x + 4), and k is 20 ÷ 4."
+            }
+          ],
+          "right": "5. The first group is x²(x + 4). So the last two terms are k(x + 4), and k is 20 ÷ 4."
+        }
+      ]
+    }
+  ]
+}

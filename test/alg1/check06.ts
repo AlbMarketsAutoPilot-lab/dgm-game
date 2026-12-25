@@ -202,3 +202,5 @@ export function checkT6(q0: Question, id: string): boolean | null {
   }
   return null;
 }
+// for the check of Topic 7: the reader of expressions, two expressions compared, the calculations of a correction
+export { clean, LET, same, val, worked };

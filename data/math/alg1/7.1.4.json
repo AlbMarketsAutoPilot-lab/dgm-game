@@ -1,0 +1,685 @@
+{
+  "id": "alg1-7.1.4",
+  "number": "7.1.4",
+  "name": "Add polynomials to find perimeter",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Once around",
+      "text": "The perimeter is the sum of all sides. Add the polynomials of the sides and combine like terms. A rectangle has two lengths and two widths, so add one of each and double every term. If a side is missing, subtract the sides you know from the perimeter. In a shape with a missing corner, the short sides add up to the long side across from them. So the way around is the same as for the full rectangle. If the perimeter is a number, solve the equation for x."
+    },
+    {
+      "heading": "Example",
+      "text": "A rectangle with the sides 50x + 30 and 20x + 40: one of each makes 70x + 70, so the perimeter is **140x + 140**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which polynomial is the perimeter of this rectangle?",
+          "answer": "20x + 16",
+          "wrong": [
+            {
+              "option": "14x + 10",
+              "text": "The two widths and the two lengths all count. One length is missing. One length and one width together are 10x + 8. The perimeter is twice as much."
+            },
+            {
+              "option": "16x + 14",
+              "text": "The two widths and the two lengths all count. One width is missing. One length and one width together are 10x + 8. The perimeter is twice as much."
+            },
+            {
+              "option": "10x + 8",
+              "text": "That is only one length and one width. A rectangle has two of each. One length and one width together are 10x + 8. The perimeter is twice as much."
+            }
+          ],
+          "right": "20x + 16. One length and one width together are 10x + 8. The perimeter is twice as much.",
+          "pic": {
+            "kind": "afig",
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    5,
+                    0
+                  ],
+                  [
+                    5,
+                    2.6
+                  ],
+                  [
+                    0,
+                    2.6
+                  ]
+                ],
+                0
+              ]
+            ],
+            "dims": [
+              {
+                "a": [
+                  0,
+                  2.6
+                ],
+                "b": [
+                  5,
+                  2.6
+                ],
+                "t": "6x + 6",
+                "at": "n"
+              },
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  0,
+                  2.6
+                ],
+                "t": "4x + 2",
+                "at": "w"
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which polynomial is the perimeter of this triangle?",
+          "answer": "10x + 4",
+          "wrong": [
+            {
+              "option": "9x − 5",
+              "text": "One side is missing. A triangle has three. x + 5x + 4x = 10x and 9 − 3 − 2 = 4."
+            },
+            {
+              "option": "20x + 8",
+              "text": "Each side counts only once. x + 5x + 4x = 10x and 9 − 3 − 2 = 4."
+            },
+            {
+              "option": "10x² + 4",
+              "text": "Adding terms with x gives terms with x, not with x². x + 5x + 4x = 10x and 9 − 3 − 2 = 4."
+            }
+          ],
+          "right": "10x + 4. x + 5x + 4x = 10x and 9 − 3 − 2 = 4.",
+          "pic": {
+            "kind": "afig",
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    5,
+                    0
+                  ],
+                  [
+                    1.9,
+                    2.5
+                  ]
+                ],
+                0
+              ]
+            ],
+            "dims": [
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  5,
+                  0
+                ],
+                "t": "x + 9",
+                "at": "s"
+              },
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  1.9,
+                  2.5
+                ],
+                "t": "5x − 3",
+                "at": "w"
+              },
+              {
+                "a": [
+                  5,
+                  0
+                ],
+                "b": [
+                  1.9,
+                  2.5
+                ],
+                "t": "4x − 2",
+                "at": "e"
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The perimeter of a rectangle is 12x + 16. One side is 4x + 3. How long is the side next to it?",
+          "answer": "2x + 5",
+          "wrong": [
+            {
+              "option": "6x + 8",
+              "text": "That is half of the perimeter. Take away the side you know. Half of the perimeter is 6x + 8. Take away 4x + 3."
+            },
+            {
+              "option": "4x + 10",
+              "text": "That is two sides together. Take half of it. Half of the perimeter is 6x + 8. Take away 4x + 3."
+            },
+            {
+              "option": "8x + 13",
+              "text": "Take away two sides of this length, and then take half of the rest. Half of the perimeter is 6x + 8. Take away 4x + 3."
+            }
+          ],
+          "right": "2x + 5. Half of the perimeter is 6x + 8. Take away 4x + 3."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A garden is (5x + 11) meters long and (4x + 10) meters wide. A gate of 3 meters needs no fence. How many meters of fence go around it?",
+          "answer": "18x + 39",
+          "wrong": [
+            {
+              "option": "18x + 45",
+              "text": "A gate is taken away, not added. The whole way around is 18x + 42. A gate takes away 3."
+            },
+            {
+              "option": "18x + 36",
+              "text": "Take away the 3 only once. The whole way around is 18x + 42. A gate takes away 3."
+            },
+            {
+              "option": "18x + 42",
+              "text": "A gate needs no fence. Take away 3. The whole way around is 18x + 42. A gate takes away 3."
+            }
+          ],
+          "right": "18x + 39. The whole way around is 18x + 42. A gate takes away 3."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which polynomial is the perimeter? All corners are square.",
+          "answer": "2x² + 12x + 26",
+          "wrong": [
+            {
+              "option": "2x² + 16x + 44",
+              "text": "The two sides of the corner are parts of the whole width and height. The sides on top add up to the whole width, and the sides on the right to the whole height. So it is twice x² + 6x + 13."
+            },
+            {
+              "option": "2x² + 10x + 17",
+              "text": "The missing corner does not make the way around shorter. The sides on top add up to the whole width, and the sides on the right to the whole height. So it is twice x² + 6x + 13."
+            },
+            {
+              "option": "x² + 6x + 13",
+              "text": "That is only half of the way around. The sides on top add up to the whole width, and the sides on the right to the whole height. So it is twice x² + 6x + 13."
+            }
+          ],
+          "right": "2x² + 12x + 26. The sides on top add up to the whole width, and the sides on the right to the whole height. So it is twice x² + 6x + 13.",
+          "pic": {
+            "kind": "afig",
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    6,
+                    0
+                  ],
+                  [
+                    6,
+                    1.7
+                  ],
+                  [
+                    3.4,
+                    1.7
+                  ],
+                  [
+                    3.4,
+                    3.9
+                  ],
+                  [
+                    0,
+                    3.9
+                  ]
+                ],
+                0
+              ]
+            ],
+            "dims": [
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  6,
+                  0
+                ],
+                "t": "x² + x + 7",
+                "at": "s"
+              },
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  0,
+                  3.9
+                ],
+                "t": "5x + 6",
+                "at": "w"
+              },
+              {
+                "a": [
+                  3.4,
+                  1.7
+                ],
+                "b": [
+                  6,
+                  1.7
+                ],
+                "t": "x + 5",
+                "at": "n"
+              },
+              {
+                "a": [
+                  3.4,
+                  1.7
+                ],
+                "b": [
+                  3.4,
+                  3.9
+                ],
+                "t": "x + 4",
+                "at": "e"
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The sides of a store room are 5x + 3 and x + 6, in meters. The way around it is 114 meters. How many meters is the longer side?",
+          "answer": "43",
+          "wrong": [
+            {
+              "option": "40",
+              "text": "The length also has a number without x. The perimeter is 12x + 18, and 12x + 18 = 114 gives x = 8."
+            },
+            {
+              "option": "8",
+              "text": "That is x. Put it into the length. The perimeter is 12x + 18, and 12x + 18 = 114 gives x = 8."
+            },
+            {
+              "option": "14",
+              "text": "That is the width, the shorter side. The perimeter is 12x + 18, and 12x + 18 = 114 gives x = 8."
+            }
+          ],
+          "right": "43. The perimeter is 12x + 18, and 12x + 18 = 114 gives x = 8."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Once around",
+        "text": "The perimeter is the sum of all sides. Add the polynomials of the sides and combine like terms. A rectangle has two lengths and two widths, so add one of each and double every term. If a side is missing, subtract the sides you know from the perimeter. In a shape with a missing corner, the short sides add up to the long side across from them. So the way around is the same as for the full rectangle. If the perimeter is a number, solve the equation for x."
+      },
+      {
+        "heading": "Example",
+        "text": "A rectangle with the sides 50x + 30 and 20x + 40: one of each makes 70x + 70, so the perimeter is **140x + 140**."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "What is the perimeter of this rectangle?",
+            "answer": "16x + 2",
+            "wrong": [
+              {
+                "option": "12x + 5",
+                "text": "The two widths and the two lengths all count. One width is missing. One length and one width together are 8x + 1. The perimeter is twice as much."
+              },
+              {
+                "option": "16x² + 4x − 12",
+                "text": "That is the area. For the perimeter, add the four sides. One length and one width together are 8x + 1. The perimeter is twice as much."
+              },
+              {
+                "option": "12x − 2",
+                "text": "The two widths and the two lengths all count. One length is missing. One length and one width together are 8x + 1. The perimeter is twice as much."
+              }
+            ],
+            "right": "16x + 2. One length and one width together are 8x + 1. The perimeter is twice as much.",
+            "pic": {
+              "kind": "afig",
+              "polys": [
+                [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      5,
+                      0
+                    ],
+                    [
+                      5,
+                      2.6
+                    ],
+                    [
+                      0,
+                      2.6
+                    ]
+                  ],
+                  0
+                ]
+              ],
+              "dims": [
+                {
+                  "a": [
+                    0,
+                    2.6
+                  ],
+                  "b": [
+                    5,
+                    2.6
+                  ],
+                  "t": "4x + 4",
+                  "at": "n"
+                },
+                {
+                  "a": [
+                    0,
+                    0
+                  ],
+                  "b": [
+                    0,
+                    2.6
+                  ],
+                  "t": "4x − 3",
+                  "at": "w"
+                }
+              ]
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Which polynomial is the perimeter of this triangle?",
+            "answer": "6x + 8",
+            "wrong": [
+              {
+                "option": "12x + 16",
+                "text": "Each side counts only once. x + 2x + 3x = 6x and 1 − 2 + 9 = 8."
+              },
+              {
+                "option": "6x² + 8",
+                "text": "Adding terms with x gives terms with x, not with x². x + 2x + 3x = 6x and 1 − 2 + 9 = 8."
+              },
+              {
+                "option": "3x − 1",
+                "text": "One side is missing. A triangle has three. x + 2x + 3x = 6x and 1 − 2 + 9 = 8."
+              }
+            ],
+            "right": "6x + 8. x + 2x + 3x = 6x and 1 − 2 + 9 = 8.",
+            "pic": {
+              "kind": "afig",
+              "polys": [
+                [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      5,
+                      0
+                    ],
+                    [
+                      1.9,
+                      2.5
+                    ]
+                  ],
+                  0
+                ]
+              ],
+              "dims": [
+                {
+                  "a": [
+                    0,
+                    0
+                  ],
+                  "b": [
+                    5,
+                    0
+                  ],
+                  "t": "x + 1",
+                  "at": "s"
+                },
+                {
+                  "a": [
+                    0,
+                    0
+                  ],
+                  "b": [
+                    1.9,
+                    2.5
+                  ],
+                  "t": "2x − 2",
+                  "at": "w"
+                },
+                {
+                  "a": [
+                    5,
+                    0
+                  ],
+                  "b": [
+                    1.9,
+                    2.5
+                  ],
+                  "t": "3x + 9",
+                  "at": "e"
+                }
+              ]
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "The perimeter of a rectangle is 20x. One side is 5x − 2. How long is the side next to it?",
+            "answer": "5x + 2",
+            "wrong": [
+              {
+                "option": "15x + 2",
+                "text": "Take away two sides of this length, and then take half of the rest. Half of the perimeter is 10x. Take away 5x − 2."
+              },
+              {
+                "option": "10x + 4",
+                "text": "That is two sides together. Take half of it. Half of the perimeter is 10x. Take away 5x − 2."
+              },
+              {
+                "option": "10x",
+                "text": "That is half of the perimeter. Take away the side you know. Half of the perimeter is 10x. Take away 5x − 2."
+              }
+            ],
+            "right": "5x + 2. Half of the perimeter is 10x. Take away 5x − 2."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A garden is (3x + 14) feet long and (5x + 17) feet wide. A gate of 4 feet needs no fence. How many feet of fence go around it?",
+            "answer": "16x + 58",
+            "wrong": [
+              {
+                "option": "16x + 54",
+                "text": "Take away the 4 only once. The whole way around is 16x + 62. A gate takes away 4."
+              },
+              {
+                "option": "16x + 66",
+                "text": "A gate is taken away, not added. The whole way around is 16x + 62. A gate takes away 4."
+              },
+              {
+                "option": "16x + 62",
+                "text": "A gate needs no fence. Take away 4. The whole way around is 16x + 62. A gate takes away 4."
+              }
+            ],
+            "right": "16x + 58. The whole way around is 16x + 62. A gate takes away 4."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "All corners are right angles. What is the perimeter?",
+            "answer": "8x² + 14x + 16",
+            "wrong": [
+              {
+                "option": "4x² + 7x + 8",
+                "text": "That is only half of the way around. The sides on top add up to the whole width, and the sides on the right to the whole height. So it is twice 4x² + 7x + 8."
+              },
+              {
+                "option": "4x² + 9x + 15",
+                "text": "Two sides have no label. They count, too. The sides on top add up to the whole width, and the sides on the right to the whole height. So it is twice 4x² + 7x + 8."
+              },
+              {
+                "option": "8x² + 18x + 30",
+                "text": "The two sides of the corner are parts of the whole width and height. The sides on top add up to the whole width, and the sides on the right to the whole height. So it is twice 4x² + 7x + 8."
+              }
+            ],
+            "right": "8x² + 14x + 16. The sides on top add up to the whole width, and the sides on the right to the whole height. So it is twice 4x² + 7x + 8.",
+            "pic": {
+              "kind": "afig",
+              "polys": [
+                [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      6,
+                      0
+                    ],
+                    [
+                      6,
+                      1.7
+                    ],
+                    [
+                      3.4,
+                      1.7
+                    ],
+                    [
+                      3.4,
+                      3.9
+                    ],
+                    [
+                      0,
+                      3.9
+                    ]
+                  ],
+                  0
+                ]
+              ],
+              "dims": [
+                {
+                  "a": [
+                    0,
+                    0
+                  ],
+                  "b": [
+                    6,
+                    0
+                  ],
+                  "t": "4x² + 3x + 4",
+                  "at": "s"
+                },
+                {
+                  "a": [
+                    0,
+                    0
+                  ],
+                  "b": [
+                    0,
+                    3.9
+                  ],
+                  "t": "4x + 4",
+                  "at": "w"
+                },
+                {
+                  "a": [
+                    3.4,
+                    1.7
+                  ],
+                  "b": [
+                    6,
+                    1.7
+                  ],
+                  "t": "x + 2",
+                  "at": "n"
+                },
+                {
+                  "a": [
+                    3.4,
+                    1.7
+                  ],
+                  "b": [
+                    3.4,
+                    3.9
+                  ],
+                  "t": "x + 5",
+                  "at": "e"
+                }
+              ]
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A swimming pool is (4x + 3) feet long and (x + 2) feet wide. Its perimeter is 90 feet. What is x?",
+            "answer": "8",
+            "wrong": [
+              {
+                "option": "7",
+                "text": "That is 1 too little. The perimeter is 10x + 10, and 10x + 10 = 90 gives x = 8."
+              },
+              {
+                "option": "6",
+                "text": "That is 2 too little. The perimeter is 10x + 10, and 10x + 10 = 90 gives x = 8."
+              },
+              {
+                "option": "17",
+                "text": "Two lengths and two widths make the perimeter, not one of each. The perimeter is 10x + 10, and 10x + 10 = 90 gives x = 8."
+              }
+            ],
+            "right": "8. The perimeter is 10x + 10, and 10x + 10 = 90 gives x = 8."
+          }
+        ]
+      }
+    ]
+  }
+}

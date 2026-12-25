@@ -2051,6 +2051,17 @@
   `test/alg1/check06.ts` reads powers, roots, rules, sequences and percents, tries every option in the question, and compares each curve with its
   rule. **New:** the picture kind `win` (`src/render/art-func.ts`), and in texts a raised exponent of any length, `x^(2/3)`, and roots `⁴√` to
   `⁹√` (`src/ui/quiz.ts`). Seen at 390x844, 360x640 and 844x390; the screenshots found a wrong answer with a slope that is no whole number.
+- **Algebra 1 Topic 7 "Polynomials and Factoring" (M9, 25 Dec 2026), 18 chapters, 7.1.1 to 7.7.2** (owner's list, every Lesson has
+  chapters), in `src/math/alg1/t07.ts`, 108 makers. **Standards:** A-APR.A.1, A-SSE.A.1a, A.2, B.3a, A-CED.A.1. **Past Grade 8:** degree,
+  leading coefficient and standard form; sums, differences and products of polynomials, also with two letters, a missing term and three
+  factors; perimeter and area with polynomials, with parts cut out; squares and conjugates; greatest common factors and grouping;
+  x² + bx + c and ax² + bx + c, which b or c lets a trinomial factor, perfect squares, differences of squares, factoring completely.
+  **Metric and US:** 7.1.4, 7.3.2. **Tests:** `test/alg1/check07.ts` reads polynomials and products term by term, multiplies every option
+  out, and asks of "factored completely" that no factor goes further; tried out with 3,888 wrong
+  answers in the place of the right ones, it found them all. **New:** the picture kinds `atiles` (algebra tiles) and `agrid`
+  (area model) in `src/render/art-poly.ts`; products such as (x + 3)(x − 2) as answers stand in one column (`src/ui/quiz.ts`), because they
+  broke in the middle on a phone. Seen at 390x844, 360x640 and 844x390; the screenshots also found tiles that were too small as
+  answers and an L-shape with crowded lengths.
 - **Next:** Algebra 1, Topic by Topic from the owner's lists: session card `docs/prompts/MathMode_M9_ALG1.md` (24 Dec 2026).
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

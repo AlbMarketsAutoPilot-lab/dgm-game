@@ -135,6 +135,11 @@ helper once, in Algebra 1's shared file, and look at it on a phone in the game's
   The kind `win` (`art-func.ts`) is a window with its own y scale (`sy`), one or two curves with letters and dots; `sm` for answers, `low` above
   four wide answers. `check06.ts` has the readers. A slope or quotient in a wrong answer must be a whole number (`isI`), or it
   shows as a fraction with 13 digits.
+- **Polynomials (Topic 7):** exports of `t07.ts`: `Po` is a list of terms `[number, exponent of x, exponent of y]` (`po`, `one`, `bi`); `nm`
+  standard form, `add`, `sub`, `sc`, `mu` calculate, `pt` writes it, `pr` a product, `fQ` a factored quadratic, `sq2` a square, `conj` a conjugate
+  pair, `can` whether it can be factored; `pq` makes the question. Kinds in `art-poly.ts`: `atiles` algebra tiles, loose (`sets`) or as a
+  rectangle (`top`, `left`, `bare`, `open`), `sm` for answers; `agrid` an area model with "?". `check07.ts` has the readers. "Factored
+  completely" and "can be factored" need every wrong option tested: a leftover x² − 1 or a second b makes a second right answer.
 - A picture that is an answer is small on a phone: give the kind a narrow, high form (`sm` in `art-stat.ts`) before the screenshots.
 
 ## Setting up Algebra 1 (once, with Topic 1)
