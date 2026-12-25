@@ -1,0 +1,149 @@
+{
+  "id": "alg1-11.1.4",
+  "number": "11.1.4",
+  "name": "Identify an outlier and describe the effect of removing it",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The value far away",
+      "text": "An outlier is a value far away from the others. A common rule: work out 1.5 times the interquartile range. Values that lie farther than this below the first quartile or above the third quartile are outliers. What happens if you take an outlier away? The sum and the number of values both get smaller, so work out the mean again. It moves away from the outlier. The range often shrinks a lot. The median moves only a little or not at all, because the middle of the list hardly changes."
+    },
+    {
+      "heading": "Example",
+      "text": "Five values have a mean of 300, so their sum is 1,500. Without the outlier 700, the sum is 800, and the mean of the four others is **200**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Screen times, in minutes: 27, 25, 32, 72, 26, 25, 30, 24, 30. By how much does the range shrink without the outlier?",
+          "answer": "40",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "That is the new range, not the change. With the 72, the range is 72 − 24 = 48. Without it, 32 − 24 = 8. 48 − 8 = 40."
+            },
+            {
+              "option": "39",
+              "text": "That is 1 too little. With the 72, the range is 72 − 24 = 48. Without it, 32 − 24 = 8. 48 − 8 = 40."
+            },
+            {
+              "option": "72",
+              "text": "That is the outlier itself. With the 72, the range is 72 − 24 = 48. Without it, 32 − 24 = 8. 48 − 8 = 40."
+            }
+          ],
+          "right": "40. With the 72, the range is 72 − 24 = 48. Without it, 32 − 24 = 8. 48 − 8 = 40."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The first quartile is 90, and the third quartile is 98. Outliers lie more than 1.5 times the interquartile range away from the box. Values under which number are outliers?",
+          "answer": "78",
+          "wrong": [
+            {
+              "option": "74",
+              "text": "That is 2 interquartile ranges away. Use 1.5 × 8 = 12. The interquartile range is 98 − 90 = 8, and 1.5 × 8 = 12. 90 − 12 = 78."
+            },
+            {
+              "option": "12",
+              "text": "That is only the distance from the box. The interquartile range is 98 − 90 = 8, and 1.5 × 8 = 12. 90 − 12 = 78."
+            },
+            {
+              "option": "68",
+              "text": "That is 10 too little. The interquartile range is 98 − 90 = 8, and 1.5 × 8 = 12. 90 − 12 = 78."
+            }
+          ],
+          "right": "78. The interquartile range is 98 − 90 = 8, and 1.5 × 8 = 12. 90 − 12 = 78."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Commute times, in minutes: 6 values have a mean of 56. One of them, the outlier 81, is taken away. Which mean do the other values have?",
+          "answer": "51",
+          "wrong": [
+            {
+              "option": "25",
+              "text": "That is the distance of the outlier from the mean. The sum is 6 × 56 = 336. Without the outlier: 336 − 81 = 255, and 255 ÷ 5 = 51."
+            },
+            {
+              "option": "50",
+              "text": "That is 1 too little. The sum is 6 × 56 = 336. Without the outlier: 336 − 81 = 255, and 255 ÷ 5 = 51."
+            },
+            {
+              "option": "56",
+              "text": "The mean changes, because 81 is far from it. The sum is 6 × 56 = 336. Without the outlier: 336 − 81 = 255, and 255 ÷ 5 = 51."
+            }
+          ],
+          "right": "51. The sum is 6 × 56 = 336. Without the outlier: 336 − 81 = 255, and 255 ÷ 5 = 51."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Calls to a help desk each day: 50, 54, 50, 49, 89, 53. What changes when the outlier is removed?",
+          "answer": "The mean falls by 6.3, the median by 1.5",
+          "wrong": [
+            {
+              "option": "The mean rises by 6.3, the median by 1.5",
+              "text": "The outlier is high, so without it, both get less. The mean goes from 57.5 to 51.2, and the median from 51.5 to 50."
+            },
+            {
+              "option": "The mean rises by 1.5, the median by 6.3",
+              "text": "The outlier is high, so without it, both get less. The mean goes from 57.5 to 51.2, and the median from 51.5 to 50."
+            },
+            {
+              "option": "The mean falls by 1.5, the median by 6.3",
+              "text": "The two changes are switched. The outlier pulls the mean more than the median. The mean goes from 57.5 to 51.2, and the median from 51.5 to 50."
+            }
+          ],
+          "right": "The mean falls by 6.3, the median by 1.5. The mean goes from 57.5 to 51.2, and the median from 51.5 to 50."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "In order: 31, 39, 43, 45, 46, 48, 48, 54. Outliers are more than 1.5 interquartile ranges away from the box. Which values are outliers?",
+          "answer": "No value",
+          "wrong": [
+            {
+              "option": "Only 31",
+              "text": "The lower limit is 30.5, so 31 is no outlier. The quartiles are 41 and 48, so 1.5 × 7 = 10.5. The limits are 30.5 and 58.5."
+            },
+            {
+              "option": "Only 54",
+              "text": "The upper limit is 58.5, so 54 is no outlier. The quartiles are 41 and 48, so 1.5 × 7 = 10.5. The limits are 30.5 and 58.5."
+            },
+            {
+              "option": "31 and 54",
+              "text": "The lower limit is 30.5, so 31 is no outlier. The quartiles are 41 and 48, so 1.5 × 7 = 10.5. The limits are 30.5 and 58.5."
+            }
+          ],
+          "right": "No value. The quartiles are 41 and 48, so 1.5 × 7 = 10.5. The limits are 30.5 and 58.5."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "With its outlier, a list of 7 values has a mean of 32. Without it, the mean is 36. What is the outlier?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "The list has 7 values with the outlier, not 6. The sums are 7 × 32 = 224 and 6 × 36 = 216. 224 − 216 = 8."
+            },
+            {
+              "option": "28",
+              "text": "The outlier counts as one of many values. Work with the two sums. The sums are 7 × 32 = 224 and 6 × 36 = 216. 224 − 216 = 8."
+            },
+            {
+              "option": "216",
+              "text": "That is the sum of the other 6 values. The sums are 7 × 32 = 224 and 6 × 36 = 216. 224 − 216 = 8."
+            }
+          ],
+          "right": "8. The sums are 7 × 32 = 224 and 6 × 36 = 216. 224 − 216 = 8."
+        }
+      ]
+    }
+  ]
+}

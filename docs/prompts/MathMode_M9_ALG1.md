@@ -153,6 +153,9 @@ helper once, in Algebra 1's shared file, and look at it on a phone in the game's
   "e" (gˣ) or "q" (x²); `fv` its value, `bT` its text, `dmT`/`rgT` domain and range as text, `fuQ` a question with a rule as the answer; `fgA` a
   graph as an answer (−4 to 4), `fgB` a graph beside the question; `mvF`, `rfX`, `rfY`, `stV`, `stH` move, mirror and stretch it.
   `test/alg1/check10.ts` reads the kind of function from any curve.
+- **Statistics (Topic 11, `t11.ts`; add `export` for what you need):** `dotsA` a dot plot with its list, `hs` a histogram, `hsA`, `bpA`, `dpA` pictures as
+  answers, `five0` the groups of the five numbers if the counts decide them, `neat` a list with a whole mean and standard deviation, `farL` a list
+  with an outlier, `free` drops a question that offers the other custom's quartile. `check11.ts` measures lists and reads shapes.
 - A picture that is an answer is small on a phone: give the kind a narrow, high form (`sm` in `art-stat.ts`) before the screenshots.
 
 ## Setting up Algebra 1 (once, with Topic 1)

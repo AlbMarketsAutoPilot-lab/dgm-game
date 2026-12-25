@@ -1,0 +1,173 @@
+{
+  "id": "alg1-11.2.3",
+  "number": "11.2.3",
+  "name": "Calculate quartiles and interquartile range",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The middle of each half",
+      "text": "Put the values in order. The median cuts the list into two halves. If the number of values is odd, leave the median out of both halves. The first quartile is the middle of the lower half, and the third quartile is the middle of the upper half. The interquartile range is the distance between them. With a table of counts, imagine each value as often as it comes, and count to the middle of each half. If a number is added to each value, both quartiles move together, and their distance stays the same. A factor changes it."
+    },
+    {
+      "heading": "Example",
+      "text": "The quartiles are −120 and 340. The distance is 340 + 120, so the interquartile range is **460**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Lap times, in seconds: 35.4, 34.9, 38.3, 35.2, 37.4, 37.8, 34.4. What is the first quartile?",
+          "answer": "34.9",
+          "wrong": [
+            {
+              "option": "38.3",
+              "text": "That is the greatest value. In order: 34.4, 34.9, 35.2, 35.4, 37.4, 37.8, 38.3. The lower half has 3 values, and its middle is 34.9."
+            },
+            {
+              "option": "37.8",
+              "text": "That is the third quartile. In order: 34.4, 34.9, 35.2, 35.4, 37.4, 37.8, 38.3. The lower half has 3 values, and its middle is 34.9."
+            },
+            {
+              "option": "35.4",
+              "text": "That is the median. In order: 34.4, 34.9, 35.2, 35.4, 37.4, 37.8, 38.3. The lower half has 3 values, and its middle is 34.9."
+            }
+          ],
+          "right": "34.9. In order: 34.4, 34.9, 35.2, 35.4, 37.4, 37.8, 38.3. The lower half has 3 values, and its middle is 34.9."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Goal differences of a team: −3, 3, 12, −4, −3, −14, 11. What is the interquartile range?",
+          "answer": "15",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "That is the first quartile without its sign. In order: −14, −4, −3, −3, 3, 11, 12. The quartiles are −4 and 11. 11 − (−4) = 15."
+            },
+            {
+              "option": "1",
+              "text": "That is only the way from the first quartile to the median. In order: −14, −4, −3, −3, 3, 11, 12. The quartiles are −4 and 11. 11 − (−4) = 15."
+            },
+            {
+              "option": "16",
+              "text": "Take the third quartile, not the greatest value. In order: −14, −4, −3, −3, 3, 11, 12. The quartiles are −4 and 11. 11 − (−4) = 15."
+            }
+          ],
+          "right": "15. In order: −14, −4, −3, −3, 3, 11, 12. The quartiles are −4 and 11. 11 − (−4) = 15."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The table shows how often each value comes. Find the IQR.",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "That is 1 too little. There are 21 values, so each half has 10. The quartiles are 10 and 12: 12 − 10 = 2."
+            },
+            {
+              "option": "4",
+              "text": "That is the range of the values. There are 21 values, so each half has 10. The quartiles are 10 and 12: 12 − 10 = 2."
+            },
+            {
+              "option": "6",
+              "text": "That is the range of the counts. There are 21 values, so each half has 10. The quartiles are 10 and 12: 12 − 10 = 2."
+            }
+          ],
+          "right": "2. There are 21 values, so each half has 10. The quartiles are 10 and 12: 12 − 10 = 2.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "Value",
+              "Count"
+            ],
+            "rows": [
+              [
+                "10",
+                "11",
+                "12",
+                "13",
+                "14"
+              ],
+              [
+                "6",
+                "7",
+                "5",
+                "2",
+                "1"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The quartiles of a list are 12 and 18. Each value is multiplied by 3, and then 8 is added. What is the new interquartile range?",
+          "answer": "18",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "That is the old one. The distances grow 3 times. The new quartiles are 44 and 62: 62 − 44 = 18."
+            },
+            {
+              "option": "14",
+              "text": "Multiply the distance. Adding a number does not change it. The new quartiles are 44 and 62: 62 − 44 = 18."
+            },
+            {
+              "option": "62",
+              "text": "That is the new third quartile. The new quartiles are 44 and 62: 62 − 44 = 18."
+            }
+          ],
+          "right": "18. The new quartiles are 44 and 62: 62 − 44 = 18."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "In order: 7, 15, 21, 28, 29, x, 60, 69. The interquartile range is 36. What is x?",
+          "answer": "48",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "That is only the way from 60 to the quartile. The first quartile is 18, so the third one is 18 + 36 = 54. x and 60 have the sum 2 × 54 = 108, so x = 48."
+            },
+            {
+              "option": "49",
+              "text": "Then the interquartile range does not fit any more. The first quartile is 18, so the third one is 18 + 36 = 54. x and 60 have the sum 2 × 54 = 108, so x = 48."
+            },
+            {
+              "option": "54",
+              "text": "That is the third quartile. It lies halfway between x and 60. The first quartile is 18, so the third one is 18 + 36 = 54. x and 60 have the sum 2 × 54 = 108, so x = 48."
+            }
+          ],
+          "right": "48. The first quartile is 18, so the third one is 18 + 36 = 54. x and 60 have the sum 2 × 54 = 108, so x = 48."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "In order: 16, 26, 32, 34, 43, 47. Then the values 33 and 15 join the list. What is the new interquartile range?",
+          "answer": "17.5",
+          "wrong": [
+            {
+              "option": "17",
+              "text": "That is the old one. Put the new values into the list. In order: 15, 16, 26, 32, 33, 34, 43, 47. The quartiles are 21 and 38.5. 38.5 − 21 = 17.5."
+            },
+            {
+              "option": "6",
+              "text": "That is only the way from the median to the third quartile. In order: 15, 16, 26, 32, 33, 34, 43, 47. The quartiles are 21 and 38.5. 38.5 − 21 = 17.5."
+            },
+            {
+              "option": "11.5",
+              "text": "That is only the way from the first quartile to the median. In order: 15, 16, 26, 32, 33, 34, 43, 47. The quartiles are 21 and 38.5. 38.5 − 21 = 17.5."
+            }
+          ],
+          "right": "17.5. In order: 15, 16, 26, 32, 33, 34, 43, 47. The quartiles are 21 and 38.5. 38.5 − 21 = 17.5."
+        }
+      ]
+    }
+  ]
+}

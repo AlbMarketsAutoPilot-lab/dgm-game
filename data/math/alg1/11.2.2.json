@@ -1,0 +1,149 @@
+{
+  "id": "alg1-11.2.2",
+  "number": "11.2.2",
+  "name": "Mean, median, mode, and range",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Work with the sum",
+      "text": "The mean is the sum divided by the number of values. So the sum is the mean times the number of values, and this helps with every unknown: write an equation for the sum and solve it for x. With negative values, add with the signs, and put the values in order from the most negative one. If each value is multiplied and a number is added, the mean, the median and the mode change in the same way. The range is a distance: only the factor changes it. New values above the mean make up for old values below it."
+    },
+    {
+      "heading": "Example",
+      "text": "The mean of x, 3x, and 300 is 500. The sum is 1,500, so 4x = 1,200 and x = **300**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Changes of a share price, in dollars: −5, −5, 4, 2, 7, 9. What is the range?",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "−14",
+              "text": "The number is right, but its sign is wrong. 9 − (−5) = 14."
+            },
+            {
+              "option": "2",
+              "text": "That is the mean. 9 − (−5) = 14."
+            },
+            {
+              "option": "15",
+              "text": "That is 1 too much. 9 − (−5) = 14."
+            }
+          ],
+          "right": "14. 9 − (−5) = 14."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The values are x + 4, x + 15, and x + 8. What is their median?",
+          "answer": "x + 8",
+          "wrong": [
+            {
+              "option": "x + 27",
+              "text": "The sum is 3x + 27. Divide both parts by 3. In order: x + 4, x + 8, x + 15. The middle is x + 8."
+            },
+            {
+              "option": "x + 9",
+              "text": "That is the mean. In order: x + 4, x + 8, x + 15. The middle is x + 8."
+            },
+            {
+              "option": "3x + 27",
+              "text": "That is the sum. Divide it by the number of values. In order: x + 4, x + 8, x + 15. The middle is x + 8."
+            }
+          ],
+          "right": "x + 8. In order: x + 4, x + 8, x + 15. The middle is x + 8."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A list has a mean of 36 and a range of 12. Each value is multiplied by 3, and then 9 is added. What is the new range?",
+          "answer": "36",
+          "wrong": [
+            {
+              "option": "21",
+              "text": "Multiply the range. Adding a number does not change it. Only the factor changes the distances: 3 × 12 = 36."
+            },
+            {
+              "option": "45",
+              "text": "Adding or subtracting 9 moves all values together. The range does not change by it. Only the factor changes the distances: 3 × 12 = 36."
+            },
+            {
+              "option": "117",
+              "text": "That is the new mean. Only the factor changes the distances: 3 × 12 = 36."
+            }
+          ],
+          "right": "36. Only the factor changes the distances: 3 × 12 = 36."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The values 2x, x + 14, and 10 have a mean of 25. What is x?",
+          "answer": "17",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "That is 1 too little. The sum is 3 × 25 = 75. So 3x + 24 = 75, 3x = 51, and x = 17."
+            },
+            {
+              "option": "15",
+              "text": "That is 2 too little. The sum is 3 × 25 = 75. So 3x + 24 = 75, 3x = 51, and x = 17."
+            },
+            {
+              "option": "51",
+              "text": "Then divide by 3, too. The sum is 3 × 25 = 75. So 3x + 24 = 75, 3x = 51, and x = 17."
+            }
+          ],
+          "right": "17. The sum is 3 × 25 = 75. So 3x + 24 = 75, 3x = 51, and x = 17."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "In order: 10, 16, x, 29, 45. The mean is 4 greater than the median. Which number is x?",
+          "answer": "20",
+          "wrong": [
+            {
+              "option": "19",
+              "text": "That is 1 too little. The median is x, so the mean is x + 4. The sum is 100 + x = 5(x + 4). So 4x = 80, and x = 20."
+            },
+            {
+              "option": "24",
+              "text": "That is the mean, not the median. The median is x, so the mean is x + 4. The sum is 100 + x = 5(x + 4). So 4x = 80, and x = 20."
+            },
+            {
+              "option": "25",
+              "text": "That is x only if mean and median are equal. The median is x, so the mean is x + 4. The sum is 100 + x = 5(x + 4). So 4x = 80, and x = 20."
+            }
+          ],
+          "right": "20. The median is x, so the mean is x + 4. The sum is 100 + x = 5(x + 4). So 4x = 80, and x = 20."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "After 4 nights, the mean is 26 guests. From now on, each night brings 41 guests. How many more nights does it take until the mean is 31?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "That is the number of nights so far. The first 4 nights miss 4 × 5 = 20 guests. Each new one has 10 more than 31: 20 ÷ 10 = 2."
+            },
+            {
+              "option": "6",
+              "text": "That is the number of all nights, not of the new ones. The first 4 nights miss 4 × 5 = 20 guests. Each new one has 10 more than 31: 20 ÷ 10 = 2."
+            },
+            {
+              "option": "5",
+              "text": "That is only the difference of the two means. The first 4 nights miss 4 × 5 = 20 guests. Each new one has 10 more than 31: 20 ÷ 10 = 2."
+            }
+          ],
+          "right": "2. The first 4 nights miss 4 × 5 = 20 guests. Each new one has 10 more than 31: 20 ÷ 10 = 2."
+        }
+      ]
+    }
+  ]
+}

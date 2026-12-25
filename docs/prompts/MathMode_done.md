@@ -2094,6 +2094,15 @@
   number by number, and undoes each function with its inverse; tried out with 11,520 wrong answers in the place of the right ones, it
   accepted none. **New:** no picture kind (`win` and `rtab`). Seen at 390x844, 360x640 and 844x390; the screenshots found a graph of f
   that was only a tiny piece at the edge. The checks found the wrong option "−2 ≤ y ≤ −2", which is no range written well.
+- **Algebra 1 Topic 11 "Statistics" (M9, 25 Dec 2026), 11 chapters, 11.1.1 to 11.5.1** (owner's list, 5 lessons; "Also consider" items are
+  chapters, "Checkpoint" is none; one chapter created: 11.3.1 "Interpret the shapes of data displays", because the list has none for Lesson
+  11-3), in `src/math/alg1/t11.ts`, 66 makers. **Standards:** S-ID.A.1, A.2, A.3, B.5. **Past Grades 6 to 8:** one display matched with
+  another, a mean estimated from a histogram, histograms from running totals, in percent and with other groups; dots found from a mean; both
+  limits for outliers, and the list without them; negative numbers, decimals and x in lists; what a factor and an added number do to every
+  measure; standard deviation of a population, also after new values join; shapes and the place of the mean; joint, marginal and conditional
+  relative frequencies, tables from percents, no association as a proportion. **Metric and US:** 11.2.1, 11.4.1. **Tests:**
+  `test/alg1/check11.ts` builds the list behind every question and picture and measures it again; tried out with 3,960 wrong answers in the
+  place of the right ones, it accepted none. **New:** no picture kind. Seen at 390x844, 360x640 and 844x390.
 - **Next:** Algebra 1, Topic by Topic from the owner's lists: session card `docs/prompts/MathMode_M9_ALG1.md` (24 Dec 2026).
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.

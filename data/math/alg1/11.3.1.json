@@ -1,0 +1,258 @@
+{
+  "id": "alg1-11.3.1",
+  "number": "11.3.1",
+  "name": "Interpret the shapes of data displays",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Look for the long tail",
+      "text": "A display is symmetric if its two sides are alike. Then the mean and the median are about equal. If a few values are far away on one side, they make a long tail, and the tail gives the name: skewed right means a long tail on the right, to the great values. It pulls the mean to its side, but the median stays. In a box plot, look for the longer whisker and the longer part of the box. Some histograms have two peaks, often because two groups are mixed. In symmetric data, the parts at the same distance from the mean are equal."
+    },
+    {
+      "heading": "Example",
+      "text": "Symmetric data have the mean 500, and 1% of the values are greater than 900. So 1% are less than 100, and **98%** lie between."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which shape does this histogram have?",
+          "answer": "Symmetric",
+          "wrong": [
+            {
+              "option": "Skewed left",
+              "text": "Both sides are alike. So this does not fit. Both sides are alike."
+            },
+            {
+              "option": "Two peaks",
+              "text": "Both sides are alike. So this does not fit. Both sides are alike."
+            },
+            {
+              "option": "Skewed right",
+              "text": "Both sides are alike. So this does not fit. Both sides are alike."
+            }
+          ],
+          "right": "Symmetric. Both sides are alike.",
+          "pic": {
+            "kind": "hist",
+            "from": 30,
+            "w": 10,
+            "vals": [
+              1,
+              5,
+              8,
+              5,
+              1
+            ],
+            "by": 2,
+            "t": "Battery life (hours)"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is likely true for the mean and the median?",
+          "answer": "The mean is greater than the median",
+          "wrong": [
+            {
+              "option": "The mean is the greatest value",
+              "text": "The mean lies between the least and the greatest value. The long tail on the right pulls the mean to it, but not the median."
+            },
+            {
+              "option": "The mean is less than the median",
+              "text": "The long tail on the right pulls the mean to it, but not the median. The long tail on the right pulls the mean to it, but not the median."
+            },
+            {
+              "option": "Mean and median are about equal",
+              "text": "The long tail on the right pulls the mean to it, but not the median. The long tail on the right pulls the mean to it, but not the median."
+            }
+          ],
+          "right": "The mean is greater than the median. The long tail on the right pulls the mean to it, but not the median.",
+          "pic": {
+            "kind": "bplot",
+            "from": 50,
+            "st": 5,
+            "boxes": [
+              [
+                60,
+                65,
+                75,
+                95,
+                130
+              ]
+            ],
+            "t": "Battery life (hours)"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which data most likely have a long tail on the right?",
+          "answer": "Incomes in a town where a few people are very rich",
+          "wrong": [
+            {
+              "option": "Scores of a very easy exam that a few people failed",
+              "text": "Here a few values are very small, so the data are skewed left. Most values are small, and a few are very great. They make the long tail."
+            },
+            {
+              "option": "Small mistakes of a scale, as often up as down",
+              "text": "Here values above and below the middle are equally likely, so the data are symmetric. Most values are small, and a few are very great. They make the long tail."
+            },
+            {
+              "option": "Ages at a home for the old, with a few young helpers",
+              "text": "Here a few values are very small, so the data are skewed left. Most values are small, and a few are very great. They make the long tail."
+            }
+          ],
+          "right": "Incomes in a town where a few people are very rich. Most values are small, and a few are very great. They make the long tail."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which shapes do the two box plots show?",
+          "answer": "A is skewed left, B is symmetric",
+          "wrong": [
+            {
+              "option": "A is skewed right, B is symmetric",
+              "text": "A has its long part on the left. A has its long part on the left, and B is alike on both sides of the median."
+            },
+            {
+              "option": "A is skewed left, B is skewed right",
+              "text": "B is alike on both sides of the median. A has its long part on the left, and B is alike on both sides of the median."
+            },
+            {
+              "option": "A is symmetric, B is skewed left",
+              "text": "The two names are switched. Look at A and B again. A has its long part on the left, and B is alike on both sides of the median."
+            }
+          ],
+          "right": "A is skewed left, B is symmetric. A has its long part on the left, and B is alike on both sides of the median.",
+          "pic": {
+            "kind": "bplot",
+            "from": 15,
+            "st": 1,
+            "boxes": [
+              [
+                18,
+                24,
+                28,
+                30,
+                31
+              ],
+              [
+                20,
+                23,
+                26,
+                29,
+                32
+              ]
+            ],
+            "names": [
+              "A",
+              "B"
+            ],
+            "t": "Ticket price (dollars)"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Data go from 42 to 71. The quartiles are 47 and 68, and the median is 56. Which histogram fits?",
+          "answer": "Bars of 9, 7, 6, and 3 from 40 to 79",
+          "wrong": [
+            {
+              "option": "Bars of 2, 9, 7, and 3 from 40 to 79",
+              "text": "Its first quartile is in the group 50–59. It must be 47. Count the 25 values: the middle is in 50–59, and the middles of the two halves are in 40–49 and 60–69."
+            },
+            {
+              "option": "Bars of 3, 6, 7, and 9 from 40 to 79",
+              "text": "Its first quartile is in the group 50–59. It must be 47. Count the 25 values: the middle is in 50–59, and the middles of the two halves are in 40–49 and 60–69."
+            },
+            {
+              "option": "Bars of 3, 3, 4, and 9 from 40 to 79",
+              "text": "Its first quartile is in the group 50–59. It must be 47. Count the 25 values: the middle is in 50–59, and the middles of the two halves are in 40–49 and 60–69."
+            }
+          ],
+          "right": "Bars of 9, 7, 6, and 3 from 40 to 79. Count the 25 values: the middle is in 50–59, and the middles of the two halves are in 40–49 and 60–69.",
+          "optionPics": {
+            "Bars of 9, 7, 6, and 3 from 40 to 79": {
+              "kind": "hist",
+              "from": 40,
+              "w": 10,
+              "vals": [
+                9,
+                7,
+                6,
+                3
+              ],
+              "by": 2,
+              "sm": true
+            },
+            "Bars of 2, 9, 7, and 3 from 40 to 79": {
+              "kind": "hist",
+              "from": 40,
+              "w": 10,
+              "vals": [
+                2,
+                9,
+                7,
+                3
+              ],
+              "by": 2,
+              "sm": true
+            },
+            "Bars of 3, 6, 7, and 9 from 40 to 79": {
+              "kind": "hist",
+              "from": 40,
+              "w": 10,
+              "vals": [
+                3,
+                6,
+                7,
+                9
+              ],
+              "by": 2,
+              "sm": true
+            },
+            "Bars of 3, 3, 4, and 9 from 40 to 79": {
+              "kind": "hist",
+              "from": 40,
+              "w": 10,
+              "vals": [
+                3,
+                3,
+                4,
+                9
+              ],
+              "by": 2,
+              "sm": true
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Data are symmetric with a mean of 60. Of the values, 15% are less than 48. What percent lie between 48 and 60?",
+          "answer": "35%",
+          "wrong": [
+            {
+              "option": "15%",
+              "text": "Both tails are equally great, but this is only one tail. Half of the values are on this side of the mean: 50% − 15% = 35%."
+            },
+            {
+              "option": "30%",
+              "text": "Those are both tails together. Half of the values are on this side of the mean: 50% − 15% = 35%."
+            },
+            {
+              "option": "34%",
+              "text": "That is 1% too little. Half of the values are on this side of the mean: 50% − 15% = 35%."
+            }
+          ],
+          "right": "35%. Half of the values are on this side of the mean: 50% − 15% = 35%."
+        }
+      ]
+    }
+  ]
+}

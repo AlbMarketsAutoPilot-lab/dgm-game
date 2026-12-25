@@ -20,6 +20,7 @@ import { checkT7 } from "./alg1/check07";
 import { checkT8 } from "./alg1/check08";
 import { checkT9 } from "./alg1/check09";
 import { checkT10 } from "./alg1/check10";
+import { checkT11 } from "./alg1/check11";
 
 /** numbers compared without commas, no-break spaces as spaces */
 const dc = (t: string) => t.replace(/\u00a0/g, " ").replace(/(\d),(?=\d{3})/g, "$1");
@@ -39,6 +40,7 @@ function checkA1(q: Question, id: string): boolean {
   if (id.startsWith("alg1-8.")) { const t8 = checkT8(q, id); expect(t8, `a Topic 8 question this test does not know: ${q.question}`).not.toBeNull(); return t8!; }
   if (id.startsWith("alg1-9.")) { const t9 = checkT9(q, id); expect(t9, `a Topic 9 question this test does not know: ${q.question}`).not.toBeNull(); return t9!; }
   if (id.startsWith("alg1-10.")) { const t10 = checkT10(q, id); expect(t10, `a Topic 10 question this test does not know: ${q.question}`).not.toBeNull(); return t10!; }
+  if (id.startsWith("alg1-11.")) { const t11 = checkT11(q, id); expect(t11, `a Topic 11 question this test does not know: ${q.question}`).not.toBeNull(); return t11!; }
   return false;
 }
 
