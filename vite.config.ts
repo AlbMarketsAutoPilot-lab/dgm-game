@@ -44,10 +44,26 @@ const offline = (): Plugin => {
 // Audit T1 (owner, 10 Dec 2026): one file per grade for its chapter texts, loaded only when that grade is opened.
 const mathChunks = (id: string) => { const m = /data[\\/]math[\\/](\w+)[\\/][^\\/]+\.json$/.exec(id); return m ? `math-${m[1]}` : undefined; };
 
+// Development server only (the published game is not touched): the links to the over 1,200 voice clips are written into the
+// quiz screen as one list. Otherwise every opening of the game loads one small file per clip, which made the browser
+// checks slow. Voice clips added while the server runs show after a restart.
+const VOICE_GLOB = 'import.meta.glob<string>("../assets/voice/*.mp3", { eager: true, query: "?url", import: "default" })';
+const voiceList = (): Plugin => ({
+  name: "voice-list",
+  enforce: "pre",
+  apply: (_, env) => env.command === "serve" && !process.env.VITEST,
+  transform(code, id) {
+    if (!/[\\/]src[\\/]ui[\\/]quiz\.ts$/.test(id)) return;
+    if (!code.includes(VOICE_GLOB)) throw new Error("vite.config.ts: the voice clips' line in src/ui/quiz.ts has changed");
+    const clips = fs.readdirSync(new URL("./src/assets/voice", import.meta.url)).filter((f) => f.endsWith(".mp3"));
+    return { code: code.replace(VOICE_GLOB, JSON.stringify(Object.fromEntries(clips.map((f) => [`../assets/voice/${f}`, `/src/assets/voice/${f}`])))), map: null };
+  },
+});
+
 export default defineConfig({
   // Relative asset paths, so the build works on GitHub Pages and inside the Android app (Steps 7–8).
   base: "./",
-  plugins: [csp(), offline()],
+  plugins: [csp(), offline(), voiceList()],
   // Sounds are always separate files in the package (never written into the script): the offline worker stores them,
   // and the security policy loads only the game's own files.
   build: { assetsInlineLimit: (file) => (file.endsWith(".mp3") ? false : undefined), rollupOptions: { output: { manualChunks: mathChunks } } },
