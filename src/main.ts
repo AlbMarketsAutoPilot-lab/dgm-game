@@ -39,6 +39,7 @@ dropMathAsked();
 // M7 (owner, 30 Nov 2026): the Postcards are eliminated completely; the postcards kept on this device are taken off.
 try {
   localStorage.removeItem("dgm.postcards.v1");
+  localStorage.removeItem("dgm.guide.v1"); // the old guide's mark (version 2.0: src/ui/guide.ts)
 } catch {
   // storage blocked: nothing was kept there either
 }

@@ -57,7 +57,8 @@ export const GUIDE: Page[] = [
   },
 ];
 
-const KEY = "dgm.guide.v1";
+// v2 (version 2.0, owner approved, 30 Dec 2026): the rules are new, so a player who saw the old guide sees this one once.
+const KEY = "dgm.guide.v2";
 
 /** Whether this device has seen the guide (the guide shows itself once). Blocked storage: seen, so it never nags. */
 export function guideSeen(): boolean {

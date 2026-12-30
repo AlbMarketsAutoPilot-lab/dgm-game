@@ -13,6 +13,7 @@ import android.view.ViewGroup;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
+import android.widget.FrameLayout;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -24,6 +25,9 @@ import androidx.activity.ComponentActivity;
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.webkit.WebViewAssetLoader;
 
 import java.util.Locale;
@@ -85,8 +89,8 @@ public class MainActivity extends ComponentActivity {
     }
 
     // Builds the web view and opens the game; again after the web engine was stopped.
-    // The game needs JavaScript. It runs only its own files from the app, has no text input and no bridge to the
-    // phone, and loads nothing from other addresses.
+    // The game needs JavaScript. It runs only its own files from the app, has one text box (the Math mode nickname) and
+    // no bridge to the phone, and loads nothing from other addresses.
     @SuppressLint("SetJavaScriptEnabled")
     private void showGame(Bundle savedInstanceState) {
         webView = new WebView(this);
@@ -102,7 +106,16 @@ public class MainActivity extends ComponentActivity {
             readCutout(insets);
             return v.onApplyWindowInsets(insets);
         });
-        setContentView(webView);
+        // The keyboard over the nickname box (version 2.0): the game gets the room above the keyboard, on every Android
+        // version. The web view is told there is no keyboard, as newer web engines would make room a second time.
+        FrameLayout room = new FrameLayout(this);
+        room.setBackgroundColor(BACKGROUND);
+        room.addView(webView);
+        ViewCompat.setOnApplyWindowInsetsListener(room, (v, insets) -> {
+            v.setPadding(0, 0, 0, insets.getInsets(WindowInsetsCompat.Type.ime()).bottom);
+            return new WindowInsetsCompat.Builder(insets).setInsets(WindowInsetsCompat.Type.ime(), Insets.NONE).build();
+        });
+        setContentView(room);
         if (savedInstanceState == null || webView.restoreState(savedInstanceState) == null) {
             webView.loadUrl(START_URL);
         }
