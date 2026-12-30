@@ -37,12 +37,6 @@ const mixed2 = (rnd: Rnd, i: number, level: Level, max: 5 | 10, kind: "sentence"
   if (kind === "story") return storySub(rnd, level, i % 4 === 1 ? takeApartStory(rnd, n, k) : takeFromStory(rnd, n, k), n, k);
   const t = pick(rnd, STORY_PICS); return storySub(rnd, level, takeFromStory(rnd, n, k, t), n, k, { pic: awayPic(t, n, k) });
 };
-/** "___ + 3 = 10" and "10 = ___ + 3" / "10 = 3 + ___": the sentence of a whole turned around (Lesson 8-10). */
-function turned(rnd: Rnd, level: Level, a: number, s: number, form: 0 | 1 | 2): Question {
-  const b = s - a, opts = four(rnd, b, 0, 10);
-  return make(level, form === 0 ? `___ + ${a} = ${s}` : form === 1 ? `${s} = ${a} + ___` : `${s} = ___ + ${a}`, String(b), opts.filter((o) => o !== b).map((o) => [String(o),
-    o === s ? `${s} is the whole. Find the part that goes with ${a} to make ${s}.` : `${o} + ${a} = ${o + a}, not ${s}.`]), `${b}. ${b} + ${a} = ${s}.`, { shuffle: true });
-}
 const T8 = {
   apart5: takeApartN([5]),
   apartTo5: takeApartN([3, 4, 5, 4, 5, 5]),
@@ -74,7 +68,8 @@ const T8 = {
     return i === 1 || i === 3 ? emptyBoxes(rnd, level, pick(rnd, ["coin", "star", "mooncake"] as Thing[]), n) : fillTen(rnd, level, pick(rnd, ["lantern", "coin", "mooncake"] as Thing[]), n, i < 4, i >= 2); }),
   models10: (rnd: Rnd): Question[] => six((i, level) => { const a = i < 2 ? int(rnd, 6, 9) : i < 4 ? int(rnd, 3, 8) : int(rnd, 1, 9);
     return addendBlank(rnd, level, a, 10, i >= 4 ? undefined : ten(rnd, pick(rnd, ["lantern", "coin", "mooncake", "star"] as Thing[]), a, i >= 2)); }),
-  complete10: (rnd: Rnd): Question[] => six((i, level) => { const a = i < 2 ? int(rnd, 6, 9) : i < 4 ? int(rnd, 3, 8) : int(rnd, 1, 9); return i === 0 ? addendBlank(rnd, level, a, 10) : i === 4 ? partOf(rnd, level, 10, a) : turned(rnd, level, a, 10, ([0, 0, 1, 2, 0, 2] as const)[i]); }),
+  complete10: (rnd: Rnd): Question[] => six((i, level) => { const a = i < 2 ? int(rnd, 6, 9) : i < 4 ? int(rnd, 3, 8) : int(rnd, 1, 9); return i === 4 ? partOf(rnd, level, 10, a) : i % 2 === 0 ? addendBlank(rnd, level, a, 10)
+    : sentencePick(rnd, level, "Which addition sentence matches the picture?", a, 10 - a, { pic: sumPic(pick(rnd, ["lantern", "coin", "mooncake", "star"] as Thing[]), a, 10 - a) }); }),
 };
 export const FACTS: IntroPart = { heading: "Related facts", text: "Addition and subtraction use the same three numbers: two parts and the whole. If the parts make the whole, then the whole take away one part leaves the other part." };
 export const TEN: IntroPart = { heading: "Making 10", text: "Two parts that make 10 fill a ten frame: the full boxes are one part and the empty boxes are the other. To find the missing part, count on from the part you know until you reach ten." };
