@@ -65,7 +65,7 @@ export function win(p: Win): string {
   p.crv.forEach((c, i) => { s += `<path d="M${c.map(([x, y]) => `${f1(X(x))} ${f1(Y(y))}`).join("L")}" fill="none" stroke="${ink(i)}" stroke-width="${p.sm ? 4.6 : 3.4}" stroke-linecap="round" stroke-linejoin="round"${i ? ` stroke-dasharray="8 6"` : ""}/>`; });
   // numbers: every second one where the spaces are narrow; a number that a curve crosses keeps its light edge
   const st = ch < 13 ? 4 : 2, xs = x1 - x0 > 7 ? 2 : p.sm ? 2 : 1;
-  for (let i = x0; i <= x1; i++) if (i && i % xs === 0) s += txt(X(i), oy + (y0 < 0 || y1 > 0 ? 18 : -7), sgn(i), "middle", FS);
+  for (let i = x0; i <= x1; i++) if (i && i % xs === 0) { s += txt(X(i), oy + (y0 < 0 || y1 > 0 ? 18 : -7), sgn(i), "middle", FS); nums.push([X(i) - sgn(i).length * 5, oy + 5, X(i) + sgn(i).length * 5, oy + 20]); }
   for (let i = y0; i <= y1; i++) if (i && i % st === 0) { s += txt(ox - 5, Y(i * sy) + 6, sgn(i * sy), "end", FS); nums.push([ox - 5 - sgn(i * sy).length * 10, Y(i * sy) - 9, ox - 5, Y(i * sy) + 8]); }
   s += txt(R + 14, oy - 9, "x", "middle", 18) + txt(ox + 13, top - 3, "y", "middle", 18);
   [p.pts ?? [], p.pt2 ?? []].forEach((l, i) => { for (const [x, y] of l) s += `<circle cx="${f1(X(x))}" cy="${f1(Y(y))}" r="${p.sm ? 7.4 : 5.6}" fill="${ink(i)}" stroke="#ffffff" stroke-width="1.6"/>`; });

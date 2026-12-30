@@ -83,9 +83,11 @@ export function lines(figs: LFig[], rt?: [number, number, number], grid = false,
       late.push([p, f.names[k], o]);
     });
   });
+  // a letter that would cross the frame goes to the other side of its figure
+  const beyond = (x: number, y: number) => x < 9 || x > W0 - 5 || y < 13 || y > H - 8;
   // on dot paper the points go up to the edge: a letter there moves to a free place on the card
   for (const [p, n, o] of late) {
-    const [x, y] = grid ? fit([[p[0] + o[0], p[1] + o[1]], [p[0] - o[0], p[1] - o[1]], ...around(p[0], p[1], Math.atan2(o[1], o[0]), 19)], 13, 15, taken, ends, [4, 4, W0 - 4, H - 4]) : [p[0] + o[0], p[1] + o[1]];
+    const [x, y] = grid ? fit([[p[0] + o[0], p[1] + o[1]], [p[0] - o[0], p[1] - o[1]], ...around(p[0], p[1], Math.atan2(o[1], o[0]), 19)], 13, 15, taken, ends, [4, 4, W0 - 4, H - 4]) : beyond(p[0] + o[0], p[1] + o[1]) ? [p[0] - o[0], p[1] - o[1]] : [p[0] + o[0], p[1] + o[1]];
     dots += dot(p, n, [x - p[0], y - p[1]]);
   }
   s += dots;
