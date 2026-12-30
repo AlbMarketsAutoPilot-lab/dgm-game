@@ -781,6 +781,11 @@ button:focus-visible { outline: .25rem solid var(--ink); outline-offset: .1875re
 .gp-note { margin: .375rem 0 0; padding: .25rem .625rem; font-size: 1.05rem; line-height: 1.25; color: #9c2b20; background: #f6e0d8;
   border-left: .375rem solid var(--bad); border-radius: .5rem; }
 .gp-note[hidden] { display: none; }
+/* A sideways phone with its keyboard open (version 2.0): only the nickname, its note and the buttons, so the box is seen. */
+@media (max-height: 240px) {
+  .guide-panel:has(.gp-field) :is(.gp-head, .gp-art, .gp-title, .gp-text) { display: none; }
+  .gp-field { flex-direction: row; align-items: center; gap: .625rem; margin: 0; } .gp-field input { width: auto; flex: 1 1 0; min-width: 0; }
+}
 
 /* ---- The Gifts (M7): the Math Quizzes page's look: paper cards with a gold rim ---- */
 .gifts { display: flex; flex-direction: column; }
