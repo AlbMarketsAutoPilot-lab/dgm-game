@@ -10,7 +10,7 @@ android {
         applicationId = "com.dontgetmad.game" // D1: permanent after the first upload
         minSdk = 24 // Android 7.0, as KAJ
         targetSdk = 36 // Google Play requires 36 since 31 Aug 2026 (D3, checked 16 Oct 2026)
-        versionCode = 4 // 3 (1.1.0) is live on Google Play
+        versionCode = 5 // 3 (1.1.0) is live on Google Play; 4 was the first 2.0.0 test build, never uploaded
         versionName = "2.0.0"
     }
 
