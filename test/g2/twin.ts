@@ -10,7 +10,7 @@ export interface Real { thing(o: string): string; real(n: string, s: string): Ra
 const N = Number;
 const IN: Record<string, [string, number]> = { inch: ["c", 1], inches: ["c", 1], foot: ["c", 12], feet: ["c", 12], yard: ["c", 36], yards: ["c", 36], mile: ["c", 63360], miles: ["c", 63360],
   centimeter: ["m", 1], centimeters: ["m", 1], meter: ["m", 100], meters: ["m", 100], kilometer: ["m", 100000], kilometers: ["m", 100000] };
-const FAR = /^(the road to the next town|a long river|a train trip to another city|a bike tour of a whole day|the way between two islands)$/i;
+const FAR = /^a (highway|river|train trip|bike tour|boat trip)$/i;
 const LEN = /(\d+) (inch|inches|foot|feet|yard|yards|centimeter|centimeters|meter|meters)\b/;
 const base = (o: string) => { const m = LEN.exec(o); expect(m, o).not.toBeNull(); return N(m![1]) * IN[m![2]][1]; };
 

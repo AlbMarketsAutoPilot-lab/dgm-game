@@ -377,7 +377,7 @@ function cubeFace13(rnd: Rnd, level: Level): Question {
 }
 /** "What makes a cube different from other rectangular prisms?" */
 function cubeOnly13(rnd: Rnd, level: Level): Question {
-  return textQ(level, "What makes a cube different from other rectangular prisms?", "All its faces are squares.", shuffled(rnd, [["It has 8 vertices.", "Every rectangular prism has 8 vertices: a cereal box too."], ["It has 12 edges.", "Every rectangular prism has 12 edges: a cereal box too."], ["It has 6 faces.", "Every rectangular prism has 6 faces: a cereal box too."]]),
+  return textQ(level, "What makes a cube different from other rectangular prisms?", "All its faces are squares.", shuffled(rnd, [["It has 8 vertices in all.", "Every rectangular prism has 8 vertices: a cereal box too."], ["It has 12 edges in all.", "Every rectangular prism has 12 edges: a cereal box too."], ["It has 6 flat faces in all.", "Every rectangular prism has 6 faces: a cereal box too."]]),
     "All its faces are squares. A cube is a rectangular prism whose 6 faces are all squares.");
 }
 /** "Which shape of small cubes is a cube?" ("2 long, 2 wide, 2 tall"). */

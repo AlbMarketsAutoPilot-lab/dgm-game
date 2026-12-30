@@ -24,7 +24,7 @@ export const makers = <T extends string>(quiz: Record<T, GkChapter["quiz"]>, int
 const UN = "(?:meters?|kilometers?|centimeters?|liters?|kilograms?|feet|foot|inch(?:es)?|yards?|miles?|gallons?|pounds?|degrees?|hours?|minutes?|seconds?|days?|weeks?|months?|points?|floors?|units?|dollars?)";
 const GLUE = new RegExp(`(\\d) (?=${UN}\\b)`, "g");
 export const tidy = (t: string) => t.replace(/(^|[^\d.,/:$][ \u00a0]|\()1([ \u00a0])(meters|kilometers|liters|kilograms|feet|yards|miles|pounds|gallons|degrees|hours|minutes|units|days|weeks|points|floors)\b/g, (_, p: string, g: string, x: string) => `${p}1${g}${x === "feet" ? "foot" : x.slice(0, -1)}`).replace(GLUE, `$1${NB}`).replace(/(\d) (\d+\/\d+)/g, `$1${NB}$2`);
-export const Q6 = (...f: Gen[]) => { const g = q6(...f); return (rnd: Rnd): Question[] => g(rnd).map((q) => ({ ...q, question: tidy(q.question), answer: tidy(q.answer), right: tidy(q.right), wrong: q.wrong.map((w) => ({ ...w, option: tidy(w.option), text: tidy(w.text) })) })); };
+export const Q6 = (...f: Gen[]) => { const g = q6(...f); return (rnd: Rnd): Question[] => g(rnd).map((q) => ({ ...q, question: tidy(q.question), answer: tidy(q.answer), right: tidy(q.right), wrong: q.wrong.map((w) => ({ ...w, option: tidy(w.option), text: tidy(w.text) })), ...(q.optionPics ? { optionPics: Object.fromEntries(Object.entries(q.optionPics).map(([k, p]) => [tidy(k), p])) } : {}) })); };
 
 // ---- numbers with a sign ----
 /** how a number is written: integer, decimal, fraction, dollars */

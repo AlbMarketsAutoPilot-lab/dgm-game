@@ -473,7 +473,7 @@ function egEq(rnd: Rnd, level: Level): Question {
 /** "Which story can be solved with 42 ÷ 6?" */
 function egStory(rnd: Rnd, level: Level): Question {
   const d = int(rnd, 3, 9), q = other(rnd, 3, 9, [d]), s = d * q, R = `${s} pens are shared equally in ${d} cups. How many pens are in each cup?`, why = `${V(s, d)} shares ${s} into ${d} equal groups: ${q} pens in each cup.`;
-  return textQ(level, `Which story can be solved with ${V(s, d)}?`, R, [[`${d} cups have ${s} pens each. How many pens are there?`, `That story multiplies ${d} by ${s}. ${why}`], [`${s} pens are in a cup and ${d} are taken out. How many are left?`, `That story takes away. ${why}`], [`${s} pens are in a cup and ${d} more are put in. How many are there?`, `That story adds. ${why}`]], `${R} ${why}`);
+  return textQ(level, `Which story can be solved with ${V(s, d)}?`, R, [[`${d} cups have ${s} pens in each cup. How many pens are there in all?`, `That story multiplies ${d} by ${s}. ${why}`], [`${s} pens are in a cup and ${d} pens are taken out. How many pens are left?`, `That story takes away. ${why}`], [`${s} pens are in a cup and ${d} more pens are put in. How many pens are there?`, `That story adds. ${why}`]], `${R} ${why}`);
 }
 /** "Sam has 20 red beads and 28 blue beads and makes 6 necklaces with the same number of beads on each, using all the beads. How many beads are on each necklace?" */
 function egBeads(rnd: Rnd, level: Level): Question {

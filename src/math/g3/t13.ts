@@ -338,7 +338,7 @@ const ngTwo: Gen = (rnd, level) => {
 };
 const ngSee: Gen = (rnd, level) => {
   const [x, y] = pick(rnd, EQ), nm = who(rnd), why = whyEq(x, y);
-  return tq(level, `${nm} graphs ${S(x)} and ${S(y)} on the same number line from 0 to 1. What does ${nm} see?`, `The two points are at the same place`, [[`${S(y)} is to the right of ${S(x)}`, `${S(y)} has more parts, but they are smaller. ${why}`], [`${S(y)} is to the left of ${S(x)}`, `${S(y)} is not less. ${why}`], [`The points are 1 space apart`, `They are not apart at all. ${why}`]], why);
+  return tq(level, `${nm} graphs ${S(x)} and ${S(y)} on the same number line from 0 to 1. What does ${nm} see?`, `The two points are at the same place`, [[`The point of ${S(y)} is to the right of ${S(x)}`, `${S(y)} has more parts, but they are smaller. ${why}`], [`The point of ${S(y)} is to the left of ${S(x)}`, `${S(y)} is not less. ${why}`], [`The two points are 1 space apart`, `They are not apart at all. ${why}`]], why);
 };
 
 const feBlank: Gen = (rnd, level) => {
@@ -780,8 +780,8 @@ const wmMore: Gen = (rnd, level) => {
 // ---- 13-8: arguments and recipes ----
 const juWho: Gen = (rnd, level) => {
   const den = rnd() < 0.5, [x, y] = den ? sameDen(rnd) : sameNum(rnd), [a, b] = nm3(rnd), [p, q] = cmpv(x, y) > 0 ? [x, y] : [y, x], why = den ? denWhy(x, y) : numWhy(x, y);
-  const R = den ? `the parts are the same size, and ${p[0]} > ${q[0]}` : `1/${p[1]} parts are bigger than 1/${q[1]} parts`, Bad = den ? `the parts of ${S(p)} are bigger` : `${p[0]} parts are shaded in each`;
-  return tq(level, `${a} says ${S(p)} > ${S(q)}. ${b} says ${S(p)} < ${S(q)}. Who is right, and why?`, `${a}: ${R}`, [[`${b}: ${den ? `the parts of ${S(q)} are bigger` : `${q[1]} is greater than ${p[1]}`}`, `${b} is not right. ${why}`], [`Neither: the fractions are equal`, `They are not equal. ${why}`], [`${a}: ${Bad}`, `${a} is right, but not for that reason. ${why}`]], why);
+  const R = den ? `the parts are the same size, and ${p[0]} > ${q[0]}` : `1/${p[1]} parts are bigger than 1/${q[1]} parts`, Bad = den ? `the parts of ${S(p)} are bigger than the others` : `${p[0]} parts are shaded in each of them`;
+  return tq(level, `${a} says ${S(p)} > ${S(q)}. ${b} says ${S(p)} < ${S(q)}. Who is right, and why?`, `${a}: ${R}`, [[`${b}: ${den ? `the parts of ${S(q)} are bigger than the others` : `1/${q[1]} parts are bigger than 1/${p[1]} parts`}`, `${b} is not right. ${why}`], [`Neither: the two fractions are equal`, `They are not equal. ${why}`], [`${a}: ${Bad}`, `${a} is right, but not for that reason. ${why}`]], why);
 };
 const juReason: Gen = (rnd, level) => {
   const den = rnd() < 0.5, [x, y] = den ? sameDen(rnd) : sameNum(rnd), [p, q] = cmpv(x, y) > 0 ? [x, y] : [y, x], why = den ? denWhy(x, y) : numWhy(x, y);
@@ -798,7 +798,7 @@ const juFair: Gen = (rnd, level) => {
 };
 const juEq: Gen = (rnd, level) => {
   const [x, y] = pick(rnd, EQ.filter(([a, b]) => b[0] !== a[0])), nm = who(rnd), why = whyEq(x, y);
-  return tq(level, `${nm} says ${S(y)} > ${S(x)} because ${y[0]} > ${x[0]} and ${y[1]} > ${x[1]}. Is ${nm} right?`, `No: they are equal, ${S(x)} = ${S(y)}`, [[`Yes: ${y[0]} > ${x[0]} and ${y[1]} > ${x[1]}`, `Bigger numbers do not make a bigger fraction. ${why}`], [`No: ${S(x)} is greater`, `They are the same size. ${why}`], [`Yes: 1/${y[1]} parts are bigger`, `1/${y[1]} parts are smaller. ${why}`]], why);
+  return tq(level, `${nm} says ${S(y)} > ${S(x)} because ${y[0]} > ${x[0]} and ${y[1]} > ${x[1]}. Is ${nm} right?`, `No: they are equal, ${S(x)} = ${S(y)}`, [[`Yes: both numbers of ${S(y)} are greater`, `Bigger numbers do not make a bigger fraction. ${why}`], [`No: ${S(x)} is greater than ${S(y)}`, `They are the same size. ${why}`], [`Yes: 1/${y[1]} parts are bigger`, `1/${y[1]} parts are smaller. ${why}`]], why);
 };
 const juOne: Gen = (rnd, level) => re(() => {
   const x = pick(rnd, PROPER), n = pick(rnd, [2, 3, 4, 6]), y: Fr = [n + int(rnd, 1, Math.max(1, n - 1)), n], nm = who(rnd);

@@ -3,6 +3,7 @@
 import courseJson from "../../data/math/course.json";
 import { powerOfTenQuiz } from "./gen-power-of-ten";
 import { countLanternsQuiz } from "./gen-count-lanterns";
+import { safeQuiz } from "./safe";
 import type { CountPic } from "../render/art-count";
 import type { GkChapter } from "./gk";
 import type { Units } from "./units";
@@ -48,6 +49,7 @@ export interface Chapter {
   name: string;
   kind: "number" | "words";
   intro: IntroPart[];
+  /** The written questions. The published game leaves them out of number chapters (vite.config.ts): only `questionsFor` may need them. */
   sets: { questions: Question[] }[];
   /** A chapter with measurement units (owner, 11 Dec 2026): `intro` and `sets` above are Metric, this is US. */
   us?: { intro: IntroPart[]; sets: { questions: Question[] }[] };
@@ -141,11 +143,14 @@ export function loadGrades(entries: ChapterEntry[]): Promise<void> {
   })).then(() => undefined);
 }
 
+/** The chapter's question maker, without the safety check (`questionsFor` is the way to a quiz). */
+export const makerOf = (ch: Chapter): ((rnd: () => number) => Question[]) | undefined => (ch.sys === "us" ? GENERATORS_US : GENERATORS)[ch.id];
+
 /** The 6 questions of a new quiz on this chapter: generated where the chapter has a generator; a word or idea chapter
  * gives the nickname's block (1–5, in turn: Content safety); else a fixed set at random. */
 export function questionsFor(ch: Chapter, rnd: () => number = Math.random, block?: number): Question[] {
-  const gen = (ch.sys === "us" ? GENERATORS_US : GENERATORS)[ch.id];
-  if (gen) return gen(rnd);
+  const gen = makerOf(ch);
+  if (gen) return safeQuiz(gen, rnd);
   if (ch.kind === "words" && block !== undefined) return ch.sets[(block - 1) % ch.sets.length].questions;
   return ch.sets[Math.floor(rnd() * ch.sets.length)].questions;
 }

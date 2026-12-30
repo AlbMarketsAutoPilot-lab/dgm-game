@@ -44,6 +44,20 @@ const offline = (): Plugin => {
 // Audit T1 (owner, 10 Dec 2026): one file per grade for its chapter texts, loaded only when that grade is opened.
 const mathChunks = (id: string) => { const m = /data[\\/]math[\\/](\w+)[\\/][^\\/]+\.json$/.exec(id); return m ? `math-${m[1]}` : undefined; };
 
+// Owner, 30 Dec 2026: every number chapter makes its own questions, so the published game leaves out their written set 1
+// (3/4 of a grade's texts; the tests and the development page keep it).
+const noSets = (): Plugin => ({
+  name: "no-written-sets",
+  apply: "build",
+  enforce: "pre",
+  transform(code, id) {
+    if (!mathChunks(id)) return;
+    const { sets, us, ...ch } = JSON.parse(code);
+    if (ch.kind !== "number") return;
+    return { code: JSON.stringify(us ? { ...ch, us: { intro: us.intro } } : ch), map: null };
+  },
+});
+
 // Development server only (the published game is not touched): the links to the over 1,200 voice clips are written into the
 // quiz screen as one list. Otherwise every opening of the game loads one small file per clip, which made the browser
 // checks slow. Voice clips added while the server runs show after a restart.
@@ -63,7 +77,7 @@ const voiceList = (): Plugin => ({
 export default defineConfig({
   // Relative asset paths, so the build works on GitHub Pages and inside the Android app (Steps 7–8).
   base: "./",
-  plugins: [csp(), offline(), voiceList()],
+  plugins: [csp(), offline(), noSets(), voiceList()],
   // Sounds are always separate files in the package (never written into the script): the offline worker stores them,
   // and the security policy loads only the game's own files.
   build: { assetsInlineLimit: (file) => (file.endsWith(".mp3") ? false : undefined), rollupOptions: { output: { manualChunks: mathChunks } } },

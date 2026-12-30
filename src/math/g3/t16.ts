@@ -182,7 +182,7 @@ function rcText(rnd: Rnd, level: Level): Question {
 function rcExpr(rnd: Rnd, level: Level): Question {
   const u = pick(rnd, units()), [w, h] = re(() => { const w = int(rnd, L3(level, 5, 7, 9), L3(level, 9, 12, 14)), h = int(rnd, 3, 8); return w !== h && w * h !== 2 * (w + h) ? [w, h] : undefined; });
   const R = `${E(2, w)} + ${E(2, h)}`, why = `A rectangle has 2 sides of ${w} and 2 sides of ${h}.`;
-  return textQ(level, "Which expression gives the perimeter of the rectangle?", R, shuffled(rnd, [[E(w, h), `${E(w, h)} gives the area. ${why}`], [`${E(2, w)} + ${h}`, `That leaves out a side of ${h}. ${why}`], [`${w} + ${h}`, `That adds only 2 sides. ${why}`], [E(4, w), `Only 2 sides are ${w} long. ${why}`]]), `${dot(R)} ${why}`, { pic: rectL(w, h, u) });
+  return textQ(level, "Which expression gives the perimeter of the rectangle?", R, shuffled(rnd, [[E(w, h), `${E(w, h)} gives the area. ${why}`], [`${E(2, w)} + ${h}`, `That leaves out a side of ${h}. ${why}`], [`${E(4, w)} + ${E(4, h)}`, `That counts every side twice. ${why}`]]), `${dot(R)} ${why}`, { pic: rectL(w, h, u) });
 }
 
 // ---- 16-2: squares and rectangles by their properties ----

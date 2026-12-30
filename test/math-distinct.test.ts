@@ -2,9 +2,10 @@
 // equal value, never the same digits with and without the small line (src/math/distinct.ts).
 import { appendFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { COURSE, inUnits, loadChapter, loadGrades, questionsFor } from "../src/math/course";
+import { COURSE, inUnits, loadChapter, loadGrades, makerOf } from "../src/math/course";
 import { clash, distinct } from "../src/math/distinct";
-import { seeded } from "../src/math/gk";
+import { sound } from "../src/math/safe";
+import { seeded } from "../src/math/seeded";
 
 const L = "\u0305", RUNS = Number(process.env.DISTINCT_RUNS ?? 25), FROM = Number(process.env.DISTINCT_FROM ?? 1);
 const GRADES = (process.env.DISTINCT_GRADE ?? "gk,g1,g2,g3,g4,g5,g6,g7,g8,alg1").split(",");
@@ -25,9 +26,9 @@ describe("the 4 answers show 4 different numbers", () => {
     for (const e of es) {
       const ch = loadChapter(e)!;
       for (const c of ch.us ? [inUnits(ch, "metric"), inUnits(ch, "us")] : [ch])
-        for (let k = FROM; k < FROM + RUNS; k++) questionsFor(c, seeded(k)).forEach((q, i) => {
+        for (let k = FROM; k < FROM + RUNS; k++) makerOf(c)!(seeded(k)).forEach((q, i, quiz) => {
           const o = [q.answer, ...q.wrong.map((w) => w.option)];
-          if (q.optionPics || distinct(o)) return;
+          if ((q.optionPics || distinct(o)) && (i || sound(quiz))) return; // the makers themselves: the safety check of a new quiz (safe.ts) must never be needed
           const id = `${e.id} question ${i + 1}`, b = bad.get(id) ?? { n: 0, ex: `${q.question} → ${o.join(" ; ")}` };
           b.n++; bad.set(id, b);
         });

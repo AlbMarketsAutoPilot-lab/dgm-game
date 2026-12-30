@@ -17,7 +17,7 @@ import { $, cap, co, F, half, isInt, type NC, nu, Q6 as q5 } from "../g6/t05";
 // ---- small helpers ----
 export type Ex = Partial<Question>;
 type XY = [number, number];
-export const Q6 = (...f: Gen[]) => { const g = q5(...f); return (r: Rnd): Question[] => g(r).map((q) => ({ ...q, question: tidy(q.question), answer: tidy(q.answer), right: tidy(q.right), wrong: q.wrong.map((w) => ({ ...w, option: tidy(w.option), text: tidy(w.text) })) })); };
+export const Q6 = (...f: Gen[]) => { const g = q5(...f); return (r: Rnd): Question[] => g(r).map((q) => ({ ...q, question: tidy(q.question), answer: tidy(q.answer), right: tidy(q.right), wrong: q.wrong.map((w) => ({ ...w, option: tidy(w.option), text: tidy(w.text) })), ...(q.optionPics ? { optionPics: Object.fromEntries(Object.entries(q.optionPics).map(([k, p]) => [tidy(k), p])) } : {}) })); };
 /** a number: decimals beside a whole answer are allowed */
 export const nd = (r: Rnd, l: Level, q: string, v: number, c: NC[], why: string, ex?: Ex) => nu(r, l, q, v, c, why, { d: true, ...(ex ? { ex } : {}) });
 export const nm = (r: Rnd, l: Level, q: string, v: number, c: NC[], why: string) => nu(r, l, q, v, c, why, { m: true });

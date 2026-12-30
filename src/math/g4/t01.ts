@@ -553,15 +553,15 @@ const ctOrder: Gen = (rnd, level) => {
 const ctArg: Gen = (rnd, level) => {
   const nm = who(rnd), S = pick(rnd, SETS), [P, Q] = shuffled(rnd, NAMES4).slice(0, 2), digits = pick(rnd, [true, false]);
   let a: number, b: number, said: string, right: string, slip: string;
-  if (digits) { a = num(rnd, 5, 1, (y) => dig(y)[4] >= 7); b = num(rnd, 6, 1, (y) => dig(y)[5] === 1); said = `${dig(a)[4]} is greater than 1`; right = `No: ${cm(b)} has more digits, so it is greater`; slip = `Yes: ${dig(a)[4]} is greater than 1`; }
+  if (digits) { a = num(rnd, 5, 1, (y) => dig(y)[4] >= 7); b = num(rnd, 6, 1, (y) => dig(y)[5] === 1); said = `${dig(a)[4]} is greater than 1`; right = `No: ${cm(b)} has more digits, so it is greater`; slip = `Yes: the first digit decides, and ${dig(a)[4]} > 1`; }
   else {
     const p = int(rnd, 3, 4), B = num(rnd, 6, 0, (y) => dig(y)[0] <= 8), ds = dig(B);
     ds[p] = int(rnd, 0, ds[p] - 1); for (let i = 1; i < p; i++) ds[i] = int(rnd, 0, 9); ds[0] = int(rnd, dig(B)[0] + 1, 9);
     a = Number([...ds].reverse().join("")); b = B;
-    said = `its ones digit, ${dig(a)[0]}, is greater than ${dig(b)[0]}`; right = `No: the ${PL[p]} digits decide`; slip = `Yes: ${dig(a)[0]} is more than ${dig(b)[0]}`;
+    said = `its ones digit, ${dig(a)[0]}, is greater than ${dig(b)[0]}`; right = `No: the ${PL[p]} digits decide`; slip = `Yes: the ones digits decide, ${dig(a)[0]} > ${dig(b)[0]}`;
   }
   const pic: CountPic = { kind: "table", head: S.head, rows: [[P, a], [Q, b]], comma: true }, w = why(a, b);
-  return textQ(level, `${nm} says ${P} ${S.has} more ${S.what} than ${Q} because ${said}. Is ${nm} right?`, right, [[slip, `${digits ? "The first digits decide only when the numbers have the same number of digits." : "The ones digits decide only when all the other digits are the same."} ${w}`], [`Yes: ${cm(a)} has more digits`, `Count the digits again: ${cm(a)} has ${len(a)} and ${cm(b)} has ${len(b)}. ${w}`], ["No: they are the same", `The numbers are different. ${w}`]], `${right}. ${w}`, { pic });
+  return textQ(level, `${nm} says ${P} ${S.has} more ${S.what} than ${Q} because ${said}. Is ${nm} right?`, right, [[slip, `${digits ? "The first digits decide only when the numbers have the same number of digits." : "The ones digits decide only when all the other digits are the same."} ${w}`], [`Yes: ${cm(a)} has more digits`, `Count the digits again: ${cm(a)} has ${len(a)} and ${cm(b)} has ${len(b)}. ${w}`], ["No: the two numbers are the same", `The numbers are different. ${w}`]], `${right}. ${w}`, { pic });
 };
 
 /** "What is the greatest (least) whole number that rounds to 45,000 when rounded to the nearest thousand?" */

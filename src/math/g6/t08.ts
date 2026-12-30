@@ -69,18 +69,18 @@ const word = (n: number, c: Cx) => `${n} ${n === 1 ? c.e : c.es}`;
 // ======================= 8.1.1: statistical questions =======================
 /** a statistical question, three with one answer, and what the first asks about one person or thing */
 const SQ: [string, string, string, string][] = [
-  ["How old are the players on the team?", "How old is the captain of the team?", "How many players are on the team?", "In which year did the team start?"],
-  ["How long do the students in my class sleep?", "How long did I sleep last night?", "How many students are in my class?", "What time did I get up today?"],
-  ["How many pages do the books in our library have?", "How many pages does this book have?", "How many books did I borrow?", "Who wrote this book?"],
-  ["How much do the dogs in our town weigh?", "How much does my dog weigh?", "How many legs does a dog have?", "What is the name of your dog?"],
-  ["How far do the students in our school walk to school?", "How far is it from my home to school?", "In which street is our school?", "How many doors does our school have?"],
-  ["How many pets do the families in our street have?", "How many pets does my family have?", "How many houses are in our street?", "How long is our street?"],
-  ["How much do the visitors of the zoo spend?", "How much does one ticket for the zoo cost?", "How many lions live in the zoo?", "When does the zoo open today?"],
-  ["How many texts do sixth graders send in a day?", "How many texts did I send today?", "What is my phone number?", "How much did my phone cost?"],
-  ["How tall are the sunflowers in the garden?", "How tall is the oldest tree in the garden?", "How many roses grow in the garden?", "Who planted the oldest tree?"],
-  ["How many goals do the teams of our league score?", "How many goals did we score yesterday?", "How many teams play in our league?", "Who won the first match?"],
+  ["How old are the players on the team?", "How old is the captain of the team?", "How many players are on the team?", "In which year did the team play its first match?"],
+  ["How long do the students in my class sleep?", "How long did I sleep last night?", "How many students are in my class this year?", "At what time did I get up this morning?"],
+  ["How many pages do the books in our library have?", "How many pages does this book have?", "How many books did I borrow from the library?", "Who wrote the oldest book in our library?"],
+  ["How much do the dogs in our town weigh?", "How much does my dog weigh?", "How much does one bag of dog food weigh?", "What is the name of the dog next door?"],
+  ["How far do the students in our school walk to school?", "How far is it from my home to school?", "In which street of our town is our school?", "How many doors does our school building have?"],
+  ["How many pets do the families in our street have?", "How many pets does my family have?", "How many houses are there in our street?", "How long is our street from end to end?"],
+  ["How much do the visitors of the zoo spend?", "How much does one ticket for the zoo cost?", "How many lions live in the zoo this year?", "At what time does the zoo open today?"],
+  ["How many texts do sixth graders send in a day?", "How many texts did I send today?", "What is the phone number of our school?", "How much did my phone cost in the store?"],
+  ["How tall are the sunflowers in the garden?", "How tall is the oldest tree in the garden?", "How many roses grow in the garden?", "Who planted the oldest tree in the garden?"],
+  ["How many goals do the teams of our league score?", "How many goals did we score yesterday?", "How many teams play in our league?", "Who won the first match of our league?"],
   ["How hot are the days in July?", "How hot was it at noon today?", "How many days does July have?", "Which day is it today?"],
-  ["How fast do the students in my class read?", "How many words are in this poem?", "What is the title of the poem?", "How many poems did I read?"],
+  ["How fast do the students in my class read?", "How many words are there in the first poem?", "What is the title of the poem on page 12?", "How many poems did I read in the last week?"],
 ];
 const one1 = "This question has just one answer, and the answer does not vary.", many1 = "The answers to this question vary, so it is statistical.";
 const sqA: Gen = (r, l) => {

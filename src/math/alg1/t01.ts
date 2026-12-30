@@ -60,7 +60,7 @@ const sas: Gen[] = [
 ];
 
 // ======================= 1.1.2 rational and irrational results =======================
-const AR = "Always rational", AI = "Always irrational", SO = "Rational or irrational, it depends", NR = "Never a real number";
+const AR = "Always rational", AI = "Always irrational", SO = "It can be either", NR = "Never a real number";
 type Kd = { t: string; e: string[]; a: string; y: string };
 const KND: Kd[] = [
   { t: "a and b are rational numbers.", e: ["a + b", `a ${M} b`, `a ${X} b`], a: AR, y: "Fractions of integers added, subtracted or multiplied give a fraction of integers again." },

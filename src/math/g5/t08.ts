@@ -732,7 +732,7 @@ const sfPick: Gen = (rnd, level) => {
 };
 const sfBetween: Gen = (rnd, level) => {
   const [x, y] = fit((): [R, R] => [M(rnd, 1, 4, [2, 3, 4, 5, 6, 8]), F(rnd, [3, 4, 5, 6, 7, 8, 9], 2)], (x, y) => !same(mul(x, y), [1, 1]));
-  return tq(level, form(rnd, `One factor is greater than 1, the other is less than 1. How big is ${ex([x, y])}?`, `What is true about ${ex([x, y])}, without multiplying?`), `Between ${S(y)} and ${S(x)}`, shuffled(rnd, [[`More than ${S(x)}`, `${S(y)} is less than 1, so the product is less than ${S(x)}.`], [`Less than ${S(y)}`, `${S(x)} is greater than 1, so the product is greater than ${S(y)}.`], [`Equal to ${S(x)}`, `Only 1 times ${S(x)} is equal to ${S(x)}.`]]), `${S(y)} makes ${S(x)} smaller, and ${S(x)} makes ${S(y)} greater.`);
+  return tq(level, form(rnd, `One factor is greater than 1, the other is less than 1. How big is ${ex([x, y])}?`, `What is true about ${ex([x, y])}, without multiplying?`), `Between ${S(y)} and ${S(x)}`, shuffled(rnd, [[`Between ${S(x)} and ${Math.floor(x[0] / x[1]) + 1}`, `${S(y)} is less than 1, so the product is less than ${S(x)}.`], [`Between 0 and ${S(y)}`, `${S(x)} is greater than 1, so the product is greater than ${S(y)}.`], [`Equal to ${S(x)}`, `Only 1 times ${S(x)} is equal to ${S(x)}.`]]), `${S(y)} makes ${S(x)} smaller, and ${S(x)} makes ${S(y)} greater.`);
 };
 const sfFactor: Gen = (rnd, level) => {
   const x = rnd() < 0.5 ? F(rnd, [3, 4, 5, 6, 7, 8, 9], 2) : M(rnd, 2, 6, [2, 3, 4, 5, 6, 8]), up = rnd() < 0.5, n = pick(rnd, [4, 5, 6, 7, 8, 9]), G = MX(rnd), g2 = imp(rnd), l1 = F(rnd, [3, 4, 5, 6, 8, 9, 10]), l2 = re(() => { const f = F(rnd, [3, 4, 5, 6, 8, 9, 10]); return same(f, l1) ? undefined : f; }), A = up ? G : l1;
