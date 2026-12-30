@@ -1,0 +1,149 @@
+{
+  "id": "alg1-7.5.1",
+  "number": "7.5.1",
+  "name": "Factor quadratics with leading coefficient 1",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Product and sum",
+      "text": "In (x + p)(x + q), the last number is the product of p and q, and the number in front of x is their sum. So to factor x² + bx + c, look for two numbers with the product c and the sum b. If c is positive, both have the same sign, the sign of b. If c is negative, the signs are different, and the larger number has the sign of b. List the pairs of factors of c and test their sums. Multiply back to check."
+    },
+    {
+      "heading": "Example",
+      "text": "x² + 90x − 1,000: the numbers 100 and −10 have the product −1,000 and the sum 90. It is **(x + 100)(x − 10)**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Factor k² + 11k + 30. Which product is it?",
+          "answer": "(k + 5)(k + 6)",
+          "wrong": [
+            {
+              "option": "(k − 10)(k − 3)",
+              "text": "The first and the last term fit, but the middle term would be −13k. You need two numbers with the product 30 and the sum 11: 5 and 6."
+            },
+            {
+              "option": "(k − 1)(k − 30)",
+              "text": "The first and the last term fit, but the middle term would be −31k. You need two numbers with the product 30 and the sum 11: 5 and 6."
+            },
+            {
+              "option": "(k − 5)(k − 6)",
+              "text": "The first and the last term fit, but the middle term would be −11k. You need two numbers with the product 30 and the sum 11: 5 and 6."
+            }
+          ],
+          "right": "(k + 5)(k + 6). You need two numbers with the product 30 and the sum 11: 5 and 6."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Factor x² + 7x − 8. Which product is it?",
+          "answer": "(x + 8)(x − 1)",
+          "wrong": [
+            {
+              "option": "(x + 1)(x − 8)",
+              "text": "The first and the last term fit, but the middle term would be −7x. You need two numbers with the product −8 and the sum 7: 8 and −1."
+            },
+            {
+              "option": "(x − 2)(x + 4)",
+              "text": "The first and the last term fit, but the middle term would be 2x. You need two numbers with the product −8 and the sum 7: 8 and −1."
+            },
+            {
+              "option": "(x − 8)(x − 1)",
+              "text": "Multiplied out, that is x² − 9x + 8. You need two numbers with the product −8 and the sum 7: 8 and −1."
+            }
+          ],
+          "right": "(x + 8)(x − 1). You need two numbers with the product −8 and the sum 7: 8 and −1."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "a² − 9a − 52 is a product of two binomials. Which one is a factor of it?",
+          "answer": "a − 13",
+          "wrong": [
+            {
+              "option": "a − 4",
+              "text": "The other number would be 13, but then the sum is 9, not −9. It is (a − 13)(a + 4): the numbers have the product −52 and the sum −9."
+            },
+            {
+              "option": "a + 2",
+              "text": "The other number would be −26, but then the sum is −24, not −9. It is (a − 13)(a + 4): the numbers have the product −52 and the sum −9."
+            },
+            {
+              "option": "a + 26",
+              "text": "The other number would be −2, but then the sum is 24, not −9. It is (a − 13)(a + 4): the numbers have the product −52 and the sum −9."
+            }
+          ],
+          "right": "a − 13. It is (a − 13)(a + 4): the numbers have the product −52 and the sum −9."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which two numbers help you factor x² − 25x + 150?",
+          "answer": "−15 and −10",
+          "wrong": [
+            {
+              "option": "15 and 10",
+              "text": "Their product is 150, but their sum is 25. Their product is 150, and their sum is −25."
+            },
+            {
+              "option": "−12 and −13",
+              "text": "Their sum is −25, but their product is 156. Their product is 150, and their sum is −25."
+            },
+            {
+              "option": "−1 and −150",
+              "text": "Their product is 150, but their sum is −151. Their product is 150, and their sum is −25."
+            }
+          ],
+          "right": "−15 and −10. Their product is 150, and their sum is −25."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which product is equal to x² + 8xy + 15y²?",
+          "answer": "(x + 3y)(x + 5y)",
+          "wrong": [
+            {
+              "option": "(x + 15y)(x + y)",
+              "text": "The first and the last term fit, but the middle term would be 16xy. You need two numbers with the product 15 and the sum 8: 3 and 5."
+            },
+            {
+              "option": "(x − y)(x − 15y)",
+              "text": "The first and the last term fit, but the middle term would be −16xy. You need two numbers with the product 15 and the sum 8: 3 and 5."
+            },
+            {
+              "option": "(x + 3y)(x − 5y)",
+              "text": "Multiplied out, that is x² − 2xy − 15y². You need two numbers with the product 15 and the sum 8: 3 and 5."
+            }
+          ],
+          "right": "(x + 3y)(x + 5y). You need two numbers with the product 15 and the sum 8: 3 and 5."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "x² + bx − 60 is a product of two binomials with whole numbers. Which value can b have?",
+          "answer": "−4",
+          "wrong": [
+            {
+              "option": "−5",
+              "text": "No two whole numbers have the product −60 and the sum −5. 6 and −10 have the product −60 and the sum −4."
+            },
+            {
+              "option": "−8",
+              "text": "No two whole numbers have the product −60 and the sum −8. 6 and −10 have the product −60 and the sum −4."
+            },
+            {
+              "option": "−6",
+              "text": "No two whole numbers have the product −60 and the sum −6. 6 and −10 have the product −60 and the sum −4."
+            }
+          ],
+          "right": "−4. 6 and −10 have the product −60 and the sum −4."
+        }
+      ]
+    }
+  ]
+}

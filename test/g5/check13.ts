@@ -90,10 +90,10 @@ const T: S[] = [
   [`${WHO} buys ${Z} notebooks for \\$${Z} each and ${Z} pens for \\$${Z} each\\.`, `the dollars ${WHO} pays`, (a, b, c, d) => a * b + c * d, (_a, b, _c, d) => [`${b} + ${d}`, "dollars for 1 notebook + 1 pen"], [`Now ${WHO} buys ${Z} more of each\\.`, (k, a, b, c, d) => (a + k) * b + (c + k) * d]],
   [`A team has ${Z} players, and ${Z} of them stay home\\. The others share ${Z} orange slices equally\\.`, "the number of slices each player gets", (a, b, c) => c / (a - b), (a, b) => [`${a} − ${b}`, "players who share the slices"]],
   [`A show sells ${Z} adult tickets for \\$${Z} each and ${Z} child tickets for \\$${Z} each\\.`, "the dollars from all the tickets", (a, b, c, d) => a * b + c * d, (a, b) => [`${a} × ${b}`, "dollars from adult tickets"]],
-  [`${WHO}'s aunt works ${Z} hours on Monday and ${Z} hours on Tuesday\\. She gets \\$${Z} an hour\\.`, "the dollars she gets for both days", (a, b, c) => (a + b) * c, (a, b) => [`${a} + ${b}`, "hours she works on both days"], [`Now she gets \\$${Z} more an hour\\.`, (k, a, b, c) => (a + b) * (c + k)]],
+  [`${WHO}'s aunt works ${Z} hours on Monday and ${Z} hours on Tuesday for \\$${Z} an hour\\.`, "the dollars for both days", (a, b, c) => (a + b) * c, (a, b) => [`${a} + ${b}`, "hours of work on both days"], [`Now the pay is \\$${Z} more an hour\\.`, (k, a, b, c) => (a + b) * (c + k)]],
   [`${WHO} picks ${Z} baskets of ${Z} pears, gives ${Z} pears away, and puts the rest into ${Z} equal bags\\.`, "the number of pears in each bag", (a, b, c, d) => (a * b - c) / d, (a, b, c) => [`${a} × ${b} − ${c}`, "pears that are left"]],
   [`A club has ${Z} shelves\\. Each shelf holds ${Z} books and ${Z} games\\. ${Z} of these things are lent out\\.`, "the number of things still on the shelves", (a, b, c, d) => a * (b + c) - d, (_a, b, c) => [`${b} + ${c}`, "things on one shelf"], [`Now each shelf gets ${Z} more games\\.`, (k, a, b, c, d) => a * (b + c + k) - d]],
-  [`A bus ride costs \\$${Z}\\. In ${Z} weeks, Sam's uncle takes ${Z} rides a week\\. A pass for all those rides costs \\$${Z}\\.`, "the dollars he saves with the pass", (a, b, c, d) => a * b * c - d, (_a, b, c) => [`${c} × ${b}`, "rides in all the weeks"]],
+  [`A bus ride costs \\$${Z}\\. In ${Z} weeks, Sam's uncle takes ${Z} rides a week\\. A pass for all those rides costs \\$${Z}\\.`, "the dollars the pass saves", (a, b, c, d) => a * b * c - d, (_a, b, c) => [`${c} × ${b}`, "rides in all the weeks"]],
   [`A school has \\$${Z} for sports\\. It buys ${Z} balls for \\$${Z} each and ${Z} nets for \\$${Z} each\\. ${Z} teams share the rest equally\\.`, "the number of dollars each team gets", (a, b, c, d, e, f) => (a - b * c - d * e) / f],
   [`A hotel has ${Z} floors\\. Each floor has ${Z} big rooms and ${Z} halls with ${Z} small rooms each\\. ${Z} rooms are closed\\.`, "the number of open rooms", (a, b, c, d, e) => a * (b + c * d) - e],
   [`A bakery makes ${Z} muffins and ${Z} rolls an hour for ${Z} hours and packs them all in boxes of ${Z}\\.`, "the number of boxes", (a, b, c, d) => ((a + b) * c) / d],
@@ -120,7 +120,7 @@ const NUMQ: [string, (...n: number[]) => number][] = [
   [`A museum had ${Z} visitors in ${Z} days, the same number each day\\. How many visitors come in ${Z} days if this goes on\\?`, (a, b, c) => { expect(a % b).toBe(0); return (a / b) * c; }],
   [`A school needs \\$${Z} for a new playground\\. ${Z} classes raise \\$${Z} each\\. How many dollars are still missing\\?`, (a, b, c) => a - b * c],
   [`A train has ${Z} cars with ${Z} seats each\\. It rides for ${Z} minutes with ${Z} people, one in each seat\\. How many seats are empty\\?`, (a, b, _t, p) => a * b - p],
-  [`A ${Z}-year-old club has ${Z} stamps\\. It sells ${Z} of them and puts the rest into ${Z} albums, the same number in each\\. How many stamps are in each album\\?`, (_t, a, b, c) => (a - b) / c],
+  [`An? ${Z}-year-old club has ${Z} stamps\\. It sells ${Z} of them and puts the rest into ${Z} albums, the same number in each\\. How many stamps are in each album\\?`, (_t, a, b, c) => (a - b) / c],
 ];
 
 export function checkT13(q0: Question): boolean | null {

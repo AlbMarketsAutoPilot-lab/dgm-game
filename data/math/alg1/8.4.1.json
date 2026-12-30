@@ -1,0 +1,293 @@
+{
+  "id": "alg1-8.4.1",
+  "number": "8.4.1",
+  "name": "Interpret parts of quadratic expressions: word problems",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "What does this part mean?",
+      "text": "Look at one part at a time, and ask when it is 0 and which unit it has. For a height at the time t, the number without t is the height at the start. The number in front of t is the speed at the start. In vertex form, the vertex gives the time and the height of the highest point. In factored form, the zeros are the times on the ground. If money is price times number, one factor is the price, and the other is the number sold. All forms of one expression have the same value, but each shows something else."
+    },
+    {
+      "heading": "Example",
+      "text": "P(x) = −(x − 200)² + 7,000 is a profit at the price x. It is greatest at the price 200: **7,000 dollars**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "h(t) = −5t² + 25t + 250 is the height of a stone in meters after t seconds. What does 250 tell?",
+          "answer": "It starts at a height of 250 meters",
+          "wrong": [
+            {
+              "option": "Its greatest height is 250 meters",
+              "text": "The greatest height is at the vertex, not at t = 0. For t = 0, the other terms are 0, so 250 is the height at the start."
+            },
+            {
+              "option": "It lands after 250 seconds",
+              "text": "250 is a height. It lands when the height is 0. For t = 0, the other terms are 0, so 250 is the height at the start."
+            },
+            {
+              "option": "It rises 250 meters each second",
+              "text": "The number without t does not change with the time. For t = 0, the other terms are 0, so 250 is the height at the start."
+            }
+          ],
+          "right": "It starts at a height of 250 meters. For t = 0, the other terms are 0, so 250 is the height at the start."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A store sells backpacks at x dollars each. The profit in dollars is P(x) = −3(x − 64)² + 3,200. What does 64 tell?",
+          "answer": "The profit is greatest at a price of $64",
+          "wrong": [
+            {
+              "option": "The greatest profit is $64",
+              "text": "The greatest profit is the height of the vertex, $3,200. The square is 0 at x = 64. Everywhere else, something is subtracted from 3,200."
+            },
+            {
+              "option": "The profit is 0 at a price of $64",
+              "text": "At x = 64, the square is 0, but the profit is $3,200. The square is 0 at x = 64. Everywhere else, something is subtracted from 3,200."
+            },
+            {
+              "option": "The price goes up by $64",
+              "text": "64 is the price x where the square is 0. The square is 0 at x = 64. Everywhere else, something is subtracted from 3,200."
+            }
+          ],
+          "right": "The profit is greatest at a price of $64. The square is 0 at x = 64. Everywhere else, something is subtracted from 3,200."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A model rocket is in the air. Its height after t seconds is h(t) = −5t(t − 7), in meters. What does 7 tell?",
+          "answer": "It lands after 7 seconds",
+          "wrong": [
+            {
+              "option": "Its greatest height is 7 meters",
+              "text": "7 is a time, not a height. At t = 7, the factor t − 7 is 0, so the height is 0."
+            },
+            {
+              "option": "It starts at a height of 7 meters",
+              "text": "7 is a time: t − 7 is 0 at t = 7. At t = 7, the factor t − 7 is 0, so the height is 0."
+            },
+            {
+              "option": "It rises for 7 seconds",
+              "text": "It rises only until the vertex. At t = 7, the height is 0. At t = 7, the factor t − 7 is 0, so the height is 0."
+            }
+          ],
+          "right": "It lands after 7 seconds. At t = 7, the factor t − 7 is 0, so the height is 0."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A bike shop sells 570 rentals at $44 each. For each $1 more, it sells 5 fewer. After x such steps, it takes in (44 + x)(570 − 5x) dollars. What is 570 − 5x?",
+          "answer": "The number of rentals sold",
+          "wrong": [
+            {
+              "option": "The money that comes in",
+              "text": "The money is the product of both factors. It starts with 570 and loses 5 for each step."
+            },
+            {
+              "option": "The change in the number of rentals",
+              "text": "The number sold changes by 5x. That is only a part of this factor. It starts with 570 and loses 5 for each step."
+            },
+            {
+              "option": "The new price of one bike rental",
+              "text": "The price is the other factor, 44 + x. It starts with 570 and loses 5 for each step."
+            }
+          ],
+          "right": "The number of rentals sold. It starts with 570 and loses 5 for each step."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "h(t) = −5t² + 15t + 20 is the height of a firework in meters after t seconds. What does 15 tell?",
+          "answer": "Its speed at the start is 15 meters per second",
+          "wrong": [
+            {
+              "option": "It falls 15 meters each second",
+              "text": "The term 15t is positive, so it goes up at first. Without gravity, the height would be 15t + 20: 15 meters more each second."
+            },
+            {
+              "option": "Its greatest height is 15 meters",
+              "text": "15 is multiplied by a time, so it is a speed. Without gravity, the height would be 15t + 20: 15 meters more each second."
+            },
+            {
+              "option": "It starts at a height of 15 meters",
+              "text": "The height at the start is the number without t, 20. Without gravity, the height would be 15t + 20: 15 meters more each second."
+            }
+          ],
+          "right": "Its speed at the start is 15 meters per second. Without gravity, the height would be 15t + 20: 15 meters more each second."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "All four rules give the same height of a firework. In which one can you read the time when it lands without calculating?",
+          "answer": "h(t) = −5(t − 12)(t + 2)",
+          "wrong": [
+            {
+              "option": "h(t) = −5(t² − 10t − 24)",
+              "text": "Here the numbers must be multiplied or factored first. This form shows the time of the landing, 12 seconds."
+            },
+            {
+              "option": "h(t) = −5t² + 50t + 120",
+              "text": "This form shows the height at the start, 120 meters. This form shows the time of the landing, 12 seconds."
+            },
+            {
+              "option": "h(t) = −5(t − 5)² + 245",
+              "text": "This form shows the greatest height, 245 meters. This form shows the time of the landing, 12 seconds."
+            }
+          ],
+          "right": "h(t) = −5(t − 12)(t + 2). This form shows the time of the landing, 12 seconds."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "What does this part mean?",
+        "text": "Look at one part at a time, and ask when it is 0 and which unit it has. For a height at the time t, the number without t is the height at the start. The number in front of t is the speed at the start. In vertex form, the vertex gives the time and the height of the highest point. In factored form, the zeros are the times on the ground. If money is price times number, one factor is the price, and the other is the number sold. All forms of one expression have the same value, but each shows something else."
+      },
+      {
+        "heading": "Example",
+        "text": "P(x) = −(x − 200)² + 7,000 is a profit at the price x. It is greatest at the price 200: **7,000 dollars**."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A ball is in the air. Its height after t seconds is h(t) = −16t² + 80t + 96, in feet. What does 96 tell?",
+            "answer": "It starts at a height of 96 feet",
+            "wrong": [
+              {
+                "option": "It lands after 96 seconds",
+                "text": "96 is a height. It lands when the height is 0. For t = 0, the other terms are 0, so 96 is the height at the start."
+              },
+              {
+                "option": "It rises 96 feet each second",
+                "text": "The number without t does not change with the time. For t = 0, the other terms are 0, so 96 is the height at the start."
+              },
+              {
+                "option": "Its greatest height is 96 feet",
+                "text": "The greatest height is at the vertex, not at t = 0. For t = 0, the other terms are 0, so 96 is the height at the start."
+              }
+            ],
+            "right": "It starts at a height of 96 feet. For t = 0, the other terms are 0, so 96 is the height at the start."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A baker sells cakes. At a price of x dollars, the profit is P(x) = −5(x − 62)² + 1,750 dollars. What does 1,750 tell?",
+            "answer": "The greatest profit is $1,750",
+            "wrong": [
+              {
+                "option": "The profit is $1,750 at a price of $0",
+                "text": "At x = 0, the square is not 0, so the profit is less. The square is 0 at x = 62. Everywhere else, something is subtracted from 1,750."
+              },
+              {
+                "option": "The profit is greatest at a price of $1,750",
+                "text": "The best price is the x-value of the vertex, $62. The square is 0 at x = 62. Everywhere else, something is subtracted from 1,750."
+              },
+              {
+                "option": "Each item brings a profit of $1,750",
+                "text": "P(x) is the profit from all items together. The square is 0 at x = 62. Everywhere else, something is subtracted from 1,750."
+              }
+            ],
+            "right": "The greatest profit is $1,750. The square is 0 at x = 62. Everywhere else, something is subtracted from 1,750."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A firework is in the air. Its height after t seconds is h(t) = −16(t − 6)(t + 1), in feet. What does 6 tell?",
+            "answer": "It lands after 6 seconds",
+            "wrong": [
+              {
+                "option": "It is highest after 6 seconds",
+                "text": "At t = 6, one factor is 0, so the height is 0. At t = 6, the factor t − 6 is 0, so the height is 0."
+              },
+              {
+                "option": "It starts at a height of 6 feet",
+                "text": "6 is a time: t − 6 is 0 at t = 6. At t = 6, the factor t − 6 is 0, so the height is 0."
+              },
+              {
+                "option": "It rises for 6 seconds",
+                "text": "It rises only until the vertex. At t = 6, the height is 0. At t = 6, the factor t − 6 is 0, so the height is 0."
+              }
+            ],
+            "right": "It lands after 6 seconds. At t = 6, the factor t − 6 is 0, so the height is 0."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A bike shop sells 220 rentals at $25 each. For each $1 more, it sells 9 fewer. After x such steps, it takes in (25 + x)(220 − 9x) dollars. What is 25 + x?",
+            "answer": "The new price of one bike rental",
+            "wrong": [
+              {
+                "option": "The change in the number of rentals",
+                "text": "The number sold changes by 9x. That is only a part of the other factor. The price starts at $25 and changes by $1 for each step."
+              },
+              {
+                "option": "The money that comes in",
+                "text": "The money is the product of both factors. The price starts at $25 and changes by $1 for each step."
+              },
+              {
+                "option": "The number of rentals sold",
+                "text": "The number sold is the other factor, 220 − 9x. The price starts at $25 and changes by $1 for each step."
+              }
+            ],
+            "right": "The new price of one bike rental. The price starts at $25 and changes by $1 for each step."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "h(t) = −16t² + 64t + 336 is the height of a firework in feet after t seconds. What does 64 tell?",
+            "answer": "Its speed at the start is 64 feet per second",
+            "wrong": [
+              {
+                "option": "It is highest after 64 seconds",
+                "text": "64 is multiplied by the time, so it is no time. Without gravity, the height would be 64t + 336: 64 feet more each second."
+              },
+              {
+                "option": "It falls 64 feet each second",
+                "text": "The term 64t is positive, so it goes up at first. Without gravity, the height would be 64t + 336: 64 feet more each second."
+              },
+              {
+                "option": "It starts at a height of 64 feet",
+                "text": "The height at the start is the number without t, 336. Without gravity, the height would be 64t + 336: 64 feet more each second."
+              }
+            ],
+            "right": "Its speed at the start is 64 feet per second. Without gravity, the height would be 64t + 336: 64 feet more each second."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "All four rules give the same height of a ball. In which one can you read the height at the start without calculating?",
+            "answer": "h(t) = −16t² + 32t + 48",
+            "wrong": [
+              {
+                "option": "h(t) = −16(t² − 2t − 3)",
+                "text": "Here the numbers must be multiplied or factored first. This form shows the height at the start, 48 feet."
+              },
+              {
+                "option": "h(t) = −16(t − 3)(t + 1)",
+                "text": "This form shows the time of the landing, 3 seconds. This form shows the height at the start, 48 feet."
+              },
+              {
+                "option": "h(t) = −16(t − 1)² + 64",
+                "text": "This form shows the greatest height, 64 feet. This form shows the height at the start, 48 feet."
+              }
+            ],
+            "right": "h(t) = −16t² + 32t + 48. This form shows the height at the start, 48 feet."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -24,5 +24,6 @@ import { CHAPTERS as T14 } from "./g5/t14";
 import { CHAPTERS as T15 } from "./g5/t15";
 import { CHAPTERS as T16 } from "./g5/t16";
 import { CHAPTERS as T17 } from "./g5/t17";
+import { polish } from "./grammar";
 
-export const G5: GkChapter[] = [...T1, ...T2, ...T3, ...T4, ...T5, ...T6, ...T7, ...T8, ...T9, ...T10, ...T11, ...T12, ...T13, ...T14, ...T15, ...T16, ...T17];
+export const G5: GkChapter[] = polish([...T1, ...T2, ...T3, ...T4, ...T5, ...T6, ...T7, ...T8, ...T9, ...T10, ...T11, ...T12, ...T13, ...T14, ...T15, ...T16, ...T17]);

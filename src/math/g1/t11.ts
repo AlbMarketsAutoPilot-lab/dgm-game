@@ -7,7 +7,7 @@
 import type { CountPic } from "../../render/art-count";
 import { cap, ex, type GkChapter, int, make, MINUS, NAMES, pick, type Rnd, shuffled } from "../gk";
 import type { IntroPart, Level, Question } from "../course";
-import { C, hund9, notTen, notWay, noun, numQ, od, ones7, pk, said7, seqOf, sumQ10, td, tens7, tensOnes8, textQ } from "./shared";
+import { C, hund9, notTen, notWay, noun, numQ, od, ones7, pk, said7, seqOf, sumQ10, td, tens7, tensOnes8, textQ, minusWhy } from "./shared";
 import { addendQ10, TIMES10 } from "./t10";
 
 const less11 = (a: number, b: number): CountPic => ({ kind: "blocks", tens: td(a), ones: od(a), away: td(b) });
@@ -36,12 +36,12 @@ function diffQ11(rnd: Rnd, level: Level, question: string, a: number, b: number,
 }
 /** "80 − ___ = 50": the tens taken away (each mistake checked by taking it away). */
 function partQ11(rnd: Rnd, level: Level, question: string, a: number, d: number, extra: Partial<Question> = {}): Question {
-  const b = a - d, no = (w: number): [number, string] => [w, w === d ? `${d} is what is left. ${a} ${MINUS} ${d} = ${b}, not ${d}.` : `${a} ${MINUS} ${w} = ${a - w}, not ${d}.`];
+  const b = a - d, no = (w: number): [number, string] => [w, w === d ? `${d} is what is left. ${a} ${MINUS} ${d} = ${b}, not ${d}.` : minusWhy(a, w, d)];
   return numQ(level, question, b, [d, ...shuffled(rnd, [b + 10, b - 10, td(b)]), b + 1, b - 1].filter((w) => w > 0 && w < a).map(no), `${b}. ${a} ${MINUS} ${b} = ${d}: ${how11(a, b)}. Check: ${d} + ${b} = ${a}.`, extra, 100);
 }
 /** "___ − 30 = 40": the start (each mistake checked by taking away). */
 function startQ11(rnd: Rnd, level: Level, question: string, b: number, d: number, extra: Partial<Question> = {}): Question {
-  const a = b + d, no = (w: number): [number, string] => [w, w <= b ? `${w} is too small to take ${b} away and keep ${d}. Add back: ${d} + ${b} = ${a}.` : `${w} ${MINUS} ${b} = ${w - b}, not ${d}.`];
+  const a = b + d, no = (w: number): [number, string] => [w, w <= b ? `${w} is too small to take ${b} away and keep ${d}. Add back: ${d} + ${b} = ${a}.` : minusWhy(w, b, d)];
   return numQ(level, question, a, [d, ...shuffled(rnd, [a + 10, a - 10, d + td(b)]), d - b, a + 1].filter((w) => w > 0).map(no), `${a}. Add back what was taken away: ${d} + ${b} = ${a}; and ${sub11(a, b)} = ${d}.`, extra, 100);
 }
 /** "Which difference is NOT 30?" (three true differences of tens and one a ten off). */
@@ -196,7 +196,7 @@ function three11(rnd: Rnd, level: Level, a: number, b: number, c: number, plusFi
 /** "Which has the greatest answer?" (four additions and subtractions of tens with different answers). */
 function greatestMix11(rnd: Rnd, level: Level): Question {
   for (;;) {
-    const l = Array.from({ length: 4 }, (_, i): [string, number] => { const x = 10 * int(rnd, 3, 9), y = 10 * int(rnd, 1, 4);
+    const l = Array.from({ length: 4 }, (_, i): [string, number] => { const x = 10 * int(rnd, 3, 9), y = 10 * int(rnd, 1, Math.min(4, x / 10)); // never below 0
       return i % 2 && x + y <= 100 ? [`${x} + ${y}`, x + y] : [sub11(x, y), x - y]; });
     if (new Set(l.map(([, v]) => v)).size < 4 || l.every(([o]) => o.includes(MINUS)) || l.every(([o]) => o.includes("+"))) continue;
     const best = l.reduce((m, x) => (x[1] > m[1] ? x : m));

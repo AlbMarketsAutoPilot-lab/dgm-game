@@ -1,0 +1,350 @@
+{
+  "id": "alg1-11.5.1",
+  "number": "11.5.1",
+  "name": "Create and interpret two-way frequency tables",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "A part of what?",
+      "text": "A two-way table sorts by two questions at once. A relative frequency is a part of a whole, so ask first: a part of what? A joint relative frequency is one cell inside the table divided by the total of all. A marginal one is a total at the edge divided by the total of all. A conditional one is a cell divided by the total of its row or its column. To make a table from percents, find the size of each group first. If both rows have the same shares, there is no association, and the numbers form a proportion."
+    },
+    {
+      "heading": "Example",
+      "text": "Of 2,000 people, 700 are teens, and 14 of the teens ski. That is **2%** of the teens, but only **0.7%** of all people."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Short: what is the marginal relative frequency?",
+          "answer": "33%",
+          "wrong": [
+            {
+              "option": "67%",
+              "text": "That is the part of all the others. 198 ÷ 600 = 33%. A marginal frequency stands at the edge of the table, and all 600 videos are 100%."
+            },
+            {
+              "option": "49%",
+              "text": "That is the whole column Not liked. 198 ÷ 600 = 33%. A marginal frequency stands at the edge of the table, and all 600 videos are 100%."
+            },
+            {
+              "option": "34%",
+              "text": "That is 1% too much. 198 ÷ 600 = 33%. A marginal frequency stands at the edge of the table, and all 600 videos are 100%."
+            }
+          ],
+          "right": "33%. 198 ÷ 600 = 33%. A marginal frequency stands at the edge of the table, and all 600 videos are 100%.",
+          "pic": {
+            "kind": "tway",
+            "cols": [
+              "Liked",
+              "Not liked",
+              "Total"
+            ],
+            "rows": [
+              "Short",
+              "Long",
+              "Total"
+            ],
+            "v": [
+              [
+                "36",
+                "162",
+                "198"
+              ],
+              [
+                "270",
+                "132",
+                "402"
+              ],
+              [
+                "306",
+                "294",
+                "600"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which kind of relative frequency is 69 ÷ 92 = 75%?",
+          "answer": "Conditional, in a row",
+          "wrong": [
+            {
+              "option": "Joint",
+              "text": "92 is the total of the row Business, and 69 is one cell of it. 92 is the total of the row Business, and 69 is one cell of it."
+            },
+            {
+              "option": "Marginal",
+              "text": "92 is the total of the row Business, and 69 is one cell of it. 92 is the total of the row Business, and 69 is one cell of it."
+            },
+            {
+              "option": "Conditional, in a column",
+              "text": "92 is the total of the row Business, and 69 is one cell of it. 92 is the total of the row Business, and 69 is one cell of it."
+            }
+          ],
+          "right": "Conditional, in a row. 92 is the total of the row Business, and 69 is one cell of it.",
+          "pic": {
+            "kind": "tway",
+            "cols": [
+              "Early",
+              "Late",
+              "Total"
+            ],
+            "rows": [
+              "Business",
+              "Vacation",
+              "Total"
+            ],
+            "v": [
+              [
+                "23",
+                "69",
+                "92"
+              ],
+              [
+                "122",
+                "126",
+                "248"
+              ],
+              [
+                "145",
+                "195",
+                "340"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Of 400 videos, 75% are short videos, and the others are long videos. 75% of the short videos and 50% of the long videos are liked. Fill in a two-way table. How many long videos are not liked?",
+          "answer": "50",
+          "wrong": [
+            {
+              "option": "49",
+              "text": "That is 1 too little. There are 300 short videos and 100 long videos. 75% of 300 is 225, and 50% of 100 is 50. 100 − 50 = 50."
+            },
+            {
+              "option": "500",
+              "text": "The percents belong to 300 and to 100, not to all 400. There are 300 short videos and 100 long videos. 75% of 300 is 225, and 50% of 100 is 50. 100 − 50 = 50."
+            },
+            {
+              "option": "250",
+              "text": "The two groups are not equally large. Take each percent of its own group. There are 300 short videos and 100 long videos. 75% of 300 is 225, and 50% of 100 is 50. 100 − 50 = 50."
+            }
+          ],
+          "right": "50. There are 300 short videos and 100 long videos. 75% of 300 is 225, and 50% of 100 is 50. 100 − 50 = 50."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "90% of 180 app orders and 55% of 40 phone orders are paid by card. Which two-way table fits?",
+          "answer": "App: 162 and 18, Phone: 22 and 18",
+          "wrong": [
+            {
+              "option": "App: 162 and 18, Phone: 18 and 22",
+              "text": "In the row Phone, the two numbers are switched. 90% of 180 is 162, and 180 − 162 = 18. 55% of 40 is 22, and 40 − 22 = 18."
+            },
+            {
+              "option": "App: 99 and 81, Phone: 36 and 4",
+              "text": "The two percents are switched. 90% of 180 is 162, and 180 − 162 = 18. 55% of 40 is 22, and 40 − 22 = 18."
+            },
+            {
+              "option": "App: 162 and 180, Phone: 22 and 40",
+              "text": "The second column must hold the rest: 180 − 162 = 18. 90% of 180 is 162, and 180 − 162 = 18. 55% of 40 is 22, and 40 − 22 = 18."
+            }
+          ],
+          "right": "App: 162 and 18, Phone: 22 and 18. 90% of 180 is 162, and 180 − 162 = 18. 55% of 40 is 22, and 40 − 22 = 18.",
+          "optionPics": {
+            "App: 162 and 18, Phone: 22 and 18": {
+              "kind": "tway",
+              "cols": [
+                "Card",
+                "Cash"
+              ],
+              "rows": [
+                "App",
+                "Phone"
+              ],
+              "v": [
+                [
+                  "162",
+                  "18"
+                ],
+                [
+                  "22",
+                  "18"
+                ]
+              ],
+              "sm": true
+            },
+            "App: 162 and 18, Phone: 18 and 22": {
+              "kind": "tway",
+              "cols": [
+                "Card",
+                "Cash"
+              ],
+              "rows": [
+                "App",
+                "Phone"
+              ],
+              "v": [
+                [
+                  "162",
+                  "18"
+                ],
+                [
+                  "18",
+                  "22"
+                ]
+              ],
+              "sm": true
+            },
+            "App: 99 and 81, Phone: 36 and 4": {
+              "kind": "tway",
+              "cols": [
+                "Card",
+                "Cash"
+              ],
+              "rows": [
+                "App",
+                "Phone"
+              ],
+              "v": [
+                [
+                  "99",
+                  "81"
+                ],
+                [
+                  "36",
+                  "4"
+                ]
+              ],
+              "sm": true
+            },
+            "App: 162 and 180, Phone: 22 and 40": {
+              "kind": "tway",
+              "cols": [
+                "Card",
+                "Cash"
+              ],
+              "rows": [
+                "App",
+                "Phone"
+              ],
+              "v": [
+                [
+                  "162",
+                  "180"
+                ],
+                [
+                  "22",
+                  "40"
+                ]
+              ],
+              "sm": true
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Rows and columns have no association. Find the number.",
+          "answer": "21",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "Equal differences are not enough. The shares in both rows must be equal. Both rows must have the same shares, so the numbers form a proportion: 27 × 77 ÷ 99 = 21."
+            },
+            {
+              "option": "20",
+              "text": "That is 1 too little. Both rows must have the same shares, so the numbers form a proportion: 27 × 77 ÷ 99 = 21."
+            },
+            {
+              "option": "83",
+              "text": "Without association, both rows have the same shares. Both rows must have the same shares, so the numbers form a proportion: 27 × 77 ÷ 99 = 21."
+            }
+          ],
+          "right": "21. Both rows must have the same shares, so the numbers form a proportion: 27 × 77 ÷ 99 = 21.",
+          "pic": {
+            "kind": "tway",
+            "cols": [
+              "Card",
+              "Cash"
+            ],
+            "rows": [
+              "App",
+              "Phone"
+            ],
+            "v": [
+              [
+                "27",
+                "?"
+              ],
+              [
+                "99",
+                "77"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What percent of the coffee drinkers are office workers?",
+          "answer": "65%",
+          "wrong": [
+            {
+              "option": "35%",
+              "text": "That is the other part of the column. All together, 40% are in this column, and 26% of all are in the cell: 26 ÷ 40 = 65%."
+            },
+            {
+              "option": "75%",
+              "text": "That is 10% too much. All together, 40% are in this column, and 26% of all are in the cell: 26 ÷ 40 = 65%."
+            },
+            {
+              "option": "14%",
+              "text": "That is the other cell of the column. All together, 40% are in this column, and 26% of all are in the cell: 26 ÷ 40 = 65%."
+            }
+          ],
+          "right": "65%. All together, 40% are in this column, and 26% of all are in the cell: 26 ÷ 40 = 65%.",
+          "pic": {
+            "kind": "tway",
+            "cols": [
+              "Coffee",
+              "Tea",
+              "Total"
+            ],
+            "rows": [
+              "Office",
+              "Remote",
+              "Total"
+            ],
+            "v": [
+              [
+                "26%",
+                "16%",
+                "42%"
+              ],
+              [
+                "14%",
+                "44%",
+                "58%"
+              ],
+              [
+                "40%",
+                "60%",
+                "100%"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

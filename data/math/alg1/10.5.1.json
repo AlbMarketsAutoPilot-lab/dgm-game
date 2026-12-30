@@ -1,0 +1,766 @@
+{
+  "id": "alg1-10.5.1",
+  "number": "10.5.1",
+  "name": "Reflections of functions",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Which sign changes?",
+      "text": "Over the x-axis, every height changes its sign: g(x) = −f(x). Put the whole rule in parentheses, so that every term changes. Over the y-axis, left and right are switched: g(x) = f(−x). Replace every x by −x. Then x³ and x change their signs, and x² does not. If a graph looks the same after a reflection, the rule does not change. The order matters: a reflection also turns a move that came before it. The domain changes over the y-axis, and the range over the x-axis."
+    },
+    {
+      "heading": "Example",
+      "text": "f(x) = √(x − 40) + 50. Over the x-axis: **−√(x − 40) − 50**. Over the y-axis: **√(−x − 40) + 50**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Reflect the graph of f(x) = √(x − 9) − 5 over the x-axis. Which rule g(x) does it have now?",
+          "answer": "−√(x − 9) + 5",
+          "wrong": [
+            {
+              "option": "−√(x − 9) − 5",
+              "text": "The last number changes its sign, too: every height is multiplied by −1. Over the x-axis, every height changes its sign: g(x) = −f(x). All parts are multiplied by −1."
+            },
+            {
+              "option": "√(−x − 9) − 5",
+              "text": "That is the reflection over the y-axis. Over the x-axis, every height changes its sign: g(x) = −f(x). All parts are multiplied by −1."
+            },
+            {
+              "option": "√(x − 9) + 5",
+              "text": "Changing the sign of one number is a move, not a reflection. Over the x-axis, every height changes its sign: g(x) = −f(x). All parts are multiplied by −1."
+            }
+          ],
+          "right": "−√(x − 9) + 5. Over the x-axis, every height changes its sign: g(x) = −f(x). All parts are multiplied by −1."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "(8, 6) is on the graph of f. Which point is on the graph of g(x) = −f(−x)?",
+          "answer": "(−8, −6)",
+          "wrong": [
+            {
+              "option": "(−8, 6)",
+              "text": "That is the reflection over the y-axis. A minus sign next to x changes the sign of x. The minus sign in front of f changes the sign of the height."
+            },
+            {
+              "option": "(8, −6)",
+              "text": "That is the reflection over the x-axis. A minus sign next to x changes the sign of x. The minus sign in front of f changes the sign of the height."
+            },
+            {
+              "option": "(6, 8)",
+              "text": "A reflection over an axis changes signs. It does not switch x and y. A minus sign next to x changes the sign of x. The minus sign in front of f changes the sign of the height."
+            }
+          ],
+          "right": "(−8, −6). A minus sign next to x changes the sign of x. The minus sign in front of f changes the sign of the height."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The graph of f was reflected to the graph of g. What is g(x)?",
+          "answer": "−f(x)",
+          "wrong": [
+            {
+              "option": "f(x) + 2",
+              "text": "That is a move. It does not turn the graph over. The point (0, −2) goes to (0, 2). Only the heights change their sign."
+            },
+            {
+              "option": "−f(−x)",
+              "text": "That turns the graph over both axes. The point (0, −2) goes to (0, 2). Only the heights change their sign."
+            },
+            {
+              "option": "f(−x)",
+              "text": "That turns the graph over the y-axis. The point (0, −2) goes to (0, 2). Only the heights change their sign."
+            }
+          ],
+          "right": "−f(x). The point (0, −2) goes to (0, 2). Only the heights change their sign.",
+          "pic": {
+            "kind": "win",
+            "x": [
+              -5,
+              5
+            ],
+            "y": [
+              -5,
+              5
+            ],
+            "crv": [
+              [
+                [
+                  -5,
+                  -1.031
+                ],
+                [
+                  -4.9,
+                  -1.033
+                ],
+                [
+                  -4.8,
+                  -1.036
+                ],
+                [
+                  -4.7,
+                  -1.038
+                ],
+                [
+                  -4.6,
+                  -1.041
+                ],
+                [
+                  -4.5,
+                  -1.044
+                ],
+                [
+                  -4.4,
+                  -1.047
+                ],
+                [
+                  -4.3,
+                  -1.051
+                ],
+                [
+                  -4.2,
+                  -1.054
+                ],
+                [
+                  -4.1,
+                  -1.058
+                ],
+                [
+                  -4,
+                  -1.062
+                ],
+                [
+                  -3.9,
+                  -1.067
+                ],
+                [
+                  -3.8,
+                  -1.072
+                ],
+                [
+                  -3.7,
+                  -1.077
+                ],
+                [
+                  -3.6,
+                  -1.082
+                ],
+                [
+                  -3.5,
+                  -1.088
+                ],
+                [
+                  -3.4,
+                  -1.095
+                ],
+                [
+                  -3.3,
+                  -1.102
+                ],
+                [
+                  -3.2,
+                  -1.109
+                ],
+                [
+                  -3.1,
+                  -1.117
+                ],
+                [
+                  -3,
+                  -1.125
+                ],
+                [
+                  -2.9,
+                  -1.134
+                ],
+                [
+                  -2.8,
+                  -1.144
+                ],
+                [
+                  -2.7,
+                  -1.154
+                ],
+                [
+                  -2.6,
+                  -1.165
+                ],
+                [
+                  -2.5,
+                  -1.177
+                ],
+                [
+                  -2.4,
+                  -1.189
+                ],
+                [
+                  -2.3,
+                  -1.203
+                ],
+                [
+                  -2.2,
+                  -1.218
+                ],
+                [
+                  -2.1,
+                  -1.233
+                ],
+                [
+                  -2,
+                  -1.25
+                ],
+                [
+                  -1.9,
+                  -1.268
+                ],
+                [
+                  -1.8,
+                  -1.287
+                ],
+                [
+                  -1.7,
+                  -1.308
+                ],
+                [
+                  -1.6,
+                  -1.33
+                ],
+                [
+                  -1.5,
+                  -1.354
+                ],
+                [
+                  -1.4,
+                  -1.379
+                ],
+                [
+                  -1.3,
+                  -1.406
+                ],
+                [
+                  -1.2,
+                  -1.435
+                ],
+                [
+                  -1.1,
+                  -1.467
+                ],
+                [
+                  -1,
+                  -1.5
+                ],
+                [
+                  -0.9,
+                  -1.536
+                ],
+                [
+                  -0.8,
+                  -1.574
+                ],
+                [
+                  -0.7,
+                  -1.616
+                ],
+                [
+                  -0.6,
+                  -1.66
+                ],
+                [
+                  -0.5,
+                  -1.707
+                ],
+                [
+                  -0.4,
+                  -1.758
+                ],
+                [
+                  -0.3,
+                  -1.812
+                ],
+                [
+                  -0.2,
+                  -1.871
+                ],
+                [
+                  -0.1,
+                  -1.933
+                ],
+                [
+                  0,
+                  -2
+                ],
+                [
+                  0.1,
+                  -2.072
+                ],
+                [
+                  0.2,
+                  -2.149
+                ],
+                [
+                  0.3,
+                  -2.231
+                ],
+                [
+                  0.4,
+                  -2.32
+                ],
+                [
+                  0.5,
+                  -2.414
+                ],
+                [
+                  0.6,
+                  -2.516
+                ],
+                [
+                  0.7,
+                  -2.625
+                ],
+                [
+                  0.8,
+                  -2.741
+                ],
+                [
+                  0.9,
+                  -2.866
+                ],
+                [
+                  1,
+                  -3
+                ],
+                [
+                  1.1,
+                  -3.144
+                ],
+                [
+                  1.2,
+                  -3.297
+                ],
+                [
+                  1.3,
+                  -3.462
+                ],
+                [
+                  1.4,
+                  -3.639
+                ],
+                [
+                  1.5,
+                  -3.828
+                ],
+                [
+                  1.6,
+                  -4.031
+                ],
+                [
+                  1.7,
+                  -4.249
+                ],
+                [
+                  1.8,
+                  -4.482
+                ],
+                [
+                  1.9,
+                  -4.732
+                ],
+                [
+                  2,
+                  -5
+                ]
+              ],
+              [
+                [
+                  -5,
+                  1.031
+                ],
+                [
+                  -4.9,
+                  1.033
+                ],
+                [
+                  -4.8,
+                  1.036
+                ],
+                [
+                  -4.7,
+                  1.038
+                ],
+                [
+                  -4.6,
+                  1.041
+                ],
+                [
+                  -4.5,
+                  1.044
+                ],
+                [
+                  -4.4,
+                  1.047
+                ],
+                [
+                  -4.3,
+                  1.051
+                ],
+                [
+                  -4.2,
+                  1.054
+                ],
+                [
+                  -4.1,
+                  1.058
+                ],
+                [
+                  -4,
+                  1.063
+                ],
+                [
+                  -3.9,
+                  1.067
+                ],
+                [
+                  -3.8,
+                  1.072
+                ],
+                [
+                  -3.7,
+                  1.077
+                ],
+                [
+                  -3.6,
+                  1.082
+                ],
+                [
+                  -3.5,
+                  1.088
+                ],
+                [
+                  -3.4,
+                  1.095
+                ],
+                [
+                  -3.3,
+                  1.102
+                ],
+                [
+                  -3.2,
+                  1.109
+                ],
+                [
+                  -3.1,
+                  1.117
+                ],
+                [
+                  -3,
+                  1.125
+                ],
+                [
+                  -2.9,
+                  1.134
+                ],
+                [
+                  -2.8,
+                  1.144
+                ],
+                [
+                  -2.7,
+                  1.154
+                ],
+                [
+                  -2.6,
+                  1.165
+                ],
+                [
+                  -2.5,
+                  1.177
+                ],
+                [
+                  -2.4,
+                  1.189
+                ],
+                [
+                  -2.3,
+                  1.203
+                ],
+                [
+                  -2.2,
+                  1.218
+                ],
+                [
+                  -2.1,
+                  1.233
+                ],
+                [
+                  -2,
+                  1.25
+                ],
+                [
+                  -1.9,
+                  1.268
+                ],
+                [
+                  -1.8,
+                  1.287
+                ],
+                [
+                  -1.7,
+                  1.308
+                ],
+                [
+                  -1.6,
+                  1.33
+                ],
+                [
+                  -1.5,
+                  1.354
+                ],
+                [
+                  -1.4,
+                  1.379
+                ],
+                [
+                  -1.3,
+                  1.406
+                ],
+                [
+                  -1.2,
+                  1.435
+                ],
+                [
+                  -1.1,
+                  1.467
+                ],
+                [
+                  -1,
+                  1.5
+                ],
+                [
+                  -0.9,
+                  1.536
+                ],
+                [
+                  -0.8,
+                  1.574
+                ],
+                [
+                  -0.7,
+                  1.616
+                ],
+                [
+                  -0.6,
+                  1.66
+                ],
+                [
+                  -0.5,
+                  1.707
+                ],
+                [
+                  -0.4,
+                  1.758
+                ],
+                [
+                  -0.3,
+                  1.812
+                ],
+                [
+                  -0.2,
+                  1.871
+                ],
+                [
+                  -0.1,
+                  1.933
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0.1,
+                  2.072
+                ],
+                [
+                  0.2,
+                  2.149
+                ],
+                [
+                  0.3,
+                  2.231
+                ],
+                [
+                  0.4,
+                  2.32
+                ],
+                [
+                  0.5,
+                  2.414
+                ],
+                [
+                  0.6,
+                  2.516
+                ],
+                [
+                  0.7,
+                  2.625
+                ],
+                [
+                  0.8,
+                  2.741
+                ],
+                [
+                  0.9,
+                  2.866
+                ],
+                [
+                  1,
+                  3
+                ],
+                [
+                  1.1,
+                  3.144
+                ],
+                [
+                  1.2,
+                  3.297
+                ],
+                [
+                  1.3,
+                  3.462
+                ],
+                [
+                  1.4,
+                  3.639
+                ],
+                [
+                  1.5,
+                  3.828
+                ],
+                [
+                  1.6,
+                  4.031
+                ],
+                [
+                  1.7,
+                  4.249
+                ],
+                [
+                  1.8,
+                  4.482
+                ],
+                [
+                  1.9,
+                  4.732
+                ],
+                [
+                  2,
+                  5
+                ]
+              ]
+            ],
+            "pts": [
+              [
+                0,
+                -2
+              ],
+              [
+                1,
+                -3
+              ],
+              [
+                2,
+                -5
+              ]
+            ],
+            "pt2": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2,
+                5
+              ]
+            ],
+            "n": [
+              "f",
+              "g"
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "For which function is f(−x) = −f(x) for every x?",
+          "answer": "f(x) = x³ − 7x",
+          "wrong": [
+            {
+              "option": "f(x) = x² + 3x",
+              "text": "Try it out: compare the values at x = 1 and x = −1. Put −x in for x: every term changes its sign, so the whole value does."
+            },
+            {
+              "option": "f(x) = √x + 3",
+              "text": "Try it out: compare the values at x = 1 and x = −1. Put −x in for x: every term changes its sign, so the whole value does."
+            },
+            {
+              "option": "f(x) = ∛x − 7",
+              "text": "Try it out: compare the values at x = 1 and x = −1. Put −x in for x: every term changes its sign, so the whole value does."
+            }
+          ],
+          "right": "f(x) = x³ − 7x. Put −x in for x: every term changes its sign, so the whole value does."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Reflect the graph of f(x) = −x³ + 2x² + 3x + 9 over the y-axis. Which rule does it have now?",
+          "answer": "x³ + 2x² − 3x + 9",
+          "wrong": [
+            {
+              "option": "−x³ − 2x² + 3x − 9",
+              "text": "That is the reflection over both axes. Replace x by −x. The terms with x³ and x change their signs, and the term with x² does not."
+            },
+            {
+              "option": "x³ + 2x² + 3x + 9",
+              "text": "More than the first sign changes. Replace x by −x. The terms with x³ and x change their signs, and the term with x² does not."
+            },
+            {
+              "option": "−x³ + 2x² + 3x − 9",
+              "text": "Only the last sign changed. Look at every term. Replace x by −x. The terms with x³ and x change their signs, and the term with x² does not."
+            }
+          ],
+          "right": "x³ + 2x² − 3x + 9. Replace x by −x. The terms with x³ and x change their signs, and the term with x² does not."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "f has the domain −10 ≤ x ≤ −1 and the range 4 ≤ y ≤ 17. What is the domain of g(x) = −f(−x)?",
+          "answer": "1 ≤ x ≤ 10",
+          "wrong": [
+            {
+              "option": "−10 ≤ x ≤ 1",
+              "text": "Both ends change their signs, not only one. Every x-value changes its sign, so −10 becomes 10, and −1 becomes 1. The smaller number stands on the left."
+            },
+            {
+              "option": "−10 ≤ x ≤ −1",
+              "text": "The minus sign next to x changes these numbers. Every x-value changes its sign, so −10 becomes 10, and −1 becomes 1. The smaller number stands on the left."
+            },
+            {
+              "option": "−17 ≤ x ≤ −4",
+              "text": "Those numbers belong to the range. Every x-value changes its sign, so −10 becomes 10, and −1 becomes 1. The smaller number stands on the left."
+            }
+          ],
+          "right": "1 ≤ x ≤ 10. Every x-value changes its sign, so −10 becomes 10, and −1 becomes 1. The smaller number stands on the left."
+        }
+      ]
+    }
+  ]
+}

@@ -89,7 +89,7 @@ function lineLandB(rnd: Rnd, level: Level, a: number, b: number, comp = false): 
   const s = a - b;
   if (comp) {
     const B = up10(b), u = B - b;
-    return numQ(level, `The open number line subtracts ${a} ${M} ${b}: back ${B}, then ahead ${u}. Where does the last jump land?`, s, shuffled(rnd, [[a - B, `That is where the jump back of ${B} lands; ${B} is ${u} more than ${b}, so jump ahead ${u}.`], [a - B - u, `The last jump goes ahead, not back: ${a - B} + ${u} = ${s}.`], [s + 10, `${a} ${M} ${B} = ${a - B}, not ${a - B + 10}.`], [s - 10, `${a} ${M} ${B} = ${a - B}, not ${a - B - 10}.`], [s + 1, `${a - B} + ${u} = ${s}, not ${s + 1}.`]]),
+    return numQ(level, `The open number line subtracts ${a} ${M} ${b}: back ${B}, then ahead ${u}. Where does the last jump land?`, s, shuffled(rnd, [[a - B, `That is where the jump back of ${B} lands; ${B} is ${u} more than ${b}, so jump ahead ${u}.`], [a - B - u, `The last jump goes ahead, not back: ${a - B} + ${u} = ${s}.`], [s + 10, `${a} ${M} ${B} = ${a - B}, not ${a - B + 10}.`], [s - 10, `That is ten too few: ${a} ${M} ${B} = ${a - B}, then ahead ${u} is ${s}.`], [s + 1, `${a - B} + ${u} = ${s}, not ${s + 1}.`]]),
       `${s}. ${a} ${M} ${B} = ${a - B}, then ahead ${u}: ${s}.`, { pic: open(a, [-B, u]) }, 100);
   }
   const T = 10 * dT(b), o = dO(b), reg = dO(a) < o;
@@ -313,7 +313,7 @@ function compWhichB(rnd: Rnd, level: Level, a: number, b: number): Question {
 function compFixB(rnd: Rnd, level: Level, a: number, b: number): Question {
   const who = pick(rnd, NAMES), B = up10(b), u = B - b, s = a - b, ans = `The ${M}${u}: it should be +${u}`;
   return textQ(level, `${who} subtracts ${a} ${M} ${b} with a jump of ${M}${B}, then a jump of ${M}${u}. Which jump is wrong?`, ans, shuffled(rnd, [
-    [`The ${M}${B}: it should be ${M}${B - 10}`, `${a} ${M} ${B - 10} ${M} ${u} = ${a - B + 10 - u}, not ${s}.`], [`The ${M}${u}: it should be ${M}${10 - u}`, `${a} ${M} ${B} ${M} ${10 - u} = ${a - B - 10 + u}, not ${s}.`], ["Both jumps are right", `${a} ${M} ${B} ${M} ${u} = ${a - B - u}, not ${s}.`], [`The ${M}${B}: it should be ${M}${B + 10}`, `${a} ${M} ${B + 10} ${M} ${u} = ${a - B - 10 - u}, not ${s}.`]].filter(([o]) => !/[−]0\b/.test(o)) as [string, string][]),
+    [`The ${M}${B}: it should be ${M}${B - 10}`, `${a} ${M} ${B - 10} ${M} ${u} = ${a - B + 10 - u}, not ${s}.`], [`The ${M}${u}: it should be ${M}${10 - u}`, `${a} ${M} ${B} ${M} ${10 - u} = ${a - B - 10 + u}, not ${s}.`], ["Both jumps are right", `${a} ${M} ${B} ${M} ${u} = ${a - B - u}, not ${s}.`], ...(a - B - 10 - u >= 0 ? [[`The ${M}${B}: it should be ${M}${B + 10}`, `${a} ${M} ${B + 10} ${M} ${u} = ${a - B - 10 - u}, not ${s}.`]] : [])].filter(([o]) => !/[−]0\b/.test(o)) as [string, string][]),
     `${ans}. ${M}${B} takes away ${u} too many, so the next jump gives ${u} back: ${a - B} + ${u} = ${s}.`);
 }
 /** "Kai subtracts 74 − 28 by taking away 30 instead: 74 − 30 = 44. What must Kai do next?" */

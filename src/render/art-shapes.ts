@@ -228,11 +228,12 @@ export function sticks(s: FlatKind): string {
 /** Small cubes built into a solid: the cells (x to the right, y back, z up), seen a little from above. `mid` (Grade 5 Topic
  * 11: up to 6 cubes long, 4 wide and 5 tall): as big as the card allows, in its middle. */
 export function buildCubes(cells: [number, number, number][], mid = false): string {
-  const W = 220, H = 170, [f, lo, hi] = PAL[0];
+  const H = 170, [f, lo, hi] = PAL[0];
   const sorted = [...cells].sort((p, q) => q[1] - p[1] || p[2] - q[2] || p[0] - q[0]);
   const maxX = Math.max(...cells.map((c) => c[0])) + 1, maxY = Math.max(...cells.map((c) => c[1])) + 1, maxZ = Math.max(...cells.map((c) => c[2])) + 1;
   // smaller cubes only when the shape is too big for the card (Grade 2: a big cube 3 cubes long, wide and tall)
   const k = mid ? Math.min(1, 146 / (maxZ * 38 + maxY * 12), 200 / (maxX * 38 + maxY * 18)) : Math.min(1, 83 / (maxZ * 19 + maxY * 18)), a = 38 * k, dx = 18 * k, dy = 12 * k;
+  const W = Math.max(220, maxX * a + maxY * dx + 30); // a long row of cubes gets a wider card
   const ox = W / 2 - (maxX * a + maxY * dx) / 2, oy = mid ? H / 2 + (maxZ * a + maxY * dy) / 2 - 2 : H / 2 + (maxZ * a - maxY * dy) / 2 + 6;
   let s = card(W, H) + `<ellipse cx="${W / 2 + 6}" cy="${f2(oy + 6)}" rx="${f2((maxX * a + maxY * dx) / 2 + 8)}" ry="8" fill="#2b124820"/>`;
   for (const [x, y, z] of sorted) {

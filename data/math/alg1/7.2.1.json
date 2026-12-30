@@ -1,0 +1,275 @@
+{
+  "id": "alg1-7.2.1",
+  "number": "7.2.1",
+  "name": "Multiply polynomials using area models",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Every part is side times side",
+      "text": "Write the terms of one factor above the rectangle and the terms of the other factor on the left. Each part inside is the product of its two sides: multiply the numbers, and add the exponents of x. A negative side gives negative parts. Then add all parts and combine like terms. They often stand on a diagonal. If a side is missing, divide a part by the side you know. If both sides are missing, look for what the parts of a row have in common."
+    },
+    {
+      "heading": "Example",
+      "text": "The sides x + 100 and x + 20: the parts are x², 20x, 100x and 2,000. Together they are **x² + 120x + 2,000**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Multiply the sides. Which polynomial is the whole area?",
+          "answer": "45x⁴ − 45x³ − 27x²",
+          "wrong": [
+            {
+              "option": "45x⁴ − 5x − 3",
+              "text": "Every part has the same height. Multiply it by each length above. The products are 45x⁴, −45x³ and −27x²."
+            },
+            {
+              "option": "45x⁴ − 45x − 27",
+              "text": "Multiply the letters, too: x times x is x². The products are 45x⁴, −45x³ and −27x²."
+            },
+            {
+              "option": "14x⁴ + 4x³ + 6x²",
+              "text": "The numbers in front are multiplied, not added. The products are 45x⁴, −45x³ and −27x²."
+            }
+          ],
+          "right": "45x⁴ − 45x³ − 27x². The products are 45x⁴, −45x³ and −27x².",
+          "pic": {
+            "kind": "agrid",
+            "tops": [
+              "5x²",
+              "−5x",
+              "−3"
+            ],
+            "sides": [
+              "9x²"
+            ],
+            "parts": [
+              [
+                "",
+                "",
+                ""
+              ]
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which term belongs in the red box?",
+          "answer": "16x",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "Look at the letters of the two sides again. The side on the left is 2x, and the length above is 8. Multiply them."
+            },
+            {
+              "option": "16x²",
+              "text": "Look at the letters of the two sides again. The side on the left is 2x, and the length above is 8. Multiply them."
+            },
+            {
+              "option": "−16x",
+              "text": "Check the signs of the two sides. The side on the left is 2x, and the length above is 8. Multiply them."
+            }
+          ],
+          "right": "16x. The side on the left is 2x, and the length above is 8. Multiply them.",
+          "pic": {
+            "kind": "agrid",
+            "tops": [
+              "5x",
+              "8"
+            ],
+            "sides": [
+              "2x",
+              "−9"
+            ],
+            "parts": [
+              [
+                "10x²",
+                "?"
+              ],
+              [
+                "−45x",
+                "−72"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which polynomial is the sum of all parts?",
+          "answer": "4x² − 24x − 28",
+          "wrong": [
+            {
+              "option": "4x² + 4x − 28",
+              "text": "One of the four products is missing. The four products are 4x², 4x, −28x and −28. The two middle ones add up to −24x."
+            },
+            {
+              "option": "4x² − 24x + 28",
+              "text": "The last product is −28. Check its sign. The four products are 4x², 4x, −28x and −28. The two middle ones add up to −24x."
+            },
+            {
+              "option": "4x² + 32x − 28",
+              "text": "One middle product is −28x. Check its sign. The four products are 4x², 4x, −28x and −28. The two middle ones add up to −24x."
+            }
+          ],
+          "right": "4x² − 24x − 28. The four products are 4x², 4x, −28x and −28. The two middle ones add up to −24x.",
+          "pic": {
+            "kind": "agrid",
+            "tops": [
+              "4x",
+              "4"
+            ],
+            "sides": [
+              "x",
+              "−7"
+            ],
+            "parts": [
+              [
+                "",
+                ""
+              ],
+              [
+                "",
+                ""
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "One side of the model is missing. Which term is it?",
+          "answer": "4x",
+          "wrong": [
+            {
+              "option": "4x²",
+              "text": "Divide the letters, too: count how many factors x are left. The part 16x² is 4x times the missing side."
+            },
+            {
+              "option": "6",
+              "text": "That side is already there. Another one is missing. The part 16x² is 4x times the missing side."
+            },
+            {
+              "option": "−4x",
+              "text": "Check the sign: side times side must give the part inside. The part 16x² is 4x times the missing side."
+            }
+          ],
+          "right": "4x. The part 16x² is 4x times the missing side.",
+          "pic": {
+            "kind": "agrid",
+            "tops": [
+              "?",
+              "−7"
+            ],
+            "sides": [
+              "4x",
+              "6"
+            ],
+            "parts": [
+              [
+                "16x²",
+                "−28x"
+              ],
+              [
+                "24x",
+                "−42"
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which polynomial is the sum of all parts?",
+          "answer": "4x³ + 13x² + 6x + 9",
+          "wrong": [
+            {
+              "option": "4x³ + x² + 3x",
+              "text": "Multiply 3 by every term, too. The products are 4x³, x², 3x, 12x², 3x and 9."
+            },
+            {
+              "option": "4x³ + 12x² + 6x + 9",
+              "text": "The product x² is missing. The products are 4x³, x², 3x, 12x², 3x and 9."
+            },
+            {
+              "option": "4x³ + 11x² + 6x + 9",
+              "text": "One of the products is x². Check its sign. The products are 4x³, x², 3x, 12x², 3x and 9."
+            }
+          ],
+          "right": "4x³ + 13x² + 6x + 9. The products are 4x³, x², 3x, 12x², 3x and 9.",
+          "pic": {
+            "kind": "agrid",
+            "tops": [
+              "4x²",
+              "x",
+              "3"
+            ],
+            "sides": [
+              "x",
+              "3"
+            ],
+            "parts": [
+              [
+                "",
+                "",
+                ""
+              ],
+              [
+                "",
+                "",
+                ""
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which product does this area model show?",
+          "answer": "(x − 3)(x + 4)",
+          "wrong": [
+            {
+              "option": "(x + 2)(x − 6)",
+              "text": "The first and the last term fit, but the middle term would be −4x. The terms in each row have the factor on the left in common: x and −3. Above stand x and 4."
+            },
+            {
+              "option": "(x − 2)(x + 6)",
+              "text": "The first and the last term fit, but the middle term would be 4x. The terms in each row have the factor on the left in common: x and −3. Above stand x and 4."
+            },
+            {
+              "option": "(x + 3)(x + 4)",
+              "text": "Multiplied out, that is x² + 7x + 12. The terms in each row have the factor on the left in common: x and −3. Above stand x and 4."
+            }
+          ],
+          "right": "(x − 3)(x + 4). The terms in each row have the factor on the left in common: x and −3. Above stand x and 4.",
+          "pic": {
+            "kind": "agrid",
+            "tops": [
+              "",
+              ""
+            ],
+            "sides": [
+              "",
+              ""
+            ],
+            "parts": [
+              [
+                "x²",
+                "4x"
+              ],
+              [
+                "−3x",
+                "−12"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

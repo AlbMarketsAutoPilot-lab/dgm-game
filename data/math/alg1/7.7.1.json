@@ -1,0 +1,149 @@
+{
+  "id": "alg1-7.7.1",
+  "number": "7.7.1",
+  "name": "Factor quadratics: special cases",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Look for squares",
+      "text": "A difference of two squares is a sum times a difference: a² − b² = (a + b)(a − b). A perfect square has a square at each end, and its middle term is twice the product of the two roots: a² + 2ab + b² = (a + b)². With a minus sign in the middle, it is (a − b)². A sum of two squares cannot be factored with whole numbers. Take out a common factor first, and look at the end whether a factor can be factored again."
+    },
+    {
+      "heading": "Example",
+      "text": "10,000x² − 169: the squares belong to 100x and 13. So it is **(100x + 13)(100x − 13)**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Factor 16k² − 25. Which product is it?",
+          "answer": "(4k + 5)(4k − 5)",
+          "wrong": [
+            {
+              "option": "(16k + 5)(16k − 5)",
+              "text": "Take the square root of 16. Both terms are squares: of 4k and of 5. A difference of squares is a sum times a difference."
+            },
+            {
+              "option": "(4k + 5)²",
+              "text": "That has a middle term, 40k, and the last term is positive. Both terms are squares: of 4k and of 5. A difference of squares is a sum times a difference."
+            },
+            {
+              "option": "(4k − 5)²",
+              "text": "That has a middle term, −40k. Both terms are squares: of 4k and of 5. A difference of squares is a sum times a difference."
+            }
+          ],
+          "right": "(4k + 5)(4k − 5). Both terms are squares: of 4k and of 5. A difference of squares is a sum times a difference."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Factor m² − 12m + 36. Which product is it?",
+          "answer": "(m − 6)²",
+          "wrong": [
+            {
+              "option": "(m − 7)(m − 5)",
+              "text": "The first and the middle term fit, but not the last one. The ends are squares: of m and of 6. The middle term is twice their product, with a minus sign."
+            },
+            {
+              "option": "(m + 36)(m − 36)",
+              "text": "Take the square root of 36. The ends are squares: of m and of 6. The middle term is twice their product, with a minus sign."
+            },
+            {
+              "option": "(m + 6)²",
+              "text": "The sign of the middle term is the sign in the parentheses. The ends are squares: of m and of 6. The middle term is twice their product, with a minus sign."
+            }
+          ],
+          "right": "(m − 6)². The ends are squares: of m and of 6. The middle term is twice their product, with a minus sign."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which product is equal to 25x² − 81y²?",
+          "answer": "(5x + 9y)(5x − 9y)",
+          "wrong": [
+            {
+              "option": "(25x + 9y)(25x − 9y)",
+              "text": "Take the square root of 25. Both terms are squares: of 5x and of 9y. A difference of squares is a sum times a difference."
+            },
+            {
+              "option": "(5x + 81y)(5x − 81y)",
+              "text": "Take the square root of 81. Both terms are squares: of 5x and of 9y. A difference of squares is a sum times a difference."
+            },
+            {
+              "option": "(5x − 9y)²",
+              "text": "That has a middle term, −90xy. Both terms are squares: of 5x and of 9y. A difference of squares is a sum times a difference."
+            }
+          ],
+          "right": "(5x + 9y)(5x − 9y). Both terms are squares: of 5x and of 9y. A difference of squares is a sum times a difference."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "For which positive k is 16x² + kx + 81 the square of a binomial?",
+          "answer": "72",
+          "wrong": [
+            {
+              "option": "36",
+              "text": "The middle term is twice the product. The roots of the ends are 4x and 9. The middle term is twice their product."
+            },
+            {
+              "option": "9",
+              "text": "The middle term has the factors 2 and 4, too. The roots of the ends are 4x and 9. The middle term is twice their product."
+            },
+            {
+              "option": "62",
+              "text": "That is 10 too little. The roots of the ends are 4x and 9. The middle term is twice their product."
+            }
+          ],
+          "right": "72. The roots of the ends are 4x and 9. The middle term is twice their product."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which product is k⁴ − 16, factored completely?",
+          "answer": "(k² + 4)(k + 2)(k − 2)",
+          "wrong": [
+            {
+              "option": "(k² + 4)(k² − 4)",
+              "text": "That is right so far, but k² − 4 is a difference of squares, too. It is a difference of squares, (k² + 4)(k² − 4), and k² − 4 is one again."
+            },
+            {
+              "option": "(k + 2)²(k − 2)²",
+              "text": "Here k² + 4 is a sum of squares. It has no factors with whole numbers. It is a difference of squares, (k² + 4)(k² − 4), and k² − 4 is one again."
+            },
+            {
+              "option": "(k² − 4)(k + 2)(k − 2)",
+              "text": "One factor has a plus sign between the squares. It is a difference of squares, (k² + 4)(k² − 4), and k² − 4 is one again."
+            }
+          ],
+          "right": "(k² + 4)(k + 2)(k − 2). It is a difference of squares, (k² + 4)(k² − 4), and k² − 4 is one again."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "59² − 21² is a difference of squares. What is its value?",
+          "answer": "3,040",
+          "wrong": [
+            {
+              "option": "3,140",
+              "text": "Work out the sum and the difference again. The sum is 80, and the difference is 38. Multiply them."
+            },
+            {
+              "option": "6,400",
+              "text": "That is the square of the sum, 80. The sum is 80, and the difference is 38. Multiply them."
+            },
+            {
+              "option": "3,050",
+              "text": "That is 10 too much. The sum is 80, and the difference is 38. Multiply them."
+            }
+          ],
+          "right": "3,040. The sum is 80, and the difference is 38. Multiply them."
+        }
+      ]
+    }
+  ]
+}

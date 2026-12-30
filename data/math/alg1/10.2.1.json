@@ -1,0 +1,149 @@
+{
+  "id": "alg1-10.2.1",
+  "number": "10.2.1",
+  "name": "Cube roots",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The root that undoes a cube",
+      "text": "The cube root of a number is the number whose cube it is. Every number has exactly one real cube root, also a negative number: its cube root is negative. To simplify, look for the greatest cube that divides the number: 8, 27, 64, 125 and so on. Its root comes out. For a letter, divide the exponent by 3, and leave the rest under the root. Two cube roots are multiplied under one root. They are added only if the same number stands under both. To solve an equation with a cube, get the cube alone first."
+    },
+    {
+      "heading": "Example",
+      "text": "∛17,000 = ∛(1,000 × 17), so it is **10∛17**. And ∛(−1,000,000) = **−100**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Work out 6∛(−512) − 2∛8.",
+          "answer": "−52",
+          "wrong": [
+            {
+              "option": "52",
+              "text": "The signs are switched. Work out each part with its sign. ∛(−512) = −8, because (−8)³ = −512. ∛8 = 2. So it is −48 − 4 = −52."
+            },
+            {
+              "option": "−58",
+              "text": "Test the first root: 9³ is 729, not 512. ∛(−512) = −8, because (−8)³ = −512. ∛8 = 2. So it is −48 − 4 = −52."
+            },
+            {
+              "option": "−53",
+              "text": "That is 1 too little. ∛(−512) = −8, because (−8)³ = −512. ∛8 = 2. So it is −48 − 4 = −52."
+            }
+          ],
+          "right": "−52. ∛(−512) = −8, because (−8)³ = −512. ∛8 = 2. So it is −48 − 4 = −52."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Take the greatest cube out of ∛1,296. What do you get?",
+          "answer": "6∛6",
+          "wrong": [
+            {
+              "option": "6∛36",
+              "text": "1,296 is 216 times 6. All three factors 6 come out as one 6. 1,296 = 216 × 6, and ∛216 = 6."
+            },
+            {
+              "option": "216∛6",
+              "text": "Take the cube root of 216, too. 1,296 = 216 × 6, and ∛216 = 6."
+            },
+            {
+              "option": "36∛6",
+              "text": "The cube root of 216 is 6. 1,296 = 216 × 6, and ∛216 = 6."
+            }
+          ],
+          "right": "6∛6. 1,296 = 216 × 6, and ∛216 = 6."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Simplify ∛(27x¹⁵).",
+          "answer": "3x⁵",
+          "wrong": [
+            {
+              "option": "3x⁶",
+              "text": "Test it: raise your answer to the power 3. ∛27 = 3, and each exponent is divided by 3."
+            },
+            {
+              "option": "27x⁵",
+              "text": "The cube root of 27 is 3. ∛27 = 3, and each exponent is divided by 3."
+            },
+            {
+              "option": "3x¹²",
+              "text": "Divide the exponents by 3. Do not subtract 3. ∛27 = 3, and each exponent is divided by 3."
+            }
+          ],
+          "right": "3x⁵. ∛27 = 3, and each exponent is divided by 3."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Solve (x − 7)³ − 8 = −16. What is x?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "−5",
+              "text": "The number is right, but its sign is wrong. (x − 7)³ = −8, so x − 7 = −2. That gives x = 5."
+            },
+            {
+              "option": "−9",
+              "text": "Undo the −7: add it. (x − 7)³ = −8, so x − 7 = −2. That gives x = 5."
+            },
+            {
+              "option": "−2",
+              "text": "That is x − 7. Now solve for x. (x − 7)³ = −8, so x − 7 = −2. That gives x = 5."
+            }
+          ],
+          "right": "5. (x − 7)³ = −8, so x − 7 = −2. That gives x = 5."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which expression is the same as ∛(54x⁴)?",
+          "answer": "3x × ∛(2x)",
+          "wrong": [
+            {
+              "option": "2x × ∛(3x)",
+              "text": "27 is the cube. Its root 3 stands in front. 54 is 27 times 2, and x⁴ is x³ times x. The cubes come out as 3 and x."
+            },
+            {
+              "option": "3x × ∛(2x²)",
+              "text": "4 is 3 and 1 more, so x stays under the root. 54 is 27 times 2, and x⁴ is x³ times x. The cubes come out as 3 and x."
+            },
+            {
+              "option": "3x³ × ∛(2x)",
+              "text": "The cube root of x³ is x. 54 is 27 times 2, and x⁴ is x³ times x. The cubes come out as 3 and x."
+            }
+          ],
+          "right": "3x × ∛(2x). 54 is 27 times 2, and x⁴ is x³ times x. The cubes come out as 3 and x."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Work out ∛5 × ∛25 without a calculator.",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "−5",
+              "text": "Both factors are positive. Multiply under one root: 5 × 25 = 125, and ∛125 = 5."
+            },
+            {
+              "option": "4",
+              "text": "That is 1 too little. Multiply under one root: 5 × 25 = 125, and ∛125 = 5."
+            },
+            {
+              "option": "3",
+              "text": "That is 2 too little. Multiply under one root: 5 × 25 = 125, and ∛125 = 5."
+            }
+          ],
+          "right": "5. Multiply under one root: 5 × 25 = 125, and ∛125 = 5."
+        }
+      ]
+    }
+  ]
+}

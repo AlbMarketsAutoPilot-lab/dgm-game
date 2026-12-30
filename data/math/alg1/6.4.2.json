@@ -1,0 +1,171 @@
+{
+  "id": "alg1-6.4.2",
+  "number": "6.4.2",
+  "name": "Write variable expressions for geometric sequences",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "One factor less than the place",
+      "text": "The first term a₁ has no factor yet. The second term has one, the third term has two, and the term at the place n has n − 1 factors r. So aₙ = a₁ × r^(n − 1). Write a negative ratio or a fraction in parentheses. If the first term is missing, go back by dividing by the ratio. If you know two terms three places apart, their quotient is r × r × r. The same sequence can have two formulas, because one factor r can move into the exponent."
+    },
+    {
+      "heading": "Example",
+      "text": "7, 70, 700: the first term is 7, and the ratio is 10. The formula is **aₙ = 7 × 10^(n − 1)**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A sequence starts with 6, 12, 24, 48, … Which formula gives aₙ?",
+          "answer": "aₙ = 6 × 2^(n − 1)",
+          "wrong": [
+            {
+              "option": "aₙ = 12^(n − 1)",
+              "text": "The exponent belongs to the ratio 2 only. The first term is 6, and each term is the one before it times 2."
+            },
+            {
+              "option": "aₙ = 6 × 2^(n)",
+              "text": "For n = 1, the exponent must be 0. Test it: the first term is 6. The first term is 6, and each term is the one before it times 2."
+            },
+            {
+              "option": "aₙ = 2 × 6^(n − 1)",
+              "text": "6 is the first term, and 2 is the ratio. They are switched here. The first term is 6, and each term is the one before it times 2."
+            }
+          ],
+          "right": "aₙ = 6 × 2^(n − 1). The first term is 6, and each term is the one before it times 2."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A sequence starts with 32, 80, 200, 500, … What is the explicit formula?",
+          "answer": "aₙ = 32 × (5/2)^(n − 1)",
+          "wrong": [
+            {
+              "option": "aₙ = 32 × (2/5)^(n − 1)",
+              "text": "The ratio is a term divided by the one before it: 80 ÷ 32. The first term is 32, and each term is the one before it times 5/2."
+            },
+            {
+              "option": "aₙ = 32 × (5/2)^(n)",
+              "text": "For n = 1, the exponent must be 0. Test it: the first term is 32. The first term is 32, and each term is the one before it times 5/2."
+            },
+            {
+              "option": "aₙ = 48n − 16",
+              "text": "That is an arithmetic sequence. It fits only the first two terms. The first term is 32, and each term is the one before it times 5/2."
+            }
+          ],
+          "right": "aₙ = 32 × (5/2)^(n − 1). The first term is 32, and each term is the one before it times 5/2."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A sequence starts with 1, −4, 16, −64, … Which formula gives aₙ?",
+          "answer": "aₙ = (−4)^(n − 1)",
+          "wrong": [
+            {
+              "option": "aₙ = (−4)^(n)",
+              "text": "For n = 1, the exponent must be 0. Test it: the first term is 1. The first term is 1, and each term is the one before it times −4."
+            },
+            {
+              "option": "aₙ = 4^(n − 1)",
+              "text": "The signs change from term to term, so the ratio is negative. The first term is 1, and each term is the one before it times −4."
+            },
+            {
+              "option": "aₙ = −4 × 1^(n − 1)",
+              "text": "1 is the first term, and −4 is the ratio. They are switched here. The first term is 1, and each term is the one before it times −4."
+            }
+          ],
+          "right": "aₙ = (−4)^(n − 1). The first term is 1, and each term is the one before it times −4."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which formula gives this geometric sequence?",
+          "answer": "aₙ = 12 × 2^(n − 1)",
+          "wrong": [
+            {
+              "option": "aₙ = 48 × 2^(n)",
+              "text": "Test it with n = 3: the term must be 48. The ratio is 96 ÷ 48 = 2. Going back to n = 1 gives 12."
+            },
+            {
+              "option": "aₙ = 24 × 2^(n − 1)",
+              "text": "Go back to n = 1. There the term is 12. The ratio is 96 ÷ 48 = 2. Going back to n = 1 gives 12."
+            },
+            {
+              "option": "aₙ = 12 × (1/2)^(n − 1)",
+              "text": "Divide a term by the one before it: 96 ÷ 48. The ratio is 96 ÷ 48 = 2. Going back to n = 1 gives 12."
+            }
+          ],
+          "right": "aₙ = 12 × 2^(n − 1). The ratio is 96 ÷ 48 = 2. Going back to n = 1 gives 12.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "n",
+              "aₙ"
+            ],
+            "rows": [
+              [
+                "3",
+                "4",
+                "5",
+                "6"
+              ],
+              [
+                "48",
+                "96",
+                "192",
+                "384"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A sequence has the same ratio everywhere, and a₁ = 8 and a₄ = −216. Which formula gives aₙ?",
+          "answer": "aₙ = 8 × (−3)^(n − 1)",
+          "wrong": [
+            {
+              "option": "aₙ = 8 × (−3)^(n)",
+              "text": "For n = 1, the term must be 8. −216 ÷ 8 = −27 = (−3)³, so the ratio is −3. The first term is 8."
+            },
+            {
+              "option": "aₙ = 8 × (−9)^(n − 1)",
+              "text": "Three equal factors make the quotient. Do not divide it by 3. −216 ÷ 8 = −27 = (−3)³, so the ratio is −3. The first term is 8."
+            },
+            {
+              "option": "aₙ = 8 × 3^(n − 1)",
+              "text": "Three equal factors have a negative product, so the ratio is negative. −216 ÷ 8 = −27 = (−3)³, so the ratio is −3. The first term is 8."
+            }
+          ],
+          "right": "aₙ = 8 × (−3)^(n − 1). −216 ÷ 8 = −27 = (−3)³, so the ratio is −3. The first term is 8."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "aₙ = 35 × 5^(n − 2) can be written in another way. Which formula is equal?",
+          "answer": "aₙ = 7 × 5^(n − 1)",
+          "wrong": [
+            {
+              "option": "aₙ = 7 × 5^(n)",
+              "text": "Test it with n = 1: the first term is 7. 35 ÷ 5 = 7, and one factor 5 changes the exponent by 1. The first term is 7 in both."
+            },
+            {
+              "option": "aₙ = 35^(n − 1)",
+              "text": "The exponent belongs to the 5 only. 35 ÷ 5 = 7, and one factor 5 changes the exponent by 1. The first term is 7 in both."
+            },
+            {
+              "option": "aₙ = 35 × 25^(n − 1)",
+              "text": "The ratio stays 5. 35 ÷ 5 = 7, and one factor 5 changes the exponent by 1. The first term is 7 in both."
+            }
+          ],
+          "right": "aₙ = 7 × 5^(n − 1). 35 ÷ 5 = 7, and one factor 5 changes the exponent by 1. The first term is 7 in both."
+        }
+      ]
+    }
+  ]
+}

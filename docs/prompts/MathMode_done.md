@@ -1990,10 +1990,120 @@
   Seen at 390x844, 360x640 and 844x390.
 - **Grade 8 end-of-grade checks (owner, 24 Dec 2026: Topic 8 was the last one):** Grade 8 is complete (Topics 1-8, 143 chapters).
   Unit tests on every chapter of every grade passed, rules log empty, 4 parts at a time. With `MATH_ALL=1` in one run, Grades 2, 3 and 4
-  passed the 20-minute limit of their test on a slow machine (a timeout, no wrong answer); Topic by Topic (`G2_TOPIC`, `G3_TOPIC`, `G4_TOPIC`,
+  ran past the 20-minute limit of their test on a slow machine (a timeout, no wrong answer); Topic by Topic (`G2_TOPIC`, `G3_TOPIC`, `G4_TOPIC`,
   50 parts) all passed: run them that way from the start. Browser checks: 35 of 35 passed, with no change. Merged to main at the
   owner's request.
-- **Next:** the owner's next grade or task.
+- **Algebra 1 set up, and Algebra 1 Topic 1 "Solving Equations and Inequalities" (M9, 24 Dec 2026), 31 chapters, 1.1.1 to 1.7.4** (owner's
+  list, 7 lessons; the "Also consider" items are chapters; no chapter created; the "Checkpoint opportunity" line is no chapter). Set-up as
+  for Grade 8: `src/math/alg1.ts` (`ALG1`), `src/math/alg1/shared.ts`, `alg1` in `CODE` of `src/math/course.ts`, Algebra 1 in
+  `data/math/course.json`, make-gk, the tools in `tools/math/dev/`, `test/math-place.test.ts`, the count line in `test/math-quiz.test.ts`,
+  and `test/math-alg1.test.ts` (`ALG1_TOPIC`, `ALG1_RUNS`, `RULES_LOG`; no repeats of Grades 8 and 7) with `checkT1` in
+  `test/alg1/check01.ts`. Who is offered it (`test/math-play.test.ts`): players of 14 and older, 2 chapters beside 2 of Grade 8.
+  **New in Algebra 1's shared file:** solution sets as pieces of the number line (`Sol`, `Iv`), written as an inequality (`sT`) or drawn
+  (`sG`, `sP`), the slip between two of them in words (`offS`: circle, direction, "and" for "or"), and questions that ask for a set
+  (`stQ`) or its graph (`sgQ`); the equation engine comes from Grade 8 (`work`, `bend`). `src/math/alg1/t01.ts`, 186 question makers (Common
+  Core N-RN.B.3, A-CED.A.1, A.4, A-REI.A.1, B.3): sets and subsets, rational and irrational results, order and operations with
+  rational numbers; equations in one, two and more steps, with tiles, with a missing line or a property as the reason, with no, one or
+  every number as the solution; formulas for another letter, rates of travel; inequalities, "and" / "or", |x| equations and
+  inequalities, solved, written from graphs, and with the graph as the answer.
+  **Metric and US:** 1.4.2 only. **Tests:** `checkT1` has its own evaluator and solves every equation, inequality and picture again.
+  **Pictures:** no new kind; `ray` (`src/render/art-vol.ts`) also draws a piece with two ends (`to`), a second arrow (`or`) and
+  points alone (`dir` 0); the older pictures are unchanged. Seen at 390x844, 360x640 and 844x390.
+- **Algebra 1 Topic 2 "Linear Equations" (M9, 24 Dec 2026), 15 chapters, 2.1.1 to 2.4.2** (owner's list; "Checkpoint" is no chapter), in
+  `src/math/alg1/t02.ts` with 90 question makers. Standards: A-CED.A.2, A-REI.D.10, F-IF.B.4, F-IF.B.6, F-IF.C.7a, F-LE.A.2, F-LE.B.5
+  and G-GPE.B.5.
+  **What it asks beyond Grade 8:** slope-intercept form with fractions as slopes and intercepts, moved and reflected graphs, stories with
+  two points, a fee or two units of time; tables with a wrong point or with k; missing coordinates on both points; point-slope form,
+  read, written, and with another point of the same line; standard form with its intercepts, its signs and k; horizontal and vertical
+  lines; parallel and perpendicular lines, right angles in triangles, perpendicular bisectors.
+  **Metric and US:** 2.1.2 and 2.1.3. **Tests:** `test/alg1/check02.ts` reads every equation, in any form, as a line ax + by = c, so a second
+  right line in another form is found. **Pictures:** no new kind. Equations of 14 letters touched the edge of their button in two
+  columns under a picture: they now stand in one column (`src/ui/quiz.ts`; also Grade 8, e.g. 2.9.3). Seen at 390x844, 360x640 and 844x390.
+- **Algebra 1 Topic 3 "Linear Functions" (M9, 24 Dec 2026), 22 chapters, 3.1.1 to 3.6.3** (owner's list; "Also consider" items are chapters, "Checkpoint" is none), in
+  `src/math/alg1/t03.ts`, 132 makers. **Standards:** F-IF.A.1, A.2, A.3, B.4, B.5, F-BF.A.1, A.2, B.3, F-LE.A.1, A.2, S-ID.B.6, C.7, C.8, C.9. **Past Grade 8:** domain
+  and range, one-to-one functions, open and closed ends, f(f(x)) and f(x) − g(x) from graphs, g(x) = f(x + k) and kf(x), explicit and
+  recursive formulas, axes that do not start at 0, residuals and residual plots, r worked out from five points, cause or only correlation.
+  **Metric and US:** 3.1.2. **Tests:** `test/alg1/check03.ts` tries every rule out with numbers, builds each sequence term by term, reads lines,
+  curves and dots from the pictures, and measures r and the kind of a residual plot. **Pictures:** `quad4` can show open circles (`opn`).
+  **Texts:** small numbers below the line (a₁, aₙ₋₁) are written with the letters ₁ ₙ ₋ and shown as `<sub>` (`src/ui/quiz.ts`, `quiz.css`).
+  Years are no x-values, because every number past 999 gets a comma: "x years after ..." instead. Seen at 390x844, 360x640 and 844x390.
+- **Algebra 1 Topic 4 "Systems of Linear Equations and Inequalities" (M9, 24 Dec 2026), 19 chapters, 4.1.1 to 4.5.2** (owner's list; "Also consider" items
+  are chapters, "Checkpoint" is none), in `src/math/alg1/t04.ts`, 114 makers. **Standards:** A-REI.C.5, C.6, D.11, D.12, A-CED.A.2, A.3. **Past Grade 8:** f(x) = g(x)
+  as a system, areas between lines, a third line or a third equation, three letters, letters as numbers, fractions as solutions, the first
+  mistake in a solution; ages, angles, interest, mixtures, travel with wind, percent changes, break-even; inequalities in x and y:
+  graphed, written from graphs and stories, tested, solved for y; systems of them with strips, triangles and two limits.
+  **Metric and US:** 4.1.3, 4.2.2, 4.3.2, 4.3.3 and 4.4.2. **Tests:** `test/alg1/check04.ts` solves every system again with determinants, reads an
+  inequality in any form as a side of a line, reads the shading from the pictures, and tries every option out. **Pictures:** `quad4` can show
+  half planes (`hp`): the first is blue, the second yellow, and what both have in common is green. Seen at 390x844, 360x640 and 844x390.
+- **Algebra 1 Topic 5 "Piecewise Functions" (M9, 24 Dec 2026), 10 chapters, 5.1.1 to 5.4.2** (owner's list, 9 chapters; Lesson 5-3 "Step Functions" has none
+  there, so 5.3.1 "Step functions" is our own), in `src/math/alg1/t05.ts`, 60 makers. **Standards:** F-IF.A.2, B.4, B.5, B.6, C.7b, F-BF.B.3. **Past Grade 8:** the V of
+  a|x − h| + k as graph, table and rule, its domain and range, also with ends and after a change of f; average rates over several pieces of a
+  graph; functions with two or three rules, their circles, k without a jump, |x| without bars, f(f(x)), f(x) = a number; floor and ceiling,
+  prices for each started hour; moves, reflections and stretches of the V and of a point. **Metric and US:** 5.1.5. **Tests:**
+  `test/alg1/check05.ts` reads rules with bars, conditions, floor and ceiling as functions, and compares every graph with its rule on each half
+  step of the grid, with dots and open circles; it was tried out with wrong answers in the place of the right ones and found them all.
+  **Pictures:** `quad4` has `sm` for answers: thicker curves, larger dots and open circles. Seen at 390x844, 360x640 and 844x390.
+- **Algebra 1 Topic 6 "Exponents and Exponential Functions" (M9, 24 Dec 2026), 23 chapters, 6.1.1 to 6.5.1** (owner's list, every Lesson has
+  chapters), in `src/math/alg1/t06.ts`, 138 makers. **Standards:** N-RN.A.1, A.2, A-SSE.B.3c, F-IF.C.7e, C.8b, F-BF.A.2, B.3, F-LE.A.1 to A.3,
+  B.5, A-CED.A.1. **Past Grade 8:** fractions as exponents, roots of a root, equations with x in the exponent; exponential functions as rule,
+  table, graph and story, with moves and a level that is not 0; percents each year, half-lives, interest 1, 2, 4 and 12 times a year, the
+  rate for a part of a year; geometric sequences, explicit and recursive, against arithmetic ones. **Metric and US:** 6.3.1. **Tests:**
+  `test/alg1/check06.ts` reads powers, roots, rules, sequences and percents, tries every option in the question, and compares each curve with its
+  rule. **New:** the picture kind `win` (`src/render/art-func.ts`), and in texts a raised exponent of any length, `x^(2/3)`, and roots `⁴√` to
+  `⁹√` (`src/ui/quiz.ts`). Seen at 390x844, 360x640 and 844x390; the screenshots found a wrong answer with a slope that is no whole number.
+- **Algebra 1 Topic 7 "Polynomials and Factoring" (M9, 25 Dec 2026), 18 chapters, 7.1.1 to 7.7.2** (owner's list, every Lesson has
+  chapters), in `src/math/alg1/t07.ts`, 108 makers. **Standards:** A-APR.A.1, A-SSE.A.1a, A.2, B.3a, A-CED.A.1. **Past Grade 8:** degree,
+  leading coefficient and standard form; sums, differences and products of polynomials, also with two letters, a missing term and three
+  factors; perimeter and area with polynomials, with parts cut out; squares and conjugates; greatest common factors and grouping;
+  x² + bx + c and ax² + bx + c, which b or c lets a trinomial factor, perfect squares, differences of squares, factoring completely.
+  **Metric and US:** 7.1.4, 7.3.2. **Tests:** `test/alg1/check07.ts` reads polynomials and products term by term, multiplies every option
+  out, and asks of "factored completely" that no factor goes further; tried out with 3,888 wrong
+  answers in the place of the right ones, it found them all. **New:** the picture kinds `atiles` (algebra tiles) and `agrid`
+  (area model) in `src/render/art-poly.ts`; products such as (x + 3)(x − 2) as answers stand in one column (`src/ui/quiz.ts`), because they
+  broke in the middle on a phone. Seen at 390x844, 360x640 and 844x390; the screenshots also found tiles that were too small as
+  answers and an L-shape with crowded lengths.
+- **Algebra 1 Topic 8 "Quadratic Functions" (M9, 25 Dec 2026), 14 chapters, 8.1.1 to 8.5.4** (owner's list, every Lesson has
+  chapters; "Also consider" items are chapters, "Checkpoint" is none), in `src/math/alg1/t08.ts`, 84 makers. **Standards:** F-IF.B.4 to B.6,
+  C.7a, C.8a, C.9, F-BF.A.1, B.3, A-SSE.A.1, B.3, F-LE.A.1, A.3, B.5, S-ID.B.6a. **Past Grade 8:** vertex, axis, zeros, where a parabola
+  rises or is above the x-axis; domain and range, also of a piece with an open end; moves and stretches of x² and of any f; vertex,
+  standard and factored form, as graph and as rule; what each part of a quadratic expression means in a story; the kind of a function from
+  differences, second differences and quotients; average rates of change; regression with predictions and residuals. **Metric and US:**
+  8.4.1. **Tests:** `test/alg1/check08.ts` reads each parabola from its curve, tries every set number by number, and compares every rule
+  with the data. **New:** open circles (`opn`) and dots without a curve in the picture kind `win`. Seen at 390x844, 360x640 and 844x390;
+  the screenshots found graphs that were too small as answers. The checks found a throw downward, where the start was the
+  highest point, too, and a table that was exponential by chance.
+- **Algebra 1 Topic 9 "Solving Quadratic Equations" (M9, 25 Dec 2026), 17 chapters, 9.1.1 to 9.7.2** (owner's list, every Lesson has
+  chapters; "Also consider" items are chapters, "Checkpoint" is none), in `src/math/alg1/t09.ts`, 102 makers. **Standards:** A-REI.B.4a, B.4b,
+  C.7, D.11, A-SSE.B.3a, B.3b, A-APR.B.3, A-CED.A.1, N-RN.A.2. **Past Grade 8 and Topics 7 and 8:** solutions read from a table, also of
+  two sides that are equal, and to a tenth; the zero product property with more factors and its typical mistakes; a rule from its zeros and
+  a point or a least value; roots with letters, products and fractions of roots; vertex form by completing the square, also with halves;
+  the quadratic formula with irrational solutions; the discriminant for the kind of solutions and for a missing k; a line and a parabola
+  as graph and as equations; when a line only touches. **Metric and US:** 9.6.3. **Tests:** `test/alg1/check09.ts` solves every equation and
+  system again and compares sets of solutions; tried out with 3,888 wrong answers in the place of the right ones, it found them all.
+  **New:** no picture kind (tables with three rows, algebra tiles, `win` with a line); answers such as (11 ± √61)/10 stand in one column
+  (`src/ui/quiz.ts`), because they broke in the middle on a phone. Seen at 390x844, 360x640 and 844x390. The checks found
+  "m⁴√(5m)", which the game draws as a fourth root (now "m⁴ × √(5m)"), and decimals in tables with a 0 too many.
+- **Algebra 1 Topic 10 "Working with Functions" (M9, 25 Dec 2026), 16 chapters, 10.1.1 to 10.7.3** (owner's list, every Lesson has
+  chapters; "Also consider" items are chapters, "Checkpoint" is none), in `src/math/alg1/t10.ts`, 96 makers. **Standards:** F-IF.B.5, B.6,
+  C.7b, C.7e, F-BF.A.1b, B.3, B.4a, B.4c, A-REI.A.2, N-RN.A.2. **Past Topics 3, 5, 6, 8 and 9:** graphs of √x and ∛x from their start or
+  middle, also mirrored; domains with one root, two roots or a root below a fraction line, and of pieces with an open end; average rates of
+  change of curved graphs, estimated and compared; cube roots with letters and in equations; domain and range across five kinds of
+  functions; moves, reflections, stretches and their order for any f, by rule, point, table and graph; sums, differences and products of
+  functions, also backward and as profit and income; inverses from tables, rules and graphs, and when there is none. **Metric and US:**
+  none needed. **Tests:** `test/alg1/check10.ts` finds out from a curve which kind of function it is, does every move again, tries sets
+  number by number, and undoes each function with its inverse; tried out with 11,520 wrong answers in the place of the right ones, it
+  accepted none. **New:** no picture kind (`win` and `rtab`). Seen at 390x844, 360x640 and 844x390; the screenshots found a graph of f
+  that was only a tiny piece at the edge. The checks found the wrong option "−2 ≤ y ≤ −2", which is no range written well.
+- **Algebra 1 Topic 11 "Statistics" (M9, 25 Dec 2026), 11 chapters, 11.1.1 to 11.5.1** (owner's list, 5 lessons; "Also consider" items are
+  chapters, "Checkpoint" is none; one chapter created: 11.3.1 "Interpret the shapes of data displays", because the list has none for Lesson
+  11-3), in `src/math/alg1/t11.ts`, 66 makers. **Standards:** S-ID.A.1, A.2, A.3, B.5. **Past Grades 6 to 8:** one display matched with
+  another, a mean estimated from a histogram, histograms from running totals, in percent and with other groups; dots found from a mean; both
+  limits for outliers, and the list without them; negative numbers, decimals and x in lists; what a factor and an added number do to every
+  measure; standard deviation of a population, also after new values join; shapes and the place of the mean; joint, marginal and conditional
+  relative frequencies, tables from percents, no association as a proportion. **Metric and US:** 11.2.1, 11.4.1. **Tests:**
+  `test/alg1/check11.ts` builds the list behind every question and picture and measures it again; tried out with 3,960 wrong answers in the
+  place of the right ones, it accepted none. **New:** no picture kind. Seen at 390x844, 360x640 and 844x390.
+- **Next:** Algebra 1, Topic by Topic from the owner's lists: session card `docs/prompts/MathMode_M9_ALG1.md` (24 Dec 2026).
 - **The Grade 3 sessions before:** `docs/prompts/MathMode_M9_G3.md` (the Grade 3 card, Topics 1-17); Grade 2's own
   card `docs/prompts/MathMode_M9_G2m.md`.
 - **The Grade 2 sessions before:** `docs/prompts/MathMode_M9_G2.md` (set-up and Topics 1-4),
@@ -2009,3 +2119,15 @@
 - **Still to decide:** the stand-in rule (until a grade has chapters, offer the nearest grade below that has some: ages
   7–9 Kindergarten, 11 and up the Grade 5 lesson; owner's OK needed; age 6 is now served Grade 1, which has chapters); the voice credit on the copyright and licenses
   pages (wording for approval).
+
+### Full audit of every grade and of the game, and its fixes (25–30 Dec 2026)
+- **Language:** `src/math/grammar.ts` (`polish`) tidies every generated text of every grade (1 + singular, a/an, …).
+  `test/math-grammar.test.ts` checks every chapter: broken words and numbers, no negative number before Grade 5 Topic 17,
+  no introduction with one heading twice, and the owner's rule "no two lessons should be equal" (two chapters share at
+  most 65% of their questions).
+- **Rewritten because they repeated another chapter:** g3-12.7.1 and 12.7.2, chapters of Grade 1 Topics 1–4, Grade 2
+  Topics 12 and 14 (`g2/twin.ts`, `g2/length12.ts`), and about 20 of Kindergarten (Topics 1, 8, 10, 11, 12, 14, 15).
+- **Names:** 85 measurement chapters and Lessons have neutral names (owner, 25 Dec 2026), as both unit systems use them.
+- **Pictures:** `art-fit.ts` keeps labels clear of each other, `art-hues.ts` gives the colors their names.
+- **Game:** a quiz that cannot load: Mr. Lin says so, with "Try again".
+- **Open:** the Forest protection (owner: later, with new area bonuses).

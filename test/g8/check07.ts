@@ -78,7 +78,7 @@ export function checkT7(q0: Question, id: string): boolean | null {
     if (/box/.test(s)) return len(hypot(a, b, c));
     if (/Then this end|is moved from/.test(s)) return len(leg(a, b) - leg(a, c));
     if (/top to top/.test(s)) return len(/^Two/.test(s) ? hypot(b - a, c) : hypot(a, c - b));
-    if (/save\?$|shorter is his way/.test(s)) return len(a + b - hypot(a, b));
+    if (/save\?$|shorter is that way/.test(s)) return len(a + b - hypot(a, b));
     if (/square (garden|lawn)/.test(s)) return len(hypot(a, a));
     if (/^A roof|front of a tent/.test(s)) return len(hypot(b, a / 2));
     if (/^A ladder|^A kite|^A tight kite|^A screen has a diagonal|^The diagonal of a screen|zip line/.test(s)) return len(leg(max(a, b), Math.min(a, b)));

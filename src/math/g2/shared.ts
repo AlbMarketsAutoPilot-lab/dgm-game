@@ -24,11 +24,18 @@ export function sides(eq: string): string {
 export function checked(eq: string): string { const [l, r] = eq.split(" = "); return single(l) || single(r) ? `${eq}.` : `${l} = ${ev(l)} and ${r} = ${ev(r)}: both sides are the same.`; }
 export function solve(eq: string): number { for (let x = 0; x <= 100; x++) if (holds(fillIn(eq, x))) return x; throw new Error(`no answer: ${eq}`); }
 
+/** "You cannot take 6 away from 5." for an equation with a step that would go below zero. */
+export function below(eq: string): string | undefined {
+  for (const s of eq.split(" = ")) { const t = s.trim().split(" "); let v = Number(t[0]); for (let i = 1; i < t.length; i += 2) { const k = Number(t[i + 1]); if (t[i] !== "+" && k > v) return `You cannot take ${k} away from ${v}.`; v += (t[i] === "+" ? 1 : -1) * k; } }
+  return undefined;
+}
 /** A missing number anywhere in an equation; the question ends with the equation. `pre`: a sentence or a fact before it;
  * `mist`: the likely mistakes, each with what went wrong; `how`: the strategy, said in the right answer. */
 export function eqQ(rnd: Rnd, level: Level, eq: string, mist: [number, string][] = [], how = "", pre = "", extra: Partial<Question> = {}, hi = 40): Question {
   const n = solve(eq), f = (o: number) => fillIn(eq, o);
-  const cands = [...mist.map(([o, t]) => [o, `${t} ${sides(f(o))}`]), ...shuffled(rnd, [n + 1, n - 1, n + 2, n - 2, n + 3, n - 3]).map((o) => [o, `With ${o}: ${sides(f(o))}`])];
+  // numbers below zero come in Grade 6: a wrong number that would take away too much says so instead
+  const say = (o: number) => below(f(o)) ?? sides(f(o));
+  const cands = [...mist.map(([o, t]) => [o, `${t} ${say(o)}`]), ...shuffled(rnd, [n + 1, n - 1, n + 2, n - 2, n + 3, n - 3]).map((o) => [o, `With ${o}: ${say(o)}`])];
   return numQ(level, pre ? `${pre} ${eq}` : eq, n, cands, `${n}. ${how ? `${how} ` : ""}${checked(f(n))}`, { shuffle: true, ...extra }, hi);
 }
 /** One true equation among false ones (or, with `notTrue`, one false among true ones). */

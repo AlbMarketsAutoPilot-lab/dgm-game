@@ -1,0 +1,149 @@
+{
+  "id": "alg1-2.1.6",
+  "number": "2.1.6",
+  "name": "Find a missing coordinate using slope",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Write the slope with k",
+      "text": "Put the coordinates into the slope: the change of y over the change of x. Keep the same order above and below. Then set this fraction equal to the slope you know, multiply by the denominator, and solve for k. On a horizontal line, the two y-coordinates are equal. On a vertical line, the two x-coordinates are equal. With three points on one line, find the slope from the two points without k."
+    },
+    {
+      "heading": "Example",
+      "text": "(100, k) and (300, 900) with the slope 4: the change of x is 200, so the change of y is 800. So **k = 100**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The line through (−17, 22) and (k, −10) has the slope 8/3. What is k?",
+          "answer": "−29",
+          "wrong": [
+            {
+              "option": "29",
+              "text": "The number is right, but its sign is wrong. y changes by −32, so x changes by −32 ÷ 8/3 = −12. k = −17 − 12 = −29."
+            },
+            {
+              "option": "−5",
+              "text": "The change goes the other way. y changes by −32, so x changes by −32 ÷ 8/3 = −12. k = −17 − 12 = −29."
+            },
+            {
+              "option": "−12",
+              "text": "That is the change of x. Add it to −17. y changes by −32, so x changes by −32 ÷ 8/3 = −12. k = −17 − 12 = −29."
+            }
+          ],
+          "right": "−29. y changes by −32, so x changes by −32 ÷ 8/3 = −12. k = −17 − 12 = −29."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A line has the slope −3/2 and goes through (9, 18). At which x does it cross the x-axis?",
+          "answer": "21",
+          "wrong": [
+            {
+              "option": "−21",
+              "text": "The number is right, but its sign is wrong. On the x-axis, y is 0. y changes by −18, so x changes by −18 ÷ (−3/2) = 12: 9 + 12 = 21."
+            },
+            {
+              "option": "−9",
+              "text": "Divide the change of y by the slope first. On the x-axis, y is 0. y changes by −18, so x changes by −18 ÷ (−3/2) = 12: 9 + 12 = 21."
+            },
+            {
+              "option": "12",
+              "text": "That is the change of x. Add it to 9. On the x-axis, y is 0. y changes by −18, so x changes by −18 ÷ (−3/2) = 12: 9 + 12 = 21."
+            }
+          ],
+          "right": "21. On the x-axis, y is 0. y changes by −18, so x changes by −18 ÷ (−3/2) = 12: 9 + 12 = 21."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A line with the slope 7 goes through (−8, k) and (k, 40). Find k.",
+          "answer": "−2",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "The number is right, but its sign is wrong. (40 − k)/(k − (−8)) = 7, so 40 − k = 7k + 56. Then 8k = −16 and k = −2."
+            },
+            {
+              "option": "34",
+              "text": "The slope is the change of y divided by the change of x. (40 − k)/(k − (−8)) = 7, so 40 − k = 7k + 56. Then 8k = −16 and k = −2."
+            },
+            {
+              "option": "−1",
+              "text": "Write the slope as a fraction with k and solve it. (40 − k)/(k − (−8)) = 7, so 40 − k = 7k + 56. Then 8k = −16 and k = −2."
+            }
+          ],
+          "right": "−2. (40 − k)/(k − (−8)) = 7, so 40 − k = 7k + 56. Then 8k = −16 and k = −2."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The line through (−6k − 3, −8) and (−2k − 35, −4) is vertical. What is k?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "−8",
+              "text": "Watch the signs when you solve for k. On a vertical line, all x-coordinates are equal: −6k − 3 = −2k − 35. So −4k = −32 and k = 8."
+            },
+            {
+              "option": "4",
+              "text": "Bring the terms with k to one side: subtract. On a vertical line, all x-coordinates are equal: −6k − 3 = −2k − 35. So −4k = −32 and k = 8."
+            },
+            {
+              "option": "−32",
+              "text": "Then divide by −4, too. On a vertical line, all x-coordinates are equal: −6k − 3 = −2k − 35. So −4k = −32 and k = 8."
+            }
+          ],
+          "right": "8. On a vertical line, all x-coordinates are equal: −6k − 3 = −2k − 35. So −4k = −32 and k = 8."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The line through (4k + 2, −24) and (5, k) has the slope 2. What is k?",
+          "answer": "−2",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "The number is right, but its sign is wrong. k − (−24) = 2(5 − (4k + 2)). Multiplied out, the right side is −8k + 6. So 9k = −18 and k = −2."
+            },
+            {
+              "option": "−18",
+              "text": "Then divide by 9, too. k − (−24) = 2(5 − (4k + 2)). Multiplied out, the right side is −8k + 6. So 9k = −18 and k = −2."
+            },
+            {
+              "option": "−1",
+              "text": "That is 1 too much. k − (−24) = 2(5 − (4k + 2)). Multiplied out, the right side is −8k + 6. So 9k = −18 and k = −2."
+            }
+          ],
+          "right": "−2. k − (−24) = 2(5 − (4k + 2)). Multiplied out, the right side is −8k + 6. So 9k = −18 and k = −2."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "(6, −8), (9, −32) and (−4k − 37, −48) are on one line. What is k?",
+          "answer": "−12",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "Watch the signs when you solve for k. The slope is (−32 − (−8))/(9 − 6) = −8, so this coordinate is 11. −4k − 37 = 11 gives k = −12."
+            },
+            {
+              "option": "−13",
+              "text": "That is 1 too little. The slope is (−32 − (−8))/(9 − 6) = −8, so this coordinate is 11. −4k − 37 = 11 gives k = −12."
+            },
+            {
+              "option": "11",
+              "text": "That is the whole coordinate −4k − 37. Solve for k. The slope is (−32 − (−8))/(9 − 6) = −8, so this coordinate is 11. −4k − 37 = 11 gives k = −12."
+            }
+          ],
+          "right": "−12. The slope is (−32 − (−8))/(9 − 6) = −8, so this coordinate is 11. −4k − 37 = 11 gives k = −12."
+        }
+      ]
+    }
+  ]
+}

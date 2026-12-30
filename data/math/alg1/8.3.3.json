@@ -1,0 +1,149 @@
+{
+  "id": "alg1-8.3.3",
+  "number": "8.3.3",
+  "name": "Domain and range of quadratic functions: equations",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Find the vertex, then look at a",
+      "text": "You can put every number into a quadratic function, so its domain is all real numbers. The range begins or ends at the height of the vertex. If a is positive, this is the least value, and if a is negative, the greatest. In standard form, find the vertex with x = −b/(2a) first. If only a part of the x-values is allowed, work out the values at both ends. The vertex counts only if its x is in the domain. An end that is left out is written with < or >."
+    },
+    {
+      "heading": "Example",
+      "text": "f(x) = −3(x − 50)² + 70: the number in front is negative, so the range is **y ≤ 70**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the range of f(x) = (x − 25)² − 17?",
+          "answer": "y ≥ −17",
+          "wrong": [
+            {
+              "option": "y ≤ −17",
+              "text": "The number in front is positive, so the graph opens up. The square is never negative. Its number in front is positive, so −17 is the least value."
+            },
+            {
+              "option": "y ≥ 17",
+              "text": "Watch the sign of the 17. The square is never negative. Its number in front is positive, so −17 is the least value."
+            },
+            {
+              "option": "y ≥ 25",
+              "text": "25 is the x-value of the vertex. Its height is −17. The square is never negative. Its number in front is positive, so −17 is the least value."
+            }
+          ],
+          "right": "y ≥ −17. The square is never negative. Its number in front is positive, so −17 is the least value."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What are the domain and the range of f(x) = 12x² − 21?",
+          "answer": "Domain: all real numbers, range: y ≥ −21",
+          "wrong": [
+            {
+              "option": "Domain: x ≥ 0, range: y ≥ −21",
+              "text": "You can square negative numbers, too, so x can be any number. Every x can be squared. x² is 0 or more, so −21 is the least value."
+            },
+            {
+              "option": "Domain: all real numbers, range: all real numbers",
+              "text": "Here x² is never negative, so the values stop at −21. Every x can be squared. x² is 0 or more, so −21 is the least value."
+            },
+            {
+              "option": "Domain: x ≥ −21, range: all real numbers",
+              "text": "They are switched: the domain is about x, the range about y. Every x can be squared. x² is 0 or more, so −21 is the least value."
+            }
+          ],
+          "right": "Domain: all real numbers, range: y ≥ −21. Every x can be squared. x² is 0 or more, so −21 is the least value."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which values y does f(x) = 4x² − 72x + 314 take?",
+          "answer": "y ≥ −10",
+          "wrong": [
+            {
+              "option": "y ≥ 9",
+              "text": "9 is the x-value of the vertex. Put it into the rule. The axis is x = −b/(2a). Here b = −72 and 2a = 8. The vertex is at x = 9, and f(9) = −10."
+            },
+            {
+              "option": "y ≥ 314",
+              "text": "314 is the value at x = 0. The vertex is at x = 9. The axis is x = −b/(2a). Here b = −72 and 2a = 8. The vertex is at x = 9, and f(9) = −10."
+            },
+            {
+              "option": "y ≤ −10",
+              "text": "The number in front of x² is positive, so the graph opens up. The axis is x = −b/(2a). Here b = −72 and 2a = 8. The vertex is at x = 9, and f(9) = −10."
+            }
+          ],
+          "right": "y ≥ −10. The axis is x = −b/(2a). Here b = −72 and 2a = 8. The vertex is at x = 9, and f(9) = −10."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The domain of f(x) = 2(x + 4)² + 3 is −9 ≤ x ≤ 0. What is its range?",
+          "answer": "3 ≤ y ≤ 53",
+          "wrong": [
+            {
+              "option": "35 ≤ y ≤ 53",
+              "text": "Those are the values at the two ends. The vertex at x = −4 lies between them. The vertex gives 3. The end farther from it, x = −9, gives 53."
+            },
+            {
+              "option": "−9 ≤ y ≤ 0",
+              "text": "That is the domain, the numbers for x. The vertex gives 3. The end farther from it, x = −9, gives 53."
+            },
+            {
+              "option": "y ≥ 3",
+              "text": "The domain has two ends, so the values have a greatest one, too. The vertex gives 3. The end farther from it, x = −9, gives 53."
+            }
+          ],
+          "right": "3 ≤ y ≤ 53. The vertex gives 3. The end farther from it, x = −9, gives 53."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "f(x) = −3x² − 30x − 82 is used only for −9 ≤ x < −2. What is the range?",
+          "answer": "−55 ≤ y ≤ −7",
+          "wrong": [
+            {
+              "option": "−55 ≤ y < −34",
+              "text": "Those are the values at the ends. The vertex lies between them. The vertex at x = −5 is in the domain and gives −7. f(−9) = −55 and f(−2) = −34, and x = −2 is left out."
+            },
+            {
+              "option": "−9 ≤ y < −2",
+              "text": "That is the domain, the numbers for x. The vertex at x = −5 is in the domain and gives −7. f(−9) = −55 and f(−2) = −34, and x = −2 is left out."
+            },
+            {
+              "option": "−55 < y < −7",
+              "text": "Only one end of the domain is left out. The vertex at x = −5 is in the domain and gives −7. f(−9) = −55 and f(−2) = −34, and x = −2 is left out."
+            }
+          ],
+          "right": "−55 ≤ y ≤ −7. The vertex at x = −5 is in the domain and gives −7. f(−9) = −55 and f(−2) = −34, and x = −2 is left out."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "f(x) = −3x² − 18x + c has the range y ≤ 12. What is c?",
+          "answer": "−15",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "The number is right, but its sign is wrong. The vertex is at x = −3. There the terms with x give 27, so 27 + c = 12."
+            },
+            {
+              "option": "21",
+              "text": "At x = −3, the terms with x give 27. The vertex is at x = −3. There the terms with x give 27, so 27 + c = 12."
+            },
+            {
+              "option": "39",
+              "text": "At the vertex, the terms with x give 27. Undo that with the opposite sign. The vertex is at x = −3. There the terms with x give 27, so 27 + c = 12."
+            }
+          ],
+          "right": "−15. The vertex is at x = −3. There the terms with x give 27, so 27 + c = 12."
+        }
+      ]
+    }
+  ]
+}

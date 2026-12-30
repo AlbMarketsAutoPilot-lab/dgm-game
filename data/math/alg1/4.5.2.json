@@ -1,0 +1,149 @@
+{
+  "id": "alg1-4.5.2",
+  "number": "4.5.2",
+  "name": "Is (x, y) a solution to the system of linear inequalities?",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Every condition counts",
+      "text": "A point solves a system of inequalities only if every inequality is true for it. Put x and y into each one. If a point lies on a boundary line, look at the sign: ≤ and ≥ allow it, < and > do not. One dashed line is enough to leave out the corner of a region. In a story, each condition is one inequality, such as a limit of time and a goal for money. A good plan fits both."
+    },
+    {
+      "heading": "Example",
+      "text": "x + y ≤ 100 and y > 60: for (40, 60), the sum is 100, which is allowed. But 60 > 60 is false: **(40, 60) is no solution**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Test (1, 7) in both inequalities. What do you find?\nA: y ≥ 2x + 9\nB: 4x + 6y ≤ 46",
+          "answer": "It solves only B",
+          "wrong": [
+            {
+              "option": "It solves only A",
+              "text": "A is false for this point. In A, 2 × 1 + 9 = 11, and 7 ≥ 11 is false. In B, 4 × 1 + 6 × 7 = 46, and 46 ≤ 46 is true."
+            },
+            {
+              "option": "It solves A and B",
+              "text": "A is false for this point. In A, 2 × 1 + 9 = 11, and 7 ≥ 11 is false. In B, 4 × 1 + 6 × 7 = 46, and 46 ≤ 46 is true."
+            },
+            {
+              "option": "It solves neither",
+              "text": "B is true for this point. In A, 2 × 1 + 9 = 11, and 7 ≥ 11 is false. In B, 4 × 1 + 6 × 7 = 46, and 46 ≤ 46 is true."
+            }
+          ],
+          "right": "It solves only B. In A, 2 × 1 + 9 = 11, and 7 ≥ 11 is false. In B, 4 × 1 + 6 × 7 = 46, and 46 ≤ 46 is true."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which point solves both inequalities?\nA: 3x − 6y > 7\nB: 6x + 7y < 4",
+          "answer": "(−5, −4)",
+          "wrong": [
+            {
+              "option": "(−6, 2)",
+              "text": "It solves B, but not A: 3 × (−6) − 6 × 2 = −30, and −30 > 7 is false. In A, 3 × (−5) − 6 × (−4) = 9, and 9 > 7 is true. In B, 6 × (−5) + 7 × (−4) = −58, and −58 < 4 is true."
+            },
+            {
+              "option": "(−4, 1)",
+              "text": "It solves B, but not A: 3 × (−4) − 6 × 1 = −18, and −18 > 7 is false. In A, 3 × (−5) − 6 × (−4) = 9, and 9 > 7 is true. In B, 6 × (−5) + 7 × (−4) = −58, and −58 < 4 is true."
+            },
+            {
+              "option": "(7, −3)",
+              "text": "It solves A, but not B: 6 × 7 + 7 × (−3) = 21, and 21 < 4 is false. In A, 3 × (−5) − 6 × (−4) = 9, and 9 > 7 is true. In B, 6 × (−5) + 7 × (−4) = −58, and −58 < 4 is true."
+            }
+          ],
+          "right": "(−5, −4). In A, 3 × (−5) − 6 × (−4) = 9, and 9 > 7 is true. In B, 6 × (−5) + 7 × (−4) = −58, and −58 < 4 is true."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "(−2, −3) solves only one of these systems. Which one?",
+          "answer": "y ≤ −4x − 11 and 3x + 2y ≥ −12",
+          "wrong": [
+            {
+              "option": "y ≥ 2x − 4 and 2x − 3y ≥ 15",
+              "text": "The second inequality is not true: 2 × (−2) − 3 × (−3) = 5, and 5 ≥ 15 is false. First, −4 × (−2) − 11 = −3, and −3 ≤ −3 is true. Second, 3 × (−2) + 2 × (−3) = −12, and −12 ≥ −12 is true."
+            },
+            {
+              "option": "7x − 4y ≤ 3 and y < 2x + 1",
+              "text": "The second inequality is not true: 2 × (−2) + 1 = −3, and −3 < −3 is false. First, −4 × (−2) − 11 = −3, and −3 ≤ −3 is true. Second, 3 × (−2) + 2 × (−3) = −12, and −12 ≥ −12 is true."
+            },
+            {
+              "option": "5x − 7y ≥ 19 and y ≥ −x − 5",
+              "text": "The first inequality is not true: 5 × (−2) − 7 × (−3) = 11, and 11 ≥ 19 is false. First, −4 × (−2) − 11 = −3, and −3 ≤ −3 is true. Second, 3 × (−2) + 2 × (−3) = −12, and −12 ≥ −12 is true."
+            }
+          ],
+          "right": "y ≤ −4x − 11 and 3x + 2y ≥ −12. First, −4 × (−2) − 11 = −3, and −3 ≤ −3 is true. Second, 3 × (−2) + 2 × (−3) = −12, and −12 ≥ −12 is true."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "You work x hours in a café for $14 an hour and y hours as a tutor for $20 an hour. You want to work at most 25 hours and earn at least $400. Which numbers fit?",
+          "answer": "x = 13, y = 11",
+          "wrong": [
+            {
+              "option": "x = 7, y = 11",
+              "text": "14 × 7 + 20 × 11 = 318, but at least 400 dollars are needed. 13 + 11 = 24, which is at most 25. 14 × 13 + 20 × 11 = 402, which is at least 400."
+            },
+            {
+              "option": "x = 18, y = 13",
+              "text": "18 + 13 = 31, but at most 25 are allowed. 13 + 11 = 24, which is at most 25. 14 × 13 + 20 × 11 = 402, which is at least 400."
+            },
+            {
+              "option": "x = 12, y = 17",
+              "text": "12 + 17 = 29, but at most 25 are allowed. 13 + 11 = 24, which is at most 25. 14 × 13 + 20 × 11 = 402, which is at least 400."
+            }
+          ],
+          "right": "x = 13, y = 11. 13 + 11 = 24, which is at most 25. 14 × 13 + 20 × 11 = 402, which is at least 400."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which point solves all three inequalities?\nA: 3x − 5y ≤ −10\nB: y > −3x + 4\nC: y > 5x − 8",
+          "answer": "(2, 4)",
+          "wrong": [
+            {
+              "option": "(−5, 2)",
+              "text": "It does not solve B: −3 × (−5) + 4 = 19, and 2 > 19 is false. In A, 3 × 2 − 5 × 4 = −14, and −14 ≤ −10 is true. In B, −3 × 2 + 4 = −2, and 4 > −2 is true. In C, 5 × 2 − 8 = 2, and 4 > 2 is true."
+            },
+            {
+              "option": "(3, 6)",
+              "text": "It does not solve C: 5 × 3 − 8 = 7, and 6 > 7 is false. In A, 3 × 2 − 5 × 4 = −14, and −14 ≤ −10 is true. In B, −3 × 2 + 4 = −2, and 4 > −2 is true. In C, 5 × 2 − 8 = 2, and 4 > 2 is true."
+            },
+            {
+              "option": "(1, 2)",
+              "text": "It does not solve A: 3 × 1 − 5 × 2 = −7, and −7 ≤ −10 is false. In A, 3 × 2 − 5 × 4 = −14, and −14 ≤ −10 is true. In B, −3 × 2 + 4 = −2, and 4 > −2 is true. In C, 5 × 2 − 8 = 2, and 4 > 2 is true."
+            }
+          ],
+          "right": "(2, 4). In A, 3 × 2 − 5 × 4 = −14, and −14 ≤ −10 is true. In B, −3 × 2 + 4 = −2, and 4 > −2 is true. In C, 5 × 2 − 8 = 2, and 4 > 2 is true."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "For how many integers k is (−5, k) a solution of this system?\nA: y ≥ 2x + 4\nB: y ≤ −x − 3",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "That is 1 too much. For x = −5, k ≥ −6 and k ≤ 2. From −6 to 2, there are 9 integers."
+            },
+            {
+              "option": "11",
+              "text": "That is 2 too much. For x = −5, k ≥ −6 and k ≤ 2. From −6 to 2, there are 9 integers."
+            },
+            {
+              "option": "12",
+              "text": "That is 3 too much. For x = −5, k ≥ −6 and k ≤ 2. From −6 to 2, there are 9 integers."
+            }
+          ],
+          "right": "9. For x = −5, k ≥ −6 and k ≤ 2. From −6 to 2, there are 9 integers."
+        }
+      ]
+    }
+  ]
+}

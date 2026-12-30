@@ -1,20 +1,16 @@
 // Math mode, the quiz in the game (M5, docs/prompts/MathMode.md §4): which chapters a nickname is offered and what is
 // kept after a quiz. No DOM, no game engine. Owner, 29 Nov 2026: a quiz dismissed before its 6th answer keeps nothing
 // (no bonus, nothing in Math Quizzes) and its chapter is offered again, from the beginning.
-import { COURSE, hasTexts, type ChapterEntry } from "./course";
+import { COURSE, type ChapterEntry } from "./course";
 import { adult, courseFor, nextBlock, type MathPerson } from "./progress";
 import { chapterPoints } from "./records";
 
 /** How many chapters a quiz offers (§4). */
 export const OFFER = 4;
 
-/** The sample chapter (M2): until the content of M9 is in, the stand-in when none of the next chapters has its
- * questions yet (owner, 29 Nov 2026: test only, removed in M9). */
-export const SAMPLE = "g5-1.1.3";
-
 /** The next 4 chapters of the person's course not yet done in a game, in course order (never out of it). 14 and older
  * (owner, 23 Dec 2026): the next 2 of Grade 8 and the next 2 of Algebra 1; when one has fewer left, the other fills up
- * the 4. When none of them has its questions yet: the lesson of the sample chapter (test only, until M9). */
+ * the 4. Whoever has done them all: the 4 done with the fewest points, in course order, to do better (audit, 25 Dec 2026). */
 export function offerFor(p: MathPerson, course: ChapterEntry[] = COURSE): ChapterEntry[] {
   const grades = courseFor(p.age);
   const left = course.filter((e) => grades.includes(e.grade.id) && !(e.id in p.done));
@@ -23,9 +19,10 @@ export function offerFor(p: MathPerson, course: ChapterEntry[] = COURSE): Chapte
     const [a, b] = grades.map((g) => left.filter((e) => e.grade.id === g)), half = OFFER / 2;
     next = [...a.slice(0, Math.max(half, OFFER - b.length)), ...b.slice(0, Math.max(half, OFFER - a.length))];
   }
-  if (next.some(hasTexts)) return next;
-  const s = course.find((e) => e.id === SAMPLE);
-  return s ? course.filter((e) => e.grade.id === s.grade.id && e.lesson.number === s.lesson.number).slice(0, OFFER) : next;
+  if (next.length) return next;
+  const mine = course.filter((e) => grades.includes(e.grade.id));
+  const least = [...mine].sort((a, b) => chapterPoints(p.done[a.id]) - chapterPoints(p.done[b.id])).slice(0, OFFER);
+  return mine.filter((e) => least.includes(e));
 }
 
 /** A quiz's result: its chapter, whether all 6 were answered, right or wrong per question in the chapter's order. */

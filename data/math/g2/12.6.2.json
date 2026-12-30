@@ -1,17 +1,17 @@
 {
   "id": "g2-12.6.2",
   "number": "12.6.2",
-  "name": "Estimate lengths with centimeters and meters",
+  "name": "Estimate lengths by comparing with things you know",
   "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
   "kind": "number",
   "intro": [
     {
-      "heading": "Estimating",
-      "text": "To estimate, picture a thing you know. About 1 centimeter: a bean, or the width of a fingertip. About 1 meter: a guitar, or a big step. A thing as long as 8 of them is about 8 of that unit. A thing a little longer than another is a little more, in the same unit; a little shorter is a little less. Check that the number and the unit make sense: a cat is not 4 centimeters long, and not 40 meters."
+      "heading": "Estimate by looking",
+      "text": "An estimate is a good guess. If you know how long one thing is, look how many times it fits along another thing, and add its length that many times. Is the other thing half as long? Then take half. After measuring, check the guess: how far off it is, is the difference between the guess and the length. The closest guess has the smallest difference. An estimate between two lengths must be more than one and less than the other."
     },
     {
       "heading": "Example",
-      "text": "A hall is about 8 big steps long, and a big step is about 1 meter: **the hall is about 8 meters long**."
+      "text": "A pen is about 15 centimeters long and fits 3 times along a tray: 15 + 15 + 15, so **the tray is about 45 centimeters long**."
     }
   ],
   "sets": [
@@ -20,128 +20,160 @@
         {
           "level": "easy",
           "points": 1,
-          "question": "About how long is a pencil?",
+          "question": "The crayon is about 8 centimeters long. About how long is the comb?",
           "answer": "16 centimeters",
           "wrong": [
             {
+              "option": "8 centimeters",
+              "text": "That is the crayon. The comb is longer. The crayon fits 2 times along the comb: 8 + 8 = 16."
+            },
+            {
+              "option": "40 centimeters",
+              "text": "That is far too long. The crayon fits 2 times along the comb: 8 + 8 = 16."
+            },
+            {
               "option": "16 meters",
-              "text": "16 meters is far too long for a pencil. It is about 16 centimeters: short things are measured in centimeters."
-            },
-            {
-              "option": "160 centimeters",
-              "text": "160 centimeters is far too long for a pencil. It is about 16 centimeters: short things are measured in centimeters."
-            },
-            {
-              "option": "1 meter",
-              "text": "1 meter is far too long for a pencil. It is about 16 centimeters: short things are measured in centimeters."
+              "text": "Keep the unit. The crayon fits 2 times along the comb: 8 + 8 = 16."
             }
           ],
-          "right": "16 centimeters. A pencil is short: measure it in centimeters."
+          "right": "16 centimeters. The crayon fits 2 times along the comb: 8 + 8 = 16.",
+          "pic": {
+            "kind": "lengths",
+            "items": [
+              {
+                "t": "crayon",
+                "len": 4.5,
+                "off": 0
+              },
+              {
+                "t": "comb",
+                "len": 9,
+                "off": 0
+              }
+            ]
+          }
         },
         {
           "level": "easy",
           "points": 1,
-          "question": "Which is about 1 meter long?",
-          "answer": "A baseball bat",
+          "question": "The feather is about 14 centimeters long. About how long is the crayon?",
+          "answer": "7 centimeters",
           "wrong": [
             {
-              "option": "A crayon",
-              "text": "A crayon is about 8 centimeters: far shorter than 1 meter."
+              "option": "14 centimeters",
+              "text": "That is the feather. The crayon is shorter. The crayon is half as long as the feather: half of 14 is 7."
             },
             {
-              "option": "A pencil",
-              "text": "A pencil is about 16 centimeters: far shorter than 1 meter."
+              "option": "28 centimeters",
+              "text": "That is far too long. The crayon is half as long as the feather: half of 14 is 7."
             },
             {
-              "option": "A soccer field",
-              "text": "A soccer field is about 100 meters: far longer than 1 meter."
+              "option": "7 meters",
+              "text": "Keep the unit. The crayon is half as long as the feather: half of 14 is 7."
             }
           ],
-          "right": "A baseball bat. A baseball bat is about 1 meter long: a good thing to picture when you estimate."
+          "right": "7 centimeters. The crayon is half as long as the feather: half of 14 is 7.",
+          "pic": {
+            "kind": "lengths",
+            "items": [
+              {
+                "t": "feather",
+                "len": 9,
+                "off": 0
+              },
+              {
+                "t": "crayon",
+                "len": 4.5,
+                "off": 0
+              }
+            ]
+          }
         },
         {
           "level": "medium",
           "points": 3,
-          "question": "About how long is a classroom?",
-          "answer": "9 meters",
+          "question": "Sam guesses that a scarf is 39 centimeters long. It is 51 centimeters long. How many centimeters off is the guess?",
+          "answer": "12",
           "wrong": [
             {
-              "option": "9 centimeters",
-              "text": "9 centimeters is far too short for a classroom. It is about 9 meters: long things are measured in meters."
+              "option": "11",
+              "text": "Check each step again. Compare the guess and the length: 51 − 39 = 12."
             },
             {
-              "option": "90 meters",
-              "text": "90 meters is far too long for a classroom. It is about 9 meters: long things are measured in meters."
+              "option": "10",
+              "text": "Check each step again. Compare the guess and the length: 51 − 39 = 12."
             },
             {
-              "option": "90 centimeters",
-              "text": "90 centimeters is far too short for a classroom. It is about 9 meters: long things are measured in meters."
+              "option": "90",
+              "text": "How far off is a difference: subtract. Compare the guess and the length: 51 − 39 = 12."
             }
           ],
-          "right": "9 meters. A classroom is long: measure it in meters."
+          "right": "12. Compare the guess and the length: 51 − 39 = 12.",
+          "shuffle": true
         },
         {
           "level": "medium",
           "points": 3,
-          "question": "A fingertip is about 1 centimeter wide. The shell is about 3 fingertips long. About how long is the shell?",
-          "answer": "3 centimeters",
+          "question": "A rope is 55 meters long. Sam guesses 48, Kai 42, Lea 71, and Tao 57. Whose guess is closest?",
+          "answer": "Tao",
           "wrong": [
             {
-              "option": "3 meters",
-              "text": "The unit is centimeters. Each of the 3 fingertips is about 1 centimeter: about 3 centimeters."
+              "option": "Sam",
+              "text": "Sam's guess is 7 away from 55. Tao's guess is only 2 away from 55."
             },
             {
-              "option": "30 centimeters",
-              "text": "Each one is about 1 centimeter, not 10. Each of the 3 fingertips is about 1 centimeter: about 3 centimeters."
+              "option": "Kai",
+              "text": "Kai's guess is 13 away from 55. Tao's guess is only 2 away from 55."
             },
             {
-              "option": "1 centimeter",
-              "text": "That is just one of them. Each of the 3 fingertips is about 1 centimeter: about 3 centimeters."
+              "option": "Lea",
+              "text": "Lea's guess is 16 away from 55. Tao's guess is only 2 away from 55."
             }
           ],
-          "right": "3 centimeters. Each of the 3 fingertips is about 1 centimeter: about 3 centimeters."
+          "right": "Tao. Tao's guess is only 2 away from 55."
         },
         {
           "level": "hard",
           "points": 6,
-          "question": "A book is about 28 centimeters long. A ribbon is a little longer than the book. About how long is the ribbon?",
-          "answer": "31 centimeters",
+          "question": "One mat is about 4 meters long. 5 mats stand in a row with no space between them. About how many meters long is the row?",
+          "answer": "20",
           "wrong": [
             {
-              "option": "25 centimeters",
-              "text": "That is shorter than the book. A little longer than 28 centimeters is a little more than 28, in the same unit: about 31 centimeters."
+              "option": "9",
+              "text": "Do not add 4 and 5. Add 4 once for each: 4 + 4 + 4 + 4 + 4 = 20."
             },
             {
-              "option": "31 meters",
-              "text": "Keep the unit: meters are not centimeters. A little longer than 28 centimeters is a little more than 28, in the same unit: about 31 centimeters."
+              "option": "16",
+              "text": "One mat was missed. Add 4 once for each: 4 + 4 + 4 + 4 + 4 = 20."
             },
             {
-              "option": "310 centimeters",
-              "text": "That is far longer than the book. A little longer than 28 centimeters is a little more than 28, in the same unit: about 31 centimeters."
+              "option": "24",
+              "text": "One mat too many. Add 4 once for each: 4 + 4 + 4 + 4 + 4 = 20."
             }
           ],
-          "right": "31 centimeters. A little longer than 28 centimeters is a little more than 28, in the same unit: about 31 centimeters."
+          "right": "20. Add 4 once for each: 4 + 4 + 4 + 4 + 4 = 20.",
+          "shuffle": true
         },
         {
           "level": "hard",
           "points": 6,
-          "question": "A car is about 5 meters long. A rope is a little shorter than the car. About how long is the rope?",
-          "answer": "4 meters",
+          "question": "A scarf is longer than 65 centimeters and shorter than 74 centimeters. Which is a good estimate of its length?",
+          "answer": "70 centimeters",
           "wrong": [
             {
-              "option": "6 meters",
-              "text": "That is longer than the car. A little shorter than 5 meters is a little less than 5, in the same unit: about 4 meters."
+              "option": "57 centimeters",
+              "text": "That is less than 65. It must be more than 65 and less than 74: 70 fits."
             },
             {
-              "option": "4 centimeters",
-              "text": "Keep the unit: centimeters are not meters. A little shorter than 5 meters is a little less than 5, in the same unit: about 4 meters."
+              "option": "78 centimeters",
+              "text": "That is more than 74. It must be more than 65 and less than 74: 70 fits."
             },
             {
-              "option": "40 meters",
-              "text": "That is far longer than the car. A little shorter than 5 meters is a little less than 5, in the same unit: about 4 meters."
+              "option": "139 centimeters",
+              "text": "Do not add the two lengths. It must be more than 65 and less than 74: 70 fits."
             }
           ],
-          "right": "4 meters. A little shorter than 5 meters is a little less than 5, in the same unit: about 4 meters."
+          "right": "70 centimeters. It must be more than 65 and less than 74: 70 fits."
         }
       ]
     }
@@ -149,12 +181,12 @@
   "us": {
     "intro": [
       {
-        "heading": "Estimating",
-        "text": "To estimate, picture a thing you know. About 1 inch: a bottle cap. About 1 foot: a school ruler or a loaf of bread. About 1 yard: a baseball bat. A thing as long as 8 of them is about 8 of that unit. A thing a little longer than another is a little more, in the same unit; a little shorter is a little less. Check that the number and the unit make sense: a cat is not 2 inches long, and not 2 yards."
+        "heading": "Estimate by looking",
+        "text": "An estimate is a good guess. If you know how long one thing is, look how many times it fits along another thing, and add its length that many times. Is the other thing half as long? Then take half. After measuring, check the guess: how far off it is, is the difference between the guess and the length. The closest guess has the smallest difference. An estimate between two lengths must be more than one and less than the other."
       },
       {
         "heading": "Example",
-        "text": "A fence is about 10 big steps long, and a big step is about 1 yard: **the fence is about 10 yards long**."
+        "text": "A pen is about 6 inches long and fits 4 times along a tray: 6 + 6 + 6 + 6, so **the tray is about 24 inches long**."
       }
     ],
     "sets": [
@@ -163,128 +195,160 @@
           {
             "level": "easy",
             "points": 1,
-            "question": "About how long is a pencil?",
-            "answer": "7 inches",
+            "question": "The crayon is about 4 inches long. About how long is the comb?",
+            "answer": "8 inches",
             "wrong": [
               {
-                "option": "7 feet",
-                "text": "7 feet is far too long for a pencil. It is about 7 inches: short things are measured in inches."
+                "option": "4 inches",
+                "text": "That is the crayon. The comb is longer. The crayon fits 2 times along the comb: 4 + 4 = 8."
               },
               {
-                "option": "7 yards",
-                "text": "7 yards is far too long for a pencil. It is about 7 inches: short things are measured in inches."
+                "option": "20 inches",
+                "text": "That is far too long. The crayon fits 2 times along the comb: 4 + 4 = 8."
               },
               {
-                "option": "70 inches",
-                "text": "70 inches is far too long for a pencil. It is about 7 inches: short things are measured in inches."
+                "option": "8 feet",
+                "text": "Keep the unit. The crayon fits 2 times along the comb: 4 + 4 = 8."
               }
             ],
-            "right": "7 inches. A pencil is short: measure it in inches."
+            "right": "8 inches. The crayon fits 2 times along the comb: 4 + 4 = 8.",
+            "pic": {
+              "kind": "lengths",
+              "items": [
+                {
+                  "t": "crayon",
+                  "len": 4.5,
+                  "off": 0
+                },
+                {
+                  "t": "comb",
+                  "len": 9,
+                  "off": 0
+                }
+              ]
+            }
           },
           {
             "level": "easy",
             "points": 1,
-            "question": "Which is about 1 yard long?",
-            "answer": "A baseball bat",
+            "question": "The feather is about 6 inches long. About how long is the crayon?",
+            "answer": "3 inches",
             "wrong": [
               {
-                "option": "A football field",
-                "text": "A football field is about 100 yards: far longer than 1 yard."
+                "option": "6 inches",
+                "text": "That is the feather. The crayon is shorter. The crayon is half as long as the feather: half of 6 is 3."
               },
               {
-                "option": "A marker",
-                "text": "A marker is about 5 inches: far shorter than 1 yard."
+                "option": "12 inches",
+                "text": "That is far too long. The crayon is half as long as the feather: half of 6 is 3."
               },
               {
-                "option": "A spoon",
-                "text": "A spoon is about 6 inches: far shorter than 1 yard."
+                "option": "3 feet",
+                "text": "Keep the unit. The crayon is half as long as the feather: half of 6 is 3."
               }
             ],
-            "right": "A baseball bat. A baseball bat is about 1 yard long: a good thing to picture when you estimate."
+            "right": "3 inches. The crayon is half as long as the feather: half of 6 is 3.",
+            "pic": {
+              "kind": "lengths",
+              "items": [
+                {
+                  "t": "feather",
+                  "len": 9,
+                  "off": 0
+                },
+                {
+                  "t": "crayon",
+                  "len": 4.5,
+                  "off": 0
+                }
+              ]
+            }
           },
           {
             "level": "medium",
             "points": 3,
-            "question": "About how long is a bed?",
-            "answer": "7 feet",
+            "question": "Sam guesses that a scarf is 39 inches long. It is 51 inches long. How many inches off is the guess?",
+            "answer": "12",
             "wrong": [
               {
-                "option": "7 inches",
-                "text": "7 inches is far too short for a bed. It is about 7 feet: long things are measured in feet."
+                "option": "11",
+                "text": "Check each step again. Compare the guess and the length: 51 − 39 = 12."
               },
               {
-                "option": "7 yards",
-                "text": "7 yards is far too long for a bed. It is about 7 feet: long things are measured in feet."
+                "option": "10",
+                "text": "Check each step again. Compare the guess and the length: 51 − 39 = 12."
               },
               {
-                "option": "70 feet",
-                "text": "70 feet is far too long for a bed. It is about 7 feet: long things are measured in feet."
+                "option": "2",
+                "text": "That is 10 too few. Compare the guess and the length: 51 − 39 = 12."
               }
             ],
-            "right": "7 feet. A bed is long: measure it in feet."
+            "right": "12. Compare the guess and the length: 51 − 39 = 12.",
+            "shuffle": true
           },
           {
             "level": "medium",
             "points": 3,
-            "question": "A big step is about 1 yard long. The garden is about 16 big steps long. About how long is the garden?",
-            "answer": "16 yards",
+            "question": "A rope is 55 feet long. Sam guesses 48, Kai 42, Lea 71, and Tao 57. Whose guess is closest?",
+            "answer": "Tao",
             "wrong": [
               {
-                "option": "16 inches",
-                "text": "The unit is yards, not inches. Each of the 16 big steps is about 1 yard: about 16 yards."
+                "option": "Sam",
+                "text": "Sam's guess is 7 away from 55. Tao's guess is only 2 away from 55."
               },
               {
-                "option": "16 feet",
-                "text": "The unit is yards, not feet. Each of the 16 big steps is about 1 yard: about 16 yards."
+                "option": "Kai",
+                "text": "Kai's guess is 13 away from 55. Tao's guess is only 2 away from 55."
               },
               {
-                "option": "1 yard",
-                "text": "That is just one of them. Each of the 16 big steps is about 1 yard: about 16 yards."
+                "option": "Lea",
+                "text": "Lea's guess is 16 away from 55. Tao's guess is only 2 away from 55."
               }
             ],
-            "right": "16 yards. Each of the 16 big steps is about 1 yard: about 16 yards."
+            "right": "Tao. Tao's guess is only 2 away from 55."
           },
           {
             "level": "hard",
             "points": 6,
-            "question": "About how long is a school bus?",
-            "answer": "35 feet",
+            "question": "One mat is about 4 feet long. 5 mats stand in a row with no space between them. About how many feet long is the row?",
+            "answer": "20",
             "wrong": [
               {
-                "option": "35 inches",
-                "text": "35 inches is far too short for a school bus. It is about 35 feet: long things are measured in feet."
+                "option": "9",
+                "text": "Do not add 4 and 5. Add 4 once for each: 4 + 4 + 4 + 4 + 4 = 20."
               },
               {
-                "option": "35 yards",
-                "text": "35 yards is far too long for a school bus. It is about 35 feet: long things are measured in feet."
+                "option": "24",
+                "text": "One mat too many. Add 4 once for each: 4 + 4 + 4 + 4 + 4 = 20."
               },
               {
-                "option": "350 feet",
-                "text": "350 feet is far too long for a school bus. It is about 35 feet: long things are measured in feet."
+                "option": "21",
+                "text": "Check each step again. Add 4 once for each: 4 + 4 + 4 + 4 + 4 = 20."
               }
             ],
-            "right": "35 feet. A school bus is long: measure it in feet."
+            "right": "20. Add 4 once for each: 4 + 4 + 4 + 4 + 4 = 20.",
+            "shuffle": true
           },
           {
             "level": "hard",
             "points": 6,
-            "question": "A toothbrush is about 7 inches long. A straw is a little shorter than the toothbrush. About how long is the straw?",
-            "answer": "6 inches",
+            "question": "A scarf is longer than 65 inches and shorter than 74 inches. Which is a good estimate of its length?",
+            "answer": "70 inches",
             "wrong": [
               {
-                "option": "8 inches",
-                "text": "That is longer than the toothbrush. A little shorter than 7 inches is a little less than 7, in the same unit: about 6 inches."
+                "option": "57 inches",
+                "text": "That is less than 65. It must be more than 65 and less than 74: 70 fits."
               },
               {
-                "option": "6 feet",
-                "text": "Keep the unit: feet are not inches. A little shorter than 7 inches is a little less than 7, in the same unit: about 6 inches."
+                "option": "78 inches",
+                "text": "That is more than 74. It must be more than 65 and less than 74: 70 fits."
               },
               {
-                "option": "60 inches",
-                "text": "That is far longer than the toothbrush. A little shorter than 7 inches is a little less than 7, in the same unit: about 6 inches."
+                "option": "139 inches",
+                "text": "Do not add the two lengths. It must be more than 65 and less than 74: 70 fits."
               }
             ],
-            "right": "6 inches. A little shorter than 7 inches is a little less than 7, in the same unit: about 6 inches."
+            "right": "70 inches. It must be more than 65 and less than 74: 70 fits."
           }
         ]
       }

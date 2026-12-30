@@ -1,0 +1,259 @@
+{
+  "id": "alg1-6.2.2",
+  "number": "6.2.2",
+  "name": "Write linear and exponential functions from tables",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Differences or quotients?",
+      "text": "Look at x first: does it grow by the same number each time? If the values then grow by the same number, the function is linear: f(x) = mx + b. If they are multiplied by the same number, it is exponential: f(x) = a × b^(x). The value at x = 0 is a. If the table starts at another place, go back or on to x = 0. If x grows by 2, the quotient belongs to two steps, so find the number that gives it when you multiply it by itself."
+    },
+    {
+      "heading": "Example",
+      "text": "x = 0, 2, 4 with the values 3, 300, 30,000: two steps multiply by 100, so one step multiplies by 10. The rule is **f(x) = 3 × 10^(x)**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which rule gives the values f(x) in this table?",
+          "answer": "7 × 2^(x)",
+          "wrong": [
+            {
+              "option": "2 × 7^(x)",
+              "text": "7 is the value at x = 0, and 2 is the factor. They are switched here. At x = 0, the value is 7, and each step to the right multiplies it by 2."
+            },
+            {
+              "option": "14^(x)",
+              "text": "The exponent belongs to the 2 only. For x = 0, this rule gives 1. At x = 0, the value is 7, and each step to the right multiplies it by 2."
+            },
+            {
+              "option": "14 × 2^(x)",
+              "text": "For x = 0, the value is 7. At x = 0, the value is 7, and each step to the right multiplies it by 2."
+            }
+          ],
+          "right": "7 × 2^(x). At x = 0, the value is 7, and each step to the right multiplies it by 2.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "f(x)"
+            ],
+            "rows": [
+              [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              [
+                "7",
+                "14",
+                "28",
+                "56"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the rule for f(x) in this table?",
+          "answer": "6x + 2",
+          "wrong": [
+            {
+              "option": "2 × 6^(x)",
+              "text": "Each step adds 6. It does not multiply by 6. Each step adds 6, so the function is linear. At x = 0, the value is 2."
+            },
+            {
+              "option": "6x",
+              "text": "For x = 0, the value is 2, not 0. Each step adds 6, so the function is linear. At x = 0, the value is 2."
+            },
+            {
+              "option": "6x + 8",
+              "text": "For x = 0, the value is 2. Each step adds 6, so the function is linear. At x = 0, the value is 2."
+            }
+          ],
+          "right": "6x + 2. Each step adds 6, so the function is linear. At x = 0, the value is 2.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "f(x)"
+            ],
+            "rows": [
+              [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              [
+                "2",
+                "8",
+                "14",
+                "20"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which rule gives the values f(x) in this table?",
+          "answer": "216 × (1/3)^(x)",
+          "wrong": [
+            {
+              "option": "216 × (2/3)^(x)",
+              "text": "Divide a value by the one before it: 72 ÷ 216. At x = 0, the value is 216, and each step to the right multiplies it by 1/3."
+            },
+            {
+              "option": "−216 × 3^(x)",
+              "text": "All values are positive. At x = 0, the value is 216, and each step to the right multiplies it by 1/3."
+            },
+            {
+              "option": "72 × (1/3)^(x)",
+              "text": "For x = 0, the value is 216. At x = 0, the value is 216, and each step to the right multiplies it by 1/3."
+            }
+          ],
+          "right": "216 × (1/3)^(x). At x = 0, the value is 216, and each step to the right multiplies it by 1/3.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "f(x)"
+            ],
+            "rows": [
+              [
+                "0",
+                "1",
+                "2",
+                "3"
+              ],
+              [
+                "216",
+                "72",
+                "24",
+                "8"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which rule gives the values f(x) in this table?",
+          "answer": "3 × 2^(x)",
+          "wrong": [
+            {
+              "option": "6 × 2^(x)",
+              "text": "6 is the value for x = 1, not for x = 0. Each step multiplies by 2. Going back to x = 0 gives 3."
+            },
+            {
+              "option": "2 × 3^(x)",
+              "text": "The factor for each step is 2, not 3. Each step multiplies by 2. Going back to x = 0 gives 3."
+            },
+            {
+              "option": "6x + 6",
+              "text": "The values do not grow by the same amount, so the function is not linear. Each step multiplies by 2. Going back to x = 0 gives 3."
+            }
+          ],
+          "right": "3 × 2^(x). Each step multiplies by 2. Going back to x = 0 gives 3.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "f(x)"
+            ],
+            "rows": [
+              [
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              [
+                "6",
+                "12",
+                "24",
+                "48"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which rule gives the values f(x) in this table?",
+          "answer": "2^(x)",
+          "wrong": [
+            {
+              "option": "4 × 2^(x)",
+              "text": "For x = 0, the value is 1. x grows by 2, and the values are multiplied by 4 = 2². So one step multiplies by 2."
+            },
+            {
+              "option": "4^(x)",
+              "text": "4 is the factor for 2 steps, because x grows by 2. For one step, it is 2. x grows by 2, and the values are multiplied by 4 = 2². So one step multiplies by 2."
+            },
+            {
+              "option": "2 × 4^(x)",
+              "text": "The factor for one step is 2. x grows by 2, and the values are multiplied by 4 = 2². So one step multiplies by 2."
+            }
+          ],
+          "right": "2^(x). x grows by 2, and the values are multiplied by 4 = 2². So one step multiplies by 2.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "f(x)"
+            ],
+            "rows": [
+              [
+                "0",
+                "2",
+                "4",
+                "6"
+              ],
+              [
+                "1",
+                "4",
+                "16",
+                "64"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "For f(x) = a × b^(x) with b > 0, f(1) = 10 and f(3) = 250. What is f(x)?",
+          "answer": "2 × 5^(x)",
+          "wrong": [
+            {
+              "option": "10 × 25^(x)",
+              "text": "25 is the factor for 2 steps, and 10 is the value for x = 1. 250 ÷ 10 = 25 = 5², so the factor is 5. Then a = 10 ÷ 5 = 2."
+            },
+            {
+              "option": "10 × 5^(x)",
+              "text": "10 is the value for x = 1, not for x = 0. 250 ÷ 10 = 25 = 5², so the factor is 5. Then a = 10 ÷ 5 = 2."
+            },
+            {
+              "option": "5 × 2^(x)",
+              "text": "The factor is 5, and the value at x = 0 is 2. 250 ÷ 10 = 25 = 5², so the factor is 5. Then a = 10 ÷ 5 = 2."
+            }
+          ],
+          "right": "2 × 5^(x). 250 ÷ 10 = 25 = 5², so the factor is 5. Then a = 10 ÷ 5 = 2."
+        }
+      ]
+    }
+  ]
+}

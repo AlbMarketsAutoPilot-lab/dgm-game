@@ -12,6 +12,7 @@
 // - prot and afan (Grade 4 Topic 15): a protractor (half, two scales) or a circle dial with red rays, and an angle fan
 //   (rays from one vertex, each angle's measure, x or a question mark written in it).
 // The game's own style: paper card, purple ink outline, soft festival colors; wide and low for small and sideways screens.
+import { around, type Box, boxAt, fit } from "./art-fit";
 import { C, INK, S, S2 } from "./art-kit";
 
 const card = (W: number, H: number) => `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
@@ -66,10 +67,12 @@ export function lines(figs: LFig[], rt?: [number, number, number], grid = false,
   const H = grid ? 180 : H0;
   let s = card(W0, H), label: string[] = [];
   if (grid) for (let i = 0; i <= 10; i++) for (let j = 0; j <= 5; j++) s += `<circle cx="${10 + 30 * i}" cy="${15 + 30 * j}" r="1.9" fill="#b9a8cf"/>`;
+  const taken: Box[] = figs.flatMap((f) => f.p.map((q) => boxAt(q[0], q[1], 8, 8))), ends: [LPt, LPt][] = [], late: [LPt, string, LPt][] = [];
+  let dots = "";
   figs.forEach((f, i) => {
     const col = HUES[(f.c ?? i) % HUES.length], [a, b, c] = f.p;
-    if (f.t === "line") { const k = grid ? 99 : Math.max(0.35, 45 / (Math.hypot(b[0] - a[0], b[1] - a[1]) || 1)), e1 = past(b, a, k, H), e2 = past(a, b, k, H); s += seg(e1, e2, col) + head(a, e1, col) + head(b, e2, col); label.push(`line ${f.names.join("")}`); }
-    if (f.t === "ray") { const e = past(a, b, 0.4); s += seg(a, e, col) + head(b, e, col); label.push(`ray ${f.names.join("")}`); }
+    if (f.t === "line") { const k = grid ? 99 : Math.max(0.35, 45 / (Math.hypot(b[0] - a[0], b[1] - a[1]) || 1)), e1 = past(b, a, k, H), e2 = past(a, b, k, H); ends.push([e1, e2]); s += seg(e1, e2, col) + head(b, e1, col) + head(a, e2, col); label.push(`line ${f.names.join("")}`); }
+    if (f.t === "ray") { const e = past(a, b, 0.4); s += seg(a, e, col) + head(a, e, col); label.push(`ray ${f.names.join("")}`); }
     if (f.t === "segment") { s += seg(a, b, col); label.push(`line segment ${f.names.join("")}`); }
     if (f.t === "angle") { const e1 = past(b, a, 0.25), e2 = past(b, c, 0.25); s += seg(b, e1, col) + seg(b, e2, col) + head(b, e1, col) + head(b, e2, col); label.push(`angle ${f.names.join("")}`); }
     if (f.t === "point") label.push(`point ${f.names[0]}`);
@@ -77,9 +80,17 @@ export function lines(figs: LFig[], rt?: [number, number, number], grid = false,
     f.p.forEach((p, k) => {
       const o: LPt = f.t === "point" ? [0, -18] : f.t === "angle" ? (k === 1 ? off(p, [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2]) : beside(p, b, k === 0 ? c : a))
         : beside(p, f.p[k === 0 ? 1 : 0]);
-      s += dot(p, f.names[k], o);
+      late.push([p, f.names[k], o]);
     });
   });
+  // a letter that would cross the frame goes to the other side of its figure
+  const beyond = (x: number, y: number) => x < 9 || x > W0 - 5 || y < 13 || y > H - 8;
+  // on dot paper the points go up to the edge: a letter there moves to a free place on the card
+  for (const [p, n, o] of late) {
+    const [x, y] = grid ? fit([[p[0] + o[0], p[1] + o[1]], [p[0] - o[0], p[1] - o[1]], ...around(p[0], p[1], Math.atan2(o[1], o[0]), 19)], 13, 15, taken, ends, [4, 4, W0 - 4, H - 4]) : beyond(p[0] + o[0], p[1] + o[1]) ? [p[0] - o[0], p[1] - o[1]] : [p[0] + o[0], p[1] + o[1]];
+    dots += dot(p, n, [x - p[0], y - p[1]]);
+  }
+  s += dots;
   for (const r of rt ? [rt, ...rts] : rts) s += `<path d="M0 -12H12V0" transform="translate(${r[0]} ${r[1]}) rotate(${r[2]})" fill="none" ${S2}/>`;
   return svg(W0, H, `${label.join(", ")}.`, s);
 }
@@ -109,7 +120,7 @@ export function amodel(top: number[], side: number, show: (number | null)[], o: 
   const rows = o.left ?? [side], R = rows.length;
   const total = top.reduce((a, b) => a + b, 0), L = o.wide ? 360 : 260, lx = o.left ? 60 : 52, ty = o.wide ? 44 : 40, rh = o.left ? 58 : o.wide ? 74 : 90, h = rh * R, W = lx + L + 16, H = ty + h + 14;
   const ws = top.map((t) => (o.wide ? 1 : Math.max(56, (t / total) * L))), k = L / ws.reduce((a, b) => a + b, 0), fs = o.wide ? 23 : 20;
-  const say = (n: number) => (o.wide ? n.toLocaleString("en-US") : String(n));
+  const say = (n: number) => n.toLocaleString("en-US");
   const FILL = [["#a9c6f0", "#b4dea0"], ["#f6c9a8", "#f3e09a"]];
   let s = card(W, H), x = lx;
   top.forEach((t, i) => {
@@ -219,7 +230,7 @@ export type Prot = { rays: number[]; names?: string[]; v?: string; mark?: [numbe
 /** text with a light halo, so a ray under it does not hide it */
 const htxt = (x: number, y: number, t: string | number, size: number, fill: string, rot = 0) => `<text transform="translate(${f2(x)} ${f2(y)})${rot ? ` rotate(${f2(rot)})` : ""}" y="${f2(size * 0.36)}" text-anchor="middle" font-size="${size}" font-weight="700" fill="${fill}" stroke="#eef6fd" stroke-width="3.2" paint-order="stroke">${t}</text>`;
 export function prot(p: Prot): string {
-  const full = !!p.full, W = full ? 300 : 360, H = full ? 234 : 200, cx = W / 2, cy = full ? 117 : 180, R = full ? 104 : 140;
+  const full = !!p.full, W = full ? 300 : 360, H = full ? 234 : p.v || p.names ? 214 : 200, cx = W / 2, cy = full ? 117 : 180, R = full ? 104 : 140;
   let s = card(W, H), rays = "";
   p.rays.forEach((d) => { rays += rayTo([cx, cy], at(cx, cy, R + (full ? 7 : 12), d), C.red); });
   if (full) {

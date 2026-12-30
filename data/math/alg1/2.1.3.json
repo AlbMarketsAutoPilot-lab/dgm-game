@@ -1,0 +1,338 @@
+{
+  "id": "alg1-2.1.3",
+  "number": "2.1.3",
+  "name": "Interpret the slope and y-intercept of a linear function",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Numbers with a meaning",
+      "text": "The slope tells how much y changes when x grows by 1. Its unit is the unit of y for each 1 of x. A negative slope means that y gets less. The y-intercept is the value for x = 0, the start. If you ask how much y changes, only the slope counts: multiply it by the change of x. The x for which y is 0 tells when something is used up or over. To compare two functions, compare the starts and the changes for one."
+    },
+    {
+      "heading": "Example",
+      "text": "V = −700t + 9,100 is the water in a lake lock after t minutes. **700 of it flow out every minute**, 9,100 is the start, and after 13 minutes the lock is empty."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "G is the data in gigabytes left on a phone plan after d days: G = −1.6d + 28.5. What does the y-intercept tell you?",
+          "answer": "The plan starts with 28.5 gigabytes",
+          "wrong": [
+            {
+              "option": "The data lasts for 28.5 days",
+              "text": "28.5 is not a value of d. For d = 0, G is 28.5."
+            },
+            {
+              "option": "28.5 gigabytes are added each day",
+              "text": "28.5 is the value for d = 0, not a change. For d = 0, G is 28.5."
+            },
+            {
+              "option": "28.5 gigabytes are used each day",
+              "text": "That is the meaning of the slope, −1.6. For d = 0, G is 28.5."
+            }
+          ],
+          "right": "The plan starts with 28.5 gigabytes. For d = 0, G is 28.5."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "G = −1.9d + 29: G is the data in gigabytes left on a phone plan after d days. Which number tells you the change of the data in one day?",
+          "answer": "−1.9",
+          "wrong": [
+            {
+              "option": "1.9",
+              "text": "The sign belongs to the number, too. When d grows by 1, G changes by −1.9."
+            },
+            {
+              "option": "27.1",
+              "text": "That is G for d = 1. When d grows by 1, G changes by −1.9."
+            },
+            {
+              "option": "−29",
+              "text": "That is the other number, with the wrong sign. When d grows by 1, G changes by −1.9."
+            }
+          ],
+          "right": "−1.9. When d grows by 1, G changes by −1.9."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Water in a tank: what does the slope tell you?",
+          "answer": "3 liters flow out every minute",
+          "wrong": [
+            {
+              "option": "3 liters flow in every minute",
+              "text": "The line goes down from left to right, so its slope is negative. The amount falls by 30 in 10 minutes: 30 ÷ 10 = 3."
+            },
+            {
+              "option": "10 liters flow out every minute",
+              "text": "10 is a number of minutes. The amount falls by 30 in 10 minutes: 30 ÷ 10 = 3."
+            },
+            {
+              "option": "30 liters flow out every minute",
+              "text": "30 is the change in 10 minutes, not in one. The amount falls by 30 in 10 minutes: 30 ÷ 10 = 3."
+            }
+          ],
+          "right": "3 liters flow out every minute. The amount falls by 30 in 10 minutes: 30 ÷ 10 = 3.",
+          "pic": {
+            "kind": "plane",
+            "x": 6,
+            "y": 6,
+            "sx": 5,
+            "sy": 10,
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    50
+                  ],
+                  [
+                    10,
+                    20
+                  ]
+                ]
+              }
+            ],
+            "xl": "minutes",
+            "yl": "liters"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "V is the water in a tank in liters after t minutes: V = −19t + 152. What does t tell you if V = 0?",
+          "answer": "After 8 minutes, the tank is empty",
+          "wrong": [
+            {
+              "option": "At the start, there are 8 liters",
+              "text": "The start is V for t = 0: 152. 0 = −19t + 152, so 19t = 152 and t = 8."
+            },
+            {
+              "option": "After 152 minutes, the tank is empty",
+              "text": "152 is the value at the start. 0 = −19t + 152, so 19t = 152 and t = 8."
+            },
+            {
+              "option": "After 19 minutes, the tank is empty",
+              "text": "19 is the change for each 1 of t. 0 = −19t + 152, so 19t = 152 and t = 8."
+            }
+          ],
+          "right": "After 8 minutes, the tank is empty. 0 = −19t + 152, so 19t = 152 and t = 8."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "y is the number of followers after x days.\nA: y = 54x + 1,658\nB has 2,658 followers at the start and gets 110 more every 5 days.\nWhich statement is true?",
+          "answer": "B has more at the start, but A grows faster",
+          "wrong": [
+            {
+              "option": "A has more at the start, but B grows faster",
+              "text": "Compare both numbers again: the start and the change for one. At the start, A has 1,658 and B has 2,658. A changes by 54 for each 1 of x, and B by 110 ÷ 5 = 22."
+            },
+            {
+              "option": "B has more at the start, and it grows faster",
+              "text": "110 is the change of B in 5 days, not in one. At the start, A has 1,658 and B has 2,658. A changes by 54 for each 1 of x, and B by 110 ÷ 5 = 22."
+            },
+            {
+              "option": "A has more at the start, and it grows faster",
+              "text": "Compare the values at the start: 1,658 and 2,658. At the start, A has 1,658 and B has 2,658. A changes by 54 for each 1 of x, and B by 110 ÷ 5 = 22."
+            }
+          ],
+          "right": "B has more at the start, but A grows faster. At the start, A has 1,658 and B has 2,658. A changes by 54 for each 1 of x, and B by 110 ÷ 5 = 22."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "F is the fuel in the tank of a ship in liters after h hours: F = −13/4 h + 734. By how many liters does F fall in 16 hours?",
+          "answer": "52",
+          "wrong": [
+            {
+              "option": "39",
+              "text": "That is the change for 12. Only the slope counts for a change: 13/4 × 16 = 52."
+            },
+            {
+              "option": "16",
+              "text": "That is only the number of h. Only the slope counts for a change: 13/4 × 16 = 52."
+            },
+            {
+              "option": "65",
+              "text": "That is the change for 20. Only the slope counts for a change: 13/4 × 16 = 52."
+            }
+          ],
+          "right": "52. Only the slope counts for a change: 13/4 × 16 = 52."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Numbers with a meaning",
+        "text": "The slope tells how much y changes when x grows by 1. Its unit is the unit of y for each 1 of x. A negative slope means that y gets less. The y-intercept is the value for x = 0, the start. If you ask how much y changes, only the slope counts: multiply it by the change of x. The x for which y is 0 tells when something is used up or over. To compare two functions, compare the starts and the changes for one."
+      },
+      {
+        "heading": "Example",
+        "text": "V = −700t + 9,100 is the water in a lake lock after t minutes. **700 of it flow out every minute**, 9,100 is the start, and after 13 minutes the lock is empty."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "L is the length of a candle in inches after h hours: L = −0.5h + 11.5. What is the meaning of the y-intercept?",
+            "answer": "The new candle is 11.5 inches long",
+            "wrong": [
+              {
+                "option": "The candle burns for 11.5 hours",
+                "text": "11.5 is not a value of h. For h = 0, L is 11.5."
+              },
+              {
+                "option": "It gets 11.5 inches shorter each hour",
+                "text": "That is the meaning of the slope, −0.5. For h = 0, L is 11.5."
+              },
+              {
+                "option": "It gets 11.5 inches longer each hour",
+                "text": "11.5 is the value for h = 0, not a change. For h = 0, L is 11.5."
+              }
+            ],
+            "right": "The new candle is 11.5 inches long. For h = 0, L is 11.5."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "C = 0.45t + 2.5: C is the cost in dollars of a scooter ride of t minutes. Which number tells you the cost before the first minute?",
+            "answer": "2.5",
+            "wrong": [
+              {
+                "option": "−2.5",
+                "text": "The sign belongs to the number, too. Put in 0 for t: only 2.5 is left."
+              },
+              {
+                "option": "2.95",
+                "text": "That is C for t = 1. Put in 0 for t: only 2.5 is left."
+              },
+              {
+                "option": "−0.45",
+                "text": "That is the other number, with the wrong sign. Put in 0 for t: only 2.5 is left."
+              }
+            ],
+            "right": "2.5. Put in 0 for t: only 2.5 is left."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A bank account: what is the meaning of the slope?",
+            "answer": "$50 is taken out every week",
+            "wrong": [
+              {
+                "option": "$500 is taken out every week",
+                "text": "500 is the amount at the start. The amount falls by 100 in 2 weeks: 100 ÷ 2 = 50."
+              },
+              {
+                "option": "$100 is taken out every week",
+                "text": "100 is the change in 2 weeks, not in one. The amount falls by 100 in 2 weeks: 100 ÷ 2 = 50."
+              },
+              {
+                "option": "$50 is paid in every week",
+                "text": "The line goes down from left to right, so its slope is negative. The amount falls by 100 in 2 weeks: 100 ÷ 2 = 50."
+              }
+            ],
+            "right": "$50 is taken out every week. The amount falls by 100 in 2 weeks: 100 ÷ 2 = 50.",
+            "pic": {
+              "kind": "plane",
+              "x": 6,
+              "y": 6,
+              "sy": 100,
+              "lns": [
+                {
+                  "p": [
+                    [
+                      0,
+                      500
+                    ],
+                    [
+                      2,
+                      400
+                    ]
+                  ]
+                }
+              ],
+              "xl": "weeks",
+              "yl": "dollars"
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "d is the distance left on a road trip in miles after h hours: d = −64h + 512. You solve the equation for d = 0. What does h tell you then?",
+            "answer": "After 8 hours, the trip is over",
+            "wrong": [
+              {
+                "option": "At the start, 8 miles are left",
+                "text": "The start is d for h = 0: 512. 0 = −64h + 512, so 64h = 512 and h = 8."
+              },
+              {
+                "option": "After 64 hours, the trip is over",
+                "text": "64 is the change for each 1 of h. 0 = −64h + 512, so 64h = 512 and h = 8."
+              },
+              {
+                "option": "After 512 hours, the trip is over",
+                "text": "512 is the value at the start. 0 = −64h + 512, so 64h = 512 and h = 8."
+              }
+            ],
+            "right": "After 8 hours, the trip is over. 0 = −64h + 512, so 64h = 512 and h = 8."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "y is the money in the account in dollars after x weeks.\nA: y = 43x + 234\nB has $382 at the start and gets $54 every 2 weeks.\nWhich statement is true?",
+            "answer": "B has more at the start, but A grows faster",
+            "wrong": [
+              {
+                "option": "A has more at the start, but B grows faster",
+                "text": "Compare both numbers again: the start and the change for one. At the start, A has 234 and B has 382. A changes by 43 for each 1 of x, and B by 54 ÷ 2 = 27."
+              },
+              {
+                "option": "A has more at the start, and it grows faster",
+                "text": "Compare the values at the start: 234 and 382. At the start, A has 234 and B has 382. A changes by 43 for each 1 of x, and B by 54 ÷ 2 = 27."
+              },
+              {
+                "option": "B has more at the start, and it grows faster",
+                "text": "54 is the change of B in 2 weeks, not in one. At the start, A has 234 and B has 382. A changes by 43 for each 1 of x, and B by 54 ÷ 2 = 27."
+              }
+            ],
+            "right": "B has more at the start, but A grows faster. At the start, A has 234 and B has 382. A changes by 43 for each 1 of x, and B by 54 ÷ 2 = 27."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "S is the height of the snow in inches after d days: S = −7/3 d + 196. How many inches of snow melt in 6 days?",
+            "answer": "14",
+            "wrong": [
+              {
+                "option": "7",
+                "text": "That is the change for 3. Only the slope counts for a change: 7/3 × 6 = 14."
+              },
+              {
+                "option": "21",
+                "text": "That is the change for 9. Only the slope counts for a change: 7/3 × 6 = 14."
+              },
+              {
+                "option": "42",
+                "text": "Divide by 3, too. Only the slope counts for a change: 7/3 × 6 = 14."
+              }
+            ],
+            "right": "14. Only the slope counts for a change: 7/3 × 6 = 14."
+          }
+        ]
+      }
+    ]
+  }
+}

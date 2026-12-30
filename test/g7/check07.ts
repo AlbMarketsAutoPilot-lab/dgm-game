@@ -121,7 +121,7 @@ export function checkT7(q0: Question): boolean | null {
   // ---- 7.4.1 ----
   if (q0.pic?.kind === "freq" && (m = /probability of (?:(\d) or more|at least (\d)|fewer than (\d)) (\w+?)s?\?$/.exec(s))) { const p = pic(q0.pic, "freq"), up = Number(m[1] ?? m[2] ?? -1), lo = Number(m[3] ?? 99); expect(p.head[0].toLowerCase()).toContain(m[4]); return prob(sum(p.rows.filter(([k]) => Number(k) >= up && Number(k) < lo).map((x) => x[1])) / sum(p.rows.map((x) => x[1]))); }
   if (/in this model\?$/.test(s)) { const p = pic(q0.pic, "rtab"), l = p.rows.map((x) => String(x[0])), i = l.indexOf("?"); expect(l.length).toBe(4); if ((m = / of (\w+) in this/.exec(s))) expect(p.heads[i].toLowerCase()).toBe(m[1]); return prob(1 - sum(l.filter((x) => x !== "?").map(V))); }
-  if ((m = /[Aa] grade (7|8) student (is picked|\w+)(?:\?|\. How likely is “(\w+)”\?)$/.exec(s))) { const p = pic(q0.pic, "rtab"), r = p.rows[p.heads.indexOf(`Grade ${m[1]}`)] as L, i = p.rows[0].findIndex((x) => x === m![3] || `${x}s`.toLowerCase() === m![2]); return prob(r[i] / sum(r)); }
+  if ((m = /[Aa] grade (7|8) student (is picked|\w+)(?:\?|\. How likely is "(\w+)"\?)$/.exec(s))) { const p = pic(q0.pic, "rtab"), r = p.rows[p.heads.indexOf(`Grade ${m[1]}`)] as L, i = p.rows[0].findIndex((x) => x === m![3] || `${x}s`.toLowerCase() === m![2]); return prob(r[i] / sum(r)); }
   if ((m = /^(?:About how many of the next|How many of) (\d+) .*?(\w+) or (\w+)\?$/.exec(s))) { const r = pic(q0.pic, "freq").rows, g = (c: string) => r.find((x) => x[0].toLowerCase() === c)![1]; expect(m[2]).not.toBe(m[3]); return count((Number(m[1]) * (g(m[2]) + g(m[3]))) / sum(r.map((x) => x[1]))); }
   if (/Which spinner (was probably used|fits these results best)\?$/.test(s)) {
     const x = Object.fromEntries([...s.matchAll(/(\w+) came (\d+) times/g)].map((z) => [z[1], Number(z[2])])), T = n[0]; expect(sum(Object.values(x))).toBe(T);
@@ -132,7 +132,7 @@ export function checkT7(q0: Question): boolean | null {
   // ---- 7.4.2 ----
   if (/sample space of this spinner\?$|outcomes of one spin\?$/.test(s)) { const l = pic(q0.pic, "spin").s[0]; return only((o) => eqSet(o.split(", "), l)); }
   if ((m = /^(?:You pick|A computer picks) (.+?)(?: by chance)?\. How many outcomes/.exec(s))) return count(rangeOf(m[1]));
-  if ((m = /^One card with a whole number from (\d+) to (\d+) is picked\. .*“(.+)”/.exec(s))) return only((o) => eqSet(o.split(", "), to(Number(m![1]), Number(m![2])).filter(fits(m![3])).map(String)));
+  if ((m = /^One card with a whole number from (\d+) to (\d+) is picked\. .*"(.+)"/.exec(s))) return only((o) => eqSet(o.split(", "), to(Number(m![1]), Number(m![2])).filter(fits(m![3])).map(String)));
   if (/equally likely/.test(s) && /experiment/.test(s)) return only((o) => even(o) === !/not equally/.test(s));
   if (/^Which experiment has exactly|^The sample space has \d+ outcomes/.test(s)) return only((o) => rangeOf(o) === n[0]);
   if ((m = /^A card from 1 to (\d+) is picked\. .*multiple of (\d+) (?:nor|and not) of (\d+)/.exec(s))) { const [N, a, b] = m.slice(1).map(Number); return count(to(1, N).filter((x) => x % a && x % b).length); }

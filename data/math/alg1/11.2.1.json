@@ -1,0 +1,321 @@
+{
+  "id": "alg1-11.2.1",
+  "number": "11.2.1",
+  "name": "Choose appropriate measures of center and variation",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Which measures can you trust?",
+      "text": "The mean and the standard deviation belong together: they use every value. They are good if the data are alike on both sides. One value far away changes both of them a lot. The median and the interquartile range belong together, too. They look only at the middle, so an outlier or a long tail hardly changes them. If the mean and the median are far apart, a tail pulls the mean to its side. To compare two groups, use the same measures for both. If one group has outliers, take the median and the interquartile range for both."
+    },
+    {
+      "heading": "Example",
+      "text": "Mean 640 and median 410: a few great values pull the mean up. The data are skewed right, and **410** is the better center."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which measures of center and variation fit best here?",
+          "answer": "Median and interquartile range",
+          "wrong": [
+            {
+              "option": "Mean and standard deviation",
+              "text": "The tail on the right pulls both of them to it. The histogram has a long tail on the right, and a few far values hardly change these two."
+            },
+            {
+              "option": "Median and standard deviation",
+              "text": "The standard deviation belongs to the mean, the interquartile range to the median. The histogram has a long tail on the right, and a few far values hardly change these two."
+            },
+            {
+              "option": "Mode and range",
+              "text": "They use only single values, not the whole list. The histogram has a long tail on the right, and a few far values hardly change these two."
+            }
+          ],
+          "right": "Median and interquartile range. The histogram has a long tail on the right, and a few far values hardly change these two.",
+          "pic": {
+            "kind": "hist",
+            "from": 10,
+            "w": 10,
+            "vals": [
+              11,
+              9,
+              4,
+              2,
+              1
+            ],
+            "by": 2,
+            "t": "Javelin throw (m)"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Weights of suitcases, in kilograms: in a long list, the greatest value, 90, was typed as 900. Which two measures does this mistake change?",
+          "answer": "Range and standard deviation",
+          "wrong": [
+            {
+              "option": "Median and interquartile range",
+              "text": "The greatest value can grow, and the middle of the list stays the same. The mean and the standard deviation use every value, and the range uses the greatest one."
+            },
+            {
+              "option": "Median and range",
+              "text": "The median does not change. The middle of the list stays the same. The mean and the standard deviation use every value, and the range uses the greatest one."
+            },
+            {
+              "option": "Range and interquartile range",
+              "text": "The interquartile range does not change. It uses the middle half. The mean and the standard deviation use every value, and the range uses the greatest one."
+            }
+          ],
+          "right": "Range and standard deviation. The mean and the standard deviation use every value, and the range uses the greatest one."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Weights of suitcases, in kilograms: the mean is 56, and the median is 56. What fits best?",
+          "answer": "Symmetric, so use the mean",
+          "wrong": [
+            {
+              "option": "Skewed right, so use the median",
+              "text": "Mean and median are equal, so there is no long tail. Mean and median are equal, so there is no long tail. Then the mean is a good center."
+            },
+            {
+              "option": "Skewed right, so use the mean",
+              "text": "Mean and median are equal, so there is no long tail. Mean and median are equal, so there is no long tail. Then the mean is a good center."
+            },
+            {
+              "option": "Skewed left, so use the median",
+              "text": "Mean and median are equal, so there is no long tail. Mean and median are equal, so there is no long tail. Then the mean is a good center."
+            }
+          ],
+          "right": "Symmetric, so use the mean. Mean and median are equal, so there is no long tail. Then the mean is a good center."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Snow depths, in centimeters, for two groups. Both groups are symmetric, without a long tail. How do you compare them best?",
+          "answer": "Mean and standard deviation of both",
+          "wrong": [
+            {
+              "option": "Mean of B, median of A",
+              "text": "Compare the same measure of both groups, or the numbers do not fit together. Both groups have their mean in the middle, so mean and standard deviation use every value."
+            },
+            {
+              "option": "Standard deviation of B, range of A",
+              "text": "Compare the same measure of both groups, and a center, too. Both groups have their mean in the middle, so mean and standard deviation use every value."
+            },
+            {
+              "option": "Mode and range of both",
+              "text": "Those use only single values. Here you can use every value. Both groups have their mean in the middle, so mean and standard deviation use every value."
+            }
+          ],
+          "right": "Mean and standard deviation of both. Both groups have their mean in the middle, so mean and standard deviation use every value."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Weights of suitcases, in kilograms: 48, 51, 51, 46, 23, 44, 45. Which measure of center makes the typical value look least?",
+          "answer": "The mean, 44",
+          "wrong": [
+            {
+              "option": "The mode, 51",
+              "text": "The mean, 44, is less. The mean is 44, the median is 46, and the mode is 51. The mean, 44, is the least."
+            },
+            {
+              "option": "The range, 28",
+              "text": "The range is a measure of variation, not of center. The mean is 44, the median is 46, and the mode is 51. The mean, 44, is the least."
+            },
+            {
+              "option": "The median, 46",
+              "text": "The mean, 44, is less. The mean is 44, the median is 46, and the mode is 51. The mean, 44, is the least."
+            }
+          ],
+          "right": "The mean, 44. The mean is 44, the median is 46, and the mode is 51. The mean, 44, is the least."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Snow depths, in centimeters: 27, 32, 32, 67, 28, 27, 25, 32. Find the better measure of variation: standard deviation or interquartile range.",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "32",
+              "text": "That is the third quartile. Subtract the first quartile. The 67 is far away, so use the interquartile range. In order: 25, 27, 27, 28, 32, 32, 32, 67. 32 − 27 = 5."
+            },
+            {
+              "option": "42",
+              "text": "That is the range. It uses only two values. The 67 is far away, so use the interquartile range. In order: 25, 27, 27, 28, 32, 32, 32, 67. 32 − 27 = 5."
+            },
+            {
+              "option": "6",
+              "text": "That is 1 too much. The 67 is far away, so use the interquartile range. In order: 25, 27, 27, 28, 32, 32, 32, 67. 32 − 27 = 5."
+            }
+          ],
+          "right": "5. The 67 is far away, so use the interquartile range. In order: 25, 27, 27, 28, 32, 32, 32, 67. 32 − 27 = 5."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Which measures can you trust?",
+        "text": "The mean and the standard deviation belong together: they use every value. They are good if the data are alike on both sides. One value far away changes both of them a lot. The median and the interquartile range belong together, too. They look only at the middle, so an outlier or a long tail hardly changes them. If the mean and the median are far apart, a tail pulls the mean to its side. To compare two groups, use the same measures for both. If one group has outliers, take the median and the interquartile range for both."
+      },
+      {
+        "heading": "Example",
+        "text": "Mean 640 and median 410: a few great values pull the mean up. The data are skewed right, and **410** is the better center."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Which two measures describe these data best?",
+            "answer": "Mean and standard deviation",
+            "wrong": [
+              {
+                "option": "Mean and interquartile range",
+                "text": "The interquartile range belongs to the median, the standard deviation to the mean. Both sides of the histogram are alike, so the mean stands in the middle."
+              },
+              {
+                "option": "Mode and range",
+                "text": "They use only single values, not the whole list. Both sides of the histogram are alike, so the mean stands in the middle."
+              },
+              {
+                "option": "Median and interquartile range",
+                "text": "They would do, but here both sides are alike, so use every value: mean and standard deviation. Both sides of the histogram are alike, so the mean stands in the middle."
+              }
+            ],
+            "right": "Mean and standard deviation. Both sides of the histogram are alike, so the mean stands in the middle.",
+            "pic": {
+              "kind": "hist",
+              "from": 20,
+              "w": 10,
+              "vals": [
+                1,
+                3,
+                5,
+                3,
+                1
+              ],
+              "by": 1,
+              "t": "Bike ride (mi)"
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Snow depths, in inches: in a long list, the greatest value, 65, was typed as 650. Which two measures are still right?",
+            "answer": "Median and interquartile range",
+            "wrong": [
+              {
+                "option": "Range and interquartile range",
+                "text": "The range uses the greatest value, so it changes. The greatest value can grow, and the middle of the list stays the same."
+              },
+              {
+                "option": "Mean and median",
+                "text": "The mean uses every value, so it changes. The greatest value can grow, and the middle of the list stays the same."
+              },
+              {
+                "option": "Mean and range",
+                "text": "The sum and the greatest value grow, so both change. The greatest value can grow, and the middle of the list stays the same."
+              }
+            ],
+            "right": "Median and interquartile range. The greatest value can grow, and the middle of the list stays the same."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Javelin throws, in yards: the mean is 49, and the median is 65. What fits best?",
+            "answer": "Skewed left, so use the median",
+            "wrong": [
+              {
+                "option": "Skewed right, so use the median",
+                "text": "The mean is less than the median, so the long tail is on the left. The mean is less than the median, so the long tail is on the left. A few far values pull the mean, not the median."
+              },
+              {
+                "option": "Skewed left, so use the mean",
+                "text": "The long tail pulls the mean to it. The median stays in the middle. The mean is less than the median, so the long tail is on the left. A few far values pull the mean, not the median."
+              },
+              {
+                "option": "Symmetric, so use the mean",
+                "text": "The mean is less than the median, so the long tail is on the left. The mean is less than the median, so the long tail is on the left. A few far values pull the mean, not the median."
+              }
+            ],
+            "right": "Skewed left, so use the median. The mean is less than the median, so the long tail is on the left. A few far values pull the mean, not the median."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Snow depths, in inches, for two groups. Both groups are symmetric, without a long tail. How do you compare them best?",
+            "answer": "Mean and standard deviation of both",
+            "wrong": [
+              {
+                "option": "Standard deviation of A, range of B",
+                "text": "Compare the same measure of both groups, and a center, too. Both groups have their mean in the middle, so mean and standard deviation use every value."
+              },
+              {
+                "option": "Only the ranges of both",
+                "text": "The ranges do not tell where the centers are. Both groups have their mean in the middle, so mean and standard deviation use every value."
+              },
+              {
+                "option": "Mean of A, median of B",
+                "text": "Compare the same measure of both groups, or the numbers do not fit together. Both groups have their mean in the middle, so mean and standard deviation use every value."
+              }
+            ],
+            "right": "Mean and standard deviation of both. Both groups have their mean in the middle, so mean and standard deviation use every value."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Weights of suitcases, in pounds: 36, 33, 27, 30, 79, 35, 34, 32, 36. Someone wants the typical value to look as great as possible. Which center do they use?",
+            "answer": "The mean, 38",
+            "wrong": [
+              {
+                "option": "The mode, 36",
+                "text": "The mean, 38, is greater. The mean is 38, the median is 34, and the mode is 36. The mean, 38, is the greatest."
+              },
+              {
+                "option": "The median, 34",
+                "text": "The mean, 38, is greater. The mean is 38, the median is 34, and the mode is 36. The mean, 38, is the greatest."
+              },
+              {
+                "option": "The range, 52",
+                "text": "The range is a measure of variation, not of center. The mean is 38, the median is 34, and the mode is 36. The mean, 38, is the greatest."
+              }
+            ],
+            "right": "The mean, 38. The mean is 38, the median is 34, and the mode is 36. The mean, 38, is the greatest."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Snow depths, in inches: 45, 74, 48, 45, 48, 43, 41, 44, 42. Find the better measure of variation: standard deviation or interquartile range.",
+            "answer": "5.5",
+            "wrong": [
+              {
+                "option": "5.4",
+                "text": "That is 0.1 too little. The 74 is far away, so use the interquartile range. In order: 41, 42, 43, 44, 45, 45, 48, 48, 74. 48 − 42.5 = 5.5."
+              },
+              {
+                "option": "33",
+                "text": "That is the range. It uses only two values. The 74 is far away, so use the interquartile range. In order: 41, 42, 43, 44, 45, 45, 48, 48, 74. 48 − 42.5 = 5.5."
+              },
+              {
+                "option": "5.9",
+                "text": "That is the mean absolute deviation. The 74 is far away, so use the interquartile range. In order: 41, 42, 43, 44, 45, 45, 48, 48, 74. 48 − 42.5 = 5.5."
+              }
+            ],
+            "right": "5.5. The 74 is far away, so use the interquartile range. In order: 41, 42, 43, 44, 45, 45, 48, 48, 74. 48 − 42.5 = 5.5."
+          }
+        ]
+      }
+    ]
+  }
+}

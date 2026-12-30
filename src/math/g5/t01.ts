@@ -386,7 +386,7 @@ const fdThou: Gen = (rnd, level) => {
 const fdBat: Gen = (rnd, level) => {
   const ab = pick(rnd, [200, 250, 500]), h = re(() => { const h = int(rnd, Math.ceil((ab * 22) / 100), Math.floor((ab * 38) / 100)); const v = (h * 1000) / ab; return v % 10 ? h : undefined; }), v = (h * 1000) / ab;
   const q = form(rnd, `A baseball player got ${h} hits in ${ab} times at bat. A batting average is hits divided by times at bat, written in thousandths. What is the player's batting average?`,
-    `A softball player got ${h} hits in ${ab} times at bat. Batting averages are written as decimals in thousandths. What is her batting average?`,
+    `A softball player got ${h} hits in ${ab} times at bat. Batting averages are written as decimals in thousandths. What is this player's batting average?`,
     `A basketball player made ${h} of ${ab} shots. What decimal in thousandths is that?`);
   return vq(level, q, Dp(v, 3), [
     [D3(h), `That is ${h} thousandths, as if there were 1,000 tries; there were ${ab}.`], [D3(1000 - v), "That is the part of the tries that missed."],
@@ -594,7 +594,7 @@ const dwAnd: Gen = (rnd, level) => {
   return vq(level, form(rnd, `Which number is "${W}"?`, `Which decimal does "${W}" name?`), D3(ans), [
     [D3(and ? H + r : H * 1000 + r), and ? `That reads it without "and": "and" is the point.` : `That puts a point after ${w3(H)}; without "and", every word is after the point.`],
     [D3(H * 1000 + r * 10), "That makes it hundredths."], [D3(H * 10 + r * 10), "That makes it hundredths, without a whole."],
-  ], `"And" marks the point. ${and ? `${w3(H)} is before the point and ${words(r)} thousandths after it` : "There is no \"and\", so all of it is after the point"}: ${D3(ans)}.`);
+  ], `"And" marks the point. ${and ? `${w3(H)[0].toUpperCase()}${w3(H).slice(1)} is before the point and ${words(r)} thousandths after it` : "There is no \"and\", so all of it is after the point"}: ${D3(ans)}.`);
 };
 const dwMisread: Gen = (rnd, level) => {
   const w = int(rnd, 2, 9), d = int(rnd, 1, 9), t = rnd() < 0.5, v = t ? w * 1000 + 10 * d : w * 1000 + d, nm = t ? w * 1000 + 100 * d : w * 1000 + 10 * d, n = who(rnd);
@@ -758,7 +758,7 @@ const pdStep: Gen = (rnd, level) => {
   const v = re(() => { const v = int(rnd, 1001, 99999); const dg = Math.floor(v / s) % 10, up = Math.floor(v / (s * 10)) % 10; return (v % 10 || (s === 1 && !more)) && (more ? dg === 9 && up !== 9 : dg === 0 && up !== 0) ? v : undefined; });
   const r = more ? v + s : v - s;
   return d3qP0(level, `What number is ${D3(s)} ${more ? "more" : "less"} than ${D3(v)}?`, r, more ? [
-    [v + s / 10 || v + 10000, s > 1 ? "That adds to the place to the right." : "That adds 10."], [v + s * 10, "That adds to the place to the left."], [v + s - 10 * s, `That writes 0 for the 9 + 1 but does not regroup the 1 to the next place.`],
+    [s > 1 ? v + s / 10 : v + 10000, s > 1 ? "That adds to the place to the right." : "That adds 10."], [v + s * 10, "That adds to the place to the left."], [v + s - 10 * s, `That writes 0 for the 9 + 1 but does not regroup the 1 to the next place.`],
   ] : [
     [v - (s > 1 ? s / 10 : s * 100), s > 1 ? "That takes away from the place to the right." : "That takes away a tenth."], [v - s * 10, "That takes away from the place to the left."], [v - s + 10 * s, "That writes 9 for 0 − 1 but does not regroup 1 from the next place."],
   ], `${D3(v)} ${more ? "+" : "−"} ${D3(s)} = ${D3(r)}: ${more ? "10 in a place regroups as 1 in the place to its left" : "regroup 1 from the place to the left"}.`);

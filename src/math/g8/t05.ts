@@ -194,7 +194,7 @@ const twoL = (r: Rnd, c: Cx) => re(() => {
   const sx = pick(r, c.sx), sy = pick(r, c.sy()), D2: XY[] = [[1, 1], [2, 1], [1, 2], [3, 1], [3, 2], [2, 3], [1, 0]], mk = () => { const [dx, d] = pick(r, D2), dy = c.fall && half(r) ? -d : d, b = int(r, 0, 6), p = lat(dx, dy, sx, sy, b).filter((q) => q[1] >= 0); return { dx, dy, b, p }; }, a = mk(), b = mk(), rd = (v: number) => (isInt(v) ? Math.round(v) : v), cx = rd((b.b - a.b) / (a.dy / a.dx - b.dy / b.dx)), cy = rd(a.b + (cx * a.dy) / a.dx);
   if ((!a.dy && !b.dy) || !isInt(cx) || !isInt(cy) || cx < 2 || cx > 4 || cy < 1 || cy > 5 || a.p.length < 3 || b.p.length < 3 || (c.fall && Math.sign(a.dy) === Math.sign(b.dy))) return undefined;
   const e = [a, b].map((v) => v.p[v.p.length - 1]); if (e.some((q) => q[0] <= cx * sx) || (abs(e[0][0] - e[1][0]) < 1.5 * sx && abs(e[0][1] - e[1][1]) < 1.2 * sy) || cx * sx === cy * sy) return undefined;
-  return { sx, sy, x: cx * sx, y: cy * sy, a0: a.b * sy, b0: b.b * sy, ka: (a.dy * sy) / (a.dx * sx), kb: (b.dy * sy) / (b.dx * sx), pic: pg([{ p: a.p, n: "A" }, { p: b.p, n: "B" }], sx, sy, { xl: c.xl, yl: c.yl() }) };
+  return { pa: a.p, sx, sy, x: cx * sx, y: cy * sy, a0: a.b * sy, b0: b.b * sy, ka: (a.dy * sy) / (a.dx * sx), kb: (b.dy * sy) / (b.dx * sx), pic: pg([{ p: a.p, n: "A" }, { p: b.p, n: "B" }], sx, sy, { xl: c.xl, yl: c.yl() }) };
 });
 type St = { t: (a: number, p: number, b: number, q: number) => string; v: () => [string, string]; a: XY; p: XY };
 const STG: St[] = [
@@ -464,7 +464,7 @@ const anw: Gen[] = [
   }),
   retry((r, l) => {
     const U = u("kilograms", "pounds"), c = pick(r, [["nuts", "raisins", "A shop mixes"], ["black tea", "green tea", "A tea house mixes"]]), p = int(r, 11, 24), q = int(r, 3, 9), x = int(r, 4, u(30, 60)), y = int(r, 4, u(30, 60)), n = x + y, m = (p * x + q * y) / n, b = half(r), v = b ? x : y, i = b ? 0 : 1; if (!isInt(m) || x === y || m === p || m === q) return undefined;
-    return nu(r, l, `${c[2]} ${c[0]} at $${p} and ${c[1]} at $${q} a ${u("kilogram", "pound")}. It gets ${n} ${U} worth $${m} a ${u("kilogram", "pound")}. ${form(r, `How many ${U} of ${c[i]} are in it?`, `How many ${U} of ${c[i]} does it need?`)}`, v, [[b ? y : x, `That is the weight of the ${c[1 - i]}.`], [n / 2, `Then a ${u("kilogram", "pound")} would be worth $${F((p + q) / 2)}.`], [Math.round((n * q) / (p + q)), "Do not share the weight like the prices. Write one equation for the weight and one for the money."], [p - m, "That is only a difference of prices."], [v + 2, `Test it: then the mix is not worth $${m} a ${u("kilogram", "pound")}.`], [v - 2, `Test it: then the mix is not worth $${m} a ${u("kilogram", "pound")}.`]], `x + y = ${n} and ${p}x + ${q}y = ${m} ${X} ${n} = ${F(m * n)}. Put y = ${n} ${M} x into it: ${p - q}x = ${F(m * n - q * n)}, so x = ${x}${b ? "" : ` and y = ${y}`}.`);
+    return nu(r, l, `${c[2]} ${c[0]} at $${p} and ${c[1]} at $${q} a ${u("kilogram", "pound")}. It gets ${n} ${U} worth $${m} a ${u("kilogram", "pound")}. ${form(r, `How many ${U} of ${c[i]} are in it?`, `How many ${U} of ${c[i]} does it need?`)}`, v, [[b ? y : x, `That is the weight of the ${c[1 - i]}.`], [n / 2, `Then a ${u("kilogram", "pound")} would be worth $${(p + q) % 2 ? ((p + q) / 2).toFixed(2) : (p + q) / 2}.`], [Math.round((n * q) / (p + q)), "Do not share the weight like the prices. Write one equation for the weight and one for the money."], [p - m, "That is only a difference of prices."], [v + 2, `Test it: then the mix is not worth $${m} a ${u("kilogram", "pound")}.`], [v - 2, `Test it: then the mix is not worth $${m} a ${u("kilogram", "pound")}.`]], `x + y = ${n} and ${p}x + ${q}y = ${m} ${X} ${n} = ${F(m * n)}. Put y = ${n} ${M} x into it: ${p - q}x = ${F(m * n - q * n)}, so x = ${x}${b ? "" : ` and y = ${y}`}.`);
   }),
   retry((r, l) => {
     const U = u("liters", "gallons"), [p, q] = pick(r, [[50, 20], [60, 10], [80, 30], [40, 10], [70, 20], [90, 40], [100, 25], [60, 20], [30, 5]]), x = int(r, 2, u(40, 24)), y = int(r, 2, u(40, 24)), n = x + y, m = (p * x + q * y) / n, c = pick(r, [["juice", "drink"], ["alcohol", "cleaner"]]), b = half(r), v = b ? x : y; if (!isInt(m) || x === y) return undefined;
@@ -498,4 +498,6 @@ export const CHAPTERS: GkChapter[] = [
   CH("5.4.1", "eli"), CU("5.4.2", "elw"), CH("5.4.3", "any"), CU("5.4.4", "anw"),
 ];
 
-export { pt, Z, Zp };
+export { apart, type L2, lin4, pt, two, Z, Zp };
+// for Algebra 1 Topic 4: equations with their test, systems, their steps, two lines in a picture, stories with two lines
+export { AB, ang, at, both, cntQ, cross, type Cx, duo, duoO, e1, eL, type El, elW, fail, mk2, only, pQ, pr, putE, sameE, slo, sm, so, std, twoL, wK };

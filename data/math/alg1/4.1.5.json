@@ -1,0 +1,349 @@
+{
+  "id": "alg1-4.1.5",
+  "number": "4.1.5",
+  "name": "Write a system of equations given a graph",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "From the picture to the equations",
+      "text": "For each line, find two points on the grid. The slope is the change of y divided by the change of x. The y-intercept is where the line crosses the y-axis. This gives y = mx + b. For the form ax + by = c, bring x to the left side. A vertical line is x = a number, and a horizontal line is y = a number. Test your equations with the crossing point: it must fit both."
+    },
+    {
+      "heading": "Example",
+      "text": "A line goes through (0, 100) and (10, 400): the slope is 300/10, which is 30. **y = 30x + 100**, or 30x − y = −100."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which two equations belong to the lines A and B?",
+          "answer": "y = −1/2 x + 1 and y = 1/2 x + 3",
+          "wrong": [
+            {
+              "option": "y = −2x + 1 and y = 1/2 x + 3",
+              "text": "Rise and run of A are switched. A crosses the y-axis at 1 and has the slope −1/2. B crosses it at 3 and has the slope 1/2."
+            },
+            {
+              "option": "y = −1/2 x + 1 and y = −1/2 x + 3",
+              "text": "B goes up from left to right. A crosses the y-axis at 1 and has the slope −1/2. B crosses it at 3 and has the slope 1/2."
+            },
+            {
+              "option": "y = −1/2 x + 1 and y = 1/2 x − 3",
+              "text": "B crosses the y-axis at 3. A crosses the y-axis at 1 and has the slope −1/2. B crosses it at 3 and has the slope 1/2."
+            }
+          ],
+          "right": "y = −1/2 x + 1 and y = 1/2 x + 3. A crosses the y-axis at 1 and has the slope −1/2. B crosses it at 3 and has the slope 1/2.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "lns": [
+              {
+                "p": [
+                  [
+                    -4,
+                    3
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "n": "A"
+              },
+              {
+                "p": [
+                  [
+                    -4,
+                    1
+                  ],
+                  [
+                    0,
+                    3
+                  ]
+                ],
+                "n": "B"
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "One of these lines is 2x − y = 9. What is the equation of the other one?",
+          "answer": "y = −x + 3",
+          "wrong": [
+            {
+              "option": "y = 2x − 9",
+              "text": "That is the line of 2x − y = 9. Look for the other one. Solved for y, 2x − y = 9 is y = 2x − 9. The other line crosses the y-axis at 3 and has the slope −1."
+            },
+            {
+              "option": "y = x + 3",
+              "text": "The other line goes down. Solved for y, 2x − y = 9 is y = 2x − 9. The other line crosses the y-axis at 3 and has the slope −1."
+            },
+            {
+              "option": "y = −x − 3",
+              "text": "The other line crosses the y-axis at 3. Solved for y, 2x − y = 9 is y = 2x − 9. The other line crosses the y-axis at 3 and has the slope −1."
+            }
+          ],
+          "right": "y = −x + 3. Solved for y, 2x − y = 9 is y = 2x − 9. The other line crosses the y-axis at 3 and has the slope −1.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "lns": [
+              {
+                "p": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    3,
+                    0
+                  ]
+                ]
+              },
+              {
+                "p": [
+                  [
+                    3,
+                    -3
+                  ],
+                  [
+                    5,
+                    1
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which two equations belong to this graph?",
+          "answer": "x = 1 and y = 1/3 x + 1",
+          "wrong": [
+            {
+              "option": "x = −1 and y = 1/3 x + 1",
+              "text": "The vertical line crosses its axis at 1. The vertical line is x = 1. The other one crosses the y-axis at 1 and has the slope 1/3."
+            },
+            {
+              "option": "y = 1 and y = 1/3 x + 1",
+              "text": "On a vertical line, every point has the same x. The vertical line is x = 1. The other one crosses the y-axis at 1 and has the slope 1/3."
+            },
+            {
+              "option": "y = 1 and y = −1/3 x + 1",
+              "text": "On a vertical line, every point has the same x. The vertical line is x = 1. The other one crosses the y-axis at 1 and has the slope 1/3."
+            }
+          ],
+          "right": "x = 1 and y = 1/3 x + 1. The vertical line is x = 1. The other one crosses the y-axis at 1 and has the slope 1/3.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "lns": [
+              {
+                "p": [
+                  [
+                    1,
+                    -2
+                  ],
+                  [
+                    1,
+                    2
+                  ]
+                ]
+              },
+              {
+                "p": [
+                  [
+                    -3,
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which system in standard form does the graph show?",
+          "answer": "x − y = 1 and x + 2y = 4",
+          "wrong": [
+            {
+              "option": "x − y = −1 and x + 2y = 4",
+              "text": "Test two points of A in its equation. Solved for y, A is y = x − 1. A is y = x − 1, and B is y = −1/2 x + 2. Bring x to the left side."
+            },
+            {
+              "option": "x − y = 1 and x − 2y = −4",
+              "text": "Test two points of B in its equation. Solved for y, B is y = −1/2 x + 2. A is y = x − 1, and B is y = −1/2 x + 2. Bring x to the left side."
+            },
+            {
+              "option": "x − y = 1 and x + 2y = −4",
+              "text": "Test two points of B in its equation. Solved for y, B is y = −1/2 x + 2. A is y = x − 1, and B is y = −1/2 x + 2. Bring x to the left side."
+            }
+          ],
+          "right": "x − y = 1 and x + 2y = 4. A is y = x − 1, and B is y = −1/2 x + 2. Bring x to the left side.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "lns": [
+              {
+                "p": [
+                  [
+                    3,
+                    2
+                  ],
+                  [
+                    4,
+                    3
+                  ]
+                ],
+                "n": "A"
+              },
+              {
+                "p": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    4,
+                    0
+                  ]
+                ],
+                "n": "B"
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "You replace B by a line C, and the solution stays the same. Which line can C be?",
+          "answer": "−6x − 5y = 14",
+          "wrong": [
+            {
+              "option": "y = −6x − 6",
+              "text": "This line goes through the y-intercept of B, but not through the solution. C must go through (−4, 2): −6 × (−4) − 5 × 2 = 14."
+            },
+            {
+              "option": "−6x − 5y = 8",
+              "text": "In (−4, 2), x comes first. C must go through (−4, 2): −6 × (−4) − 5 × 2 = 14."
+            },
+            {
+              "option": "−6x + 5y = 14",
+              "text": "Test (−4, 2) in it. The sign in front of y is wrong. C must go through (−4, 2): −6 × (−4) − 5 × 2 = 14."
+            }
+          ],
+          "right": "−6x − 5y = 14. C must go through (−4, 2): −6 × (−4) − 5 × 2 = 14.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "lns": [
+              {
+                "p": [
+                  [
+                    -5,
+                    1
+                  ],
+                  [
+                    -3,
+                    3
+                  ]
+                ],
+                "n": "A"
+              },
+              {
+                "p": [
+                  [
+                    -3,
+                    0
+                  ],
+                  [
+                    -2,
+                    -2
+                  ]
+                ],
+                "n": "B"
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "C goes through the solution of this system and through (0, −11). What is its equation?",
+          "answer": "y = −4x − 11",
+          "wrong": [
+            {
+              "option": "y = −4x + 1",
+              "text": "Here x and y of the solution are switched. The solution is (−3, 1). From there to (0, −11), the slope is −4, and for x = 0, y is −11."
+            },
+            {
+              "option": "y = −4x + 11",
+              "text": "Watch the sign of the y-intercept: 1 − (−4) × (−3) = −11. The solution is (−3, 1). From there to (0, −11), the slope is −4, and for x = 0, y is −11."
+            },
+            {
+              "option": "y = −1/4 x − 11",
+              "text": "The slope is the change of y divided by the change of x. The solution is (−3, 1). From there to (0, −11), the slope is −4, and for x = 0, y is −11."
+            }
+          ],
+          "right": "y = −4x − 11. The solution is (−3, 1). From there to (0, −11), the slope is −4, and for x = 0, y is −11.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "lns": [
+              {
+                "p": [
+                  [
+                    -5,
+                    -3
+                  ],
+                  [
+                    -2,
+                    3
+                  ]
+                ],
+                "n": "A"
+              },
+              {
+                "p": [
+                  [
+                    0,
+                    -1
+                  ],
+                  [
+                    3,
+                    -3
+                  ]
+                ],
+                "n": "B"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

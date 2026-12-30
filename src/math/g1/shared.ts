@@ -4,6 +4,9 @@ import type { CountPic, Thing } from "../../render/art-count";
 import type { IntroPart, Level, Question } from "../course";
 import type { Coin } from "../../render/art-time";
 
+/** Why a wrong number does not fit in a subtraction. Numbers below 0 come only in Grade 5 Topic 17, so never write one here. */
+export const minusWhy = (o: number, k: number, r: number): string => (k > o ? `You cannot take ${k} away from ${o}.` : `${o} ${MINUS} ${k} = ${o - k}, not ${r}.`);
+
 // ---- Grade 1 levels: sums easy 3 to 6, medium 5 to 8, hard 7 to 10 ----
 /** Two parts (each at least 1) whose sum grows with the level (easy 4 to 7, medium 6 to 9, hard 8 to 10: above Kindergarten's
  * 2 to 6, 4 to 8, 6 to 10); `five`: each part at most 5 (pictures of two groups). */
@@ -96,7 +99,7 @@ export function eqPick(rnd: Rnd, level: Level, question: string, a: number, b: n
 /** "6 = ___ − 3" */
 export function leftWhole(rnd: Rnd, level: Level, n: number, k: number, hi = 10): Question {
   const r = n - k, opts = four(rnd, n, 0, Math.max(hi, n + 2));
-  return make(level, `${r} = ___ ${MINUS} ${k}`, String(n), opts.filter((o) => o !== n).map((o) => [String(o), o < k ? `You cannot take ${k} away from ${o}.` : `${o} ${MINUS} ${k} = ${o - k}, not ${r}.`]),
+  return make(level, `${r} = ___ ${MINUS} ${k}`, String(n), opts.filter((o) => o !== n).map((o) => [String(o), o < k ? `You cannot take ${k} away from ${o}.` : minusWhy(o, k, r)]),
     `${n}. ${n} ${MINUS} ${k} = ${r}: ${r} and the ${k} taken away make ${n}.`, { shuffle: true });
 }
 /** Start unknown (1.OA.1): "Mei had some shells. Tao gave Mei 3 more. Now Mei has 9. How many shells did Mei have at first?" */
@@ -112,14 +115,14 @@ export function startAdd(rnd: Rnd, level: Level, a: number, b: number, hi = 10):
 export function startSub(rnd: Rnd, level: Level, n: number, k: number, hi = 10): Question {
   const r = n - k, [N, M] = shuffled(rnd, NAMES), x = noun(rnd), opts = four(rnd, n, 0, Math.max(hi, n + 2));
   return make(level, `${N} had some ${x[1]}. ${N} gave ${k} to ${M}. Now ${N} has ${r}. How many ${x[1]} did ${N} have at first?`, String(n), opts.filter((o) => o !== n).map((o) => [String(o),
-    o === r ? `${r} is how many ${N} has now. Add back the ${k} given away: ${r} + ${k} = ${n}.` : o === k ? `${k} is how many ${N} gave away. Add what is left: ${r} + ${k} = ${n}.` : o === r - k ? `You took away again. Add back what was given away: ${r} + ${k} = ${n}.` : `${o} ${MINUS} ${k} = ${o - k}, not ${r}.`]),
+    o === r ? `${r} is how many ${N} has now. Add back the ${k} given away: ${r} + ${k} = ${n}.` : o === k ? `${k} is how many ${N} gave away. Add what is left: ${r} + ${k} = ${n}.` : o === r - k ? `You took away again. Add back what was given away: ${r} + ${k} = ${n}.` : minusWhy(o, k, r)]),
   `${n}. ${N} has ${r} left after giving ${k} away, so at first ${N} had ${r} + ${k} = ${n}.`, { shuffle: true });
 }
 /** "How many jumps forward from 4 to 9 on the number line?" (the change unknown on a number line) */
 export function lineJumps(rnd: Rnd, level: Level, from: number, to: number, hi = 10): Question {
   const d = Math.abs(to - from), back = to < from, opts = four(rnd, d, 0, hi);
   return make(level, `How many jumps ${back ? "back" : "forward"} from ${from} to ${to} on the number line?`, String(d), opts.filter((o) => o !== d).map((o) => [String(o),
-    o === to ? `${to} is where you land, not how many jumps.` : o === from ? `${from} is where you start, not how many jumps.` : `From ${from}, ${o} ${o === 1 ? "jump" : "jumps"} ${back ? "back" : "forward"} land on ${back ? from - o : from + o}, not ${to}.`]),
+    o === to ? `${to} is where you land, not how many jumps.` : o === from ? `${from} is where you start, not how many jumps.` : back && o > from ? `You cannot jump back ${o} from ${from}: there are only ${from} jumps to 0.` : `From ${from}, ${o} ${o === 1 ? "jump" : "jumps"} ${back ? "back" : "forward"} land on ${back ? from - o : from + o}, not ${to}.`]),
   `${d}. From ${from}, jump ${back ? "back" : "forward"} one at a time until you reach ${to}: that is ${d} ${d === 1 ? "jump" : "jumps"}. ${back ? `${from} ${MINUS} ${d} = ${to}` : `${from} + ${d} = ${to}`}.`, { shuffle: true, pic: hopsPic(from, 0, false, hi) });
 }
 
@@ -323,7 +326,7 @@ export function leftSum(rnd: Rnd, level: Level, a: number, b: number, pic?: Coun
 /** "8 = 14 − ___" */
 export function leftDiff(rnd: Rnd, level: Level, n: number, k: number, pic?: CountPic): Question {
   const r = n - k, opts = four(rnd, k, 0, 20);
-  return make(level, `${r} = ${n} ${MINUS} ___`, String(k), opts.filter((o) => o !== k).map((o) => [String(o), o === n ? `Taking away all ${n} leaves 0, not ${r}.` : o === r ? `${r} is what is left. Find what is taken away: ${n} ${MINUS} ${r} = ${k}.` : `${n} ${MINUS} ${o} = ${n - o}, not ${r}.`]),
+  return make(level, `${r} = ${n} ${MINUS} ___`, String(k), opts.filter((o) => o !== k).map((o) => [String(o), o === n ? `Taking away all ${n} leaves 0, not ${r}.` : o === r ? `${r} is what is left. Find what is taken away: ${n} ${MINUS} ${r} = ${k}.` : minusWhy(n, o, r)]),
     `${k}. ${n} ${MINUS} ${k} = ${r}, so ${r} = ${n} ${MINUS} ${k}: both sides are the same.`, { shuffle: true, ...(pic ? { pic } : {}) });
 }
 /** "Which number sentence is false?" (three true, one false by 1 or 2) */

@@ -1,0 +1,293 @@
+{
+  "id": "alg1-3.1.2",
+  "number": "3.1.2",
+  "name": "Domain and range of linear functions: word problems",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Which numbers make sense?",
+      "text": "In a story, not every number fits. The domain has all inputs that make sense: a time does not go below 0, and the story ends when something is empty, full or over. The range has all outputs that the function reaches in this time. Find both ends: put the first and the last input into the rule. If the input counts people or things, only whole numbers make sense. If it is a time or an amount of water, all numbers between the ends do."
+    },
+    {
+      "heading": "Example",
+      "text": "A printer has 7,000 sheets and uses 500 an hour. It is empty after 14 hours, so the domain is 0 ≤ h ≤ 14, and the range is **0 ≤ P(h) ≤ 7,000**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A tank holds 1,215 liters of water, and 45 liters flow out every minute. V(t) is the amount after t minutes, until the tank is empty. Which numbers can t be?",
+          "answer": "0 ≤ t ≤ 27",
+          "wrong": [
+            {
+              "option": "t ≤ 27",
+              "text": "The story starts at t = 0, so negative numbers make no sense. 1,215 ÷ 45 = 27, so for t = 27, the tank is empty."
+            },
+            {
+              "option": "0 ≤ t ≤ 1,215",
+              "text": "1,215 is the greatest value of V(t), not of t. 1,215 ÷ 45 = 27, so for t = 27, the tank is empty."
+            },
+            {
+              "option": "t ≥ 0",
+              "text": "For t = 27, the tank is empty: the function stops there. 1,215 ÷ 45 = 27, so for t = 27, the tank is empty."
+            }
+          ],
+          "right": "0 ≤ t ≤ 27. 1,215 ÷ 45 = 27, so for t = 27, the tank is empty."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A tank holds 700 liters of water, and 14 liters flow out every minute. V(t) is the amount after t minutes, until the tank is empty. What is the range?",
+          "answer": "0 ≤ V(t) ≤ 700",
+          "wrong": [
+            {
+              "option": "V(t) ≥ 0",
+              "text": "The function starts at 700 and gets less, so it is never greater. The function starts at 700 and goes down to 0."
+            },
+            {
+              "option": "0 ≤ V(t) ≤ 50",
+              "text": "50 is the greatest value of t: that belongs to the domain. The function starts at 700 and goes down to 0."
+            },
+            {
+              "option": "V(t) ≤ 700",
+              "text": "The amount cannot be less than 0. The function starts at 700 and goes down to 0."
+            }
+          ],
+          "right": "0 ≤ V(t) ≤ 700. The function starts at 700 and goes down to 0."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A small ferry has room for 14 cars, and each car pays $22. F(c) is the income in dollars from c cars. Which numbers c make sense?",
+          "answer": "Whole numbers from 0 to 14",
+          "wrong": [
+            {
+              "option": "Whole numbers from 0 to 308",
+              "text": "308 is the most money, so it belongs to the range. There can be 0, 1, 2 and so on up to 14 cars, but no parts of one."
+            },
+            {
+              "option": "All numbers from 0 to 308",
+              "text": "You count cars, and there are only 14. There can be 0, 1, 2 and so on up to 14 cars, but no parts of one."
+            },
+            {
+              "option": "All numbers from 0 to 14",
+              "text": "You count cars: there is no half one. There can be 0, 1, 2 and so on up to 14 cars, but no parts of one."
+            }
+          ],
+          "right": "Whole numbers from 0 to 14. There can be 0, 1, 2 and so on up to 14 cars, but no parts of one."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A trailer weighs 283 kilograms, and a hose adds 7 kilograms of sand every second. W(n) is the weight after n seconds, up to 668 kilograms. What is the range?",
+          "answer": "283 ≤ W(n) ≤ 668",
+          "wrong": [
+            {
+              "option": "0 ≤ W(n) ≤ 668",
+              "text": "At the start, n is 0, and the function has the value 283. The function starts at 283 and ends at 668."
+            },
+            {
+              "option": "0 ≤ W(n) ≤ 55",
+              "text": "Those are the numbers for n, the domain. The function starts at 283 and ends at 668."
+            },
+            {
+              "option": "0 ≤ W(n) ≤ 385",
+              "text": "385 is what is added. Start at 283. The function starts at 283 and ends at 668."
+            }
+          ],
+          "right": "283 ≤ W(n) ≤ 668. The function starts at 283 and ends at 668."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "C(h) = 43h + 18 is the cost in dollars of a tennis hall for h hours. You can rent it for 2 to 8 hours. Which costs are possible?",
+          "answer": "104 ≤ C(h) ≤ 362",
+          "wrong": [
+            {
+              "option": "86 ≤ C(h) ≤ 344",
+              "text": "The 18 dollars that you pay once are missing. 43 × 2 + 18 = 86 + 18 = 104, and 43 × 8 + 18 = 344 + 18 = 362."
+            },
+            {
+              "option": "18 ≤ C(h) ≤ 362",
+              "text": "The shortest time is 2 hours, not 0. 43 × 2 + 18 = 86 + 18 = 104, and 43 × 8 + 18 = 344 + 18 = 362."
+            },
+            {
+              "option": "0 ≤ C(h) ≤ 362",
+              "text": "The shortest time is 2 hours, and it has its cost, too. 43 × 2 + 18 = 86 + 18 = 104, and 43 × 8 + 18 = 344 + 18 = 362."
+            }
+          ],
+          "right": "104 ≤ C(h) ≤ 362. 43 × 2 + 18 = 86 + 18 = 104, and 43 × 8 + 18 = 344 + 18 = 362."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "h(t) = 640 − 4t is the height of a balloon in meters after t seconds. What is the range for 11 ≤ t ≤ 27?",
+          "answer": "532 ≤ h(t) ≤ 596",
+          "wrong": [
+            {
+              "option": "44 ≤ h(t) ≤ 108",
+              "text": "That is how much is gone. Subtract it from 640. 640 − 4 × 11 = 596 is the greatest value, and 640 − 4 × 27 = 532 is the least."
+            },
+            {
+              "option": "684 ≤ h(t) ≤ 748",
+              "text": "The function gets less: subtract from 640. 640 − 4 × 11 = 596 is the greatest value, and 640 − 4 × 27 = 532 is the least."
+            },
+            {
+              "option": "11 ≤ h(t) ≤ 27",
+              "text": "Those are the times, the domain. 640 − 4 × 11 = 596 is the greatest value, and 640 − 4 × 27 = 532 is the least."
+            }
+          ],
+          "right": "532 ≤ h(t) ≤ 596. 640 − 4 × 11 = 596 is the greatest value, and 640 − 4 × 27 = 532 is the least."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Which numbers make sense?",
+        "text": "In a story, not every number fits. The domain has all inputs that make sense: a time does not go below 0, and the story ends when something is empty, full or over. The range has all outputs that the function reaches in this time. Find both ends: put the first and the last input into the rule. If the input counts people or things, only whole numbers make sense. If it is a time or an amount of water, all numbers between the ends do."
+      },
+      {
+        "heading": "Example",
+        "text": "A printer has 7,000 sheets and uses 500 an hour. It is empty after 14 hours, so the domain is 0 ≤ h ≤ 14, and the range is **0 ≤ P(h) ≤ 7,000**."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A road crew has 1,680 pounds of salt and spreads 240 pounds an hour. S(h) is the amount left after h hours, until nothing is left. Which numbers can h be?",
+            "answer": "0 ≤ h ≤ 7",
+            "wrong": [
+              {
+                "option": "0 ≤ h ≤ 1,680",
+                "text": "1,680 is the greatest value of S(h), not of h. 1,680 ÷ 240 = 7, so for h = 7, nothing is left."
+              },
+              {
+                "option": "0 ≤ h ≤ 240",
+                "text": "240 is the change for each 1 of h. 1,680 ÷ 240 = 7, so for h = 7, nothing is left."
+              },
+              {
+                "option": "h ≥ 0",
+                "text": "For h = 7, nothing is left: the function stops there. 1,680 ÷ 240 = 7, so for h = 7, nothing is left."
+              }
+            ],
+            "right": "0 ≤ h ≤ 7. 1,680 ÷ 240 = 7, so for h = 7, nothing is left."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A spool holds 1,750 feet of cable, and a crew uses 70 feet a day. L(d) is the length left after d days, until the spool is empty. What is the range?",
+            "answer": "0 ≤ L(d) ≤ 1,750",
+            "wrong": [
+              {
+                "option": "0 ≤ L(d) ≤ 25",
+                "text": "25 is the greatest value of d: that belongs to the domain. The function starts at 1,750 and goes down to 0."
+              },
+              {
+                "option": "70 ≤ L(d) ≤ 1,750",
+                "text": "The function goes down to 0, not only to 70. The function starts at 1,750 and goes down to 0."
+              },
+              {
+                "option": "L(d) ≤ 1,750",
+                "text": "The amount cannot be less than 0. The function starts at 1,750 and goes down to 0."
+              }
+            ],
+            "right": "0 ≤ L(d) ≤ 1,750. The function starts at 1,750 and goes down to 0."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A club has 58 tickets for a show and sells them for $28 each. G(t) is the income in dollars from t tickets. Which numbers t make sense?",
+            "answer": "Whole numbers from 0 to 58",
+            "wrong": [
+              {
+                "option": "Whole numbers from 0 to 28",
+                "text": "$28 is the price, not the number of tickets. There can be 0, 1, 2 and so on up to 58 tickets, but no parts of one."
+              },
+              {
+                "option": "All numbers from 0 to 58",
+                "text": "You count tickets: there is no half one. There can be 0, 1, 2 and so on up to 58 tickets, but no parts of one."
+              },
+              {
+                "option": "All numbers from 0 to 1,624",
+                "text": "You count tickets, and there are only 58. There can be 0, 1, 2 and so on up to 58 tickets, but no parts of one."
+              }
+            ],
+            "right": "Whole numbers from 0 to 58. There can be 0, 1, 2 and so on up to 58 tickets, but no parts of one."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A trailer weighs 675 pounds, and a hose adds 37 pounds of sand every second. W(n) is the weight after n seconds, up to 1,637 pounds. What is the domain?",
+            "answer": "0 ≤ n ≤ 26",
+            "wrong": [
+              {
+                "option": "0 ≤ n ≤ 45",
+                "text": "It does not start at 0: only 962 is added. 1,637 − 675 = 962, and 962 ÷ 37 = 26."
+              },
+              {
+                "option": "0 ≤ n ≤ 962",
+                "text": "Divide by 37: that much is added for each 1 of n. 1,637 − 675 = 962, and 962 ÷ 37 = 26."
+              },
+              {
+                "option": "675 ≤ n ≤ 1,637",
+                "text": "Those are the values of W(n), the range. 1,637 − 675 = 962, and 962 ÷ 37 = 26."
+              }
+            ],
+            "right": "0 ≤ n ≤ 26. 1,637 − 675 = 962, and 962 ÷ 37 = 26."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "C(h) = 35h + 79 is the cost in dollars of a sound studio for h hours. You can rent it for 2 to 7 hours. Which costs are possible?",
+            "answer": "149 ≤ C(h) ≤ 324",
+            "wrong": [
+              {
+                "option": "79 ≤ C(h) ≤ 324",
+                "text": "The shortest time is 2 hours, not 0. 35 × 2 + 79 = 70 + 79 = 149, and 35 × 7 + 79 = 245 + 79 = 324."
+              },
+              {
+                "option": "0 ≤ C(h) ≤ 324",
+                "text": "The shortest time is 2 hours, and it has its cost, too. 35 × 2 + 79 = 70 + 79 = 149, and 35 × 7 + 79 = 245 + 79 = 324."
+              },
+              {
+                "option": "2 ≤ C(h) ≤ 7",
+                "text": "Those are the hours, the domain. 35 × 2 + 79 = 70 + 79 = 149, and 35 × 7 + 79 = 245 + 79 = 324."
+              }
+            ],
+            "right": "149 ≤ C(h) ≤ 324. 35 × 2 + 79 = 70 + 79 = 149, and 35 × 7 + 79 = 245 + 79 = 324."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "h(t) = 2,860 − 10t is the height of a balloon in feet after t seconds. What is the range for 9 ≤ t ≤ 19?",
+            "answer": "2,670 ≤ h(t) ≤ 2,770",
+            "wrong": [
+              {
+                "option": "0 ≤ h(t) ≤ 2,770",
+                "text": "At the time 19, the function has not reached 0 yet. 2,860 − 10 × 9 = 2,770 is the greatest value, and 2,860 − 10 × 19 = 2,670 is the least."
+              },
+              {
+                "option": "90 ≤ h(t) ≤ 190",
+                "text": "That is how much is gone. Subtract it from 2,860. 2,860 − 10 × 9 = 2,770 is the greatest value, and 2,860 − 10 × 19 = 2,670 is the least."
+              },
+              {
+                "option": "9 ≤ h(t) ≤ 19",
+                "text": "Those are the times, the domain. 2,860 − 10 × 9 = 2,770 is the greatest value, and 2,860 − 10 × 19 = 2,670 is the least."
+              }
+            ],
+            "right": "2,670 ≤ h(t) ≤ 2,770. 2,860 − 10 × 9 = 2,770 is the greatest value, and 2,860 − 10 × 19 = 2,670 is the least."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "id": "alg1-4.2.1",
+  "number": "4.2.1",
+  "name": "Solve a system of equations using substitution",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Put an expression in",
+      "text": "Substitution means: replace a letter by an expression with the same value. If no letter stands alone, solve one equation for a letter first. Choose one with 1 or −1 in front. Write the expression in parentheses, because the number in front multiplies all of it. Then solve for the letter that is left, and use it to find the other one. You can also put in a whole piece, such as 3y, if both equations have it."
+    },
+    {
+      "heading": "Example",
+      "text": "x + y = 700 and 3x + 2y = 1,600: y = 700 − x, so 3x + 2(700 − x) = 1,600. This gives **x = 200, y = 500**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "First solve A for y. What does B look like after you put it in?\nA: 6x + y = −35\nB: 6x + 2y = −34",
+          "answer": "6x + 2(−6x − 35) = −34",
+          "wrong": [
+            {
+              "option": "6x − 12x − 35 = −34",
+              "text": "2 multiplies all of y, so parentheses are needed. A is y = −6x − 35. Write this in parentheses in the place of y in B."
+            },
+            {
+              "option": "6x + 2(−6x + 35) = −34",
+              "text": "Solved for y, A is y = −6x − 35. The sign of 35 is wrong here. A is y = −6x − 35. Write this in parentheses in the place of y in B."
+            },
+            {
+              "option": "2x + 6(−6x − 35) = −34",
+              "text": "This is put in for x. A was solved for y. A is y = −6x − 35. Write this in parentheses in the place of y in B."
+            }
+          ],
+          "right": "6x + 2(−6x − 35) = −34. A is y = −6x − 35. Write this in parentheses in the place of y in B."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Put 5y from A into B, without solving for y. What is x?\nA: 5y = −3x − 27\nB: 2x + 10y = −58",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "−1",
+              "text": "The number is right, but its sign is wrong. In B: 2x + 2(−3x − 27) = −58. This gives −4x = −4, so x = 1."
+            },
+            {
+              "option": "28",
+              "text": "Watch the sign of 27 when you put A into B. In B: 2x + 2(−3x − 27) = −58. This gives −4x = −4, so x = 1."
+            },
+            {
+              "option": "2",
+              "text": "That is 1 too much. In B: 2x + 2(−3x − 27) = −58. This gives −4x = −4, so x = 1."
+            }
+          ],
+          "right": "1. In B: 2x + 2(−3x − 27) = −58. This gives −4x = −4, so x = 1."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use substitution. Which pair solves the system?\nA: y = −3/2 x − 6\nB: 2x + 2y = −16",
+          "answer": "(4, −12)",
+          "wrong": [
+            {
+              "option": "(−4, −12)",
+              "text": "It does not even fit A: −3/2 × (−4) − 6 = 0, but y is −12. In B: 2 × (−3/2) = −3. This gives −x = −4, so x = 4. Then y = −12."
+            },
+            {
+              "option": "(4, 12)",
+              "text": "It does not even fit A: −3/2 × 4 − 6 = −12, but y is 12. In B: 2 × (−3/2) = −3. This gives −x = −4, so x = 4. Then y = −12."
+            },
+            {
+              "option": "(−12, 4)",
+              "text": "The two numbers are switched: x comes first. In B: 2 × (−3/2) = −3. This gives −x = −4, so x = 4. Then y = −12."
+            }
+          ],
+          "right": "(4, −12). In B: 2 × (−3/2) = −3. This gives −x = −4, so x = 4. Then y = −12."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Put A into the parentheses of B. What is the solution?\nA: x = −2y + 3\nB: 5(x + 8) − 5y = 115",
+          "answer": "(11, −4)",
+          "wrong": [
+            {
+              "option": "(9, −3)",
+              "text": "It fits A, but not B: 5 × 17 − 5 × (−3) = 100, not 115. In B: 5(−2y + 11) − 5y = 115. This gives −15y = 60, so y = −4. Then x = 11."
+            },
+            {
+              "option": "(−11, −4)",
+              "text": "It does not even fit A: −2 × (−4) + 3 = 11, but x is −11. In B: 5(−2y + 11) − 5y = 115. This gives −15y = 60, so y = −4. Then x = 11."
+            },
+            {
+              "option": "(−4, 11)",
+              "text": "The two numbers are switched: x comes first. In B: 5(−2y + 11) − 5y = 115. This gives −15y = 60, so y = −4. Then x = 11."
+            }
+          ],
+          "right": "(11, −4). In B: 5(−2y + 11) − 5y = 115. This gives −15y = 60, so y = −4. Then x = 11."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is x in the solution? It is a fraction.\nA: y = −5x − 6\nB: −6x + 3y = −12",
+          "answer": "−2/7",
+          "wrong": [
+            {
+              "option": "2/7",
+              "text": "Multiply the 6 in A by 3, too. Put A into B: −6x + 3(−5x − 6) = −12. This gives −21x = 6, so x = −2/7."
+            },
+            {
+              "option": "−6/11",
+              "text": "Multiply the 5x in A by 3, too. Put A into B: −6x + 3(−5x − 6) = −12. This gives −21x = 6, so x = −2/7."
+            },
+            {
+              "option": "2/3",
+              "text": "Watch the sign of −15x. Put A into B: −6x + 3(−5x − 6) = −12. This gives −21x = 6, so x = −2/7."
+            }
+          ],
+          "right": "−2/7. Put A into B: −6x + 3(−5x − 6) = −12. This gives −21x = 6, so x = −2/7."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Three equations, three letters. What is z?\nA: y = 2x + 5\nB: z = y − 11\nC: x + y + z = 9",
+          "answer": "−2",
+          "wrong": [
+            {
+              "option": "2",
+              "text": "That is x. z is 2x − 6. So C is 5x − 1 = 9, and x = 2, y = 9, z = −2."
+            },
+            {
+              "option": "9",
+              "text": "That is y. z is 2x − 6. So C is 5x − 1 = 9, and x = 2, y = 9, z = −2."
+            },
+            {
+              "option": "11",
+              "text": "That is the sum of the other two letters. z is 2x − 6. So C is 5x − 1 = 9, and x = 2, y = 9, z = −2."
+            }
+          ],
+          "right": "−2. z is 2x − 6. So C is 5x − 1 = 9, and x = 2, y = 9, z = −2."
+        }
+      ]
+    }
+  ]
+}

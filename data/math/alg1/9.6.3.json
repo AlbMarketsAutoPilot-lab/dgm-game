@@ -1,0 +1,293 @@
+{
+  "id": "alg1-9.6.3",
+  "number": "9.6.3",
+  "name": "Solve quadratic equations: word problems",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Write, solve, and look back",
+      "text": "Choose a letter for what you look for, and write the other numbers with it. Write an equation from the story: an area, a product, a height or an amount of money. Bring it to the form ax² + bx + c = 0, and factor or use the formula. Most of these equations have two solutions. Ask which of them fits the story: a length or a time after the start is not negative. At the end, read the question again and answer exactly what it asks."
+    },
+    {
+      "heading": "Example",
+      "text": "Two positive numbers have the difference 200 and the product 150,000. x(x + 200) = 150,000 gives x = 300, so the greater number is **500**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Two positive numbers have the difference 14 and the product 792. Which is the greater one?",
+          "answer": "36",
+          "wrong": [
+            {
+              "option": "22",
+              "text": "That is the smaller number. x(x + 14) = 792 means x² + 14x − 792 = 0, so (x − 22)(x + 36) = 0. The positive solution is 22, and the numbers are 22 and 36."
+            },
+            {
+              "option": "35",
+              "text": "Test it: the product must be 792. x(x + 14) = 792 means x² + 14x − 792 = 0, so (x − 22)(x + 36) = 0. The positive solution is 22, and the numbers are 22 and 36."
+            },
+            {
+              "option": "34",
+              "text": "That is 2 too little. x(x + 14) = 792 means x² + 14x − 792 = 0, so (x − 22)(x + 36) = 0. The positive solution is 22, and the numbers are 22 and 36."
+            }
+          ],
+          "right": "36. x(x + 14) = 792 means x² + 14x − 792 = 0, so (x − 22)(x + 36) = 0. The positive solution is 22, and the numbers are 22 and 36."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A solar panel is 18 centimeters longer than wide. Its area is 14,080 square centimeters. How wide is it, in centimeters?",
+          "answer": "110",
+          "wrong": [
+            {
+              "option": "92",
+              "text": "The length is 18 more than the width. With the width x, the area is x(x + 18) = 14,080. The solutions are 110 and −128, and a width is positive. So the sides are 110 and 128."
+            },
+            {
+              "option": "100",
+              "text": "Test it: the area must be 14,080. With the width x, the area is x(x + 18) = 14,080. The solutions are 110 and −128, and a width is positive. So the sides are 110 and 128."
+            },
+            {
+              "option": "90",
+              "text": "That is 20 too little. With the width x, the area is x(x + 18) = 14,080. The solutions are 110 and −128, and a width is positive. So the sides are 110 and 128."
+            }
+          ],
+          "right": "110. With the width x, the area is x(x + 18) = 14,080. The solutions are 110 and −128, and a width is positive. So the sides are 110 and 128."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A ball is thrown up from a roof. After t seconds, it is −5t² + 15t + 50 meters high. After how many seconds does it land?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "At t = 4, the height is still 30 meters. The height is 0: divide −5t² + 15t + 50 = 0 by −5: t² − 3t − 10 = 0. The solutions are 5 and −2, and the time is positive."
+            },
+            {
+              "option": "2",
+              "text": "Here t = −2 is a solution of the equation, but it lies before the start. The height is 0: divide −5t² + 15t + 50 = 0 by −5: t² − 3t − 10 = 0. The solutions are 5 and −2, and the time is positive."
+            },
+            {
+              "option": "3",
+              "text": "The number at the end is not 0. Use the whole expression. The height is 0: divide −5t² + 15t + 50 = 0 by −5: t² − 3t − 10 = 0. The solutions are 5 and −2, and the time is positive."
+            }
+          ],
+          "right": "5. The height is 0: divide −5t² + 15t + 50 = 0 by −5: t² − 3t − 10 = 0. The solutions are 5 and −2, and the time is positive."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A band sells 76 T-shirts at $4. Each dollar more on the price means 4 fewer T-shirts. What is the lowest price, in dollars, that brings in $504?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "Test it: price times number must be 504. (4 + x)(76 − 4x) = 504 has the solutions 5 and 10. The smaller rise gives the price 4 + 5 = 9."
+            },
+            {
+              "option": "5",
+              "text": "That is how much the price rises. Add it to $4. (4 + x)(76 − 4x) = 504 has the solutions 5 and 10. The smaller rise gives the price 4 + 5 = 9."
+            },
+            {
+              "option": "10",
+              "text": "That is a rise of the price, and there is a smaller one. (4 + x)(76 − 4x) = 504 has the solutions 5 and 10. The smaller rise gives the price 4 + 5 = 9."
+            }
+          ],
+          "right": "9. (4 + x)(76 − 4x) = 504 has the solutions 5 and 10. The smaller rise gives the price 4 + 5 = 9."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A frame of equal width goes around a photo of 8 by 17 centimeters. Together they cover 486 square centimeters. What is the width of the frame, in centimeters?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "That is the shorter side with the frame. (8 + 2x)(17 + 2x) = 486. The solutions are 5 and −17.5, and a width is positive. Then the sides are 18 and 27."
+            },
+            {
+              "option": "350",
+              "text": "That is the area of the frame alone. (8 + 2x)(17 + 2x) = 486. The solutions are 5 and −17.5, and a width is positive. Then the sides are 18 and 27."
+            },
+            {
+              "option": "7",
+              "text": "Test it: the whole area must be 486. (8 + 2x)(17 + 2x) = 486. The solutions are 5 and −17.5, and a width is positive. Then the sides are 18 and 27."
+            }
+          ],
+          "right": "5. (8 + 2x)(17 + 2x) = 486. The solutions are 5 and −17.5, and a width is positive. Then the sides are 18 and 27."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "One leg of a right triangle is 2 meters longer than the other. The hypotenuse is 10 meters. How long is the shorter leg, in meters?",
+          "answer": "6",
+          "wrong": [
+            {
+              "option": "8",
+              "text": "The three sides follow the Pythagorean theorem. Do not just subtract. x² + (x + 2)² = 100. The solutions are 6 and −8, and a length is positive."
+            },
+            {
+              "option": "14",
+              "text": "That is the sum of the two sides. x² + (x + 2)² = 100. The solutions are 6 and −8, and a length is positive."
+            },
+            {
+              "option": "7",
+              "text": "Test it: the two squares must add up to 100. x² + (x + 2)² = 100. The solutions are 6 and −8, and a length is positive."
+            }
+          ],
+          "right": "6. x² + (x + 2)² = 100. The solutions are 6 and −8, and a length is positive."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Write, solve, and look back",
+        "text": "Choose a letter for what you look for, and write the other numbers with it. Write an equation from the story: an area, a product, a height or an amount of money. Bring it to the form ax² + bx + c = 0, and factor or use the formula. Most of these equations have two solutions. Ask which of them fits the story: a length or a time after the start is not negative. At the end, read the question again and answer exactly what it asks."
+      },
+      {
+        "heading": "Example",
+        "text": "Two positive numbers have the difference 200 and the product 150,000. x(x + 200) = 150,000 gives x = 300, so the greater number is **500**."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "One positive number is 11 more than another one. Their product is 102. What is the greater number?",
+            "answer": "17",
+            "wrong": [
+              {
+                "option": "16",
+                "text": "Test it: the product must be 102. x(x + 11) = 102 means x² + 11x − 102 = 0, so (x − 6)(x + 17) = 0. The positive solution is 6, and the numbers are 6 and 17."
+              },
+              {
+                "option": "51",
+                "text": "Write an equation: a number times the number plus the difference. x(x + 11) = 102 means x² + 11x − 102 = 0, so (x − 6)(x + 17) = 0. The positive solution is 6, and the numbers are 6 and 17."
+              },
+              {
+                "option": "18",
+                "text": "Test it: the product must be 102. x(x + 11) = 102 means x² + 11x − 102 = 0, so (x − 6)(x + 17) = 0. The positive solution is 6, and the numbers are 6 and 17."
+              }
+            ],
+            "right": "17. x(x + 11) = 102 means x² + 11x − 102 = 0, so (x − 6)(x + 17) = 0. The positive solution is 6, and the numbers are 6 and 17."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A solar panel is 7 inches longer than wide. Its area is 1,548 square inches. How wide is it, in inches?",
+            "answer": "36",
+            "wrong": [
+              {
+                "option": "26",
+                "text": "Test it: the area must be 1,548. With the width x, the area is x(x + 7) = 1,548. The solutions are 36 and −43, and a width is positive. So the sides are 36 and 43."
+              },
+              {
+                "option": "29",
+                "text": "The length is 7 more than the width. With the width x, the area is x(x + 7) = 1,548. The solutions are 36 and −43, and a width is positive. So the sides are 36 and 43."
+              },
+              {
+                "option": "79",
+                "text": "That is the length and the width together. With the width x, the area is x(x + 7) = 1,548. The solutions are 36 and −43, and a width is positive. So the sides are 36 and 43."
+              }
+            ],
+            "right": "36. With the width x, the area is x(x + 7) = 1,548. The solutions are 36 and −43, and a width is positive. So the sides are 36 and 43."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A ball is thrown up from a roof. After t seconds, it is −16t² + 96t + 112 feet high. After how many seconds does it land?",
+            "answer": "7",
+            "wrong": [
+              {
+                "option": "8",
+                "text": "The factors are t − 7 and t + 1. The height is 0: divide −16t² + 96t + 112 = 0 by −16: t² − 6t − 7 = 0. The solutions are 7 and −1, and the time is positive."
+              },
+              {
+                "option": "112",
+                "text": "That is the height at the start, in feet. The height is 0: divide −16t² + 96t + 112 = 0 by −16: t² − 6t − 7 = 0. The solutions are 7 and −1, and the time is positive."
+              },
+              {
+                "option": "9",
+                "text": "That is 2 too much. The height is 0: divide −16t² + 96t + 112 = 0 by −16: t² − 6t − 7 = 0. The solutions are 7 and −1, and the time is positive."
+              }
+            ],
+            "right": "7. The height is 0: divide −16t² + 96t + 112 = 0 by −16: t² − 6t − 7 = 0. The solutions are 7 and −1, and the time is positive."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A climbing hall sells 58 day passes at $14. Each dollar more on the price means 2 fewer day passes. What is the lowest price, in dollars, that brings in $912?",
+            "answer": "19",
+            "wrong": [
+              {
+                "option": "10",
+                "text": "That is a rise of the price, and there is a smaller one. (14 + x)(58 − 2x) = 912 has the solutions 5 and 10. The smaller rise gives the price 14 + 5 = 19."
+              },
+              {
+                "option": "18",
+                "text": "Test it: price times number must be 912. (14 + x)(58 − 2x) = 912 has the solutions 5 and 10. The smaller rise gives the price 14 + 5 = 19."
+              },
+              {
+                "option": "24",
+                "text": "That price brings in the same money, but it is not the lowest one. (14 + x)(58 − 2x) = 912 has the solutions 5 and 10. The smaller rise gives the price 14 + 5 = 19."
+              }
+            ],
+            "right": "19. (14 + x)(58 − 2x) = 912 has the solutions 5 and 10. The smaller rise gives the price 14 + 5 = 19."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A photo is 8 by 12 inches. With a frame of the same width all around, the area is 252 square inches. How wide is the frame, in inches?",
+            "answer": "3",
+            "wrong": [
+              {
+                "option": "2",
+                "text": "Test it: the whole area must be 252. (8 + 2x)(12 + 2x) = 252. The solutions are 3 and −13, and a width is positive. Then the sides are 14 and 18."
+              },
+              {
+                "option": "1",
+                "text": "That is 2 too little. (8 + 2x)(12 + 2x) = 252. The solutions are 3 and −13, and a width is positive. Then the sides are 14 and 18."
+              },
+              {
+                "option": "4",
+                "text": "Test it: the whole area must be 252. (8 + 2x)(12 + 2x) = 252. The solutions are 3 and −13, and a width is positive. Then the sides are 14 and 18."
+              }
+            ],
+            "right": "3. (8 + 2x)(12 + 2x) = 252. The solutions are 3 and −13, and a width is positive. Then the sides are 14 and 18."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "One leg of a right triangle is 17 feet longer than the other. The hypotenuse is 25 feet. How long is the shorter leg, in feet?",
+            "answer": "7",
+            "wrong": [
+              {
+                "option": "6",
+                "text": "Test it: the two squares must add up to 625. x² + (x + 17)² = 625. The solutions are 7 and −24, and a length is positive."
+              },
+              {
+                "option": "5",
+                "text": "That is 2 too little. x² + (x + 17)² = 625. The solutions are 7 and −24, and a length is positive."
+              },
+              {
+                "option": "31",
+                "text": "That is the sum of the two sides. x² + (x + 17)² = 625. The solutions are 7 and −24, and a length is positive."
+              }
+            ],
+            "right": "7. x² + (x + 17)² = 625. The solutions are 7 and −24, and a length is positive."
+          }
+        ]
+      }
+    ]
+  }
+}

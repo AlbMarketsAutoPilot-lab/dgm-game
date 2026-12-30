@@ -1,9 +1,9 @@
 // Math mode M9, Grade 1 Topic 3 (split from src/math/g1.ts, audit T2: one file per Topic).
 // ==== Topic 3: Addition Facts to 20: Use Strategies ====
-import { ADD, addendBlank, cap, ex, four, type GkChapter, int, make, MINUS, NOUN, of, type Opt, pick, pickOne, type Rnd, sentencePick, shuffled, six, STORY, STORY_PICS, storyQ, storySentence, SUBSENT, sumBlank, TENF, wayPick } from "../gk";
+import { ADD, addendBlank, cap, ex, four, type GkChapter, int, make, MINUS, NOUN, of, type Opt, pick, pickOne, type Rnd, sentencePick, shuffled, six, STORY, STORY_PICS, storyQ, storySentence, sumBlank, TENF, wayPick, NAMES } from "../gk";
 import type { IntroPart, Level, Question } from "../course";
 import type { Thing } from "../../render/art-count";
-import { addendStory, addStory, BIGFIRST, C, CHANGE, changeQ, COUNTON, countOnBig, countOnFirst, countOnParts20, countOnSay, doubleMakes, doublesFact, falseOne, frames20, hopsPic, LINE_SENT, lineLand, lineSentence, lp20, MODEL_SENT, nearDouble, nearFact, NOTWAY, SENT1, STORIES1, takeChange, TAKECHANGE, togetherStory, trueOne, trueSides, wayNot } from "./shared";
+import { addendStory, addStory, BIGFIRST, C, CHANGE, changeQ, COUNTON, countOnBig, countOnFirst, countOnParts20, countOnSay, doubleMakes, doublesFact, frames20, hopsPic, LINE_SENT, lineLand, lineSentence, lp20, MODEL_SENT, nearDouble, nearFact, NOTWAY, SENT1, STORIES1, takeChange, TAKECHANGE, togetherStory, wayNot } from "./shared";
 
 /** Make 10 to add: a from 6 to 9 and b with a + b from 11 to 18 (b at most 9). */
 function m10(rnd: Rnd, i: number): [number, number] {
@@ -44,6 +44,34 @@ function make10Which(_rnd: Rnd, level: Level, a: number, b: number): Question {
     `${right}. ${a} + ${k} = 10, and ${b} ${MINUS} ${k} = ${r} more: 10 + ${r} = ${a + b}.`);
 }
 
+/** A fact to 20, an addition or a subtraction: its text without the result, and the result. */
+function said3(rnd: Rnd, i: number): [string, number] {
+  const [a, b] = lp20(rnd, i);
+  return rnd() < 0.5 ? [`${a} + ${b}`, a + b] : [`${a + b} ${MINUS} ${b}`, a];
+}
+const off3 = (rnd: Rnd, r: number) => (r > 2 && rnd() < 0.5 ? r - 1 : r + pick(rnd, [1, 2]));
+/** "Kai says 7 + 6 = 13. Lea says 11 − 5 = 5. Who is right?" */
+function whoRight(rnd: Rnd, level: Level, i: number): Question {
+  const [M, N] = shuffled(rnd, NAMES), [s, r] = said3(rnd, i);
+  let [t, u] = said3(rnd, i);
+  while (t === s) [t, u] = said3(rnd, i);
+  const [okM, okN] = pick(rnd, [[true, false], [false, true], [true, true], [false, false]]), x = okM ? r : off3(rnd, r), y = okN ? u : off3(rnd, u);
+  const why = `${s} = ${r}, so ${M} is ${okM ? "right" : "wrong"}. ${t} = ${u}, so ${N} is ${okN ? "right" : "wrong"}.`, right = okM ? (okN ? "Both" : `Only ${M}`) : okN ? `Only ${N}` : "Neither";
+  return make(level, `${M} says ${s} = ${x}. ${N} says ${t} = ${y}. Who is right?`, right, [`Only ${M}`, `Only ${N}`, "Both", "Neither"].filter((o) => o !== right).map((o) => [o, `Check both. ${why}`]), `${right}. ${why}`);
+}
+/** "Kai says 8 + 5 = 12. What should Kai change?" */
+function fixIt(rnd: Rnd, level: Level, i: number): Question {
+  const N = pick(rnd, NAMES), [s, r] = said3(rnd, i), x = off3(rnd, r), z = x < r ? x - 1 : x + 1, why = `${s} = ${r}, not ${x}.`;
+  return make(level, `${N} says ${s} = ${x}. What should ${N} change?`, `Write ${r} for ${x}`, [[`Write ${z} for ${x}`, `That is even farther off. ${why}`], [`Write ${x < r ? r + 1 : r - 1} for ${x}`, `Count again. ${why}`], ["Nothing: it is true", `Check it. ${why}`]], `Write ${r} for ${x}. ${why}`);
+}
+/** "Kai says 6 + 7 is more than 5 + 9. Is Kai right?" */
+function isMore(rnd: Rnd, level: Level, i: number): Question {
+  const N = pick(rnd, NAMES), [a, b] = lp20(rnd, i), s = a + b;
+  let [c, d] = lp20(rnd, i);
+  while (c + d === s) [c, d] = lp20(rnd, i);
+  const t = c + d, ok = s > t, why = `${a} + ${b} = ${s} and ${c} + ${d} = ${t}, and ${Math.max(s, t)} is more than ${Math.min(s, t)}.`, right = ok ? `Yes: ${s} is more than ${t}` : `No: ${s} is less than ${t}`;
+  return make(level, `${N} says ${a} + ${b} is more than ${c} + ${d}. Is ${N} right?`, right, [[ok ? `No: ${s} is less than ${t}` : `Yes: ${s} is more than ${t}`, `Compare the two sums. ${why}`], ["No: they are the same", `Work out both sums. ${why}`], [`Yes: ${Math.max(a, b, c, d)} is the biggest number`, `Compare the sums, not single numbers. ${why}`]], `${right}. ${why}`);
+}
 const T3 = {
   line20: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = countOnParts20(rnd, i); return i % 3 === 0 ? lineSentence(rnd, level, a, b, false, 20) : i % 3 === 1 ? sumBlank(rnd, level, a, b, hopsPic(a, b, false, 20), 20) : lineLand(rnd, level, a, b, false, 20); }),
   countOn20: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = countOnParts20(rnd, i); return i % 3 === 0 ? countOnSay(rnd, level, a, b) : i % 3 === 1 ? countOnFirst(rnd, level, a, b, 20) : countOnBig(rnd, level, b, a, 20); }),
@@ -66,13 +94,12 @@ const T3 = {
     return i === 2 || i === 5 ? storySentence(rnd, level, st, a, b, { pic: frames20(t, a, b) }, 20) : storyQ(rnd, level, st, a, b, { pic: frames20(t, a, b) }, 20); }),
   stories20: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp20(rnd, i); return storyQ(rnd, level, i % 2 ? togetherStory(rnd, a, b) : addStory(rnd, a, b), a, b, {}, 20); }),
   change20: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp20(rnd, i); return i % 3 === 0 ? changeQ(rnd, level, a, b, 20) : i % 3 === 1 ? takeChange(rnd, level, a + b, b, 20) : addendStory(rnd, level, a, b, 20); }),
-  trueSentences: (rnd: Rnd): Question[] => six((i, level) => i % 3 === 0 ? trueOne(rnd, level, i) : i % 3 === 1 ? falseOne(rnd, level, i) : trueSides(rnd, level, i, i % 2 ? "−" : "+")),
+  trueSentences: (rnd: Rnd): Question[] => six((i, level) => [whoRight, fixIt, isMore][i % 3](rnd, level, i)),
 };
 
 const LINE20: IntroPart = { heading: "Number lines to 20", text: "Each jump forward on a number line is one more. Start at the first number and jump once for each number you add: where you land is the sum." };
 const DOUBLES20: IntroPart = { heading: "Doubles to 20", text: "A double adds a number to itself. On two ten frames, a double fills both frames the same way. Learn the doubles: they help with other facts." };
 const MAKE10: IntroPart = { heading: "Make 10 to add", text: "Fill a ten first: find how many the first number needs to make 10, and take them from the second number. Add what is left to 10: adding to 10 is easy." };
-const TRUE20: IntroPart = { heading: "Which sentence is true?", text: "Check each sentence: add or subtract the numbers before =, and see if you get the number after =. Only one sentence is true." };
 const STRATEGIES: IntroPart = { heading: "Kinds of facts", text: "A doubles fact adds a number to itself, like 11 + 11. A doubles-plus-one fact adds two numbers next to each other, like 11 + 12. A way to make a number is any pair that adds up to it." };
 const ex20 = ex("Twenty-one plus three: start at twenty-one and count on twenty-two, twenty-three, twenty-four. 21 + 3 = **24**.");
 const exMake10 = ex("9 + 12: 9 + 1 = 10, and 11 are left. 10 + 11 = **21**.");
@@ -94,7 +121,7 @@ const I3 = {
   storyModels20: [STORIES1, { heading: "Models", text: "Two ten frames show a story: the first group on the top frame, the second on the bottom one. Count the full frame as 10, then count on." }, ADD(20), ex20],
   stories20: [STORIES1, STORY, ADD(20), ex20],
   change20: [STORIES1, CHANGE, TAKECHANGE, ex("Ana has 14 shells and finds some more. Now Ana has 21. Count on from fourteen to twenty-one: Ana found **7**.")],
-  trueSentences: [TRUE20, SENT1, SUBSENT, ex("Is 25 − 8 = 16 true? 25 − 8 leaves 17, so it is **not** true: 25 − 8 = 17 is the true one.")],
+  trueSentences: [{ heading: "Is that right?", text: "When someone says a number sentence, check it yourself. Add or subtract the numbers before =, and see if you get the number after =. If not, the sentence is false: write the right number after =. Check every person's sentence: one, both or neither can be right." }, { heading: "More or less?", text: "To check if one sum is more than another, work out both sums first. Then compare them." }, ex("Zoe says 25 − 8 = 16. But 25 − 8 leaves 17, so Zoe is **not** right: write 17 for 16.")],
 };
 
 /** The chapters of Topic 3, in course order. */

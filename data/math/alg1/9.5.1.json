@@ -1,0 +1,149 @@
+{
+  "id": "alg1-9.5.1",
+  "number": "9.5.1",
+  "name": "Write a quadratic function in vertex form",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Build a perfect square",
+      "text": "Vertex form is a(x − h)² + k. To get there from x² + bx + c, take half of b for the parentheses. The square then has one number too many, the square of this half, so subtract it at the end. If a number a stands in front of x², take it out of the first two terms first. Then the extra number is multiplied by a, too. With zeros, find the middle between them and the value there. To check, multiply the vertex form out."
+    },
+    {
+      "heading": "Example",
+      "text": "f(x) = x² − 100x + 7: half of 100 is 50, and 50² is 2,500. So **f(x) = (x − 50)² − 2,493**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the vertex form of f(x) = x² + 20x + 87?",
+          "answer": "(x + 10)² − 13",
+          "wrong": [
+            {
+              "option": "(x + 10)² + 87",
+              "text": "(x + 10)² already adds 100. Subtract it again. 20 ÷ 2 = 10, and its square is 100. 87 − 100 = −13."
+            },
+            {
+              "option": "(x − 10)² − 13",
+              "text": "(x + 10)² gives the term 20x. Take the sign of this term. 20 ÷ 2 = 10, and its square is 100. 87 − 100 = −13."
+            },
+            {
+              "option": "(x + 20)² − 13",
+              "text": "Take half of 20 for the parentheses. 20 ÷ 2 = 10, and its square is 100. 87 − 100 = −13."
+            }
+          ],
+          "right": "(x + 10)² − 13. 20 ÷ 2 = 10, and its square is 100. 87 − 100 = −13."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "x² + 22x + 42 = (x + 11)² + k for every x. What is k?",
+          "answer": "−79",
+          "wrong": [
+            {
+              "option": "79",
+              "text": "Start with 42 and subtract 121, not the other way around. (x + 11)² = x² + 22x + 121. 42 − 121 = −79."
+            },
+            {
+              "option": "−80",
+              "text": "That is 1 too little. (x + 11)² = x² + 22x + 121. 42 − 121 = −79."
+            },
+            {
+              "option": "163",
+              "text": "Subtract 121. Do not add it. (x + 11)² = x² + 22x + 121. 42 − 121 = −79."
+            }
+          ],
+          "right": "−79. (x + 11)² = x² + 22x + 121. 42 − 121 = −79."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the vertex form of f(x) = 2x² − 28x + 99?",
+          "answer": "2(x − 7)² + 1",
+          "wrong": [
+            {
+              "option": "2(x − 7)² + 99",
+              "text": "The square already adds 98. Subtract it again. 2(x² − 14x) + 99: the square adds 2 × 49 = 98, and 99 − 98 = 1."
+            },
+            {
+              "option": "2(x − 7)² + 50",
+              "text": "The 49 in the parentheses is multiplied by 2. Subtract 98. 2(x² − 14x) + 99: the square adds 2 × 49 = 98, and 99 − 98 = 1."
+            },
+            {
+              "option": "(x − 7)² + 1",
+              "text": "The factor 2 in front is missing. 2(x² − 14x) + 99: the square adds 2 × 49 = 98, and 99 − 98 = 1."
+            }
+          ],
+          "right": "2(x − 7)² + 1. 2(x² − 14x) + 99: the square adds 2 × 49 = 98, and 99 − 98 = 1."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Write f(x) = x² + 5x + 9 in vertex form. Which rule is it?",
+          "answer": "(x + 5/2)² + 11/4",
+          "wrong": [
+            {
+              "option": "(x + 5)² + 11/4",
+              "text": "Take half of 5 for the parentheses. Half of 5 is 5/2, and its square is 25/4. 9 − 25/4 = 11/4."
+            },
+            {
+              "option": "(x + 5/2)² + 9",
+              "text": "The square already adds 25/4. Subtract it again. Half of 5 is 5/2, and its square is 25/4. 9 − 25/4 = 11/4."
+            },
+            {
+              "option": "(x + 5/2)² + 61/4",
+              "text": "Subtract 25/4. Do not add it. Half of 5 is 5/2, and its square is 25/4. 9 − 25/4 = 11/4."
+            }
+          ],
+          "right": "(x + 5/2)² + 11/4. Half of 5 is 5/2, and its square is 25/4. 9 − 25/4 = 11/4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Write f(x) = −x² + 2x + 19 in vertex form. Which rule is it?",
+          "answer": "−(x − 1)² + 20",
+          "wrong": [
+            {
+              "option": "−(x − 1)² + 19",
+              "text": "The square takes away 1. Add it again. −(x² − 2x) + 19: the square changes the value by −1, and 19 + 1 = 20."
+            },
+            {
+              "option": "−(x + 1)² + 20",
+              "text": "Take out −1: 2 ÷ (−1) = −2. So the sign in the parentheses changes. −(x² − 2x) + 19: the square changes the value by −1, and 19 + 1 = 20."
+            },
+            {
+              "option": "−(x − 1)² + 18",
+              "text": "The square takes away 1 because of the factor −1. Add 1 again. −(x² − 2x) + 19: the square changes the value by −1, and 19 + 1 = 20."
+            }
+          ],
+          "right": "−(x − 1)² + 20. −(x² − 2x) + 19: the square changes the value by −1, and 19 + 1 = 20."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "x² + bx + 45 = (x + 5)² + k for every x. What are b and k?",
+          "answer": "b = 10, k = 20",
+          "wrong": [
+            {
+              "option": "b = 25, k = 20",
+              "text": "Here b is twice 5, not its square. (x + 5)² = x² + 10x + 25. 45 − 25 = 20."
+            },
+            {
+              "option": "b = 5, k = 20",
+              "text": "The middle term of the square is 10x. (x + 5)² = x² + 10x + 25. 45 − 25 = 20."
+            },
+            {
+              "option": "b = 10, k = 45",
+              "text": "The square alone gives 25 already. (x + 5)² = x² + 10x + 25. 45 − 25 = 20."
+            }
+          ],
+          "right": "b = 10, k = 20. (x + 5)² = x² + 10x + 25. 45 − 25 = 20."
+        }
+      ]
+    }
+  ]
+}

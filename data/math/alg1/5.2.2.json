@@ -1,0 +1,189 @@
+{
+  "id": "alg1-5.2.2",
+  "number": "5.2.2",
+  "name": "Evaluate piecewise-defined functions",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Which rule counts?",
+      "text": "To find f(x), look at the conditions first. Only one of them is true for your x. Then put x into this rule, and forget the others. If x is a number where two parts meet, the sign decides: ≤ and ≥ take it in. On a graph, read the dot, not the open circle. To solve f(x) = a number, solve each rule, and keep only an x that fits the condition of its rule. Prices often work like this: one price up to a limit, another one after it."
+    },
+    {
+      "heading": "Example",
+      "text": "f(x) = 2x for x < 500 and f(x) = x + 30,000 for x ≥ 500: 500 fits the second condition, so f(500) = **30,500**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is f(−1)?\nf(x) = 8x + 13 for x < −4\nf(x) = −2x − 8 for x ≥ −4",
+          "answer": "−6",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "The number is right, but its sign is wrong. −1 fits x ≥ −4, so −2 × (−1) − 8 = −6."
+            },
+            {
+              "option": "10",
+              "text": "Watch the sign of the 8. −1 fits x ≥ −4, so −2 × (−1) − 8 = −6."
+            },
+            {
+              "option": "−1",
+              "text": "Use only one rule: the one whose condition is true. −1 fits x ≥ −4, so −2 × (−1) − 8 = −6."
+            }
+          ],
+          "right": "−6. −1 fits x ≥ −4, so −2 × (−1) − 8 = −6."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is f(9)? Look at the signs.\nf(x) = 8x − 15 for x < 4\nf(x) = 4x + 20 for 4 ≤ x < 9\nf(x) = 7x − 3 for x ≥ 9",
+          "answer": "60",
+          "wrong": [
+            {
+              "option": "−60",
+              "text": "The number is right, but its sign is wrong. x ≥ 9 takes 9 in, so 7 × 9 − 3 = 60."
+            },
+            {
+              "option": "56",
+              "text": "4 ≤ x < 9 leaves 9 itself out. x ≥ 9 takes 9 in, so 7 × 9 − 3 = 60."
+            },
+            {
+              "option": "−66",
+              "text": "Watch the signs: 7 × 9 = 63. x ≥ 9 takes 9 in, so 7 × 9 − 3 = 60."
+            }
+          ],
+          "right": "60. x ≥ 9 takes 9 in, so 7 × 9 − 3 = 60."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is f(1) + f(−1)?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "−2",
+              "text": "The number is right, but its sign is wrong. f(1) = 2 and f(−1) = 0: 2 + 0 = 2."
+            },
+            {
+              "option": "0",
+              "text": "Those are the x-values. Read the heights f(x). f(1) = 2 and f(−1) = 0: 2 + 0 = 2."
+            },
+            {
+              "option": "3",
+              "text": "That is 1 too much. f(1) = 2 and f(−1) = 0: 2 + 0 = 2."
+            }
+          ],
+          "right": "2. f(1) = 2 and f(−1) = 0: 2 + 0 = 2.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [
+              [
+                -1,
+                0,
+                ""
+              ]
+            ],
+            "crv": [
+              [
+                [
+                  -5.35,
+                  2.35
+                ],
+                [
+                  -1,
+                  -2
+                ]
+              ],
+              [
+                [
+                  -1,
+                  0
+                ],
+                [
+                  2.35,
+                  3.35
+                ]
+              ]
+            ],
+            "opn": [
+              [
+                -1,
+                -2
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "First find f(−9), then use f again. What is f(f(−9))?\nf(x) = −5x − 13 for x ≤ −4\nf(x) = 2x − 10 for x > −4",
+          "answer": "54",
+          "wrong": [
+            {
+              "option": "−54",
+              "text": "The number is right, but its sign is wrong. f(−9) = 32, and 32 fits x > −4: 2 × 32 − 10 = 54."
+            },
+            {
+              "option": "32",
+              "text": "That is f(−9). Put it into f once more. f(−9) = 32, and 32 fits x > −4: 2 × 32 − 10 = 54."
+            },
+            {
+              "option": "1,024",
+              "text": "Here f(f(x)) means: put the result into f, do not square it. f(−9) = 32, and 32 fits x > −4: 2 × 32 − 10 = 54."
+            }
+          ],
+          "right": "54. f(−9) = 32, and 32 fits x > −4: 2 × 32 − 10 = 54."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Solve f(x) = −12 for this function.\nf(x) = −2x + 2 for x < −8\nf(x) = 8x − 4 for x ≥ −8",
+          "answer": "−1",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "Watch the signs when you solve for x. 8x − 4 = −12 gives x = −1, and this fits x ≥ −8. The other rule gives x = 7, which does not fit x < −8."
+            },
+            {
+              "option": "7",
+              "text": "That solves the other rule, but 7 does not fit x < −8. 8x − 4 = −12 gives x = −1, and this fits x ≥ −8. The other rule gives x = 7, which does not fit x < −8."
+            },
+            {
+              "option": "26",
+              "text": "−12 is f(x), not x. Go back from it. 8x − 4 = −12 gives x = −1, and this fits x ≥ −8. The other rule gives x = 7, which does not fit x < −8."
+            }
+          ],
+          "right": "−1. 8x − 4 = −12 gives x = −1, and this fits x ≥ −8. The other rule gives x = 7, which does not fit x < −8."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A farm sells young trees: $18 each for up to 45 trees, and $14 for each tree past 45. For how many trees do you pay $908?",
+          "answer": "52",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "That is only the number past 45. Add the first 45. 45 × $18 = $810 for the first 45. The rest, $98, pays for 7 more at $14."
+            },
+            {
+              "option": "97",
+              "text": "The first 45 are counted twice. 45 × $18 = $810 for the first 45. The rest, $98, pays for 7 more at $14."
+            },
+            {
+              "option": "53",
+              "text": "That is 1 too much. 45 × $18 = $810 for the first 45. The rest, $98, pays for 7 more at $14."
+            }
+          ],
+          "right": "52. 45 × $18 = $810 for the first 45. The rest, $98, pays for 7 more at $14."
+        }
+      ]
+    }
+  ]
+}

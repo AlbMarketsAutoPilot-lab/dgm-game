@@ -1,0 +1,262 @@
+{
+  "id": "alg1-11.1.3",
+  "number": "11.1.3",
+  "name": "Create dot plots",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "One dot for each value",
+      "text": "In a dot plot, each value is one dot above its number, and equal values form a stack. So the plot is the list in order. Count the dots from both ends to find the median. If the same number is added to each value, the whole plot moves. If each value is doubled, the dots are twice as far apart. To find a dot that is missing, use the mean: the mean times the number of dots is the sum of all values. Compare it with the sum of the dots you see. A dot below the mean must be made up for by dots above it."
+    },
+    {
+      "heading": "Example",
+      "text": "Four dots have the sum 700. With a fifth dot, the mean is 180. The new sum is 900, so the fifth dot is above **200**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Ticket prices, in dollars: 28, 26, 25, 27, 27, 27, 28, 30, 31. You draw a dot plot. How many dots stand to the right of the median?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "The dots above the median itself do not count. In order: 25, 26, 27, 27, 27, 28, 28, 30, 31. The median is 27, and 4 values are greater."
+            },
+            {
+              "option": "5",
+              "text": "That is 1 too much. In order: 25, 26, 27, 27, 27, 28, 28, 30, 31. The median is 27, and 4 values are greater."
+            },
+            {
+              "option": "6",
+              "text": "That is 2 too much. In order: 25, 26, 27, 27, 27, 28, 28, 30, 31. The median is 27, and 4 values are greater."
+            }
+          ],
+          "right": "4. In order: 25, 26, 27, 27, 27, 28, 28, 30, 31. The median is 27, and 4 values are greater."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Add 5 to each value. Where is the mode?",
+          "answer": "47",
+          "wrong": [
+            {
+              "option": "42",
+              "text": "Then add 5, too. The highest stack is above 42. 42 + 5 = 47."
+            },
+            {
+              "option": "46",
+              "text": "That is 1 too little. The highest stack is above 42. 42 + 5 = 47."
+            },
+            {
+              "option": "45",
+              "text": "That is 2 too little. The highest stack is above 42. 42 + 5 = 47."
+            }
+          ],
+          "right": "47. The highest stack is above 42. 42 + 5 = 47.",
+          "pic": {
+            "kind": "dplot",
+            "from": 42,
+            "xs": [
+              4,
+              3,
+              0,
+              2,
+              1,
+              3
+            ],
+            "t": "Score (points)"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Data: 9, 4, 4, 4, 5, 9, 5, 9, 3. Which two dots are missing?",
+          "answer": "3 and 5",
+          "wrong": [
+            {
+              "option": "5 and 7",
+              "text": "Above 7, the plot is right: the list has the 7 never. The list has the 3 once and the 5 twice. The plot has one dot too few above each of them."
+            },
+            {
+              "option": "3 and 8",
+              "text": "Above 8, the plot is right: the list has the 8 never. The list has the 3 once and the 5 twice. The plot has one dot too few above each of them."
+            },
+            {
+              "option": "5 and 9",
+              "text": "Above 9, the plot is right: the list has the 9 three times. The list has the 3 once and the 5 twice. The plot has one dot too few above each of them."
+            }
+          ],
+          "right": "3 and 5. The list has the 3 once and the 5 twice. The plot has one dot too few above each of them.",
+          "pic": {
+            "kind": "dplot",
+            "from": 3,
+            "xs": [
+              0,
+              3,
+              1,
+              0,
+              0,
+              0,
+              3
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which dot plot has a median of 22 and a range of 5?",
+          "answer": "Dots: 2, 0, 1, 0, 1, 3, 0 above the numbers from 18 to 24",
+          "wrong": [
+            {
+              "option": "Dots: 1, 0, 1, 2, 2, 0, 3 above the numbers from 18 to 24",
+              "text": "Its median is 22, but its range is 6. It has 7 dots, and its middle is 22. The range is 23 − 18 = 5."
+            },
+            {
+              "option": "Dots: 0, 3, 1, 0, 2, 0, 2 above the numbers from 18 to 24",
+              "text": "Its range is 5, but its median is 21. It has 7 dots, and its middle is 22. The range is 23 − 18 = 5."
+            },
+            {
+              "option": "Dots: 1, 2, 2, 2, 0, 1, 0 above the numbers from 18 to 24",
+              "text": "Its range is 5, but its median is 20. It has 7 dots, and its middle is 22. The range is 23 − 18 = 5."
+            }
+          ],
+          "right": "Dots: 2, 0, 1, 0, 1, 3, 0 above the numbers from 18 to 24. It has 7 dots, and its middle is 22. The range is 23 − 18 = 5.",
+          "optionPics": {
+            "Dots: 2, 0, 1, 0, 1, 3, 0 above the numbers from 18 to 24": {
+              "kind": "dplot",
+              "from": 18,
+              "xs": [
+                2,
+                0,
+                1,
+                0,
+                1,
+                3,
+                0
+              ],
+              "sm": true
+            },
+            "Dots: 1, 0, 1, 2, 2, 0, 3 above the numbers from 18 to 24": {
+              "kind": "dplot",
+              "from": 18,
+              "xs": [
+                1,
+                0,
+                1,
+                2,
+                2,
+                0,
+                3
+              ],
+              "sm": true
+            },
+            "Dots: 0, 3, 1, 0, 2, 0, 2 above the numbers from 18 to 24": {
+              "kind": "dplot",
+              "from": 18,
+              "xs": [
+                0,
+                3,
+                1,
+                0,
+                2,
+                0,
+                2
+              ],
+              "sm": true
+            },
+            "Dots: 1, 2, 2, 2, 0, 1, 0 above the numbers from 18 to 24": {
+              "kind": "dplot",
+              "from": 18,
+              "xs": [
+                1,
+                2,
+                2,
+                2,
+                0,
+                1,
+                0
+              ],
+              "sm": true
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Add one dot so that the mean is 22. Where does it go?",
+          "answer": "21",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "Multiply the new mean by the new number of dots. The 8 dots have the sum 177. With one more, the sum must be 9 × 22 = 198, and 198 − 177 = 21."
+            },
+            {
+              "option": "19",
+              "text": "That is the least value. Work with the sum of all values. The 8 dots have the sum 177. With one more, the sum must be 9 × 22 = 198, and 198 − 177 = 21."
+            },
+            {
+              "option": "22",
+              "text": "A dot above 22 pulls the mean closer to 22, but not all the way. The 8 dots have the sum 177. With one more, the sum must be 9 × 22 = 198, and 198 − 177 = 21."
+            }
+          ],
+          "right": "21. The 8 dots have the sum 177. With one more, the sum must be 9 × 22 = 198, and 198 − 177 = 21.",
+          "pic": {
+            "kind": "dplot",
+            "from": 19,
+            "xs": [
+              1,
+              0,
+              2,
+              2,
+              2,
+              0,
+              0,
+              1
+            ],
+            "t": "Calls in a day"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The mean is 9. How many dots belong above 11?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "That is the number of dots you see. The 4 other dots have the sum 34, which is 2 less than 4 × 9. Each dot above 11 makes up for 2: 2 ÷ 2 = 1."
+            },
+            {
+              "option": "2",
+              "text": "That is how much the other dots miss the mean 9 by. Divide it by 2. The 4 other dots have the sum 34, which is 2 less than 4 × 9. Each dot above 11 makes up for 2: 2 ÷ 2 = 1."
+            },
+            {
+              "option": "5",
+              "text": "That is the number of all dots. The 4 other dots have the sum 34, which is 2 less than 4 × 9. Each dot above 11 makes up for 2: 2 ÷ 2 = 1."
+            }
+          ],
+          "right": "1. The 4 other dots have the sum 34, which is 2 less than 4 × 9. Each dot above 11 makes up for 2: 2 ÷ 2 = 1.",
+          "pic": {
+            "kind": "dplot",
+            "from": 6,
+            "xs": [
+              1,
+              0,
+              0,
+              2,
+              1,
+              1
+            ],
+            "t": "Calls in a day",
+            "miss": 11
+          }
+        }
+      ]
+    }
+  ]
+}

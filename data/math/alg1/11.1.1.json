@@ -1,0 +1,288 @@
+{
+  "id": "alg1-11.1.1",
+  "number": "11.1.1",
+  "name": "Interpret dot plots, histograms, and box plots",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Three pictures of the same data",
+      "text": "A dot plot shows every value, so you can work out everything from it: put the values in order, and count to the middle. A histogram shows only how many values are in each group. Count bar by bar to find the group of the median or of a quartile. For an estimate of the mean, take the middle of each group as often as its bar is high. A box plot shows five numbers. Each of its four parts holds about one quarter of the values, no matter how long it is. Two box plots can stand for lists of different lengths, so work out each quarter from its own count."
+    },
+    {
+      "heading": "Example",
+      "text": "Middles 1,500 and 2,500 with 30 and 10 values: the sum is 70,000, and there are 40 values. The mean is about **1,750**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the interquartile range of these data?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "Take the third quartile, not the greatest value. There are 11 dots. The first quartile is 46, and the third quartile is 49: 49 − 46 = 3."
+            },
+            {
+              "option": "46",
+              "text": "That is the first quartile. There are 11 dots. The first quartile is 46, and the third quartile is 49: 49 − 46 = 3."
+            },
+            {
+              "option": "5",
+              "text": "That is the range, from the least to the greatest value. There are 11 dots. The first quartile is 46, and the third quartile is 49: 49 − 46 = 3."
+            }
+          ],
+          "right": "3. There are 11 dots. The first quartile is 46, and the third quartile is 49: 49 − 46 = 3.",
+          "pic": {
+            "kind": "dplot",
+            "from": 45,
+            "xs": [
+              1,
+              2,
+              4,
+              1,
+              1,
+              2
+            ],
+            "t": "Age (years)"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "In which bar is the first quartile?",
+          "answer": "20–29",
+          "wrong": [
+            {
+              "option": "50–59",
+              "text": "That group holds the third quartile. Each half has 9 values, so the quartile is value 5 from the left. This is the first bar, and with this bar it is 8."
+            },
+            {
+              "option": "40–49",
+              "text": "Count the values from the end of the histogram, bar by bar. Each half has 9 values, so the quartile is value 5 from the left. This is the first bar, and with this bar it is 8."
+            },
+            {
+              "option": "30–39",
+              "text": "That group holds the median. Each half has 9 values, so the quartile is value 5 from the left. This is the first bar, and with this bar it is 8."
+            }
+          ],
+          "right": "20–29. Each half has 9 values, so the quartile is value 5 from the left. This is the first bar, and with this bar it is 8.",
+          "pic": {
+            "kind": "hist",
+            "from": 20,
+            "w": 10,
+            "vals": [
+              8,
+              3,
+              2,
+              6
+            ],
+            "by": 2,
+            "t": "Commute (minutes)"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The groups 40–49, 50–59, 60–69, and 70–79 hold 9, 8, 9, and 2 values. Which box plot fits?",
+          "answer": "Box plot with 41, 47, 53, 68, and 75",
+          "wrong": [
+            {
+              "option": "Box plot with 43, 52, 56, 65, and 73",
+              "text": "The first quartile must be in the group 40–49, but here it is 52. Count to the middle of the 28 values and of each half: the quartiles are in 40–49 and 60–69, and the median is in 50–59."
+            },
+            {
+              "option": "Box plot with 44, 51, 55, 65, and 76",
+              "text": "The first quartile must be in the group 40–49, but here it is 51. Count to the middle of the 28 values and of each half: the quartiles are in 40–49 and 60–69, and the median is in 50–59."
+            },
+            {
+              "option": "Box plot with 42, 46, 58, 72, and 78",
+              "text": "The third quartile must be in the group 60–69, but here it is 72. Count to the middle of the 28 values and of each half: the quartiles are in 40–49 and 60–69, and the median is in 50–59."
+            }
+          ],
+          "right": "Box plot with 41, 47, 53, 68, and 75. Count to the middle of the 28 values and of each half: the quartiles are in 40–49 and 60–69, and the median is in 50–59.",
+          "optionPics": {
+            "Box plot with 41, 47, 53, 68, and 75": {
+              "kind": "bplot",
+              "from": 40,
+              "st": 2,
+              "boxes": [
+                [
+                  41,
+                  47,
+                  53,
+                  68,
+                  75
+                ]
+              ],
+              "sm": true
+            },
+            "Box plot with 43, 52, 56, 65, and 73": {
+              "kind": "bplot",
+              "from": 40,
+              "st": 2,
+              "boxes": [
+                [
+                  43,
+                  52,
+                  56,
+                  65,
+                  73
+                ]
+              ],
+              "sm": true
+            },
+            "Box plot with 44, 51, 55, 65, and 76": {
+              "kind": "bplot",
+              "from": 40,
+              "st": 2,
+              "boxes": [
+                [
+                  44,
+                  51,
+                  55,
+                  65,
+                  76
+                ]
+              ],
+              "sm": true
+            },
+            "Box plot with 42, 46, 58, 72, and 78": {
+              "kind": "bplot",
+              "from": 40,
+              "st": 2,
+              "boxes": [
+                [
+                  42,
+                  46,
+                  58,
+                  72,
+                  78
+                ]
+              ],
+              "sm": true
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "By how much is the mean less than the median?",
+          "answer": "0.7",
+          "wrong": [
+            {
+              "option": "0.3",
+              "text": "The middle of the number line is not the median. Count the dots. The mean is 383 ÷ 10 = 38.3, and the median is 39. 39 − 38.3 = 0.7."
+            },
+            {
+              "option": "0.6",
+              "text": "That is 0.1 too little. The mean is 383 ÷ 10 = 38.3, and the median is 39. 39 − 38.3 = 0.7."
+            },
+            {
+              "option": "0.5",
+              "text": "That is 0.2 too little. The mean is 383 ÷ 10 = 38.3, and the median is 39. 39 − 38.3 = 0.7."
+            }
+          ],
+          "right": "0.7. The mean is 383 ÷ 10 = 38.3, and the median is 39. 39 − 38.3 = 0.7.",
+          "pic": {
+            "kind": "dplot",
+            "from": 36,
+            "xs": [
+              3,
+              1,
+              0,
+              2,
+              4
+            ],
+            "t": "Calls in a day"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Use the middles 15, 25, 35, and 45. Estimate the mean.",
+          "answer": "23",
+          "wrong": [
+            {
+              "option": "15",
+              "text": "That is only the middle of the highest bar. 6 × 15 + 1 × 25 + 2 × 35 + 1 × 45 = 230, and 230 ÷ 10 = 23."
+            },
+            {
+              "option": "10",
+              "text": "That is the number of values. 6 × 15 + 1 × 25 + 2 × 35 + 1 × 45 = 230, and 230 ÷ 10 = 23."
+            },
+            {
+              "option": "30",
+              "text": "The groups do not hold equally many values. Multiply each middle by its count. 6 × 15 + 1 × 25 + 2 × 35 + 1 × 45 = 230, and 230 ÷ 10 = 23."
+            }
+          ],
+          "right": "23. 6 × 15 + 1 × 25 + 2 × 35 + 1 × 45 = 230, and 230 ÷ 10 = 23.",
+          "pic": {
+            "kind": "hist",
+            "from": 10,
+            "w": 10,
+            "vals": [
+              6,
+              1,
+              2,
+              1
+            ],
+            "by": 1,
+            "t": "Score (points)"
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A: 156 values. B: 72 values. About how many are over 20?",
+          "answer": "153",
+          "wrong": [
+            {
+              "option": "132",
+              "text": "In A, 20 is the first quartile. In B, it is the median. 20 is the first quartile of A and the median of B. That gives 75% of 156 and 50% of 72: 117 + 36 = 153."
+            },
+            {
+              "option": "75",
+              "text": "Those are the values under 20. 20 is the first quartile of A and the median of B. That gives 75% of 156 and 50% of 72: 117 + 36 = 153."
+            },
+            {
+              "option": "163",
+              "text": "That is 10 too much. 20 is the first quartile of A and the median of B. That gives 75% of 156 and 50% of 72: 117 + 36 = 153."
+            }
+          ],
+          "right": "153. 20 is the first quartile of A and the median of B. That gives 75% of 156 and 50% of 72: 117 + 36 = 153.",
+          "pic": {
+            "kind": "bplot",
+            "from": 0,
+            "st": 2,
+            "boxes": [
+              [
+                12,
+                20,
+                24,
+                32,
+                36
+              ],
+              [
+                10,
+                16,
+                20,
+                32,
+                36
+              ]
+            ],
+            "names": [
+              "A",
+              "B"
+            ],
+            "t": "Battery life (hours)"
+          }
+        }
+      ]
+    }
+  ]
+}

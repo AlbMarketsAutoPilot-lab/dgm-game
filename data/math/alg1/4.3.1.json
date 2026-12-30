@@ -1,0 +1,149 @@
+{
+  "id": "alg1-4.3.1",
+  "number": "4.3.1",
+  "name": "Solve a system of equations using elimination",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Make a letter disappear",
+      "text": "First write both equations in the same order: x, y, then the number. If a letter has the same number in front in both, subtract. If the numbers are opposites, add. If they are different, multiply the equations by whole numbers first, so that you reach their least common multiple. Multiply every part, also the right side. Decimals disappear if you multiply by 10 or 100. The answer can be a fraction."
+    },
+    {
+      "heading": "Example",
+      "text": "x + 2y = 900 and x + y = 500: subtract, and y = 400 is left. Then x is **100**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Bring x and y to the left side in A and B, then add. What is left?\nA: 5x = 4y − 19\nB: 4y = −17 − 7x",
+          "answer": "12x = −36",
+          "wrong": [
+            {
+              "option": "−2x = −2",
+              "text": "Add both equations, do not subtract them. A is 5x − 4y = −19, and B is 7x + 4y = −17. When you add them, y disappears."
+            },
+            {
+              "option": "12x = −2",
+              "text": "Add the numbers on the right side, too. A is 5x − 4y = −19, and B is 7x + 4y = −17. When you add them, y disappears."
+            },
+            {
+              "option": "−2x = −36",
+              "text": "In B, 7x comes to the left side with a plus sign. A is 5x − 4y = −19, and B is 7x + 4y = −17. When you add them, y disappears."
+            }
+          ],
+          "right": "12x = −36. A is 5x − 4y = −19, and B is 7x + 4y = −17. When you add them, y disappears."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which smallest whole numbers make y disappear?\nA: 6x + 24y = −6\nB: 2x + 18y = −12",
+          "answer": "A by 3, B by 4",
+          "wrong": [
+            {
+              "option": "A by 18, B by 24",
+              "text": "This works, but the numbers are not the smallest ones. Use the least common multiple of 24 and 18. The least common multiple of 24 and 18 is 72: 24 × 3 = 72, and 18 × 4 = 72."
+            },
+            {
+              "option": "A by 3, B by 1",
+              "text": "This gives 72 and 18 in front of y. They must be equal, apart from the sign. The least common multiple of 24 and 18 is 72: 24 × 3 = 72, and 18 × 4 = 72."
+            },
+            {
+              "option": "A by 1, B by 4",
+              "text": "This gives 24 and 72 in front of y. They must be equal, apart from the sign. The least common multiple of 24 and 18 is 72: 24 × 3 = 72, and 18 × 4 = 72."
+            }
+          ],
+          "right": "A by 3, B by 4. The least common multiple of 24 and 18 is 72: 24 × 3 = 72, and 18 × 4 = 72."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Get rid of the decimals first. Which pair solves the system?\nA: 0.3x + 0.6y = −2.1\nB: 0.6x + 0.2y = 0.8",
+          "answer": "(3, −5)",
+          "wrong": [
+            {
+              "option": "(1, 1)",
+              "text": "It fits B, but not A: 0.3 × 1 + 0.6 × 1 = 0.9, not −2.1. Without decimals: 3x + 6y = −21 and 6x + 2y = 8. This gives x = 3 and y = −5."
+            },
+            {
+              "option": "(5, −6)",
+              "text": "It fits A, but not B: 0.6 × 5 + 0.2 × (−6) = 1.8, not 0.8. Without decimals: 3x + 6y = −21 and 6x + 2y = 8. This gives x = 3 and y = −5."
+            },
+            {
+              "option": "(3, 5)",
+              "text": "It does not even fit A: 0.3 × 3 + 0.6 × 5 = 3.9, not −2.1. Without decimals: 3x + 6y = −21 and 6x + 2y = 8. This gives x = 3 and y = −5."
+            }
+          ],
+          "right": "(3, −5). Without decimals: 3x + 6y = −21 and 6x + 2y = 8. This gives x = 3 and y = −5."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is y in the solution? It is a fraction.\nA: 6x + 7y = 12\nB: 18x − 3y = 3",
+          "answer": "11/8",
+          "wrong": [
+            {
+              "option": "−11/8",
+              "text": "The number is right, but its sign is wrong. 3 times A minus B: 24y = 33, so y = 11/8."
+            },
+            {
+              "option": "8/11",
+              "text": "The fraction is turned over: divide by the number in front of y. 3 times A minus B: 24y = 33, so y = 11/8."
+            },
+            {
+              "option": "3/8",
+              "text": "Multiply the right side of A by 3, too. 3 times A minus B: 24y = 33, so y = 11/8."
+            }
+          ],
+          "right": "11/8. 3 times A minus B: 24y = 33, so y = 11/8."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is x + y + z? Start with the sum of A, B and C.\nA: x + y = 1\nB: y + z = 12\nC: x + z = 3",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "−8",
+              "text": "The number is right, but its sign is wrong. The sum is 2x + 2y + 2z = 16, so x + y + z = 8."
+            },
+            {
+              "option": "−6",
+              "text": "Add all three equations, do not subtract one. The sum is 2x + 2y + 2z = 16, so x + y + z = 8."
+            },
+            {
+              "option": "1",
+              "text": "That is only x + y. The sum is 2x + 2y + 2z = 16, so x + y + z = 8."
+            }
+          ],
+          "right": "8. The sum is 2x + 2y + 2z = 16, so x + y + z = 8."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which line has the first mistake?\nA: 6x − 3y = −36\nB: 24x − 5y = −130\nLine 1: 4A: 24x − 12y = −144\nLine 2: 4A − B: −7y = −14\nLine 3: y = 2\nLine 4: x = −7",
+          "answer": "Line 4",
+          "wrong": [
+            {
+              "option": "Line 2",
+              "text": "Line 2 is line 1 minus B. It follows from line 1. In A, 6x − 3 × 2 = −36 gives x = −5."
+            },
+            {
+              "option": "Line 3",
+              "text": "Line 3 follows from line 2. In A, 6x − 3 × 2 = −36 gives x = −5."
+            },
+            {
+              "option": "Line 1",
+              "text": "Line 1 is 4 times A. It is right. In A, 6x − 3 × 2 = −36 gives x = −5."
+            }
+          ],
+          "right": "Line 4. In A, 6x − 3 × 2 = −36 gives x = −5."
+        }
+      ]
+    }
+  ]
+}

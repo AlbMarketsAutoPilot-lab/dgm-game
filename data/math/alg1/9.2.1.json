@@ -1,0 +1,149 @@
+{
+  "id": "alg1-9.2.1",
+  "number": "9.2.1",
+  "name": "Solve a quadratic equation by factoring",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Zero on one side, factors on the other",
+      "text": "Bring all terms to one side, so that the other side is 0. Factor the expression: take out common factors first, then look for two numbers with the right product and sum. A product is 0 only if one of its factors is 0, so set each factor equal to 0. This works only with 0 on the other side. Never divide by x: x = 0 can be a solution, and you would lose it. At the end, put your solutions into the first equation."
+    },
+    {
+      "heading": "Example",
+      "text": "x² = 100x: x² − 100x = 0, so x(x − 100) = 0. The solutions are **0 and 100**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What are the solutions of x² − 2x − 24 = 0?",
+          "answer": "−4 and 6",
+          "wrong": [
+            {
+              "option": "−6 and 4",
+              "text": "The factors are (x + 4)(x − 6). Each factor is 0 at the opposite number. (x + 4)(x − 6) = 0, so one of the factors must be 0."
+            },
+            {
+              "option": "4 and 6",
+              "text": "The sign of 4 is wrong. (x + 4)(x − 6) = 0, so one of the factors must be 0."
+            },
+            {
+              "option": "−24 and 1",
+              "text": "These two numbers have the product −24, but not the sum 2. (x + 4)(x − 6) = 0, so one of the factors must be 0."
+            }
+          ],
+          "right": "−4 and 6. (x + 4)(x − 6) = 0, so one of the factors must be 0."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What are the solutions of 2x² + 22x = 0?",
+          "answer": "−11 and 0",
+          "wrong": [
+            {
+              "option": "Only −11",
+              "text": "Here x = 0 is a solution, too. Do not divide by x. 2x(x + 11) = 0, so x = 0 or x = −11."
+            },
+            {
+              "option": "Only 0",
+              "text": "Here x can be another number than 0, too. 2x(x + 11) = 0, so x = 0 or x = −11."
+            },
+            {
+              "option": "−11 and 2",
+              "text": "The factor 2 is never 0. 2x(x + 11) = 0, so x = 0 or x = −11."
+            }
+          ],
+          "right": "−11 and 0. 2x(x + 11) = 0, so x = 0 or x = −11."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which numbers solve 3x² + 2x − 33 = 0?",
+          "answer": "−11/3 and 3",
+          "wrong": [
+            {
+              "option": "−3/11 and 3",
+              "text": "3x + 11 = 0 gives x = −11/3, not the other way around. (3x + 11)(x − 3) = 0, so one of the factors must be 0."
+            },
+            {
+              "option": "−11 and 3",
+              "text": "3x + 11 is 0 at x = −11/3. Divide by 3, too. (3x + 11)(x − 3) = 0, so one of the factors must be 0."
+            },
+            {
+              "option": "−3 and 11/3",
+              "text": "The signs are switched. Set each factor equal to 0. (3x + 11)(x − 3) = 0, so one of the factors must be 0."
+            }
+          ],
+          "right": "−11/3 and 3. (3x + 11)(x − 3) = 0, so one of the factors must be 0."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What are the solutions of x(x + 4) = 45?",
+          "answer": "−9 and 5",
+          "wrong": [
+            {
+              "option": "−5 and 9",
+              "text": "Both signs are switched. Bring everything to one side: x² + 4x − 45 = 0, so (x − 5)(x + 9) = 0."
+            },
+            {
+              "option": "5 and 9",
+              "text": "The sign of 9 is wrong. Bring everything to one side: x² + 4x − 45 = 0, so (x − 5)(x + 9) = 0."
+            },
+            {
+              "option": "−9 and −5",
+              "text": "The sign of 5 is wrong. Bring everything to one side: x² + 4x − 45 = 0, so (x − 5)(x + 9) = 0."
+            }
+          ],
+          "right": "−9 and 5. Bring everything to one side: x² + 4x − 45 = 0, so (x − 5)(x + 9) = 0."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which numbers solve (x + 2)(x − 1) = 108?",
+          "answer": "−11 and 10",
+          "wrong": [
+            {
+              "option": "−2 and 1",
+              "text": "There the product is 0, not 108. Multiply out and subtract 108: x² + x − 110 = 0. That is (x + 11)(x − 10) = 0."
+            },
+            {
+              "option": "106 and 109",
+              "text": "One factor can be 108 only if the other one is 1. Multiply out and subtract 108: x² + x − 110 = 0. That is (x + 11)(x − 10) = 0."
+            },
+            {
+              "option": "−11 and −10",
+              "text": "The sign of 10 is wrong. Multiply out and subtract 108: x² + x − 110 = 0. That is (x + 11)(x − 10) = 0."
+            }
+          ],
+          "right": "−11 and 10. Multiply out and subtract 108: x² + x − 110 = 0. That is (x + 11)(x − 10) = 0."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What are the solutions of 3x² + 7x − 22 = x² − 5x + 10?",
+          "answer": "−8 and 2",
+          "wrong": [
+            {
+              "option": "−8 and −2",
+              "text": "The sign of 2 is wrong. Bring everything to one side: 2x² + 12x − 32 = 0. Divide by 2, and factor: (x + 8)(x − 2) = 0."
+            },
+            {
+              "option": "−6 and 0",
+              "text": "The numbers without x are missing: −22 and 10. Bring everything to one side: 2x² + 12x − 32 = 0. Divide by 2, and factor: (x + 8)(x − 2) = 0."
+            },
+            {
+              "option": "2 and 8",
+              "text": "The sign of 8 is wrong. Bring everything to one side: 2x² + 12x − 32 = 0. Divide by 2, and factor: (x + 8)(x − 2) = 0."
+            }
+          ],
+          "right": "−8 and 2. Bring everything to one side: 2x² + 12x − 32 = 0. Divide by 2, and factor: (x + 8)(x − 2) = 0."
+        }
+      ]
+    }
+  ]
+}

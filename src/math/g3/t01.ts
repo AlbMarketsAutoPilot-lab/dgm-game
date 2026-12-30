@@ -72,7 +72,7 @@ function mulOfAdd(rnd: Rnd, level: Level): Question {
 }
 /** "Which addition has the same total as 4 × 9?" */
 function addOfMul(rnd: Rnd, level: Level): Question {
-  const [k, n] = kn(rnd, [3, 4], [8, 10]), why = `${k} ${X} ${n} is ${k} groups of ${n}: add ${n} ${k} times, ${rep(n, k)} = ${k * n}.`;
+  const [k, n] = kn(rnd, [3, 4], [8, 10]), why = `${k} ${X} ${n} is ${k} groups of ${n}: write ${n} as an addend ${k} times, ${rep(n, k)} = ${k * n}.`;
   return textQ(level, `Which addition has the same total as ${k} ${X} ${n}?`, rep(n, k), [[`${k} + ${n}`, `That is ${k + n}, not ${k} groups of ${n}. ${why}`], [rep(n, k - 1), `That is ${k - 1} groups, one too few. ${why}`], [rep(n, k + 1), `That is ${k + 1} groups, one too many. ${why}`]], `${rep(n, k)}. ${why}`);
 }
 /** "7 + 7 + 7 + 7 + 7 = 35. Use it to find 6 × 7." (one group more or less) */

@@ -1,0 +1,149 @@
+{
+  "id": "alg1-3.4.3",
+  "number": "3.4.3",
+  "name": "Convert between explicit and recursive formulas: arithmetic sequences",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Two formulas, one sequence",
+      "text": "An explicit formula gives aₙ directly from n. A recursive formula gives a₁ and the step to the next term. Both contain the difference d: in front of n in the explicit formula, and as the number that is added in the recursive one. To get a₁ from an explicit formula, put in 1 for n. To get the explicit formula, subtract d from a₁: this is the number without n. The explicit formula is faster for terms far away."
+    },
+    {
+      "heading": "Example",
+      "text": "aₙ = 300n + 50 has a₁ = 350 and d = 300. The recursive formula is **a₁ = 350, aₙ = aₙ₋₁ + 300**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Write aₙ = −5n + 95 as a recursive formula. Which one is right?",
+          "answer": "a₁ = 90, aₙ = aₙ₋₁ − 5",
+          "wrong": [
+            {
+              "option": "a₁ = 95, aₙ = aₙ₋₁ − 5",
+              "text": "Put in n = 1 for the first term: −5 + 95 = 90. The number in front of n is the difference, −5. For n = 1, the term is 90."
+            },
+            {
+              "option": "a₁ = 90, aₙ = aₙ₋₁ + 5",
+              "text": "The difference has the wrong sign. The number in front of n is the difference, −5. For n = 1, the term is 90."
+            },
+            {
+              "option": "a₁ = −5, aₙ = aₙ₋₁ + 95",
+              "text": "−5 is the difference, not the first term. The number in front of n is the difference, −5. For n = 1, the term is 90."
+            }
+          ],
+          "right": "a₁ = 90, aₙ = aₙ₋₁ − 5. The number in front of n is the difference, −5. For n = 1, the term is 90."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "a₁ = 11, aₙ = aₙ₋₁ + 14. Which explicit formula gives the same sequence?",
+          "answer": "aₙ = 14n − 3",
+          "wrong": [
+            {
+              "option": "aₙ = 14n + 11",
+              "text": "For n = 1, this gives 25, not 11. Subtract one difference first. The difference is 14. One step before the first term is 11 − 14 = −3."
+            },
+            {
+              "option": "aₙ = 14n + 25",
+              "text": "Go back one step from the first term: 11 − 14. The difference is 14. One step before the first term is 11 − 14 = −3."
+            },
+            {
+              "option": "aₙ = −3n + 14",
+              "text": "The difference belongs in front of n. The difference is 14. One step before the first term is 11 − 14 = −3."
+            }
+          ],
+          "right": "aₙ = 14n − 3. The difference is 14. One step before the first term is 11 − 14 = −3."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Write a₁ = 2, aₙ = aₙ₋₁ − 7/3 as an explicit formula. Which one is right?",
+          "answer": "aₙ = −7/3 n + 13/3",
+          "wrong": [
+            {
+              "option": "aₙ = 2n − 7/3",
+              "text": "The difference stands in front of n, not the first term. The difference is −7/3. One step before the first term is 2 − (−7/3) = 13/3."
+            },
+            {
+              "option": "aₙ = 13/3 n − 7/3",
+              "text": "The difference belongs in front of n. The difference is −7/3. One step before the first term is 2 − (−7/3) = 13/3."
+            },
+            {
+              "option": "aₙ = −7/3 n + 2",
+              "text": "For n = 1, this gives −1/3, not 2. Subtract one difference first. The difference is −7/3. One step before the first term is 2 − (−7/3) = 13/3."
+            }
+          ],
+          "right": "aₙ = −7/3 n + 13/3. The difference is −7/3. One step before the first term is 2 − (−7/3) = 13/3."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The formula aₙ = 18 − 3(n − 1) shows the first term and the difference. What is the recursive formula?",
+          "answer": "a₁ = 18, aₙ = aₙ₋₁ − 3",
+          "wrong": [
+            {
+              "option": "a₁ = 15, aₙ = aₙ₋₁ − 3",
+              "text": "15 is the second term, not the first. For n = 1, the parentheses are 0, so a₁ = 18. Each step changes the term by −3."
+            },
+            {
+              "option": "a₁ = 21, aₙ = aₙ₋₁ − 3",
+              "text": "Here a₁ is the first term itself, 18. For n = 1, the parentheses are 0, so a₁ = 18. Each step changes the term by −3."
+            },
+            {
+              "option": "a₁ = −3, aₙ = aₙ₋₁ + 18",
+              "text": "The first term and the difference are switched. For n = 1, the parentheses are 0, so a₁ = 18. Each step changes the term by −3."
+            }
+          ],
+          "right": "a₁ = 18, aₙ = aₙ₋₁ − 3. For n = 1, the parentheses are 0, so a₁ = 18. Each step changes the term by −3."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "f(1) = 5 and f(n) = f(n − 1) + 2/3 for the whole numbers from 2 on. What is f(n) without f(n − 1)?",
+          "answer": "f(n) = 2/3 n + 13/3",
+          "wrong": [
+            {
+              "option": "f(n) = −2/3 n + 17/3",
+              "text": "The values get greater, so the difference is positive. The slope is the difference 2/3, and f(0) would be 5 − 2/3 = 13/3."
+            },
+            {
+              "option": "f(n) = 2/3 n + 17/3",
+              "text": "Go back one step from the first value: 5 − 2/3. The slope is the difference 2/3, and f(0) would be 5 − 2/3 = 13/3."
+            },
+            {
+              "option": "f(n) = 2/3 n + 5",
+              "text": "For n = 1, this gives 17/3, not 5. Subtract one difference first. The slope is the difference 2/3, and f(0) would be 5 − 2/3 = 13/3."
+            }
+          ],
+          "right": "f(n) = 2/3 n + 13/3. The slope is the difference 2/3, and f(0) would be 5 − 2/3 = 13/3."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "a₁ = 9, aₙ = aₙ₋₁ + 9. Find the explicit formula. What is the 70th term?",
+          "answer": "630",
+          "wrong": [
+            {
+              "option": "−630",
+              "text": "The number is right, but its sign is wrong. aₙ = 9n, and for n = 70: 9 × 70 = 630."
+            },
+            {
+              "option": "−612",
+              "text": "Each step is 9. Watch the sign. aₙ = 9n, and for n = 70: 9 × 70 = 630."
+            },
+            {
+              "option": "629",
+              "text": "That is 1 too little. aₙ = 9n, and for n = 70: 9 × 70 = 630."
+            }
+          ],
+          "right": "630. aₙ = 9n, and for n = 70: 9 × 70 = 630."
+        }
+      ]
+    }
+  ]
+}

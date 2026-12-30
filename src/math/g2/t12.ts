@@ -7,65 +7,15 @@
 // best tool (ruler, yardstick or meter stick, measuring tape), comparing lengths by measuring and in stories (how much
 // longer, the shorter length, two steps, mixed units, a number line) and measuring precisely ====
 import { cap, ex, type GkChapter, int, NAMES, pick, type Rnd, shuffled, six } from "../gk";
-import type { CountPic, LenThing } from "../../render/art-count";
+import type { LenThing } from "../../render/art-count";
 import type { IntroPart, Level, Question } from "../course";
 import { textQ } from "../g1";
 import { C, nq9, re9 } from "./shared";
 import { both, isUS } from "../both";
 import { absDig10 } from "./t10";
+import { type U12, type Sys12, UW12, F12, L12, pl12, a12, A12, type Ob12, OB12, unit12, vals12, obs12, UNITS12, how12, size12, fit12, some12, LT12, STUFF12, stuff12, COL12, rep12, TO12, type RU12, rPic12, rWhy12 } from "./length12";
+import { second } from "./twin";
 
-type U12 = "in" | "ft" | "yd" | "mi" | "cm" | "m";
-type Sys12 = "c" | "m";
-export const UW12: Record<U12, [string, string]> = { in: ["inch", "inches"], ft: ["foot", "feet"], yd: ["yard", "yards"], mi: ["mile", "miles"], cm: ["centimeter", "centimeters"], m: ["meter", "meters"] };
-/** How many inches (customary) or centimeters (metric) one unit is. */
-const F12: Record<U12, number> = { in: 1, ft: 12, yd: 36, mi: 63360, cm: 1, m: 100 };
-/** "7 inches", "1 foot". */
-export const L12 = (v: number, u: U12) => `${v} ${UW12[u][v === 1 ? 0 : 1]}`;
-export const pl12 = (u: U12) => UW12[u][1];
-const a12 = (n: string) => `${/^[aeiou]/.test(n) ? "an" : "a"} ${n}`;
-const A12 = (n: string) => cap(a12(n));
-/** A thing to measure: long or tall, the customary unit that fits it and its usual lengths, the metric one and its lengths
- *  (none: the thing is not asked in that system). */
-interface Ob12 { n: string; d: "long" | "tall"; c?: U12; cv?: number[]; m?: U12; mv?: number[] }
-const OB12: Ob12[] = [
-  { n: "paper clip", d: "long", c: "in", cv: [1, 2], m: "cm", mv: [3, 4] },
-  { n: "eraser", d: "long", c: "in", cv: [2], m: "cm", mv: [5, 6] },
-  { n: "key", d: "long", c: "in", cv: [2, 3], m: "cm", mv: [5, 6, 7] },
-  { n: "crayon", d: "long", c: "in", cv: [3, 4], m: "cm", mv: [8, 9, 10] },
-  { n: "marker", d: "long", c: "in", cv: [5], m: "cm", mv: [13, 14] },
-  { n: "spoon", d: "long", c: "in", cv: [6], m: "cm", mv: [15, 16] },
-  { n: "pencil", d: "long", c: "in", cv: [6, 7], m: "cm", mv: [16, 17, 18] },
-  { n: "toothbrush", d: "long", c: "in", cv: [7], m: "cm", mv: [18, 19] },
-  { n: "shoe", d: "long", c: "in", cv: [8, 9], m: "cm", mv: [20, 22, 24] },
-  { n: "book", d: "long", c: "in", cv: [9, 10, 11], m: "cm", mv: [24, 26, 28] },
-  { n: "bed", d: "long", c: "ft", cv: [6, 7], m: "m", mv: [2] },
-  { n: "door", d: "tall", c: "ft", cv: [7], m: "m", mv: [2] },
-  { n: "sofa", d: "long", c: "ft", cv: [6, 7], m: "m", mv: [2] },
-  { n: "bike", d: "long", c: "ft", cv: [5, 6] },
-  { n: "car", d: "long", c: "ft", cv: [13, 14, 15], m: "m", mv: [4, 5] },
-  { n: "giraffe", d: "tall", c: "ft", cv: [15, 16, 17], m: "m", mv: [5] },
-  { n: "school bus", d: "long", c: "ft", cv: [35, 40], m: "m", mv: [11, 12] },
-  { n: "football field", d: "long", c: "yd", cv: [100] },
-  { n: "soccer field", d: "long", c: "yd", cv: [100], m: "m", mv: [100] },
-  { n: "classroom", d: "long", m: "m", mv: [9, 10] },
-  { n: "swimming pool", d: "long", m: "m", mv: [25, 50] },
-];
-const unit12 = (o: Ob12, s: Sys12) => (s === "c" ? o.c : o.m);
-const vals12 = (o: Ob12, s: Sys12) => (s === "c" ? o.cv : o.mv) ?? [];
-const obs12 = (s: Sys12, us: U12[]) => OB12.filter((o) => us.includes(unit12(o, s) as U12));
-const UNITS12: Record<Sys12, U12[]> = { c: ["in", "ft", "yd"], m: ["cm", "m"] };
-const how12 = (o: Ob12) => `how ${o.d} ${a12(o.n)} is`;
-/** "it is short", "it is long", "it is very long" (tall things: tall). */
-const size12 = (o: Ob12, u: U12) => (u === "in" || u === "cm" ? "short" : u === "yd" ? `very ${o.d}` : o.d);
-/** "A bed is long: measure it in feet." */
-const fit12 = (o: Ob12, s: Sys12) => { const u = unit12(o, s)!; return `${A12(o.n)} is ${size12(o, u)}: measure it in ${pl12(u)}.`; };
-/** Several different things from a list. */
-export const some12 = <T,>(rnd: Rnd, l: T[], k: number) => shuffled(rnd, l).slice(0, k);
-const LT12: LenThing[] = ["pencil", "crayon", "ribbon", "chopstick", "paintbrush"];
-const STUFF12 = ["ribbon", "rope", "string", "board"];
-/** Things measured in a unit: short ones in inches or centimeters, long ones in feet, yards or meters. */
-const stuff12 = (u: U12) => (u === "in" || u === "cm" ? ["ribbon", "string", "rope"] : ["rope", "hose"]);
-export const COL12 = ["red", "blue", "green", "yellow"];
 
 // ---- 12-1: measuring with objects ----
 /** "Each cube is 1 inch long. How long is the pencil?" (cubes under it). */
@@ -178,7 +128,7 @@ function nearOne12(rnd: Rnd, level: Level, s: Sys12): Question {
 }
 
 // ---- 12-1, 12-7: different units ----
-const rep12 = (k: number, f: number) => Array.from({ length: k }, () => f).join(" + ");
+
 /** "A board is 2 feet long. How many inches long is it?" (and yards to feet, meters to centimeters, centimeters to meters). */
 function conv12(rnd: Rnd, level: Level, from: U12, to: U12, ks: [number, number]): Question {
   const x = pick(rnd, STUFF12), k = int(rnd, ...ks);
@@ -236,8 +186,8 @@ function cmpU12(rnd: Rnd, level: Level, s: Sys12): Question {
 }
 
 // ---- 12-2, 12-5, 12-9: rulers ----
-const TO12 = { in: 10, cm: 12 } as const;
-type RU12 = "in" | "cm";
+
+
 // Metric and US (owner, 11 Dec 2026): never both systems in one question, so the wrong unit is the bigger one of the same system.
 const otherU12 = (u: RU12): U12 => (u === "in" ? "ft" : "m");
 /** A thing on a ruler: its length (whole units, or not with `near`) and its start. */
@@ -247,10 +197,6 @@ function onRuler12(rnd: Rnd, u: RU12, lens: [number, number], froms: [number, nu
     return L >= 2 && f + len <= TO12[u] - 0.3 ? { t, L, f, len, e: f + L } : undefined;
   });
 }
-/** The ruler drawn only as long as the question needs (1 to 3 units past the last end; at least 6 inches or 8
- *  centimeters), so the picture stays big on a phone. */
-const rPic12 = (rnd: Rnd, u: RU12, items: { t: LenThing; from: number; len: number }[]): CountPic => ({ kind: "ruler", unit: u, to: Math.min(TO12[u], Math.max(u === "in" ? 6 : 8, Math.ceil(Math.max(...items.map((x) => x.from + x.len)) + int(rnd, 1, 3)))), items });
-const rWhy12 = (L: number, f: number, u: RU12, near = false) => (f === 0 ? `It starts at 0 and ends ${near ? "nearest to" : "at"} ${L}: ${L12(L, u)}.` : `It starts at ${f} and ends ${near ? "nearest to" : "at"} ${f + L}: count the spaces from ${f} to ${f + L}, ${L12(L, u)}.`);
 /** "How long is the pencil?" (`near`: "About how long ..., to the nearest inch?"). */
 function readR12(rnd: Rnd, level: Level, u: RU12, lens: [number, number], froms: [number, number], near = false): Question {
   const { t, L, f, len, e } = onRuler12(rnd, u, lens, froms, near), why = rWhy12(L, f, u, near), c: [string, string][] = [];
@@ -452,10 +398,10 @@ const OBJ12M: IntroPart = { heading: "Measuring with objects", text: "Lay object
 const PREC12M: IntroPart = { heading: "Measuring precisely", text: "Line up one end with 0, or count the spaces from where it starts. When the end is between two marks, the length is the nearer mark. Always write the unit: 9 alone does not say centimeters or meters. A smaller unit tells a length more exactly: 125 centimeters tells more than about 1 meter. Mistakes to avoid: reading only the end when it does not start at 0, or counting the marks instead of the spaces." };
 const PREC12I: IntroPart = { heading: "Measuring precisely", text: "Line up one end with 0, or count the spaces from where it starts. When the end is between two marks, the length is the nearer mark. Always write the unit: 9 alone does not say inches or feet. A smaller unit tells a length more exactly: 25 inches tells more than about 2 feet. Mistakes to avoid: reading only the end when it does not start at 0, or counting the marks instead of the spaces." };
 
-// Metric and US (owner, 11 Dec 2026): 12.1.1 and 12.9.1 follow the chosen system; every other chapter is one system,
-// and its other version is its twin chapter of the other system (inches or feet and centimeters or meters teach the
-// same skill): 12.1.2 and 12.3.1 with 12.6.1, 12.1.3 with 12.6.2, 12.1.4 with 12.7.2, 12.2.1 with 12.5.1, 12.4.1 with
-// 12.7.1, 12.8.1 with 12.8.3, 12.8.2 with 12.8.4. Each chapter keeps its title.
+// Metric and US (owner, 11 Dec 2026): 12.1.1 and 12.9.1 follow the chosen system. The course has a chapter in inches and
+// one in centimeters for each skill; the first of each pair is in the player's system (12.1.2, 12.1.3, 12.1.4, 12.2.1,
+// 12.4.1, 12.8.1, 12.8.2). The second one goes on with its own questions, never the first ones again (`second` in
+// twin.ts): 12.3.1 (Metric), 12.5.1, 12.6.1, 12.6.2, 12.7.1, 12.7.2, 12.8.3, 12.8.4.
 const T12M = {
   objects: [OBJ12M, ex("A bench is 4 cardboard tubes long, and each tube is 20 centimeters: count 20, 40, 60, 80, so **the bench is 80 centimeters long**.")],
   precise: [PREC12M, ex("A twig starts at 0 and ends between the 8 and 9 marks, nearer to 9: **it is about 9 centimeters long**.")],
@@ -493,16 +439,16 @@ export const CHAPTERS: GkChapter[] = [
   twin("12.1.3", "estC", "estM"),
   twin("12.1.4", "diffC", "diffM"),
   twin("12.2.1", "inRuler", "cmRuler"),
-  twin("12.3.1", "inFtYd", "cmM"),
+  second("12.3.1", { intro: T12I.inFtYd, quiz: C("12.3.1", T12I.inFtYd, T12.inFtYd).quiz }),
   twin("12.4.1", "toolsC", "toolsM"),
-  twin("12.5.1", "cmRuler", "inRuler", true),
-  twin("12.6.1", "cmM", "inFt", true),
-  twin("12.6.2", "estM", "estC", true),
-  twin("12.7.1", "toolsM", "toolsC", true),
-  twin("12.7.2", "diffM", "diffC", true),
+  second("12.5.1"),
+  second("12.6.1"),
+  second("12.6.2"),
+  second("12.7.1"),
+  second("12.7.2"),
   twin("12.8.1", "cmpM", "cmpC", true),
   twin("12.8.2", "rulerCm", "rulerIn", true),
-  twin("12.8.3", "cmpC", "cmpM"),
-  twin("12.8.4", "rulerIn", "rulerCm"),
+  second("12.8.3"),
+  second("12.8.4"),
   both(C("12.9.1", T12I.precise, T12.precise), "us", T12M.precise),
 ];

@@ -1,0 +1,207 @@
+{
+  "id": "alg1-3.6.3",
+  "number": "3.6.3",
+  "name": "Calculate correlation coefficients",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "A number for the correlation",
+      "text": "The correlation coefficient r is between −1 and 1. Its sign shows the direction, and its distance from 0 shows how close the dots are to one line. For r, take each x minus the mean of x, and each y minus the mean of y. Multiply these two for each point, and add the products. Then divide by √(A × B), where A and B are the sums of the squares for x and for y. Other units do not change r."
+    },
+    {
+      "heading": "Example",
+      "text": "The products add up to 600, and the squares to 400 and 2,500. √(400 × 2,500) is 1,000, so r is **600/1,000**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which value of r shows the strongest linear correlation?",
+          "answer": "r = 0.93",
+          "wrong": [
+            {
+              "option": "r = 0.62",
+              "text": "Look at the distance from 0: 0.62 is less than 0.93. The sign gives only the direction. 0.93 is the greatest distance from 0."
+            },
+            {
+              "option": "r = −0.51",
+              "text": "Look at the distance from 0: 0.51 is less than 0.93. The sign gives only the direction. 0.93 is the greatest distance from 0."
+            },
+            {
+              "option": "r = −0.73",
+              "text": "Look at the distance from 0: 0.73 is less than 0.93. The sign gives only the direction. 0.93 is the greatest distance from 0."
+            }
+          ],
+          "right": "r = 0.93. The sign gives only the direction. 0.93 is the greatest distance from 0."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The data (1, 23), (5, 51), (11, 93), (12, 100) lie exactly on one line. What is r?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "−1",
+              "text": "Here y grows when x grows, so r is positive. All points lie on the line y = 7x + 16, which rises."
+            },
+            {
+              "option": "7",
+              "text": "That is the slope of the line. r is always between −1 and 1. All points lie on the line y = 7x + 16, which rises."
+            },
+            {
+              "option": "0",
+              "text": "The value 0 means no linear correlation, but here the fit is perfect. All points lie on the line y = 7x + 16, which rises."
+            }
+          ],
+          "right": "1. All points lie on the line y = 7x + 16, which rises."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Estimate r for these dots. Which value fits?",
+          "answer": "r = 0.00",
+          "wrong": [
+            {
+              "option": "r = 0.97",
+              "text": "Then the dots would lie close to a rising line. The dots neither rise nor fall."
+            },
+            {
+              "option": "r = 0.62",
+              "text": "Then the dots would rise, but spread widely. The dots neither rise nor fall."
+            },
+            {
+              "option": "r = −0.62",
+              "text": "Then the dots would fall, but spread widely. The dots neither rise nor fall."
+            }
+          ],
+          "right": "r = 0.00. The dots neither rise nor fall.",
+          "pic": {
+            "kind": "scat",
+            "nx": 10,
+            "ny": 6,
+            "sx": 1,
+            "sy": 10,
+            "pts": [
+              [
+                1,
+                46
+              ],
+              [
+                2,
+                8
+              ],
+              [
+                2.5,
+                35
+              ],
+              [
+                3.5,
+                44
+              ],
+              [
+                4,
+                17
+              ],
+              [
+                4.5,
+                8
+              ],
+              [
+                5,
+                42
+              ],
+              [
+                6.5,
+                22
+              ],
+              [
+                7,
+                54
+              ],
+              [
+                7.5,
+                37
+              ],
+              [
+                8.5,
+                20
+              ],
+              [
+                9,
+                27
+              ]
+            ],
+            "bare": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The squared deviations from the mean have the sums 405 for x and 245 for y. The products of the deviations add up to 63. What is r?",
+          "answer": "0.2",
+          "wrong": [
+            {
+              "option": "−0.2",
+              "text": "The number is right, but its sign is wrong. √(405 × 245) = 315, and 63 ÷ 315 = 0.2."
+            },
+            {
+              "option": "0.8",
+              "text": "Divide 63 by 315. √(405 × 245) = 315, and 63 ÷ 315 = 0.2."
+            },
+            {
+              "option": "0.3",
+              "text": "That is 0.1 too much. √(405 × 245) = 315, and 63 ÷ 315 = 0.2."
+            }
+          ],
+          "right": "0.2. √(405 × 245) = 315, and 63 ÷ 315 = 0.2."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The correlation coefficient of a data set is −0.88. The hours x are written in minutes. Which r do the new data have?",
+          "answer": "r = −0.88",
+          "wrong": [
+            {
+              "option": "r = −0.12",
+              "text": "The dots are as close to a line as before. r depends only on how close the dots are to a line, not on the units or the place."
+            },
+            {
+              "option": "r = 0.88",
+              "text": "The direction of the dots stays the same, so the sign of r stays. r depends only on how close the dots are to a line, not on the units or the place."
+            },
+            {
+              "option": "r = −0.44",
+              "text": "The dots are as close to a line as before. r depends only on how close the dots are to a line, not on the units or the place."
+            }
+          ],
+          "right": "r = −0.88. r depends only on how close the dots are to a line, not on the units or the place."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is the correlation coefficient of (8, 58), (10, 68), (12, 48), (14, 38), (16, 78)?",
+          "answer": "0.1",
+          "wrong": [
+            {
+              "option": "−0.1",
+              "text": "The number is right, but its sign is wrong. The products of the deviations add up to 20, and the squares to 40 and 1,000: 20 ÷ √(40 × 1,000) = 0.1."
+            },
+            {
+              "option": "0.05",
+              "text": "Multiply the two sums of squares, do not add them. The products of the deviations add up to 20, and the squares to 40 and 1,000: 20 ÷ √(40 × 1,000) = 0.1."
+            },
+            {
+              "option": "0",
+              "text": "That is 0.1 too little. The products of the deviations add up to 20, and the squares to 40 and 1,000: 20 ÷ √(40 × 1,000) = 0.1."
+            }
+          ],
+          "right": "0.1. The products of the deviations add up to 20, and the squares to 40 and 1,000: 20 ÷ √(40 × 1,000) = 0.1."
+        }
+      ]
+    }
+  ]
+}

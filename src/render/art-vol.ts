@@ -4,6 +4,8 @@
 // middle one, inside it); `parts` draws dashed cuts and labels each part's length, without it the whole length stands
 // below and the length of the taller part above it. `ask`: that label is a red question mark ("l", "w", "h", or "hr", the
 // height of the last part). `t` (Grade 6): the numbers of length, width and height as texts, for fractions. Edges keep their order of size, not their exact scale, so that labels always have room.
+import { around, type Box, boxAt, fit } from "./art-fit";
+import { NAMED } from "./art-hues";
 import { C, INK, S, S2 } from "./art-kit";
 
 export type Prism = { kind: "prism"; cols: [number, number][]; w: number; u: string; parts?: true; ask?: "l" | "w" | "h" | "hr"; t?: [string, string, string] };
@@ -102,7 +104,7 @@ export function plane(p: Plane): string {
     let lab = "";
     for (const [x, y, t] of p.pts ?? []) {
       s += dot(x, y, C.deep);
-      if (t) lab += t.length > 1 ? (X(x) + 9 + wide(t) > ax + 4 ? txt(X(x) - 9, Y(y) + 6, t, "end") : txt(X(x) + 9, Y(y) + 6, t, "start")) : y === p.y * sy ? txt(X(x) + 9, Y(y) + 3, t, "start", 20) : txt(X(x) + 5, Y(y) - 7, t, "start", 20); // the top row: beside the point, not on the axis name
+      if (t) lab += t.length > 1 ? (X(x) + 9 + wide(t) > ax + 4 ? txt(X(x) - 9, Y(y) + 6, t, "end") : txt(X(x) + 9, Y(y) + 6, t, "start")) : y === p.y * sy && p.yl && X(x) < ox + 8 + wide(p.yl) ? txt(X(x) + 7, Y(y) + 18, t, "start", 20) : y === p.y * sy ? txt(X(x) + 9, Y(y) + 3, t, "start", 20) : txt(X(x) + 5, Y(y) - 7, t, "start", 20); // the top row: beside the point, not on the axis name
     }
     s += lab;
   }
@@ -167,8 +169,12 @@ export function iline(p: ILine): string {
 // figure; `note`, a line below the plane (the scale of a map). Grade 8 Topic 2: `lns`, straight lines through the dots `p`, drawn
 // to the edges of the plane, with a name at one end; the second line is red and dashed. Topic 3: `crv`, curves as
 // points close together, drawn as they are. Topic 6: `figs`, a figure (blue) and its image (orange, dashed) with letters at the
-// corners ("" for none; an image has A′); `mir`, a dashed red line through two points (a mirror line).
-export type Quad4 = { kind: "quad4"; x: number; y: number; pts: [number, number, string][]; sc?: number; loop?: XY[]; note?: string; lns?: { p: XY[]; n?: string }[]; crv?: XY[][]; figs?: { p: XY[]; n?: string[]; c?: 1 }[]; mir?: [XY, XY] };
+// corners ("" for none; an image has A′); `mir`, a dashed red line through two points (a mirror line). Algebra 1 Topic 3: `opn`,
+// open circles (the point does not belong to the graph); a closed end of a piece of a graph is a point with the letter "".
+// Topic 4: `hp`, half planes (inequalities): the boundary line through `p`, dashed with `d`, shaded above (`s` 1; of a vertical
+// line: on its right) or below; the second one is yellow with a red line, and what both have in common is green.
+// Topic 5: `sm`, a picture that is an answer: thicker curves and larger dots and open circles, so that both kinds of ends can be told apart.
+export type Quad4 = { kind: "quad4"; x: number; y: number; pts: [number, number, string][]; sc?: number; loop?: XY[]; note?: string; lns?: { p: XY[]; n?: string }[]; crv?: XY[][]; figs?: { p: XY[]; n?: string[]; c?: 1 }[]; mir?: [XY, XY]; opn?: XY[]; hp?: { p: [XY, XY]; s: 1 | -1; d?: 1 }[]; sm?: true };
 export function quad4(p: Quad4): string {
   const cw = 29, ch = 25, W = p.x * 2 * cw + 44, H = p.y * 2 * ch + 40, ox = W / 2, oy = H / 2, X = (v: number) => ox + v * cw, Y = (v: number) => oy - v * ch, sc = p.sc ?? 1;
   let g = "", s = "";
@@ -177,11 +183,26 @@ export function quad4(p: Quad4): string {
   s += `<rect x="${X(-p.x)}" y="${Y(p.y)}" width="${2 * p.x * cw}" height="${2 * p.y * ch}" fill="#ffffff"/><path d="${g}" stroke="#b7c6dc" stroke-width="1.3" fill="none"/>`;
   s += `<path d="M${X(-p.x) - 10} ${oy}H${X(p.x) + 10}m-6 -5l6 5l-6 5M${X(-p.x) - 4} ${oy - 5}l-6 5l6 5M${ox} ${Y(-p.y) + 10}V${Y(p.y) - 10}m-5 6l5 -6l5 6M${ox - 5} ${Y(-p.y) + 4}l5 6l5 -6" fill="none" ${S2}/>`;
   if (p.loop) s += `<path d="M${p.loop.map(([x, y]) => `${f1(X(x))} ${f1(Y(y))}`).join("L")}z" fill="#a4cbec66" stroke="${C.deep}" stroke-width="2.6" stroke-linejoin="round"/>`;
-  let tips = ""; const near: XY[] = [], free = (x: number, y: number) => near.every(([a, b]) => Math.abs(a - x) > 16 || Math.abs(b - y) > 15);
+  if (p.hp) {
+    // `side`: positive on the shaded side; `cut` keeps that part of a figure, and `ed` takes the ends of the boundary line
+    const box: XY[] = [[-p.x, -p.y], [p.x, -p.y], [p.x, p.y], [-p.x, p.y]], D = (l: XY[]) => `M${l.map(([x, y]) => `${f1(X(x))} ${f1(Y(y))}`).join("L")}`;
+    const cut = (f: XY[], { p: [[a, b], [c, e]], s: z }: { p: [XY, XY]; s: number }, ed: XY[] = []) => {
+      const side = ([x, y]: XY) => (a === c ? x - a : y - b - ((e - b) * (x - a)) / (c - a)) * z, sh: XY[] = [];
+      f.forEach((q, k) => { const n = f[(k + 1) % f.length], u = side(q), w = side(n); if (u >= 0) sh.push(q); if (u * w < 0) { const t = u / (u - w), m: XY = [q[0] + t * (n[0] - q[0]), q[1] + t * (n[1] - q[1])]; sh.push(m); ed.push(m); } else if (u === 0) ed.push(q); });
+      return sh;
+    };
+    const both = p.hp.reduce((f, h) => cut(f, h), box); let ln = "";
+    p.hp.forEach((h, i) => { const ed: XY[] = [], sh = cut(box, h, ed); s += `<path d="${D(sh)}z" fill="${i ? "#ffd23f80" : "#5aa9e680"}"/>`; ln += `<path d="${D(ed)}" fill="none" stroke="${i ? C.red : C.deep}" stroke-width="3.6"${h.d ? ` stroke-dasharray="9 7"` : ""}/>`; });
+    if (p.hp.length > 1 && both.length > 2) s += `<path d="${D(both)}z" fill="#3fc46cb0"/>`;
+    s += ln;
+  }
+  let tips = ""; const near: XY[] = [], long: XY[] = [], free = (x: number, y: number, wide = false) => near.every(([a, b]) => Math.abs(a - x) > 16 || Math.abs(b - y) > 15) && (!wide || long.every(([a, b]) => Math.abs(a - x) > 20 || Math.abs(b - y) > 14)); // `long`: names such as H′ beside a number such as −2
+  // the corner dots, the names of the axes: no letter over them
+  const taken: Box[] = [...(p.figs ?? []).flatMap((q) => q.p.filter((_, i) => q.n?.[i]).map(([x, y]) => boxAt(X(x), Y(y), 7, 7))), boxAt(X(p.x) + 13, oy - 14, 11, 13), boxAt(ox + 13, Y(p.y) - 6, 11, 14)];
   for (const q of p.figs ?? []) {
     const cx = q.p.reduce((a, c) => a + c[0], 0) / q.p.length, cy = q.p.reduce((a, c) => a + c[1], 0) / q.p.length, k = q.c ? C.red : C.deep;
     s += `<path d="M${q.p.map(([x, y]) => `${f1(X(x))} ${f1(Y(y))}`).join("L")}z" fill="${q.c ? "#f2b06a88" : "#a4cbec99"}" stroke="${k}" stroke-width="2.8" stroke-linejoin="round"${q.c ? ` stroke-dasharray="7 3"` : ""}/>`;
-    q.p.forEach(([x, y], i) => { if (!q.n?.[i]) return; const u = (X(x) - X(cx)) || 1e-6, v = Y(y) - Y(cy), d = Math.hypot(u, v), tx = X(x) + (u / d) * 15, ty = Y(y) + (v / d) * 14; near.push([tx, ty]); tips += `<circle cx="${f1(X(x))}" cy="${f1(Y(y))}" r="4.2" fill="${k}"/>` + t17(Math.min(W - 11, Math.max(11, tx)), Math.min(H - 4, Math.max(17, ty + 7)), q.n[i], "middle", 21, k); });
+    q.p.forEach(([x, y], i) => { if (!q.n?.[i]) return; const u = (X(x) - X(cx)) || 1e-6, v = Y(y) - Y(cy), d = Math.hypot(u, v), a = Math.atan2(v, u), [tx, ty] = fit([[X(x) + (u / d) * 15, Y(y) + (v / d) * 14], ...around(X(x), Y(y), a, 17), ...around(X(x), Y(y), a, 24)], q.n[i].length * 9 + 3, 15, taken, [], [4, 3, W - 4, H - 3]); near.push([tx, ty]); if (q.n[i].length > 1) long.push([tx, ty]); tips += `<circle cx="${f1(X(x))}" cy="${f1(Y(y))}" r="4.2" fill="${k}"/>` + t17(tx, ty + 7, q.n[i], "middle", 21, k); });
   }
   // beside a figure, the letter of a dot takes the place around it that is the farthest from all corners, dots and other letters
   const spot = !p.figs?.length ? [] : p.pts.map(([x, y]): XY => {
@@ -195,17 +216,28 @@ export function quad4(p: Quad4): string {
     const [x0, y0] = l.p[0], [x1, y1] = l.p[l.p.length - 1], dx = x1 - x0, dy = y1 - y0, c = i ? C.red : C.deep, EX = p.x + 0.35, EY = p.y + 0.35, ts = [dx ? (-EX - x0) / dx : NaN, dx ? (EX - x0) / dx : NaN, dy ? (-EY - y0) / dy : NaN, dy ? (EY - y0) / dy : NaN].filter((t) => Math.abs(x0 + t * dx) <= EX + 1e-6 && Math.abs(y0 + t * dy) <= EY + 1e-6), lo = Math.min(...ts), hi = Math.max(...ts), at = (t: number): XY => [x0 + t * dx, y0 + t * dy], a = at(lo), b = at(hi);
     s += `<path d="M${f1(X(a[0]))} ${f1(Y(a[1]))}L${f1(X(b[0]))} ${f1(Y(b[1]))}" fill="none" stroke="${c}" stroke-width="2.8" stroke-linecap="round"${i ? ` stroke-dasharray="7 4"` : ""}/>`;
     for (const [x, y] of l.p) dots += `<circle cx="${f1(X(x))}" cy="${f1(Y(y))}" r="5.4" fill="${c}" stroke="#ffffff" stroke-width="1.6"/>`;
-    if (l.n) { const e = b[0] >= a[0] ? b : a, up = dy * dx >= 0; dots += t17(X(e[0]) + (Math.abs(e[1]) > p.y ? 13 : -10), Y(e[1]) + (Math.abs(e[1]) > p.y ? (up ? 18 : -6) : up ? -10 : 24), l.n, "middle", 21, c); }
+    if (l.n) {
+      const up = dy * dx >= 0, [e, z] = b[0] >= a[0] ? [b, a] : [a, b];
+      let nx = X(e[0]) + (Math.abs(e[1]) > p.y ? (X(e[0]) + 13 > W - 11 ? -14 : 13) : -10), ny = Y(e[1]) + (Math.abs(e[1]) > p.y ? (up ? 18 : -6) : up ? -10 : 24);
+      // over the name of the first line: at the other end of its own line (not over the name of the axis)
+      if (i && !free(nx, ny - 7)) [nx, ny] = [X(z[0]) + (Math.abs(z[1]) <= p.y ? 10 : z[1] > 0 && Math.abs(X(z[0]) - 14 - ox - 13) < 13 ? 15 : -14), Y(z[1]) + (Math.abs(z[1]) > p.y ? (up ? -6 : 18) : up ? 24 : -10)];
+      near.push([nx, ny - 7]); dots += t17(nx, ny, l.n, "middle", 21, c);
+    }
   });
-  for (const c of p.crv ?? []) s += `<path d="M${c.map(([x, y]) => `${f1(X(x))} ${f1(Y(y))}`).join("L")}" fill="none" stroke="${C.deep}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
-  for (let i = -p.x; i <= p.x; i++) if (i && i % 2 === 0 && free(X(i), oy + 12)) s += t17(X(i), oy + 19, z17(i * sc), "middle", 19);
-  for (let i = -p.y; i <= p.y; i++) if (i && i % 2 === 0 && free(ox - 11, Y(i))) s += t17(ox - 5, Y(i) + 6, z17(i * sc), "end", 19);
+  for (const c of p.crv ?? []) s += `<path d="M${c.map(([x, y]) => `${f1(X(x))} ${f1(Y(y))}`).join("L")}" fill="none" stroke="${C.deep}" stroke-width="${p.sm ? 4.6 : 3}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  for (let i = -p.x; i <= p.x; i++) if (i && i % 2 === 0 && free(X(i), oy + 12, i < 0)) s += t17(X(i), oy + 19, z17(i * sc), "middle", 19);
+  for (let i = -p.y; i <= p.y; i++) if (i && i % 2 === 0 && free(ox - 11, Y(i), i < 0)) {
+    // a long number such as −100 with a dot on it stands on the other side of the axis
+    const n = z17(i * sc), hit = p.pts.some(([x, y]) => y === i && x < 0 && X(x) + 6 > ox - 5 - n.length * 9);
+    s += t17(hit ? ox + 6 : ox - 5, Y(i) + 6, n, hit ? "start" : "end", 19);
+  }
   s += t17(X(p.x) + 13, oy - 8, "x", "middle", 18) + t17(ox + 13, Y(p.y) - 1, "y", "middle", 18);
   let lab = "";
-  p.pts.forEach(([x, y, l], i) => { const word = l.length > 1, left = word && Math.abs(x) > 2 ? x > 0 : x < 0, below = Math.abs(y) === p.y ? y > 0 : y < 0; s += `<circle cx="${f1(X(x))}" cy="${f1(Y(y))}" r="5.4" fill="${C.deep}" stroke="#ffffff" stroke-width="1.6"/>`; lab += spot[i] ? t17(spot[i][0], spot[i][1] + 7, l, "middle", 21, C.deep) : t17(X(x) + (left ? -7 : 7), Y(y) + (below ? 18 : -6), l, left ? "end" : "start", 21, C.deep); });
+  p.pts.forEach(([x, y, l], i) => { const word = l.length > 1, left = word && Math.abs(x) > 2 ? x > 0 : x < 0 || (x === p.x && y === 0), below = Math.abs(y) === p.y ? y > 0 : y < 0; s += `<circle cx="${f1(X(x))}" cy="${f1(Y(y))}" r="${p.sm ? 8 : 5.4}" fill="${C.deep}" stroke="#ffffff" stroke-width="1.6"/>`; lab += spot[i] ? t17(spot[i][0], spot[i][1] + 7, l, "middle", 21, C.deep) : t17(X(x) + (left ? -7 : 7), Y(y) + (below ? 18 : -6), l, left ? "end" : "start", 21, C.deep); });
+  for (const [x, y] of p.opn ?? []) s += `<circle cx="${f1(X(x))}" cy="${f1(Y(y))}" r="${p.sm ? 6.6 : 5}" fill="#ffffff" stroke="${C.deep}" stroke-width="${p.sm ? 3.4 : 2.8}"/>`;
   s += dots + tips;
   if (p.note) s += t17(ox, H + 14, p.note, "middle", 21);
-  return card17(W, H + (p.note ? 24 : 0), `A coordinate plane with four quadrants${p.note ? `, ${p.note}` : ""}${(p.lns ?? []).map((l) => `, a line ${l.n ?? ""} through ${l.p.map(([x, y]) => `(${z17(x * sc)}, ${z17(y * sc)})`).join(" and ")}`).join("")}${p.crv ? `, a curve through ${p.crv.map((c) => c.filter(([x, y]) => x % 1 === 0 && y % 1 === 0).map(([x, y]) => `(${z17(x * sc)}, ${z17(y * sc)})`).join(", ")).join("; ")}` : ""}${p.loop ? `, a figure with corners ${p.loop.map(([x, y]) => `(${z17(x * sc)}, ${z17(y * sc)})`).join(", ")}` : ""}${(p.figs ?? []).map((q) => `, ${q.c ? "an orange" : "a blue"} figure with corners ${q.p.map(([x, y], i) => `${q.n?.[i] ?? ""}(${z17(x * sc)}, ${z17(y * sc)})`).join(", ")}`).join("")}${p.mir ? ", a dashed mirror line" : ""}${p.pts.map(([x, y, l]) => `, ${l} at (${z17(x * sc)}, ${z17(y * sc)})`).join("")}.`, s + lab);
+  return card17(W, H + (p.note ? 24 : 0), `A coordinate plane with four quadrants${p.note ? `, ${p.note}` : ""}${(p.lns ?? []).map((l) => `, a line ${l.n ?? ""} through ${l.p.map(([x, y]) => `(${z17(x * sc)}, ${z17(y * sc)})`).join(" and ")}`).join("")}${p.crv ? `, a curve through ${p.crv.map((c) => c.filter(([x, y]) => x % 1 === 0 && y % 1 === 0).map(([x, y]) => `(${z17(x * sc)}, ${z17(y * sc)})`).join(", ")).join("; ")}` : ""}${p.loop ? `, a figure with corners ${p.loop.map(([x, y]) => `(${z17(x * sc)}, ${z17(y * sc)})`).join(", ")}` : ""}${(p.figs ?? []).map((q) => `, ${q.c ? "an orange" : "a blue"} figure with corners ${q.p.map(([x, y], i) => `${q.n?.[i] ?? ""}(${z17(x * sc)}, ${z17(y * sc)})`).join(", ")}`).join("")}${p.mir ? ", a dashed mirror line" : ""}${(p.hp ?? []).map((h) => `, a ${h.d ? "dashed" : "solid"} line through ${h.p.map(([x, y]) => `(${z17(x)}, ${z17(y)})`).join(" and ")}, shaded ${h.p[0][0] === h.p[1][0] ? (h.s > 0 ? "on its right" : "on its left") : h.s > 0 ? "above" : "below"}`).join("")}${p.pts.map(([x, y, l]) => `, ${l || "a point"} at (${z17(x * sc)}, ${z17(y * sc)})`).join("")}${(p.opn ?? []).map(([x, y]) => `, an open circle at (${z17(x * sc)}, ${z17(y * sc)})`).join("")}.`, s + lab);
 }
 // ---- Math mode M9 (Grade 6 Topic 2): three groups of numbers, one inside the other ----
 // `names`: of the outer, the middle and the inner box ("?" is a red box). `items`: a number or a letter with its box (0 is
@@ -261,7 +293,7 @@ export function tdia(p: TDia): string {
   p.rows.forEach(([t, n], i) => {
     const y = 12 + i * (bh + gap), v = p.vals?.[i];
     s += t17(nw - 10, y + 24, t, "end", FS);
-    for (let k = 0; k < n; k++) s += `<rect x="${f1(nw + k * u)}" y="${y}" width="${u}" height="${bh}" fill="${TAPE[i % 3]}" ${S2}/>`;
+    for (let k = 0; k < n; k++) s += `<rect x="${f1(nw + k * u)}" y="${y}" width="${u}" height="${bh}" fill="${NAMED[t.toLowerCase()]?.[0] ?? TAPE[i % 3]}" ${S2}/>`;
     if (v === "?") s += q17(nw + n * u + 10, y + 24, "start"); else if (v) s += t17(nw + n * u + 10, y + 24, String(v), "start", FS);
   });
   if (p.all) s += t17(W / 2, H - 12, `All: ${p.all}`, "middle", FS);
@@ -322,14 +354,18 @@ export function xbar(p: XBar): string {
 // ---- Math mode M9 (Grade 6 Topic 4): inequalities, a balance, bars for equations ----
 // A number line from `lo` to `hi` with the graph of an inequality: a circle at `at` (`open`: not filled) and a thick arrow to
 // the right (`dir` 1) or to the left (-1). `lab`: a number at every lab-th mark; `den`: all numbers count parts of 1 whole, and
-// only the whole numbers are written.
-export type Ray = { kind: "ray"; lo: number; hi: number; lab?: number; den?: number; at: number; open: boolean; dir: 1 | -1 };
+// only the whole numbers are written. Algebra 1 Topic 1: `to` [number, open], a piece with two ends from `at` to that number; `dir` 0,
+// only the point `at`; `or`, a second arrow or point on the same line.
+export type Ray = { kind: "ray"; lo: number; hi: number; lab?: number; den?: number; at: number; open: boolean; dir: 1 | -1 | 0; to?: [number, boolean]; or?: { at: number; open: boolean; dir: 1 | -1 | 0 } };
 export function ray(p: Ray): string {
-  const n = p.hi - p.lo, e = p.den ?? 1, lab = p.den ?? p.lab ?? 1, u = 34, W = n * u + 64, H = 80, y = 34, X = (v: number) => 32 + (v - p.lo) * u, end = p.dir > 0 ? W - 7 : 7, d = p.dir * 9;
+  const n = p.hi - p.lo, e = p.den ?? 1, lab = p.den ?? p.lab ?? 1, u = 34, W = n * u + 64, H = 80, y = 34, X = (v: number) => 32 + (v - p.lo) * u;
   let s = `<path d="M7 ${y}H${W - 7}M14 ${y - 5}l-7 5l7 5M${W - 14} ${y - 5}l7 5l-7 5" fill="none" ${S2}/>`;
   for (let v = p.lo; v <= p.hi; v++) { const big = v % lab === 0; s += `<path d="M${X(v)} ${y - (big ? 9 : 6)}V${y + (big ? 9 : 6)}" stroke="${INK}" stroke-width="${big ? 2.2 : 1.5}"/>`; if (big) s += t17(X(v) - (v < 0 ? 4 : 0), y + 33, z17(v / e), "middle", 23); }
-  s += `<path d="M${X(p.at)} ${y}H${end - d / 3}M${end - d} ${y - 9}L${end} ${y}L${end - d} ${y + 9}" fill="none" stroke="${C.deep}" stroke-width="6" stroke-linejoin="round"/><circle cx="${X(p.at)}" cy="${y}" r="8.5" fill="${p.open ? "#ffffff" : C.deep}" stroke="${C.deep}" stroke-width="3.6"/>`;
-  return card17(W, H, `A number line from ${z17(p.lo / e)} to ${z17(p.hi / e)}: ${p.open ? "an open" : "a closed"} circle at ${z17(p.at / e)} and an arrow to the ${p.dir > 0 ? "right" : "left"}.`, s);
+  const o = (v: number, open: boolean) => `<circle cx="${X(v)}" cy="${y}" r="8.5" fill="${open ? "#ffffff" : C.deep}" stroke="${C.deep}" stroke-width="3.6"/>`, c = (v: number, open: boolean) => `${open ? "an open" : "a closed"} circle at ${z17(v / e)}`, at = `A number line from ${z17(p.lo / e)} to ${z17(p.hi / e)}: `;
+  if (p.to) return card17(W, H, `${at}${c(p.at, p.open)}, ${c(p.to[0], p.to[1])} and a thick line between them.`, `${s}<path d="M${X(p.at)} ${y}H${X(p.to[0])}" fill="none" stroke="${C.deep}" stroke-width="6"/>${o(p.at, p.open)}${o(...p.to)}`);
+  const all = [p, ...(p.or ? [p.or] : [])];
+  for (const q of all) { const end = q.dir > 0 ? W - 7 : 7, d = q.dir * 9; s += `${q.dir ? `<path d="M${X(q.at)} ${y}H${end - d / 3}M${end - d} ${y - 9}L${end} ${y}L${end - d} ${y + 9}" fill="none" stroke="${C.deep}" stroke-width="6" stroke-linejoin="round"/>` : ""}${o(q.at, q.open)}`; }
+  return card17(W, H, `${at}${all.map((q) => (q.dir ? `${c(q.at, q.open)} and an arrow to the ${q.dir > 0 ? "right" : "left"}` : `a point at ${z17(q.at / e)}`)).join(", ")}.`, s);
 }
 // A balance in balance: boxes with a letter or a number on the left and on the right.
 export type Bal = { kind: "bal"; left: string[]; right: string[] };

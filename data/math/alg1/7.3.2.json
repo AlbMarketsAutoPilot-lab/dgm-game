@@ -1,0 +1,723 @@
+{
+  "id": "alg1-7.3.2",
+  "number": "7.3.2",
+  "name": "Multiply polynomials to find area",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Multiply the sides",
+      "text": "The area of a rectangle is its length times its width, also if both are polynomials. Multiply every term by every term. A square has the side times itself, and a right triangle is half of a rectangle. If a piece is cut out, subtract its area from the whole. A path of the width x around a rectangle makes each length longer by 2x, because it is on both sides. If you know how much an area grows, write the new area minus the old one and solve for x."
+    },
+    {
+      "heading": "Example",
+      "text": "A rectangle of 100 by 70 with a border of x: the new sides are 2x + 100 and 2x + 70. The whole area is **4x² + 340x + 7,000**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the area of this rectangle?",
+          "answer": "20x² + 28x − 24",
+          "wrong": [
+            {
+              "option": "20x² − 24",
+              "text": "Only the first terms and the last terms are multiplied. The two middle products are missing. The four products are 20x², −12x, 40x and −24. The two middle ones add up to 28x."
+            },
+            {
+              "option": "20x² + 28x + 24",
+              "text": "The last product is −24. Check its sign. The four products are 20x², −12x, 40x and −24. The two middle ones add up to 28x."
+            },
+            {
+              "option": "20x² − 52x − 24",
+              "text": "One middle product is 40x. Check its sign. The four products are 20x², −12x, 40x and −24. The two middle ones add up to 28x."
+            }
+          ],
+          "right": "20x² + 28x − 24. The four products are 20x², −12x, 40x and −24. The two middle ones add up to 28x.",
+          "pic": {
+            "kind": "afig",
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    5,
+                    0
+                  ],
+                  [
+                    5,
+                    2.6
+                  ],
+                  [
+                    0,
+                    2.6
+                  ]
+                ],
+                0
+              ]
+            ],
+            "dims": [
+              {
+                "a": [
+                  0,
+                  2.6
+                ],
+                "b": [
+                  5,
+                  2.6
+                ],
+                "t": "4x + 8",
+                "at": "n"
+              },
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  0,
+                  2.6
+                ],
+                "t": "5x − 3",
+                "at": "w"
+              }
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The sides of a square terrace are (2x + 9) meters long. What is its area in square meters?",
+          "answer": "4x² + 36x + 81",
+          "wrong": [
+            {
+              "option": "8x + 36",
+              "text": "That is the perimeter. For the area, multiply the side by itself. The squares are 4x² and 81, and twice the product is 36x."
+            },
+            {
+              "option": "4x² + 36x − 81",
+              "text": "The last term is a square, so it is positive. The squares are 4x² and 81, and twice the product is 36x."
+            },
+            {
+              "option": "4x² + 18x + 81",
+              "text": "The middle term is twice the product: take 18x two times. The squares are 4x² and 81, and twice the product is 36x."
+            }
+          ],
+          "right": "4x² + 36x + 81. The squares are 4x² and 81, and twice the product is 36x."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A square with sides x is cut out. What area is left?",
+          "answer": "11x² + 27x + 15",
+          "wrong": [
+            {
+              "option": "11x² + 15",
+              "text": "The middle terms of the large area are missing. The whole rectangle is 12x² + 27x + 15. Take away x²."
+            },
+            {
+              "option": "12x² + 23x + 15",
+              "text": "The area of the square is x². The whole rectangle is 12x² + 27x + 15. Take away x²."
+            },
+            {
+              "option": "12x² + 27x + 15",
+              "text": "The square is cut out. Take its area away. The whole rectangle is 12x² + 27x + 15. Take away x²."
+            }
+          ],
+          "right": "11x² + 27x + 15. The whole rectangle is 12x² + 27x + 15. Take away x².",
+          "pic": {
+            "kind": "afig",
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    5.4,
+                    0
+                  ],
+                  [
+                    5.4,
+                    2.8
+                  ],
+                  [
+                    0,
+                    2.8
+                  ]
+                ],
+                0
+              ],
+              [
+                [
+                  [
+                    2.1,
+                    0.8
+                  ],
+                  [
+                    3.3,
+                    0.8
+                  ],
+                  [
+                    3.3,
+                    2
+                  ],
+                  [
+                    2.1,
+                    2
+                  ]
+                ],
+                2
+              ]
+            ],
+            "dims": [
+              {
+                "a": [
+                  0,
+                  2.8
+                ],
+                "b": [
+                  5.4,
+                  2.8
+                ],
+                "t": "3x + 3",
+                "at": "n"
+              },
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  0,
+                  2.8
+                ],
+                "t": "4x + 5",
+                "at": "w"
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A lawn is 12 meters long and 6 meters wide. A path x meters wide goes all around it. Which polynomial is the area of the path alone, in square meters?",
+          "answer": "4x² + 36x",
+          "wrong": [
+            {
+              "option": "4x² + 36x + 72",
+              "text": "That is the area of both together. Take away the lawn. With the path, the sides are 2x + 12 and 2x + 6. Together that is 4x² + 36x + 72. Take away 72 for the lawn."
+            },
+            {
+              "option": "x² + 18x",
+              "text": "The path is on both sides, so each length grows by 2x. With the path, the sides are 2x + 12 and 2x + 6. Together that is 4x² + 36x + 72. Take away 72 for the lawn."
+            },
+            {
+              "option": "36x",
+              "text": "The four corners are missing. With the path, the sides are 2x + 12 and 2x + 6. Together that is 4x² + 36x + 72. Take away 72 for the lawn."
+            }
+          ],
+          "right": "4x² + 36x. With the path, the sides are 2x + 12 and 2x + 6. Together that is 4x² + 36x + 72. Take away 72 for the lawn."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "All corners are right angles. What is the area?",
+          "answer": "12x² + 25x − 3",
+          "wrong": [
+            {
+              "option": "12x² + 25x + 4",
+              "text": "Multiply the two sides of the missing corner. Do not add them. The full rectangle is 12x² + 25x + 12, and the missing corner is 15."
+            },
+            {
+              "option": "12x² − 3",
+              "text": "The middle terms of the large area are missing. The full rectangle is 12x² + 25x + 12, and the missing corner is 15."
+            },
+            {
+              "option": "12x² + 25x + 27",
+              "text": "The missing corner is taken away, not added. The full rectangle is 12x² + 25x + 12, and the missing corner is 15."
+            }
+          ],
+          "right": "12x² + 25x − 3. The full rectangle is 12x² + 25x + 12, and the missing corner is 15.",
+          "pic": {
+            "kind": "afig",
+            "polys": [
+              [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    6,
+                    0
+                  ],
+                  [
+                    6,
+                    1.7
+                  ],
+                  [
+                    3.4,
+                    1.7
+                  ],
+                  [
+                    3.4,
+                    3.9
+                  ],
+                  [
+                    0,
+                    3.9
+                  ]
+                ],
+                0
+              ]
+            ],
+            "dims": [
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  6,
+                  0
+                ],
+                "t": "3x + 4",
+                "at": "s"
+              },
+              {
+                "a": [
+                  0,
+                  0
+                ],
+                "b": [
+                  0,
+                  3.9
+                ],
+                "t": "4x + 3",
+                "at": "w"
+              },
+              {
+                "a": [
+                  3.4,
+                  1.7
+                ],
+                "b": [
+                  6,
+                  1.7
+                ],
+                "t": "5",
+                "at": "n"
+              },
+              {
+                "a": [
+                  3.4,
+                  1.7
+                ],
+                "b": [
+                  3.4,
+                  3.9
+                ],
+                "t": "3",
+                "at": "e"
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A square field gets 2 meters longer and 7 meters wider. Its area grows by 140 square meters. How many meters long was each side?",
+          "answer": "14",
+          "wrong": [
+            {
+              "option": "16",
+              "text": "That is the new length. The question asks for the old side. The new area minus x² is 9x + 14. So 9x = 126."
+            },
+            {
+              "option": "126",
+              "text": "That is 9x. Divide by 9. The new area minus x² is 9x + 14. So 9x = 126."
+            },
+            {
+              "option": "21",
+              "text": "That is the new width. The question asks for the old side. The new area minus x² is 9x + 14. So 9x = 126."
+            }
+          ],
+          "right": "14. The new area minus x² is 9x + 14. So 9x = 126."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Multiply the sides",
+        "text": "The area of a rectangle is its length times its width, also if both are polynomials. Multiply every term by every term. A square has the side times itself, and a right triangle is half of a rectangle. If a piece is cut out, subtract its area from the whole. A path of the width x around a rectangle makes each length longer by 2x, because it is on both sides. If you know how much an area grows, write the new area minus the old one and solve for x."
+      },
+      {
+        "heading": "Example",
+        "text": "A rectangle of 100 by 70 with a border of x: the new sides are 2x + 100 and 2x + 70. The whole area is **4x² + 340x + 7,000**."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "What is the area of this right triangle?",
+            "answer": "20x² + 46x + 24",
+            "wrong": [
+              {
+                "option": "20x² + 24",
+                "text": "The middle terms are missing. Half of the base is 4x + 6. Multiply it by 5x + 4."
+              },
+              {
+                "option": "40x² + 92x + 48",
+                "text": "That is the area of the whole rectangle. The triangle is half of it. Half of the base is 4x + 6. Multiply it by 5x + 4."
+              },
+              {
+                "option": "20x² + 92x + 48",
+                "text": "Take half of every term. Half of the base is 4x + 6. Multiply it by 5x + 4."
+              }
+            ],
+            "right": "20x² + 46x + 24. Half of the base is 4x + 6. Multiply it by 5x + 4.",
+            "pic": {
+              "kind": "afig",
+              "polys": [
+                [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      5,
+                      0
+                    ],
+                    [
+                      0,
+                      2.6
+                    ]
+                  ],
+                  0
+                ]
+              ],
+              "dims": [
+                {
+                  "a": [
+                    0,
+                    0
+                  ],
+                  "b": [
+                    5,
+                    0
+                  ],
+                  "t": "8x + 12",
+                  "at": "s"
+                },
+                {
+                  "a": [
+                    0,
+                    0
+                  ],
+                  "b": [
+                    0,
+                    2.6
+                  ],
+                  "t": "5x + 4",
+                  "at": "w"
+                }
+              ],
+              "rt": [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    5,
+                    0
+                  ],
+                  [
+                    0,
+                    2.6
+                  ]
+                ]
+              ]
+            }
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "The sides of a square room are (5x − 2) feet long. What is its area in square feet?",
+            "answer": "25x² − 20x + 4",
+            "wrong": [
+              {
+                "option": "25x² + 4",
+                "text": "The middle term is missing: twice the product of the two terms. The squares are 25x² and 4, and twice the product is −20x."
+              },
+              {
+                "option": "25x² − 20x − 4",
+                "text": "The last term is a square, so it is positive. The squares are 25x² and 4, and twice the product is −20x."
+              },
+              {
+                "option": "25x² + 20x + 4",
+                "text": "Check the sign of the middle term. The squares are 25x² and 4, and twice the product is −20x."
+              }
+            ],
+            "right": "25x² − 20x + 4. The squares are 25x² and 4, and twice the product is −20x."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A square with sides x is cut out. What area is left?",
+            "answer": "15x² + 64x + 55",
+            "wrong": [
+              {
+                "option": "17x² + 64x + 55",
+                "text": "The area of the square is taken away, not added. The whole rectangle is 16x² + 64x + 55. Take away x²."
+              },
+              {
+                "option": "16x² + 60x + 55",
+                "text": "The area of the square is x². The whole rectangle is 16x² + 64x + 55. Take away x²."
+              },
+              {
+                "option": "16x² + 64x + 55",
+                "text": "The square is cut out. Take its area away. The whole rectangle is 16x² + 64x + 55. Take away x²."
+              }
+            ],
+            "right": "15x² + 64x + 55. The whole rectangle is 16x² + 64x + 55. Take away x².",
+            "pic": {
+              "kind": "afig",
+              "polys": [
+                [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      5.4,
+                      0
+                    ],
+                    [
+                      5.4,
+                      2.8
+                    ],
+                    [
+                      0,
+                      2.8
+                    ]
+                  ],
+                  0
+                ],
+                [
+                  [
+                    [
+                      2.1,
+                      0.8
+                    ],
+                    [
+                      3.3,
+                      0.8
+                    ],
+                    [
+                      3.3,
+                      2
+                    ],
+                    [
+                      2.1,
+                      2
+                    ]
+                  ],
+                  2
+                ]
+              ],
+              "dims": [
+                {
+                  "a": [
+                    0,
+                    2.8
+                  ],
+                  "b": [
+                    5.4,
+                    2.8
+                  ],
+                  "t": "4x + 11",
+                  "at": "n"
+                },
+                {
+                  "a": [
+                    0,
+                    0
+                  ],
+                  "b": [
+                    0,
+                    2.8
+                  ],
+                  "t": "4x + 5",
+                  "at": "w"
+                }
+              ]
+            }
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A frame x inches wide goes all around a picture of 13 by 7 inches. Which polynomial is the area of both together, in square inches?",
+            "answer": "4x² + 40x + 91",
+            "wrong": [
+              {
+                "option": "x² + 40x + 91",
+                "text": "2x times 2x is 4x². With the frame, the sides are 2x + 13 and 2x + 7. Multiply them."
+              },
+              {
+                "option": "x² + 20x + 91",
+                "text": "The frame is on both sides, so each length grows by 2x. With the frame, the sides are 2x + 13 and 2x + 7. Multiply them."
+              },
+              {
+                "option": "4x² + 40x",
+                "text": "That is the area of the frame alone. With the frame, the sides are 2x + 13 and 2x + 7. Multiply them."
+              }
+            ],
+            "right": "4x² + 40x + 91. With the frame, the sides are 2x + 13 and 2x + 7. Multiply them."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Which polynomial is the area? All corners are square.",
+            "answer": "11x² + 20x + 9",
+            "wrong": [
+              {
+                "option": "12x² + 19x + 8",
+                "text": "Multiply the two sides of the missing corner. Do not add them. The full rectangle is 12x² + 21x + 9, and the missing corner is x² + x."
+              },
+              {
+                "option": "13x² + 22x + 9",
+                "text": "The missing corner is taken away, not added. The full rectangle is 12x² + 21x + 9, and the missing corner is x² + x."
+              },
+              {
+                "option": "12x² + 21x + 9",
+                "text": "One corner is missing. Take its area away. The full rectangle is 12x² + 21x + 9, and the missing corner is x² + x."
+              }
+            ],
+            "right": "11x² + 20x + 9. The full rectangle is 12x² + 21x + 9, and the missing corner is x² + x.",
+            "pic": {
+              "kind": "afig",
+              "polys": [
+                [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      6,
+                      0
+                    ],
+                    [
+                      6,
+                      1.7
+                    ],
+                    [
+                      3.4,
+                      1.7
+                    ],
+                    [
+                      3.4,
+                      3.9
+                    ],
+                    [
+                      0,
+                      3.9
+                    ]
+                  ],
+                  0
+                ]
+              ],
+              "dims": [
+                {
+                  "a": [
+                    0,
+                    0
+                  ],
+                  "b": [
+                    6,
+                    0
+                  ],
+                  "t": "3x + 3",
+                  "at": "s"
+                },
+                {
+                  "a": [
+                    0,
+                    0
+                  ],
+                  "b": [
+                    0,
+                    3.9
+                  ],
+                  "t": "4x + 3",
+                  "at": "w"
+                },
+                {
+                  "a": [
+                    3.4,
+                    1.7
+                  ],
+                  "b": [
+                    6,
+                    1.7
+                  ],
+                  "t": "x",
+                  "at": "n"
+                },
+                {
+                  "a": [
+                    3.4,
+                    1.7
+                  ],
+                  "b": [
+                    3.4,
+                    3.9
+                  ],
+                  "t": "x + 1",
+                  "at": "e"
+                }
+              ]
+            }
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "One side of a square field grows by 9 feet, and the other one by 3 feet. The area grows by 219 square feet. How long was a side, in feet?",
+            "answer": "16",
+            "wrong": [
+              {
+                "option": "15",
+                "text": "That is 1 too little. The new area minus x² is 12x + 27. So 12x = 192."
+              },
+              {
+                "option": "14",
+                "text": "That is 2 too little. The new area minus x² is 12x + 27. So 12x = 192."
+              },
+              {
+                "option": "13",
+                "text": "That is 3 too little. The new area minus x² is 12x + 27. So 12x = 192."
+              }
+            ],
+            "right": "16. The new area minus x² is 12x + 27. So 12x = 192."
+          }
+        ]
+      }
+    ]
+  }
+}

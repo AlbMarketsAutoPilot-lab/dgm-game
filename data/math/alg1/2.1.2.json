@@ -1,0 +1,293 @@
+{
+  "id": "alg1-2.1.2",
+  "number": "2.1.2",
+  "name": "Write a linear function: word problems",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "What changes, and what comes once?",
+      "text": "Look for the change for each one: it is the slope and belongs to the letter. The amount that comes only once is the start. If a change is given for several hours or pieces, divide first. If two amounts are paid for each one, add them. If the units do not fit, convert first: a change per second is 60 times as large per minute. From two readings, find the slope, and then go back to 0."
+    },
+    {
+      "heading": "Example",
+      "text": "A machine makes 800 parts in 5 hours and has 7,000 parts at the start. The change is 160 for one hour, so **P = 160h + 7,000**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Unlocking an electric scooter costs $3.50, and every minute costs $0.20. C is the cost in dollars of a ride of t minutes. Which function models this?",
+          "answer": "C = 0.2t + 3.5",
+          "wrong": [
+            {
+              "option": "C = −0.2t + 3.5",
+              "text": "C gets larger when t grows, so the slope is positive. The start is 3.5, and 0.2 is added for each 1 of t."
+            },
+            {
+              "option": "C = 3.5t + 0.2",
+              "text": "The amount for each one belongs to t, and the start stands alone. The start is 3.5, and 0.2 is added for each 1 of t."
+            },
+            {
+              "option": "C = 0.2t − 3.5",
+              "text": "For t = 0, C is 3.5. The start is 3.5, and 0.2 is added for each 1 of t."
+            }
+          ],
+          "right": "C = 0.2t + 3.5. The start is 3.5, and 0.2 is added for each 1 of t."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A coffee bar has 117 bags of beans and uses 17 bags every 2 weeks. A is the number of bags after w weeks. Which function fits?",
+          "answer": "A = −17/2 w + 117",
+          "wrong": [
+            {
+              "option": "A = −17w + 117",
+              "text": "17 is the change for 2, not for one. The change is −17 for 2, so it is −17/2 for one. The start is 117."
+            },
+            {
+              "option": "A = −2/17 w + 117",
+              "text": "Divide the change by the time, not the time by the change. The change is −17 for 2, so it is −17/2 for one. The start is 117."
+            },
+            {
+              "option": "A = 17/2 w + 117",
+              "text": "It gets less, so the slope is negative. The change is −17 for 2, so it is −17/2 for one. The start is 117."
+            }
+          ],
+          "right": "A = −17/2 w + 117. The change is −17 for 2, so it is −17/2 for one. The start is 117."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "At a height of 4 kilometers, the air has −13 degrees. At 8 kilometers, it has −37 degrees. The change is steady. T is the temperature at a height of h kilometers. Which function fits?",
+          "answer": "T = −6h + 11",
+          "wrong": [
+            {
+              "option": "T = −6h − 13",
+              "text": "−13 is the value for h = 4, not for h = 0. The slope is −24 ÷ 4 = −6. For h = 0, T is −13 − (−6) × 4 = −13 − (−24) = 11."
+            },
+            {
+              "option": "T = −24h + 11",
+              "text": "−24 is the change for 4, not for one. The slope is −24 ÷ 4 = −6. For h = 0, T is −13 − (−6) × 4 = −13 − (−24) = 11."
+            },
+            {
+              "option": "T = −1/6 h + 11",
+              "text": "The slope is the change of T divided by the change of h. The slope is −24 ÷ 4 = −6. For h = 0, T is −13 − (−6) × 4 = −13 − (−24) = 11."
+            }
+          ],
+          "right": "T = −6h + 11. The slope is −24 ÷ 4 = −6. For h = 0, T is −13 − (−6) × 4 = −13 − (−24) = 11."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "One visit to a climbing hall costs $22. With a club card for $45, each visit is $7 cheaper. C is the cost in dollars of the card and n visits. Which function models this?",
+          "answer": "C = 15n + 45",
+          "wrong": [
+            {
+              "option": "C = 29n + 45",
+              "text": "The $7 is taken off, so subtract it. Each visit costs 22 − 7 = 15 dollars, and the 45 dollars come once."
+            },
+            {
+              "option": "C = 15n − 45",
+              "text": "The $45 is paid, so add it. Each visit costs 22 − 7 = 15 dollars, and the 45 dollars come once."
+            },
+            {
+              "option": "C = 45n + 15",
+              "text": "The $45 comes only once. Each visit costs 22 − 7 = 15 dollars, and the 45 dollars come once."
+            }
+          ],
+          "right": "C = 15n + 45. Each visit costs 22 − 7 = 15 dollars, and the 45 dollars come once."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A pool holds 2,000 liters, and 41 liters flow in every minute. V is the amount in liters after t hours. Which function fits?",
+          "answer": "V = 2,460t + 2,000",
+          "wrong": [
+            {
+              "option": "V = −2,460t + 2,000",
+              "text": "It gets more, so the slope is positive. An hour has 60 minutes: 60 × 41 = 2,460. The start is 2,000."
+            },
+            {
+              "option": "V = 41t + 2,000",
+              "text": "An hour has 60 minutes, but t counts hours. An hour has 60 minutes: 60 × 41 = 2,460. The start is 2,000."
+            },
+            {
+              "option": "V = 2,460t + 120,000",
+              "text": "The start does not depend on the time, so it stays the same. An hour has 60 minutes: 60 × 41 = 2,460. The start is 2,000."
+            }
+          ],
+          "right": "V = 2,460t + 2,000. An hour has 60 minutes: 60 × 41 = 2,460. The start is 2,000."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "4 hours after the start, a train still has to go 510 kilometers. After 6 hours, it is 340 kilometers. The change is steady. How many hours after the start does it arrive?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "That is the time from 4 on. The first 4 count, too. The change for one is 170 ÷ 2 = 85. From 6 on, it takes 340 ÷ 85 = 4 more: 6 + 4 = 10."
+            },
+            {
+              "option": "4",
+              "text": "That is the time from 6 on. The first 6 count, too. The change for one is 170 ÷ 2 = 85. From 6 on, it takes 340 ÷ 85 = 4 more: 6 + 4 = 10."
+            },
+            {
+              "option": "8",
+              "text": "Start from one reading only: from 6, there are 4 left. The change for one is 170 ÷ 2 = 85. From 6 on, it takes 340 ÷ 85 = 4 more: 6 + 4 = 10."
+            }
+          ],
+          "right": "10. The change for one is 170 ÷ 2 = 85. From 6 on, it takes 340 ÷ 85 = 4 more: 6 + 4 = 10."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "What changes, and what comes once?",
+        "text": "Look for the change for each one: it is the slope and belongs to the letter. The amount that comes only once is the start. If a change is given for several hours or pieces, divide first. If two amounts are paid for each one, add them. If the units do not fit, convert first: a change per second is 60 times as large per minute. From two readings, find the slope, and then go back to 0."
+      },
+      {
+        "heading": "Example",
+        "text": "A machine makes 800 parts in 5 hours and has 7,000 parts at the start. The change is 160 for one hour, so **P = 160h + 7,000**."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A bamboo plant is 35.4 inches high and grows 1.7 inches a day. H is its height in inches after d days. Which function models this?",
+            "answer": "H = 1.7d + 35.4",
+            "wrong": [
+              {
+                "option": "H = 37.1d",
+                "text": "The 35.4 comes only once, not for each d. The start is 35.4, and 1.7 is added for each 1 of d."
+              },
+              {
+                "option": "H = 35.4d + 1.7",
+                "text": "The amount for each one belongs to d, and the start stands alone. The start is 35.4, and 1.7 is added for each 1 of d."
+              },
+              {
+                "option": "H = 1.7d − 35.4",
+                "text": "For d = 0, H is 35.4. The start is 35.4, and 1.7 is added for each 1 of d."
+              }
+            ],
+            "right": "H = 1.7d + 35.4. The start is 35.4, and 1.7 is added for each 1 of d."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A coffee bar has 207 bags of beans and uses 25 bags every 3 weeks. A is the number of bags after w weeks. Which function models this?",
+            "answer": "A = −25/3 w + 207",
+            "wrong": [
+              {
+                "option": "A = −75w + 207",
+                "text": "Divide 25 by 3, do not multiply. The change is −25 for 3, so it is −25/3 for one. The start is 207."
+              },
+              {
+                "option": "A = 25/3 w + 207",
+                "text": "It gets less, so the slope is negative. The change is −25 for 3, so it is −25/3 for one. The start is 207."
+              },
+              {
+                "option": "A = −3/25 w + 207",
+                "text": "Divide the change by the time, not the time by the change. The change is −25 for 3, so it is −25/3 for one. The start is 207."
+              }
+            ],
+            "right": "A = −25/3 w + 207. The change is −25 for 3, so it is −25/3 for one. The start is 207."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "At a height of 2 miles, the air has 46 degrees. At 6 miles, it has −28 degrees. The change is steady. T is the temperature at a height of h miles. Which function fits?",
+            "answer": "T = −37/2 h + 83",
+            "wrong": [
+              {
+                "option": "T = 37/2 h + 83",
+                "text": "It gets less, so the slope is negative. The slope is −74 ÷ 4 = −37/2. For h = 0, T is 46 − (−37/2) × 2 = 46 − (−37) = 83."
+              },
+              {
+                "option": "T = −74h + 83",
+                "text": "−74 is the change for 4, not for one. The slope is −74 ÷ 4 = −37/2. For h = 0, T is 46 − (−37/2) × 2 = 46 − (−37) = 83."
+              },
+              {
+                "option": "T = −2/37 h + 83",
+                "text": "The slope is the change of T divided by the change of h. The slope is −74 ÷ 4 = −37/2. For h = 0, T is 46 − (−37/2) × 2 = 46 − (−37) = 83."
+              }
+            ],
+            "right": "T = −37/2 h + 83. The slope is −74 ÷ 4 = −37/2. For h = 0, T is 46 − (−37/2) × 2 = 46 − (−37) = 83."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A gym takes $36 to join. A month costs $31, and a locker costs $8 more a month. C is the cost in dollars of m months with a locker. Which function models this?",
+            "answer": "C = 39m + 36",
+            "wrong": [
+              {
+                "option": "C = 8m + 36",
+                "text": "$8 is only a part of the amount for each one. Each month costs 31 + 8 = 39 dollars, and the 36 dollars come once."
+              },
+              {
+                "option": "C = 36m + 39",
+                "text": "The $36 comes only once. Each month costs 31 + 8 = 39 dollars, and the 36 dollars come once."
+              },
+              {
+                "option": "C = 39m − 36",
+                "text": "The $36 is paid, so add it. Each month costs 31 + 8 = 39 dollars, and the 36 dollars come once."
+              }
+            ],
+            "right": "C = 39m + 36. Each month costs 31 + 8 = 39 dollars, and the 36 dollars come once."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A pool holds 3,000 gallons, and 10 gallons flow in every minute. V is the amount in gallons after t hours. Which function fits?",
+            "answer": "V = 600t + 3,000",
+            "wrong": [
+              {
+                "option": "V = 600t + 180,000",
+                "text": "The start does not depend on the time, so it stays the same. An hour has 60 minutes: 60 × 10 = 600. The start is 3,000."
+              },
+              {
+                "option": "V = −600t + 3,000",
+                "text": "It gets more, so the slope is positive. An hour has 60 minutes: 60 × 10 = 600. The start is 3,000."
+              },
+              {
+                "option": "V = 10t + 3,000",
+                "text": "An hour has 60 minutes, but t counts hours. An hour has 60 minutes: 60 × 10 = 600. The start is 3,000."
+              }
+            ],
+            "right": "V = 600t + 3,000. An hour has 60 minutes: 60 × 10 = 600. The start is 3,000."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "2 weeks after the start, a loan is still $1,222. After 6 weeks, it is $846. The change is steady. How many weeks after the start is it paid back?",
+            "answer": "15",
+            "wrong": [
+              {
+                "option": "17",
+                "text": "The first 2 count only once. The change for one is 376 ÷ 4 = 94. From 6 on, it takes 846 ÷ 94 = 9 more: 6 + 9 = 15."
+              },
+              {
+                "option": "21",
+                "text": "The first 6 count only once. The change for one is 376 ÷ 4 = 94. From 6 on, it takes 846 ÷ 94 = 9 more: 6 + 9 = 15."
+              },
+              {
+                "option": "16",
+                "text": "That is 1 too much. The change for one is 376 ÷ 4 = 94. From 6 on, it takes 846 ÷ 94 = 9 more: 6 + 9 = 15."
+              }
+            ],
+            "right": "15. The change for one is 376 ÷ 4 = 94. From 6 on, it takes 846 ÷ 94 = 9 more: 6 + 9 = 15."
+          }
+        ]
+      }
+    ]
+  }
+}

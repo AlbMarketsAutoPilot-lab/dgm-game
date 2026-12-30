@@ -1,0 +1,293 @@
+{
+  "id": "alg1-1.4.2",
+  "number": "1.4.2",
+  "name": "Rate of travel: word problems",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Distance = rate × time",
+      "text": "The formula d = rt can be turned around: t = d/r and r = d/t. In stories with two parts, write one expression for each part. Driving apart or toward each other: the distances add up. Catching up: both have come equally far, and the one who left later has less time. Wind or current is added in one direction and subtracted in the other. The average speed is the whole distance divided by the whole time, not the mean of the two speeds."
+    },
+    {
+      "heading": "Example",
+      "text": "d = 7,500 and r = 600 per hour: t = d/r = 7,500 ÷ 600 = **12.5** hours. The other way around, a speed of 600 per hour gives 600 × 12.5 = 7,500 in that time."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Mei and Lea are 620 km apart and drive toward each other, Mei at 100 km/h and Lea at 55 km/h. After how many hours do they meet?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "That is 1 too little. 100t + 55t = 620, so 155t = 620 and t = 4."
+            },
+            {
+              "option": "2",
+              "text": "That is 2 too little. 100t + 55t = 620, so 155t = 620 and t = 4."
+            },
+            {
+              "option": "1",
+              "text": "That is 3 too little. 100t + 55t = 620, so 155t = 620 and t = 4."
+            }
+          ],
+          "right": "4. 100t + 55t = 620, so 155t = 620 and t = 4."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Ana rides a bike at 10 km/h. Kai is 6 km behind and follows at 13 km/h. After how many hours does Kai catch up?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "In 3 hours, Kai gets 9 km closer. 13t = 10t + 6, so 3t = 6 and t = 2."
+            },
+            {
+              "option": "4",
+              "text": "That is 2 too much. 13t = 10t + 6, so 3t = 6 and t = 2."
+            },
+            {
+              "option": "5",
+              "text": "That is 3 too much. 13t = 10t + 6, so 3t = 6 and t = 2."
+            }
+          ],
+          "right": "2. 13t = 10t + 6, so 3t = 6 and t = 2."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A truck leaves a city at 40 km/h. Two hours later, a car leaves on the same route at 50 km/h. At which distance from the city, in km, does the car catch up?",
+          "answer": "400",
+          "wrong": [
+            {
+              "option": "80",
+              "text": "That is the head start. 50t = 40(t + 2), so 10t = 80 and t = 8. The distance is 50 × 8 = 400."
+            },
+            {
+              "option": "320",
+              "text": "That is how far the first one comes in 8 hours, but it drives longer. 50t = 40(t + 2), so 10t = 80 and t = 8. The distance is 50 × 8 = 400."
+            },
+            {
+              "option": "500",
+              "text": "The car drives 2 hours less than the truck. 50t = 40(t + 2), so 10t = 80 and t = 8. The distance is 50 × 8 = 400."
+            }
+          ],
+          "right": "400. 50t = 40(t + 2), so 10t = 80 and t = 8. The distance is 50 × 8 = 400."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Mei drives 250 km in 5 hours: a part on the highway at 80 km/h, and the rest on small roads at 30 km/h. How many hours is Mei on the highway?",
+          "answer": "2",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "That is 1 too little. 80t + 30(5 − t) = 250. Multiply out: 50t + 150 = 250, so 50t = 100 and t = 2."
+            },
+            {
+              "option": "5",
+              "text": "That is the time for the whole trip. 80t + 30(5 − t) = 250. Multiply out: 50t + 150 = 250, so 50t = 100 and t = 2."
+            },
+            {
+              "option": "3",
+              "text": "That is the time on small roads. 80t + 30(5 − t) = 250. Multiply out: 50t + 150 = 250, so 50t = 100 and t = 2."
+            }
+          ],
+          "right": "2. 80t + 30(5 − t) = 250. Multiply out: 50t + 150 = 250, so 50t = 100 and t = 2."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "With a wind of 90 km/h, a plane flies to a city in 5 hours. Against the same wind, the flight back takes 7 hours. How long is one way, in km?",
+          "answer": "3,150",
+          "wrong": [
+            {
+              "option": "540",
+              "text": "That is the speed without wind. 5(s + 90) = 7(s − 90), so 2s = 1,080 and s = 540. One way is 5 × 630 = 3,150."
+            },
+            {
+              "option": "2,700",
+              "text": "Add the wind to the speed. 5(s + 90) = 7(s − 90), so 2s = 1,080 and s = 540. One way is 5 × 630 = 3,150."
+            },
+            {
+              "option": "3,140",
+              "text": "That is 10 too little. 5(s + 90) = 7(s − 90), so 2s = 1,080 and s = 540. One way is 5 × 630 = 3,150."
+            }
+          ],
+          "right": "3,150. 5(s + 90) = 7(s − 90), so 2s = 1,080 and s = 540. One way is 5 × 630 = 3,150."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Mei drives to a town at 120 km/h and comes back on the same road at 105 km/h. How fast is Mei on average, there and back, in km/h?",
+          "answer": "112",
+          "wrong": [
+            {
+              "option": "105",
+              "text": "The average is greater than the lower speed. For 840 km one way it takes 7 hours there and 8 hours back: 1,680 ÷ 15 = 112."
+            },
+            {
+              "option": "15",
+              "text": "The average lies between the two speeds. For 840 km one way it takes 7 hours there and 8 hours back: 1,680 ÷ 15 = 112."
+            },
+            {
+              "option": "102",
+              "text": "That is 10 too little. For 840 km one way it takes 7 hours there and 8 hours back: 1,680 ÷ 15 = 112."
+            }
+          ],
+          "right": "112. For 840 km one way it takes 7 hours there and 8 hours back: 1,680 ÷ 15 = 112."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Distance = rate × time",
+        "text": "The formula d = rt can be turned around: t = d/r and r = d/t. In stories with two parts, write one expression for each part. Driving apart or toward each other: the distances add up. Catching up: both have come equally far, and the one who left later has less time. Wind or current is added in one direction and subtracted in the other. The average speed is the whole distance divided by the whole time, not the mean of the two speeds."
+      },
+      {
+        "heading": "Example",
+        "text": "d = 7,500 and r = 600 per hour: t = d/r = 7,500 ÷ 600 = **12.5** hours. The other way around, a speed of 600 per hour gives 600 × 12.5 = 7,500 in that time."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Kai and Ana start at the same place and drive in opposite directions, Kai at 60 mph and Ana at 50 mph. How many hours does it take until 770 miles lie between them?",
+            "answer": "7",
+            "wrong": [
+              {
+                "option": "13",
+                "text": "Ana drives, too. 60t + 50t = 770, so 110t = 770 and t = 7."
+              },
+              {
+                "option": "15",
+                "text": "Kai drives, too. 60t + 50t = 770, so 110t = 770 and t = 7."
+              },
+              {
+                "option": "77",
+                "text": "Both of them drive, so the speeds are added. 60t + 50t = 770, so 110t = 770 and t = 7."
+              }
+            ],
+            "right": "7. 60t + 50t = 770, so 110t = 770 and t = 7."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "Kai rides a bike at 10 mph. Sam is 54 miles behind and follows at 16 mph. How many hours does Sam need to catch up?",
+            "answer": "9",
+            "wrong": [
+              {
+                "option": "10",
+                "text": "In 10 hours, Sam gets 60 miles closer. 16t = 10t + 54, so 6t = 54 and t = 9."
+              },
+              {
+                "option": "11",
+                "text": "That is 2 too much. 16t = 10t + 54, so 6t = 54 and t = 9."
+              },
+              {
+                "option": "12",
+                "text": "That is 3 too much. 16t = 10t + 54, so 6t = 54 and t = 9."
+              }
+            ],
+            "right": "9. 16t = 10t + 54, so 6t = 54 and t = 9."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A bus leaves a city at 40 mph. Two hours later, a motorcycle leaves on the same route at 80 mph. How many hours does the motorcycle need to catch up?",
+            "answer": "2",
+            "wrong": [
+              {
+                "option": "1",
+                "text": "That is 1 too little. 80t = 40(t + 2), so 40t = 80 and t = 2."
+              },
+              {
+                "option": "4",
+                "text": "The motorcycle drives 2 hours less than the bus. 80t = 40(t + 2), so 40t = 80 and t = 2."
+              },
+              {
+                "option": "3",
+                "text": "Compare the two distances after 3 hours. 80t = 40(t + 2), so 40t = 80 and t = 2."
+              }
+            ],
+            "right": "2. 80t = 40(t + 2), so 40t = 80 and t = 2."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Sam drives 205 miles in 4 hours: a part on the highway at 70 mph, and the rest on small roads at 45 mph. How many hours is Sam on small roads?",
+            "answer": "3",
+            "wrong": [
+              {
+                "option": "1",
+                "text": "That is the time on the highway. 70t + 45(4 − t) = 205. Multiply out: 25t + 180 = 205, so 25t = 25 and t = 1. The rest is 4 − 1 = 3."
+              },
+              {
+                "option": "4",
+                "text": "Work out both distances and add them: the sum is too different. 70t + 45(4 − t) = 205. Multiply out: 25t + 180 = 205, so 25t = 25 and t = 1. The rest is 4 − 1 = 3."
+              },
+              {
+                "option": "5",
+                "text": "That is 2 too much. 70t + 45(4 − t) = 205. Multiply out: 25t + 180 = 205, so 25t = 25 and t = 1. The rest is 4 − 1 = 3."
+              }
+            ],
+            "right": "3. 70t + 45(4 − t) = 205. Multiply out: 25t + 180 = 205, so 25t = 25 and t = 1. The rest is 4 − 1 = 3."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "With a current of 5 mph, a boat goes down a river in 3 hours. Against the current, the way back takes 4 hours. What is the speed of the boat in still water, in mph?",
+            "answer": "35",
+            "wrong": [
+              {
+                "option": "30",
+                "text": "That is the speed against the current. 3(s + 5) = 4(s − 5), so s = 35."
+              },
+              {
+                "option": "34",
+                "text": "That is 1 too little. 3(s + 5) = 4(s − 5), so s = 35."
+              },
+              {
+                "option": "70",
+                "text": "Look at the equation again: this is twice as fast. 3(s + 5) = 4(s − 5), so s = 35."
+              }
+            ],
+            "right": "35. 3(s + 5) = 4(s − 5), so s = 35."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Mei drives to a town at 30 mph and comes back on the same road at 20 mph. There and back take 5 hours of driving. How many miles is it to the town?",
+            "answer": "60",
+            "wrong": [
+              {
+                "option": "50",
+                "text": "The two ways do not take the same time. 30t = 20(5 − t), so 50t = 100 and t = 2. The distance is 30 × 2 = 60."
+              },
+              {
+                "option": "40",
+                "text": "That is 20 too little. 30t = 20(5 − t), so 50t = 100 and t = 2. The distance is 30 × 2 = 60."
+              },
+              {
+                "option": "63",
+                "text": "The two ways do not take the same time. 30t = 20(5 − t), so 50t = 100 and t = 2. The distance is 30 × 2 = 60."
+              }
+            ],
+            "right": "60. 30t = 20(5 − t), so 50t = 100 and t = 2. The distance is 30 × 2 = 60."
+          }
+        ]
+      }
+    ]
+  }
+}

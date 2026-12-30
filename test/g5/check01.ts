@@ -265,7 +265,7 @@ export function checkT1(q: Question): boolean | null {
   if ((m = /A time of (\S+) seconds is shown as what\?$/.exec(Q)) || (m = /calculator shows (\S+)\. The answer must be written in thousandths/.exec(Q)) || (m = /A judge gives (\S+)\. What does the board show\?$/.exec(Q))) {
     const x = m[1].replace(/\.$/, ""); expect(places(A), A).toBe(3); expect(A.startsWith(x), A).toBe(true); return one(q, V(x));
   }
-  if ((m = /^(?:In which number is the (\d) worth (\S+?)|Which number has a (\d) with a value of (\S+?))\?$/.exec(Q))) {
+  if ((m = /^(?:In which number is the (\d) worth (\S+?)|Which number has an? (\d) with a value of (\S+?))\?$/.exec(Q))) {
     const d = Number(m[1] ?? m[3]), x = V(m[2] ?? m[4]);
     return pred(q, (o) => close(d * onlyAt(o, d), x));
   }

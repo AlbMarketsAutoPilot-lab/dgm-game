@@ -1,0 +1,149 @@
+{
+  "id": "alg1-10.7.2",
+  "number": "10.7.2",
+  "name": "Find the inverse of a linear function",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Undo the steps in the other order",
+      "text": "f(x) = 3x + 5 multiplies by 3 and then adds 5. The inverse undoes this: it subtracts 5 first and then divides by 3. You can find it with an equation, too. Write y for f(x), switch x and y, and solve for y. If x stands with a fraction, multiply by the fraction turned over, and multiply the other number as well. To find only one value of the inverse, solve f(x) = that number. The graphs of f and its inverse are mirror images over the line y = x."
+    },
+    {
+      "heading": "Example",
+      "text": "f(x) = 20x + 900: x = 20y + 900, so y = (x − 900)/20. The inverse is **(x − 900)/20**, and f⁻¹(940) = 2."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "f(x) = 12x − 4. What is f⁻¹(x)?",
+          "answer": "(x + 4)/12",
+          "wrong": [
+            {
+              "option": "x/12 + 4",
+              "text": "Divide the whole left side by 12, also the 4. Switch x and y: x = 12y − 4. Add 4, and then divide by 12."
+            },
+            {
+              "option": "(x − 4)/12",
+              "text": "Undo the −4: add it. Switch x and y: x = 12y − 4. Add 4, and then divide by 12."
+            },
+            {
+              "option": "1/(12x − 4)",
+              "text": "The ⁻¹ does not mean 1 divided by f(x). It undoes f. Switch x and y: x = 12y − 4. Add 4, and then divide by 12."
+            }
+          ],
+          "right": "(x + 4)/12. Switch x and y: x = 12y − 4. Add 4, and then divide by 12."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "f(x) = (x − 4)/6. What is f⁻¹(x)?",
+          "answer": "6x + 4",
+          "wrong": [
+            {
+              "option": "(x + 4)/6",
+              "text": "Undo the division: multiply by 6. Switch x and y: x = (y − 4)/6. Multiply by 6, and then add 4."
+            },
+            {
+              "option": "6x + 24",
+              "text": "Multiply by 6 first. The 4 is undone after that. Switch x and y: x = (y − 4)/6. Multiply by 6, and then add 4."
+            },
+            {
+              "option": "6x − 4",
+              "text": "Undo the −4: add it. Switch x and y: x = (y − 4)/6. Multiply by 6, and then add 4."
+            }
+          ],
+          "right": "6x + 4. Switch x and y: x = (y − 4)/6. Multiply by 6, and then add 4."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Find f⁻¹(15) for f(x) = −5x − 5.",
+          "answer": "−4",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "Watch the signs when you divide. Solve −5x − 5 = 15: −5x = 20, so x = −4."
+            },
+            {
+              "option": "20",
+              "text": "Divide by −5 at the end. Solve −5x − 5 = 15: −5x = 20, so x = −4."
+            },
+            {
+              "option": "2",
+              "text": "First add 5, and then divide. Solve −5x − 5 = 15: −5x = 20, so x = −4."
+            }
+          ],
+          "right": "−4. Solve −5x − 5 = 15: −5x = 20, so x = −4."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "f(x) = −5/6 x − 15. What is f⁻¹(x)?",
+          "answer": "−6/5 x − 18",
+          "wrong": [
+            {
+              "option": "−6/5 x + 18",
+              "text": "Undo the −15: add it. Switch x and y: x = −5/6 y − 15. Add 15, and then multiply everything by −6/5."
+            },
+            {
+              "option": "6/5 x + 18",
+              "text": "Turning the fraction over does not change its sign. Switch x and y: x = −5/6 y − 15. Add 15, and then multiply everything by −6/5."
+            },
+            {
+              "option": "−6/5 x + 15",
+              "text": "Multiply the 15 by −6/5, too. Switch x and y: x = −5/6 y − 15. Add 15, and then multiply everything by −6/5."
+            }
+          ],
+          "right": "−6/5 x − 18. Switch x and y: x = −5/6 y − 15. Add 15, and then multiply everything by −6/5."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A choir knows f(x) = 3x + 52 songs after x months. What is f⁻¹(x), the number of months for x songs?",
+          "answer": "(x − 52)/3",
+          "wrong": [
+            {
+              "option": "3x − 52",
+              "text": "Divide by 3. Do not multiply. Take the 52 away, and divide the rest by 3. In the inverse, x is the number that f gives."
+            },
+            {
+              "option": "x/3 − 52",
+              "text": "Take the 52 away before you divide. Take the 52 away, and divide the rest by 3. In the inverse, x is the number that f gives."
+            },
+            {
+              "option": "1/(3x + 52)",
+              "text": "The ⁻¹ does not mean 1 divided by f(x). It undoes f. Take the 52 away, and divide the rest by 3. In the inverse, x is the number that f gives."
+            }
+          ],
+          "right": "(x − 52)/3. Take the 52 away, and divide the rest by 3. In the inverse, x is the number that f gives."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "f(x) = −7x + b and f⁻¹(12) = 1. What is b?",
+          "answer": "19",
+          "wrong": [
+            {
+              "option": "−19",
+              "text": "Watch the sign when you solve for b. f⁻¹(12) = 1 means f(1) = 12. So −7 × 1 + b is 12. That gives b = 19."
+            },
+            {
+              "option": "12",
+              "text": "That would be right only for x = 0. f⁻¹(12) = 1 means f(1) = 12. So −7 × 1 + b is 12. That gives b = 19."
+            },
+            {
+              "option": "11",
+              "text": "Multiply 1 by −7 first. f⁻¹(12) = 1 means f(1) = 12. So −7 × 1 + b is 12. That gives b = 19."
+            }
+          ],
+          "right": "19. f⁻¹(12) = 1 means f(1) = 12. So −7 × 1 + b is 12. That gives b = 19."
+        }
+      ]
+    }
+  ]
+}

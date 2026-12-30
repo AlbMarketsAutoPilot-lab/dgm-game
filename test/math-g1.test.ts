@@ -33,6 +33,19 @@ function checkG1(q: Question): boolean {
   const evalSide = (e: string) => { const [x, op, y] = e.trim().split(" "); return op === undefined ? N2(x) : op === "+" ? N2(x) + N2(y) : N2(x) - N2(y); };
   const holds = (o: string) => { const [l, r] = o.split(" = "); return r !== undefined && evalSide(l) === evalSide(r); };
   const takeOf = (p: CountPic): [number, number] => { if (p.kind === "away" || p.kind === "trainAway") return [p.n, p.k]; if (p.kind === "hops" && p.back) return [p.start, p.n]; throw new Error(`no taking away in ${p.kind}`); };
+  // ---- sister chapters of 25 Dec 2026 (1.6.3, 3.9.2, 4.6.1): from the picture and the numbers ----
+  {
+    const p = q.pic as CountPic | undefined, Q = q.question, is = (t: number) => exactlyOne((o) => N2(o) === t);
+    const cnt = (w: string) => { if (p?.kind !== "pair") throw new Error(`no two rows: ${Q}`); const all = [...p.top, ...p.bottom], n = all.filter((t) => NOUN[t as keyof typeof NOUN].includes(w as never)).length; expect(n, `${Q}: ${w}`).toBeGreaterThan(0); return n; };
+    if ((m = /^How many fewer (\w+) are there than (\w+)\?$/.exec(Q)) && p?.kind === "pair") { const d = cnt(m[2]) - cnt(m[1]); expect(d).toBeGreaterThan(0); return is(d); }
+    if ((m = /^How many (\w+) must go away to leave as many \1 as (\w+)\?$/.exec(Q))) { const d = cnt(m[1]) - cnt(m[2]); expect(d).toBeGreaterThan(0); return is(d); }
+    if (Q === "Which one is true?" && p?.kind === "pair") return exactlyOne((o) => { const x = /^(\d+) (more|fewer) (\w+) than (\w+)$/.exec(o)!; return (cnt(x[3]) - cnt(x[4])) * (x[2] === "more" ? 1 : -1) === N2(x[1]); });
+    if ((m = /^(\w+) says (.+? = \d+)\. (\w+) says (.+? = \d+)\. Who is right\?$/.exec(Q))) { expect(m[1]).not.toBe(m[3]); const a = holds(m[2]), b = holds(m[4]), [x, y] = [m[1], m[3]]; return exactlyOne((o) => o === (a ? (b ? "Both" : `Only ${x}`) : b ? `Only ${y}` : "Neither")); }
+    if ((m = /^(\w+) says (\d+ [+−] \d+) = (\d+)\. What should \1 change\?$/.exec(Q))) { const v = evalSide(m[2]), x = N2(m[3]); expect(v).not.toBe(x); return exactlyOne((o) => o === `Write ${v} for ${x}`); }
+    if ((m = /^(\w+) says (\d+ \+ \d+) is more than (\d+ \+ \d+)\. Is \1 right\?$/.exec(Q))) { const a = evalSide(m[2]), b = evalSide(m[3]); expect(a).not.toBe(b); return exactlyOne((o) => o === (a > b ? `Yes: ${a} is more than ${b}` : `No: ${a} is less than ${b}`)); }
+    if ((m = /^(\d+) plus a number makes (\d+)\. Which subtraction finds the number\?$/.exec(Q))) { const [k, n] = [N2(m[1]), N2(m[2])]; return exactlyOne((o) => o === `${n} − ${k}`); }
+    if ((m = /^\w+ has (\d+) (\w+) in two bags\. (\d+) are in the first bag\. How many are in the second bag\?$/.exec(Q))) return is(N2(m[1]) - N2(m[3]));
+  }
   // ---- Topic 16: step up to Grade 2, every answer worked out again from the numbers, the pictures and the words ----
   {
     const p16 = q.pic as CountPic | undefined, N0 = (x: string) => Number(x), is = (t: number) => exactlyOne((o) => N0(o) === t), even = (x: number) => x % 2 === 0;
@@ -108,7 +121,7 @@ function checkG1(q: Question): boolean {
     if ((k = /^What is (\d+) − (\d+)\? Use the jumps back on the number line\.$/.exec(q.question))) {
       if (p16?.kind !== "jumps") throw new Error("no jumps"); expect([p16.start, p16.steps.length, p16.steps.every((s) => s === -1)]).toEqual([N0(k[1]), N0(k[2]), true]); return is(N0(k[1]) - N0(k[2]));
     }
-    if ((k = /^To take (\d+) from (\d+), break a ten: \2 is (\d+) tens and ___ ones\.$/.exec(q.question))) { const a = N0(k[2]); expect(N0(k[3])).toBe(td(a) - 1); return is(a - 10 * (td(a) - 1)); }
+    if ((k = /^To take (\d+) from (\d+), break a ten: \2 is (\d+) tens? and ___ ones\.$/.exec(q.question))) { const a = N0(k[2]); expect(N0(k[3])).toBe(td(a) - 1); return is(a - 10 * (td(a) - 1)); }
     // coins
     const VAL: Record<string, number> = { penny: 1, pennies: 1, nickel: 5, nickels: 5, dime: 10, dimes: 10, quarter: 25, quarters: 25, "half dollar": 50, "half dollars": 50, "dollar coin": 100, "dollar coins": 100 };
     const CV16: Record<string, number> = { p: 1, n: 5, d: 10, q: 25, h: 50, u: 100 }, cents = (o: string) => { const z = /^(\d+)¢$/.exec(o); return z ? N0(z[1]) : NaN; }, isC = (t: number) => exactlyOne((o) => cents(o) === t);
@@ -1238,7 +1251,7 @@ function checkG1(q: Question): boolean {
     if (p7!.kind !== "tenRows" || !p7.counts) throw new Error("no rows"); expect(p7.counts.some((k) => k < 10)).toBe(true); return exactlyOne((o) => N(o) === countIn(p7, m![1]));
   }
   if ((m = /^How do you write (.+)\?$/.exec(q.question))) { const n = Array.from({ length: 121 }, (_, i) => i).find((i) => numberWord(i) === m![1]); expect(n, m[1]).toBeDefined(); return exactlyOne((o) => N(o) === n); }
-  if ((m = /^(\w+) has (\d+) bags of 10 (\w+) and (\d+) more \3\. How many \3 does \1 have\?$/.exec(q.question))) return exactlyOne((o) => N(o) === 10 * N(m![2]) + N(m![4]));
+  if ((m = /^(\w+) has (\d+) bags of 10 (\w+?)s and (\d+) more \3s?\. How many \3s does \1 have\?$/.exec(q.question))) return exactlyOne((o) => N(o) === 10 * N(m![2]) + N(m![4]));
   if ((m = /^(\w+) skip-counts by (twos|fives|tens), starting at (\d+): ([\d, ]+), … Which of these numbers will \1 say\?$/.exec(q.question))) {
     const d = STEP[m[2]], s0 = N(m[3]), l = list(m[4]); expect([l[0], steps(l, d)]).toEqual([s0, true]); return exactlyOne((o) => N(o) >= s0 && (N(o) - s0) % d === 0);
   }

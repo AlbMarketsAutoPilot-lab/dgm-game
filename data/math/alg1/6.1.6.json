@@ -1,0 +1,149 @@
+{
+  "id": "alg1-6.1.6",
+  "number": "6.1.6",
+  "name": "Simplify expressions involving rational exponents",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Use the laws one after the other",
+      "text": "Do the outer exponents first: multiply the exponents inside the parentheses, and do not forget the number. Then add the exponents where equal bases are multiplied, and subtract them where they are divided. At the end, look at the signs. A negative exponent means 1 divided by the power, so x^(−1/2) is 1/x^(1/2). It does not make the value negative. Each letter keeps its own exponent."
+    },
+    {
+      "heading": "Example",
+      "text": "(100x)^(1/2) × x^(1/10) is 10 times x^(1/2) times x^(1/10). The exponents add up to 6/10, so the result is **10x^(3/5)**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which expression is equal to y^(1/3) × y^(3/4) ÷ y^(1/2)?",
+          "answer": "y^(7/12)",
+          "wrong": [
+            {
+              "option": "y^(13/12)",
+              "text": "The last part is still missing: subtract 1/2. Add, then subtract: 1/3 + 3/4 = 13/12, and 13/12 − 1/2 = 7/12."
+            },
+            {
+              "option": "y^(1/2)",
+              "text": "Add for a multiplication and subtract for a division. Do not multiply the exponents. Add, then subtract: 1/3 + 3/4 = 13/12, and 13/12 − 1/2 = 7/12."
+            },
+            {
+              "option": "y^(−11/12)",
+              "text": "The first sign is a multiplication, so add 3/4. Add, then subtract: 1/3 + 3/4 = 13/12, and 13/12 − 1/2 = 7/12."
+            }
+          ],
+          "right": "y^(7/12). Add, then subtract: 1/3 + 3/4 = 13/12, and 13/12 − 1/2 = 7/12."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Simplify n^(−5/6) × n^(1/2), with positive exponents only. What do you get?",
+          "answer": "1/n^(1/3)",
+          "wrong": [
+            {
+              "option": "n^(1/3)",
+              "text": "The exponent is −1/3. The minus sign means 1 divided by the power. The exponent is 1/2 − 5/6 = −1/3, so it is 1 divided by n^(1/3)."
+            },
+            {
+              "option": "−n^(1/3)",
+              "text": "A negative exponent does not make the value negative. It means 1 divided by the power. The exponent is 1/2 − 5/6 = −1/3, so it is 1 divided by n^(1/3)."
+            },
+            {
+              "option": "1/n^(5/12)",
+              "text": "Do not multiply the exponents here. The exponent is 1/2 − 5/6 = −1/3, so it is 1 divided by n^(1/3)."
+            }
+          ],
+          "right": "1/n^(1/3). The exponent is 1/2 − 5/6 = −1/3, so it is 1 divided by n^(1/3)."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Simplify (a^(1/6))⁶ ÷ a^(1/2). What do you get?",
+          "answer": "a^(1/2)",
+          "wrong": [
+            {
+              "option": "a^(3/2)",
+              "text": "For a division, subtract the exponents. 1/6 × 6 = 1, and 1 − 1/2 = 1/2."
+            },
+            {
+              "option": "a^(17/3)",
+              "text": "A power of a power: multiply the exponents. Do not add them. 1/6 × 6 = 1, and 1 − 1/2 = 1/2."
+            },
+            {
+              "option": "a²",
+              "text": "First multiply by 6. Then subtract the exponents. 1/6 × 6 = 1, and 1 − 1/2 = 1/2."
+            }
+          ],
+          "right": "a^(1/2). 1/6 × 6 = 1, and 1 − 1/2 = 1/2."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which expression is equal to (125a)^(1/3) × a^(1/3)?",
+          "answer": "5a^(2/3)",
+          "wrong": [
+            {
+              "option": "(125a)^(2/3)",
+              "text": "The second part has only a as its base, so add the exponents of a only. The cube root of 125 is 5. For a: 1/3 + 1/3 = 2/3."
+            },
+            {
+              "option": "125a^(2/3)",
+              "text": "The exponent 1/3 belongs to 125, too: take its cube root. The cube root of 125 is 5. For a: 1/3 + 1/3 = 2/3."
+            },
+            {
+              "option": "5a^(1/9)",
+              "text": "Add the exponents. Do not multiply them. The cube root of 125 is 5. For a: 1/3 + 1/3 = 2/3."
+            }
+          ],
+          "right": "5a^(2/3). The cube root of 125 is 5. For a: 1/3 + 1/3 = 2/3."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Simplify (x^(3/4)y^(1/2))⁴ ÷ x^(7/4). What do you get?",
+          "answer": "x^(5/4)y²",
+          "wrong": [
+            {
+              "option": "x^(12/7)y²",
+              "text": "Subtract the exponents of x. Do not divide them. For x: 3/4 × 4 = 3, and 3 − 7/4 = 5/4. For y: 1/2 × 4 = 2."
+            },
+            {
+              "option": "x^(19/4)y²",
+              "text": "For a division, subtract the exponents of x. For x: 3/4 × 4 = 3, and 3 − 7/4 = 5/4. For y: 1/2 × 4 = 2."
+            },
+            {
+              "option": "x³y^(9/2)",
+              "text": "A power of a power: multiply the exponents. Do not add them. For x: 3/4 × 4 = 3, and 3 − 7/4 = 5/4. For y: 1/2 × 4 = 2."
+            }
+          ],
+          "right": "x^(5/4)y². For x: 3/4 × 4 = 3, and 3 − 7/4 = 5/4. For y: 1/2 × 4 = 2."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which expression with positive exponents is equal to (729x⁻¹²)^(2/3)?",
+          "answer": "81/x⁸",
+          "wrong": [
+            {
+              "option": "729/x⁸",
+              "text": "Take the cube root of 729, too. For x: −12 × 2/3 = −8. For 729: the cube root is 9, and 9² = 81."
+            },
+            {
+              "option": "81x⁸",
+              "text": "The exponent of x is negative, so x goes under the line. For x: −12 × 2/3 = −8. For 729: the cube root is 9, and 9² = 81."
+            },
+            {
+              "option": "x⁸/81",
+              "text": "Only x has a negative exponent. The 81 stays above the line. For x: −12 × 2/3 = −8. For 729: the cube root is 9, and 9² = 81."
+            }
+          ],
+          "right": "81/x⁸. For x: −12 × 2/3 = −8. For 729: the cube root is 9, and 9² = 81."
+        }
+      ]
+    }
+  ]
+}

@@ -12,7 +12,7 @@ import type { IntroPart, Level, Question } from "../course";
 import { textQ } from "../g1";
 import { both, sys } from "../both";
 import { C, lv, nq9, re9, total } from "./shared";
-import { L12, pl12, some12, UW12 } from "./t12";
+import { L12, pl12, some12, UW12 } from "./length12";
 
 type LT15 = { one: string; many: string; unit: "in" | "cm"; lo: number; hi: number };
 /** Things measured for line plots, with real lengths: whole centimeters in Metric, whole inches in US (owner, 11 Dec 2026). */

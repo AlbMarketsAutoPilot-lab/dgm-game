@@ -1,0 +1,293 @@
+{
+  "id": "alg1-8.5.1",
+  "number": "8.5.1",
+  "name": "Write linear, quadratic, and exponential functions from tables",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Differences, second differences, quotients",
+      "text": "Look at equal steps of x. If the differences are equal, the function is linear, mx + b, and the difference is m. If the quotients are equal, it is exponential, a × b^(x), and the quotient is b. If the differences of the differences are equal, it is quadratic, and these second differences are 2a. The value at x = 0 is the number at the end, or the start of an exponential function. If the values mirror each other, use the vertex form. Test the rule with a second value."
+    },
+    {
+      "heading": "Example",
+      "text": "70, 120, 270, 520 for x = 0, 1, 2, 3: the second differences are 100, so a = 50. The rule is **50x² + 70**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is f(x) in this table?",
+          "answer": "5x² + 7",
+          "wrong": [
+            {
+              "option": "5x + 7",
+              "text": "That fits only x = 0 and x = 1. At x = 2, the value must be 27. At x = 0, the value is 7. The second differences are all 10, so the number in front of x² is 5."
+            },
+            {
+              "option": "10x² + 7",
+              "text": "At x = 1, the value must be 12. At x = 0, the value is 7. The second differences are all 10, so the number in front of x² is 5."
+            },
+            {
+              "option": "5x² − 7",
+              "text": "At x = 0, the value is 7. At x = 0, the value is 7. The second differences are all 10, so the number in front of x² is 5."
+            }
+          ],
+          "right": "5x² + 7. At x = 0, the value is 7. The second differences are all 10, so the number in front of x² is 5.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "f(x)"
+            ],
+            "rows": [
+              [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              [
+                "7",
+                "12",
+                "27",
+                "52",
+                "87"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which rule gives the values f(x) in this table?",
+          "answer": "9x + 8",
+          "wrong": [
+            {
+              "option": "−9x + 8",
+              "text": "The values grow from left to right. Each step adds 9, and the value at x = 0 is 8."
+            },
+            {
+              "option": "9x − 10",
+              "text": "−10 is the value at x = −2. At x = 0, it is 8. Each step adds 9, and the value at x = 0 is 8."
+            },
+            {
+              "option": "8x + 9",
+              "text": "8 is the value at x = 0, and 9 is the change for each step. They are switched here. Each step adds 9, and the value at x = 0 is 8."
+            }
+          ],
+          "right": "9x + 8. Each step adds 9, and the value at x = 0 is 8.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "f(x)"
+            ],
+            "rows": [
+              [
+                "−2",
+                "−1",
+                "0",
+                "1",
+                "2"
+              ],
+              [
+                "−10",
+                "−1",
+                "8",
+                "17",
+                "26"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which rule gives the values f(x) in this table?",
+          "answer": "2(x − 1)² + 10",
+          "wrong": [
+            {
+              "option": "−2(x − 1)² + 10",
+              "text": "From x = 1, the values go up on both sides. The values are the same on both sides of x = 1, so the vertex is (1, 10). One step to the side changes the value by 2."
+            },
+            {
+              "option": "(x − 1)² + 10",
+              "text": "One step from x = 1, the value changes by 2. The values are the same on both sides of x = 1, so the vertex is (1, 10). One step to the side changes the value by 2."
+            },
+            {
+              "option": "2(x − 1)² + 12",
+              "text": "12 is the value at x = 0. At the turning point, it is 10. The values are the same on both sides of x = 1, so the vertex is (1, 10). One step to the side changes the value by 2."
+            }
+          ],
+          "right": "2(x − 1)² + 10. The values are the same on both sides of x = 1, so the vertex is (1, 10). One step to the side changes the value by 2.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "f(x)"
+            ],
+            "rows": [
+              [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              [
+                "12",
+                "10",
+                "12",
+                "18",
+                "28"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is f(x) in this table?",
+          "answer": "−4x² + 2x − 7",
+          "wrong": [
+            {
+              "option": "−4x² + 2x − 9",
+              "text": "The last number is the value at x = 0, −7. The second differences are all −8, so a = −4. At x = 0, the value is −7. From x = 0 to x = 1, it changes by a + b = −2, so b = 2."
+            },
+            {
+              "option": "−2x − 7",
+              "text": "The differences are not equal, so the function is not linear. The second differences are all −8, so a = −4. At x = 0, the value is −7. From x = 0 to x = 1, it changes by a + b = −2, so b = 2."
+            },
+            {
+              "option": "−8x² + 2x − 7",
+              "text": "The second differences are 2a, so a is half of −8. The second differences are all −8, so a = −4. At x = 0, the value is −7. From x = 0 to x = 1, it changes by a + b = −2, so b = 2."
+            }
+          ],
+          "right": "−4x² + 2x − 7. The second differences are all −8, so a = −4. At x = 0, the value is −7. From x = 0 to x = 1, it changes by a + b = −2, so b = 2.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "f(x)"
+            ],
+            "rows": [
+              [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              [
+                "−7",
+                "−9",
+                "−19",
+                "−37",
+                "−63"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The pattern goes on. What is f(7)?",
+          "answer": "78",
+          "wrong": [
+            {
+              "option": "−78",
+              "text": "The number is right, but its sign is wrong. Each step adds 9, so the function is linear. Go on step by step: 60, 69, 78."
+            },
+            {
+              "option": "87",
+              "text": "That is f(8), one step too far. Each step adds 9, so the function is linear. Go on step by step: 60, 69, 78."
+            },
+            {
+              "option": "79",
+              "text": "That is 1 too much. Each step adds 9, so the function is linear. Go on step by step: 60, 69, 78."
+            }
+          ],
+          "right": "78. Each step adds 9, so the function is linear. Go on step by step: 60, 69, 78.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "f(x)"
+            ],
+            "rows": [
+              [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              [
+                "15",
+                "24",
+                "33",
+                "42",
+                "51"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "App users after t weeks, in hundreds: what is the rule?",
+          "answer": "5 × 2^(t)",
+          "wrong": [
+            {
+              "option": "5t + 5",
+              "text": "The differences grow, so the function is not linear. The table starts with 5, and each step multiplies by 2."
+            },
+            {
+              "option": "5t² + 5",
+              "text": "At t = 2, the value must be 20. The table starts with 5, and each step multiplies by 2."
+            },
+            {
+              "option": "10 × 2^(t)",
+              "text": "10 is the value at t = 1, not at t = 0. The table starts with 5, and each step multiplies by 2."
+            }
+          ],
+          "right": "5 × 2^(t). The table starts with 5, and each step multiplies by 2.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "t",
+              "Number"
+            ],
+            "rows": [
+              [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              [
+                "5",
+                "10",
+                "20",
+                "40",
+                "80"
+              ]
+            ],
+            "xy": true
+          }
+        }
+      ]
+    }
+  ]
+}

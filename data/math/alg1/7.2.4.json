@@ -1,0 +1,149 @@
+{
+  "id": "alg1-7.2.4",
+  "number": "7.2.4",
+  "name": "Multiply two binomials",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Four products",
+      "text": "In (a + b)(c + d), each term of the first binomial is multiplied by each term of the second one. That gives four products: first times first, the two middle ones, and last times last. Mind the signs. The two middle products are often like terms, so combine them. Never forget them: (x + 20)(x + 30) is more than x² + 600. If a number is missing in a factor, use the last number, which is the product of the two last terms."
+    },
+    {
+      "heading": "Example",
+      "text": "(10x − 7)(10x + 20): the products are 100x², 200x, −70x and −140. The result is **100x² + 130x − 140**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Multiply (m + 6)(m + 5). Which polynomial do you get?",
+          "answer": "m² + 11m + 30",
+          "wrong": [
+            {
+              "option": "m² + m + 30",
+              "text": "One middle product is 5m. Check its sign. The four products are m², 5m, 6m and 30. The two middle ones add up to 11m."
+            },
+            {
+              "option": "m² + 11m − 30",
+              "text": "The last product is 30. Check its sign. The four products are m², 5m, 6m and 30. The two middle ones add up to 11m."
+            },
+            {
+              "option": "m² + 6m + 30",
+              "text": "One of the four products is missing. The four products are m², 5m, 6m and 30. The two middle ones add up to 11m."
+            }
+          ],
+          "right": "m² + 11m + 30. The four products are m², 5m, 6m and 30. The two middle ones add up to 11m."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Expand (5x + 8)(2x + 1). What is it in standard form?",
+          "answer": "10x² + 21x + 8",
+          "wrong": [
+            {
+              "option": "10x² + 21x − 8",
+              "text": "The last product is 8. Check its sign. The four products are 10x², 5x, 16x and 8. The two middle ones add up to 21x."
+            },
+            {
+              "option": "10x² + 8",
+              "text": "Only the first terms and the last terms are multiplied. The two middle products are missing. The four products are 10x², 5x, 16x and 8. The two middle ones add up to 21x."
+            },
+            {
+              "option": "10x² + 11x + 8",
+              "text": "One middle product is 5x. Check its sign. The four products are 10x², 5x, 16x and 8. The two middle ones add up to 21x."
+            }
+          ],
+          "right": "10x² + 21x + 8. The four products are 10x², 5x, 16x and 8. The two middle ones add up to 21x."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Multiply (x + 5y)(6x − 6y). Which polynomial do you get?",
+          "answer": "6x² + 24xy − 30y²",
+          "wrong": [
+            {
+              "option": "6x² + 24xy − y²",
+              "text": "The last terms are multiplied, not added. The four products are 6x², −6xy, 30xy and −30y². The two middle ones add up to 24xy."
+            },
+            {
+              "option": "6x² − 6xy − 30y²",
+              "text": "One of the four products is missing. The four products are 6x², −6xy, 30xy and −30y². The two middle ones add up to 24xy."
+            },
+            {
+              "option": "6x² − 36xy − 30y²",
+              "text": "One middle product is 30xy. Check its sign. The four products are 6x², −6xy, 30xy and −30y². The two middle ones add up to 24xy."
+            }
+          ],
+          "right": "6x² + 24xy − 30y². The four products are 6x², −6xy, 30xy and −30y². The two middle ones add up to 24xy."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which number must k be, so that (x + k)(x + 6) = x² + x − 30?",
+          "answer": "−5",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "Here k times 6 must give −30. Check the sign. The last number is (−5) × 6 = −30."
+            },
+            {
+              "option": "1",
+              "text": "That is the number of the middle term. It is the sum of two products. The last number is (−5) × 6 = −30."
+            },
+            {
+              "option": "−4",
+              "text": "That is 1 too much. The last number is (−5) × 6 = −30."
+            }
+          ],
+          "right": "−5. The last number is (−5) × 6 = −30."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Multiply (n² − 1)(n² − 5). Which polynomial do you get?",
+          "answer": "n⁴ − 6n² + 5",
+          "wrong": [
+            {
+              "option": "n³ − 6n² + 5",
+              "text": "The exponents of the first terms are added. The four products are n⁴, −5n², −n² and 5. The two middle ones add up to −6n²."
+            },
+            {
+              "option": "n⁴ + 5",
+              "text": "Only the first terms and the last terms are multiplied. The two middle products are missing. The four products are n⁴, −5n², −n² and 5. The two middle ones add up to −6n²."
+            },
+            {
+              "option": "n⁴ − 4n² + 5",
+              "text": "One middle product is −n². Check its sign. The four products are n⁴, −5n², −n² and 5. The two middle ones add up to −6n²."
+            }
+          ],
+          "right": "n⁴ − 6n² + 5. The four products are n⁴, −5n², −n² and 5. The two middle ones add up to −6n²."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Kim writes (x + 7)(x + 9) = x² + 63. Which term is missing?",
+          "answer": "16x",
+          "wrong": [
+            {
+              "option": "−16x",
+              "text": "Check the signs of the two middle products. The middle products are 9x and 7x. Together they are 16x."
+            },
+            {
+              "option": "9x",
+              "text": "There are two middle products. This is only one of them. The middle products are 9x and 7x. Together they are 16x."
+            },
+            {
+              "option": "7x",
+              "text": "There are two middle products. This is only one of them. The middle products are 9x and 7x. Together they are 16x."
+            }
+          ],
+          "right": "16x. The middle products are 9x and 7x. Together they are 16x."
+        }
+      ]
+    }
+  ]
+}

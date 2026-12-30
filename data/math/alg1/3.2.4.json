@@ -1,0 +1,349 @@
+{
+  "id": "alg1-3.2.4",
+  "number": "3.2.4",
+  "name": "Identify linear functions from tables",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The same rate everywhere",
+      "text": "A function is linear if its rate of change is always the same. Divide the change of f(x) by the change of x for each step of the table. The steps of x may be different: then the changes of f(x) must be different, too, but the quotient stays the same. If one quotient differs, the function is not linear. If a value is missing, use the slope from two complete columns to find it."
+    },
+    {
+      "heading": "Example",
+      "text": "x: 100, 200, 500 and f(x): 30, 50, 110. The changes are 20 for 100 and 60 for 300. Both times the slope is **20/100**: linear."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "In which table is f a linear function?",
+          "answer": "x: 0, 1, 2, 5; f(x): −12, −9, −6, 3",
+          "wrong": [
+            {
+              "option": "x: 0, 1, 5, 8; f(x): 9, 12, 15, 18",
+              "text": "Here f(x) always changes by the same amount, but the steps of x are different. The change of f(x) divided by the change of x is always 3."
+            },
+            {
+              "option": "x: 1, 2, 4, 6; f(x): 7, 10, 22, 42",
+              "text": "The rate of change gets greater and greater. The change of f(x) divided by the change of x is always 3."
+            },
+            {
+              "option": "x: 2, 6, 8, 10; f(x): 11, 31, 42, 51",
+              "text": "One value does not fit the others. The change of f(x) divided by the change of x is always 3."
+            }
+          ],
+          "right": "x: 0, 1, 2, 5; f(x): −12, −9, −6, 3. The change of f(x) divided by the change of x is always 3.",
+          "optionPics": {
+            "x: 0, 1, 2, 5; f(x): −12, −9, −6, 3": {
+              "kind": "rtab",
+              "heads": [
+                "x",
+                "f(x)"
+              ],
+              "rows": [
+                [
+                  "0",
+                  "1",
+                  "2",
+                  "5"
+                ],
+                [
+                  "−12",
+                  "−9",
+                  "−6",
+                  "3"
+                ]
+              ],
+              "xy": true
+            },
+            "x: 0, 1, 5, 8; f(x): 9, 12, 15, 18": {
+              "kind": "rtab",
+              "heads": [
+                "x",
+                "f(x)"
+              ],
+              "rows": [
+                [
+                  "0",
+                  "1",
+                  "5",
+                  "8"
+                ],
+                [
+                  "9",
+                  "12",
+                  "15",
+                  "18"
+                ]
+              ],
+              "xy": true
+            },
+            "x: 1, 2, 4, 6; f(x): 7, 10, 22, 42": {
+              "kind": "rtab",
+              "heads": [
+                "x",
+                "f(x)"
+              ],
+              "rows": [
+                [
+                  "1",
+                  "2",
+                  "4",
+                  "6"
+                ],
+                [
+                  "7",
+                  "10",
+                  "22",
+                  "42"
+                ]
+              ],
+              "xy": true
+            },
+            "x: 2, 6, 8, 10; f(x): 11, 31, 42, 51": {
+              "kind": "rtab",
+              "heads": [
+                "x",
+                "f(x)"
+              ],
+              "rows": [
+                [
+                  "2",
+                  "6",
+                  "8",
+                  "10"
+                ],
+                [
+                  "11",
+                  "31",
+                  "42",
+                  "51"
+                ]
+              ],
+              "xy": true
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Does this table show a linear function? Why?",
+          "answer": "Not linear: the rate of change differs",
+          "wrong": [
+            {
+              "option": "Linear: f(x) changes by the same amount",
+              "text": "Here f(x) does not change by the same amount everywhere. The rates of change are not equal: 4 and then 16/3."
+            },
+            {
+              "option": "Not linear: the steps of x are different",
+              "text": "Different steps of x alone do not decide it: a linear function can have them, too. The rates of change are not equal: 4 and then 16/3."
+            },
+            {
+              "option": "Linear: the rate of change stays the same",
+              "text": "Divide the change of f(x) by the change of x for every step. The rates of change are not equal: 4 and then 16/3."
+            }
+          ],
+          "right": "Not linear: the rate of change differs. The rates of change are not equal: 4 and then 16/3.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "f(x)"
+            ],
+            "rows": [
+              [
+                "4",
+                "5",
+                "8",
+                "12"
+              ],
+              [
+                "25",
+                "29",
+                "45",
+                "65"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "For which number k is this function linear?",
+          "answer": "−28",
+          "wrong": [
+            {
+              "option": "−36",
+              "text": "Go on in the same direction. The slope is 4. From x = −3 to −2, f(x) changes by 4, so k = −28."
+            },
+            {
+              "option": "−29",
+              "text": "That is 1 too little. The slope is 4. From x = −3 to −2, f(x) changes by 4, so k = −28."
+            },
+            {
+              "option": "−30",
+              "text": "That is 2 too little. The slope is 4. From x = −3 to −2, f(x) changes by 4, so k = −28."
+            }
+          ],
+          "right": "−28. The slope is 4. From x = −3 to −2, f(x) changes by 4, so k = −28.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "f(x)"
+            ],
+            "rows": [
+              [
+                "−3",
+                "−2",
+                "4",
+                "6"
+              ],
+              [
+                "−32",
+                "k",
+                "−4",
+                "4"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "One value is wrong, so f is not linear. Which pair is it?",
+          "answer": "(15, 3)",
+          "wrong": [
+            {
+              "option": "(6, −5)",
+              "text": "This pair fits the slope 4/3 of the other pairs. The other pairs have the slope 4/3. For x = 15, f(x) should be 7."
+            },
+            {
+              "option": "(−6, −21)",
+              "text": "This pair fits the slope 4/3 of the other pairs. The other pairs have the slope 4/3. For x = 15, f(x) should be 7."
+            },
+            {
+              "option": "(9, −1)",
+              "text": "This pair fits the slope 4/3 of the other pairs. The other pairs have the slope 4/3. For x = 15, f(x) should be 7."
+            }
+          ],
+          "right": "(15, 3). The other pairs have the slope 4/3. For x = 15, f(x) should be 7.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "f(x)"
+            ],
+            "rows": [
+              [
+                "−6",
+                "6",
+                "9",
+                "15",
+                "18"
+              ],
+              [
+                "−21",
+                "−5",
+                "−1",
+                "3",
+                "11"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "f is linear. Which pair belongs to f, too?",
+          "answer": "(−8, −12)",
+          "wrong": [
+            {
+              "option": "(−8, 3)",
+              "text": "Here f(x) changes by 7/2 for each 1 of x, not by 1. The slope is 7/2. From x = −2 to −8, f(x) changes by −21."
+            },
+            {
+              "option": "(−8, −5)",
+              "text": "From x = −2 to −8, the step is not as long as between the first two columns. The slope is 7/2. From x = −2 to −8, f(x) changes by −21."
+            },
+            {
+              "option": "(−8, 4)",
+              "text": "Test the pair with the slope of the table. The slope is 7/2. From x = −2 to −8, f(x) changes by −21."
+            }
+          ],
+          "right": "(−8, −12). The slope is 7/2. From x = −2 to −8, f(x) changes by −21.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "f(x)"
+            ],
+            "rows": [
+              [
+                "−2",
+                "2",
+                "4",
+                "8"
+              ],
+              [
+                "9",
+                "23",
+                "30",
+                "44"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "f is linear, and k is the same number twice. Which number is k?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "That is 1 too little. The changes k + 35 and k belong to steps of 8 and 1. The two slopes are equal for k = 5."
+            },
+            {
+              "option": "12",
+              "text": "That is a number of the row of x. The changes k + 35 and k belong to steps of 8 and 1. The two slopes are equal for k = 5."
+            },
+            {
+              "option": "10",
+              "text": "That is 2k, not k. The changes k + 35 and k belong to steps of 8 and 1. The two slopes are equal for k = 5."
+            }
+          ],
+          "right": "5. The changes k + 35 and k belong to steps of 8 and 1. The two slopes are equal for k = 5.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "f(x)"
+            ],
+            "rows": [
+              [
+                "4",
+                "12",
+                "13"
+              ],
+              [
+                "−35",
+                "k",
+                "2k"
+              ]
+            ],
+            "xy": true
+          }
+        }
+      ]
+    }
+  ]
+}

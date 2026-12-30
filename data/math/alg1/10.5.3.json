@@ -1,0 +1,887 @@
+{
+  "id": "alg1-10.5.3",
+  "number": "10.5.3",
+  "name": "Transformations of functions",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "One step after the other",
+      "text": "In a rule such as a × f(x − h) + k, each number is one step. The number next to x moves the graph left or right. The number in front stretches it, and a minus sign there turns it over the x-axis. A minus sign next to x turns it over the y-axis. The last number moves it up or down. The order matters: if you move up first and stretch then, the move is stretched, too. For a point, solve for x first. Then multiply its height, and add the last number at the end."
+    },
+    {
+      "heading": "Example",
+      "text": "First move the graph of f 20 up, then stretch it by 30. That is 30(f(x) + 20), so g(x) = **30f(x) + 600**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "How do you change the graph of √x to get the graph of f(x) = −6√(x + 12) + 8?",
+          "answer": "12 left, reflect (x-axis), stretch by 6, 8 up",
+          "wrong": [
+            {
+              "option": "8 right, reflect (x-axis), stretch by 6, 12 down",
+              "text": "The two moves are switched. x + 12 under the root moves the graph left. −6 in front turns it over the x-axis and stretches it. The last number moves it up."
+            },
+            {
+              "option": "12 left, reflect (x-axis), stretch by 6, 8 down",
+              "text": "The 8 at the end moves the graph up. x + 12 under the root moves the graph left. −6 in front turns it over the x-axis and stretches it. The last number moves it up."
+            },
+            {
+              "option": "12 right, reflect (x-axis), stretch by 6, 8 up",
+              "text": "Under the root stands x + 12. That moves the graph left. x + 12 under the root moves the graph left. −6 in front turns it over the x-axis and stretches it. The last number moves it up."
+            }
+          ],
+          "right": "12 left, reflect (x-axis), stretch by 6, 8 up. x + 12 under the root moves the graph left. −6 in front turns it over the x-axis and stretches it. The last number moves it up."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The graph of f(x) = ∛x is reflected over the x-axis, stretched vertically by the factor 3 and then moved 8 units up. What is g(x)?",
+          "answer": "−3∛x + 8",
+          "wrong": [
+            {
+              "option": "−∛(3x) + 8",
+              "text": "The factor next to x stretches or shrinks the graph to the sides. The reflection and the stretch multiply by −3. The move adds 8 at the end."
+            },
+            {
+              "option": "−3∛x + 24",
+              "text": "The move comes after the stretch, so it is not multiplied. The reflection and the stretch multiply by −3. The move adds 8 at the end."
+            },
+            {
+              "option": "−∛x + 8",
+              "text": "The stretch is missing. The reflection and the stretch multiply by −3. The move adds 8 at the end."
+            }
+          ],
+          "right": "−3∛x + 8. The reflection and the stretch multiply by −3. The move adds 8 at the end."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The graph of |x| is reflected over the x-axis, stretched vertically by 2 and moved 2 left and 1 down. What does it look like?",
+          "answer": "Corner (−2, −1), through (−1, −3)",
+          "wrong": [
+            {
+              "option": "Corner (−2, 1), through (−1, −1)",
+              "text": "Read the move again: 2 left and 1 down. After the reflection, the corner is still (0, 0). The move takes it to (−2, −1)."
+            },
+            {
+              "option": "Corner (2, −1), through (3, −3)",
+              "text": "Read the move again: 2 left and 1 down. After the reflection, the corner is still (0, 0). The move takes it to (−2, −1)."
+            },
+            {
+              "option": "Corner (−2, −1), through (−3, 1)",
+              "text": "That is a reflection over the y-axis. After the reflection, the corner is still (0, 0). The move takes it to (−2, −1)."
+            }
+          ],
+          "right": "Corner (−2, −1), through (−1, −3). After the reflection, the corner is still (0, 0). The move takes it to (−2, −1).",
+          "optionPics": {
+            "Corner (−2, −1), through (−1, −3)": {
+              "kind": "win",
+              "x": [
+                -4,
+                4
+              ],
+              "y": [
+                -4,
+                4
+              ],
+              "crv": [
+                [
+                  [
+                    -3.5,
+                    -4
+                  ],
+                  [
+                    -3.4,
+                    -3.8
+                  ],
+                  [
+                    -3.3,
+                    -3.6
+                  ],
+                  [
+                    -3.2,
+                    -3.4
+                  ],
+                  [
+                    -3.1,
+                    -3.2
+                  ],
+                  [
+                    -3,
+                    -3
+                  ],
+                  [
+                    -2.9,
+                    -2.8
+                  ],
+                  [
+                    -2.8,
+                    -2.6
+                  ],
+                  [
+                    -2.7,
+                    -2.4
+                  ],
+                  [
+                    -2.6,
+                    -2.2
+                  ],
+                  [
+                    -2.5,
+                    -2
+                  ],
+                  [
+                    -2.4,
+                    -1.8
+                  ],
+                  [
+                    -2.3,
+                    -1.6
+                  ],
+                  [
+                    -2.2,
+                    -1.4
+                  ],
+                  [
+                    -2.1,
+                    -1.2
+                  ],
+                  [
+                    -2,
+                    -1
+                  ],
+                  [
+                    -1.9,
+                    -1.2
+                  ],
+                  [
+                    -1.8,
+                    -1.4
+                  ],
+                  [
+                    -1.7,
+                    -1.6
+                  ],
+                  [
+                    -1.6,
+                    -1.8
+                  ],
+                  [
+                    -1.5,
+                    -2
+                  ],
+                  [
+                    -1.4,
+                    -2.2
+                  ],
+                  [
+                    -1.3,
+                    -2.4
+                  ],
+                  [
+                    -1.2,
+                    -2.6
+                  ],
+                  [
+                    -1.1,
+                    -2.8
+                  ],
+                  [
+                    -1,
+                    -3
+                  ],
+                  [
+                    -0.9,
+                    -3.2
+                  ],
+                  [
+                    -0.8,
+                    -3.4
+                  ],
+                  [
+                    -0.7,
+                    -3.6
+                  ],
+                  [
+                    -0.6,
+                    -3.8
+                  ],
+                  [
+                    -0.5,
+                    -4
+                  ]
+                ]
+              ],
+              "pts": [
+                [
+                  -2,
+                  -1
+                ],
+                [
+                  -1,
+                  -3
+                ],
+                [
+                  -3,
+                  -3
+                ]
+              ],
+              "sm": true
+            },
+            "Corner (−2, 1), through (−1, −1)": {
+              "kind": "win",
+              "x": [
+                -4,
+                4
+              ],
+              "y": [
+                -4,
+                4
+              ],
+              "crv": [
+                [
+                  [
+                    -4,
+                    -3
+                  ],
+                  [
+                    -3.9,
+                    -2.8
+                  ],
+                  [
+                    -3.8,
+                    -2.6
+                  ],
+                  [
+                    -3.7,
+                    -2.4
+                  ],
+                  [
+                    -3.6,
+                    -2.2
+                  ],
+                  [
+                    -3.5,
+                    -2
+                  ],
+                  [
+                    -3.4,
+                    -1.8
+                  ],
+                  [
+                    -3.3,
+                    -1.6
+                  ],
+                  [
+                    -3.2,
+                    -1.4
+                  ],
+                  [
+                    -3.1,
+                    -1.2
+                  ],
+                  [
+                    -3,
+                    -1
+                  ],
+                  [
+                    -2.9,
+                    -0.8
+                  ],
+                  [
+                    -2.8,
+                    -0.6
+                  ],
+                  [
+                    -2.7,
+                    -0.4
+                  ],
+                  [
+                    -2.6,
+                    -0.2
+                  ],
+                  [
+                    -2.5,
+                    0
+                  ],
+                  [
+                    -2.4,
+                    0.2
+                  ],
+                  [
+                    -2.3,
+                    0.4
+                  ],
+                  [
+                    -2.2,
+                    0.6
+                  ],
+                  [
+                    -2.1,
+                    0.8
+                  ],
+                  [
+                    -2,
+                    1
+                  ],
+                  [
+                    -1.9,
+                    0.8
+                  ],
+                  [
+                    -1.8,
+                    0.6
+                  ],
+                  [
+                    -1.7,
+                    0.4
+                  ],
+                  [
+                    -1.6,
+                    0.2
+                  ],
+                  [
+                    -1.5,
+                    0
+                  ],
+                  [
+                    -1.4,
+                    -0.2
+                  ],
+                  [
+                    -1.3,
+                    -0.4
+                  ],
+                  [
+                    -1.2,
+                    -0.6
+                  ],
+                  [
+                    -1.1,
+                    -0.8
+                  ],
+                  [
+                    -1,
+                    -1
+                  ],
+                  [
+                    -0.9,
+                    -1.2
+                  ],
+                  [
+                    -0.8,
+                    -1.4
+                  ],
+                  [
+                    -0.7,
+                    -1.6
+                  ],
+                  [
+                    -0.6,
+                    -1.8
+                  ],
+                  [
+                    -0.5,
+                    -2
+                  ],
+                  [
+                    -0.4,
+                    -2.2
+                  ],
+                  [
+                    -0.3,
+                    -2.4
+                  ],
+                  [
+                    -0.2,
+                    -2.6
+                  ],
+                  [
+                    -0.1,
+                    -2.8
+                  ],
+                  [
+                    0,
+                    -3
+                  ],
+                  [
+                    0.1,
+                    -3.2
+                  ],
+                  [
+                    0.2,
+                    -3.4
+                  ],
+                  [
+                    0.3,
+                    -3.6
+                  ],
+                  [
+                    0.4,
+                    -3.8
+                  ],
+                  [
+                    0.5,
+                    -4
+                  ]
+                ]
+              ],
+              "pts": [
+                [
+                  -2,
+                  1
+                ],
+                [
+                  -1,
+                  -1
+                ],
+                [
+                  -3,
+                  -1
+                ]
+              ],
+              "sm": true
+            },
+            "Corner (2, −1), through (3, −3)": {
+              "kind": "win",
+              "x": [
+                -4,
+                4
+              ],
+              "y": [
+                -4,
+                4
+              ],
+              "crv": [
+                [
+                  [
+                    0.5,
+                    -4
+                  ],
+                  [
+                    0.6,
+                    -3.8
+                  ],
+                  [
+                    0.7,
+                    -3.6
+                  ],
+                  [
+                    0.8,
+                    -3.4
+                  ],
+                  [
+                    0.9,
+                    -3.2
+                  ],
+                  [
+                    1,
+                    -3
+                  ],
+                  [
+                    1.1,
+                    -2.8
+                  ],
+                  [
+                    1.2,
+                    -2.6
+                  ],
+                  [
+                    1.3,
+                    -2.4
+                  ],
+                  [
+                    1.4,
+                    -2.2
+                  ],
+                  [
+                    1.5,
+                    -2
+                  ],
+                  [
+                    1.6,
+                    -1.8
+                  ],
+                  [
+                    1.7,
+                    -1.6
+                  ],
+                  [
+                    1.8,
+                    -1.4
+                  ],
+                  [
+                    1.9,
+                    -1.2
+                  ],
+                  [
+                    2,
+                    -1
+                  ],
+                  [
+                    2.1,
+                    -1.2
+                  ],
+                  [
+                    2.2,
+                    -1.4
+                  ],
+                  [
+                    2.3,
+                    -1.6
+                  ],
+                  [
+                    2.4,
+                    -1.8
+                  ],
+                  [
+                    2.5,
+                    -2
+                  ],
+                  [
+                    2.6,
+                    -2.2
+                  ],
+                  [
+                    2.7,
+                    -2.4
+                  ],
+                  [
+                    2.8,
+                    -2.6
+                  ],
+                  [
+                    2.9,
+                    -2.8
+                  ],
+                  [
+                    3,
+                    -3
+                  ],
+                  [
+                    3.1,
+                    -3.2
+                  ],
+                  [
+                    3.2,
+                    -3.4
+                  ],
+                  [
+                    3.3,
+                    -3.6
+                  ],
+                  [
+                    3.4,
+                    -3.8
+                  ],
+                  [
+                    3.5,
+                    -4
+                  ]
+                ]
+              ],
+              "pts": [
+                [
+                  2,
+                  -1
+                ],
+                [
+                  3,
+                  -3
+                ],
+                [
+                  1,
+                  -3
+                ]
+              ],
+              "sm": true
+            },
+            "Corner (−2, −1), through (−3, 1)": {
+              "kind": "win",
+              "x": [
+                -4,
+                4
+              ],
+              "y": [
+                -4,
+                4
+              ],
+              "crv": [
+                [
+                  [
+                    -4,
+                    3
+                  ],
+                  [
+                    -3.9,
+                    2.8
+                  ],
+                  [
+                    -3.8,
+                    2.6
+                  ],
+                  [
+                    -3.7,
+                    2.4
+                  ],
+                  [
+                    -3.6,
+                    2.2
+                  ],
+                  [
+                    -3.5,
+                    2
+                  ],
+                  [
+                    -3.4,
+                    1.8
+                  ],
+                  [
+                    -3.3,
+                    1.6
+                  ],
+                  [
+                    -3.2,
+                    1.4
+                  ],
+                  [
+                    -3.1,
+                    1.2
+                  ],
+                  [
+                    -3,
+                    1
+                  ],
+                  [
+                    -2.9,
+                    0.8
+                  ],
+                  [
+                    -2.8,
+                    0.6
+                  ],
+                  [
+                    -2.7,
+                    0.4
+                  ],
+                  [
+                    -2.6,
+                    0.2
+                  ],
+                  [
+                    -2.5,
+                    0
+                  ],
+                  [
+                    -2.4,
+                    -0.2
+                  ],
+                  [
+                    -2.3,
+                    -0.4
+                  ],
+                  [
+                    -2.2,
+                    -0.6
+                  ],
+                  [
+                    -2.1,
+                    -0.8
+                  ],
+                  [
+                    -2,
+                    -1
+                  ],
+                  [
+                    -1.9,
+                    -0.8
+                  ],
+                  [
+                    -1.8,
+                    -0.6
+                  ],
+                  [
+                    -1.7,
+                    -0.4
+                  ],
+                  [
+                    -1.6,
+                    -0.2
+                  ],
+                  [
+                    -1.5,
+                    0
+                  ],
+                  [
+                    -1.4,
+                    0.2
+                  ],
+                  [
+                    -1.3,
+                    0.4
+                  ],
+                  [
+                    -1.2,
+                    0.6
+                  ],
+                  [
+                    -1.1,
+                    0.8
+                  ],
+                  [
+                    -1,
+                    1
+                  ],
+                  [
+                    -0.9,
+                    1.2
+                  ],
+                  [
+                    -0.8,
+                    1.4
+                  ],
+                  [
+                    -0.7,
+                    1.6
+                  ],
+                  [
+                    -0.6,
+                    1.8
+                  ],
+                  [
+                    -0.5,
+                    2
+                  ],
+                  [
+                    -0.4,
+                    2.2
+                  ],
+                  [
+                    -0.3,
+                    2.4
+                  ],
+                  [
+                    -0.2,
+                    2.6
+                  ],
+                  [
+                    -0.1,
+                    2.8
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    0.1,
+                    3.2
+                  ],
+                  [
+                    0.2,
+                    3.4
+                  ],
+                  [
+                    0.3,
+                    3.6
+                  ],
+                  [
+                    0.4,
+                    3.8
+                  ],
+                  [
+                    0.5,
+                    4
+                  ]
+                ]
+              ],
+              "pts": [
+                [
+                  -2,
+                  -1
+                ],
+                [
+                  -3,
+                  1
+                ],
+                [
+                  -1,
+                  1
+                ]
+              ],
+              "sm": true
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "(2, −5) is on the graph of f. Which point is on the graph of g(x) = −4f(2x) + 4?",
+          "answer": "(1, 24)",
+          "wrong": [
+            {
+              "option": "(1, −16)",
+              "text": "Watch the sign of the product. The value of 2x must be 2, so x is 1. The height is −4 × (−5) + 4 = 24."
+            },
+            {
+              "option": "(1, −1)",
+              "text": "Multiply the height by −4, too. The value of 2x must be 2, so x is 1. The height is −4 × (−5) + 4 = 24."
+            },
+            {
+              "option": "(1, 20)",
+              "text": "The 4 at the end is missing. The value of 2x must be 2, so x is 1. The height is −4 × (−5) + 4 = 24."
+            }
+          ],
+          "right": "(1, 24). The value of 2x must be 2, so x is 1. The height is −4 × (−5) + 4 = 24."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The graph of f moves 5 units down and is then reflected over the x-axis. Which rule g(x) fits?",
+          "answer": "−f(x) + 5",
+          "wrong": [
+            {
+              "option": "−f(x) − 5",
+              "text": "That is the other order. A stretch or a reflection also changes a move that came before it. After the move, it is f(x) − 5. Then the whole expression is multiplied by −1."
+            },
+            {
+              "option": "−f(x − 5)",
+              "text": "A number next to x moves the graph left or right. After the move, it is f(x) − 5. Then the whole expression is multiplied by −1."
+            },
+            {
+              "option": "f(−x) − 5",
+              "text": "A number next to x changes the graph to the sides, not its height. After the move, it is f(x) − 5. Then the whole expression is multiplied by −1."
+            }
+          ],
+          "right": "−f(x) + 5. After the move, it is f(x) − 5. Then the whole expression is multiplied by −1."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "f(6) = 4, f(8) = 8, g(6) = 4, g(8) = 12. The graph of g is the graph of f after a vertical stretch or reflection and a move up or down. What is g(x)?",
+          "answer": "2f(x) − 4",
+          "wrong": [
+            {
+              "option": "f(x)",
+              "text": "That fits at x = 6, but not at x = 8. From x = 6 to x = 8, f changes by 4, and g by 8. The factor is 2. Then 2 × 4 − 4 = 4 gives the last number."
+            },
+            {
+              "option": "f(x) + 4",
+              "text": "That fits at x = 8, but not at x = 6. From x = 6 to x = 8, f changes by 4, and g by 8. The factor is 2. Then 2 × 4 − 4 = 4 gives the last number."
+            },
+            {
+              "option": "−2f(x) + 12",
+              "text": "That fits at x = 6, but not at x = 8. From x = 6 to x = 8, f changes by 4, and g by 8. The factor is 2. Then 2 × 4 − 4 = 4 gives the last number."
+            }
+          ],
+          "right": "2f(x) − 4. From x = 6 to x = 8, f changes by 4, and g by 8. The factor is 2. Then 2 × 4 − 4 = 4 gives the last number."
+        }
+      ]
+    }
+  ]
+}

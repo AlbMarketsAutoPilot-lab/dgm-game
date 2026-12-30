@@ -9,6 +9,7 @@ import { NOUN, seeded } from "../src/math/gk";
 import { G1 } from "../src/math/g1";
 import { G2 } from "../src/math/g2";
 import { climbs, kindOf, kindsOfGrade, LEVELS, questionKind, repeatsBelow } from "./math-check";
+import { checkTwin } from "./g2/twin";
 import type { CountPic } from "../src/render/art-count";
 
 const N = (x: string) => Number(x);
@@ -668,7 +669,8 @@ const REAL12: Record<string, { i?: [number, number]; c?: [number, number]; cu?: 
 };
 const thing12 = (o: string) => { const n = o.replace(/^An? /i, "").toLowerCase(); expect(REAL12[n], n).toBeDefined(); return n; };
 const real12 = (n: string, s: string) => { const r = s === "c" ? REAL12[n].i : REAL12[n].c; expect(r, `${n} ${s}`).toBeDefined(); return r!; };
-const fits12 = (n: string, w: string) => (sysOf12(w) === "c" ? REAL12[n].cu : REAL12[n].mu) === UNIT12[w][0];
+const fits12 = (n: string, w: string) => !!UNIT12[w] && (sysOf12(w) === "c" ? REAL12[n].cu : REAL12[n].mu) === UNIT12[w]?.[0];
+const REAL2 = { thing: thing12, real: real12, fits: fits12 };
 const pl12t = (u: string) => Object.keys(UNIT12).find((k) => UNIT12[k][0] === u && k.endsWith("s"))!;
 function checkT12(q: Question): boolean | null {
   const opts = [q.answer, ...q.wrong.map((w) => w.option)], p = q.pic as CountPic | undefined, Q = q.question;
@@ -1094,7 +1096,7 @@ function checkT14(q: Question): boolean | null {
   if ((m = /^A flag is a triangle with sides of (\d+), (\d+) and (\d+) (\w+)\. How many \4 of trim go all the way around it\?$/.exec(Q))) { unit(m[4]); tri(N(m[1]), N(m[2]), N(m[3])); return is(N(m[1]) + N(m[2]) + N(m[3])); }
   if ((m = /^(\w+) walks once around a park shaped like a rectangle, (\d+) (\w+) long and (\d+) \3 wide\. How many \3 does \1 walk\?$/.exec(Q))) { unit(m[3]); return is(2 * (N(m[2]) + N(m[4]))); }
   if ((m = /^(\w+) puts tape all the way around a square tile with sides of (\d+) (\w+)\. How many \3 of tape does \1 use\?$/.exec(Q))) { unit(m[3]); return is(4 * N(m[2])); }
-  if ((m = /^(\w+) puts a fence around a rectangle garden, (\d+) (\w+) long and (\d+) \3 wide\. (\d+) \3 of fence are up already\. How many more \3 of fence are needed\?$/.exec(Q))) { unit(m[3]); return is(2 * (N(m[2]) + N(m[4])) - N(m[5])); }
+  if ((m = /^(\w+) puts a fence around a garden shaped like a rectangle, (\d+) (\w+) long and (\d+) \3 wide\. (\d+) \3 of fence are up already\. How many more \3 of fence are needed\?$/.exec(Q))) { unit(m[3]); return is(2 * (N(m[2]) + N(m[4])) - N(m[5])); }
   if ((m = /^A flower bed is a triangle\. Its border, all the way around, is (\d+) (\w+) long\. Two sides are (\d+) \2 and (\d+) \2\. How many \2 long is the third side\?$/.exec(Q))) {
     unit(m[2]); const c = N(m[1]) - N(m[3]) - N(m[4]); tri(N(m[3]), N(m[4]), c); return is(c);
   }
@@ -1499,9 +1501,9 @@ function checkG2(q: Question, id = ""): boolean {
   if (id.startsWith("g2-9.")) { const t9 = checkT9(q); expect(t9, `a Topic 9 question this test does not know: ${q.question}`).not.toBeNull(); return t9!; }
   if (id.startsWith("g2-10.")) { const t10 = checkT10(q); expect(t10, `a Topic 10 question this test does not know: ${q.question}`).not.toBeNull(); return t10!; }
   if (id.startsWith("g2-11.")) { const t11 = checkT11(q); expect(t11, `a Topic 11 question this test does not know: ${q.question}`).not.toBeNull(); return t11!; }
-  if (id.startsWith("g2-12.")) { const t12 = checkT12(q); expect(t12, `a Topic 12 question this test does not know: ${q.question}`).not.toBeNull(); return t12!; }
+  if (id.startsWith("g2-12.")) { const t12 = checkTwin(q, REAL2) ?? checkT12(q); expect(t12, `a Topic 12 question this test does not know: ${q.question}`).not.toBeNull(); return t12!; }
   if (id.startsWith("g2-13.")) { const t13 = checkT13(q); expect(t13, `a Topic 13 question this test does not know: ${q.question}`).not.toBeNull(); return t13!; }
-  if (id.startsWith("g2-14.")) { const t14 = checkT14(q); expect(t14, `a Topic 14 question this test does not know: ${q.question}`).not.toBeNull(); return t14!; }
+  if (id.startsWith("g2-14.")) { const t14 = checkT14(q) ?? checkTwin(q, REAL2); expect(t14, `a Topic 14 question this test does not know: ${q.question}`).not.toBeNull(); return t14!; }
   if (id.startsWith("g2-15.")) { const t15 = checkT15(q); expect(t15, `a Topic 15 question this test does not know: ${q.question}`).not.toBeNull(); return t15!; }
 
   // ---- stories: the answer from the words; equations, numbers and bar diagrams checked against it ----

@@ -1,0 +1,149 @@
+{
+  "id": "alg1-7.6.1",
+  "number": "7.6.1",
+  "name": "Factor quadratics with other leading coefficients",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Split the middle term",
+      "text": "To factor ax² + bx + c, take out a common factor first, also a minus sign in front. Then multiply a and c, and look for two numbers with this product and the sum b. Split the middle term into these two parts. Group the first two terms and the last two terms, and take out what each group has in common. Both groups then have the same binomial, and it is one of the factors. Multiply back to check the middle term."
+    },
+    {
+      "heading": "Example",
+      "text": "10x² + 107x + 70: 10 times 70 is 700, and 100 and 7 have the sum 107. The groups 10x(x + 10) and 7(x + 10) give **(10x + 7)(x + 10)**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which product is equal to 5y² + 37y + 14?",
+          "answer": "(5y + 2)(y + 7)",
+          "wrong": [
+            {
+              "option": "(5y + 1)(y + 14)",
+              "text": "The first and the last term fit, but the middle term would be 71y. Multiplied out, the middle terms are 35y and 2y. Together they give 37y."
+            },
+            {
+              "option": "(5y − 14)(y − 1)",
+              "text": "The first and the last term fit, but the middle term would be −19y. Multiplied out, the middle terms are 35y and 2y. Together they give 37y."
+            },
+            {
+              "option": "(5y − 2)(y + 7)",
+              "text": "Multiplied out, that is 5y² + 33y − 14. Multiplied out, the middle terms are 35y and 2y. Together they give 37y."
+            }
+          ],
+          "right": "(5y + 2)(y + 7). Multiplied out, the middle terms are 35y and 2y. Together they give 37y."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Factor 2x² − 11x − 63. Which product is it?",
+          "answer": "(2x + 7)(x − 9)",
+          "wrong": [
+            {
+              "option": "(2x − 63)(x + 1)",
+              "text": "The first and the last term fit, but the middle term would be −61x. Multiplied out, the middle terms are −18x and 7x. Together they give −11x."
+            },
+            {
+              "option": "(2x + 21)(x − 3)",
+              "text": "The first and the last term fit, but the middle term would be 15x. Multiplied out, the middle terms are −18x and 7x. Together they give −11x."
+            },
+            {
+              "option": "(2x − 7)(x + 9)",
+              "text": "The first and the last term fit, but the middle term would be 11x. Multiplied out, the middle terms are −18x and 7x. Together they give −11x."
+            }
+          ],
+          "right": "(2x + 7)(x − 9). Multiplied out, the middle terms are −18x and 7x. Together they give −11x."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which product is equal to 8x² − 38x + 35?",
+          "answer": "(2x − 7)(4x − 5)",
+          "wrong": [
+            {
+              "option": "(2x − 1)(4x − 35)",
+              "text": "The first and the last term fit, but the middle term would be −74x. Multiplied out, the middle terms are −10x and −28x. Together they give −38x."
+            },
+            {
+              "option": "(2x + 5)(4x + 7)",
+              "text": "The first and the last term fit, but the middle term would be 34x. Multiplied out, the middle terms are −10x and −28x. Together they give −38x."
+            },
+            {
+              "option": "(2x − 7)(4x + 5)",
+              "text": "Multiplied out, that is 8x² − 18x − 35. Multiplied out, the middle terms are −10x and −28x. Together they give −38x."
+            }
+          ],
+          "right": "(2x − 7)(4x − 5). Multiplied out, the middle terms are −10x and −28x. Together they give −38x."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "To factor 2x² + 9x + 7, you split the middle term. Which two numbers do you use?",
+          "answer": "2 and 7",
+          "wrong": [
+            {
+              "option": "1 and 8",
+              "text": "Their product is 8. It must be 2 times 7. The product must be 2 times 7, so 14, and the sum must be 9."
+            },
+            {
+              "option": "1 and 14",
+              "text": "Their product is 14, but their sum is 15. The product must be 2 times 7, so 14, and the sum must be 9."
+            },
+            {
+              "option": "−1 and −14",
+              "text": "Their product is 14, but their sum is −15. The product must be 2 times 7, so 14, and the sum must be 9."
+            }
+          ],
+          "right": "2 and 7. The product must be 2 times 7, so 14, and the sum must be 9."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which product is 12a² + 2a − 24, factored completely?",
+          "answer": "2(3a − 4)(2a + 3)",
+          "wrong": [
+            {
+              "option": "2(3a + 2)(2a − 6)",
+              "text": "The first and the last term fit, but the middle term would be −14a. First take 2 out: 6a² + a − 12 is left. The middle terms of its product are 9a and −8a."
+            },
+            {
+              "option": "2(3a + 12)(2a − 1)",
+              "text": "The first and the last term fit, but the middle term would be 21a. First take 2 out: 6a² + a − 12 is left. The middle terms of its product are 9a and −8a."
+            },
+            {
+              "option": "2(3a − 4)(2a − 3)",
+              "text": "Multiplied out, that is 6a² − 17a + 12. First take 2 out: 6a² + a − 12 is left. The middle terms of its product are 9a and −8a."
+            }
+          ],
+          "right": "2(3a − 4)(2a + 3). First take 2 out: 6a² + a − 12 is left. The middle terms of its product are 9a and −8a."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How do you factor 5m² + 26mn + 5n²?",
+          "answer": "(5m + n)(m + 5n)",
+          "wrong": [
+            {
+              "option": "(5m + 5n)(m + n)",
+              "text": "The first and the last term fit, but the middle term would be 10mn. Multiplied out, the middle terms are 25mn and mn. Together they give 26mn."
+            },
+            {
+              "option": "(5m − 5n)(m − n)",
+              "text": "The first and the last term fit, but the middle term would be −10mn. Multiplied out, the middle terms are 25mn and mn. Together they give 26mn."
+            },
+            {
+              "option": "(5m − n)(m + 5n)",
+              "text": "Multiplied out, that is 5m² + 24mn − 5n². Multiplied out, the middle terms are 25mn and mn. Together they give 26mn."
+            }
+          ],
+          "right": "(5m + n)(m + 5n). Multiplied out, the middle terms are 25mn and mn. Together they give 26mn."
+        }
+      ]
+    }
+  ]
+}

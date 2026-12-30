@@ -1,17 +1,17 @@
 {
   "id": "g2-12.7.1",
   "number": "12.7.1",
-  "name": "Choose the best measuring tool: metric units of length",
+  "name": "Work with measuring tools: lay down, wrap around, move on",
   "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
   "kind": "number",
   "intro": [
     {
-      "heading": "Choosing a tool",
-      "text": "A centimeter ruler is 30 centimeters long: use it for short things. A meter stick is 100 centimeters long: use it for longer straight things, like a table, so you move it fewer times. A measuring tape bends: it measures around things, like a jar; a ruler and a stick cannot. A balance scale weighs; it does not measure length. When a thing is a few tools long, count the tool's length once for each."
+      "heading": "Working with tools",
+      "text": "A ruler is 30 centimeters long and stiff. A meter stick is 100 centimeters long and stiff. A measuring tape is long and bends. A thing shorter than the ruler is measured in one go. For a longer thing, lay the tool down again and again, and add its length each time. No tape? Put a string once around a round thing, lay the string out straight, and measure that part of the string."
     },
     {
       "heading": "Example",
-      "text": "A garden bed is 7 meter sticks long: count 100 for each, up to 700, so **it is 700 centimeters long**."
+      "text": "A meter stick laid down 5 times and a ruler once: 500 + 30, so **the hall is 530 centimeters long**."
     }
   ],
   "sets": [
@@ -20,129 +20,131 @@
         {
           "level": "easy",
           "points": 1,
-          "question": "Which would you measure with a centimeter ruler?",
-          "answer": "A pencil",
+          "question": "Sam has only a ruler, 30 centimeters long. Which can Sam measure without moving the ruler?",
+          "answer": "A paper clip",
           "wrong": [
             {
-              "option": "A classroom",
-              "text": "A classroom is far longer than a centimeter ruler. A centimeter ruler is for short things, a meter stick for longer straight things, and a measuring tape bends to go around things."
+              "option": "A bed",
+              "text": "A bed is far longer than 30 centimeters."
             },
             {
               "option": "A swimming pool",
-              "text": "A swimming pool is far longer than a centimeter ruler. A centimeter ruler is for short things, a meter stick for longer straight things, and a measuring tape bends to go around things."
+              "text": "A swimming pool is far longer than 30 centimeters."
             },
             {
-              "option": "A car",
-              "text": "A car is far longer than a centimeter ruler. A centimeter ruler is for short things, a meter stick for longer straight things, and a measuring tape bends to go around things."
+              "option": "A school bus",
+              "text": "A school bus is far longer than 30 centimeters."
             }
           ],
-          "right": "A pencil. It is shorter than a centimeter ruler. A centimeter ruler is for short things, a meter stick for longer straight things, and a measuring tape bends to go around things."
+          "right": "A paper clip. A paper clip is shorter than 30 centimeters."
         },
         {
           "level": "easy",
           "points": 1,
-          "question": "Which tool is best to measure around a vase?",
-          "answer": "A measuring tape",
+          "question": "Ana puts a string once around a ball. Then Ana lays that string along a ruler, from the 0 mark to the 16 mark. How many centimeters is it around the ball?",
+          "answer": "16",
           "wrong": [
             {
-              "option": "A centimeter ruler",
-              "text": "A ruler cannot bend around it. A centimeter ruler is for short things, a meter stick for longer straight things, and a measuring tape bends to go around things."
+              "option": "15",
+              "text": "The string starts at 0. The string is as long as the way around the ball: 16 centimeters."
             },
             {
-              "option": "A meter stick",
-              "text": "A stick cannot bend around it. A centimeter ruler is for short things, a meter stick for longer straight things, and a measuring tape bends to go around things."
+              "option": "32",
+              "text": "The string goes around once, not twice. The string is as long as the way around the ball: 16 centimeters."
             },
             {
-              "option": "A balance scale",
-              "text": "A balance scale tells which is heavier, not how long."
+              "option": "17",
+              "text": "Count the spaces, not the marks. The string is as long as the way around the ball: 16 centimeters."
             }
           ],
-          "right": "A measuring tape. A centimeter ruler is for short things, a meter stick for longer straight things, and a measuring tape bends to go around things."
+          "right": "16. The string is as long as the way around the ball: 16 centimeters.",
+          "shuffle": true
         },
         {
           "level": "medium",
           "points": 3,
-          "question": "Which tool is best to measure how tall a door is?",
+          "question": "Ana needs a tool to measure length that is longer than a ruler and does not bend. Which one fits?",
           "answer": "A meter stick",
           "wrong": [
             {
-              "option": "A centimeter ruler",
-              "text": "A centimeter ruler is short: you would move it many times. A centimeter ruler is for short things, a meter stick for longer straight things, and a measuring tape bends to go around things."
+              "option": "A measuring tape",
+              "text": "A measuring tape is long and bends. A meter stick is 100 centimeters long and stiff."
             },
             {
-              "option": "A paper clip",
-              "text": "A paper clip is far too short to measure with. A centimeter ruler is for short things, a meter stick for longer straight things, and a measuring tape bends to go around things."
+              "option": "A ruler",
+              "text": "A ruler is 30 centimeters long and stiff. A meter stick is 100 centimeters long and stiff."
             },
             {
               "option": "A balance scale",
-              "text": "A balance scale tells which is heavier, not how long."
+              "text": "A balance scale tells which is heavier, not how long. A meter stick is 100 centimeters long and stiff."
             }
           ],
-          "right": "A meter stick. A centimeter ruler is for short things, a meter stick for longer straight things, and a measuring tape bends to go around things."
+          "right": "A meter stick. A meter stick is 100 centimeters long and stiff."
         },
         {
           "level": "medium",
           "points": 3,
-          "question": "A meter stick is 100 centimeters long. The hall is 4 meter sticks long. How many centimeters long is the hall?",
-          "answer": "400",
+          "question": "A bench is 60 centimeters long. A ruler is 30 centimeters long. How many times must Mei lay the ruler down to reach the end?",
+          "answer": "2",
           "wrong": [
             {
-              "option": "4",
-              "text": "4 counts the meter sticks, not the centimeters. Each meter stick is 100 centimeters: 100 + 100 + 100 + 100 = 400."
+              "option": "1",
+              "text": "Count the first time too. Count by 30s to 60: 30, 60. That is 2 times."
             },
             {
-              "option": "104",
-              "text": "Do not add 4 and 100. Each meter stick is 100 centimeters: 100 + 100 + 100 + 100 = 400."
+              "option": "3",
+              "text": "One time too many. Count by 30s to 60: 30, 60. That is 2 times."
             },
             {
-              "option": "500",
-              "text": "One meter stick too many. Each meter stick is 100 centimeters: 100 + 100 + 100 + 100 = 400."
+              "option": "30",
+              "text": "That is what is left after the first time. Count by 30s to 60: 30, 60. That is 2 times."
             }
           ],
-          "right": "400. Each meter stick is 100 centimeters: 100 + 100 + 100 + 100 = 400.",
+          "right": "2. Count by 30s to 60: 30, 60. That is 2 times.",
           "shuffle": true
         },
         {
           "level": "hard",
           "points": 6,
-          "question": "Tao measures how long a rug is with a centimeter ruler. Why is a meter stick better?",
-          "answer": "It needs fewer moves",
+          "question": "Ana lays a meter stick (100 centimeters) down 4 times and then a ruler (30 centimeters) 1 time along the wall, and reaches its end. How many centimeters long is the wall?",
+          "answer": "430",
           "wrong": [
             {
-              "option": "It is shorter than the ruler",
-              "text": "A meter stick is longer than a centimeter ruler. A centimeter ruler is for short things, a meter stick for longer straight things, and a measuring tape bends to go around things."
+              "option": "400",
+              "text": "The ruler counts too. The meter stick: 100 + 100 + 100 + 100 = 400. The ruler: 30. Together: 400 + 30 = 430."
             },
             {
-              "option": "It bends around things",
-              "text": "A measuring tape bends; a meter stick does not. A centimeter ruler is for short things, a meter stick for longer straight things, and a measuring tape bends to go around things."
+              "option": "130",
+              "text": "Count every time a tool is laid down. The meter stick: 100 + 100 + 100 + 100 = 400. The ruler: 30. Together: 400 + 30 = 430."
             },
             {
-              "option": "It makes the length longer",
-              "text": "The length stays the same with any tool. A centimeter ruler is for short things, a meter stick for longer straight things, and a measuring tape bends to go around things."
+              "option": "460",
+              "text": "One ruler too many. The meter stick: 100 + 100 + 100 + 100 = 400. The ruler: 30. Together: 400 + 30 = 430."
             }
           ],
-          "right": "It needs fewer moves. A meter stick is longer than a centimeter ruler, so Tao lays it down fewer times and makes fewer mistakes."
+          "right": "430. The meter stick: 100 + 100 + 100 + 100 = 400. The ruler: 30. Together: 400 + 30 = 430.",
+          "shuffle": true
         },
         {
           "level": "hard",
           "points": 6,
-          "question": "Which can you measure only with a measuring tape, not with a centimeter ruler or a meter stick?",
-          "answer": "Around your head",
+          "question": "Mei wants to know how long it is around a ball. Mei has a string and a ruler. What should Mei do?",
+          "answer": "Put the string around it, then measure the string",
           "wrong": [
             {
-              "option": "How long a crayon is",
-              "text": "A straight length: a centimeter ruler or a meter stick works. Only a measuring tape bends around things."
+              "option": "Hold the ruler against one side of it",
+              "text": "That shows how wide it is, not how long it is around. A ruler does not bend, but a string does. Laid out straight, the string shows the length around the ball."
             },
             {
-              "option": "How long a bed is",
-              "text": "A straight length: a centimeter ruler or a meter stick works. Only a measuring tape bends around things."
+              "option": "Measure the whole string only",
+              "text": "The whole string can be longer than the way around. A ruler does not bend, but a string does. Laid out straight, the string shows the length around the ball."
             },
             {
-              "option": "How long a book is",
-              "text": "A straight length: a centimeter ruler or a meter stick works. Only a measuring tape bends around things."
+              "option": "Ask how heavy it is",
+              "text": "How heavy a thing is does not tell its length. A ruler does not bend, but a string does. Laid out straight, the string shows the length around the ball."
             }
           ],
-          "right": "Around your head. Only a measuring tape bends around things."
+          "right": "Put the string around it, then measure the string. A ruler does not bend, but a string does. Laid out straight, the string shows the length around the ball."
         }
       ]
     }
@@ -150,12 +152,12 @@
   "us": {
     "intro": [
       {
-        "heading": "Choosing a tool",
-        "text": "An inch ruler is 12 inches long: use it for short things. A yardstick is 3 feet long: use it for longer straight things, like a table, so you move it fewer times. A measuring tape bends: it measures around things, like a jar; a ruler and a stick cannot. A balance scale weighs; it does not measure length. When a thing is a few tools long, count the tool's length once for each."
+        "heading": "Working with tools",
+        "text": "A ruler is 12 inches long and stiff. A yardstick is 36 inches long and stiff. A measuring tape is long and bends. A thing shorter than the ruler is measured in one go. For a longer thing, lay the tool down again and again, and add its length each time. No tape? Put a string once around a round thing, lay the string out straight, and measure that part of the string."
       },
       {
         "heading": "Example",
-        "text": "A garden bed is 7 yardsticks long: count 3 for each, up to 21, so **it is 21 feet long**."
+        "text": "A yardstick laid down 3 times and a ruler once: 36 + 36 + 36 + 12, so **the hall is 120 inches long**."
       }
     ],
     "sets": [
@@ -164,129 +166,131 @@
           {
             "level": "easy",
             "points": 1,
-            "question": "Which would you measure with an inch ruler?",
-            "answer": "A pencil",
+            "question": "Sam has only a ruler, 12 inches long. Which can Sam measure without moving the ruler?",
+            "answer": "A paper clip",
             "wrong": [
               {
-                "option": "A football field",
-                "text": "A football field is far longer than an inch ruler. An inch ruler is for short things, a yardstick for longer straight things, and a measuring tape bends to go around things."
+                "option": "A bed",
+                "text": "A bed is far longer than 12 inches."
               },
               {
                 "option": "A soccer field",
-                "text": "A soccer field is far longer than an inch ruler. An inch ruler is for short things, a yardstick for longer straight things, and a measuring tape bends to go around things."
+                "text": "A soccer field is far longer than 12 inches."
               },
               {
-                "option": "A bike",
-                "text": "A bike is far longer than an inch ruler. An inch ruler is for short things, a yardstick for longer straight things, and a measuring tape bends to go around things."
+                "option": "A giraffe",
+                "text": "A giraffe is far longer than 12 inches."
               }
             ],
-            "right": "A pencil. It is shorter than an inch ruler. An inch ruler is for short things, a yardstick for longer straight things, and a measuring tape bends to go around things."
+            "right": "A paper clip. A paper clip is shorter than 12 inches."
           },
           {
             "level": "easy",
             "points": 1,
-            "question": "Which tool is best to measure around a vase?",
-            "answer": "A measuring tape",
+            "question": "Ana puts a string once around a ball. Then Ana lays that string along a ruler, from the 0 mark to the 6 mark. How many inches is it around the ball?",
+            "answer": "6",
             "wrong": [
               {
-                "option": "An inch ruler",
-                "text": "A ruler cannot bend around it. An inch ruler is for short things, a yardstick for longer straight things, and a measuring tape bends to go around things."
+                "option": "12",
+                "text": "The string goes around once, not twice. The string is as long as the way around the ball: 6 inches."
               },
               {
-                "option": "A yardstick",
-                "text": "A stick cannot bend around it. An inch ruler is for short things, a yardstick for longer straight things, and a measuring tape bends to go around things."
+                "option": "7",
+                "text": "Count the spaces, not the marks. The string is as long as the way around the ball: 6 inches."
               },
               {
-                "option": "A balance scale",
-                "text": "A balance scale tells which is heavier, not how long."
+                "option": "8",
+                "text": "Check each step again. The string is as long as the way around the ball: 6 inches."
               }
             ],
-            "right": "A measuring tape. An inch ruler is for short things, a yardstick for longer straight things, and a measuring tape bends to go around things."
+            "right": "6. The string is as long as the way around the ball: 6 inches.",
+            "shuffle": true
           },
           {
             "level": "medium",
             "points": 3,
-            "question": "Which tool is best to measure how tall a door is?",
+            "question": "Ana needs a tool to measure length that is longer than a ruler and does not bend. Which one fits?",
             "answer": "A yardstick",
             "wrong": [
               {
-                "option": "An inch ruler",
-                "text": "An inch ruler is short: you would move it many times. An inch ruler is for short things, a yardstick for longer straight things, and a measuring tape bends to go around things."
+                "option": "A measuring tape",
+                "text": "A measuring tape is long and bends. A yardstick is 36 inches long and stiff."
               },
               {
-                "option": "A paper clip",
-                "text": "A paper clip is far too short to measure with. An inch ruler is for short things, a yardstick for longer straight things, and a measuring tape bends to go around things."
+                "option": "A ruler",
+                "text": "A ruler is 12 inches long and stiff. A yardstick is 36 inches long and stiff."
               },
               {
                 "option": "A balance scale",
-                "text": "A balance scale tells which is heavier, not how long."
+                "text": "A balance scale tells which is heavier, not how long. A yardstick is 36 inches long and stiff."
               }
             ],
-            "right": "A yardstick. An inch ruler is for short things, a yardstick for longer straight things, and a measuring tape bends to go around things."
+            "right": "A yardstick. A yardstick is 36 inches long and stiff."
           },
           {
             "level": "medium",
             "points": 3,
-            "question": "A yardstick is 3 feet long. The hall is 4 yardsticks long. How many feet long is the hall?",
-            "answer": "12",
+            "question": "A bench is 24 inches long. A ruler is 12 inches long. How many times must Mei lay the ruler down to reach the end?",
+            "answer": "2",
             "wrong": [
               {
-                "option": "15",
-                "text": "One yardstick too many. Each yardstick is 3 feet: 3 + 3 + 3 + 3 = 12."
+                "option": "1",
+                "text": "Count the first time too. Count by 12s to 24: 12, 24. That is 2 times."
               },
               {
-                "option": "13",
-                "text": "Check each step again. Each yardstick is 3 feet: 3 + 3 + 3 + 3 = 12."
+                "option": "0",
+                "text": "Check each step again. Count by 12s to 24: 12, 24. That is 2 times."
               },
               {
-                "option": "14",
-                "text": "Check each step again. Each yardstick is 3 feet: 3 + 3 + 3 + 3 = 12."
+                "option": "3",
+                "text": "One time too many. Count by 12s to 24: 12, 24. That is 2 times."
               }
             ],
-            "right": "12. Each yardstick is 3 feet: 3 + 3 + 3 + 3 = 12.",
+            "right": "2. Count by 12s to 24: 12, 24. That is 2 times.",
             "shuffle": true
           },
           {
             "level": "hard",
             "points": 6,
-            "question": "Tao measures how long a rug is with an inch ruler. Why is a yardstick better?",
-            "answer": "It needs fewer moves",
+            "question": "Ana lays a yardstick (36 inches) down 2 times and then a ruler (12 inches) 1 time along the wall, and reaches its end. How many inches long is the wall?",
+            "answer": "84",
             "wrong": [
               {
-                "option": "It is shorter than the ruler",
-                "text": "A yardstick is longer than an inch ruler. An inch ruler is for short things, a yardstick for longer straight things, and a measuring tape bends to go around things."
+                "option": "72",
+                "text": "The ruler counts too. The yardstick: 36 + 36 = 72. The ruler: 12. Together: 72 + 12 = 84."
               },
               {
-                "option": "It bends around things",
-                "text": "A measuring tape bends; a yardstick does not. An inch ruler is for short things, a yardstick for longer straight things, and a measuring tape bends to go around things."
+                "option": "48",
+                "text": "Count every time a tool is laid down. The yardstick: 36 + 36 = 72. The ruler: 12. Together: 72 + 12 = 84."
               },
               {
-                "option": "It makes the length longer",
-                "text": "The length stays the same with any tool. An inch ruler is for short things, a yardstick for longer straight things, and a measuring tape bends to go around things."
+                "option": "96",
+                "text": "One ruler too many. The yardstick: 36 + 36 = 72. The ruler: 12. Together: 72 + 12 = 84."
               }
             ],
-            "right": "It needs fewer moves. A yardstick is longer than an inch ruler, so Tao lays it down fewer times and makes fewer mistakes."
+            "right": "84. The yardstick: 36 + 36 = 72. The ruler: 12. Together: 72 + 12 = 84.",
+            "shuffle": true
           },
           {
             "level": "hard",
             "points": 6,
-            "question": "Which can you measure only with a measuring tape, not with an inch ruler or a yardstick?",
-            "answer": "Around your head",
+            "question": "Mei wants to know how long it is around a ball. Mei has a string and a ruler. What should Mei do?",
+            "answer": "Put the string around it, then measure the string",
             "wrong": [
               {
-                "option": "How long a crayon is",
-                "text": "A straight length: an inch ruler or a yardstick works. Only a measuring tape bends around things."
+                "option": "Hold the ruler against one side of it",
+                "text": "That shows how wide it is, not how long it is around. A ruler does not bend, but a string does. Laid out straight, the string shows the length around the ball."
               },
               {
-                "option": "How long a bed is",
-                "text": "A straight length: an inch ruler or a yardstick works. Only a measuring tape bends around things."
+                "option": "Measure the whole string only",
+                "text": "The whole string can be longer than the way around. A ruler does not bend, but a string does. Laid out straight, the string shows the length around the ball."
               },
               {
-                "option": "How long a book is",
-                "text": "A straight length: an inch ruler or a yardstick works. Only a measuring tape bends around things."
+                "option": "Ask how heavy it is",
+                "text": "How heavy a thing is does not tell its length. A ruler does not bend, but a string does. Laid out straight, the string shows the length around the ball."
               }
             ],
-            "right": "Around your head. Only a measuring tape bends around things."
+            "right": "Put the string around it, then measure the string. A ruler does not bend, but a string does. Laid out straight, the string shows the length around the ball."
           }
         ]
       }

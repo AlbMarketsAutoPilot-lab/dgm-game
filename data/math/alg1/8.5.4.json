@@ -1,0 +1,235 @@
+{
+  "id": "alg1-8.5.4",
+  "number": "8.5.4",
+  "name": "Exponential regression",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The best curve for data",
+      "text": "Measured data never fit a rule exactly. Exponential regression finds the curve y = a × b^(x) that comes closest to all points. a is the value at x = 0, and b is the factor for each step. To choose a curve, look at the first value and at the quotients. The rule predicts values. A residual is the measured value minus the predicted one: it is positive if the point is above the curve. The smaller the sum of the squares of the residuals, the better the fit."
+    },
+    {
+      "heading": "Example",
+      "text": "y = 700 × 10^(x) predicts 70,000 for x = 2. If 69,100 was measured, the residual is **−900**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The number of bees in a colony after x months follows the regression y = 290 × 0.82^(x). What does 0.82 tell?",
+          "answer": "It falls by 18% each month",
+          "wrong": [
+            {
+              "option": "It falls by 18 each month",
+              "text": "A factor means a percent, not the same number each time. Each month multiplies the number by 0.82, and that is 82% of the number before."
+            },
+            {
+              "option": "It grows by 18% each month",
+              "text": "0.82 is less than 1, so the number falls. Each month multiplies the number by 0.82, and that is 82% of the number before."
+            },
+            {
+              "option": "It falls by 82% each month",
+              "text": "82% is what stays. The loss is the rest. Each month multiplies the number by 0.82, and that is 82% of the number before."
+            }
+          ],
+          "right": "It falls by 18% each month. Each month multiplies the number by 0.82, and that is 82% of the number before."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A regression gives y = 260 × 1.5^(x). Which value does it predict for x = 2?",
+          "answer": "585",
+          "wrong": [
+            {
+              "option": "390",
+              "text": "There are 2 factors 1.5, not 1. 1.5^(2) = 2.25, and 260 times that is 585."
+            },
+            {
+              "option": "260",
+              "text": "That is the value for x = 0. 1.5^(2) = 2.25, and 260 times that is 585."
+            },
+            {
+              "option": "575",
+              "text": "That is 10 too little. 1.5^(2) = 2.25, and 260 times that is 585."
+            }
+          ],
+          "right": "585. 1.5^(2) = 2.25, and 260 times that is 585."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Exponential regression: which curve fits these data?",
+          "answer": "17 × 1.3^(x)",
+          "wrong": [
+            {
+              "option": "17 × 1.1^(x)",
+              "text": "Divide each value by the one before it: the quotients are close to 1.3. At x = 0, the value is close to 17, and each step multiplies by about 1.3."
+            },
+            {
+              "option": "34 × 1.3^(x)",
+              "text": "At x = 0, the value is close to 17. At x = 0, the value is close to 17, and each step multiplies by about 1.3."
+            },
+            {
+              "option": "8.5 × 1.3^(x)",
+              "text": "At x = 0, the value is close to 17. At x = 0, the value is close to 17, and each step multiplies by about 1.3."
+            }
+          ],
+          "right": "17 × 1.3^(x). At x = 0, the value is close to 17, and each step multiplies by about 1.3.",
+          "pic": {
+            "kind": "rtab",
+            "heads": [
+              "x",
+              "y"
+            ],
+            "rows": [
+              [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              [
+                "17",
+                "23",
+                "29",
+                "38",
+                "50"
+              ]
+            ],
+            "xy": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A regression gives y = 9 × 2^(x). For x = 4, the measured value is 135. What is the residual?",
+          "answer": "−9",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "The number is right, but its sign is wrong. The prediction is 144. The residual is the measured value minus the predicted one: 135 − 144 = −9."
+            },
+            {
+              "option": "63",
+              "text": "The power means 4 equal factors. The prediction is 144. The prediction is 144. The residual is the measured value minus the predicted one: 135 − 144 = −9."
+            },
+            {
+              "option": "144",
+              "text": "That is the predicted value. The residual compares it with the measured one. The prediction is 144. The residual is the measured value minus the predicted one: 135 − 144 = −9."
+            }
+          ],
+          "right": "−9. The prediction is 144. The residual is the measured value minus the predicted one: 135 − 144 = −9."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which rule y fits these dots best?",
+          "answer": "7 × 0.6^(x)",
+          "wrong": [
+            {
+              "option": "4 × 0.6^(x)",
+              "text": "At x = 0, the height is about 7. At x = 0, the height is about 7, and each step multiplies it by about 0.6."
+            },
+            {
+              "option": "7 × 0.2^(x)",
+              "text": "That curve falls much faster than the dots. At x = 0, the height is about 7, and each step multiplies it by about 0.6."
+            },
+            {
+              "option": "−x + 5",
+              "text": "The dots lie along a bent curve, not along a line. At x = 0, the height is about 7, and each step multiplies it by about 0.6."
+            }
+          ],
+          "right": "7 × 0.6^(x). At x = 0, the height is about 7, and each step multiplies it by about 0.6.",
+          "pic": {
+            "kind": "win",
+            "x": [
+              0,
+              7
+            ],
+            "y": [
+              0,
+              9
+            ],
+            "crv": [],
+            "pts": [
+              [
+                0,
+                6.9
+              ],
+              [
+                0.5,
+                5.2
+              ],
+              [
+                1,
+                4.1
+              ],
+              [
+                1.5,
+                3.4
+              ],
+              [
+                2,
+                2.5
+              ],
+              [
+                2.5,
+                2.3
+              ],
+              [
+                3.5,
+                1.2
+              ],
+              [
+                4,
+                1.2
+              ],
+              [
+                4.5,
+                0.4
+              ],
+              [
+                5,
+                0.4
+              ],
+              [
+                5.5,
+                0.2
+              ],
+              [
+                6,
+                0.6
+              ]
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The data are (0, 7), (1, 7), (2, 8). The model is y = 3 × 2^(x). What is the sum of the squares of the residuals?",
+          "answer": "33",
+          "wrong": [
+            {
+              "option": "17",
+              "text": "The point with x = 0 has a residual, too. The model gives 3, 6, 12, so the residuals are 4, 1, −4. Their squares are 16, 1, 16."
+            },
+            {
+              "option": "1",
+              "text": "Square each residual first, and then add. Not the other way around. The model gives 3, 6, 12, so the residuals are 4, 1, −4. Their squares are 16, 1, 16."
+            },
+            {
+              "option": "9",
+              "text": "Square each residual before you add. The model gives 3, 6, 12, so the residuals are 4, 1, −4. Their squares are 16, 1, 16."
+            }
+          ],
+          "right": "33. The model gives 3, 6, 12, so the residuals are 4, 1, −4. Their squares are 16, 1, 16."
+        }
+      ]
+    }
+  ]
+}

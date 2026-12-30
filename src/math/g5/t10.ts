@@ -246,7 +246,7 @@ const kPut: Gen = (rnd, level) => {
 const kWrong: Gen = (rnd, level) => {
   const c = fc(rnd), F = fplot(rnd, 6, 8), i = re(() => { const i = int(rnd, 0, 8); return F.xs[i] ? i : undefined; }), j = re(() => { const j = i + pick(rnd, [-2, -1, 1, 2]); return j >= 0 && j <= 8 && F.from + j > 0 ? j : undefined; });
   const B = { ...F, xs: F.xs.map((k, x) => (x === i ? k - 1 : x === j ? k + 1 : k)) }, t = F.from + i, z = F.from + j;
-  return ans(level, `${FL(c, who(rnd), fN_(F), listF(rnd, F))} One X is over the wrong mark. Over which mark should it be?`, [t, F.q], [[[z, F.q], "The wrong X is there now; it must move."], ...shuffled(rnd, cols(F).filter((x) => x !== t && x !== z).map((x): RC => [[x, F.q], `${V(F, x)} already has all its X's.`]))], `The list has ${V(F, t)} ${kAt(F, t) === 1 ? "once" : `${kAt(F, t)} times`}, but the line plot shows ${kAt(B, t) === 0 ? "no X" : kAt(B, t) === 1 ? "1 X" : `${kAt(B, t)} X's`} there.`, fpic(c, B));
+  return ans(level, `${FL(c, who(rnd), fN_(F), listF(rnd, F))} One X is over the wrong mark. Over which mark should it be?`, [t, F.q], [[[z, F.q], "The wrong X is there now; it must move."], ...shuffled(rnd, cols(F).filter((x) => x !== t && x !== z).map((x): RC => [[x, F.q], `${V(F, x)} already has all its X's.`]))], `In the list, ${V(F, t)} stands ${kAt(F, t) === 1 ? "once" : `${kAt(F, t)} times`}, but the line plot shows ${kAt(B, t) === 0 ? "no X" : kAt(B, t) === 1 ? "1 X" : `${kAt(B, t)} X's`} there.`, fpic(c, B));
 };
 const kLast: Gen = (rnd, level) => {
   const c = fc(rnd), F = fplot(rnd, 3, 5), t = F.from + int(rnd, 1, 8), all: R = add(fT(F), [t, F.q]), n = fN_(F) + 1;

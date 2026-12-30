@@ -106,7 +106,7 @@ function barQ(q: Question, s: string, B: Bars["bars"]): true | null {
     const x = n.filter((v) => !same(v, f(0))); expect(x.length, s).toBe(1);
     return /Which expression/.test(s) ? isE(q, x[0], "÷", f(0)) : /whole trail|full bag/.test(s) ? one(q, div(x[0], f(0))) : null;
   }
-  if (/loaf|loaves/.test(s)) { expect(B.every((b) => b.k === b.n)).toBe(true); const y = n.find((v) => v.d > 1n)!, z = div(I(B.length), y), r = sub(I(B.length), mul(floor(z), y)); return pred(q, (o) => { const m = /^(\d+) children, (\S+) loaf$/.exec(o); expect(m, o).not.toBeNull(); return same(V(m![1]), floor(z)) && same(V(m![2]), r); }); }
+  if (/loaf|loaves/.test(s)) { expect(B.every((b) => b.k === b.n)).toBe(true); const y = n.find((v) => v.d > 1n)!, z = div(I(B.length), y), r = sub(I(B.length), mul(floor(z), y)); return pred(q, (o) => { const m = /^(\d+) child(?:ren)?, (\S+) loaf$/.exec(o); expect(m, o).not.toBeNull(); return same(V(m![1]), floor(z)) && same(V(m![2]), r); }); }
   if (/lasagna|felt/.test(s)) { const t = B.reduce((v, _, i) => add(v, f(i)), I(0)); has(t); const y = n.filter((v) => !same(v, t)); expect(y.length, s).toBe(1); return one(q, div(t, y[0])); }
   expect(B.length).toBe(2); const [a, b] = [f(0), f(1)];
   if (/Which expression/.test(s)) return isE(q, a, "÷", b);

@@ -185,3 +185,4 @@ export function checkT3(q0: Question, id: string): boolean | null {
   }
   void gcd; return null;
 }
+export { curveFn, meet };

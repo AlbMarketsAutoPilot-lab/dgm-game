@@ -11,4 +11,6 @@ Used by the game screen (`src/ui`).
 | `art-lantern.ts` | Step I: the Lantern Festival's new pictures (fallen tree, Village Bus, falling-rocks sign, Dragon Boat, Swap Market, forest) and `areaSign()`, the shared area sign frame (owner-approved 26 Nov 2026). |
 | `icons.ts` | Small line icons (only a safety net for an unknown name). |
 | `palette.ts` | Ink, paper, the color of each kind of square (green ▲, red ▼, blue ◆), the areas' washes. |
-| `sketch.ts` | Hand-drawn SVG primitives (wobbly boxes and lines, hatching, paper texture). |
+| `art-gifts.ts`, `gifts/` | Math mode: the gifts' pictures. |
+| `art-count.ts` | Math mode: every picture of a quiz question (`countPic`), drawn from the numbers of the question. The kinds are in `art-solid`, `art-measure`, `art-lines`, `art-angle`, `art-geo`, `art-vol`, `art-data`, `art-stat`, `art-func` and the other `art-*.ts`. |
+| `art-fit.ts`, `art-hues.ts` | Math mode: shared by the pictures: labels that keep clear of each other, and the colors by name. |

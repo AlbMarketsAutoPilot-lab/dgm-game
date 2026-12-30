@@ -1,0 +1,149 @@
+{
+  "id": "alg1-6.3.3",
+  "number": "6.3.3",
+  "name": "Exponential growth and decay",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Read the factor",
+      "text": "In f(t) = a × b^(t), compare b with 1. If b is greater than 1, the value grows, and if b is less than 1, it decays. The difference between b and 1 is the rate as a decimal: move the point two places to get the percent. The factor for two steps is b × b, so to find the rate for one step, look for the number that gives the whole factor when it is multiplied by itself. Never divide the percent by the number of steps."
+    },
+    {
+      "heading": "Example",
+      "text": "A value is multiplied by 1.0201 in 2 steps. 1.01 multiplied by itself gives 1.0201, so the growth is **1%** in each step."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "f(t) = 900 × 1.59^(t). What happens in each step of t?",
+          "answer": "Growth of 59%",
+          "wrong": [
+            {
+              "option": "Growth of 159%",
+              "text": "1.59 is 159% of the old value. So it grows by only 59%. The factor is 1.59 = 1 + 0.59."
+            },
+            {
+              "option": "Growth of 5.9%",
+              "text": "1.59 is 1 + 0.59, and 0.59 is 59%. The factor is 1.59 = 1 + 0.59."
+            },
+            {
+              "option": "Decay of 59%",
+              "text": "The factor is greater than 1, so the value grows. The factor is 1.59 = 1 + 0.59."
+            }
+          ],
+          "right": "Growth of 59%. The factor is 1.59 = 1 + 0.59."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What does f(t) = 300 × 0.26^(t) show for each step of t?",
+          "answer": "Decay of 74%",
+          "wrong": [
+            {
+              "option": "Growth of 26%",
+              "text": "The factor is less than 1, so the value gets smaller. The factor is 0.26 = 1 − 0.74."
+            },
+            {
+              "option": "Decay of 26%",
+              "text": "26% are left, so 74% go away. The factor is 0.26 = 1 − 0.74."
+            },
+            {
+              "option": "Growth of 74%",
+              "text": "The factor is less than 1, so the value gets smaller. The factor is 0.26 = 1 − 0.74."
+            }
+          ],
+          "right": "Decay of 74%. The factor is 0.26 = 1 − 0.74."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Each year, a price goes down by 8%. What is the yearly factor?",
+          "answer": "0.92",
+          "wrong": [
+            {
+              "option": "0.2",
+              "text": "8% is 0.08, not 0.8. 100% − 8% = 92%, and that is 0.92."
+            },
+            {
+              "option": "0.08",
+              "text": "That is the part that goes away. The factor is the part that is left. 100% − 8% = 92%, and that is 0.92."
+            },
+            {
+              "option": "0.91",
+              "text": "That is 0.01 too little. 100% − 8% = 92%, and that is 0.92."
+            }
+          ],
+          "right": "0.92. 100% − 8% = 92%, and that is 0.92."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "f(t) = 56 × (7/4)^(t). What happens to f(t) in each step of t?",
+          "answer": "It grows by 3/4 of its value",
+          "wrong": [
+            {
+              "option": "It grows by 3/7 of its value",
+              "text": "The change is the difference between the factor and 1. The factor is 7/4 = 1 + 3/4."
+            },
+            {
+              "option": "It grows by 7/4 of its value",
+              "text": "7/4 is the whole new value. The change is the difference to 1. The factor is 7/4 = 1 + 3/4."
+            },
+            {
+              "option": "It falls by 7/4 of its value",
+              "text": "The factor 7/4 is greater than 1, and the change is the difference to 1. The factor is 7/4 = 1 + 3/4."
+            }
+          ],
+          "right": "It grows by 3/4 of its value. The factor is 7/4 = 1 + 3/4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "f is exponential with f(0) = 300 and f(2) = 675. By how many percent does it grow in each step?",
+          "answer": "50",
+          "wrong": [
+            {
+              "option": "45",
+              "text": "Test it: take the percent from the new value in the second step. 675 ÷ 300 = 2.25 = 1.5 × 1.5, so the factor for one step is 1.5."
+            },
+            {
+              "option": "49",
+              "text": "That is 1 too little. 675 ÷ 300 = 2.25 = 1.5 × 1.5, so the factor for one step is 1.5."
+            },
+            {
+              "option": "48",
+              "text": "That is 2 too little. 675 ÷ 300 = 2.25 = 1.5 × 1.5, so the factor for one step is 1.5."
+            }
+          ],
+          "right": "50. 675 ÷ 300 = 2.25 = 1.5 × 1.5, so the factor for one step is 1.5."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A value is 40 × 0.5625^(t) after t years. What is its decay in each half year?",
+          "answer": "25%",
+          "wrong": [
+            {
+              "option": "26%",
+              "text": "Test it: 2 equal factors must give 0.5625. 0.75² = 0.5625, so the factor for each half year is 0.75."
+            },
+            {
+              "option": "43.75%",
+              "text": "That is the change in a whole year. 0.75² = 0.5625, so the factor for each half year is 0.75."
+            },
+            {
+              "option": "21.88%",
+              "text": "The factors are multiplied, so do not divide the 43.75% by 2. 0.75² = 0.5625, so the factor for each half year is 0.75."
+            }
+          ],
+          "right": "25%. 0.75² = 0.5625, so the factor for each half year is 0.75."
+        }
+      ]
+    }
+  ]
+}

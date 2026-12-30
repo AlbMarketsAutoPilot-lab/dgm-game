@@ -1,0 +1,149 @@
+{
+  "id": "alg1-9.7.2",
+  "number": "9.7.2",
+  "name": "Solve a system of linear and quadratic equations",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Both are equal to y",
+      "text": "If both equations say what y is, set the two expressions equal. If the line is written in another form, solve it for y first. Bring everything to one side: that is a quadratic equation for x. Solve it by factoring or with the formula. Then put each x into the line to find its y. Each solution is a pair. The discriminant of the quadratic equation tells how many points there are: two, one or none. Check both pairs in both equations."
+    },
+    {
+      "heading": "Example",
+      "text": "y = x² and y = 10x + 1,200: x² − 10x − 1,200 = 0, so x is −30 or 40. The points are **(−30, 900) and (40, 1,600)**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Substitute: y = 2x² − 16x + 40 and y = 4x − 2. Which equation do you get for x?",
+          "answer": "2x² − 20x + 42 = 0",
+          "wrong": [
+            {
+              "option": "2x² + 20x − 42 = 0",
+              "text": "Subtract every term on the same side. Both are equal to y, so 2x² − 16x + 40 = 4x − 2. Bring everything to the left."
+            },
+            {
+              "option": "2x² − 12x + 38 = 0",
+              "text": "Subtract the whole line. Do not add it. Both are equal to y, so 2x² − 16x + 40 = 4x − 2. Bring everything to the left."
+            },
+            {
+              "option": "2x² − 16x + 40 = 0",
+              "text": "That finds the zeros of the parabola, not the points on the line. Both are equal to y, so 2x² − 16x + 40 = 4x − 2. Bring everything to the left."
+            }
+          ],
+          "right": "2x² − 20x + 42 = 0. Both are equal to y, so 2x² − 16x + 40 = 4x − 2. Bring everything to the left."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "At which points do y = x² and y = 6x − 8 meet?",
+          "answer": "(2, 4) and (4, 16)",
+          "wrong": [
+            {
+              "option": "(−4, −32) and (−2, −20)",
+              "text": "The signs of the x-values are switched. x² = 6x − 8 means x² − 6x + 8 = 0, so (x − 2)(x − 4) = 0. Then y = x²."
+            },
+            {
+              "option": "(2, 16) and (4, 4)",
+              "text": "Each x has its own y. The two values of y are switched. x² = 6x − 8 means x² − 6x + 8 = 0, so (x − 2)(x − 4) = 0. Then y = x²."
+            },
+            {
+              "option": "(2, 12) and (4, 24)",
+              "text": "Put x into the whole line: 6x − 8. x² = 6x − 8 means x² − 6x + 8 = 0, so (x − 2)(x − 4) = 0. Then y = x²."
+            }
+          ],
+          "right": "(2, 4) and (4, 16). x² = 6x − 8 means x² − 6x + 8 = 0, so (x − 2)(x − 4) = 0. Then y = x²."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which pairs (x, y) solve both y = −x² + 3x + 21 and y = 6x + 11?",
+          "answer": "(−5, −19) and (2, 23)",
+          "wrong": [
+            {
+              "option": "(−5, −30) and (2, 12)",
+              "text": "Put x into the whole line: 6x + 11. −x² + 3x + 21 = 6x + 11 means x² + 3x − 10 = 0. So x is −5 or 2, and the line gives y."
+            },
+            {
+              "option": "(−5, 0) and (2, 0)",
+              "text": "Put each x into the line to find its y. −x² + 3x + 21 = 6x + 11 means x² + 3x − 10 = 0. So x is −5 or 2, and the line gives y."
+            },
+            {
+              "option": "(−19, −5) and (23, 2)",
+              "text": "Here x and y are switched. x always comes first. −x² + 3x + 21 = 6x + 11 means x² + 3x − 10 = 0. So x is −5 or 2, and the line gives y."
+            }
+          ],
+          "right": "(−5, −19) and (2, 23). −x² + 3x + 21 = 6x + 11 means x² + 3x − 10 = 0. So x is −5 or 2, and the line gives y."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many solutions does the system y = x² + 3x + 5 and y = 6x − 4 have?",
+          "answer": "No solution",
+          "wrong": [
+            {
+              "option": "Infinitely many solutions",
+              "text": "A line and a parabola meet at most twice. Set both equal: x² − 3x + 9 = 0. The discriminant is 9 − 4 × 1 × 9 = −27."
+            },
+            {
+              "option": "Two solutions",
+              "text": "The discriminant would be positive. Set both equal: x² − 3x + 9 = 0. The discriminant is 9 − 4 × 1 × 9 = −27."
+            },
+            {
+              "option": "One solution",
+              "text": "The discriminant would be 0. Set both equal: x² − 3x + 9 = 0. The discriminant is 9 − 4 × 1 × 9 = −27."
+            }
+          ],
+          "right": "No solution. Set both equal: x² − 3x + 9 = 0. The discriminant is 9 − 4 × 1 × 9 = −27."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "At which points do y = 2x² − 10x − 16 and 2x + y = −6 meet?",
+          "answer": "(−1, −4) and (5, −16)",
+          "wrong": [
+            {
+              "option": "(−16, 5) and (−4, −1)",
+              "text": "Here x and y are switched. x always comes first. The second equation is y = −2x − 6. Set both equal: x² − 4x − 5 = 0, so x is −1 or 5."
+            },
+            {
+              "option": "(−5, 4) and (1, −8)",
+              "text": "The signs of the x-values are switched. The second equation is y = −2x − 6. Set both equal: x² − 4x − 5 = 0, so x is −1 or 5."
+            },
+            {
+              "option": "(−1, 2) and (5, −10)",
+              "text": "Put x into the whole line: −2x − 6. The second equation is y = −2x − 6. Set both equal: x² − 4x − 5 = 0, so x is −1 or 5."
+            }
+          ],
+          "right": "(−1, −4) and (5, −16). The second equation is y = −2x − 6. Set both equal: x² − 4x − 5 = 0, so x is −1 or 5."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The line y = −6x + k touches y = 2x² + 10x − 4 in exactly one point. What is k?",
+          "answer": "−36",
+          "wrong": [
+            {
+              "option": "36",
+              "text": "The number is right, but its sign is wrong. 2x² + 16x − 4 − k = 0 has one solution if the discriminant is 0. Then −4 − k = 32, so k = −36."
+            },
+            {
+              "option": "−132",
+              "text": "Divide by 4a, too. 2x² + 16x − 4 − k = 0 has one solution if the discriminant is 0. Then −4 − k = 32, so k = −36."
+            },
+            {
+              "option": "28",
+              "text": "Check the sign: c is −4 − k. 2x² + 16x − 4 − k = 0 has one solution if the discriminant is 0. Then −4 − k = 32, so k = −36."
+            }
+          ],
+          "right": "−36. 2x² + 16x − 4 − k = 0 has one solution if the discriminant is 0. Then −4 − k = 32, so k = −36."
+        }
+      ]
+    }
+  ]
+}

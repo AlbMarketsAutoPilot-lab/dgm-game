@@ -1,0 +1,149 @@
+{
+  "id": "alg1-5.1.4",
+  "number": "5.1.4",
+  "name": "Domain and range of absolute value functions: equations",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Read the range from the rule",
+      "text": "In f(x) = a|x − h| + k, you can put in every x, so the domain is all real numbers. The part between the bars is never negative. If a is positive, k is the least value, and the range is y ≥ k. If a is negative, k is the greatest value, and the range is y ≤ k. The corner is at x = h. If only a part of the x-values is allowed, compare the value at the corner with the values at both ends."
+    },
+    {
+      "heading": "Example",
+      "text": "f(x) = −3|x − 40| + 200: the greatest value is 200, for x = 40. The range is **y ≤ 200**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which values can f(x) = |x + 14| + 4 have?",
+          "answer": "y ≥ 4",
+          "wrong": [
+            {
+              "option": "All real numbers",
+              "text": "The part between the bars is never negative, so some values are left out. |x + 14| is at least 0, so f(x) is at least 4."
+            },
+            {
+              "option": "y ≥ −14",
+              "text": "−14 is the x of the corner. The range starts at its y. |x + 14| is at least 0, so f(x) is at least 4."
+            },
+            {
+              "option": "y ≥ −4",
+              "text": "Watch the sign of the 4. |x + 14| is at least 0, so f(x) is at least 4."
+            }
+          ],
+          "right": "y ≥ 4. |x + 14| is at least 0, so f(x) is at least 4."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Where does f(x) = 7|x − 15| − 24 turn around?",
+          "answer": "Least value −24, at x = 15",
+          "wrong": [
+            {
+              "option": "Least value −24, at x = −15",
+              "text": "Here x − 15 is 0 for x = 15. The part between the bars is 0 for x = 15. For every other x, 7|x − 15| is positive."
+            },
+            {
+              "option": "Greatest value −24, at x = 15",
+              "text": "The number in front of the bars is positive, so the V opens up. The part between the bars is 0 for x = 15. For every other x, 7|x − 15| is positive."
+            },
+            {
+              "option": "Least value 24, at x = 15",
+              "text": "Watch the sign of the 24. The part between the bars is 0 for x = 15. For every other x, 7|x − 15| is positive."
+            }
+          ],
+          "right": "Least value −24, at x = 15. The part between the bars is 0 for x = 15. For every other x, 7|x − 15| is positive."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The range is y ≥ 3, and the domain is all real numbers. Which function fits?",
+          "answer": "f(x) = 2|x − 10| + 3",
+          "wrong": [
+            {
+              "option": "f(x) = 2|x − 10| − 3",
+              "text": "The range is y ≥ −3 here. The number after the bars is 3, and the one in front of them is positive."
+            },
+            {
+              "option": "f(x) = 2|x − 3| + 10",
+              "text": "3 is the x of the corner here. The range is y ≥ 10. The number after the bars is 3, and the one in front of them is positive."
+            },
+            {
+              "option": "f(x) = −2|x − 10| + 3",
+              "text": "The number in front of the bars is negative, so the range is y ≤ 3. The number after the bars is 3, and the one in front of them is positive."
+            }
+          ],
+          "right": "f(x) = 2|x − 10| + 3. The number after the bars is 3, and the one in front of them is positive."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The domain of f(x) = −2|x − 7| + 19 is 6 ≤ x ≤ 10. Which y-values are possible?",
+          "answer": "13 ≤ y ≤ 19",
+          "wrong": [
+            {
+              "option": "13 ≤ y ≤ 17",
+              "text": "The corner at x = 7 is in the domain, and its value is 19. The corner has the value 19. The end farther away is x = 10: |10 − 7| = 3, and −2 × 3 + 19 = −6 + 19 = 13."
+            },
+            {
+              "option": "y ≤ 19",
+              "text": "The domain ends at 6 and 10, so the range has two ends, too. The corner has the value 19. The end farther away is x = 10: |10 − 7| = 3, and −2 × 3 + 19 = −6 + 19 = 13."
+            },
+            {
+              "option": "17 ≤ y ≤ 19",
+              "text": "At the other end, the value is 13. The corner has the value 19. The end farther away is x = 10: |10 − 7| = 3, and −2 × 3 + 19 = −6 + 19 = 13."
+            }
+          ],
+          "right": "13 ≤ y ≤ 19. The corner has the value 19. The end farther away is x = 10: |10 − 7| = 3, and −2 × 3 + 19 = −6 + 19 = 13."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number is not in the range of f(x) = −6|x + 10| − 5?",
+          "answer": "−4",
+          "wrong": [
+            {
+              "option": "−7",
+              "text": "The greatest value is −5, and f(x) takes every number below it. The range is y ≤ −5, and −4 is greater than −5."
+            },
+            {
+              "option": "−38",
+              "text": "The greatest value is −5, and f(x) takes every number below it. The range is y ≤ −5, and −4 is greater than −5."
+            },
+            {
+              "option": "−5",
+              "text": "That is the value at the corner, x = −10. The range is y ≤ −5, and −4 is greater than −5."
+            }
+          ],
+          "right": "−4. The range is y ≤ −5, and −4 is greater than −5."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The range of f(x) = a|x + 5| + b is y ≤ −4. Its graph goes through (−8, −22). Find a.",
+          "answer": "−6",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "|−3| is 3, a positive number. The range ends at b = −4. Then 3a − 4 = −22, so 3a = −18."
+            },
+            {
+              "option": "−4",
+              "text": "That is b, the end of the range. The range ends at b = −4. Then 3a − 4 = −22, so 3a = −18."
+            },
+            {
+              "option": "−5",
+              "text": "That is 1 too much. The range ends at b = −4. Then 3a − 4 = −22, so 3a = −18."
+            }
+          ],
+          "right": "−6. The range ends at b = −4. Then 3a − 4 = −22, so 3a = −18."
+        }
+      ]
+    }
+  ]
+}

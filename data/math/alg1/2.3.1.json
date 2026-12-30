@@ -1,0 +1,149 @@
+{
+  "id": "alg1-2.3.1",
+  "number": "2.3.1",
+  "name": "Standard form: find x- and y-intercepts",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Put in 0",
+      "text": "In standard form, Ax + By = C, the intercepts are easy to find. On the x-axis, y is 0: put in 0 for y and solve for x. On the y-axis, x is 0: put in 0 for x and solve for y. The numbers in front of x and y are not the intercepts themselves. An intercept can be a fraction. In a story, an intercept tells what happens if there is nothing of the other kind."
+    },
+    {
+      "heading": "Example",
+      "text": "700x − 200y = 2,800: for y = 0, 700x = 2,800, so the x-intercept is 4. For x = 0, −200y = 2,800, so the y-intercept is **−14**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "In which point does 14x − 5y = 70 meet the y-axis?",
+          "answer": "(0, −14)",
+          "wrong": [
+            {
+              "option": "(0, 14)",
+              "text": "Watch the signs when you divide. Put in 0 for x: −5y = 70, so y = −14."
+            },
+            {
+              "option": "(0, 5)",
+              "text": "Put in 0 for x, not for y. Put in 0 for x: −5y = 70, so y = −14."
+            },
+            {
+              "option": "(−14, 0)",
+              "text": "On the y-axis, x is 0. Put in 0 for x: −5y = 70, so y = −14."
+            }
+          ],
+          "right": "(0, −14). Put in 0 for x: −5y = 70, so y = −14."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which intercepts does the line 4x + 5y = 40 have?",
+          "answer": "x-intercept 10, y-intercept 8",
+          "wrong": [
+            {
+              "option": "x-intercept 4, y-intercept 5",
+              "text": "These are the numbers in front of x and y. Put in 0 for the other letter. For y = 0: 4x = 40, so x = 10. For x = 0: 5y = 40, so y = 8."
+            },
+            {
+              "option": "x-intercept −10, y-intercept 8",
+              "text": "Watch the sign of the x-intercept. For y = 0: 4x = 40, so x = 10. For x = 0: 5y = 40, so y = 8."
+            },
+            {
+              "option": "x-intercept 10, y-intercept −8",
+              "text": "Watch the sign of the y-intercept. For y = 0: 4x = 40, so x = 10. For x = 0: 5y = 40, so y = 8."
+            }
+          ],
+          "right": "x-intercept 10, y-intercept 8. For y = 0: 4x = 40, so x = 10. For x = 0: 5y = 40, so y = 8."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is the x-intercept of 6x + 5y = −9?",
+          "answer": "−3/2",
+          "wrong": [
+            {
+              "option": "3/2",
+              "text": "The number is right, but its sign is wrong. Put in 0 for y: 6x = −9, so x = −3/2."
+            },
+            {
+              "option": "−2/3",
+              "text": "Divide −9 by 6, not the other way around. Put in 0 for y: 6x = −9, so x = −3/2."
+            },
+            {
+              "option": "−6/5",
+              "text": "That is the slope. Put in 0 for y: 6x = −9, so x = −3/2."
+            }
+          ],
+          "right": "−3/2. Put in 0 for y: 6x = −9, so x = −3/2."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A band sells x shirts for $21 each and y caps for $11 each and takes in $693: 21x + 11y = 693. What is the meaning of the x-intercept?",
+          "answer": "Only shirts are sold: 33 of them",
+          "wrong": [
+            {
+              "option": "Only caps are sold: 63 of them",
+              "text": "That is the y-intercept. For y = 0, 21x = 693, so x = 33."
+            },
+            {
+              "option": "Only shirts are sold: 21 of them",
+              "text": "21 belongs to one of them. For y = 0, 21x = 693, so x = 33."
+            },
+            {
+              "option": "Only shirts are sold: 63 of them",
+              "text": "Divide 693 by 21. For y = 0, 21x = 693, so x = 33."
+            }
+          ],
+          "right": "Only shirts are sold: 33 of them. For y = 0, 21x = 693, so x = 33."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "For which k does kx + 8y = −36 have the x-intercept −12?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "−3",
+              "text": "Watch the signs when you divide. Put in −12 for x and 0 for y: k × (−12) = −36, so k = 3."
+            },
+            {
+              "option": "4",
+              "text": "That is 1 too much. Put in −12 for x and 0 for y: k × (−12) = −36, so k = 3."
+            },
+            {
+              "option": "−24",
+              "text": "Here k is multiplied by −12, so divide. Put in −12 for x and 0 for y: k × (−12) = −36, so k = 3."
+            }
+          ],
+          "right": "3. Put in −12 for x and 0 for y: k × (−12) = −36, so k = 3."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which line has the x-intercept −14 and the y-intercept 7?",
+          "answer": "x − 2y = −14",
+          "wrong": [
+            {
+              "option": "14x − 7y = −1",
+              "text": "The numbers in front of x and y are not the intercepts. For y = 0: x = −14. For x = 0: −2y = −14, so y = 7."
+            },
+            {
+              "option": "2x − y = 14",
+              "text": "Put in −14 for x and 0 for y: the two sides are not equal. For y = 0: x = −14. For x = 0: −2y = −14, so y = 7."
+            },
+            {
+              "option": "x + 2y = −14",
+              "text": "Check it with (0, 7). For y = 0: x = −14. For x = 0: −2y = −14, so y = 7."
+            }
+          ],
+          "right": "x − 2y = −14. For y = 0: x = −14. For x = 0: −2y = −14, so y = 7."
+        }
+      ]
+    }
+  ]
+}

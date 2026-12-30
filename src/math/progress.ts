@@ -20,7 +20,7 @@ export function mathOn(): boolean {
   try {
     return localStorage.getItem(ON) === "yes";
   } catch {
-    return false;
+    return unkeptOn;
   }
 }
 
@@ -28,7 +28,7 @@ export function setMathOn(on: boolean): void {
   try {
     if (on) localStorage.setItem(ON, "yes"); else localStorage.removeItem(ON);
   } catch {
-    // not kept: Math mode stays as it was
+    unkeptOn = on; // not kept: only for as long as the page is open
   }
 }
 
@@ -98,11 +98,14 @@ export function parsePeople(raw: string | null): MathPerson[] {
   return out;
 }
 
+/** With storage blocked, the people and the switch last as long as the page is open. */
+let unkept: MathPerson[] = [], unkeptOn = false;
+
 export function loadPeople(): MathPerson[] {
   try {
     return parsePeople(localStorage.getItem(PEOPLE));
   } catch {
-    return [];
+    return [...unkept];
   }
 }
 
@@ -111,6 +114,7 @@ function savePeople(people: MathPerson[]): boolean {
     localStorage.setItem(PEOPLE, JSON.stringify({ v: 1, people }));
     return true;
   } catch {
+    unkept = people;
     return false;
   }
 }

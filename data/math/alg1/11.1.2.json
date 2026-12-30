@@ -1,0 +1,271 @@
+{
+  "id": "alg1-11.1.2",
+  "number": "11.1.2",
+  "name": "Create histograms",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Groups that fit together",
+      "text": "The groups of a histogram are equally wide, and they do not overlap. A value at a border belongs to the group that starts there. Go on with the groups until the greatest value has its place. Wide groups give few bars, narrow groups give many. If two neighbor groups are joined, add their heights. A running total counts all values so far: subtract the total before to get the bar. The height can also be a percent of all values. If you know what percent some bars are, you can find out how many values there are."
+    },
+    {
+      "heading": "Example",
+      "text": "Running totals of 200 and 550: the second bar is **350** high. If 70% of all values are 140, there are **200** values."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Commute times, in minutes: 56, 61, 70, 52, 89, 60, 69, 78, 80, 66. A histogram shows percents. How high is the bar 60–69?",
+          "answer": "40%",
+          "wrong": [
+            {
+              "option": "20%",
+              "text": "That is the height of the bar 50–59. 60, 61, 66, 69: these are 4 of the 10 values, and 4 ÷ 10 = 40%."
+            },
+            {
+              "option": "30%",
+              "text": "The value 60 belongs to this group, too. 60, 61, 66, 69: these are 4 of the 10 values, and 4 ÷ 10 = 40%."
+            },
+            {
+              "option": "4%",
+              "text": "That is the number of values. They are 4 of 10. 60, 61, 66, 69: these are 4 of the 10 values, and 4 ÷ 10 = 40%."
+            }
+          ],
+          "right": "40%. 60, 61, 66, 69: these are 4 of the 10 values, and 4 ÷ 10 = 40%."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "The data go from 90 to 214. The groups of a histogram are 15 wide, and the first one is 90–104. How many bars does it need up to the last value?",
+          "answer": "9",
+          "wrong": [
+            {
+              "option": "10",
+              "text": "The group 225–239 stays empty. Group 9 is 210–224, and it holds the greatest value, 214."
+            },
+            {
+              "option": "11",
+              "text": "Count the groups one by one, up to the greatest value. Group 9 is 210–224, and it holds the greatest value, 214."
+            },
+            {
+              "option": "15",
+              "text": "That is the width of a group. Group 9 is 210–224, and it holds the greatest value, 214."
+            }
+          ],
+          "right": "9. Group 9 is 210–224, and it holds the greatest value, 214."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Running totals: 5 under 5, 6 under 10, 14 under 15, and 16 under 20. Which histogram shows these data?",
+          "answer": "Bars of 5, 1, 8, and 2 from 0 to 19",
+          "wrong": [
+            {
+              "option": "Bars of 5, 1, 2, and 8 from 0 to 19",
+              "text": "The bars 10–14 and 15–19 are switched. Subtract the total before: 6 − 5 = 1, 14 − 6 = 8, 16 − 14 = 2. The first bar is 5 high."
+            },
+            {
+              "option": "Bars of 2, 8, 1, and 5 from 0 to 19",
+              "text": "The bars stand in the wrong order. Subtract the total before: 6 − 5 = 1, 14 − 6 = 8, 16 − 14 = 2. The first bar is 5 high."
+            },
+            {
+              "option": "Bars of 5, 1, 10, and 2 from 0 to 19",
+              "text": "The bar 10–14 must be 14 − 6 = 8 high. Subtract the total before: 6 − 5 = 1, 14 − 6 = 8, 16 − 14 = 2. The first bar is 5 high."
+            }
+          ],
+          "right": "Bars of 5, 1, 8, and 2 from 0 to 19. Subtract the total before: 6 − 5 = 1, 14 − 6 = 8, 16 − 14 = 2. The first bar is 5 high.",
+          "optionPics": {
+            "Bars of 5, 1, 8, and 2 from 0 to 19": {
+              "kind": "hist",
+              "from": 0,
+              "w": 5,
+              "vals": [
+                5,
+                1,
+                8,
+                2
+              ],
+              "by": 2,
+              "sm": true
+            },
+            "Bars of 5, 1, 2, and 8 from 0 to 19": {
+              "kind": "hist",
+              "from": 0,
+              "w": 5,
+              "vals": [
+                5,
+                1,
+                2,
+                8
+              ],
+              "by": 2,
+              "sm": true
+            },
+            "Bars of 2, 8, 1, and 5 from 0 to 19": {
+              "kind": "hist",
+              "from": 0,
+              "w": 5,
+              "vals": [
+                2,
+                8,
+                1,
+                5
+              ],
+              "by": 2,
+              "sm": true
+            },
+            "Bars of 5, 1, 10, and 2 from 0 to 19": {
+              "kind": "hist",
+              "from": 0,
+              "w": 5,
+              "vals": [
+                5,
+                1,
+                10,
+                2
+              ],
+              "by": 2,
+              "sm": true
+            }
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The data go from 12 to 72, and the first group of a histogram starts at 10. You want exactly 7 groups. How wide is each group?",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "12",
+              "text": "Groups that are 12 wide give 6 groups, not 7. The last of 7 groups is 70–79, and it holds the greatest value, 72."
+            },
+            {
+              "option": "20",
+              "text": "Groups that are 20 wide give 4 groups, not 7. The last of 7 groups is 70–79, and it holds the greatest value, 72."
+            },
+            {
+              "option": "5",
+              "text": "Groups that are 5 wide give 13 groups, not 7. The last of 7 groups is 70–79, and it holds the greatest value, 72."
+            }
+          ],
+          "right": "10. The last of 7 groups is 70–79, and it holds the greatest value, 72."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Groups 5 wide, from 0 to 39, hold 2, 2, 3, 5, 1, 4, 2, and 6 values. Which histogram shows the same data with groups 10 wide?",
+          "answer": "Bars of 4, 8, 5, and 8 from 0 to 39",
+          "wrong": [
+            {
+              "option": "Bars of 2, 5, 4, and 6 from 0 to 39",
+              "text": "Each bar needs two of the old groups. Here only the second one is counted. Join two neighbors each time: 2 + 2 = 4, 3 + 5 = 8, 1 + 4 = 5, 2 + 6 = 8."
+            },
+            {
+              "option": "Bars of 2, 5, 6, and 6 from 0 to 39",
+              "text": "The first bar holds 0–4 and 5–9: 2 + 2 = 4. Join two neighbors each time: 2 + 2 = 4, 3 + 5 = 8, 1 + 4 = 5, 2 + 6 = 8."
+            },
+            {
+              "option": "Bars of 2, 3, 1, and 2 from 0 to 39",
+              "text": "Each bar needs two of the old groups. Here only the first one is counted. Join two neighbors each time: 2 + 2 = 4, 3 + 5 = 8, 1 + 4 = 5, 2 + 6 = 8."
+            }
+          ],
+          "right": "Bars of 4, 8, 5, and 8 from 0 to 39. Join two neighbors each time: 2 + 2 = 4, 3 + 5 = 8, 1 + 4 = 5, 2 + 6 = 8.",
+          "optionPics": {
+            "Bars of 4, 8, 5, and 8 from 0 to 39": {
+              "kind": "hist",
+              "from": 0,
+              "w": 10,
+              "vals": [
+                4,
+                8,
+                5,
+                8
+              ],
+              "by": 2,
+              "sm": true
+            },
+            "Bars of 2, 5, 4, and 6 from 0 to 39": {
+              "kind": "hist",
+              "from": 0,
+              "w": 10,
+              "vals": [
+                2,
+                5,
+                4,
+                6
+              ],
+              "by": 1,
+              "sm": true
+            },
+            "Bars of 2, 5, 6, and 6 from 0 to 39": {
+              "kind": "hist",
+              "from": 0,
+              "w": 10,
+              "vals": [
+                2,
+                5,
+                6,
+                6
+              ],
+              "by": 1,
+              "sm": true
+            },
+            "Bars of 2, 3, 1, and 2 from 0 to 39": {
+              "kind": "hist",
+              "from": 0,
+              "w": 10,
+              "vals": [
+                2,
+                3,
+                1,
+                2
+              ],
+              "by": 1,
+              "sm": true
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "The hidden bar holds 40% of all values. How high is it?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "That is the highest bar you see. The other bars hold 12 values, and they are 60%. So all together there are 20 values, and 20 − 12 = 8."
+            },
+            {
+              "option": "4",
+              "text": "Find out first how many values 60% are. The other bars hold 12 values, and they are 60%. So all together there are 20 values, and 20 − 12 = 8."
+            },
+            {
+              "option": "7",
+              "text": "That is 1 too little. The other bars hold 12 values, and they are 60%. So all together there are 20 values, and 20 − 12 = 8."
+            }
+          ],
+          "right": "8. The other bars hold 12 values, and they are 60%. So all together there are 20 values, and 20 − 12 = 8.",
+          "pic": {
+            "kind": "hist",
+            "from": 0,
+            "w": 10,
+            "vals": [
+              2,
+              6,
+              4,
+              8
+            ],
+            "by": 2,
+            "t": "Screen time (minutes)",
+            "ask": 3
+          }
+        }
+      ]
+    }
+  ]
+}

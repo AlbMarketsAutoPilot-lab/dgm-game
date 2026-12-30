@@ -1,6 +1,6 @@
 // Math mode M9, Grade 1 Topic 4 (split from src/math/g1.ts, audit T2: one file per Topic).
 // ==== Topic 4: Subtraction Facts to 20: Use Strategies ====
-import { awayPic, CROSS, diffBlank, ex, four, type GkChapter, int, make, MINUS, onFrom, partBlank, pick, related, type Rnd, shuffled, six, STORY_PICS, STORY7, storyQ, storySentenceSub, storySub, SUB, subQ, SUBSENT, thinkAdd, wholeBlank } from "../gk";
+import { awayPic, CROSS, diffBlank, ex, four, type GkChapter, int, make, MINUS, onFrom, partBlank, pick, related, type Rnd, shuffled, six, STORY_PICS, STORY7, storyQ, storySentenceSub, storySub, SUB, subQ, SUBSENT, thinkAdd, wholeBlank, NAMES } from "../gk";
 import type { CountPic, Thing } from "../../render/art-count";
 import type { IntroPart, Level, Question } from "../course";
 import { addStory, apartStory, C, countOnParts20, FAMILY, frames20, fromStory, helpAdd, hopsPic, leftDiff, leftWhole, LINE_SENT, lineLand, lineSentence, lp20, NOTWAY, relSubPick, SENT1, STORIES1, THINK, togetherStory, trueSides, wayNotSub } from "./shared";
@@ -78,6 +78,18 @@ function storyMatch(rnd: Rnd, level: Level, i: number): Question {
   return make(level, `${st.q.replace(/ How many .*$/, "")} Which number sentence matches the story?`, right, wrong, `${right}. The story starts with ${n} and takes away ${k}.`);
 }
 
+/** "8 plus a number makes 14. Which subtraction finds the number?" */
+function findPart(rnd: Rnd, level: Level, n: number, k: number): Question {
+  const r = n - k, why = `The whole is ${n} and the part you know is ${k}: ${n} ${MINUS} ${k} = ${r}, and ${k} + ${r} = ${n}.`;
+  return make(level, `${k} plus a number makes ${n}. Which subtraction finds the number?`, `${n} ${MINUS} ${k}`, shuffled(rnd, [
+    ...(r !== k ? [[`${n} ${MINUS} ${r}`, `${n} ${MINUS} ${r} = ${k}: that is the part you know. ${why}`]] : [[`${n} ${MINUS} ${k + 1}`, `${k + 1} is not the part you know. ${why}`]]),
+    [`${n + 1} ${MINUS} ${k}`, `The whole is ${n}, not ${n + 1}. ${why}`], [`${n - 1} ${MINUS} ${k}`, `The whole is ${n}, not ${n - 1}. ${why}`]] as [string, string][]), `${n} ${MINUS} ${k}. ${why}`);
+}
+/** "Kai has 14 coins in two bags. 8 are in the first bag. How many are in the second bag?" */
+function twoBags(rnd: Rnd, level: Level, n: number, k: number): Question {
+  const r = n - k, N = pick(rnd, NAMES), x = pick(rnd, ["coins", "marbles", "shells", "beads"]), why = `${k} and ${r} make ${n}, so ${n} ${MINUS} ${k} = ${r}.`;
+  return make(level, `${N} has ${n} ${x} in two bags. ${k} are in the first bag. How many are in the second bag?`, String(r), four(rnd, r, 1, 20).filter((o) => o !== r).map((o) => [String(o), o === k ? `That is the first bag. ${why}` : `${k} and ${o} make ${k + o}, not ${n}. ${why}`]), `${r}. ${why}`, { shuffle: true });
+}
 const T4 = {
   lineSub20: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = back20(rnd, i); return i % 3 === 0 ? lineSentence(rnd, level, n, k, true, 20) : i % 3 === 1 ? diffBlank(rnd, level, n, k, hopsPic(n, k, true, 20), 20) : lineLand(rnd, level, n, k, true, 20); }),
   framesSub: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = m10s(rnd, i); return i % 3 === 0 ? diffBlank(rnd, level, n, k, teen(rnd, n), 20) : i % 3 === 1 ? sub10First(rnd, level, n, k, true) : sub10Then(rnd, level, n, k, true); }),
@@ -90,7 +102,7 @@ const T4 = {
   relatedAdd20: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lpDiff20(rnd, i); return i % 2 ? helpAdd(rnd, level, a + b, b) : related(rnd, level, a, b, 1, false, 20); }),
   relatedSub20: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lpDiff20(rnd, i); return i % 2 ? relSubPick(rnd, level, a, b) : related(rnd, level, a, b, 0, false, 20); }),
   thinkAdd20: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk20(rnd, i); return i % 3 === 1 ? helpAdd(rnd, level, n, k) : thinkAdd(rnd, level, n, k, 20); }),
-  useAdd20: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk20(rnd, i); return i % 3 === 0 ? thinkAdd(rnd, level, n, k, 20) : i % 3 === 1 ? helpAdd(rnd, level, n, k) : related(rnd, level, n - k, k, 0, false, 20); }),
+  useAdd20: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk20(rnd, i); return i % 3 === 0 ? findPart(rnd, level, n, k) : i % 3 === 1 ? twoBags(rnd, level, n, k) : related(rnd, level, n - k, k, 0, false, 20); }),
   relate20: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lpDiff20(rnd, i); return i % 3 === 2 ? familyIn(rnd, level, a, b) : related(rnd, level, a, b, (i % 3) as 0 | 1, false, 20); }),
   subFacts20: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk20(rnd, i); return i === 3 ? partBlank(rnd, level, n, k) : i === 5 ? wholeBlank(rnd, level, n, k, 20) : diffBlank(rnd, level, n, k, undefined, 20); }),
   makeSub20: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk20(rnd, i), r = n - k; return [() => wayNotSub(rnd, level, Math.min(r, 10), 20), () => leftDiff(rnd, level, n, k), () => leftWhole(rnd, level, n, k, 20),
@@ -124,7 +136,7 @@ const I4 = {
   relatedAdd20: [FAMILY, { heading: "Related addition facts", text: "To subtract, find the addition fact with the same numbers: the number you take away, plus the missing number, makes the first number." }, exFamily],
   relatedSub20: [FAMILY, { heading: "Related subtraction facts", text: "An addition fact gives two subtraction facts: the whole minus one part leaves the other part." }, exFamily],
   thinkAdd20: [THINK, FAMILY, ex("23 − 11: think 11 + ___ = 23. 11 + 12 = 23, so 23 − 11 = **12**.")],
-  useAdd20: [THINK, FAMILY, ex("23 − 11: think 11 + ___ = 23. 11 + 12 = 23, so 23 − 11 = **12**.")],
+  useAdd20: [{ heading: "Adding tells about subtracting", text: "If you know that two parts make a whole, you know two subtractions: the whole minus one part leaves the other part. So a missing part is the whole minus the part you know. You can also start with the part you know and find what goes with it to make the whole." }, ex("A tray has 25 cups, and 13 are full. 13 and 12 make 25, so 25 − 13 = 12: **12 cups** are empty.")],
   relate20: [FAMILY, SENT1, SUBSENT, exFamily],
   subFacts20: [SUB, SUB10, { heading: "A missing number", text: "When the number taken away is missing, count back from the start to what is left. When the start is missing, add what is left and what was taken away." }, exSub20],
   makeSub20: [{ heading: "Ways to make a number", text: "Different subtractions can leave the same number. Count back or think addition to check each one." }, NOTWAY, ex("21 − 1, 22 − 2 and 25 − 5 all leave **20**.")],

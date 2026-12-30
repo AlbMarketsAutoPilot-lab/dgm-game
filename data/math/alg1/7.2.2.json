@@ -1,0 +1,149 @@
+{
+  "id": "alg1-7.2.2",
+  "number": "7.2.2",
+  "name": "Multiply polynomials",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Each term times each term",
+      "text": "To multiply two polynomials, multiply every term of the first one by every term of the second one. Multiply the numbers with their signs, and add the exponents of equal letters. Two terms times three terms give six products. Then combine like terms. With three factors, multiply two of them first. If you need only one term of the result, look for the products that give its exponent. If a product is subtracted, keep it in parentheses and change every sign."
+    },
+    {
+      "heading": "Example",
+      "text": "20x²(5x³ − 30x): the products are 100x⁵ and −600x³. So the result is **100x⁵ − 600x³**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Multiply 2n²(7n⁴ + 9n + 1). Which polynomial do you get?",
+          "answer": "14n⁶ + 18n³ + 2n²",
+          "wrong": [
+            {
+              "option": "14n⁶ + 9n + 1",
+              "text": "Multiply 2n² by every term in the parentheses. The products are 14n⁶, 18n³ and 2n²."
+            },
+            {
+              "option": "14n⁸ + 18n² + 2",
+              "text": "The exponents are added, not multiplied. The products are 14n⁶, 18n³ and 2n²."
+            },
+            {
+              "option": "14n⁶ − 18n³ + 2n²",
+              "text": "Check the sign of the term with n³. The products are 14n⁶, 18n³ and 2n²."
+            }
+          ],
+          "right": "14n⁶ + 18n³ + 2n². The products are 14n⁶, 18n³ and 2n²."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which polynomial is the product 2p³q²(3p³q² − 6q³)?",
+          "answer": "6p⁶q⁴ − 12p³q⁵",
+          "wrong": [
+            {
+              "option": "6p⁹q⁴ − 12q⁶",
+              "text": "The exponents of equal letters are added, not multiplied. The products are 6p⁶q⁴ and −12p³q⁵."
+            },
+            {
+              "option": "6p⁶q⁴ − 6q³",
+              "text": "Multiply 2p³q² by both terms. The products are 6p⁶q⁴ and −12p³q⁵."
+            },
+            {
+              "option": "5p⁶q⁴ − 4p³q⁵",
+              "text": "The numbers in front are multiplied, not added. The products are 6p⁶q⁴ and −12p³q⁵."
+            }
+          ],
+          "right": "6p⁶q⁴ − 12p³q⁵. The products are 6p⁶q⁴ and −12p³q⁵."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which polynomial is the product (4m − 7)(m² − 7m + 7)?",
+          "answer": "4m³ − 35m² + 77m − 49",
+          "wrong": [
+            {
+              "option": "4m³ − 35m² + 28m − 49",
+              "text": "The product 49m is missing. The products are 4m³, −28m², 28m, −7m², 49m and −49."
+            },
+            {
+              "option": "4m³ − 28m² + 28m",
+              "text": "Multiply −7 by every term, too. The products are 4m³, −28m², 28m, −7m², 49m and −49."
+            },
+            {
+              "option": "4m³ − 21m² + 77m − 49",
+              "text": "One of the products is −7m². Check its sign. The products are 4m³, −28m², 28m, −7m², 49m and −49."
+            }
+          ],
+          "right": "4m³ − 35m² + 77m − 49. The products are 4m³, −28m², 28m, −7m², 49m and −49."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Multiply (2a − 5)(3a² + 3a + 1). Which number stands in front of a²?",
+          "answer": "−9",
+          "wrong": [
+            {
+              "option": "9",
+              "text": "The two terms with a² are 6a² and −15a². Check the signs. The terms with a² are 6a² and −15a². Together they are −9a²."
+            },
+            {
+              "option": "21",
+              "text": "Check the sign of the second product, −15a². The terms with a² are 6a² and −15a². Together they are −9a²."
+            },
+            {
+              "option": "6",
+              "text": "Two products give a term with a². This is only one of them. The terms with a² are 6a² and −15a². Together they are −9a²."
+            }
+          ],
+          "right": "−9. The terms with a² are 6a² and −15a². Together they are −9a²."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which polynomial is the product (m + 4)(m + 3)(m − 4)?",
+          "answer": "m³ + 3m² − 16m − 48",
+          "wrong": [
+            {
+              "option": "m³ + 3m² − 28m − 48",
+              "text": "The product 12m is missing. The first two factors give m² + 7m + 12. Then multiply each of its terms by m and by −4."
+            },
+            {
+              "option": "m³ − 48",
+              "text": "Only the first terms and the last terms are multiplied. Many products are missing. The first two factors give m² + 7m + 12. Then multiply each of its terms by m and by −4."
+            },
+            {
+              "option": "m³ + 3m² + 40m − 48",
+              "text": "One of the products is −28m. Check its sign. The first two factors give m² + 7m + 12. Then multiply each of its terms by m and by −4."
+            }
+          ],
+          "right": "m³ + 3m² − 16m − 48. The first two factors give m² + 7m + 12. Then multiply each of its terms by m and by −4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which polynomial is equal to 2m(m + 3) − (m − 3)(m − 6)?",
+          "answer": "m² + 15m − 18",
+          "wrong": [
+            {
+              "option": "m² + 6m − 18",
+              "text": "The middle terms of the second product are missing. The products are 2m² + 6m and m² − 9m + 18. Subtract every term of the second one."
+            },
+            {
+              "option": "m² − 3m + 18",
+              "text": "The minus sign belongs to every term of the second product. The products are 2m² + 6m and m² − 9m + 18. Subtract every term of the second one."
+            },
+            {
+              "option": "3m² − 3m + 18",
+              "text": "The second product is subtracted, not added. The products are 2m² + 6m and m² − 9m + 18. Subtract every term of the second one."
+            }
+          ],
+          "right": "m² + 15m − 18. The products are 2m² + 6m and m² − 9m + 18. Subtract every term of the second one."
+        }
+      ]
+    }
+  ]
+}

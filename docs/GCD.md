@@ -92,7 +92,7 @@ Decided in the Step I planning session (`docs/prompts/StepI_destinations.md`, Pa
 | R5 | **Back Home.** A bumped player leaves Home on their next turn **without** needing a 6. |
 | R6 | **Fallen tree** (square 27, Forest). Landing on it by a roll: you are stuck. Each turn, roll for a 6 or use a Bonus card; the 6 or the card frees you, then you roll again to move. A stuck player can be bumped (not while they hold the Forest's bonus, R16). |
 | R7 | **Finish.** You need the **exact** number; a total that is too big leaves you where you are. A 6 can never finish (it always rolls again). |
-| R8 | **Event moves.** A fixed jump moves **at most 20 squares** and never onto another event square. Exceptions: the Dragon Boat (69), Plot Twist (37) and "next good square" (32). Moves made with dice have no limit and trigger the square they end on, except the Forest's backward move. Swaps never trigger a square. **No chaining:** a square reached by an event does not act, unless its rule says so (32). |
+| R8 | **Event moves.** A fixed jump moves **at most 20 squares** and never onto another event square. Exceptions: the Dragon Boat (69), Plot Twist (37) and "next good square" (32). Moves made with dice have no limit and trigger the square they end on. Swaps never trigger a square. **No chaining:** a square reached by an event does not act, unless its rule says so (32). |
 | R9 | **Special squares.** Move exactly 1 square next turn (7) · roll 3 times and move by the total (61) · every other player's next roll counts double (72) · miss 2 turns (99, after its jump). |
 | R10 | **Plot Twist** (37). Swap places with the leader. If nobody is ahead, nothing happens. |
 | R11 | **Next good square** (32). Move forward to the next reward square, and it applies to you. |

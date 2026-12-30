@@ -4,6 +4,7 @@
 // is one; `par` the lines with an arrow mark (parallel lines); `labs` = [vertex, point, next point, text]: an angle from the first
 // line to the second one, against the clock (a number alone, 1 to 8, has no arc; "?" is a red box); `rt` a right angle, the same way;
 // `eq` lines with a tick mark (equal lengths).
+import { type Box, fit } from "./art-fit";
 import { C, INK } from "./art-kit";
 import { card, f1, mark } from "./art-area";
 
@@ -16,14 +17,20 @@ export function angs(p: Angs): string {
   const P = p.p.map(([x, y]): XY => [(x - x0) * k, (y1 - y) * k]), b: [number, number, number, number] = [0, 0, (Math.max(...xs) - x0) * k, (y1 - Math.min(...ys)) * k];
   const put = (x: number, y: number, t: string) => { b[0] = Math.min(b[0], x - wide(t) / 2); b[2] = Math.max(b[2], x + wide(t) / 2); b[1] = Math.min(b[1], y - 14); b[3] = Math.max(b[3], y + 14); return mark(x, y + 7, t, "middle"); };
   const dir = (v: number, a: number) => (deg(Math.atan2(P[v][1] - P[a][1], P[a][0] - P[v][0])) + 360) % 360, len = (i: number, j: number) => Math.hypot(P[i][0] - P[j][0], P[i][1] - P[j][1]);
-  let s = "", late = "";
+  let s = "", late = ""; const tell: { t: string; at: XY[] }[] = [], segs = p.seg.map(([i, j]): [XY, XY] => [P[i], P[j]]);
   // the angles first, so that the lines lie over the arcs
   (p.labs ?? []).forEach(([v, a, c, t], q) => {
     const A = dir(v, a), W = (dir(v, c) - A + 360) % 360, m = A + W / 2, h = Math.min(W / 2, 88), num = /^\d$/.test(t), r = num ? 0 : 20 + (q % 2) * 5, on = (d: number, e: number): XY => [P[v][0] + e * Math.cos(rad(d)), P[v][1] - e * Math.sin(rad(d))];
     if (!num) { const u = on(A, r), w = on(A + W, r); s += `<path d="M${f1(u[0])} ${f1(u[1])}A${r} ${r} 0 ${W > 180 ? 1 : 0} 0 ${f1(w[0])} ${f1(w[1])}" fill="none" stroke="${C.orange}" stroke-width="3"/>`; }
     const co = Math.abs(Math.cos(rad(m))), si = Math.abs(Math.sin(rad(m))), hi = t === "?" ? 14 : 9, across = (wide(t) / 2) * si + hi * co, along = (wide(t) / 2) * co + hi * si;
-    const d = Math.min(num ? 30 : 130, Math.max(r + 4 + along, (across + 4) / Math.tan(rad(h)) + along * 0.6, num ? 18 : 0)), [x, y] = on(m, d); late += put(x, y, t);
+    const d = Math.min(num ? 30 : 130, Math.max(r + 4 + along, (across + 4) / Math.tan(rad(h)) + along * 0.6, num ? 18 : 0)), [x, y] = on(m, d); 
+    // the usual place in the middle of the angle; if a text or a line is there, the nearest free place inside the angle
+    const more: XY[] = []; for (let e = r + 8; e < 130; e += 5) for (const f of [0, 0.12, -0.12, 0.24, -0.24, 0.36, -0.36]) more.push(on(m + f * W, e));
+    if (num) late += put(x, y, t); else tell.push({ t, at: [[x, y], ...more] });
   });
+  // two texts can want the same place: the order that leaves the least in the way
+  const [best] = [tell, [...tell].reverse()].map((l) => { const taken: Box[] = [], sum = { bad: 0 }; return { at: l.map((q) => [...fit(q.at, wide(q.t) + 4, q.t === "?" ? 30 : 23, taken, segs, undefined, sum), q.t] as const), sum }; }).sort((a, c) => a.sum.bad - c.sum.bad);
+  for (const [x, y, t] of best.at) late += put(x, y, t);
   for (const [v, a, c] of p.rt ?? []) { const [x, y] = [Math.cos(rad(dir(v, a))) * 15, -Math.sin(rad(dir(v, a))) * 15], [e, g] = [Math.cos(rad(dir(v, c))) * 15, -Math.sin(rad(dir(v, c))) * 15]; s += `<path d="M${f1(P[v][0] + x)} ${f1(P[v][1] + y)}l${f1(e)} ${f1(g)}l${f1(-x)} ${f1(-y)}" fill="none" stroke="${C.red}" stroke-width="2.4"/>`; }
   // the points joined with each other: a length stands on the side away from their middle
   const team = p.p.map((_, i) => i); for (let z = 0; z < p.p.length; z++) for (const [i, j] of p.seg) team[i] = team[j] = Math.min(team[i], team[j]);

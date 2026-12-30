@@ -1,0 +1,149 @@
+{
+  "id": "alg1-1.3.6",
+  "number": "1.3.6",
+  "name": "Solve linear equations: complete the solution",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Every step has a reason",
+      "text": "Each line of a solution follows from the line before it. The distributive property multiplies out parentheses. The addition and subtraction properties of equality let you add or subtract the same amount on both sides, and the multiplication and division properties let you multiply or divide both sides by the same number that is not 0. If a number is missing, look at the line above and do the step yourself. If a line does not follow, the mistake is there, even when all later steps are right."
+    },
+    {
+      "heading": "Example",
+      "text": "From 200x + 300 = 900 to 200x = **600**: 300 was subtracted on both sides. That is the subtraction property of equality."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which number was here before the question mark?\nLine 1: −2(3k − 5) + 4 = 3k − 40\nLine 2: −6k + ? + 4 = 3k − 40\nLine 3: −6k + 14 = 3k − 40\nLine 4: 14 = 9k − 40\nLine 5: 54 = 9k\nLine 6: k = 6",
+          "answer": "10",
+          "wrong": [
+            {
+              "option": "1",
+              "text": "Look at what is done from line 1 to line 2: multiply out. From line 1 to line 2: multiply out the parentheses. Line 2 is −6k + 10 + 4 = 3k − 40."
+            },
+            {
+              "option": "3",
+              "text": "Look at what is done from line 1 to line 2: multiply out. From line 1 to line 2: multiply out the parentheses. Line 2 is −6k + 10 + 4 = 3k − 40."
+            },
+            {
+              "option": "35",
+              "text": "Look at what is done from line 1 to line 2: multiply out. From line 1 to line 2: multiply out the parentheses. Line 2 is −6k + 10 + 4 = 3k − 40."
+            }
+          ],
+          "right": "10. From line 1 to line 2: multiply out the parentheses. Line 2 is −6k + 10 + 4 = 3k − 40."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which property explains the step from line 4 to line 5?\nLine 1: 3(2y − 4) − 4 = −7y − 42\nLine 2: 6y − 12 − 4 = −7y − 42\nLine 3: 6y − 16 = −7y − 42\nLine 4: 13y − 16 = −42\nLine 5: 13y = −26\nLine 6: y = −2",
+          "answer": "Addition property of equality",
+          "wrong": [
+            {
+              "option": "Commutative property of addition",
+              "text": "This is not what happens from line 4 to line 5. Add 16: 13y = −26. The same number or term is added to both sides."
+            },
+            {
+              "option": "Division property of equality",
+              "text": "This is not what happens from line 4 to line 5. Add 16: 13y = −26. The same number or term is added to both sides."
+            },
+            {
+              "option": "Distributive property",
+              "text": "This is not what happens from line 4 to line 5. Add 16: 13y = −26. The same number or term is added to both sides."
+            }
+          ],
+          "right": "Addition property of equality. Add 16: 13y = −26. The same number or term is added to both sides."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Line 2 is hidden. What did it say?\nLine 1: −6(2y − 4) − 5(y − 6) = −48\nLine 2: ?\nLine 3: −17y + 54 = −48\nLine 4: −17y = −102\nLine 5: y = 6",
+          "answer": "−12y + 24 − 5y + 30 = −48",
+          "wrong": [
+            {
+              "option": "−12y + 4 − 5y + 6 = −48",
+              "text": "Not from line 1: every term in the parentheses must be multiplied. Multiply out the parentheses. That gives −12y + 24 − 5y + 30 = −48."
+            },
+            {
+              "option": "−12y − 24 − 5y − 30 = −48",
+              "text": "Not from line 1: a negative factor changes the sign of both terms. Multiply out the parentheses. That gives −12y + 24 − 5y + 30 = −48."
+            },
+            {
+              "option": "−12y + 24 − 5y + 30 = 48",
+              "text": "One sign is wrong on the right side. Multiply out the parentheses. That gives −12y + 24 − 5y + 30 = −48."
+            }
+          ],
+          "right": "−12y + 24 − 5y + 30 = −48. Multiply out the parentheses. That gives −12y + 24 − 5y + 30 = −48."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Why does line 3 follow from line 2?\nLine 1: 1/2 n − 8 = 2/3 n − 6\nLine 2: 3n − 48 = 4n − 36\nLine 3: −48 = n − 36\nLine 4: −12 = n\nLine 5: n = −12",
+          "answer": "Subtraction property of equality",
+          "wrong": [
+            {
+              "option": "Commutative property of addition",
+              "text": "This is not what happens from line 2 to line 3. Subtract 3n: −48 = n − 36. The same number or term is subtracted from both sides."
+            },
+            {
+              "option": "Distributive property",
+              "text": "This is not what happens from line 2 to line 3. Subtract 3n: −48 = n − 36. The same number or term is subtracted from both sides."
+            },
+            {
+              "option": "Division property of equality",
+              "text": "This is not what happens from line 2 to line 3. Subtract 3n: −48 = n − 36. The same number or term is subtracted from both sides."
+            }
+          ],
+          "right": "Subtraction property of equality. Subtract 3n: −48 = n − 36. The same number or term is subtracted from both sides."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which number was here before the question mark?\nLine 1: 1/2 m + 8 = 1/5 m + 14\nLine 2: 5m + 80 = 2m + 140\nLine 3: 3m + 80 = 140\nLine 4: 3m = ?\nLine 5: m = 20",
+          "answer": "60",
+          "wrong": [
+            {
+              "option": "3",
+              "text": "This number stands in line 3. Subtract 80 first. From line 3 to line 4: subtract 80 from both sides. Line 4 is 3m = 60."
+            },
+            {
+              "option": "50",
+              "text": "That is 10 too little. From line 3 to line 4: subtract 80 from both sides. Line 4 is 3m = 60."
+            },
+            {
+              "option": "40",
+              "text": "That is 20 too little. From line 3 to line 4: subtract 80 from both sides. Line 4 is 3m = 60."
+            }
+          ],
+          "right": "60. From line 3 to line 4: subtract 80 from both sides. Line 4 is 3m = 60."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana wrote this solution. Which line has the first mistake?\nLine 1: −4(2y − 3) + 2(y + 7) = 56\nLine 2: −8y − 12 + 2y + 14 = 56\nLine 3: −6y + 2 = 56\nLine 4: −6y = 54\nLine 5: y = −9",
+          "answer": "Line 2",
+          "wrong": [
+            {
+              "option": "No mistake",
+              "text": "Look again: one line does not follow from the line before it. From line 1 to line 2, a negative factor changes the sign of both terms. Line 2 must be −8y + 12 + 2y + 14 = 56."
+            },
+            {
+              "option": "Line 3",
+              "text": "Line 3 follows from the line before it, but there is a mistake before that. From line 1 to line 2, a negative factor changes the sign of both terms. Line 2 must be −8y + 12 + 2y + 14 = 56."
+            },
+            {
+              "option": "Line 5",
+              "text": "Line 5 follows from the line before it, but there is a mistake before that. From line 1 to line 2, a negative factor changes the sign of both terms. Line 2 must be −8y + 12 + 2y + 14 = 56."
+            }
+          ],
+          "right": "Line 2. From line 1 to line 2, a negative factor changes the sign of both terms. Line 2 must be −8y + 12 + 2y + 14 = 56."
+        }
+      ]
+    }
+  ]
+}

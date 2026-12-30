@@ -1,0 +1,293 @@
+{
+  "id": "alg1-4.3.2",
+  "number": "4.3.2",
+  "name": "Solve a system of equations using any method: word problems",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Find two facts",
+      "text": "Two unknowns need two facts. For a mixture, one fact is the total amount, and the other one is the amount of the pure part: percent times amount. With a current or wind, the two speeds are added one way and subtracted the other way. For break-even, costs and income are equal. If one starts later, compare the distances, not the times. If a number grows by 5%, it is multiplied by 1.05. Write both facts as equations, and choose your method."
+    },
+    {
+      "heading": "Example",
+      "text": "Costs of 9,000 dollars, and each piece brings 30 dollars: 9,000 ÷ 30, so **300 pieces** pay for everything."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A lab mixes x liters of 20% salt water with y liters of 80% salt water. The result is 25 liters of 44% salt water. Which system fits?",
+          "answer": "x + y = 25 and 0.2x + 0.8y = 11",
+          "wrong": [
+            {
+              "option": "x + y = 25 and 0.8x + 0.2y = 11",
+              "text": "Here x belongs to 20%, and y to 80%. All together there are 25 liters. 44% of them is 0.44 × 25 = 11."
+            },
+            {
+              "option": "x + y = 25 and 0.2x − 0.8y = 11",
+              "text": "Both amounts come together, so add them. All together there are 25 liters. 44% of them is 0.44 × 25 = 11."
+            },
+            {
+              "option": "x + y = 11 and 0.2x + 0.8y = 25",
+              "text": "25 liters is the whole amount, x + y. All together there are 25 liters. 44% of them is 0.44 × 25 = 11."
+            }
+          ],
+          "right": "x + y = 25 and 0.2x + 0.8y = 11. All together there are 25 liters. 44% of them is 0.44 × 25 = 11."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A start-up pays $4,770 for a mold and $14 to make each phone case. It sells each case for $32. How many cases must it sell to get its costs back?",
+          "answer": "265",
+          "wrong": [
+            {
+              "option": "18",
+              "text": "That is what each one brings after its own costs. Costs: y = 4,770 + 14x. Income: y = 32x. They are equal for 18x = 4,770, so x = 265."
+            },
+            {
+              "option": "530",
+              "text": "That would be the number for costs twice as high. Costs: y = 4,770 + 14x. Income: y = 32x. They are equal for 18x = 4,770, so x = 265."
+            },
+            {
+              "option": "275",
+              "text": "That is 10 too much. Costs: y = 4,770 + 14x. Income: y = 32x. They are equal for 18x = 4,770, so x = 265."
+            }
+          ],
+          "right": "265. Costs: y = 4,770 + 14x. Income: y = 32x. They are equal for 18x = 4,770, so x = 265."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A drink maker mixes some liters of a 15% juice drink with some liters of a 45% juice drink. The result is 75 liters of a 35% juice drink. How many liters of the 45% drink does it take?",
+          "answer": "50",
+          "wrong": [
+            {
+              "option": "25",
+              "text": "That is the amount of the 15% drink. With x and y: x + y = 75 and 0.15x + 0.45y = 26.25. This gives x = 25 and y = 50."
+            },
+            {
+              "option": "51",
+              "text": "That is 1 too much. With x and y: x + y = 75 and 0.15x + 0.45y = 26.25. This gives x = 25 and y = 50."
+            },
+            {
+              "option": "52",
+              "text": "That is 2 too much. With x and y: x + y = 75 and 0.15x + 0.45y = 26.25. This gives x = 25 and y = 50."
+            }
+          ],
+          "right": "50. With x and y: x + y = 75 and 0.15x + 0.45y = 26.25. This gives x = 25 and y = 50."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A ferry goes 288 kilometers down a river in 6 hours. The way back takes 9 hours. How fast does the river flow, in kilometers an hour?",
+          "answer": "8",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "That is 1 too little. With the current: 288 ÷ 6 = 48. Against it: 288 ÷ 9 = 32. So x + y = 48 and x − y = 32: x = 40 and y = 8."
+            },
+            {
+              "option": "16",
+              "text": "Divide by 2 at the end: the current counts once in each direction. With the current: 288 ÷ 6 = 48. Against it: 288 ÷ 9 = 32. So x + y = 48 and x − y = 32: x = 40 and y = 8."
+            },
+            {
+              "option": "32",
+              "text": "That is the speed against the current. With the current: 288 ÷ 6 = 48. Against it: 288 ÷ 9 = 32. So x + y = 48 and x − y = 32: x = 40 and y = 8."
+            }
+          ],
+          "right": "8. With the current: 288 ÷ 6 = 48. Against it: 288 ÷ 9 = 32. So x + y = 48 and x − y = 32: x = 40 and y = 8."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A cyclist starts a tour at 24 kilometers an hour. 3 hours later, a friend follows by scooter at 42 kilometers an hour. How many hours does the friend need to catch up?",
+          "answer": "4",
+          "wrong": [
+            {
+              "option": "7",
+              "text": "That is the time of the first one, who left 3 hours earlier. The head start is 24 × 3 = 72 kilometers. The gap gets smaller by 42 − 24 = 18 kilometers an hour: 72 ÷ 18 = 4."
+            },
+            {
+              "option": "18",
+              "text": "That is how many kilometers the gap gets smaller each hour. The head start is 24 × 3 = 72 kilometers. The gap gets smaller by 42 − 24 = 18 kilometers an hour: 72 ÷ 18 = 4."
+            },
+            {
+              "option": "5",
+              "text": "That is 1 too much. The head start is 24 × 3 = 72 kilometers. The gap gets smaller by 42 − 24 = 18 kilometers an hour: 72 ÷ 18 = 4."
+            }
+          ],
+          "right": "4. The head start is 24 × 3 = 72 kilometers. The gap gets smaller by 42 − 24 = 18 kilometers an hour: 72 ÷ 18 = 4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Last year, a shop sold 1,220 bikes. This year, it sold 25% more e-bikes and 5% fewer other bikes. This made 1,315 bikes. How many e-bikes was it last year?",
+          "answer": "520",
+          "wrong": [
+            {
+              "option": "665",
+              "text": "That is the number of other bikes this year. Last year: x + y = 1,220. This year: 1.25x + 0.95y = 1,315. So x = 520 and y = 700."
+            },
+            {
+              "option": "650",
+              "text": "That is the number this year. Last year: x + y = 1,220. This year: 1.25x + 0.95y = 1,315. So x = 520 and y = 700."
+            },
+            {
+              "option": "700",
+              "text": "That is the number of other bikes. Last year: x + y = 1,220. This year: 1.25x + 0.95y = 1,315. So x = 520 and y = 700."
+            }
+          ],
+          "right": "520. Last year: x + y = 1,220. This year: 1.25x + 0.95y = 1,315. So x = 520 and y = 700."
+        }
+      ]
+    }
+  ],
+  "us": {
+    "intro": [
+      {
+        "heading": "Find two facts",
+        "text": "Two unknowns need two facts. For a mixture, one fact is the total amount, and the other one is the amount of the pure part: percent times amount. With a current or wind, the two speeds are added one way and subtracted the other way. For break-even, costs and income are equal. If one starts later, compare the distances, not the times. If a number grows by 5%, it is multiplied by 1.05. Write both facts as equations, and choose your method."
+      },
+      {
+        "heading": "Example",
+        "text": "Costs of 9,000 dollars, and each piece brings 30 dollars: 9,000 ÷ 30, so **300 pieces** pay for everything."
+      }
+    ],
+    "sets": [
+      {
+        "questions": [
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A lab mixes x gallons of 10% salt water with y gallons of 75% salt water. The result is 75 gallons of 62% salt water. Which system fits?",
+            "answer": "x + y = 75 and 0.1x + 0.75y = 46.5",
+            "wrong": [
+              {
+                "option": "x + y = 75 and 0.1x + 0.75y = 0.62",
+                "text": "The right side must be 62% of all 75 gallons, not only 0.62. All together there are 75 gallons. 62% of them is 0.62 × 75 = 46.5."
+              },
+              {
+                "option": "x + y = 46.5 and 0.1x + 0.75y = 75",
+                "text": "75 gallons is the whole amount, x + y. All together there are 75 gallons. 62% of them is 0.62 × 75 = 46.5."
+              },
+              {
+                "option": "x + y = 75 and 0.1x − 0.75y = 46.5",
+                "text": "Both amounts come together, so add them. All together there are 75 gallons. 62% of them is 0.62 × 75 = 46.5."
+              }
+            ],
+            "right": "x + y = 75 and 0.1x + 0.75y = 46.5. All together there are 75 gallons. 62% of them is 0.62 × 75 = 46.5."
+          },
+          {
+            "level": "easy",
+            "points": 1,
+            "question": "A band pays $1,600 for a studio and $6 for each record it has pressed. It sells each record for $14. How many records pay for all costs?",
+            "answer": "200",
+            "wrong": [
+              {
+                "option": "80",
+                "text": "Subtract the costs from the price: $14 − $6 = $8. Costs: y = 1,600 + 6x. Income: y = 14x. They are equal for 8x = 1,600, so x = 200."
+              },
+              {
+                "option": "400",
+                "text": "That would be the number for costs twice as high. Costs: y = 1,600 + 6x. Income: y = 14x. They are equal for 8x = 1,600, so x = 200."
+              },
+              {
+                "option": "210",
+                "text": "That is 10 too much. Costs: y = 1,600 + 6x. Income: y = 14x. They are equal for 8x = 1,600, so x = 200."
+              }
+            ],
+            "right": "200. Costs: y = 1,600 + 6x. Income: y = 14x. They are equal for 8x = 1,600, so x = 200."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A drink maker mixes some gallons of a 15% juice drink with some gallons of an 85% juice drink. The result is 25 gallons of a 43% juice drink. How many gallons of the 85% drink does it take?",
+            "answer": "10",
+            "wrong": [
+              {
+                "option": "9",
+                "text": "That is 1 too little. With x and y: x + y = 25 and 0.15x + 0.85y = 10.75. This gives x = 15 and y = 10."
+              },
+              {
+                "option": "15",
+                "text": "That is the amount of the 15% drink. With x and y: x + y = 25 and 0.15x + 0.85y = 10.75. This gives x = 15 and y = 10."
+              },
+              {
+                "option": "11",
+                "text": "That is 1 too much. With x and y: x + y = 25 and 0.15x + 0.85y = 10.75. This gives x = 15 and y = 10."
+              }
+            ],
+            "right": "10. With x and y: x + y = 25 and 0.15x + 0.85y = 10.75. This gives x = 15 and y = 10."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "A ferry goes 64 miles down a river in 4 hours. The way back takes 8 hours. How fast does the river flow, in miles an hour?",
+            "answer": "4",
+            "wrong": [
+              {
+                "option": "16",
+                "text": "That is the speed with the current. With the current: 64 ÷ 4 = 16. Against it: 64 ÷ 8 = 8. So x + y = 16 and x − y = 8: x = 12 and y = 4."
+              },
+              {
+                "option": "12",
+                "text": "That is the speed without current. With the current: 64 ÷ 4 = 16. Against it: 64 ÷ 8 = 8. So x + y = 16 and x − y = 8: x = 12 and y = 4."
+              },
+              {
+                "option": "8",
+                "text": "That is the speed against the current. With the current: 64 ÷ 4 = 16. Against it: 64 ÷ 8 = 8. So x + y = 16 and x − y = 8: x = 12 and y = 4."
+              }
+            ],
+            "right": "4. With the current: 64 ÷ 4 = 16. Against it: 64 ÷ 8 = 8. So x + y = 16 and x − y = 8: x = 12 and y = 4."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "A truck leaves a depot at 45 miles an hour. 4 hours later, a van follows it at 63 miles an hour. How many hours does the van need to catch up?",
+            "answer": "10",
+            "wrong": [
+              {
+                "option": "3",
+                "text": "Divide the head start by the difference of the speeds, 18. The head start is 45 × 4 = 180 miles. The gap gets smaller by 63 − 45 = 18 miles an hour: 180 ÷ 18 = 10."
+              },
+              {
+                "option": "9",
+                "text": "After 9 hours, the gap is still 18 miles. The head start is 45 × 4 = 180 miles. The gap gets smaller by 63 − 45 = 18 miles an hour: 180 ÷ 18 = 10."
+              },
+              {
+                "option": "4",
+                "text": "That is only the head start. The head start is 45 × 4 = 180 miles. The gap gets smaller by 63 − 45 = 18 miles an hour: 180 ÷ 18 = 10."
+              }
+            ],
+            "right": "10. The head start is 45 × 4 = 180 miles. The gap gets smaller by 63 − 45 = 18 miles an hour: 180 ÷ 18 = 10."
+          },
+          {
+            "level": "hard",
+            "points": 6,
+            "question": "Last year, a sports club had 1,480 members. This year, the number of women rose by 15%, and the number of men fell by 30%. Now there are 1,378 members. How many men was it last year?",
+            "answer": "720",
+            "wrong": [
+              {
+                "option": "504",
+                "text": "That is the number this year. Last year: x + y = 1,480. This year: 1.15x + 0.7y = 1,378. So x = 760 and y = 720."
+              },
+              {
+                "option": "710",
+                "text": "That is 10 too little. Last year: x + y = 1,480. This year: 1.15x + 0.7y = 1,378. So x = 760 and y = 720."
+              },
+              {
+                "option": "700",
+                "text": "That is 20 too little. Last year: x + y = 1,480. This year: 1.15x + 0.7y = 1,378. So x = 760 and y = 720."
+              }
+            ],
+            "right": "720. Last year: x + y = 1,480. This year: 1.15x + 0.7y = 1,378. So x = 760 and y = 720."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,359 @@
+{
+  "id": "alg1-5.1.1",
+  "number": "5.1.1",
+  "name": "Graph a simple absolute value function",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "The graph is a V",
+      "text": "The bars make every number positive, so f(x) = |x| has the same value for x and −x. Its graph is a V with the corner at (0, 0). A number after the bars moves the V up or down. A number between the bars moves it left or right: the corner is where the part between the bars is 0. The number in front of the bars tells how steep the arms are. If it is negative, the V opens down. To find a missing number, put a point of the graph into the rule."
+    },
+    {
+      "heading": "Example",
+      "text": "f(x) = −50|x| + 100: the corner is (0, 100), and the V opens down. For x = −2, the value is −50 × 2 + 100, which is 0. So the V meets the x-axis at **x = −2 and x = 2**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which picture is the graph of f(x) = |x + 1|?",
+          "answer": "V that opens up, corner at (−1, 0), through (0, 1)",
+          "wrong": [
+            {
+              "option": "V that opens up, corner at (0, 1), through (1, 2)",
+              "text": "The number stands between the bars, so the V moves left or right. The V of |x| moves 1 left, so its corner is (−1, 0)."
+            },
+            {
+              "option": "V that opens up, corner at (0, −1), through (1, 0)",
+              "text": "The number stands between the bars, so the V moves left or right. The V of |x| moves 1 left, so its corner is (−1, 0)."
+            },
+            {
+              "option": "V that opens up, corner at (1, 0), through (2, 1)",
+              "text": "The corner is where the part between the bars is 0: at x = −1. The V of |x| moves 1 left, so its corner is (−1, 0)."
+            }
+          ],
+          "right": "V that opens up, corner at (−1, 0), through (0, 1). The V of |x| moves 1 left, so its corner is (−1, 0).",
+          "optionPics": {
+            "V that opens up, corner at (−1, 0), through (0, 1)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "crv": [
+                [
+                  [
+                    -4.35,
+                    3.35
+                  ],
+                  [
+                    -1,
+                    0
+                  ],
+                  [
+                    3.35,
+                    4.35
+                  ]
+                ]
+              ],
+              "sm": true
+            },
+            "V that opens up, corner at (0, 1), through (1, 2)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "crv": [
+                [
+                  [
+                    -3.35,
+                    4.35
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    3.35,
+                    4.35
+                  ]
+                ]
+              ],
+              "sm": true
+            },
+            "V that opens up, corner at (0, −1), through (1, 0)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "crv": [
+                [
+                  [
+                    -4.35,
+                    3.35
+                  ],
+                  [
+                    0,
+                    -1
+                  ],
+                  [
+                    4.35,
+                    3.35
+                  ]
+                ]
+              ],
+              "sm": true
+            },
+            "V that opens up, corner at (1, 0), through (2, 1)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "crv": [
+                [
+                  [
+                    -3.35,
+                    4.35
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    4.35,
+                    3.35
+                  ]
+                ]
+              ],
+              "sm": true
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which point lies on the graph of f(x) = −5|x| + 8?",
+          "answer": "(−3, −7)",
+          "wrong": [
+            {
+              "option": "(−7, −3)",
+              "text": "Here x and y are switched: x comes first. |−3| = 3, and −5 × 3 + 8 = −15 + 8 = −7."
+            },
+            {
+              "option": "(−3, −23)",
+              "text": "Watch the sign of the 8. |−3| = 3, and −5 × 3 + 8 = −15 + 8 = −7."
+            },
+            {
+              "option": "(3, 23)",
+              "text": "For x = 3, put in |3| = 3. |−3| = 3, and −5 × 3 + 8 = −15 + 8 = −7."
+            }
+          ],
+          "right": "(−3, −7). |−3| = 3, and −5 × 3 + 8 = −15 + 8 = −7."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which rule for f(x) has this graph?",
+          "answer": "2|x| − 3",
+          "wrong": [
+            {
+              "option": "2|x − 3|",
+              "text": "The corner is on the y-axis, so nothing is added between the bars. The corner is (0, −3), and one step to the right the graph is 2 higher."
+            },
+            {
+              "option": "2|x + 3|",
+              "text": "The corner is on the y-axis, so nothing is added between the bars. The corner is (0, −3), and one step to the right the graph is 2 higher."
+            },
+            {
+              "option": "2|x| + 3",
+              "text": "The corner is at (0, −3). The corner is (0, −3), and one step to the right the graph is 2 higher."
+            }
+          ],
+          "right": "2|x| − 3. The corner is (0, −3), and one step to the right the graph is 2 higher.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [],
+            "crv": [
+              [
+                [
+                  -3.175,
+                  3.35
+                ],
+                [
+                  0,
+                  -3
+                ],
+                [
+                  3.175,
+                  3.35
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "(−6, −13) is a point of the graph of f(x) = a|x| + 17. Find a.",
+          "answer": "−5",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "|−6| is 6, a positive number. −13 = 6a + 17, so 6a = −30."
+            },
+            {
+              "option": "−4",
+              "text": "That is 1 too much. −13 = 6a + 17, so 6a = −30."
+            },
+            {
+              "option": "−36",
+              "text": "Divide by 6, do not subtract it. −13 = 6a + 17, so 6a = −30."
+            }
+          ],
+          "right": "−5. −13 = 6a + 17, so 6a = −30."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which graph shows f(x) = 1/2 |x| − 3?",
+          "answer": "V that opens up, corner at (0, −3), through (2, −2)",
+          "wrong": [
+            {
+              "option": "V that opens up, corner at (0, −3), through (1, −2)",
+              "text": "From the corner, one step to the side changes f(x) by 1/2. The corner is (0, −3), and two steps to the side the graph is 1 higher."
+            },
+            {
+              "option": "V that opens down, corner at (0, 3), through (2, 2)",
+              "text": "For x = 0, f(x) is −3, and the V opens up. The corner is (0, −3), and two steps to the side the graph is 1 higher."
+            },
+            {
+              "option": "V that opens up, corner at (0, −3), through (1, −1)",
+              "text": "From the corner, one step to the side changes f(x) by 1/2. The corner is (0, −3), and two steps to the side the graph is 1 higher."
+            }
+          ],
+          "right": "V that opens up, corner at (0, −3), through (2, −2). The corner is (0, −3), and two steps to the side the graph is 1 higher.",
+          "optionPics": {
+            "V that opens up, corner at (0, −3), through (2, −2)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "crv": [
+                [
+                  [
+                    -4.35,
+                    -0.825
+                  ],
+                  [
+                    0,
+                    -3
+                  ],
+                  [
+                    4.35,
+                    -0.825
+                  ]
+                ]
+              ],
+              "sm": true
+            },
+            "V that opens up, corner at (0, −3), through (1, −2)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "crv": [
+                [
+                  [
+                    -4.35,
+                    1.35
+                  ],
+                  [
+                    0,
+                    -3
+                  ],
+                  [
+                    4.35,
+                    1.35
+                  ]
+                ]
+              ],
+              "sm": true
+            },
+            "V that opens down, corner at (0, 3), through (2, 2)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "crv": [
+                [
+                  [
+                    -4.35,
+                    0.825
+                  ],
+                  [
+                    0,
+                    3
+                  ],
+                  [
+                    4.35,
+                    0.825
+                  ]
+                ]
+              ],
+              "sm": true
+            },
+            "V that opens up, corner at (0, −3), through (1, −1)": {
+              "kind": "quad4",
+              "x": 4,
+              "y": 4,
+              "pts": [],
+              "crv": [
+                [
+                  [
+                    -3.675,
+                    4.35
+                  ],
+                  [
+                    0,
+                    -3
+                  ],
+                  [
+                    3.675,
+                    4.35
+                  ]
+                ]
+              ],
+              "sm": true
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is the area of the triangle between the graph of f(x) = 5|x| − 20 and the x-axis?",
+          "answer": "80",
+          "wrong": [
+            {
+              "option": "40",
+              "text": "The base goes from −4 to 4: it is 8 long. f(x) = 0 for x = −4 and x = 4, so the base is 8. The height is 20, and half of 8 × 20 is 80."
+            },
+            {
+              "option": "28",
+              "text": "Multiply base and height, do not add them. f(x) = 0 for x = −4 and x = 4, so the base is 8. The height is 20, and half of 8 × 20 is 80."
+            },
+            {
+              "option": "100",
+              "text": "The base ends where f(x) = 0: at x = −4 and x = 4. f(x) = 0 for x = −4 and x = 4, so the base is 8. The height is 20, and half of 8 × 20 is 80."
+            }
+          ],
+          "right": "80. f(x) = 0 for x = −4 and x = 4, so the base is 8. The height is 20, and half of 8 × 20 is 80."
+        }
+      ]
+    }
+  ]
+}

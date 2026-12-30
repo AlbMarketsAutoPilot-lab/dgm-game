@@ -102,7 +102,7 @@ function barPick7(rnd: Rnd, level: Level, kind: Kind7, x: number, y: number): Qu
     else if (p.ask === "small") alt.push([{ ...p, big: p.big + p.big - p.small, small: p.big, ask: "big" }, `${p.names[1]} has the smaller number, not more than ${p.big}: take the difference away.`], [{ ...p, names: sw }, `It swaps the names: ${p.names[0]} has the bigger number, ${p.big}.`], [{ ...p, big: p.big + 10, small: p.small + 10 }, `Its numbers do not fit the story: ${p.names[0]} has ${p.big}.`], [{ ...p, big: p.big + 1, small: p.small + 1 }, `Its numbers do not fit the story: ${p.names[0]} has ${p.big}.`]);
     else alt.push([{ ...p, names: sw }, `It swaps the names: ${p.names[0]} has ${p.big}.`], [{ ...p, big: p.big + p.small, small: p.big, ask: "big" }, `The story asks how many more, not what both make.`], [{ ...p, big: p.big + 10 }, `Its numbers do not fit the story: ${p.names[0]} has ${p.big}.`], [{ ...p, small: p.small + 1 }, `Its numbers do not fit the story: ${p.names[1]} has ${p.small}.`]);
   }
-  for (const [c, why] of alt) { const l = say7(c); if (opts.length < 4 && !opts.some((o) => o.label === l) && !/-|\b0\b/.test(l)) opts.push({ label: l, pic: c, ok: false, why }); }
+  for (const [c, why] of alt) { const l = say7(c); if (c.kind === "barCmp" && (c.small < 1 || c.small >= c.big)) continue; if (opts.length < 4 && !opts.some((o) => o.label === l) && !/-|\b0\b/.test(l)) opts.push({ label: l, pic: c, ok: false, why }); }
   return pickOne(rnd, level, `${st.q} Which bar diagram shows the story?`, opts);
 }
 /** "Which equation matches the bar diagram?" (two-digit parts; the whole or a part asked). */

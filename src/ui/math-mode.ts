@@ -23,6 +23,9 @@ const MT = {
   delYes: "Delete",
   ageTitle: "Your age",
   age: "How old are you? I ask so that I can show you the right math questions for your age, and keep your math progress.",
+  noLoadTitle: "The quiz did not load",
+  noLoad: "I could not open the questions. Please check your internet connection and try again. If it still does not work, close the game and open it again: your progress is kept.",
+  tryAgain: "Try again",
   older: "14 or older",
   back: "Back",
   nickTitle: "Your nickname",
@@ -262,6 +265,13 @@ async function askQuizFor(told: GuideContent, line: string, need: string, art: s
   const nicks = await activateWith({ ...told, question: need }, t, computer);
   if (!nicks) return { quiz: false };
   return { quiz: await ask({ title: MT.quizTitle, text: line, art }), nicks };
+}
+
+/** The questions could not be loaded (no connection, or a new version of the game since this page was opened): Mr. Lin
+ * says so (audit, 25 Dec 2026: the game stood still without a word). True: "Try again". */
+export async function askLoadAgain(t?: Talker): Promise<boolean> {
+  const v = await talk({ title: MT.noLoadTitle, text: MT.noLoad, buttons: [{ label: MT.tryAgain, value: "again", primary: true }, { label: MT.notNow, value: "no" }] }, t);
+  return v === "again";
 }
 
 /**

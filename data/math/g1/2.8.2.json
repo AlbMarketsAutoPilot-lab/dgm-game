@@ -1,7 +1,7 @@
 {
   "id": "g1-2.8.2",
   "number": "2.8.2",
-  "name": "Subtraction word problems - up to 10",
+  "name": "Subtraction sentences for word problems - up to 10",
   "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
   "kind": "number",
   "intro": [
@@ -10,8 +10,12 @@
       "text": "Read the story and find its numbers. Ask: are things added, put together, taken away or compared? Then write a number sentence and solve it."
     },
     {
-      "heading": "Word problems",
+      "heading": "Stories of taking away",
       "text": "In a story, find how many there were at first and how many were taken away or given away. Take them away to find how many are left. When a group has two kinds, take away the kind you know."
+    },
+    {
+      "heading": "Subtraction sentences",
+      "text": "A subtraction sentence shows taking away with numbers: the − means take away, and the = means leaves. A sentence that adds uses + instead."
     },
     {
       "heading": "How many at first?",
@@ -28,128 +32,128 @@
         {
           "level": "easy",
           "points": 1,
-          "question": "Ana has 6 stickers. Ana loses 5. How many stickers does Ana have left?",
-          "answer": "1",
+          "question": "Ana has 6 stickers. Ana loses 5. Which subtraction sentence matches the story?",
+          "answer": "6 − 5 = 1",
           "wrong": [
             {
-              "option": "0",
-              "text": "0 is one too few: one number too many was said. Say one number for each of the 5: count back from 6, five, four, three, two, one."
+              "option": "6 − 5 = 0",
+              "text": "6 take away 5 leaves 1, not 0."
             },
             {
-              "option": "2",
-              "text": "2 is one too many: 6 was said as the first count. Start with the number before it: count back from 6, five, four, three, two, one."
+              "option": "5 − 4 = 1",
+              "text": "5 − 4 = 1 is true, but the story has 6 take away 5."
             },
             {
-              "option": "3",
-              "text": "6 take away 5 leaves 1, not 3: that is 2 too many. Say one number for each of the 5: count back from 6, five, four, three, two, one."
+              "option": "7 − 5 = 1",
+              "text": "7 take away 5 leaves 2, not 1."
             }
           ],
-          "right": "1. 6 take away 5 leaves 1: count back from 6, five, four, three, two, one."
+          "right": "6 − 5 = 1. The story has 6 take away 5, and that leaves 1."
         },
         {
           "level": "easy",
           "points": 1,
-          "question": "Sam makes 7 mooncakes. Kai eats 4. How many mooncakes are left?",
-          "answer": "3",
+          "question": "Lea has 4 coins: 2 are big and the others are small. How many small coins does Lea have?",
+          "answer": "2",
           "wrong": [
             {
               "option": "0",
-              "text": "7 take away 4 leaves 3, not 0: that is 3 too few. Say one number for each of the 4: count back from 7, six, five, four, three."
+              "text": "4 take away 2 leaves 2, not 0: that is 2 too few. Say one number for each of the 2: count back from 4, three, two."
             },
             {
               "option": "1",
-              "text": "7 take away 4 leaves 3, not 1: that is 2 too few. Say one number for each of the 4: count back from 7, six, five, four, three."
+              "text": "1 is one too few: one number too many was said. Say one number for each of the 2: count back from 4, three, two."
             },
+            {
+              "option": "3",
+              "text": "3 is one too many: 4 was said as the first count. Start with the number before it: count back from 4, three, two."
+            }
+          ],
+          "right": "2. 4 take away 2 leaves 2: count back from 4, three, two."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "There are 6 birds on a branch. 3 fly away. Which subtraction sentence matches the story?",
+          "answer": "6 − 3 = 3",
+          "wrong": [
+            {
+              "option": "7 − 3 = 3",
+              "text": "7 take away 3 leaves 4, not 3."
+            },
+            {
+              "option": "7 − 3 = 4",
+              "text": "7 − 3 = 4 is true, but the story has 6 take away 3."
+            },
+            {
+              "option": "6 − 3 = 4",
+              "text": "6 take away 3 leaves 3, not 4."
+            }
+          ],
+          "right": "6 − 3 = 3. The story has 6 take away 3, and that leaves 3."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Tao has 7 lanterns: 4 are big and the others are small. How many small lanterns does Tao have?",
+          "answer": "3",
+          "wrong": [
             {
               "option": "2",
               "text": "2 is one too few: one number too many was said. Say one number for each of the 4: count back from 7, six, five, four, three."
+            },
+            {
+              "option": "4",
+              "text": "4 is the big ones. Find how many are left: count back from 7, six, five, four, three."
+            },
+            {
+              "option": "5",
+              "text": "7 take away 4 leaves 3, not 5: that is 2 too many. Say one number for each of the 4: count back from 7, six, five, four, three."
             }
           ],
           "right": "3. 7 take away 4 leaves 3: count back from 7, six, five, four, three."
         },
         {
-          "level": "medium",
-          "points": 3,
-          "question": "There are 7 birds on a branch. 2 fly away. How many birds are on the branch now?",
-          "answer": "5",
+          "level": "hard",
+          "points": 6,
+          "question": "Kai makes 9 mooncakes. Lea eats 7. Which subtraction sentence matches the story?",
+          "answer": "9 − 7 = 2",
           "wrong": [
             {
-              "option": "3",
-              "text": "7 take away 2 leaves 5, not 3: that is 2 too few. Say one number for each of the 2: count back from 7, six, five."
+              "option": "9 − 7 = 3",
+              "text": "9 take away 7 leaves 2, not 3."
             },
             {
-              "option": "4",
-              "text": "4 is one too few: one number too many was said. Say one number for each of the 2: count back from 7, six, five."
+              "option": "9 − 7 = 1",
+              "text": "9 take away 7 leaves 2, not 1."
             },
             {
-              "option": "6",
-              "text": "6 is one too many: 7 was said as the first count. Start with the number before it: count back from 7, six, five."
+              "option": "9 − 2 = 7",
+              "text": "9 − 2 = 7 is true, but the story has 9 take away 7."
             }
           ],
-          "right": "5. 7 take away 2 leaves 5: count back from 7, six, five."
-        },
-        {
-          "level": "medium",
-          "points": 3,
-          "question": "Sam has 6 stickers: 2 are big and the others are small. How many small stickers does Sam have?",
-          "answer": "4",
-          "wrong": [
-            {
-              "option": "1",
-              "text": "6 take away 2 leaves 4, not 1: that is 3 too few. Say one number for each of the 2: count back from 6, five, four."
-            },
-            {
-              "option": "2",
-              "text": "2 is the big ones. Find how many are left: count back from 6, five, four."
-            },
-            {
-              "option": "3",
-              "text": "3 is one too few: one number too many was said. Say one number for each of the 2: count back from 6, five, four."
-            }
-          ],
-          "right": "4. 6 take away 2 leaves 4: count back from 6, five, four."
+          "right": "9 − 7 = 2. The story has 9 take away 7, and that leaves 2."
         },
         {
           "level": "hard",
           "points": 6,
-          "question": "Tao makes 10 mooncakes. Sam eats 5. How many mooncakes are left?",
-          "answer": "5",
+          "question": "Kai had some shells. Kai gave 8 to Sam. Now Kai has 2. How many shells did Kai have at first?",
+          "answer": "10",
           "wrong": [
-            {
-              "option": "3",
-              "text": "10 take away 5 leaves 5, not 3: that is 2 too few. Say one number for each of the 5: count back from 10, nine, eight, seven, six, five."
-            },
-            {
-              "option": "4",
-              "text": "4 is one too few: one number too many was said. Say one number for each of the 5: count back from 10, nine, eight, seven, six, five."
-            },
-            {
-              "option": "6",
-              "text": "6 is one too many: 10 was said as the first count. Start with the number before it: count back from 10, nine, eight, seven, six, five."
-            }
-          ],
-          "right": "5. 10 take away 5 leaves 5: count back from 10, nine, eight, seven, six, five."
-        },
-        {
-          "level": "hard",
-          "points": 6,
-          "question": "Tao had some stickers. Tao gave 6 to Kai. Now Tao has 2. How many stickers did Tao have at first?",
-          "answer": "8",
-          "wrong": [
-            {
-              "option": "7",
-              "text": "7 − 6 = 1, not 2."
-            },
             {
               "option": "9",
-              "text": "9 − 6 = 3, not 2."
+              "text": "9 − 8 = 1, not 2."
             },
             {
-              "option": "10",
-              "text": "10 − 6 = 4, not 2."
+              "option": "11",
+              "text": "11 − 8 = 3, not 2."
+            },
+            {
+              "option": "12",
+              "text": "12 − 8 = 4, not 2."
             }
           ],
-          "right": "8. Tao has 2 left after giving 6 away, so at first Tao had 2 + 6 = 8.",
+          "right": "10. Kai has 2 left after giving 8 away, so at first Kai had 2 + 8 = 10.",
           "shuffle": true
         }
       ]

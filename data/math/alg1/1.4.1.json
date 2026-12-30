@@ -1,0 +1,149 @@
+{
+  "id": "alg1-1.4.1",
+  "number": "1.4.1",
+  "name": "Rearrange multi-variable equations",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Solve for a letter",
+      "text": "A formula can be solved for any of its letters. Treat the other letters like numbers, and undo the steps in the opposite order: first what is added or subtracted, then what is multiplied. Do the same on both sides, and divide the whole side, so set parentheses. A factor 1/2 goes away when you multiply by 2. If the letter stands in two terms, bring both to one side and factor it out. Then divide by the parentheses. Solving for the letter first saves time if you need it for many numbers."
+    },
+    {
+      "heading": "Example",
+      "text": "w = x/k − 9n for x: add 9n, so w + 9n = x/k. Multiply by k: **x = k(w + 9n)**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which equation gives B if V = 1/3 Bh?",
+          "answer": "B = 3V/h",
+          "wrong": [
+            {
+              "option": "B = h/(3V)",
+              "text": "The fraction is upside down. Multiply both sides by 3: 3V = Bh. Then divide by h."
+            },
+            {
+              "option": "B = 3V − h",
+              "text": "Undo a product with a division. Multiply both sides by 3: 3V = Bh. Then divide by h."
+            },
+            {
+              "option": "B = V/(3h)",
+              "text": "To undo the factor 1/3, multiply by 3. Multiply both sides by 3: 3V = Bh. Then divide by h."
+            }
+          ],
+          "right": "B = 3V/h. Multiply both sides by 3: 3V = Bh. Then divide by h."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Solve −10x + 5y = −15 for y.",
+          "answer": "y = 2x − 3",
+          "wrong": [
+            {
+              "option": "y = −2x + 3",
+              "text": "All signs are switched. Add 10x: 5y = 10x − 15. Then divide every term by 5."
+            },
+            {
+              "option": "y = 2x − 15",
+              "text": "Divide the 15 by 5, too. Add 10x: 5y = 10x − 15. Then divide every term by 5."
+            },
+            {
+              "option": "y = −2x − 3",
+              "text": "Add 10x on both sides: its sign changes. Add 10x: 5y = 10x − 15. Then divide every term by 5."
+            }
+          ],
+          "right": "y = 2x − 3. Add 10x: 5y = 10x − 15. Then divide every term by 5."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which equation gives C if F = 9/5 C + 32?",
+          "answer": "C = 5/9(F − 32)",
+          "wrong": [
+            {
+              "option": "C = 5/9(F + 32)",
+              "text": "Look at the sign when a term goes to the other side. Subtract 32: F − 32 = 9/5 C. Then multiply by 5/9."
+            },
+            {
+              "option": "C = 9/5(F − 32)",
+              "text": "To undo the factor 9/5, multiply by 5/9. Subtract 32: F − 32 = 9/5 C. Then multiply by 5/9."
+            },
+            {
+              "option": "C = 5/9 F − 32",
+              "text": "The 32 is multiplied by 5/9, too. Subtract 32: F − 32 = 9/5 C. Then multiply by 5/9."
+            }
+          ],
+          "right": "C = 5/9(F − 32). Subtract 32: F − 32 = 9/5 C. Then multiply by 5/9."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Solve x/q − p = s for x.",
+          "answer": "x = q(s + p)",
+          "wrong": [
+            {
+              "option": "x = (s + p)/q",
+              "text": "A division is undone by a multiplication. Add p, and then multiply by q."
+            },
+            {
+              "option": "x = s + p + q",
+              "text": "A division is undone by a multiplication. Add p, and then multiply by q."
+            },
+            {
+              "option": "x = qs + p",
+              "text": "Every term on the other side must be multiplied, not only one of them. Add p, and then multiply by q."
+            }
+          ],
+          "right": "x = q(s + p). Add p, and then multiply by q."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "qx + ax = r is rearranged for x. What is the result?",
+          "answer": "x = r/(q + a)",
+          "wrong": [
+            {
+              "option": "x = r/q + r/a",
+              "text": "A fraction cannot be split by its denominator. Factor out: x(q + a) = r. Then divide by q + a."
+            },
+            {
+              "option": "x = r − q − a",
+              "text": "Factor out the letter, and then divide. Factor out: x(q + a) = r. Then divide by q + a."
+            },
+            {
+              "option": "x = r/(qa)",
+              "text": "A sum is factored out, not a product. Factor out: x(q + a) = r. Then divide by q + a."
+            }
+          ],
+          "right": "x = r/(q + a). Factor out: x(q + a) = r. Then divide by q + a."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which equation gives h if S = 2πrh + 2πr²?",
+          "answer": "h = (S − 2πr²)/(2πr)",
+          "wrong": [
+            {
+              "option": "h = S − 2πr² − 2πr",
+              "text": "The factor 2πr is undone by a division. Subtract 2πr²: S − 2πr² = 2πrh. Then divide by 2πr."
+            },
+            {
+              "option": "h = (S − 2πr²)/(2π)",
+              "text": "The r in 2πrh is a factor, too. Subtract 2πr²: S − 2πr² = 2πrh. Then divide by 2πr."
+            },
+            {
+              "option": "h = S/(2πr) − r²",
+              "text": "Every term on the other side must be divided, not only one of them. Subtract 2πr²: S − 2πr² = 2πrh. Then divide by 2πr."
+            }
+          ],
+          "right": "h = (S − 2πr²)/(2πr). Subtract 2πr²: S − 2πr² = 2πrh. Then divide by 2πr."
+        }
+      ]
+    }
+  ]
+}

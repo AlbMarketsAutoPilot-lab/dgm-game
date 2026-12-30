@@ -1,0 +1,593 @@
+{
+  "id": "alg1-5.2.1",
+  "number": "5.2.1",
+  "name": "Graph piecewise-defined functions",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "One function, several rules",
+      "text": "A piecewise function has a rule for each part of its domain. Draw each piece only where its condition is true. At the end of a piece, put the x into its rule to find the height. The sign tells the circle: ≤ and ≥ take the end in, so it is closed; < and > leave it out, so it is open. The graph has no jump if both rules give the same height there. The V of an absolute value function has two rules, too: without bars, one arm has the opposite slope."
+    },
+    {
+      "heading": "Example",
+      "text": "|x − 100| for x < 100: the part between the bars is negative, so its sign changes. The rule is **−x + 100**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which graph shows f(x) = −3 for x < 0 and f(x) = x for x ≥ 0?",
+          "answer": "Line through (−1, −3) that ends at the open circle at (0, −3); line through (1, 1) that ends at the closed circle at (0, 0)",
+          "wrong": [
+            {
+              "option": "Line through (−1, 3) that ends at the open circle at (0, 3); line through (1, 1) that ends at the closed circle at (0, 0)",
+              "text": "The flat piece is at the height −3. At x = 0, the pieces end at the heights −3 and 0. x ≥ 0 takes x = 0 in, so that piece has the closed circle."
+            },
+            {
+              "option": "Line through (−1, −3) that ends at the open circle at (0, −3); line through (1, −1) that ends at the closed circle at (0, 0)",
+              "text": "The slope of the slanted piece is 1. At x = 0, the pieces end at the heights −3 and 0. x ≥ 0 takes x = 0 in, so that piece has the closed circle."
+            },
+            {
+              "option": "Line through (−1, −1) that ends at the open circle at (0, 0); line through (1, −3) that ends at the closed circle at (0, −3)",
+              "text": "Look at the conditions: the slanted piece belongs to x ≥ 0. At x = 0, the pieces end at the heights −3 and 0. x ≥ 0 takes x = 0 in, so that piece has the closed circle."
+            }
+          ],
+          "right": "Line through (−1, −3) that ends at the open circle at (0, −3); line through (1, 1) that ends at the closed circle at (0, 0). At x = 0, the pieces end at the heights −3 and 0. x ≥ 0 takes x = 0 in, so that piece has the closed circle.",
+          "optionPics": {
+            "Line through (−1, −3) that ends at the open circle at (0, −3); line through (1, 1) that ends at the closed circle at (0, 0)": {
+              "kind": "quad4",
+              "x": 3,
+              "y": 3,
+              "pts": [
+                [
+                  0,
+                  0,
+                  ""
+                ]
+              ],
+              "crv": [
+                [
+                  [
+                    -3.35,
+                    -3
+                  ],
+                  [
+                    0,
+                    -3
+                  ]
+                ],
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3.35,
+                    3.35
+                  ]
+                ]
+              ],
+              "opn": [
+                [
+                  0,
+                  -3
+                ]
+              ],
+              "sm": true
+            },
+            "Line through (−1, 3) that ends at the open circle at (0, 3); line through (1, 1) that ends at the closed circle at (0, 0)": {
+              "kind": "quad4",
+              "x": 3,
+              "y": 3,
+              "pts": [
+                [
+                  0,
+                  0,
+                  ""
+                ]
+              ],
+              "crv": [
+                [
+                  [
+                    -3.35,
+                    3
+                  ],
+                  [
+                    0,
+                    3
+                  ]
+                ],
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3.35,
+                    3.35
+                  ]
+                ]
+              ],
+              "opn": [
+                [
+                  0,
+                  3
+                ]
+              ],
+              "sm": true
+            },
+            "Line through (−1, −3) that ends at the open circle at (0, −3); line through (1, −1) that ends at the closed circle at (0, 0)": {
+              "kind": "quad4",
+              "x": 3,
+              "y": 3,
+              "pts": [
+                [
+                  0,
+                  0,
+                  ""
+                ]
+              ],
+              "crv": [
+                [
+                  [
+                    -3.35,
+                    -3
+                  ],
+                  [
+                    0,
+                    -3
+                  ]
+                ],
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    3.35,
+                    -3.35
+                  ]
+                ]
+              ],
+              "opn": [
+                [
+                  0,
+                  -3
+                ]
+              ],
+              "sm": true
+            },
+            "Line through (−1, −1) that ends at the open circle at (0, 0); line through (1, −3) that ends at the closed circle at (0, −3)": {
+              "kind": "quad4",
+              "x": 3,
+              "y": 3,
+              "pts": [
+                [
+                  0,
+                  -3,
+                  ""
+                ]
+              ],
+              "crv": [
+                [
+                  [
+                    -3.35,
+                    -3.35
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  [
+                    0,
+                    -3
+                  ],
+                  [
+                    3.35,
+                    -3
+                  ]
+                ]
+              ],
+              "opn": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "sm": true
+            }
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "You graph this function. What do you draw at x = 7?\nf(x) = 6x + 2 for x < 7\nf(x) = −6x − 7 for x ≥ 7",
+          "answer": "Closed circle at (7, −49), open circle at (7, 44)",
+          "wrong": [
+            {
+              "option": "Closed circle at (7, 35), open circle at (7, −40)",
+              "text": "Put x = 7 into both rules again, and watch the signs. The rules give 44 and −49 for x = 7. x ≥ 7 takes x = 7 in, so that piece has the closed circle."
+            },
+            {
+              "option": "Closed circle at (7, −49), closed circle at (7, 44)",
+              "text": "Only one piece can have a closed circle there, or one x would have two values. The rules give 44 and −49 for x = 7. x ≥ 7 takes x = 7 in, so that piece has the closed circle."
+            },
+            {
+              "option": "Closed circle at (7, −7), open circle at (7, 2)",
+              "text": "Those heights belong to x = 0. Put in x = 7. The rules give 44 and −49 for x = 7. x ≥ 7 takes x = 7 in, so that piece has the closed circle."
+            }
+          ],
+          "right": "Closed circle at (7, −49), open circle at (7, 44). The rules give 44 and −49 for x = 7. x ≥ 7 takes x = 7 in, so that piece has the closed circle."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is f(x) for the right piece of this graph?",
+          "answer": "2x − 6, x > 2",
+          "wrong": [
+            {
+              "option": "x − 6, x > 2",
+              "text": "The slope is 2: one step to the right changes the height by 2. The slope is 2, and x = 2 has an open circle on this piece."
+            },
+            {
+              "option": "2x − 6, x ≥ 2",
+              "text": "The end of this piece is an open circle, so it does not belong to the piece. The slope is 2, and x = 2 has an open circle on this piece."
+            },
+            {
+              "option": "−2x + 2, x > 2",
+              "text": "This piece goes up, so its slope is positive. The slope is 2, and x = 2 has an open circle on this piece."
+            }
+          ],
+          "right": "2x − 6, x > 2. The slope is 2, and x = 2 has an open circle on this piece.",
+          "pic": {
+            "kind": "quad4",
+            "x": 5,
+            "y": 3,
+            "pts": [
+              [
+                2,
+                3,
+                ""
+              ]
+            ],
+            "crv": [
+              [
+                [
+                  -4.35,
+                  -3.35
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              [
+                [
+                  2,
+                  -2
+                ],
+                [
+                  4.675,
+                  3.35
+                ]
+              ]
+            ],
+            "opn": [
+              [
+                2,
+                -2
+              ]
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "For which k does the graph have no jump?\nf(x) = 2x + 4 for x < −8\nf(x) = −5x + k for x ≥ −8",
+          "answer": "−52",
+          "wrong": [
+            {
+              "option": "52",
+              "text": "Watch the signs in the last step. At x = −8, the first rule gives −12. So 40 + k = −12."
+            },
+            {
+              "option": "4",
+              "text": "The pieces must meet at x = −8, not at x = 0. At x = −8, the first rule gives −12. So 40 + k = −12."
+            },
+            {
+              "option": "−7",
+              "text": "Multiply −5 by x = −8, too. At x = −8, the first rule gives −12. So 40 + k = −12."
+            }
+          ],
+          "right": "−52. At x = −8, the first rule gives −12. So 40 + k = −12."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which graph fits? f(x) = 1 for x ≤ −1; −x − 2 for −1 < x < 1; −1 for x ≥ 1",
+          "answer": "Line through (−2, 1) that ends at the closed circle at (−1, 1); line from the open circle at (−1, −1) to the open circle at (1, −3); line through (2, −1) that ends at the closed circle at (1, −1)",
+          "wrong": [
+            {
+              "option": "Line through (−2, 1) that ends at the open circle at (−1, 1); line from the closed circle at (−1, −1) to the open circle at (1, −3); line through (2, −1) that ends at the closed circle at (1, −1)",
+              "text": "Here x ≤ −1 takes x = −1 in, so that piece has the closed circle. The middle piece goes from (−1, −1) to (1, −3). x ≤ −1 takes x = −1 in, so that piece has the closed circle. x ≥ 1 takes x = 1 in, so that piece has the closed circle."
+            },
+            {
+              "option": "Line through (−2, 1) that ends at the closed circle at (−1, 1); line from the open circle at (−1, −1) to the open circle at (1, 1); line through (2, −1) that ends at the closed circle at (1, −1)",
+              "text": "The slope of the middle piece is −1. The middle piece goes from (−1, −1) to (1, −3). x ≤ −1 takes x = −1 in, so that piece has the closed circle. x ≥ 1 takes x = 1 in, so that piece has the closed circle."
+            },
+            {
+              "option": "Line through (−2, −1) that ends at the closed circle at (−1, −1); line from the open circle at (−1, −1) to the open circle at (1, −3); line through (2, −1) that ends at the closed circle at (1, −1)",
+              "text": "The left piece is at the height 1. The middle piece goes from (−1, −1) to (1, −3). x ≤ −1 takes x = −1 in, so that piece has the closed circle. x ≥ 1 takes x = 1 in, so that piece has the closed circle."
+            }
+          ],
+          "right": "Line through (−2, 1) that ends at the closed circle at (−1, 1); line from the open circle at (−1, −1) to the open circle at (1, −3); line through (2, −1) that ends at the closed circle at (1, −1). The middle piece goes from (−1, −1) to (1, −3). x ≤ −1 takes x = −1 in, so that piece has the closed circle. x ≥ 1 takes x = 1 in, so that piece has the closed circle.",
+          "optionPics": {
+            "Line through (−2, 1) that ends at the closed circle at (−1, 1); line from the open circle at (−1, −1) to the open circle at (1, −3); line through (2, −1) that ends at the closed circle at (1, −1)": {
+              "kind": "quad4",
+              "x": 3,
+              "y": 3,
+              "pts": [
+                [
+                  -1,
+                  1,
+                  ""
+                ],
+                [
+                  1,
+                  -1,
+                  ""
+                ]
+              ],
+              "crv": [
+                [
+                  [
+                    -3.35,
+                    1
+                  ],
+                  [
+                    -1,
+                    1
+                  ]
+                ],
+                [
+                  [
+                    -1,
+                    -1
+                  ],
+                  [
+                    1,
+                    -3
+                  ]
+                ],
+                [
+                  [
+                    1,
+                    -1
+                  ],
+                  [
+                    3.35,
+                    -1
+                  ]
+                ]
+              ],
+              "opn": [
+                [
+                  -1,
+                  -1
+                ],
+                [
+                  1,
+                  -3
+                ]
+              ],
+              "sm": true
+            },
+            "Line through (−2, 1) that ends at the open circle at (−1, 1); line from the closed circle at (−1, −1) to the open circle at (1, −3); line through (2, −1) that ends at the closed circle at (1, −1)": {
+              "kind": "quad4",
+              "x": 3,
+              "y": 3,
+              "pts": [
+                [
+                  -1,
+                  -1,
+                  ""
+                ],
+                [
+                  1,
+                  -1,
+                  ""
+                ]
+              ],
+              "crv": [
+                [
+                  [
+                    -3.35,
+                    1
+                  ],
+                  [
+                    -1,
+                    1
+                  ]
+                ],
+                [
+                  [
+                    -1,
+                    -1
+                  ],
+                  [
+                    1,
+                    -3
+                  ]
+                ],
+                [
+                  [
+                    1,
+                    -1
+                  ],
+                  [
+                    3.35,
+                    -1
+                  ]
+                ]
+              ],
+              "opn": [
+                [
+                  -1,
+                  1
+                ],
+                [
+                  1,
+                  -3
+                ]
+              ],
+              "sm": true
+            },
+            "Line through (−2, 1) that ends at the closed circle at (−1, 1); line from the open circle at (−1, −1) to the open circle at (1, 1); line through (2, −1) that ends at the closed circle at (1, −1)": {
+              "kind": "quad4",
+              "x": 3,
+              "y": 3,
+              "pts": [
+                [
+                  -1,
+                  1,
+                  ""
+                ],
+                [
+                  1,
+                  -1,
+                  ""
+                ]
+              ],
+              "crv": [
+                [
+                  [
+                    -3.35,
+                    1
+                  ],
+                  [
+                    -1,
+                    1
+                  ]
+                ],
+                [
+                  [
+                    -1,
+                    -1
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                [
+                  [
+                    1,
+                    -1
+                  ],
+                  [
+                    3.35,
+                    -1
+                  ]
+                ]
+              ],
+              "opn": [
+                [
+                  -1,
+                  -1
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "sm": true
+            },
+            "Line through (−2, −1) that ends at the closed circle at (−1, −1); line from the open circle at (−1, −1) to the open circle at (1, −3); line through (2, −1) that ends at the closed circle at (1, −1)": {
+              "kind": "quad4",
+              "x": 3,
+              "y": 3,
+              "pts": [
+                [
+                  -1,
+                  -1,
+                  ""
+                ],
+                [
+                  1,
+                  -1,
+                  ""
+                ]
+              ],
+              "crv": [
+                [
+                  [
+                    -3.35,
+                    -1
+                  ],
+                  [
+                    -1,
+                    -1
+                  ]
+                ],
+                [
+                  [
+                    -1,
+                    -1
+                  ],
+                  [
+                    1,
+                    -3
+                  ]
+                ],
+                [
+                  [
+                    1,
+                    -1
+                  ],
+                  [
+                    3.35,
+                    -1
+                  ]
+                ]
+              ],
+              "opn": [
+                [
+                  1,
+                  -3
+                ]
+              ],
+              "sm": true
+            }
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "f(x) = 6|x + 7| − 20 has two pieces. Which rule holds for x > −7?",
+          "answer": "f(x) = 6x + 22",
+          "wrong": [
+            {
+              "option": "f(x) = 6x − 13",
+              "text": "Multiply 7 by 6, too. x + 7 is positive there, so the bars change nothing. Then multiply by 6 and subtract 20."
+            },
+            {
+              "option": "f(x) = −6x − 62",
+              "text": "For x > −7, x + 7 is positive, so the bars change nothing. x + 7 is positive there, so the bars change nothing. Then multiply by 6 and subtract 20."
+            },
+            {
+              "option": "f(x) = 6x + 42",
+              "text": "The 20 after the bars is missing. x + 7 is positive there, so the bars change nothing. Then multiply by 6 and subtract 20."
+            }
+          ],
+          "right": "f(x) = 6x + 22. x + 7 is positive there, so the bars change nothing. Then multiply by 6 and subtract 20."
+        }
+      ]
+    }
+  ]
+}

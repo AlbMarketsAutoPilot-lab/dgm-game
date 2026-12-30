@@ -750,7 +750,7 @@ const BRKS16: IntroPart = { heading: "Break apart to subtract", text: "Take away
 const COIN16: IntroPart = { heading: "All the coins", text: "Penny 1¢, nickel 5¢, dime 10¢, quarter 25¢, half dollar 50¢, dollar coin 100¢ ($1). 2 quarters make a half dollar and 4 quarters make a dollar. Count the biggest coins first, then count on." };
 const MON16: IntroPart = { heading: "Money problems", text: "Both together, or more than: add. What is left, how much more you need, or how much more one has: subtract. To buy, your money must be the price or more; what is over is left." };
 const HUND16: IntroPart = { heading: "Hundreds", text: "10 ones make a ten and 10 tens make a hundred. A flat of blocks is 100, a rod is 10 and a cube is 1. Counting by hundreds changes only the hundreds digit. 10 hundreds make one thousand, 1000." };
-const PV16: IntroPart = { heading: "Three digits", text: "In a three-digit number, the first digit tells the hundreds, the next the tens and the last the ones. A 0 holds a place: 4 hundreds and 6 ones is written with a 0 tens. A digit is worth more the further left it is." };
+const PV16: IntroPart = { heading: "Three digits", text: "In a three-digit number, the first digit tells the hundreds, the next the tens and the last the ones. A 0 holds a place: 4 hundreds and 6 ones is written with a 0 in the tens place. A digit is worth more the further left it is." };
 const I16 = {
   evenShapes: [EO16, { heading: "Pairs", text: "Things already in pairs show it at once: is one left without a partner? Spread out, circle two at a time, or count them and look at the number. One more changes even to odd and odd to even." }, ex("11 buttons make 5 pairs and 1 left over: **odd**.")],
   even20: [EO16, { heading: "Lists and counts", text: "To find the even or odd numbers in a list, check each number. To count the even numbers from one number to another, say them all, then count only the even ones." }, ex("From 21 to 25: 22 and 24 are even, so **2** even numbers.")],
@@ -776,7 +776,7 @@ const I16 = {
   models: [HUND16, { heading: "Reading blocks", text: "Count the flats by hundreds, the rods by tens and the cubes by ones. 1 more rod is 10 more; 1 more flat is 100 more. 10 rods make a new flat." }, ex("1 flat, 3 rods and 5 cubes show **135**.")],
   digitValue: [PV16, { heading: "The value of a digit", text: "A digit's value is the digit times its place: in the hundreds place a 4 is worth 400, in the tens place 40, in the ones place 4. The same digit can be worth different amounts in one number." }, ex("In 151 the first 1 is worth **100** and the last 1 is worth 1.")],
   expanded: [PV16, { heading: "Expanded form", text: "Expanded form writes each digit with its value: 135 is 100 + 30 + 5. A 0 digit has no part. In any order the parts make the same number." }, ex("100 + 30 + 5 = **135**.")],
-  words: [PV16, { heading: "Number words", text: "Say the hundreds, then the rest: one hundred thirty-five. A 0 tens is not said: one hundred five is 105. Teens end in -teen, tens end in -ty. Ten hundreds make one thousand: 1000." }, ex("One hundred fifteen is **115**.")],
+  words: [PV16, { heading: "Number words", text: "Say the hundreds, then the rest: one hundred thirty-five. A 0 in the tens place is not said: one hundred five is 105. Teens end in -teen, tens end in -ty. Ten hundreds make one thousand: 1000." }, ex("One hundred fifteen is **115**.")],
 };
 
 /** The chapters of Topic 16, in course order. */

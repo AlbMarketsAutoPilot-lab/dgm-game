@@ -1,0 +1,149 @@
+{
+  "id": "alg1-6.4.1",
+  "number": "6.4.1",
+  "name": "Identify arithmetic and geometric sequences",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Differences and quotients",
+      "text": "In an arithmetic sequence, the difference of two neighboring terms is always the same. In a geometric sequence, the quotient is always the same. It is called the ratio. To find it, divide a term by the one before it. If the signs change from term to term, the ratio is negative. If the terms shrink, it is a fraction. Test more than one step. A sequence can also be neither of the two. In a formula, look at n: as a factor, it adds; as an exponent, it multiplies."
+    },
+    {
+      "heading": "Example",
+      "text": "100, −1,000, 10,000: divide −1,000 by 100. The sequence is **geometric with the ratio −10**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "2, 8, 14, 20, … Which kind of sequence is it?",
+          "answer": "Arithmetic, difference 6",
+          "wrong": [
+            {
+              "option": "Arithmetic, difference 4",
+              "text": "The difference of the first two terms is 6. Each term is the one before it plus 6."
+            },
+            {
+              "option": "Geometric, ratio 6",
+              "text": "6 is added each time. It does not multiply. Each term is the one before it plus 6."
+            },
+            {
+              "option": "Geometric, ratio 4",
+              "text": "Only the first step multiplies by 4. Each term is the one before it plus 6."
+            }
+          ],
+          "right": "Arithmetic, difference 6. Each term is the one before it plus 6."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "40, 20, 10, 5, … Which kind of sequence is it?",
+          "answer": "Geometric, ratio 1/2",
+          "wrong": [
+            {
+              "option": "Geometric, ratio −1/2",
+              "text": "All terms have the same sign, so the ratio is positive. 20 ÷ 40 = 1/2, and 10 ÷ 20 = 1/2."
+            },
+            {
+              "option": "Geometric, ratio 2",
+              "text": "Divide a term by the one before it, not the other way around: 20 ÷ 40. 20 ÷ 40 = 1/2, and 10 ÷ 20 = 1/2."
+            },
+            {
+              "option": "Arithmetic, difference −20",
+              "text": "Only the first step changes the term by −20. 20 ÷ 40 = 1/2, and 10 ÷ 20 = 1/2."
+            }
+          ],
+          "right": "Geometric, ratio 1/2. 20 ÷ 40 = 1/2, and 10 ÷ 20 = 1/2."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "One of these sequences is arithmetic. Which one?",
+          "answer": "5, 16, 27, 38",
+          "wrong": [
+            {
+              "option": "16, 25, 36, 49",
+              "text": "Those are square numbers. They have no equal differences and no equal quotients. Each term is the one before it plus 11."
+            },
+            {
+              "option": "5, 25, 30, 150",
+              "text": "Here \"times 5\" and \"plus 5\" take turns. Each term is the one before it plus 11."
+            },
+            {
+              "option": "5, 6, 8, 11",
+              "text": "The differences are 1, 2 and 3. They are not equal, and the quotients are not, either. Each term is the one before it plus 11."
+            }
+          ],
+          "right": "5, 16, 27, 38. Each term is the one before it plus 11."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "−6, −8, −10, −12, … Is this sequence arithmetic or geometric?",
+          "answer": "Only arithmetic",
+          "wrong": [
+            {
+              "option": "Both",
+              "text": "Check the differences and the quotients one by one. The differences of the terms are equal."
+            },
+            {
+              "option": "Only geometric",
+              "text": "The quotients are not all equal here. The differences of the terms are equal."
+            },
+            {
+              "option": "Neither of the two",
+              "text": "Check the differences and the quotients one by one. The differences of the terms are equal."
+            }
+          ],
+          "right": "Only arithmetic. The differences of the terms are equal."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "4, k, 64 are positive terms of a geometric sequence. What is k?",
+          "answer": "16",
+          "wrong": [
+            {
+              "option": "60",
+              "text": "That is the difference of the first and the last term. The middle term must be 16: 16 ÷ 4 = 4, and 64 ÷ 16 = 4."
+            },
+            {
+              "option": "34",
+              "text": "Then the differences would be equal. That is arithmetic. The middle term must be 16: 16 ÷ 4 = 4, and 64 ÷ 16 = 4."
+            },
+            {
+              "option": "17",
+              "text": "That is 1 too much. The middle term must be 16: 16 ÷ 4 = 4, and 64 ÷ 16 = 4."
+            }
+          ],
+          "right": "16. The middle term must be 16: 16 ÷ 4 = 4, and 64 ÷ 16 = 4."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "aₙ = 7 × 6^(n + 1). Which kind of sequence is it?",
+          "answer": "Geometric, ratio 6",
+          "wrong": [
+            {
+              "option": "Geometric, ratio 7",
+              "text": "7 is only a number in front. The base of the power is the ratio. If n grows by 1, the term is multiplied by 6."
+            },
+            {
+              "option": "Geometric, ratio 42",
+              "text": "The exponent belongs to the 6 only. If n grows by 1, the term is multiplied by 6."
+            },
+            {
+              "option": "Arithmetic, difference 7",
+              "text": "Here n is an exponent, so each step multiplies. If n grows by 1, the term is multiplied by 6."
+            }
+          ],
+          "right": "Geometric, ratio 6. If n grows by 1, the term is multiplied by 6."
+        }
+      ]
+    }
+  ]
+}

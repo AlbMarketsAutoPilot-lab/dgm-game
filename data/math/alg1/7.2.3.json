@@ -1,0 +1,257 @@
+{
+  "id": "alg1-7.2.3",
+  "number": "7.2.3",
+  "name": "Multiply two binomials using algebra tiles",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "A rectangle of tiles",
+      "text": "Put the tiles of one factor along the top and the tiles of the other factor along the left side. Then fill the rectangle: x times x is a large square, x times 1 is a long tile, and 1 times 1 is a small square. Red sides are negative. A red side and another side give red tiles, but two red sides give positive ones. Count the tiles inside, and remove zero pairs of x and −x. What is left is the product."
+    },
+    {
+      "heading": "Example",
+      "text": "The sides x + 20 and x + 30 need one large square, 50 long tiles and 600 small ones: **x² + 50x + 600**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which product do these algebra tiles show?",
+          "answer": "(3x + 1)(x + 3)",
+          "wrong": [
+            {
+              "option": "3x + 1 + x + 3",
+              "text": "That adds the two sides. The area is their product. The top side is 3x + 1, and the left side is x + 3."
+            },
+            {
+              "option": "(3x + 3)(x + 1)",
+              "text": "The numbers of small squares are switched between the two sides. The top side is 3x + 1, and the left side is x + 3."
+            },
+            {
+              "option": "(x + 3)²",
+              "text": "The long tiles are x, and the small squares are 1. Read the top side again. The top side is 3x + 1, and the left side is x + 3."
+            }
+          ],
+          "right": "(3x + 1)(x + 3). The top side is 3x + 1, and the left side is x + 3.",
+          "pic": {
+            "kind": "atiles",
+            "top": [
+              3,
+              1
+            ],
+            "left": [
+              1,
+              3
+            ]
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which polynomial do all these tiles show together?",
+          "answer": "3x² + 7x + 2",
+          "wrong": [
+            {
+              "option": "3x² + 2x + 7",
+              "text": "The long tiles are x, and the small squares are 1. There are 3 large, 7 long and 2 small tiles."
+            },
+            {
+              "option": "3x² + 7x + 3",
+              "text": "Count all small squares inside the rectangle. There are 3 large, 7 long and 2 small tiles."
+            },
+            {
+              "option": "3x² + x + 2",
+              "text": "There are long tiles that stand and long tiles that lie. Count both. There are 3 large, 7 long and 2 small tiles."
+            }
+          ],
+          "right": "3x² + 7x + 2. There are 3 large, 7 long and 2 small tiles.",
+          "pic": {
+            "kind": "atiles",
+            "top": [
+              3,
+              1
+            ],
+            "left": [
+              1,
+              2
+            ],
+            "bare": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Fill the rectangle. How many x-tiles do you need?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "These are only the x-tiles that lie below each other. The others stand side by side. The sides are 2x + 1 and x + 3, so the area is 2x² + 7x + 3."
+            },
+            {
+              "option": "8",
+              "text": "That is 1 too much. The sides are 2x + 1 and x + 3, so the area is 2x² + 7x + 3."
+            },
+            {
+              "option": "9",
+              "text": "That is 2 too much. The sides are 2x + 1 and x + 3, so the area is 2x² + 7x + 3."
+            }
+          ],
+          "right": "7. The sides are 2x + 1 and x + 3, so the area is 2x² + 7x + 3.",
+          "pic": {
+            "kind": "atiles",
+            "top": [
+              2,
+              1
+            ],
+            "left": [
+              1,
+              3
+            ],
+            "open": true
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Red tiles are negative. Which polynomial fills the space?",
+          "answer": "x² + 2x − 3",
+          "wrong": [
+            {
+              "option": "x² + 4x − 3",
+              "text": "One middle product is −x. Check its sign. The sides are x + 3 and x − 1. The four products are x², −x, 3x and −3. The two middle ones add up to 2x."
+            },
+            {
+              "option": "x² − 4x − 3",
+              "text": "One middle product is 3x. Check its sign. The sides are x + 3 and x − 1. The four products are x², −x, 3x and −3. The two middle ones add up to 2x."
+            },
+            {
+              "option": "x² − x − 3",
+              "text": "One of the four products is missing. The sides are x + 3 and x − 1. The four products are x², −x, 3x and −3. The two middle ones add up to 2x."
+            }
+          ],
+          "right": "x² + 2x − 3. The sides are x + 3 and x − 1. The four products are x², −x, 3x and −3. The two middle ones add up to 2x.",
+          "pic": {
+            "kind": "atiles",
+            "top": [
+              1,
+              3
+            ],
+            "left": [
+              1,
+              -1
+            ],
+            "open": true
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "How many pairs of x and −x can you remove inside?",
+          "answer": "3",
+          "wrong": [
+            {
+              "option": "6",
+              "text": "That is the number of small squares. Inside are 3 tiles with x and 4 with −x."
+            },
+            {
+              "option": "4",
+              "text": "Each pair needs one x and one −x. Count the kind that has fewer tiles. Inside are 3 tiles with x and 4 with −x."
+            },
+            {
+              "option": "7",
+              "text": "That is the number of single x-tiles. A pair has two of them. Inside are 3 tiles with x and 4 with −x."
+            }
+          ],
+          "right": "3. Inside are 3 tiles with x and 4 with −x.",
+          "pic": {
+            "kind": "atiles",
+            "top": [
+              2,
+              3
+            ],
+            "left": [
+              1,
+              -2
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "You multiply (x + 1)(x + 3) with tiles. Which picture is right?",
+          "answer": "Tiles with the sides x + 1 and x + 3",
+          "wrong": [
+            {
+              "option": "Tiles with the sides 2x + 1 and x + 3",
+              "text": "Count the x-tiles on the top side. One side must be x + 1, and the other one x + 3."
+            },
+            {
+              "option": "Tiles with the sides x + 1 and x − 3",
+              "text": "Look at the color of the small tiles on the left side. One side must be x + 1, and the other one x + 3."
+            },
+            {
+              "option": "Tiles with the sides x − 1 and x + 3",
+              "text": "Look at the color of the small tiles on the top side. One side must be x + 1, and the other one x + 3."
+            }
+          ],
+          "right": "Tiles with the sides x + 1 and x + 3. One side must be x + 1, and the other one x + 3.",
+          "optionPics": {
+            "Tiles with the sides x + 1 and x + 3": {
+              "kind": "atiles",
+              "top": [
+                1,
+                1
+              ],
+              "left": [
+                1,
+                3
+              ],
+              "sm": true
+            },
+            "Tiles with the sides 2x + 1 and x + 3": {
+              "kind": "atiles",
+              "top": [
+                2,
+                1
+              ],
+              "left": [
+                1,
+                3
+              ],
+              "sm": true
+            },
+            "Tiles with the sides x + 1 and x − 3": {
+              "kind": "atiles",
+              "top": [
+                1,
+                1
+              ],
+              "left": [
+                1,
+                -3
+              ],
+              "sm": true
+            },
+            "Tiles with the sides x − 1 and x + 3": {
+              "kind": "atiles",
+              "top": [
+                1,
+                -1
+              ],
+              "left": [
+                1,
+                3
+              ],
+              "sm": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

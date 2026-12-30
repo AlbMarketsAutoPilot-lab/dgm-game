@@ -95,7 +95,7 @@ function aq(level: Level, c: Ctx, question: string, ans: number, cands: [number,
 const tq = (level: Level, question: string, answer: string, cands: TCand[], why: string, extra: Partial<Question> = {}) =>
   textQ(level, question, answer, cands.filter(([o]) => o !== answer).map(([o, t]): TCand => [o, `${t} ${why}`]), `${answer}. ${why}`, extra);
 const plus = (ts: number[]) => ts.map(V).join(" + ");
-const tot = (ts: number[]) => (ts.length === 1 ? `one is ${V(ts[0])}` : `${plus(ts)} = ${V(sum(ts))}`);
+const tot = (ts: number[]) => (ts.length === 1 ? V(ts[0]) : `${plus(ts)} = ${V(sum(ts))}`);
 const times = (k: number, t: number) => `${k} × ${V(t)} = ${V(k * t)}`;
 
 // ---- 11-1: read line plots ----
@@ -199,7 +199,7 @@ const pileAB = (P: Plot) => [1, 2, 3, 4].flatMap((a) => [4, 5, 6, 7].map((b) => 
 const piles: Gen = (rnd, level) => {
   const c = ctx(rnd), p = who(rnd), P = plotOf(rnd, c, 8, 16, (P) => pileAB(P).length > 0), [a, b] = pick(rnd, pileAB(P));
   const ta = tOf(P, a), tb = tOf(P, b), A = onT(P).filter((x) => x > tb), B = onT(P).filter((x) => x < ta), D = Math.abs(sum(A) - sum(B));
-  return aq(level, c, `${PL(c, p)} What is the difference between the total ${what(c)} of the ${c.th} that ${gtP(c, tb)} and the total ${what(c)} of the ${c.th} that ${ltP(c, ta)}?`, D, [[sum(A) + sum(B), "That adds the totals; subtract."], [Math.max(...A) - Math.min(...B), "That compares one of each group."], [Math.max(sum(A), sum(B)), "That is one total only."]], `${tot(A)}; ${tot(B)}; the difference is ${V(D)}.`, { pic: pic(c, P) });
+  return aq(level, c, `${PL(c, p)} What is the difference between the total ${what(c)} of the ${c.th} that ${gtP(c, tb)} and the total ${what(c)} of the ${c.th} that ${ltP(c, ta)}?`, D, [[sum(A) + sum(B), "That adds the totals; subtract."], [Math.max(...A) - Math.min(...B), "That compares one of each group."], [Math.max(sum(A), sum(B)), "That is one total only."]], `The longer or heavier ones: ${tot(A)}. The others: ${tot(B)}. The difference is ${V(D)}.`, { pic: pic(c, P) });
 };
 
 // ---- 11-2: make line plots from data ----

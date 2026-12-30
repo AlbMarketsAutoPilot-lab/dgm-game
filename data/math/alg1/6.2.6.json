@@ -1,0 +1,149 @@
+{
+  "id": "alg1-6.2.6",
+  "number": "6.2.6",
+  "name": "Write exponential functions: word problems",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Start and factor",
+      "text": "In f(t) = a × b^(t), a is the number at the start, when t is 0, and b is the factor for each step of time. \"Doubles\" means the factor 2, and \"is halved\" means 1/2. If the change happens only every 3 hours, there are t/3 steps in t hours, so the exponent is t/3. If you know two values, divide them: the quotient is the product of all factors between them. If the first value is not from the start, go back."
+    },
+    {
+      "heading": "Example",
+      "text": "7 bacteria become 10 times as many every 20 hours. After t hours, there are **7 × 10^(t/20)**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A dish holds 295 bacteria. Their number triples every hour. What is the number f(t) after t hours?",
+          "answer": "f(t) = 295 × 3^(t)",
+          "wrong": [
+            {
+              "option": "f(t) = 885^(t)",
+              "text": "The exponent belongs to the 3 only. For t = 0, the value must be 295. The start is 295, and every hour multiplies it by 3."
+            },
+            {
+              "option": "f(t) = 3t + 295",
+              "text": "Triples means times 3, not plus 3. The start is 295, and every hour multiplies it by 3."
+            },
+            {
+              "option": "f(t) = 3 × 295^(t)",
+              "text": "295 is the start, and 3 is the factor for each hour. The start is 295, and every hour multiplies it by 3."
+            }
+          ],
+          "right": "f(t) = 295 × 3^(t). The start is 295, and every hour multiplies it by 3."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "A website has 188 visitors a day. The number is halved every month. Which function gives the number after t months?",
+          "answer": "f(t) = 188 × (1/2)^(t)",
+          "wrong": [
+            {
+              "option": "f(t) = 94t",
+              "text": "Each month divides by 2 again, so t is an exponent. The start is 188, and every month multiplies it by 1/2."
+            },
+            {
+              "option": "f(t) = 188 × 2^(t)",
+              "text": "The number gets smaller, so the factor is 1/2, not 2. The start is 188, and every month multiplies it by 1/2."
+            },
+            {
+              "option": "f(t) = 94 × (1/2)^(t)",
+              "text": "For t = 0, the value must be 188. The start is 188, and every month multiplies it by 1/2."
+            }
+          ],
+          "right": "f(t) = 188 × (1/2)^(t). The start is 188, and every month multiplies it by 1/2."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A website has 141 visitors a day. The number falls to a third of its size every 9 months. Which function gives the number after t months?",
+          "answer": "f(t) = 141 × (1/3)^(t/9)",
+          "wrong": [
+            {
+              "option": "f(t) = 141 × (1/3)^(t − 9)",
+              "text": "Here t is divided into steps of 9 months. Do not subtract. In t months, there are t/9 steps, and each one multiplies by 1/3."
+            },
+            {
+              "option": "f(t) = 141 × 3^(t/9)",
+              "text": "The number falls, so the base is less than 1. In t months, there are t/9 steps, and each one multiplies by 1/3."
+            },
+            {
+              "option": "f(t) = 141 × (1/3)^(9t)",
+              "text": "That would be 9 times in one month. Here one step takes 9 months, so divide t by 9. In t months, there are t/9 steps, and each one multiplies by 1/3."
+            }
+          ],
+          "right": "f(t) = 141 × (1/3)^(t/9). In t months, there are t/9 steps, and each one multiplies by 1/3."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "A rumor is known to 65 people, and 3 days later 8,125. The factor is the same every day. What is the number f(t) after t days?",
+          "answer": "f(t) = 65 × 5^(t)",
+          "wrong": [
+            {
+              "option": "f(t) = 65 × 125^(t)",
+              "text": "125 is the factor for 3 days. For one day, it is 5. 8,125 ÷ 65 = 125 = 5³, so the factor for one day is 5."
+            },
+            {
+              "option": "f(t) = 8,125 × 5^(t)",
+              "text": "At t = 0, the value is 65. 8,125 ÷ 65 = 125 = 5³, so the factor for one day is 5."
+            },
+            {
+              "option": "f(t) = 8,125 × (1/5)^(t)",
+              "text": "At t = 0, the value is the first number, and the values grow. 8,125 ÷ 65 = 125 = 5³, so the factor for one day is 5."
+            }
+          ],
+          "right": "f(t) = 65 × 5^(t). 8,125 ÷ 65 = 125 = 5³, so the factor for one day is 5."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "f(t) = 189 × 3^(t/7) gives the number of users after t days. What does the function say?",
+          "answer": "There are 189 at first, and the number triples every 7 days",
+          "wrong": [
+            {
+              "option": "There are 189 at first, and the number falls to a third of its size every 7 days",
+              "text": "The base is 3, so the number gets larger. For t = 0, the value is 189. After 7 days, the exponent is 1."
+            },
+            {
+              "option": "There are 189 at first, and the number triples every day",
+              "text": "Here t/7 grows by 1 only after 7 days. For t = 0, the value is 189. After 7 days, the exponent is 1."
+            },
+            {
+              "option": "There are 567 at first, and the number triples every 7 days",
+              "text": "For t = 0, the power is 1, so the start is 189. For t = 0, the value is 189. After 7 days, the exponent is 1."
+            }
+          ],
+          "right": "There are 189 at first, and the number triples every 7 days. For t = 0, the value is 189. After 7 days, the exponent is 1."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "2 hours after the start, there are 576 bacteria. Their number becomes 4 times as large every hour. Which function gives the number t hours after the start?",
+          "answer": "f(t) = 36 × 4^(t)",
+          "wrong": [
+            {
+              "option": "f(t) = 36 × 16^(t)",
+              "text": "One hour multiplies by 4. Going back 2 hours divides by 4² = 16: 576 ÷ 16 = 36."
+            },
+            {
+              "option": "f(t) = 576 × 4^(t + 2)",
+              "text": "Test it with t = 2: the exponent must be 0 there. Going back 2 hours divides by 4² = 16: 576 ÷ 16 = 36."
+            },
+            {
+              "option": "f(t) = 4t + 576",
+              "text": "Each step multiplies. It does not add. Going back 2 hours divides by 4² = 16: 576 ÷ 16 = 36."
+            }
+          ],
+          "right": "f(t) = 36 × 4^(t). Going back 2 hours divides by 4² = 16: 576 ÷ 16 = 36."
+        }
+      ]
+    }
+  ]
+}

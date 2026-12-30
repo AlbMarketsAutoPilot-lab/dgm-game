@@ -46,8 +46,6 @@ export interface BoardLayout {
   endPad: Pad;
   end: Point;
   home: Point;
-  /** Unused (the legend was removed, owner 15 Oct). */
-  legend: { x: number; y: number; w: number; h: number };
 }
 
 /** Walls between rings. */
@@ -61,8 +59,6 @@ export const START_LEN = 4;
  * gives the biggest squares in its panel. The first is the default.
  */
 const DESIGNS: Record<string, [number, number][]> = {
-  long: [[16.25, 15.75]],
-  short: [[12.25, 11], [11.25, 12]],
   "lantern-festival": [[12.25, 11], [11.25, 12]],
 };
 
@@ -151,7 +147,6 @@ export function layoutForDesign(board: Drawable, w: number, h: number): BoardLay
     board, squares, along, heading, start, endPad, end,
     home: start.center,
     maze: { x: -0.5 - WALL_THIN, y: -0.5 - WALL_THIN, w: w + 1 + 2 * WALL_THIN, h: h + 1 + 2 * WALL_THIN },
-    legend: { x: 0, y: 0, w: 0, h: 0 },
     bounds: { x: -0.5 - WALL_THIN, y: -0.5 - WALL_THIN, w: w + 1 + 2 * WALL_THIN, h: h + 1 + 2 * WALL_THIN },
   };
   return layout;

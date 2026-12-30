@@ -129,7 +129,7 @@ export function takeApart(rnd: Rnd, level: Level, a: number, b: number): Questio
 
 export const ADD = (to: number): IntroPart => ({ heading: "Adding", text: `To add, put two groups together and count them all. Start from the first group and count on: the last number you say is the sum. The sums here go up to ${to}.` });
 export const SENT: IntroPart = { heading: "Addition sentences", text: "An addition sentence shows adding with numbers: 12 + 3 = 15 says that 12 and 3 make 15. The + means put together; the = means makes." };
-export const STORY: IntroPart = { heading: "Word problems", text: "In a story, find the two groups: what there was at first and what was added, or the two groups put together. Add them to find how many in all." };
+export const STORY: IntroPart = { heading: "Stories of adding", text: "In a story, find the two groups: what there was at first and what was added, or the two groups put together. Add them to find how many in all." };
 export const PARTS: IntroPart = { heading: "Taking apart", text: "A number can be taken apart into two parts. The two parts added together make the number again. To find a missing part, count on from the part you know." };
 export const exAdd = ex("Six apples and five more: count on from six, seven, eight, nine, ten, eleven. 6 + 5 = **11**.");
 export const LV: Level[] = ["easy", "easy", "medium", "medium", "hard", "hard"];
@@ -151,7 +151,7 @@ const T6 = {
     if (i === 3) return sumBlank(rnd, level, a, b, train2(rnd, a, b));
     return i === 4 ? sentencePick(rnd, level, "Which addition sentence matches the cubes?", a, b, { pic: train2(rnd, a, b) }) : sumBlank(rnd, level, a, b);
   }),
-  trainWords: (max: 5 | 10) => (rnd: Rnd): Question[] => six((i, level) => trainStory(rnd, level, ...lp(rnd, i, max), i < 3)),
+  trainWords: (max: 5 | 10) => (rnd: Rnd): Question[] => six((i, level) => trainStory(rnd, level, ...(lp(rnd, i, max).sort((x, y) => y - x) as [number, number]), i < 3)), // the greater number first (6.8.1: the smaller one)
   takeApart: (rnd: Rnd): Question[] => six((i, level) => {
     const [a, b] = lp(rnd, i);
     return i < 2 ? takeApart(rnd, level, a, b) : i === 2 ? partOf(rnd, level, a + b, a) : i === 3 ? addendBlank(rnd, level, a, a + b, train2(rnd, a, b)) : i === 4 ? addendBlank(rnd, level, a, a + b) : pairMakes(rnd, level, a + b);
@@ -177,7 +177,7 @@ const T6 = {
   ways: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i); return i % 2 ? addendBlank(rnd, level, a, a + b) : wayPick(rnd, level, Math.max(3, a + b)); }),
   differentWays: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i); return i % 3 === 0 ? pairMakes(rnd, level, Math.max(3, a + b)) : i % 3 === 1 ? wayPick(rnd, level, Math.max(3, a + b)) : addendBlank(rnd, level, a, a + b); }),
   addTwo: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i); return i % 3 === 2 ? addendBlank(rnd, level, a, a + b) : sumBlank(rnd, level, a, b); }),
-  trainProblems: (rnd: Rnd): Question[] => six((i, level) => trainStory(rnd, level, ...lp(rnd, i), i < 4)),
+  trainProblems: (rnd: Rnd): Question[] => six((i, level) => { let p = lp(rnd, i); while (p[0] === p[1]) p = lp(rnd, i); return trainStory(rnd, level, Math.min(...p), Math.max(...p), i < 4); }),
   modelWrite: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i);
     return i % 2 ? storyQ(rnd, level, putTogetherStory(rnd, a, b), a, b) : storySentence(rnd, level, i === 4 ? putTogetherStory(rnd, a, b) : addToStory(rnd, a, b), a, b); }),
   whichModel: (rnd: Rnd): Question[] => six((i, level) => { const [lo, hi] = [[1, 2], [2, 3], [3, 4]][Math.floor(i / 2)]; const [a, b, t] = [int(rnd, lo, hi), int(rnd, lo, hi), pick(rnd, THINGS4)]; return i % 3 === 1 ? sumBlank(rnd, level, a, b, sumPic(t, a, b)) : modelPick(rnd, level, a, b, t); }),

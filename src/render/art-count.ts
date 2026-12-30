@@ -14,7 +14,8 @@ import { type AMod, amod, type Plane, plane, type ILine, iline, type Nest, nest,
 import { type AFig, afig, type Solid6, solid6 } from "./art-area";
 import { type BPlot, bplot, type DPlot, dplot, type Hist, hist } from "./art-stat";
 import { type Calc, calc } from "./art-calc";
-import { type Arrows, arrows, type Sketch, sketch } from "./art-func";
+import { type AGrid, agrid, type ATiles, atiles } from "./art-poly";
+import { type Arrows, arrows, type Sketch, sketch, type Win, win } from "./art-func";
 import { type Angs, angs } from "./art-angle";
 import { type RSol, rsol } from "./art-solid";
 import { type Scat, scat, type TWay, tway } from "./art-biv";
@@ -103,7 +104,7 @@ export type CountPic =
   | { kind: "scale"; left: WeighThing; right: WeighThing; heavier: "left" | "right" | "same" }
   | { kind: "measure"; t: LenThing | HThing; n: number; unit: "clip" | "cube"; layout: Layout; upto?: number }
   | { kind: "measure2"; items: { t: LenThing; n: number }[]; unit: "clip" | "cube" }
-  | { kind: "ruler"; unit: "in" | "cm"; to: number; items: { t: LenThing; from: number; len: number }[]; q?: boolean }
+  | { kind: "ruler"; unit: "in" | "cm" | "m"; to: number; items: { t: LenThing; from: number; len: number }[]; q?: boolean }
   | { kind: "tape"; unit: "in" | "cm"; from: number; to: number; items: { t: LenThing; from: number; len: number }[] }
   | { kind: "peri"; pts: [number, number][]; labels: string[]; c: number }
   | { kind: "nline"; from: number; to: number; start: number; steps: number[]; end?: boolean; askStep?: number }
@@ -149,7 +150,7 @@ export type CountPic =
   | BPlot
   | Spin
   | OTree
-  | Calc | Arrows | Sketch | Angs | Scat | TWay | RSol
+  | Calc | Arrows | Sketch | Win | ATiles | AGrid | Angs | Scat | TWay | RSol
   | OGrid
   | Circ
   | Parts
@@ -539,17 +540,18 @@ function tally(rows: [Thing, number][], numbers = false, hide = -1): string {
   return `<svg class="art qz-count" viewBox="-2 -2 ${W + 6} ${H + 9}" role="img" aria-label="A ${numbers ? "table" : "tally chart"}: ${rows.map(([t, n], i) => `${i === hide ? "?" : n} ${NAME[t][n === 1 ? 0 : 1]}`).join(", ")}.">${s}</svg>`;
 }
 
-/** An addition picture: two groups side by side with a plus sign between them (each group up to 5 things). */
+/** An addition picture: two groups side by side with a plus sign between them (each group up to 6 things in rows of 3,
+ * more in two rows of smaller things, so that they stay in their tray). */
 function sum(a: Thing[], b: Thing[]): string {
   const pw = 150, ph = 116, gap = 36, W = 2 * pw + gap, H = ph;
   let s = defs + `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
   const side = (list: Thing[], x0: number, i0: number) => {
     let t = `<rect x="${x0 + 6}" y="8" width="${pw - 12}" height="${ph - 16}" rx="8" fill="#f2e6c8" stroke="#d8c8a8" stroke-width="1.4"/>`;
-    const top = Math.min(3, list.length);
+    const top = list.length > 6 ? Math.ceil(list.length / 2) : Math.min(3, list.length), sp = top > 3 ? 126 / top : 42;
     list.forEach((th, i) => {
       const row = i < top ? 0 : 1, n = row === 0 ? top : list.length - top, k = row === 0 ? i : i - top;
-      const x = x0 + pw / 2 + (k - (n - 1) / 2) * 42, y = list.length <= 3 ? ph / 2 : row === 0 ? 38 : 80;
-      t += thing(th, x, y, 0.95, i0 + i);
+      const x = x0 + pw / 2 + (k - (n - 1) / 2) * sp, y = list.length <= 3 ? ph / 2 : row === 0 ? 38 : 80;
+      t += thing(th, x, y, (0.95 * sp) / 42, i0 + i);
     });
     return t;
   };
@@ -922,6 +924,9 @@ export function countPic(p: CountPic): string {
     case "calc": return calc(p);
     case "arrows": return arrows(p);
     case "sketch": return sketch(p);
+    case "win": return win(p);
+    case "atiles": return atiles(p);
+    case "agrid": return agrid(p);
     case "angs": return angs(p);
     case "rsol": return rsol(p);
     case "scat": return scat(p);

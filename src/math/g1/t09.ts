@@ -180,7 +180,7 @@ function trueOf9(rnd: Rnd, level: Level, hard: boolean): Question {
 // ---- 9-4: compare with the symbols >, < and =, also with blocks ----
 /** "Which comparison is true?" ("47 < 74", "47 > 74", "74 < 47", "47 = 74"). */
 function symTrue9(rnd: Rnd, level: Level, a: number, b: number, question = "Which comparison is true?", extra: Partial<Question> = {}, pre = ""): Question {
-  const right = pick(rnd, [`${a} ${sym9(a, b)} ${b}`, `${b} ${sym9(b, a)} ${a}`]), word = { ">": "is greater than", "<": "is less than", "=": "is equal to" } as Record<string, string>;
+  const right = extra.pic || rnd() < 0.5 ? `${a} ${sym9(a, b)} ${b}` : `${b} ${sym9(b, a)} ${a}`, word = { ">": "is greater than", "<": "is less than", "=": "is equal to" } as Record<string, string>;
   const falses = [[a, b], [b, a]].flatMap(([x, y]) => [">", "<"].filter((s) => s !== sym9(x, y)).map((s) => [x, s, y] as [number, string, number]));
   const wrong = [...falses, pick(rnd, [[a, "=", b], [b, "=", a]] as [number, string, number][])].map(([x, s, y]) => [`${x} ${s} ${y}`, `Not true: ${x} ${s} ${y} says ${x} ${word[s]} ${y}. ${cmpWhy9(x, y)}.`] as [string, string]);
   return make(level, question, right, shuffled(rnd, wrong).slice(0, 3), `${right}. ${pre}${cmpWhy9(a, b)}. The open side of > or < faces the greater number.`, extra);

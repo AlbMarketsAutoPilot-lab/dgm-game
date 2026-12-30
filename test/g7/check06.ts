@@ -2,6 +2,7 @@
 // table or its picture, every mistake checked to be wrong, and every worked line in a correction checked (test/math-g7.test.ts).
 // Nothing is taken from the generators: measures are calculated here in an own way, a plan is judged by whom it asks, a sentence by what
 // it says. Exactly the right answer may pass.
+import { tidy } from "../../src/math/grammar";
 import { expect } from "vitest";
 import type { Question } from "../../src/math/course";
 import type { CountPic } from "../../src/render/art-count";
@@ -64,7 +65,7 @@ export function checkT6(q0: Question, id: string): boolean | null {
   if (/Which sentence (is surely|must be) true\?$/.test(s)) { const k = n[2]; expect(n[0] < n[1] && k < n[0] && n[1] - n[0] > k).toBe(true); return only((o) => { const [x] = nums(o); return /^At least/.test(o) && x <= k; }); }
   // ---- 6.1.2 ----
   if (/Which plan gives a random sample\?$|Which sample is random\?$/.test(s)) return only(fair);
-  if ((m = /The plan: “(.+)\.” (.+)$/.exec(s))) {
+  if ((m = /The plan: "(.+)\." (.+)$/.exec(s))) {
     const w = WHY.filter(([x]) => x.test(m![1])); expect(w.length, m[1]).toBe(1);
     if (/biased|wrong with/.test(m[2])) return only((o) => { const k = WHY.filter(([, y]) => y.test(o)); expect(k.length, o).toBe(1); return k[0] === w[0]; });
     expect(nums(A)[0]).toBe(nums(m[1])[0]); return only(fair);
@@ -73,7 +74,7 @@ export function checkT6(q0: Question, id: string): boolean | null {
     const p = m[1].split(/, (?:and )?/), t = sum(p.map((x) => nums(x)[0])), key = m[3], g = p.filter((x) => x.endsWith(key)); expect([p.length, g.length], s).toEqual([3, 1]);
     return is((Number(m[2]) * nums(g[0])[0]) / t);
   }
-  if ((m = /^(\d+)% of the .+ are (.+), and the others are (.+)\. Which sample of (\d+)/.exec(s))) { const [p, N] = [Number(m[1]), Number(m[4])]; return only((o) => { const h = /^(\d+) (.+) and (\d+) (.+)$/.exec(o)!; expect([h[2], h[4], Number(h[1]) + Number(h[3])]).toEqual([m![2], m![3], N]); return near(Number(h[1]) * 100, p * N); }); }
+  if ((m = /^(\d+)% of the .+ are (.+), and the others are (.+)\. Which sample of (\d+)/.exec(s))) { const [p, N] = [Number(m[1]), Number(m[4])]; return only((o) => { const h = /^(\d+) (.+) and (\d+) (.+)$/.exec(o)!; expect(o).toBe(tidy(`${h[1]} ${m![2]} and ${h[3]} ${m![3]}`)); expect(Number(h[1]) + Number(h[3])).toBe(N); return near(Number(h[1]) * 100, p * N); }); }
   if (/^To estimate /.test(s)) { const k = LEAD.filter(([x]) => x.test(s)); expect(k.length, s).toBe(1); return only((o) => o === k[0][1]); }
   // ---- 6.2.1 ----
   const NOT = /^(do not|are not|have no) /;

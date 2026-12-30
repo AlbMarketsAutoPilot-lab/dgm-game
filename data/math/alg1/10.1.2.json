@@ -1,0 +1,149 @@
+{
+  "id": "alg1-10.1.2",
+  "number": "10.1.2",
+  "name": "Domain and range of square root functions: equations",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "What may stand under the root?",
+      "text": "The domain is about x: which numbers can you put in? The number under a square root must be at least 0. Write this as an inequality and solve it. Dividing by a negative number turns the sign. If the root stands below a fraction line, it must not be 0 either. With two roots, both must exist. The range is about y: a root is never negative. Multiply by the number in front, and add the last number. If only a part of the x-values is used, work out the values at both ends."
+    },
+    {
+      "heading": "Example",
+      "text": "f(x) = −8√(x − 40) + 70 has the domain **x ≥ 40** and the range **y ≤ 70**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is the domain of f(x) = 9√(x − 11) − 6?",
+          "answer": "x ≥ 11",
+          "wrong": [
+            {
+              "option": "x ≤ 11",
+              "text": "For these x, the number under the root is negative or 0. The number under the root must be at least 0: x − 11 ≥ 0."
+            },
+            {
+              "option": "All real numbers",
+              "text": "A negative number has no real square root. The number under the root must be at least 0: x − 11 ≥ 0."
+            },
+            {
+              "option": "x ≥ −6",
+              "text": "−6 belongs to the heights, so it is part of the range. The number under the root must be at least 0: x − 11 ≥ 0."
+            }
+          ],
+          "right": "x ≥ 11. The number under the root must be at least 0: x − 11 ≥ 0."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Which values y does f(x) = 8√(x − 7) + 7 have?",
+          "answer": "y ≥ 7",
+          "wrong": [
+            {
+              "option": "y ≥ 0",
+              "text": "The 7 at the end moves every value. The root is at least 0. Its multiples are 0 or more, and then 7 is added."
+            },
+            {
+              "option": "y ≥ −7",
+              "text": "Look at the sign of the last number: 7. The root is at least 0. Its multiples are 0 or more, and then 7 is added."
+            },
+            {
+              "option": "y ≤ 7",
+              "text": "A root is never negative, and 8 stands in front of it. So the values go up from 7. The root is at least 0. Its multiples are 0 or more, and then 7 is added."
+            }
+          ],
+          "right": "y ≥ 7. The root is at least 0. Its multiples are 0 or more, and then 7 is added."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "For which x does f(x) = √(2x + 18) + 7 have a value?",
+          "answer": "x ≥ −9",
+          "wrong": [
+            {
+              "option": "x ≥ 9",
+              "text": "Try x = 9: 2x + 18 is 36 there, not 0. 2x + 18 must be at least 0. The border is x = −9, where the root is 0."
+            },
+            {
+              "option": "x ≥ 18",
+              "text": "Divide by 2, too. 2x + 18 must be at least 0. The border is x = −9, where the root is 0."
+            },
+            {
+              "option": "x ≤ −9",
+              "text": "Dividing by a positive number does not turn the sign. 2x + 18 must be at least 0. The border is x = −9, where the root is 0."
+            }
+          ],
+          "right": "x ≥ −9. 2x + 18 must be at least 0. The border is x = −9, where the root is 0."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "The domain of f is x ≥ −2, and its range is y ≤ 2. What can f(x) be?",
+          "answer": "−5√(x + 2) + 2",
+          "wrong": [
+            {
+              "option": "−5√(−x − 2) + 2",
+              "text": "Its domain is x ≤ −2. x + 2 is at least 0 for x ≥ −2. The number in front of the root is negative, so the values go down from 2."
+            },
+            {
+              "option": "5√(x + 2) + 2",
+              "text": "Its range is y ≥ 2. x + 2 is at least 0 for x ≥ −2. The number in front of the root is negative, so the values go down from 2."
+            },
+            {
+              "option": "−5√(x − 2) − 2",
+              "text": "Its domain is x ≥ 2, and its range is y ≤ −2. x + 2 is at least 0 for x ≥ −2. The number in front of the root is negative, so the values go down from 2."
+            }
+          ],
+          "right": "−5√(x + 2) + 2. x + 2 is at least 0 for x ≥ −2. The number in front of the root is negative, so the values go down from 2."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "What is the range of f(x) = √(x + 2) − 8 for 14 ≤ x ≤ 62?",
+          "answer": "−4 ≤ y ≤ 0",
+          "wrong": [
+            {
+              "option": "−8 ≤ y ≤ 0",
+              "text": "Here x starts at 14, not at −2. At x = 14, the root is 4, and the value is −4. At x = 62, the root is 8, and the value is 0."
+            },
+            {
+              "option": "4 ≤ y ≤ 8",
+              "text": "Add −8 at the end, too. At x = 14, the root is 4, and the value is −4. At x = 62, the root is 8, and the value is 0."
+            },
+            {
+              "option": "y ≥ −4",
+              "text": "The x-values stop at 62, so the heights stop, too. At x = 14, the root is 4, and the value is −4. At x = 62, the root is 8, and the value is 0."
+            }
+          ],
+          "right": "−4 ≤ y ≤ 0. At x = 14, the root is 4, and the value is −4. At x = 62, the root is 8, and the value is 0."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "For which x do both roots of f(x) = √(x − 3) − √(8 − x) exist?",
+          "answer": "3 ≤ x ≤ 8",
+          "wrong": [
+            {
+              "option": "x ≥ 8",
+              "text": "There, the second root does not exist. The first root needs x ≥ 3, the second one x ≤ 8. Both must be true."
+            },
+            {
+              "option": "−8 ≤ x ≤ −3",
+              "text": "The signs of both numbers are wrong. The first root needs x ≥ 3, the second one x ≤ 8. Both must be true."
+            },
+            {
+              "option": "x ≤ 3 or x ≥ 8",
+              "text": "Outside, one of the two roots does not exist. The first root needs x ≥ 3, the second one x ≤ 8. Both must be true."
+            }
+          ],
+          "right": "3 ≤ x ≤ 8. The first root needs x ≥ 3, the second one x ≤ 8. Both must be true."
+        }
+      ]
+    }
+  ]
+}

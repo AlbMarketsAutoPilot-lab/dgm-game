@@ -133,7 +133,7 @@ const exWords: Gen = (rnd, level) => {
   const c: TCand[] = r < 100
     ? [[DH(w * 100 + r), `That is ${words(r)} hundredths: thousandths take three places.`], [D3(w * 1000 + Math.floor(r / 10) * 100 + (r % 10)), "That puts the 0 in the wrong place."], [D3(w * 1000 + (r % 10) * 10 + Math.floor(r / 10)), "That swaps the two digits."], [D3(v + 100), "That is one tenth too many."]]
     : [[D3(w * 1000 + Math.floor(r / 100) * 100 + (r % 10) * 10), "That leaves out the 0 in the hundredths place."], [D3(w * 1000 + Math.floor(r / 100) * 10 + (r % 10)), "That puts the 0 in the tenths place."], [D3(w * 1000 + (r % 10) * 100 + Math.floor(r / 100)), "That swaps the tenths and the thousandths."], [D3(v + 10), "That is one hundredth too many."]];
-  return vq(level, `Write ${say} in standard form.`, D3(v), c, `${say}: ${D3(v)}, ${r < 100 ? "a 0 in the tenths place" : "a 0 in the hundredths place"}.`);
+  return vq(level, `Write ${say} in standard form.`, D3(v), c, `${say[0].toUpperCase()}${say.slice(1)}: ${D3(v)}, ${r < 100 ? "a 0 in the tenths place" : "a 0 in the hundredths place"}.`);
 };
 
 // ======================= 17.1.2 equivalent decimals =======================

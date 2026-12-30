@@ -310,8 +310,7 @@ const T12 = {
   world3a: (rnd: Rnd): Question[] => { const o = shuffled(rnd, SOLID_OBJ.filter((x) => x !== "icecream")), s = shuffled(rnd, SOLIDS4);
     return [whatShape(rnd, "easy", o[0]), whatShape(rnd, "easy", o[1]), shapedLike(rnd, "medium", s[0]), whatShape(rnd, "medium", o[2]), shapedLike(rnd, "hard", s[1]), shapedLike(rnd, "hard", s[2])]; },
   world3b: (rnd: Rnd): Question[] => { const o = shuffled(rnd, SOLID_OBJ), s = shuffled(rnd, SOLIDS4);
-    const rest = o.filter((x) => x !== "icecream" && x !== o[0] && x !== o[1]);
-    return [shapedLike(rnd, "easy", s[0]), sameShape(rnd, "easy", o[0]), sameShape(rnd, "medium", o[1]), whatShape(rnd, "medium", rest[0]), whatShape(rnd, "hard", rest[1]), sameShape(rnd, "hard", o[3])]; },
+    return [shapedLike(rnd, "easy", s[0]), shapedLike(rnd, "easy", s[1]), shapedLike(rnd, "medium", s[2]), sameShape(rnd, "medium", o[1]), sameShape(rnd, "hard", o[2]), sameShape(rnd, "hard", o[3])]; },
   solidsAbove: (rnd: Rnd): Question[] => six((i, level) => aboveBelow(rnd, level, i % 2 ? "below" : "above", SCENE_SOLIDS, "shape", i >= 4)),
   solidsBeside: (rnd: Rnd): Question[] => six((i, level) => besideQ(rnd, level, i % 2 ? "beside" : "next to", SCENE_SOLIDS, "shape", i >= 2)),
   thingsAbove: (rnd: Rnd): Question[] => six((i, level) => aboveBelow(rnd, level, i % 2 ? "below" : "above", SOLID_OBJ, "thing", i >= 4)),

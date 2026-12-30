@@ -1,0 +1,149 @@
+{
+  "id": "alg1-9.3.2",
+  "number": "9.3.2",
+  "name": "Multiply radical expressions: square roots",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "One root for the product",
+      "text": "Two square roots are multiplied by multiplying the numbers under them: √a × √b = √(ab). The numbers in front are multiplied on their own. Then simplify: take out the greatest square factor. A root times itself is the number under it. In parentheses, multiply every term by every term, as with polynomials, and combine the terms with the same root. In (a + b)(a − b), the middle products cancel, and only a² − b² is left."
+    },
+    {
+      "heading": "Example",
+      "text": "20√17 × 3√34 = 60√578. 578 is 289 times 2, and the root of 289 is 17, so it is **1,020√2**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is √15 × √6, simplified?",
+          "answer": "3√10",
+          "wrong": [
+            {
+              "option": "9√10",
+              "text": "The root of 9 is 3. √15 × √6 = √90. 90 is 9 times 10, and the root of 9 is 3."
+            },
+            {
+              "option": "6√10",
+              "text": "Only 3 comes out of the root. √15 × √6 = √90. 90 is 9 times 10, and the root of 9 is 3."
+            },
+            {
+              "option": "10√3",
+              "text": "90 is 9 times 10: 3 comes out, and 10 stays. √15 × √6 = √90. 90 is 9 times 10, and the root of 9 is 3."
+            }
+          ],
+          "right": "3√10. √15 × √6 = √90. 90 is 9 times 10, and the root of 9 is 3."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What is 5√14 × 2√21, simplified?",
+          "answer": "70√6",
+          "wrong": [
+            {
+              "option": "490√6",
+              "text": "The root of 49 is 7. 5 × 2 = 10, and √14 × √21 = √294. 294 is 49 times 6, and the root of 49 is 7."
+            },
+            {
+              "option": "14√15",
+              "text": "10 stands in front of the root, not under it. 5 × 2 = 10, and √14 × √21 = √294. 294 is 49 times 6, and the root of 49 is 7."
+            },
+            {
+              "option": "49√6",
+              "text": "Multiply 5 and 2. Do not add them. 5 × 2 = 10, and √14 × √21 = √294. 294 is 49 times 6, and the root of 49 is 7."
+            }
+          ],
+          "right": "70√6. 5 × 2 = 10, and √14 × √21 = √294. 294 is 49 times 6, and the root of 49 is 7."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "What is √(6m⁴) × √(6m⁵) for positive m, simplified?",
+          "answer": "6m⁴ × √m",
+          "wrong": [
+            {
+              "option": "2m⁴ × √(3m)",
+              "text": "Multiply the numbers under the roots. Do not add them. The product is √(36m⁹). The root of 36 is 6. m⁹ is m⁸ times m, and the root of m⁸ is m⁴."
+            },
+            {
+              "option": "6m⁸ × √m",
+              "text": "The root of m⁸ is m⁴. The product is √(36m⁹). The root of 36 is 6. m⁹ is m⁸ times m, and the root of m⁸ is m⁴."
+            },
+            {
+              "option": "6m¹⁰",
+              "text": "Add the exponents. Do not multiply them. The product is √(36m⁹). The root of 36 is 6. m⁹ is m⁸ times m, and the root of m⁸ is m⁴."
+            }
+          ],
+          "right": "6m⁴ × √m. The product is √(36m⁹). The root of 36 is 6. m⁹ is m⁸ times m, and the root of m⁸ is m⁴."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which expression is equal to 3√3(√6 + 2)?",
+          "answer": "9√2 + 6√3",
+          "wrong": [
+            {
+              "option": "9√2 + 6",
+              "text": "Multiply 2 by the root, too. Multiply both terms: √3 × √6 = √18 = 3√2, and the second product has the root √3."
+            },
+            {
+              "option": "3 + 6√3",
+              "text": "Multiply the numbers under the roots. Do not add them. Multiply both terms: √3 × √6 = √18 = 3√2, and the second product has the root √3."
+            },
+            {
+              "option": "9√2 + √6",
+              "text": "2 does not stand under a root. It is written in front. Multiply both terms: √3 × √6 = √18 = 3√2, and the second product has the root √3."
+            }
+          ],
+          "right": "9√2 + 6√3. Multiply both terms: √3 × √6 = √18 = 3√2, and the second product has the root √3."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which expression is equal to (2 + √5)(7 + √5)?",
+          "answer": "19 + 9√5",
+          "wrong": [
+            {
+              "option": "19",
+              "text": "The two middle products are missing. Without roots: 14 + 5 = 19. With √5: 7√5 and 2√5 make 9√5."
+            },
+            {
+              "option": "19 + 5√5",
+              "text": "Check the signs of the two middle products. Without roots: 14 + 5 = 19. With √5: 7√5 and 2√5 make 9√5."
+            },
+            {
+              "option": "19 + 14√5",
+              "text": "The two middle products are added, not multiplied. Without roots: 14 + 5 = 19. With √5: 7√5 and 2√5 make 9√5."
+            }
+          ],
+          "right": "19 + 9√5. Without roots: 14 + 5 = 19. With √5: 7√5 and 2√5 make 9√5."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Multiply (√3 + √2)(√3 − √2). What is it in simplest form?",
+          "answer": "1",
+          "wrong": [
+            {
+              "option": "−1",
+              "text": "The square of √3 also has the factor 3. The middle products cancel. The squares are 3 and 2: 3 − 2 = 1."
+            },
+            {
+              "option": "0",
+              "text": "That is 1 too little. The middle products cancel. The squares are 3 and 2: 3 − 2 = 1."
+            },
+            {
+              "option": "−2",
+              "text": "That is 3 too little. The middle products cancel. The squares are 3 and 2: 3 − 2 = 1."
+            }
+          ],
+          "right": "1. The middle products cancel. The squares are 3 and 2: 3 − 2 = 1."
+        }
+      ]
+    }
+  ]
+}

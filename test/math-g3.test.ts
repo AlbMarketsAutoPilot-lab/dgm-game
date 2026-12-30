@@ -589,7 +589,7 @@ function checkT5(q: Question): boolean | null {
     [/^A ribbon (\d+) (?:inches|centimeters) long is cut into (\d+) equal pieces\. How many (?:inches|centimeters) long is each piece\?$/, ([s, k]) => { stripDiv(k, s); return is(s / k); }],
     [/^A board (\d+) (?:inches|centimeters) long is cut into pieces (\d+) (?:inches|centimeters) long\. How many pieces are there\?$/, ([s, n]) => is(s / n)],
     [/^(\d+) pens are packed equally in (\d+) boxes\. How many pens are in (\d+) of the boxes\?$/, ([s, k, j]) => { stripDiv(k, s); return is((s / k) * j); }],
-    [/^(\d+) friends share the cost of a (\d+)-dollar gift equally\. \w+ has (\d+) dollars\. How many more dollars does \w+ need\?$/, ([k, s, h]) => { stripDiv(k, s); return is(s / k - h); }],
+    [/^(\d+) friends share the cost of an? (\d+)-dollar gift equally\. \w+ has (\d+) dollars?\. How many more dollars does \w+ need\?$/, ([k, s, h]) => { stripDiv(k, s); return is(s / k - h); }],
     [/^There are (\d+) vans\. Each van carries (\d+) children\. How many children are in the vans\?$/, ([k, n]) => is(k * n)],
     [/^A garden has (\d+) rows of (\d+) plants\. How many plants are in the garden\?$/, ([r, c]) => is(r * c)],
     [/^\w+ buys (\d+) books\. Each book costs (\d+) dollars\. How many dollars does \w+ pay\?$/, ([k, n]) => is(k * n)],
@@ -1039,7 +1039,7 @@ function checkT9(q: Question): boolean | null {
     const [a, b, D] = [N(m[2]), N(m[3]), N(m[4])];
     return exactlyOne((o) => { const r = /^(Yes|No): (\d+) \+ (\d+) = (\d+)$/.exec(o); return !!r && N(r[2]) === D && N(r[3]) === b && N(r[2]) + N(r[3]) === N(r[4]) && (r[1] === "Yes") === (N(r[4]) === a); });
   }
-  if ((m = /^What number take away (\d+) leaves (\d+)\?$/.exec(Q))) return is(N(m[1]) + N(m[2]));
+  if ((m = /^Take (\d+) away from a number and (\d+) is left\. What is the number\?$/.exec(Q))) return is(N(m[1]) + N(m[2]));
   if ((m = /^To subtract (\d+) − (\d+), how can you write \1 so every place has enough\?$/.exec(Q))) {
     const [a, b] = [N(m[1]), N(m[2])], [bh, bt, bo] = dg9(b);
     return exactlyOne((o) => { const r = /^(\d+) hundreds, (\d+) tens, (\d+) ones$/.exec(o); return !!r && 100 * N(r[1]) + 10 * N(r[2]) + N(r[3]) === a && N(r[1]) >= bh && N(r[2]) >= bt && N(r[3]) >= bo; });
@@ -1310,6 +1310,32 @@ function checkT12(q: Question): boolean | null {
   if ((m = /^How many (\w+) is it from 0 to the red dot\?$/.exec(Q))) { const L = fl12(p); expect(L.n).toBe(DEN12[m[1]]); return is(L.dot!); }
   if (/^Which fraction names the number in the box\?$/.test(Q)) { const L = fl12(p); expect(L.ask! % L.n).toBe(0); return fr(L.ask!, L.n); }
   if ((m = /^A point is (\d+)\/(\d+) past (\d+) on a number line\. Which fraction names it\?$/.exec(Q))) { const n = N(m[2]); return fr(N(m[3]) * n + N(m[1]), n); }
+  // 12.7.1: fourths of a meter on a tape
+  if (p?.kind === "ruler" && p.unit === "m") {
+    const meters = (t: number) => exactlyOne((o) => { const x = /^(.+) meters?$/.exec(o), r = x && rat12(x[1]); return !!r && r[0] * 4 === t * r[1]; }), only = () => { expect(p.items.length).toBe(1); return p.items[0]; }, whole = (x: number) => { expect(Number.isInteger(x), Q).toBe(true); return x; };
+    for (const x of p.items) expect(x.from + x.len, Q).toBeLessThanOrEqual(p.to + 0.01);
+    if ((m = /^The tape shows meters\. How long is the (\w+)\?$/.exec(Q))) { expect([only().t, only().from]).toEqual([m[1], 0]); return meters(whole(only().len * 4)); }
+    if ((m = /^The (\w+) ends between two marks\. How long is it, to the nearest 1\/4 meter\?$/.exec(Q))) { expect([only().t, only().from]).toEqual([m[1], 0]); expect(Number.isInteger(only().len * 4)).toBe(false); return meters(near12(only().len, 4)); }
+    if ((m = /^The (\w+) starts at the (\d) mark\. How long is it, to the nearest 1\/4 meter\?$/.exec(Q))) { expect([only().t, only().from]).toEqual([m[1], N(m[2])]); return meters(near12(only().len, 4)); }
+    if ((m = /^Which of these is about (.+) meters? long\?$/.exec(Q))) { const r = rat12(m[1])!; return exactlyOne((o) => { const x = p.items.find((y) => `the ${y.t}` === o)!; return near12(x.len, 4) * r[1] === r[0] * 4; }); }
+    if ((m = /^\w+ needs a (\w+) that is (\d) meters long\. How much is missing from this one\?$/.exec(Q))) { expect(only().t).toBe(m[1]); return meters(4 * N(m[2]) - whole(only().len * 4)); }
+    if ((m = /^\w+ saws (.+) meters? off this plank\. How long is the plank then\?$/.exec(Q))) { const r = rat12(m[1])!; return meters(whole(only().len * 4) - (r[0] * 4) / r[1]); }
+    return null;
+  }
+  // 12.7.2: line plots of how far things went, in fourths
+  if ((m = /^An? [\w -]+ (?:flew|rolled|jumped) (\d+) fourths of a (?:meter|centimeter)\. Over which mark of the line plot does its X go\?$/.exec(Q))) return fr(N(m[1]), 4);
+  if (p?.kind === "flplot" && /^how far .+ went$/.test(p.of ?? "")) {
+    expect(p.q).toBe(4); const xs = p.xs, i = (s: string) => { const r = rat12(s)!, j = (r[0] * 4) / r[1] - p.from; expect(j >= 0 && j < xs.length, `${Q}: ${s}`).toBe(true); return j; }, U = "(?:meters?|centimeters?)";
+    if (/^Each X shows how far one [\w -]+\. Which distance has the most X's\?$/.test(Q)) { const M = Math.max(...xs); expect(xs.filter((x) => x === M).length).toBe(1); return exactlyOne((o) => xs[i(o.replace(new RegExp(` ${U}$`), ""))] === M); }
+    if (/^Each X shows how far one [\w -]+\. How many [\w -]+ are there in all\?$/.test(Q)) return is(sum(xs));
+    if ((m = new RegExp(`^Each X shows how far one [\\w -]+\\. How many [\\w -]+ less than (\\d[\\d /]*) ${U}\\?$`).exec(Q))) return is(sum(xs.slice(0, i(m[1]))));
+    if ((m = new RegExp(`^Each X is one [\\w -]+\\. How many more [a-z -]+ (\\d[\\d /]*) ${U} than (\\d[\\d /]*) ${U}\\?$`).exec(Q))) return is(xs[i(m[1])] - xs[i(m[2])]);
+    if ((m = new RegExp(`^\\w+'s [\\w -]+ these ${U}: (.+)\\. One X is still missing\\. Over which mark does it go\\?$`).exec(Q))) {
+      const c = xs.map(() => 0); for (const x of m[1].split(", ")) c[i(x)]++;
+      const d = c.map((x, j) => x - xs[j]); expect([sum(d), Math.min(...d)], Q).toEqual([1, 0]); return fr(p.from + d.indexOf(1), 4);
+    }
+    return null;
+  }
   // 12-6 and 12-7: rulers and line plots
   if (p?.kind === "ruler") {
     const qq = p.q ? 4 : 2, it = (t: string) => p.items.find((x) => x.t === t)!, nr = (t: string) => near12(it(t).len, qq);
@@ -1324,7 +1350,7 @@ function checkT12(q: Question): boolean | null {
   if ((m = /^\w+ measures \w+ to the nearest 1\/(\d) centimeter: (.*)\. In a line plot, how many X's go over (.+)\?$/.exec(Q))) { const L = rat12(m[3])!; return is(m[2].split(", ").filter((x) => { const r = rat12(x)!; return r[0] * L[1] === L[0] * r[1]; }).length); }
   if (p?.kind === "flplot") {
     const val = (i: number) => (p.from + i) / p.q, at = (s: string) => { const r = rat12(s)!; return r[0] / r[1]; }, xs = p.xs, tot = xs.reduce((a, b) => a + b, 0);
-    if ((m = /^The line plot shows the lengths of \w+'s \w+\. How many are (.+) centimeters long\?$/.exec(Q))) return is(xs[xs.findIndex((_, i) => val(i) === at(m![1]))]);
+    if ((m = /^The line plot shows the lengths of \w+'s \w+\. How many are (.+) centimeters? long\?$/.exec(Q))) return is(xs[xs.findIndex((_, i) => val(i) === at(m![1]))]);
     if ((m = /^\w+ measured (\d+) \w+\. The X's over (.+) are rubbed out\. How many X's go there\?$/.exec(Q))) { const i = xs.findIndex((_, j) => val(j) === at(m![2])); expect(p.from + i).toBe(p.miss); expect(tot).toBe(N(m[1])); return is(xs[i]); }
     if ((m = /^The line plot shows the lengths of \w+'s \w+\. How many are longer than (.+) centimeters\?$/.exec(Q))) return is(sum(xs.filter((_, i) => val(i) > at(m![1]))));
     if (/^The line plot shows the lengths of \w+'s \w+\. How much longer is the longest than the shortest\?$/.test(Q)) { const on = xs.map((x, i) => (x ? p.from + i : NaN)).filter((x) => !Number.isNaN(x)); return inches(Math.max(...on) - Math.min(...on), p.q); }
@@ -1630,7 +1656,7 @@ function checkT14(q: Question): boolean | null {
   if ((m = /^One (bottle|bucket|sack) (?:holds|has) (\d) (liters of water|kilograms of rice|quarts of water|pounds of rice)\. How many (liters|kilograms|quarts|pounds) are in (\d) \1s\?$/.exec(Q))) { expect(m[3].startsWith(m[4])).toBe(true); return is(N(m[2]) * N(m[5])); }
   if ((m = /^(\d+) (kilograms of rice|liters of soup|liters of water|pounds of rice|quarts of soup|quarts of water) are shared equally among (\d) (bags|pots|buckets)\. How many (kilograms|liters|pounds|quarts) are in each\?$/.exec(Q))) { expect(m[2].startsWith(m[5])).toBe(true); expect(N(m[1]) % N(m[3])).toBe(0); return is(N(m[1]) / N(m[3])); }
   if ((m = /^A pumpkin has a mass of (\d) (kilograms|pounds)\. A watermelon has (\d) \2 more than the pumpkin\. What is the mass of both together, in \2\?$/.exec(Q))) return is(2 * N(m[1]) + N(m[3]));
-  if ((m = /^A fish tank holds (\d+) (?:liters|quarts)\. (\w+) fills it with a (\d)-(?:liter|quart) bucket and has poured (\d) buckets\. How many more buckets does \2 need\?$/.exec(Q))) { expect(N(m[1]) % N(m[3])).toBe(0); return is(N(m[1]) / N(m[3]) - N(m[4])); }
+  if ((m = /^A fish tank holds (\d+) (?:liters|quarts)\. (\w+) fills it with an? (\d)-(?:liter|quart) bucket and has poured (\d) buckets\. How many more buckets does \2 need\?$/.exec(Q))) { expect(N(m[1]) % N(m[3])).toBe(0); return is(N(m[1]) / N(m[3]) - N(m[4])); }
   // ---- 14-9: two steps ----
   if ((m = /^(\w+) gets to the park at (\S+)\. \1 plays soccer for (\d+) minutes and then rests for (\d+) minutes\. What time is it when \1 leaves\?$/.exec(Q))
     || (m = /^(\w+) starts to clean the fish tank at (\S+)\. Emptying it takes (\d+) minutes and filling it takes (\d+) minutes\. When is \1 done\?$/.exec(Q))) return time(T(m[2]) + N(m[3]) + N(m[4]), false);
@@ -2056,6 +2082,8 @@ const CHECKED = G3.filter((c) => c.id.startsWith(`g3-${TOPIC}${TOPIC ? "." : ""}
 /** The units of each system: a question (with its options, corrections and picture) uses one system only. */
 const METRIC_U = /\b(\d+ (cm|m|km|mL|L|g|kg)|(square |sq )?(centimeters?|meters?|kilometers?|milliliters?|liters?|grams?|kilograms?))\b/;
 const US_U = /\b(\d+ (in\.|ft|yd|mi|oz|lb|qt|gal|cups?|yards?|miles?|ounces?|pounds?|quarts?|gallons?)|(square |sq )?(inch|inches|foot|feet|yards|miles|ounces|pounds|quarts|gallons))\b/; // "a yard" is a garden
+/** Topic 17 writes 12,000: read as 12000. */
+const noCommas = (q: Question): Question => { const f = (s: string) => s.replace(/(?<=\d),(?=\d{3}(?!\d))/g, ""); return { ...q, question: f(q.question), answer: f(q.answer), right: f(q.right), wrong: q.wrong.map((w) => ({ option: f(w.option), text: f(w.text) })) }; };
 const RUNS = Number(process.env.G3_RUNS ?? 2000);
 
 describe("Grade 3 chapters", () => {
@@ -2099,7 +2127,7 @@ describe("Grade 3 chapters", () => {
           for (const w of q.wrong) { expect(w.text.length, q.question).toBeGreaterThan(15); expect(w.text[0], w.text).toBe(w.text[0].toUpperCase()); }
           for (const o of [q.answer, ...q.wrong.map((w) => w.option)]) expect(/(^|[^\d])-\d/.test(o), `${q.question}: ${o}`).toBe(false);
           // a US question is read with Metric unit words (its own numbers), so one pattern checks both systems
-          expect(checkG3(c.id.endsWith("/us") && !c.id.startsWith("g3-14.") ? metricQ(q) : q, c.id), `a Grade 3 question this test does not know: ${q.question}`).toBe(true);
+          expect(checkG3(c.id.endsWith("/us") && !c.id.startsWith("g3-14.") ? metricQ(q) : c.id.startsWith("g3-17.") ? noCommas(q) : q, c.id), `a Grade 3 question this test does not know: ${q.question}`).toBe(true);
           if (c.id.endsWith("/us") || G3.find((x) => x.id === c.id)?.us) {
             const all = JSON.stringify(q), other = c.id.endsWith("/us") ? METRIC_U : US_U;
             expect(other.exec(all)?.[0], `${c.id}: the other system's unit in ${q.question}`).toBeUndefined();

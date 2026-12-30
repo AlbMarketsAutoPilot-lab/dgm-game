@@ -1,0 +1,507 @@
+{
+  "id": "alg1-3.5.1",
+  "number": "3.5.1",
+  "name": "Interpret a scatter plot",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "Dots and their trend",
+      "text": "Each dot of a scatter plot shows two numbers that belong together. If the dots rise from left to right, both numbers mostly grow together. If they fall, one gets less when the other one grows. A trend line shows this direction. It predicts a value for each x, but the real dots lie above or below it. The distance straight up or down from a dot to the line tells how wrong the prediction is."
+    },
+    {
+      "heading": "Example",
+      "text": "The line predicts 700 visitors for 90 ads. The real dot is at 1,060. So there were **360 more** visitors than predicted."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What does this scatter plot tell you?",
+          "answer": "More weeks mostly go with fewer minutes",
+          "wrong": [
+            {
+              "option": "The number of minutes is always the same",
+              "text": "The dots are at very different heights. The dots fall from left to right."
+            },
+            {
+              "option": "The two numbers have no clear connection",
+              "text": "There is a trend: the dots fall from left to right. The dots fall from left to right."
+            },
+            {
+              "option": "More weeks mostly go with more minutes",
+              "text": "The dots do not rise from left to right. The dots fall from left to right."
+            }
+          ],
+          "right": "More weeks mostly go with fewer minutes. The dots fall from left to right.",
+          "pic": {
+            "kind": "scat",
+            "nx": 10,
+            "ny": 6,
+            "sx": 2,
+            "sy": 10,
+            "pts": [
+              [
+                2,
+                37
+              ],
+              [
+                4,
+                24
+              ],
+              [
+                7,
+                42
+              ],
+              [
+                8,
+                29
+              ],
+              [
+                10,
+                15
+              ],
+              [
+                11,
+                31
+              ],
+              [
+                14,
+                20
+              ],
+              [
+                15,
+                25
+              ],
+              [
+                16,
+                11
+              ],
+              [
+                17,
+                4
+              ],
+              [
+                18,
+                31
+              ]
+            ],
+            "xl": "weeks",
+            "yl": "minutes"
+          }
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "What percent of the dots show more than 20 points?",
+          "answer": "80%",
+          "wrong": [
+            {
+              "option": "8%",
+              "text": "8 is the number of dots. Divide by the number of all dots, 10. 8 of the 10 dots are above 20: 8/10 = 80%."
+            },
+            {
+              "option": "20%",
+              "text": "Those are the dots on the other side of 20. 8 of the 10 dots are above 20: 8/10 = 80%."
+            },
+            {
+              "option": "70%",
+              "text": "Count the dots above 20 again. 8 of the 10 dots are above 20: 8/10 = 80%."
+            }
+          ],
+          "right": "80%. 8 of the 10 dots are above 20: 8/10 = 80%.",
+          "pic": {
+            "kind": "scat",
+            "nx": 10,
+            "ny": 6,
+            "sx": 1,
+            "sy": 10,
+            "pts": [
+              [
+                1,
+                26
+              ],
+              [
+                1.5,
+                13
+              ],
+              [
+                3.5,
+                9
+              ],
+              [
+                4,
+                28
+              ],
+              [
+                6,
+                23
+              ],
+              [
+                6.5,
+                40
+              ],
+              [
+                7,
+                47
+              ],
+              [
+                7.5,
+                38
+              ],
+              [
+                8.5,
+                52
+              ],
+              [
+                9,
+                31
+              ]
+            ],
+            "xl": "hours",
+            "yl": "points"
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "How many real values are greater than the line predicts?",
+          "answer": "5",
+          "wrong": [
+            {
+              "option": "4",
+              "text": "Count the dots above the line again. Those are the dots above the line. There are 5 of them."
+            },
+            {
+              "option": "3",
+              "text": "That is 2 too little. Those are the dots above the line. There are 5 of them."
+            },
+            {
+              "option": "7",
+              "text": "Count the dots above the line again. Those are the dots above the line. There are 5 of them."
+            }
+          ],
+          "right": "5. Those are the dots above the line. There are 5 of them.",
+          "pic": {
+            "kind": "scat",
+            "nx": 10,
+            "ny": 6,
+            "sx": 5,
+            "sy": 20,
+            "pts": [
+              [
+                25,
+                92
+              ],
+              [
+                43,
+                67
+              ],
+              [
+                18,
+                74
+              ],
+              [
+                20,
+                94
+              ],
+              [
+                30,
+                56
+              ],
+              [
+                10,
+                76
+              ],
+              [
+                38,
+                75
+              ],
+              [
+                23,
+                61
+              ],
+              [
+                5,
+                109
+              ]
+            ],
+            "xl": "dollars",
+            "yl": "buyers",
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    100
+                  ],
+                  [
+                    50,
+                    50
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "20 more dollars: how many buyers fewer does the line predict?",
+          "answer": "40",
+          "wrong": [
+            {
+              "option": "80",
+              "text": "That is the height of the line at 20 dollars. Find the change. 4 spaces across go with 2 spaces down, and one space is 20 buyers."
+            },
+            {
+              "option": "60",
+              "text": "Read the rise of the line again. 4 spaces across go with 2 spaces down, and one space is 20 buyers."
+            },
+            {
+              "option": "41",
+              "text": "That is 1 too much. 4 spaces across go with 2 spaces down, and one space is 20 buyers."
+            }
+          ],
+          "right": "40. 4 spaces across go with 2 spaces down, and one space is 20 buyers.",
+          "pic": {
+            "kind": "scat",
+            "nx": 10,
+            "ny": 6,
+            "sx": 5,
+            "sy": 20,
+            "pts": [
+              [
+                45,
+                16
+              ],
+              [
+                5,
+                94
+              ],
+              [
+                20,
+                68
+              ],
+              [
+                13,
+                79
+              ],
+              [
+                23,
+                92
+              ],
+              [
+                10,
+                110
+              ],
+              [
+                30,
+                47
+              ],
+              [
+                38,
+                63
+              ]
+            ],
+            "xl": "dollars",
+            "yl": "buyers",
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    120
+                  ],
+                  [
+                    50,
+                    20
+                  ]
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Which dot with a letter is the farthest from the line?",
+          "answer": "D",
+          "wrong": [
+            {
+              "option": "A",
+              "text": "This dot is closer to the line. Compare the heights. Go straight up or down from each dot to the line. For D, this way is the longest."
+            },
+            {
+              "option": "B",
+              "text": "This dot is closer to the line. Compare the heights. Go straight up or down from each dot to the line. For D, this way is the longest."
+            },
+            {
+              "option": "C",
+              "text": "This dot is closer to the line. Compare the heights. Go straight up or down from each dot to the line. For D, this way is the longest."
+            }
+          ],
+          "right": "D. Go straight up or down from each dot to the line. For D, this way is the longest.",
+          "pic": {
+            "kind": "scat",
+            "nx": 10,
+            "ny": 6,
+            "sx": 2,
+            "sy": 10,
+            "pts": [
+              [
+                3,
+                37
+              ],
+              [
+                8,
+                46
+              ],
+              [
+                17,
+                30
+              ],
+              [
+                12,
+                36
+              ],
+              [
+                9,
+                29
+              ],
+              [
+                18,
+                12
+              ],
+              [
+                2,
+                51
+              ],
+              [
+                12,
+                14
+              ]
+            ],
+            "xl": "weeks",
+            "yl": "minutes",
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    50
+                  ],
+                  [
+                    20,
+                    16.666666666666668
+                  ]
+                ]
+              }
+            ],
+            "lab": [
+              "B",
+              "A",
+              "",
+              "C",
+              "",
+              "",
+              "",
+              "D"
+            ]
+          }
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "A has fewer drinks than the line predicts. How many fewer?",
+          "answer": "100",
+          "wrong": [
+            {
+              "option": "150",
+              "text": "That is the value of the line. Compare it with A. A is at 50, and the line is at 150. The difference is 100."
+            },
+            {
+              "option": "110",
+              "text": "That is 10 too much. A is at 50, and the line is at 150. The difference is 100."
+            },
+            {
+              "option": "120",
+              "text": "That is 20 too much. A is at 50, and the line is at 150. The difference is 100."
+            }
+          ],
+          "right": "100. A is at 50, and the line is at 150. The difference is 100.",
+          "pic": {
+            "kind": "scat",
+            "nx": 10,
+            "ny": 6,
+            "sx": 10,
+            "sy": 50,
+            "pts": [
+              [
+                30,
+                116
+              ],
+              [
+                10,
+                87
+              ],
+              [
+                45,
+                124
+              ],
+              [
+                65,
+                206
+              ],
+              [
+                55,
+                141
+              ],
+              [
+                85,
+                240
+              ],
+              [
+                20,
+                169
+              ],
+              [
+                40,
+                50
+              ]
+            ],
+            "xl": "guests",
+            "yl": "drinks",
+            "lns": [
+              {
+                "p": [
+                  [
+                    0,
+                    100
+                  ],
+                  [
+                    100,
+                    225
+                  ]
+                ]
+              }
+            ],
+            "lab": [
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "A"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

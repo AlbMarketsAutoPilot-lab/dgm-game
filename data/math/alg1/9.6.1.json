@@ -1,0 +1,149 @@
+{
+  "id": "alg1-9.6.1",
+  "number": "9.6.1",
+  "name": "Solve a quadratic equation using the quadratic formula",
+  "description": "Algebra 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; numbers past 999 are written with commas; word problems use generators, with Algebra 1 story sentences in two or three forms where only names, things and numbers change; no voice; a chapter with measurement units has a Metric and a US version. Set 1 is its generator (src/math/alg1/, one file per Topic) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/alg1/, then run it again.",
+  "kind": "number",
+  "intro": [
+    {
+      "heading": "A formula for every equation",
+      "text": "Bring the equation to the form ax² + bx + c = 0 and read a, b and c with their signs. The solutions are x = (−b ± √(b² − 4ac))/(2a). Work out the number under the root first. Watch the signs: if a and c have different signs, −4ac is positive. Then simplify the root, and divide both parts by 2a. If the root is a whole number, calculate once with plus and once with minus. The formula always works, also when factoring does not."
+    },
+    {
+      "heading": "Example",
+      "text": "x² − 30x + 14 = 0: 900 − 56 = 844 = 4 × 211. So x = (30 ± 2√211)/2, and that is **15 ± √211**."
+    }
+  ],
+  "sets": [
+    {
+      "questions": [
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Bring 6x² = −6x − 4 to the form ax² + bx + c = 0. What are a, b and c?",
+          "answer": "a = 6, b = 6, c = 4",
+          "wrong": [
+            {
+              "option": "a = 6, b = −6, c = −4",
+              "text": "Bring every term to one side. A term that changes the side changes its sign. In standard form, it is 6x² + 6x + 4 = 0."
+            },
+            {
+              "option": "a = 6, b = 4, c = 6",
+              "text": "Here b stands in front of x, and c stands alone. In standard form, it is 6x² + 6x + 4 = 0."
+            },
+            {
+              "option": "a = 6, b = −6, c = 4",
+              "text": "The equation in standard form is 6x² + 6x + 4 = 0. Check b. In standard form, it is 6x² + 6x + 4 = 0."
+            }
+          ],
+          "right": "a = 6, b = 6, c = 4. In standard form, it is 6x² + 6x + 4 = 0."
+        },
+        {
+          "level": "easy",
+          "points": 1,
+          "question": "Solve x² − 5x − 2 = 0 with the quadratic formula.",
+          "answer": "(5 ± √33)/2",
+          "wrong": [
+            {
+              "option": "(5 ± √17)/2",
+              "text": "Watch the signs under the root: b² − 4ac. b² − 4ac = 25 − 4 × 1 × (−2) = 33. Divide 5 ± √33 by 2."
+            },
+            {
+              "option": "(5 ± 3√3)/2",
+              "text": "The factor 4 under the root is missing. b² − 4ac = 25 − 4 × 1 × (−2) = 33. Divide 5 ± √33 by 2."
+            },
+            {
+              "option": "(−5 ± √33)/2",
+              "text": "The formula begins with −b, and that is 5. b² − 4ac = 25 − 4 × 1 × (−2) = 33. Divide 5 ± √33 by 2."
+            }
+          ],
+          "right": "(5 ± √33)/2. b² − 4ac = 25 − 4 × 1 × (−2) = 33. Divide 5 ± √33 by 2."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use the quadratic formula: what are the solutions of 5x² − 11x + 3 = 0?",
+          "answer": "(11 ± √61)/10",
+          "wrong": [
+            {
+              "option": "(11 ± √61)/2",
+              "text": "Divide by 2a, and that is 10. b² − 4ac = 121 − 4 × 5 × 3 = 61. Divide 11 ± √61 by 2 × 5 = 10."
+            },
+            {
+              "option": "(11 ± √181)/10",
+              "text": "Watch the signs under the root: b² − 4ac. b² − 4ac = 121 − 4 × 5 × 3 = 61. Divide 11 ± √61 by 2 × 5 = 10."
+            },
+            {
+              "option": "(−11 ± √61)/10",
+              "text": "The formula begins with −b, and that is 11. b² − 4ac = 121 − 4 × 5 × 3 = 61. Divide 11 ± √61 by 2 × 5 = 10."
+            }
+          ],
+          "right": "(11 ± √61)/10. b² − 4ac = 121 − 4 × 5 × 3 = 61. Divide 11 ± √61 by 2 × 5 = 10."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Use the quadratic formula: what are the solutions of 3x² + 4x − 1 = 0?",
+          "answer": "(−2 ± √7)/3",
+          "wrong": [
+            {
+              "option": "(−4 ± 2√7)/3",
+              "text": "Divide by 2a, and that is 6. b² − 4ac = 16 − 4 × 3 × (−1) = 28, and √28 = 2√7. So x is −4 ± 2√7, divided by 6."
+            },
+            {
+              "option": "−2 ± √7",
+              "text": "Divide by 2a, and that is 6. b² − 4ac = 16 − 4 × 3 × (−1) = 28, and √28 = 2√7. So x is −4 ± 2√7, divided by 6."
+            },
+            {
+              "option": "−1 and −1/3",
+              "text": "Watch the signs under the root: b² − 4ac. b² − 4ac = 16 − 4 × 3 × (−1) = 28, and √28 = 2√7. So x is −4 ± 2√7, divided by 6."
+            }
+          ],
+          "right": "(−2 ± √7)/3. b² − 4ac = 16 − 4 × 3 × (−1) = 28, and √28 = 2√7. So x is −4 ± 2√7, divided by 6."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Use the quadratic formula: what are the solutions of 24x² − 34x + 7 = 0?",
+          "answer": "1/4 and 7/6",
+          "wrong": [
+            {
+              "option": "−7/6 and −1/4",
+              "text": "The formula begins with −b, and that is 34. b² − 4ac = 1,156 − 4 × 24 × 7 = 484, and its root is 22. So x is 12 or 56, divided by 48."
+            },
+            {
+              "option": "6 and 28",
+              "text": "Divide by 2a, and that is 48. b² − 4ac = 1,156 − 4 × 24 × 7 = 484, and its root is 22. So x is 12 or 56, divided by 48."
+            },
+            {
+              "option": "−1/4 and 7/6",
+              "text": "Check the sign of 1/4. b² − 4ac = 1,156 − 4 × 24 × 7 = 484, and its root is 22. So x is 12 or 56, divided by 48."
+            }
+          ],
+          "right": "1/4 and 7/6. b² − 4ac = 1,156 − 4 × 24 × 7 = 484, and its root is 22. So x is 12 or 56, divided by 48."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Solve 5x(x + 10) = −1 with the quadratic formula.",
+          "answer": "(−25 ± 2√155)/5",
+          "wrong": [
+            {
+              "option": "(−5 ± 2√5)/5",
+              "text": "Multiply out: 5 belongs to both terms. In standard form, it is 5x² + 50x + 1 = 0. b² − 4ac = 2,500 − 4 × 5 × 1 = 2,480."
+            },
+            {
+              "option": "−10 and 0",
+              "text": "There the left side is 0, not −1. In standard form, it is 5x² + 50x + 1 = 0. b² − 4ac = 2,500 − 4 × 5 × 1 = 2,480."
+            },
+            {
+              "option": "(−25 ± 3√70)/5",
+              "text": "Bring (−1) to the left side: c is 1. In standard form, it is 5x² + 50x + 1 = 0. b² − 4ac = 2,500 − 4 × 5 × 1 = 2,480."
+            }
+          ],
+          "right": "(−25 ± 2√155)/5. In standard form, it is 5x² + 50x + 1 = 0. b² − 4ac = 2,500 − 4 × 5 × 1 = 2,480."
+        }
+      ]
+    }
+  ]
+}

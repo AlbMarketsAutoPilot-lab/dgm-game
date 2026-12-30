@@ -188,7 +188,7 @@ const plDeduce: Gen = (rnd, level) => {
   const st = pick(rnd, [true, false]), [A, B, Cc] = st ? shuffled(rnd, STREETS).slice(0, 3) : (() => { const l = shuffled(rnd, LET).slice(0, 6); return [`line ${l[0]}${l[1]}`, `line ${l[2]}${l[3]}`, `line ${l[4]}${l[5]}`]; })();
   const say = (x: string, y: string, k: Rel) => (k === "cross" ? `${cap(x)} crosses ${y}, but not at a right angle.` : `${cap(x)} is ${k} to ${y}.`);
   const why = r === "parallel" ? (r1 === "parallel" ? `Both go the same way as ${A}, so they go the same way as each other.` : `Both meet ${A} at a right angle, so they go the same way: they never meet.`)
-    : r === "perpendicular" ? `${r1 === "perpendicular" ? Cc : B} goes the same way as ${A}, so the other one meets it at a right angle too.` : `${B} goes the same way as ${A}, so ${Cc} crosses it the same way: not at a right angle.`;
+    : r === "perpendicular" ? `${cap(r1 === "perpendicular" ? B : Cc)} goes the same way as ${A}, so the other one meets it at a right angle too.` : `${cap(B)} goes the same way as ${A}, so ${Cc} crosses it the same way: not at a right angle.`;
   const pair = st ? `${Cc} and ${B}` : `${Cc.replace("line ", "lines ")} and ${B.replace("line ", "")}`;
   const qs = `${say(Cc, A, r1)} ${say(B, A, r2)} How are ${pair} related?`;
   return relQ(level, qs, r, why);

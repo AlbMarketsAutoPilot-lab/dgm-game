@@ -116,7 +116,7 @@ const T11 = {
   },
   blocks: (hi: 30 | 50) => (rnd: Rnd): Question[] => {
     const T = hi / 10, o: [number, number] = [1, hi], q = "How many cubes are there?", n = (lo: number, top: number) => { for (;;) { const x = int(rnd, lo, top); if (x % 10) return x; } };
-    const [a, b, c, d, e] = [n(11, 19), n(12, 10 * T - 11), n(20, hi - 1), n(21, hi - 1), n(10 * T - 10, hi - 1)];
+    const [a, b, c, d, e] = hi === 50 ? [n(11, 29), n(31, 39), n(31, 49), n(31, 49), n(41, 49)] : [n(11, 19), n(12, 19), n(20, 29), n(21, 29), n(20, 29)];
     const k = int(rnd, 1, T);
     return [countGroups(rnd, "easy", q, NOUN.cube, k, blocksOf(10 * k), "rods"),
       countTens(rnd, "easy", q, NOUN.cube, a, blocksOf(a), "rods", o), countTens(rnd, "medium", q, NOUN.cube, b, blocksOf(b), "rods", o), countTens(rnd, "medium", q, NOUN.cube, c, blocksOf(c), "rods", o),

@@ -5,7 +5,7 @@ import type { Thing } from "../../render/art-count";
 import { ex, four, type GkChapter, int, make, pick, type Rnd } from "./shared";
 import { emptyBoxes, fillTen, pairMakes, partOf, ten, TENF } from "./t03";
 import { ADD, addendBlank, addToStory, exAdd, I6, lp, PARTS, putTogetherStory, SENT, sentencePick, six, STORY, STORY_PICS, storyQ, sumBlank, sumPic, takeApart, train2, wayPick } from "./t06";
-import { awayPic, diffBlank, exSub, I7, MINUS, partBlank, sk, STORY7, storySub, SUB, SUBSENT, takeApartStory, takeFromStory, wholeBlank } from "./t07";
+import { awayPic, CROSS, diffBlank, exSub, I7, MINUS, partBlank, sk, STORY7, storySub, SUB, SUBSENT, takeApartStory, takeFromStory, wholeBlank } from "./t07";
 
 /** A split of a whole number into two parts (each at least 1). */
 const splitN = (rnd: Rnd, whole: number): [number, number] => { const a = int(rnd, 1, whole - 1); return [a, whole - a]; };
@@ -40,16 +40,19 @@ const mixed2 = (rnd: Rnd, i: number, level: Level, max: 5 | 10, kind: "sentence"
 const T8 = {
   apart5: takeApartN([5]),
   apartTo5: takeApartN([3, 4, 5, 4, 5, 5]),
-  make5: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i, 5); return i % 3 === 0 ? sumBlank(rnd, level, a, b) : i % 3 === 1 ? addendBlank(rnd, level, a, a + b) : wayPick(rnd, level, Math.max(3, a + b)); }),
+  make5: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i, 5), pic = i < 4 ? train2(rnd, a, b) : undefined; return i % 3 === 0 ? sumBlank(rnd, level, a, b, pic) : i % 3 === 1 ? addendBlank(rnd, level, a, a + b, pic) : wayPick(rnd, level, Math.max(3, a + b)); }),
   related: (rnd: Rnd): Question[] => six((i, level) => related(rnd, level, ...lp(rnd, i), (i % 2) as 0 | 1, i < 4)),
   storiesPictures: (rnd: Rnd): Question[] => six((i, level) => mixed2(rnd, i, level, 10, "picture")),
   stories: (rnd: Rnd): Question[] => six((i, level) => mixed2(rnd, i, level, 10, "story")),
   addSub10: (rnd: Rnd): Question[] => six((i, level) => mixed2(rnd, i, level, 10, "sentence")),
-  addSub5: (rnd: Rnd): Question[] => six((i, level) => mixed2(rnd, i, level, 5, "sentence")),
-  add5: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i, 5); return i % 3 === 2 ? addendBlank(rnd, level, a, a + b) : sumBlank(rnd, level, a, b); }),
-  sub5: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk(rnd, i, 5); return i % 3 === 2 ? partBlank(rnd, level, n, k) : diffBlank(rnd, level, n, k); }),
+  // Lesson 8-4 (numbers up to 5): the easy and medium questions show their numbers in a picture, so no chapter repeats a chapter up to 10
+  addSub5: (rnd: Rnd): Question[] => six((i, level) => { const t = pick(rnd, ["coin", "mooncake"] as Thing[]);
+    if (i % 2 === 0) { const [a, b] = lp(rnd, i, 5); return sumBlank(rnd, level, a, b, i < 4 ? sumPic(t, a, b) : undefined); }
+    const [n, k] = sk(rnd, i, 5); return diffBlank(rnd, level, n, k, i < 4 ? awayPic(t, n, k) : undefined); }),
+  add5: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i, 5); const pic = i < 4 ? sumPic(pick(rnd, ["lantern", "star"] as Thing[]), a, b) : undefined; return i % 3 === 2 ? addendBlank(rnd, level, a, a + b) : sumBlank(rnd, level, a, b, pic); }),
+  sub5: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk(rnd, i, 5); const pic = i < 4 ? awayPic(pick(rnd, ["lantern", "star"] as Thing[]), n, k) : undefined; return i % 3 === 2 ? partBlank(rnd, level, n, k, pic) : diffBlank(rnd, level, n, k, pic); }),
   completeAdd: (max: 5 | 10) => (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp(rnd, i, max); return i === 5 ? partOf(rnd, level, a + b, a) : addendBlank(rnd, level, i % 2 ? b : a, a + b); }),
-  completeSub5: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk(rnd, i, 5); return i % 2 ? wholeBlank(rnd, level, n, k) : partBlank(rnd, level, n, k); }),
+  completeSub5: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk(rnd, i, 5); const pic = i < 4 ? awayPic(pick(rnd, ["coin", "heart"] as Thing[]), n, k) : undefined; return i % 2 ? wholeBlank(rnd, level, n, k, 10, pic) : partBlank(rnd, level, n, k, pic); }),
   apart67: takeApartN([6, 7]),
   apart6: takeApartN([6]),
   apart7: takeApartN([7]),
@@ -65,7 +68,8 @@ const T8 = {
     return i === 1 || i === 3 ? emptyBoxes(rnd, level, pick(rnd, ["coin", "star", "mooncake"] as Thing[]), n) : fillTen(rnd, level, pick(rnd, ["lantern", "coin", "mooncake"] as Thing[]), n, i < 4, i >= 2); }),
   models10: (rnd: Rnd): Question[] => six((i, level) => { const a = i < 2 ? int(rnd, 6, 9) : i < 4 ? int(rnd, 3, 8) : int(rnd, 1, 9);
     return addendBlank(rnd, level, a, 10, i >= 4 ? undefined : ten(rnd, pick(rnd, ["lantern", "coin", "mooncake", "star"] as Thing[]), a, i >= 2)); }),
-  complete10: (rnd: Rnd): Question[] => six((i, level) => { const a = i < 2 ? int(rnd, 6, 9) : i < 4 ? int(rnd, 3, 8) : int(rnd, 1, 9); return i >= 4 ? partOf(rnd, level, 10, a) : addendBlank(rnd, level, a, 10); }),
+  complete10: (rnd: Rnd): Question[] => six((i, level) => { const a = i < 2 ? int(rnd, 6, 9) : i < 4 ? int(rnd, 3, 8) : int(rnd, 1, 9); return i === 4 ? partOf(rnd, level, 10, a) : i % 2 === 0 ? addendBlank(rnd, level, a, 10)
+    : sentencePick(rnd, level, "Which addition sentence matches the picture?", a, 10 - a, { pic: sumPic(pick(rnd, ["lantern", "coin", "mooncake", "star"] as Thing[]), a, 10 - a) }); }),
 };
 export const FACTS: IntroPart = { heading: "Related facts", text: "Addition and subtraction use the same three numbers: two parts and the whole. If the parts make the whole, then the whole take away one part leaves the other part." };
 export const TEN: IntroPart = { heading: "Making 10", text: "Two parts that make 10 fill a ten frame: the full boxes are one part and the empty boxes are the other. To find the missing part, count on from the part you know until you reach ten." };
@@ -80,20 +84,22 @@ const I8 = {
   ten: [TEN, SENT, TENF, ex("A box for 12 eggs holds 9: count on from nine to twelve, so **3** more fill it.")],
 };
 
+/** An introduction whose sums go up to 5, not 10. */
+const to5 = (l: IntroPart[]) => l.map((p) => (p === l[0] ? ADD(5) : p));
 /** The chapters of Topic 8, in course order. */
 export const CHAPTERS: GkChapter[] = [
   { id: "gk-8.1.1", intro: I8.apart, quiz: T8.apart5 },
   { id: "gk-8.1.2", intro: I8.apart, quiz: T8.apartTo5 },
-  { id: "gk-8.1.3", intro: I8.make, quiz: T8.make5 },
+  { id: "gk-8.1.3", intro: to5(I8.make), quiz: T8.make5 },
   { id: "gk-8.2.1", intro: I8.related, quiz: T8.related },
   { id: "gk-8.3.1", intro: I8.stories, quiz: T8.storiesPictures },
   { id: "gk-8.3.2", intro: I8.stories, quiz: T8.stories },
   { id: "gk-8.3.3", intro: I8.addSub, quiz: T8.addSub10 },
-  { id: "gk-8.4.1", intro: I8.addSub, quiz: T8.addSub5 },
-  { id: "gk-8.4.2", intro: I6.addTwo, quiz: T8.add5 },
+  { id: "gk-8.4.1", intro: [...to5(I8.addSub).slice(0, 3), CROSS, exSub], quiz: T8.addSub5 },
+  { id: "gk-8.4.2", intro: to5(I6.addTwo), quiz: T8.add5 },
   { id: "gk-8.4.3", intro: I7.away, quiz: T8.sub5 },
   { id: "gk-8.4.4", intro: I8.complete, quiz: T8.completeAdd(5) },
-  { id: "gk-8.4.5", intro: I8.complete, quiz: T8.completeSub5 },
+  { id: "gk-8.4.5", intro: [...I8.complete.slice(0, -1), CROSS, I8.complete[I8.complete.length - 1]], quiz: T8.completeSub5 },
   { id: "gk-8.5.1", intro: I8.apart, quiz: T8.apart67 },
   { id: "gk-8.5.2", intro: I8.apart, quiz: T8.apart6 },
   { id: "gk-8.5.3", intro: I8.apart, quiz: T8.apart7 },
