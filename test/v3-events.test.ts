@@ -21,7 +21,7 @@ describe("v3 events: the whole story of every game", () => {
     for (let n = 0; n < 300; n++) {
       const players = 2 + (n % 3);
       let thrown = 0;
-      // robots and people (M5: people get the area bonuses and are asked before receiving a card; here they say yes)
+      // robots and people (people get the area bonuses; here they say yes)
       const g = new Game3(LF, { players, dice: () => { thrown++; return d6(rand); }, robots: Array.from({ length: players }, (_, i) => (i + n) % 2 === 0) });
       const pos = Array(players).fill(0), cards = Array(players).fill(LF.rules.startCards);
       let rolls = 0;
@@ -32,7 +32,7 @@ describe("v3 events: the whole story of every game", () => {
             case "move": case "jump": expect(pos[e.player]).toBe(e.from); pos[e.player] = e.to; break;
             case "swap": [pos[e.player], pos[e.other]] = [pos[e.other], pos[e.player]]; break;
             case "bump": expect(pos[e.victim]).toBe(e.square); pos[e.victim] = 0; break;
-            case "bounced": expect(pos[e.player]).toBe(e.square); pos[e.player] = 0; break; // M7: the Forest sends the lander Home
+            case "shared": expect([pos[e.player], pos[e.other]]).toEqual([e.square, e.square]); expect(e.square).toBeLessThan(10); break; // only in Home Town
             case "card": cards[e.player]++; if (e.from !== undefined) cards[e.from]--; break;
             case "cardUsed": cards[e.player]--; break;
           }
@@ -81,42 +81,41 @@ describe("v3 events: the moments, in order", () => {
   it("too far: the token stays", () => {
     expect(oneTurn([5], [{ pos: 98 }]).ev).toEqual([{ type: "roll", player: 0, value: 5, why: "move" }, { type: "overshoot", player: 0, squares: 5 }]);
   });
-  it("entering the Forest: the area, then (yes) its shelter waiting, or (no) nothing", () => {
+  it("entering the Forest: the area, then (yes) its bonus waiting, or (no) nothing", () => {
     const open = () => [true, true, false, true, true, true];
     expect(oneTurn([3], [{ pos: 21, done: open() }], () => true).ev.slice(2)).toEqual([
-      { type: "area", player: 0, area: 2, effect: "safe" }, { type: "pending", player: 0, what: "safe" },
+      { type: "area", player: 0, area: 2, effect: "treePass" }, { type: "pending", player: 0, what: "treePass" },
     ]);
     expect(oneTurn([3], [{ pos: 21, done: open() }]).ev.slice(2)).toEqual([
-      { type: "area", player: 0, area: 2, effect: "safe" }, { type: "refused", player: 0, what: "area", area: 2 },
+      { type: "area", player: 0, area: 2, effect: "treePass" }, { type: "refused", player: 0, area: 2 },
     ]);
   });
   it("a robot entering an area: nothing at all", () => {
     const g = new Game3(LF, { players: 1, dice: scripted([3]), robots: [true], setup: [{ pos: 21, home: false, cards: 0, done: [true, true, false, true, true, true] }] });
     expect(runTurn3(g, robot).filter((e) => e.type !== "turn").map((e) => e.type)).toEqual(["roll", "move"]);
   });
-  it("the Forest's shelter (M7): the one who lands goes back Home, and nothing more happens to them", () => {
-    const { ev } = oneTurn([3], [{ pos: 22 }, { pos: 25, safe: true }]);
-    expect(ev.at(-1)).toEqual({ type: "bounced", player: 0, other: 1, square: 25 });
-    expect(ev.some((e) => e.type === "bump")).toBe(false);
-    const card = oneTurn([2], [{ pos: 28 }, { pos: 30, safe: true }]).ev; // square 30 gives a Bonus card: not to the one bounced
-    expect(card.filter((e) => e.type === "square" || e.type === "card")).toEqual([]);
+  it("the Forest's bonus at the tree: the square, then the way past it; entering right on the tree, after the question", () => {
+    expect(oneTurn([2], [{ pos: 25, pass: true }]).ev.slice(2)).toMatchObject([{ type: "square", square: 27 }, { type: "treePass", player: 0 }]);
+    const { g, ev } = oneTurn([6, 2], [{ pos: 19, done: [true, true, false, true, true, true] }], () => true);
+    expect(ev.slice(3)).toMatchObject([{ type: "square", square: 27 }, { type: "area", area: 2 }, { type: "treePass", player: 0 }]);
+    expect([g.players[0].pos, g.players[0].stuck]).toEqual([27, false]);
   });
-  it("the Seaside with nobody within 10 squares in front: nothing", () => {
-    expect(oneTurn([4], [{ pos: 54, done: [true, true, true, true, false, true] }, { pos: 70 }], () => true).ev.at(-1)).toEqual({ type: "areaNone", player: 0, area: 4 });
+  it("Home Town's bonus: the one who lands and the one who stands there share the square", () => {
+    const { ev } = oneTurn([3], [{ pos: 1 }, { pos: 4, share: true }]);
+    expect(ev.slice(2)).toEqual([{ type: "shared", player: 0, other: 1, square: 4 }]);
   });
-  it("the Big City: one more whole turn for the same player, in the same round", () => {
-    const g = new Game3(LF, { players: 2, dice: scripted([5, 2, 1]), robots: [false, true],
-      setup: [{ pos: 75, home: false, cards: 0, done: [true, true, true, true, true, false] }, { pos: 10, home: false, cards: 0, done: allDone() }] });
-    const first = runTurn3(g, () => true);
-    expect(first.at(-1)).toEqual({ type: "pending", player: 0, what: "extra" });
-    expect([g.next, g.round]).toEqual([0, 1]);
-    expect(runTurn3(g, () => true)[0]).toEqual({ type: "turn", player: 0, extra: true });
-    expect([g.players[0].pos, g.next, g.round]).toEqual([82, 1, 1]);
-    expect(runTurn3(g, robot)[0]).toEqual({ type: "turn", player: 1 });
+  it("a bonus that cannot work: the area, then why (no question)", () => {
+    const no = () => { throw new Error("asked"); };
+    const sea = () => [true, true, true, true, false, true];
+    expect(oneTurn([4], [{ pos: 54, done: sea() }, { pos: 78 }], no).ev.at(-1)).toEqual({ type: "areaNone", player: 0, area: 4, why: "nobody" });
+    expect(oneTurn([4], [{ pos: 54, done: sea() }, { pos: 20 }], no).ev.at(-1)).toEqual({ type: "areaNone", player: 0, area: 4, why: "leader" });
+    expect(oneTurn([5], [{ pos: 75, cards: 1, done: [true, true, true, true, true, false] }], no).ev.at(-1)).toEqual({ type: "areaNone", player: 0, area: 5, why: "card" });
   });
-  it("a card square: a person is asked; no = no card", () => {
-    expect(oneTurn([5], [{ pos: 40 }], () => true).ev.at(-1)).toEqual({ type: "card", player: 0, source: "square" });
-    expect(oneTurn([5], [{ pos: 40 }]).ev.at(-1)).toEqual({ type: "refused", player: 0, what: "card" });
+  it("the Big City gives a Bonus card", () => {
+    expect(oneTurn([5], [{ pos: 75, done: [true, true, true, true, true, false] }], () => true).ev.at(-1)).toEqual({ type: "card", player: 0, source: "area" });
+  });
+  it("a card square gives its card, with no question", () => {
+    expect(oneTurn([5], [{ pos: 40 }]).ev.at(-1)).toEqual({ type: "card", player: 0, source: "square" });
   });
   it("Plot Twist with nobody ahead", () => {
     expect(oneTurn([1], [{ pos: 36 }, { pos: 10 }]).ev.at(-1)).toEqual({ type: "noLeader", player: 0 });
@@ -131,7 +130,6 @@ describe("v3 events: the moments, in order", () => {
   });
   it("the Swap Market: who gives the card to whom", () => {
     expect(oneTurn([1], [{ pos: 78, cards: 1 }, { pos: 50 }], () => true).ev.at(-1)).toEqual({ type: "card", player: 1, source: "market", from: 0 });
-    expect(oneTurn([1], [{ pos: 78, cards: 1 }, { pos: 50 }]).ev.at(-1)).toEqual({ type: "refused", player: 1, what: "card" }); // stays with the giver
     expect(oneTurn([1], [{ pos: 78 }, { pos: 50 }]).ev.at(-1)).toEqual({ type: "marketNone", player: 0 });
   });
   it("a missed turn", () => {

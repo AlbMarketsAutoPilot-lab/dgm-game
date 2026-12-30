@@ -2,8 +2,7 @@
 // must show each token where the engine has it, the round and the player must match, and the winner too.
 // A game can be reloaded or left in the middle and continued: it must come back exactly as it was.
 // Step I phase C8: the Lantern Festival and the v3 engine. Mr. Lin's panel holds the people's choices; it must never
-// open during a robot's turn (owner: he never tells the robots' story), and robots must show notifications. M5: except
-// to ask a person given a Bonus card at the Swap Market (popup C).
+// open during a robot's turn (owner: he never tells the robots' story), and robots must show notifications.
 import { newPage, quizStep } from "./common.mjs";
 
 const STATE = () => ({
@@ -21,7 +20,7 @@ const STATE = () => ({
 });
 
 // The people's answers, the same in the engine below: no card at Home and at the tree, the card on every punishment,
-// the first player offered at the Swap Market, every card and area bonus received (M5: each after a whole quiz); then
+// the first player offered at the Swap Market, every area bonus taken (after a whole quiz); then
 // whatever moves the game on.
 const PANEL = (list) => list.find((t) => t === "No Bonus card this turn") ?? list.find((t) => t === "Use Bonus card") ?? list[0];
 const people = (d) => (d.kind === "waitCard" ? false : d.kind === "swapMarket" ? d.candidates[0] : true);
@@ -43,7 +42,7 @@ function recordsCheck(winner, seats, players, brk, end) {
 export async function playGame(browser, url, { players, people: seats, brk }) {
   const { ctx, page, errors } = await newPage(browser);
   // Math mode (M4) is on, with a saved nickname for each seat: each person picks the first one free ("Who plays …?"),
-  // and the Bonus card works as the engine below has it (without Math mode, Mr. Lin would first invite to activate it)
+  // and the area bonuses come as the engine below has them (without Math mode, Mr. Lin would first invite to activate it)
   await ctx.addInitScript(() => {
     localStorage.setItem("dgm.math.on.v1", "yes");
     if (!localStorage.getItem("dgm.math.v1")) localStorage.setItem("dgm.math.v1", JSON.stringify({ v: 1, people: ["Tiger", "Luna", "Owl", "Fox"].map((nick) => ({ nick, age: 10, done: {}, block: {}, gifts: [], gift: null })) }));
@@ -64,7 +63,7 @@ export async function playGame(browser, url, { players, people: seats, brk }) {
     if (s.save) save = JSON.parse(s.save);
     for (const n of s.notes) if (!seen.has(n)) { seen.add(n); if (!seats.includes(NAMES.indexOf(n.split(/[ :]/)[0]))) robotNotes++; }
     const whoSeat = NAMES.indexOf(s.who?.replace("'s turn", "") ?? "");
-    if (s.words && s.words !== lastWords && whoSeat >= 0 && !seats.includes(whoSeat) && !s.panel.some((t) => t.startsWith("Pass the die")) && !(turns.length === 0 && s.panel.includes("Let's go")) && !s.words.includes("gives you a Bonus card")) robotPanels.add(`Mr. Lin's panel in ${NAMES[whoSeat]}'s turn (a robot): "${s.words.slice(0, 40)}"`);
+    if (s.words && s.words !== lastWords && whoSeat >= 0 && !seats.includes(whoSeat) && !s.panel.some((t) => t.startsWith("Pass the die")) && !(turns.length === 0 && s.panel.includes("Let's go"))) robotPanels.add(`Mr. Lin's panel in ${NAMES[whoSeat]}'s turn (a robot): "${s.words.slice(0, 40)}"`);
     lastWords = s.words;
     if (s.who !== lastWho) { lastWho = s.who; fresh = true; } // a new turn on screen
     if (s.win) {
@@ -110,8 +109,6 @@ export async function playGame(browser, url, { players, people: seats, brk }) {
     while (!g.over) {
       // a turn of "exactly 1 square" (square 7) needs no tap, so the screen recorded no start for it
       if (allPeople && turns[i] && g.players[g.next].slow && turns[i].who !== `${NAMES[g.next]}'s turn`) { runTurn3(g, answer); continue; }
-      // the Big City's extra turn (M5): the same player again, so the screen recorded no new turn for it
-      if (i > 0 && g.next === g.current) { runTurn3(g, answer); continue; }
       if (allPeople && turns[i]) {
         const t = turns[i], seat = g.next;
         if (t.who !== `${NAMES[seat]}'s turn`) diffs.push(`turn ${i + 1}: screen says ${t.who}, engine ${NAMES[seat]}`);

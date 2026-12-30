@@ -1,8 +1,8 @@
 // The v3 app engine (src/engine/v3) plays exactly the same games as the v3 simulator (tools/sim/engine3.mjs):
 // same seed -> same throws, same winner, same length and the same record for every player, with 2–4 robots.
 // So every number in docs/analysis/stepI-A_measure.md (robot rows) holds for the app (owner, 25 Nov 2026: both engines kept).
-// Math mode step M5 (owner, 29 Nov 2026): also with people at the table: "quiz" (does every quiz: uses the card at the first
-// chance, receives every card, takes every area bonus) and "noquiz" (never does one), as the simulator plays them.
+// Math mode step M5 (owner, 29 Nov 2026): also with people at the table: "quiz" (takes every area bonus) and "noquiz"
+// (takes none); both use their card at the first chance, as the simulator plays them.
 import { describe, expect, it } from "vitest";
 import { rng } from "../src/engine/rng";
 import { DESTINATIONS, Game3, playGame3, recordOf3, robot, runTurn3, type Decider3 } from "../src/engine/v3";
@@ -15,7 +15,7 @@ const board = DESTINATIONS["lantern-festival"];
 /** The simulator's people, as the game screen would answer for them (the Swap Market partner as the robot picks it). */
 const PEOPLE: Record<string, Decider3> = {
   quiz: (d, g) => (d.kind === "swapMarket" ? robot(d, g) : true),
-  noquiz: (d, g) => (d.kind === "swapMarket" ? robot(d, g) : false),
+  noquiz: (d, g) => (d.kind === "swapMarket" ? robot(d, g) : d.kind !== "areaBonus"),
 };
 function playMixed(types: string[], seed: number) {
   const g = new Game3(board, { players: types.length, rng: rng(seed), maxRounds: 3000, robots: types.map((t) => t === "robot") });

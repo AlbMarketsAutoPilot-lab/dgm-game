@@ -31,7 +31,7 @@ import { boatNeed, finishFace, needTag, needsSix, plainThrow, reachFace } from "
 import { adult, blockFor, findPerson, mathOn, updatePerson } from "../math/progress";
 import { COURSE, loadChapter, loadGrades } from "../math/course";
 import { afterQuiz, offerFor } from "../math/play";
-import { askLoadAgain, askQuizForArea, askQuizToReceive, askQuizToUse, inviteMathMode, marketGift } from "./math-mode";
+import { askLoadAgain, askQuizForArea } from "./math-mode";
 import { showQuiz } from "./quiz";
 
 export interface Setup {
@@ -123,7 +123,7 @@ export class GameScreen {
   private readonly tips = new Tips();
   /** The players left this game (U2): nothing more happens on this screen. */
   private gone = false;
-  /** The area effect of the step on screen (Big City's lost turn is told as such). */
+  /** The area bonus of the step on screen. */
   private areaFx = "";
   /** The area whose effect is on screen (its name starts its notifications). */
   private areaIdx = -1;
@@ -244,8 +244,8 @@ export class GameScreen {
     } else {
       await this.whoStarts();
       if (this.gone) return;
-      // Mr. Lin's welcome (Home Town's announcement), for the people at the table
-      const welcome = this.board.areas[0]?.announce;
+      // Mr. Lin's welcome, for the people at the table
+      const welcome = this.board.guide?.welcome;
       if (people && welcome) { sound.play("lantern-out"); await this.talk({ text: esc(welcome), art: artFor(this.board.destination?.icon ?? "lanterns", ""), buttons: [{ label: T.letsGo, value: "ok", primary: true }] }); }
     }
     while (!this.game.over) await this.turn();
@@ -286,8 +286,8 @@ export class GameScreen {
     setSeatIcons((seat) => ids[seat] ?? null);
   }
 
-  /** "Don't show this again" (owner, 16 Dec 2026): while Math mode is off, Mr. Lin no longer asks about Bonus cards and
-   * area bonuses in this game: each such moment goes on as after "Not now". A new game asks again. */
+  /** "Don't show this again" (owner, 16 Dec 2026): while Math mode is off, Mr. Lin no longer asks about area
+   * bonuses in this game: each such moment goes on as after "Not now". A new game asks again. */
   private hush(): void {
     this.setup.quiet = true; // kept with the saved game at the end of this turn
   }
@@ -473,21 +473,6 @@ export class GameScreen {
   }
 
   /**
-   * Math mode (M4, owner 29 Nov 2026): a Bonus card works only with Math mode on. When it is off, Mr. Lin invites to
-   * activate it for everyone at the table (each person's nickname in his panel); false: not activated, the card is not
-   * used. (M5 adds the quiz before the card.)
-   */
-  private async mathMode(): Promise<boolean> {
-    if (mathOn()) return true;
-    const guide = this.guide;
-    const nicks = await inviteMathMode({ show: (c) => this.talk(c), get text() { return guide.text; }, get ticked() { return guide.ticked; }, quiet: () => this.hush() }, this.setup.computer);
-    if (!nicks) return false;
-    this.setup.nicks = nicks; // kept with the saved game
-    this.nicksPicked();
-    return true;
-  }
-
-  /**
    * M5: the quiz for the person at `seat`, over the whole game screen: their nickname's next chapters (`offerFor`). True
    * once all 6 questions are answered, right or wrong (the bonus); the result is then kept under the nickname. Dismissed
    * before the 6th answer: false, nothing kept (owner, 29 Nov 2026).
@@ -513,18 +498,11 @@ export class GameScreen {
     return true;
   }
 
-  /** M5, popup A: using a Bonus card (Math mode on, or just activated): Mr. Lin asks for the quiz first, then the quiz.
-   * True: all 6 answered, the card works. */
-  private async quizToUse(seat: number): Promise<boolean> {
-    const guide = this.guide;
-    return (await askQuizToUse({ show: (c) => this.talk(c), get text() { return guide.text; }, get ticked() { return guide.ticked; }, quiet: () => this.hush() })) && (await this.quiz(seat));
-  }
-
   /** A person's choice (R19), in Mr. Lin's panel; a robot answers itself (R20). */
   private async decide(d: Decision3): Promise<Answer3> {
     if (!this.person(d.player)) return robot(d, this.game);
-    // "Don't show this again" (owner, 16 Dec 2026): no Bonus card question, no gift card, no area bonus, as after "Not now"
-    if (this.hushed && (d.kind === "waitCard" || d.kind === "punishment" || d.kind === "receive" || d.kind === "areaBonus")) return false;
+    // "Don't show this again" (owner, 16 Dec 2026): no area bonus question, as after "Not now"
+    if (this.hushed && d.kind === "areaBonus") return false;
     const M = this.board.moments ?? {}, B = this.board;
     let v: string;
     switch (d.kind) {
@@ -534,7 +512,7 @@ export class GameScreen {
         if (home && !this.homeTold[d.player]) { this.homeTold[d.player] = true; title = esc(M.home?.title ?? ""); text = esc(M.home?.guide ?? ""); }
         // at the tree the question itself tells of the tree (owner's rule: Mr. Lin never says it twice)
         v = await this.talk({ title, text, art: artFor(home ? "house" : "great-tree", ""), question: home ? T.homeQ : T.treeQ, says: true, buttons: [{ label: T.useCard, value: "card", primary: true }, { label: T.noCard, value: "roll" }] });
-        return v === "card" && (await this.mathMode()) && (await this.quizToUse(d.player)); // "Not now" or no quiz → roll for a 6
+        return v === "card"; // no Math mode, no quiz (owner, 30 Dec 2026)
       }
       case "punishment": {
         const tile = d.tile, without = this.outcome(tile);
@@ -543,7 +521,7 @@ export class GameScreen {
           outcome: without ? `${T.without} ${esc(without)}` : undefined, question: T.cancelQ,
           buttons: [{ label: T.useCard, value: "card", primary: true }, { label: T.keepCard, value: "keep" }],
         });
-        return v === "card" && (await this.mathMode()) && (await this.quizToUse(d.player));
+        return v === "card";
       }
       case "swapMarket": {
         const tile = B.tiles[this.places[d.player]];
@@ -551,21 +529,10 @@ export class GameScreen {
         v = await this.talk({ title: esc(tile?.title ?? ""), text: esc(tile?.guide ?? ""), art: tile ? this.tileArt(tile) : undefined, question: d.give ? T.giveQ : T.takeQ, buttons });
         return Number(v);
       }
-      case "receive": {
-        // popup B: a gift square's card, popup C: taking a card at the Swap Market; Mr. Lin tells the square's story
-        // with the question. Popup C: given a card at the Swap Market (in someone else's turn too): who gives it
-        let tile: Board3["tiles"][string] | null = null;
-        for (let i = this.game.events.length - 1; i >= 0 && !tile; i--) { const e = this.game.events[i]; if (e.type === "square" && e.player === (d.from ?? d.player)) tile = e.tile; }
-        const told: GuideContent = d.from !== undefined ? marketGift(d.player, esc(tile?.title ?? ""), this.name(d.from))
-          : { title: esc(tile?.title ?? ""), text: esc(tile?.guide ?? ""), tone: d.source === "square" ? "good" : "", art: tile ? this.tileArt(tile) : cardFace("bonus", "") };
-        const guide = this.guide, r = await askQuizToReceive(told, { show: (c) => this.talk(c), get text() { return guide.text; }, get ticked() { return guide.ticked; }, quiet: () => this.hush() }, this.setup.computer, mathOn());
-        if (r.nicks) { this.setup.nicks = r.nicks; this.nicksPicked(); } // kept with the saved game
-        return r.quiz && (await this.quiz(d.player));
-      }
       case "areaBonus": { // popup D: Mr. Lin's announcement with the question (owner, 29 Nov 2026)
         const a = B.areas[d.area], guide = this.guide;
         const told: GuideContent = { title: esc(a.name), text: esc(a.announce ?? ""), art: artFor(a.icon ?? "", ""), tone: "good" };
-        const r = await askQuizForArea(told, { show: (c) => this.talk(c), get text() { return guide.text; }, get ticked() { return guide.ticked; }, quiet: () => this.hush() }, this.setup.computer, mathOn());
+        const r = await askQuizForArea(told, { show: (c) => this.talk(c), get text() { return guide.text; }, get ticked() { return guide.ticked; }, quiet: () => this.hush() }, this.setup.computer, mathOn(), d.effect === "share");
         if (r.nicks) { this.setup.nicks = r.nicks; this.nicksPicked(); } // kept with the saved game
         const yes = r.quiz && (await this.quiz(d.player));
         if (yes && d.effect === "rollAgain") this.areaNote("areaRollAgain", d.player, "good"); // then "Roll die" for the farmers' roll
@@ -599,7 +566,7 @@ export class GameScreen {
   private async play(e: Event3, after: Event3[], asked: Decision3 | null): Promise<void> {
     const st = this.stage, me = this.person(e.player) && e.player === this.seat, B = this.board;
     switch (e.type) {
-      case "turn": if (e.extra) { this.note("extraTurn", e.player, "good"); await this.wait(700); } break; // the Big City's bonus
+      case "turn": break;
       case "skip": this.note("missTurn", e.player); await this.wait(600); break;
       case "roll": sound.play("dice"); await this.dice.roll(e.value);
         if (e.value === 6 && (e.why === "move" || e.why === "dice") && after[0]?.type === "roll" && !this.stones) { sound.play("six"); st.celebrate("good"); st.stamp("good", "A six!"); }
@@ -635,7 +602,8 @@ export class GameScreen {
       case "overshoot": this.notes.push(e.player, this.fill(T.tooFar, e.player, undefined, B.endTile - this.places[e.player]), "bad"); await this.wait(1100); break;
       case "square": {
         // the Swap Market is neither luck nor bad luck: no cheer, no "Lucky!" (audit, B9)
-        const t = e.tile, tone = t.cat === "P" ? "bad" : t.cat === "R" ? "good" : "";
+        const t = e.tile, passed = after[0]?.type === "treePass"; // the Forest's bonus: the tree is no bad luck this time
+        const tone = passed ? "" : t.cat === "P" ? "bad" : t.cat === "R" ? "good" : "";
         st.pulse();
         if (tone) { sound.play(tone); st.celebrate(tone); st.stamp(tone); }
         if (t.type === "rollSum") this.stones = true;
@@ -645,9 +613,9 @@ export class GameScreen {
         // approved words of its notification ("Forward 16 squares."), and the notification is then not repeated;
         // robots keep only their notifications
         const what = t.type === "tree" ? T.where.tree : this.outcome(t, e.square); // the tree: "…: needs a 6." (owner, 27 Nov 2026)
-        this.toldSquare = !!(me && !silent && !question && t.guide);
-        if (t.type === "tree") { this.treeTold[e.player] = false; if (!this.toldSquare) this.note("tree", e.player, "bad"); }
-        if (t.cat === "P" && this.person(e.player) && this.cards[e.player] <= 0) this.tips.earn(e.player, "card"); // T4
+        this.toldSquare = !!(me && !silent && !question && !passed && t.guide);
+        if (t.type === "tree") { this.treeTold[e.player] = false; if (!this.toldSquare && !passed) this.note("tree", e.player, "bad"); }
+        if (t.cat === "P" && !passed && this.person(e.player) && this.cards[e.player] <= 0) this.tips.earn(e.player, "card"); // T4
         if (t.type === "rollSum" && !this.toldSquare) this.note("rollSum", e.player, "good");
         if (this.toldSquare) await this.story({ title: esc(t.title ?? ""), text: esc(t.guide!), tone, art: this.tileArt(t), outcome: what && t.cat !== "S" ? esc(cap(what)) : undefined });
         await this.wait(me ? 600 : 1500);
@@ -655,6 +623,7 @@ export class GameScreen {
       }
       case "area": {
         const a = B.areas[e.area];
+        if (after[0]?.type === "areaNone" && !mathOn()) break; // no bonus was promised: nothing to explain
         this.areaFx = e.effect;
         this.areaIdx = e.area;
         // owner, 26 Nov 2026: Mr. Lin's welcome and his area announcements have their own sound ("lantern-out"); M5: a
@@ -711,7 +680,6 @@ export class GameScreen {
         if (e.what === "slow") { if (!this.toldSquare) this.note("slowNext", e.player, "bad"); }
         // the Mountains' bonus: Mr. Lin has just said it to a person (owner's rule; audit, C3)
         else if (e.what === "double" && e.player === this.seat) { if (!(me && this.areaFx === "double")) this.areaNote("areaDouble", e.player, "good"); }
-        else if (e.what === "extra") this.areaNote("areaExtra", e.player, "good");
         else if (e.what === "double") { if (!this.toldSquare && !after.some((x) => x.type === "pending" && x.what === "double")) this.notes.push(null, esc(B.notes?.doubleOthers ?? ""), "bad"); }
         this.render();
         await this.wait(500);
@@ -722,7 +690,8 @@ export class GameScreen {
         if (e.source === "market" && e.from !== undefined) {
           this.cards[e.from]--;
           if (e.from === this.seat) this.note("swapMarketGive", e.from, "", e.player); else this.note("swapMarketTake", e.player, "", e.from);
-        } else if (!(e.source === "square" && this.toldSquare)) this.note("card", e.player, "good");
+        } else if (e.source === "area") this.areaNote("card", e.player, "good");
+        else if (!(e.source === "square" && this.toldSquare)) this.note("card", e.player, "good");
         this.render();
         await this.wait(700);
         break;
@@ -740,24 +709,24 @@ export class GameScreen {
         break;
       }
       case "marketNone": this.notes.push(e.player, esc(T.marketNone), ""); await this.wait(600); break;
-      case "refused": // M5: a person said no (or did not finish the quiz)
-        if (e.what === "card") this.note("refusedCard", e.player); else this.areaNote("refusedArea", e.player);
+      case "refused": // a person said no (or did not finish the quiz)
+        this.areaNote("refusedArea", e.player);
         await this.wait(700);
         break;
-      case "areaNone": this.areaNote("areaNone", e.player); await this.wait(700); break; // the Seaside: nobody close in front
-      case "bounced": { // M7 (owner, 30 Nov 2026), the Forest's bonus: the one who lands on a sheltered person goes back Home
-        sound.play("bump");
-        this.places[e.player] = 0;
-        this.overview.setPlace(e.player, 0);
-        this.homeTold[e.player] = true; // as after a bump: no Home story
-        st.celebrate("bump");
-        st.stamp("bad", "Bump!");
-        const f = B.areas.find((a) => a.effect?.type === "safe"), s = B.notes?.areaBounced;
-        if (f && s) this.notes.push(e.player, `${esc(f.name)}: ${this.fill(s, e.player, e.other)}`, "bad"); // "Forest: Red is safe, and Blue goes back Home."
-        this.render();
-        await this.wait(1400);
+      case "areaNone": { // the bonus cannot work: Mr. Lin says why, to people with Math mode on (owner, 30 Dec 2026)
+        const a = B.areas[e.area], words = a.none?.[e.why];
+        if (me && mathOn() && words) await this.story({ title: esc(a.name), text: esc(words), art: artFor(a.icon ?? "", "") });
         break;
       }
+      case "shared": // Home Town's bonus (owner, 30 Dec 2026): the one who stands there stays
+        this.note("shared", e.player, "good", e.other);
+        await this.wait(900);
+        break;
+      case "treePass": // the Forest's bonus
+        this.note("treePass", e.player, "good");
+        this.render();
+        await this.wait(900);
+        break;
       case "win":
         if (e.boat) {
           const told = me && B.moments?.boatWin?.guide;
