@@ -36,7 +36,20 @@ try {
 
   // 2. Screen sizes
   const sizes = quick ? SIZES.filter(([, , n]) => ["fold", "se1", "iphone14", "se1-land", "ipad-land", "pc-1080"].includes(n)) : SIZES;
-  const { problems, combos } = await checkScreens(browser, dev.url, sizes);
+  // a fresh browser for every 5 sizes: the development server serves the game as about 1,350 small files a page, and after
+  // about a million requests one browser drops every connection (seen on 30 Dec 2026)
+  const problems = [];
+  let combos = 0;
+  for (let i = 0; i < sizes.length; i += 5) {
+    const own = await launch();
+    try {
+      const r = await checkScreens(own, dev.url, sizes.slice(i, i + 5));
+      problems.push(...r.problems);
+      combos += r.combos;
+    } finally {
+      await own.close();
+    }
+  }
   report.add("screen sizes", `${combos} screen / size combinations`, !problems.length, problems.length ? `${problems.length} problems: ${problems.slice(0, 5).join(" | ")}` : "no problem");
 
   // 2b. Chosen moments of real games

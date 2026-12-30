@@ -191,19 +191,9 @@ export async function checkScreens(browser, url, sizes = SIZES) {
         if (scr === "nick-name") { await page.locator(".math-layer button", { hasText: /^10$/ }).click(); await page.waitForSelector(".math-layer input"); }
         if (scr.startsWith("guide")) { await page.click(".how-open"); await page.waitForSelector(".howto"); for (let i = 1; i < Number(scr.slice(6)); i++) await page.click(".g-next"); }
       } else {
-        // the development server serves the game as over 500 small files; now and then one request is lost and the whole
-        // import fails (25 and 30 Dec 2026). Only that is tried again, twice, on a fresh page: a real error fails each time
-        for (let tries = 1; ; tries++) {
-          await page.goto(url + "/gallery.html");
-          try {
-            await page.evaluate(async () => { document.body.innerHTML = ""; await import("/node_modules/@fontsource/patrick-hand/index.css"); await import("/src/ui/app.css"); await document.fonts.load('20px "Patrick Hand"'); });
-            await page.evaluate(SETUP_GAME, scr);
-            break;
-          } catch (e) {
-            if (tries === 3 || !String(e).includes("Failed to fetch dynamically imported module")) throw e;
-            console.log(`  (${scr}: the development server lost a file, loaded again)`);
-          }
-        }
+        await page.goto(url + "/gallery.html");
+        await page.evaluate(async () => { document.body.innerHTML = ""; await import("/node_modules/@fontsource/patrick-hand/index.css"); await import("/src/ui/app.css"); await document.fonts.load('20px "Patrick Hand"'); });
+        await page.evaluate(SETUP_GAME, scr);
       }
       await page.waitForTimeout(250);
       await page.evaluate(() => Promise.all([...document.querySelectorAll(".howto img")].map((m) => m.decode().catch(() => {}))));
