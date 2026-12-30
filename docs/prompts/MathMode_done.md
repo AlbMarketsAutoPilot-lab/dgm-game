@@ -2119,3 +2119,15 @@
 - **Still to decide:** the stand-in rule (until a grade has chapters, offer the nearest grade below that has some: ages
   7–9 Kindergarten, 11 and up the Grade 5 lesson; owner's OK needed; age 6 is now served Grade 1, which has chapters); the voice credit on the copyright and licenses
   pages (wording for approval).
+
+### Full audit of every grade and of the game, and its fixes (25–30 Dec 2026)
+- **Language:** `src/math/grammar.ts` (`polish`) tidies every generated text of every grade (1 + singular, a/an, …).
+  `test/math-grammar.test.ts` checks every chapter: broken words and numbers, no negative number before Grade 5 Topic 17,
+  no introduction with one heading twice, and the owner's rule "no two lessons should be equal" (two chapters share at
+  most 65% of their questions).
+- **Rewritten because they repeated another chapter:** g3-12.7.1 and 12.7.2, chapters of Grade 1 Topics 1–4, Grade 2
+  Topics 12 and 14 (`g2/twin.ts`, `g2/length12.ts`), and about 20 of Kindergarten (Topics 1, 8, 10, 11, 12, 14, 15).
+- **Names:** 85 measurement chapters and Lessons have neutral names (owner, 25 Dec 2026), as both unit systems use them.
+- **Pictures:** `art-fit.ts` keeps labels clear of each other, `art-hues.ts` gives the colors their names.
+- **Game:** a quiz that cannot load: Mr. Lin says so, with "Try again".
+- **Open:** the Forest protection (owner: later, with new area bonuses).
