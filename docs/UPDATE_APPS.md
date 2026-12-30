@@ -1,7 +1,7 @@
 # How we update the apps (Microsoft Store and Google Play)
 
 Owner's rule, 30 Dec 2026: these steps are **obligatory for every session**. They are the steps used for version 2.0
-(Windows, and Android up to the signed bundle) and for Android 1.1.0. No session guides the owner through an app
+(Windows and Android) and for Android 1.1.0. No session guides the owner through an app
 update before reading this whole file, and no session replaces these steps with its own.
 
 ## How to work with the owner
@@ -28,16 +28,20 @@ update before reading this whole file, and no session replaces these steps with 
 | Windows upload file | made by GitHub (`.github/workflows/windows.yml`), artifact `dgm-windows-store`, kept 14 days |
 | Privacy policy | `https://dgm.kritere.com/privacy.html` |
 
-Versions so far: Android 1 (1.0.0), 2 (1.0.1), 3 (1.1.0), 4 (2.0.0). Windows 1.0.0.0, 1.1.0.0, 2.0.0.0.
+Versions so far: Android 1 (1.0.0), 2 (1.0.1), 3 (1.1.0), 5 (2.0.0; 4 was only a test build,
+never uploaded). Windows 1.0.0.0, 1.1.0.0, 2.0.0.0, 2.0.1.0 (the corrected 2.0: the same game as Android 5).
 
 ## A. Before both apps (Claude does this)
 
 1. Propose the new version numbers; change them after the owner's OK, with the approved fixes. Commit and push.
+   After a phone test with corrections, raise `versionCode` again, so the owner sees in Android Studio that the update
+   worked.
 2. GitHub must pass: the tests, the browser checks and the Windows build. Say so before the owner submits anything.
 
 ## B. Windows (Microsoft Store)
 
-1. **Download.** Give the link to the GitHub Actions run of the Windows workflow. The owner downloads the artifact
+1. **Download.** Give the link to the GitHub Actions run of the Windows workflow (not merged yet: start it by hand on the
+   branch). Claude first opens the package and checks the version and the game inside. The owner downloads the artifact
    `dgm-windows-store` and extracts it. The file is in `windows\DGM\Packages`:
    `DGM_<version>_x86_x64_ARM64_bundle.msixupload`. It is not opened, only uploaded.
 2. **Upload.** Partner Center > Apps and games > Don't Get Mad > Product release > **Start update** > **Packages**: drag
@@ -74,6 +78,31 @@ Versions so far: Android 1 (1.0.0), 2 (1.0.1), 3 (1.1.0), 4 (2.0.0). Windows 1.0
    owner's passwords > **Next** > **release** > **Create**. Check that `app-release.aab` has today's date (the old file has
    the same name).
 4. **Phone test.** The owner does this alone; no instructions needed.
-5. **Play Console.** Upload the `.aab` to a test track first, then production. Texts and pictures last. The forms are
-   described in `docs/prompts/StepF_google_play.md` (its description of the game is old).
-   Not yet done for 2.0 when this was written: add the exact steps here once they are done.
+5. **Production release.** No test track: the phone test is enough (owner, 30 Dec 2026). Play Console > **Test and
+   release > Production > Create new release** > upload `app-release.aab` > release notes (500 characters at most, between
+   `<en-US>` and `</en-US>`) > **Next** > 100% > **Save**. The yellow warning about the bigger size is normal. The quick
+   checks that start by themselves send nothing. Nothing is sent for review yet.
+6. **Store page.** **Grow users > Store presence > Store listings** > the default listing: only what the new version
+   changes. Name 30 characters, short description 80, full description 4,000. The pictures as in section D. No video of an
+   old game. **Save**.
+7. **Forms.** **Monitor and improve > Policy and programs > App content**: the privacy address above; target ages 6-8,
+   9-12, 13-15, 16-17, 18 and over (not "5 and under": Google's page for that group advises against penalties and typing);
+   no ads; no data collected. A new content rating questionnaire only if the new version changes its answers. Tags in
+   **Store settings**: Board, Dice, Family, Educational, Math; category Board.
+8. **Send.** **Publishing overview** > "Changes not yet sent for review". Compare the list with what was changed: the
+   release, the texts and every picture section. In 2.0 the feature graphic, the video and the PC pictures were missing
+   at first. Managed publishing stays off. The owner presses **Send for review**.
+
+## D. Store pictures
+
+Made from the real game of that day, in the design of the Microsoft pictures (marble, gold frame, gold headline). Send
+each picture as a separate file, plus one ZIP; never only a collage. PNG without transparency, except the logo.
+
+| Where | What | Size |
+|---|---|---|
+| Microsoft, desktop | up to 10 | 1920 x 1080 |
+| Google: phone, 7-inch, 10-inch, desktop | the same 8 in all four | 1920 x 1080 |
+| Google: foldable | 3: 1:1, 4:3, 10:16 | 1800 x 1800, 2000 x 1500, 1200 x 1920 |
+| Google: feature graphic | 1, no "new", "free" or "best" | 1024 x 500 |
+| Google Play Games on PC: feature graphic | 1, without any text | 1920 x 1080 |
+| Google Play Games on PC: logo | 1, the game's name, transparent | 600 x 400 |
