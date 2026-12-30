@@ -391,7 +391,7 @@ const dmStory: Gen = (rnd, level) => {
 };
 
 // ---- 17-8: points, lines, rays and angles ----
-const LET = "ABCDEFGHJKLMNTUVWXYZ".split("");
+const LET = "ABCDEGHJKLNTVWXYZ".split("");
 const letters = (rnd: Rnd, k: number) => shuffled(rnd, LET).slice(0, k);
 const NAMEOF: Record<LFig["t"], string> = { point: "a point", line: "a line", ray: "a ray", segment: "a line segment", angle: "an angle" };
 const ABOUT: Record<LFig["t"], string> = {

@@ -111,7 +111,7 @@ export function checkT16(q0: Question): boolean | null {
   if ((m = /^Two sides that meet in a parallelogram are (\d+) and (\d+) units long(?:\. The angle between them is|, with an angle of) (\d+)°/.exec(s) ?? /^A parallelogram has a side of (\d+) units next to a side of (\d+) units, and the angle between them is (\d+)°/.exec(s))) {
     const n = namesBy(2, m[3] === "90", m[1] === m[2]); return /NOT/.test(s) ? pred(q, (o) => !n.has(o)) : bestIs(n);
   }
-  if ((m = /^A parallelogram has a (\d+)° angle between sides of (\d+) and (\d+) units\. Which name is wrong for it\?$/.exec(s))) { const n = namesBy(2, m[1] === "90", m[2] === m[3]); return pred(q, (o) => !n.has(o)); }
+  if ((m = /^A parallelogram has an? (\d+)° angle between sides of (\d+) and (\d+) units\. Which name is wrong for it\?$/.exec(s))) { const n = namesBy(2, m[1] === "90", m[2] === m[3]); return pred(q, (o) => !n.has(o)); }
 
   // ---- 16.2.2 ----
   if ((m = /^(?:Which of these shapes are (\w+)\?|Find every (\w+)\. Which shapes are they\?)$/.exec(s))) { const k = sing(m[1] ?? m[2]), R = many.map((p, i) => (names(p).has(k) ? "ABCDEF"[i] : "")).join(""); expect(R.length, s).toBeGreaterThan(1); return pred(q, (o) => (o.match(/\b[A-F]\b/g) ?? []).join("") === R); }

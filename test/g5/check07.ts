@@ -60,7 +60,7 @@ const STORY: [RegExp, string][] = [
   [/ mixes .* is the mix\?|needs .* is that together\?/, "a+b"], [/A soup needs|finds only/, "a-b"], [/fruit punch|into three jugs/, "a+b+c"],
   [/The bread needs|for one recipe and/, "a-b-c"], [/A pot holds|wants to make .* of soup/, "a-b-c"], [/A recipe for .* uses only|goes into a jar/, "a+b-c"],
   [/walks .* on Friday|race has three parts/, "a+b+c"], [/A board is|of string\. /, "a-b-c"], [/fence around it|perimeter of a triangle/, "a-b-c"],
-  [/takes out .* for the plants|lemonade at a fair/, "a-b+c"], [/more than .* pick together|farther than/, "a+a+b"], [/water out of a barrel|sells .* of nuts/, "c+a-b"],
+  [/takes out .* for the plants|A fair has .* lemonade/, "a-b+c"], [/more than .* pick together|farther than/, "a+a+b"], [/water out of a barrel|sells .* of nuts/, "c+a-b"],
 ];
 const work = (f: string, n: number[]) => { const used = new Set(f.match(/[a-d]/g)); expect(n.length, f).toBe(used.size); return Function("a", "b", "c", "d", `return ${f.replace(/-/g, " - ")};`)(...n) as number; };
 

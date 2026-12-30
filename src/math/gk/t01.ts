@@ -142,8 +142,10 @@ function hearing(up: Up | 0): GkChapter["quiz"] {
     const [e1, e2] = up === 0 ? [0, int(rnd, 1, 2)] : two(rnd, 1, 3);
     const [m1, m2] = up === 3 ? two(rnd, 1, 3) : two(rnd, 3, 5), [h1, h2] = up === 0 ? [int(rnd, 0, 2), int(rnd, 3, 5)] : up === 3 ? two(rnd, 1, 3) : two(rnd, 4, 5);
     const hearPic = (level: Level, n: number, t: Thing) => whichPic(rnd, level, `Listen, then choose the picture with that many ${NOUN[t][1]}.`, NOUN[t], n, (k) => row(t, k), lo, hi, "picture", { say: `n-${n}`, speak: `${cap(W(n))}.` });
-    return [hear(rnd, "easy", e1, lo, hi), hear(rnd, "easy", e2, lo, hi), hear(rnd, "medium", m1, lo, hi), hear(rnd, "medium", m2, lo, hi), hearPic("hard", h1, "coin"), hearPic("hard", h2, "star")]
-      .map((q, i) => (i >= 4 ? { ...q, wrong: q.wrong.map((w) => ({ ...w, text: w.text.replace(/ You need (no \w+ at all: 0|\d+)\./, ` The voice said ${W(i === 4 ? h1 : h2)}.`) })) } : q));
+    // each of the three chapters has its own things, and from the second on a picture at medium too: no two chapters are alike
+    const [t1, t2, t3]: Thing[] = up === 3 ? ["coin", "star", "coin"] : up === 0 ? ["lantern", "circle", "square"] : ["heart", "mooncake", "triangle"];
+    return [hear(rnd, "easy", e1, lo, hi), hear(rnd, "easy", e2, lo, hi), hear(rnd, "medium", m1, lo, hi), up === 3 ? hear(rnd, "medium", m2, lo, hi) : hearPic("medium", m2, t3), hearPic("hard", h1, t1), hearPic("hard", h2, t2)]
+      .map((q, i) => (q.optionPics ? { ...q, wrong: q.wrong.map((w) => ({ ...w, text: w.text.replace(/ You need (no \w+ at all: 0|\d+)\./, ` The voice said ${W(i === 3 ? m2 : i === 4 ? h1 : h2)}.`) })) } : q));
   };
 }
 

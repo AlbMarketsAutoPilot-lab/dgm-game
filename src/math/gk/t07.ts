@@ -26,18 +26,18 @@ export function subQ(rnd: Rnd, level: Level, question: string, n: number, k: num
 export const diffBlank = (rnd: Rnd, level: Level, n: number, k: number, pic?: CountPic, hi = 10) =>
   subQ(rnd, level, `${n} ${MINUS} ${k} = ___`, n, k, "the number you start with", "the number you take away", pic ? { pic } : {}, hi);
 /** "7 − ___ = 4" */
-export function partBlank(rnd: Rnd, level: Level, n: number, k: number): Question {
+export function partBlank(rnd: Rnd, level: Level, n: number, k: number, pic?: CountPic): Question {
   const r = n - k, opts = four(rnd, k, 0, Math.max(n, 3));
   return make(level, `${n} ${MINUS} ___ = ${r}`, String(k), opts.filter((o) => o !== k).map((o) => [String(o),
     o > n ? `There are only ${n}: you cannot take away ${o}.` : o === n ? `Taking away all ${n} leaves 0, not ${r}.` : `${n} ${MINUS} ${o} = ${n - o}, not ${r}.`]),
-  `${k}. ${n} ${MINUS} ${k} = ${r}: count back from ${n} to ${r}, ${countBack(n, k)}: that is ${k} ${k === 1 ? "number" : "numbers"}.`, { shuffle: true });
+  `${k}. ${n} ${MINUS} ${k} = ${r}: count back from ${n} to ${r}, ${countBack(n, k)}: that is ${k} ${k === 1 ? "number" : "numbers"}.`, { shuffle: true, ...(pic ? { pic } : {}) });
 }
 /** "___ − 3 = 4" */
-export function wholeBlank(rnd: Rnd, level: Level, n: number, k: number, hi = 10): Question {
+export function wholeBlank(rnd: Rnd, level: Level, n: number, k: number, hi = 10, pic?: CountPic): Question {
   const r = n - k, opts = four(rnd, n, 0, hi);
   return make(level, `___ ${MINUS} ${k} = ${r}`, String(n), opts.filter((o) => o !== n).map((o) => [String(o),
     o < k ? `You cannot take away ${k} from ${o}.` : `${o} ${MINUS} ${k} = ${o - k}, not ${r}.`]),
-  `${n}. ${n} ${MINUS} ${k} = ${r}, because ${r} and ${k} make ${n}.`, { shuffle: true });
+  `${n}. ${n} ${MINUS} ${k} = ${r}, because ${r} and ${k} make ${n}.`, { shuffle: true, ...(pic ? { pic } : {}) });
 }
 /** "Which subtraction sentence matches …?": one true sentence with the picture's (or story's) n and k. */
 export function sentencePickSub(rnd: Rnd, level: Level, question: string, n: number, k: number, extra: Partial<Question> = {}, shows = "the picture shows", hi = 10): Question {
@@ -151,7 +151,7 @@ export const SUB: IntroPart = { heading: "Taking away", text: "To subtract, star
 export const SUBSENT: IntroPart = { heading: "Subtraction sentences", text: "A subtraction sentence shows taking away with numbers: the − means take away, and the = means leaves. A sentence that adds uses + instead." };
 export const CROSS: IntroPart = { heading: "In the pictures", text: "A thing crossed out with an X has been taken away. Cubes set apart after the arrow have been taken off the train." };
 export const APART: IntroPart = { heading: "Taking apart", text: "When a group has two kinds, take away the kind you know: what is left is the other kind." };
-export const STORY7: IntroPart = { heading: "Word problems", text: "In a story, find how many there were at first and how many were taken away or given away. Take them away to find how many are left. When a group has two kinds, take away the kind you know." };
+export const STORY7: IntroPart = { heading: "Stories of taking away", text: "In a story, find how many there were at first and how many were taken away or given away. Take them away to find how many are left. When a group has two kinds, take away the kind you know." };
 export const exSub = ex("Twelve birds sit on a wire and 3 fly away: count back from twelve, eleven, ten, nine. 12 − 3 = **9**.");
 export const I7 = {
   away: [SUB, CROSS, SUBSENT, exSub],

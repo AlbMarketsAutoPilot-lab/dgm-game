@@ -599,10 +599,10 @@ const dCheck: Gen = (rnd, level) => {
     : [[`Yes: ${D} + ${b} = ${a}`, `${D} + ${b} = ${T}, not ${a}. ${why}`], [`No: ${D} + ${b} = ${T - 100}`, `${D} + ${b} = ${T}. ${why}`], [`Yes: ${D} + ${b} = ${T}`, `${T} is not ${a}, so ${D} is wrong. ${why}`]];
   return textQ(level, `${nm} says ${a} ${M} ${b} = ${D}. Check with addition. Is ${nm} right?`, R, w, `${R}. ${why}`);
 };
-/** "What number take away 378 leaves 264?" */
+/** "Take 378 away from a number and 264 is left. What is the number?" */
 const dMiss: Gen = (rnd, level) => {
   const [a, b] = re((): P | undefined => { const [a, b] = subAB(rnd, level, lvBrk(level)); return a - b !== b ? [a, b] : undefined; }), d = a - b, why = `Work back: add. ${d} + ${b} = ${a}. Check: ${a} ${M} ${b} = ${d}.`;
-  return nq(level, `What number take away ${b} leaves ${d}?`, a, [[Math.abs(b - d), `Add ${d} and ${b}; do not subtract. ${why}`], [a - 10, `The new ten was not carried. ${why}`], [a + 10, `One ten too many. ${why}`], [a - 100, `One hundred too few. ${why}`]], `${a}. ${why}`);
+  return nq(level, `Take ${b} away from a number and ${d} is left. What is the number?`, a, [[Math.abs(b - d), `Add ${d} and ${b}; do not subtract. ${why}`], [a - 10, `The new ten was not carried. ${why}`], [a + 10, `One ten too many. ${why}`], [a - 100, `One hundred too few. ${why}`]], `${a}. ${why}`);
 };
 
 /** Across zeros: a whole hundred (easy), a 0 in the tens (medium), 1,000 or either (hard). */

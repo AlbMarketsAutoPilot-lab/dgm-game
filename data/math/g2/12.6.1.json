@@ -1,17 +1,17 @@
 {
   "id": "g2-12.6.1",
   "number": "12.6.1",
-  "name": "Which metric unit of length is appropriate?",
+  "name": "The number and the unit: does the length make sense?",
   "description": "Grade 2 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use generators too, with fixed Grade 2 story sentences where only names, things and numbers change (owner, 3 Dec 2026); no voice. Set 1 is its generator (src/math/g2.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g2.ts, then run it again.",
   "kind": "number",
   "intro": [
     {
-      "heading": "Centimeters or meters?",
-      "text": "Centimeters are for short things, like a phone or a fork. Meters are for long or tall things, like a fence or a tree: 100 centimeters make 1 meter. Choose the unit that fits, and give the reason: the thing is short, or it is long. When two things are measured, check each one."
+      "heading": "Do the number and the unit fit?",
+      "text": "A length is a number and a unit, and both must fit the thing. Short things have some centimeters, long things have meters. 100 centimeters make 1 meter, and kilometers are for trips from town to town. Kilograms tell how heavy a thing is, not how long. Picture the thing: could it be that long? If not, the unit or the number is wrong. To compare two lengths, look at the units first: a small number of a long unit can be more than a big number of a short unit."
     },
     {
       "heading": "Example",
-      "text": "A garden hose is long: **use meters, because it is long**. A ring is short: use centimeters."
+      "text": "A cat 50 meters long? That is as long as a big pool. **A cat is about 50 centimeters long**."
     }
   ],
   "sets": [
@@ -20,128 +20,128 @@
         {
           "level": "easy",
           "points": 1,
-          "question": "Which would you measure in centimeters?",
-          "answer": "A pencil",
+          "question": "A pencil is 16 ___ long. Which unit fits?",
+          "answer": "centimeters",
           "wrong": [
             {
-              "option": "A classroom",
-              "text": "A classroom is long: measure it in meters."
+              "option": "meters",
+              "text": "That would be far too long. A pencil is short: measure it in centimeters."
             },
             {
-              "option": "A swimming pool",
-              "text": "A swimming pool is long: measure it in meters."
+              "option": "kilometers",
+              "text": "That would be far too long. A pencil is short: measure it in centimeters."
             },
             {
-              "option": "A car",
-              "text": "A car is long: measure it in meters."
+              "option": "kilograms",
+              "text": "Kilograms tell how heavy a thing is. A pencil is short: measure it in centimeters."
             }
           ],
-          "right": "A pencil. A pencil is short: measure it in centimeters."
+          "right": "centimeters. A pencil is about 16 centimeters long."
         },
         {
           "level": "easy",
           "points": 1,
-          "question": "Which would you measure in meters?",
-          "answer": "A swimming pool",
+          "question": "A giraffe is 5 ___ tall. Which unit fits?",
+          "answer": "meters",
           "wrong": [
             {
-              "option": "A crayon",
-              "text": "A crayon is short: measure it in centimeters."
+              "option": "centimeters",
+              "text": "That would be far too short. A giraffe is tall: measure it in meters."
+            },
+            {
+              "option": "kilometers",
+              "text": "That would be far too long. A giraffe is tall: measure it in meters."
+            },
+            {
+              "option": "kilograms",
+              "text": "Kilograms tell how heavy a thing is. A giraffe is tall: measure it in meters."
+            }
+          ],
+          "right": "meters. A giraffe is about 5 meters tall."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which sentence can be true?",
+          "answer": "A swimming pool is 25 meters long.",
+          "wrong": [
+            {
+              "option": "A marker is 13 meters long.",
+              "text": "That is far too long. A marker is short: measure it in centimeters."
+            },
+            {
+              "option": "A toothbrush is 18 meters long.",
+              "text": "That is far too long. A toothbrush is short: measure it in centimeters."
+            },
+            {
+              "option": "A door is 2 centimeters tall.",
+              "text": "That is far too short. A door is tall: measure it in meters."
+            }
+          ],
+          "right": "A swimming pool is 25 meters long. A swimming pool is long: measure it in meters."
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "Which could be 11 meters long?",
+          "answer": "A school bus",
+          "wrong": [
+            {
+              "option": "A bed",
+              "text": "A bed is about 2 meters long."
             },
             {
               "option": "A pencil",
-              "text": "A pencil is short: measure it in centimeters."
+              "text": "A pencil is about 16 centimeters long."
             },
             {
-              "option": "A shoe",
-              "text": "A shoe is short: measure it in centimeters."
+              "option": "A sofa",
+              "text": "A sofa is about 2 meters long."
             }
           ],
-          "right": "A swimming pool. A swimming pool is long: measure it in meters."
-        },
-        {
-          "level": "medium",
-          "points": 3,
-          "question": "Centimeters or meters: which fits how tall a giraffe is?",
-          "answer": "Meters: it is tall",
-          "wrong": [
-            {
-              "option": "Centimeters: it is short",
-              "text": "A giraffe is tall: measure it in meters. Centimeters are for shorter things."
-            },
-            {
-              "option": "Centimeters: it is tall",
-              "text": "A giraffe is tall: measure it in meters. Centimeters are for shorter things."
-            },
-            {
-              "option": "Meters: it is short",
-              "text": "The unit is right, but the reason is not. A giraffe is tall: measure it in meters."
-            }
-          ],
-          "right": "Meters: it is tall. A giraffe is tall: measure it in meters."
-        },
-        {
-          "level": "medium",
-          "points": 3,
-          "question": "Centimeters or meters: which fits how long a spoon is?",
-          "answer": "Centimeters: it is short",
-          "wrong": [
-            {
-              "option": "Meters: it is long",
-              "text": "A spoon is short: measure it in centimeters. Meters are for longer things."
-            },
-            {
-              "option": "Centimeters: it is long",
-              "text": "The unit is right, but the reason is not. A spoon is short: measure it in centimeters."
-            },
-            {
-              "option": "Meters: it is short",
-              "text": "A spoon is short: measure it in centimeters. Meters are for longer things."
-            }
-          ],
-          "right": "Centimeters: it is short. A spoon is short: measure it in centimeters."
+          "right": "A school bus. A school bus is long: measure it in meters."
         },
         {
           "level": "hard",
           "points": 6,
-          "question": "Tao measured how long a paper clip is in meters, and how long a car is in centimeters. Which is true?",
-          "answer": "Neither unit fits",
+          "question": "Ana writes that a car is 5 centimeters long. What should Ana change?",
+          "answer": "The unit: it is meters",
           "wrong": [
             {
-              "option": "Both units fit",
-              "text": "Check each one. A paper clip is short: measure it in centimeters. A car is long: measure it in meters."
+              "option": "The number: it is 1",
+              "text": "1 centimeter does not fit either. A car is about 5 meters long."
             },
             {
-              "option": "Only the paper clip's unit fits",
-              "text": "Check each one. A paper clip is short: measure it in centimeters. A car is long: measure it in meters."
+              "option": "The unit: it is kilometers",
+              "text": "Those are for trips from town to town. A car is about 5 meters long."
             },
             {
-              "option": "Only the car's unit fits",
-              "text": "Check each one. A paper clip is short: measure it in centimeters. A car is long: measure it in meters."
+              "option": "Nothing: it is right",
+              "text": "5 centimeters is far too short. A car is about 5 meters long."
             }
           ],
-          "right": "Neither unit fits. A paper clip is short: measure it in centimeters. A car is long: measure it in meters."
+          "right": "The unit: it is meters. A car is about 5 meters long."
         },
         {
           "level": "hard",
           "points": 6,
-          "question": "Which two would you both measure in centimeters?",
-          "answer": "A toothbrush and a paper clip",
+          "question": "The ribbon is 18 centimeters long. The rope is 4 meters long. Which is longer, and why?",
+          "answer": "The rope: 4 meters is more",
           "wrong": [
             {
-              "option": "A toothbrush and a car",
-              "text": "A car is long: measure it in meters."
+              "option": "The ribbon: 18 is more than 4",
+              "text": "Look at the units too, not only at the numbers. 1 meter is 100 centimeters, so 4 meters is far more than 18 centimeters."
             },
             {
-              "option": "A giraffe and a paper clip",
-              "text": "A giraffe is tall: measure it in meters."
+              "option": "They are the same length",
+              "text": "4 meters and 18 centimeters are not the same. 1 meter is 100 centimeters, so 4 meters is far more than 18 centimeters."
             },
             {
-              "option": "A car and a giraffe",
-              "text": "A car is long: measure it in meters. A giraffe is tall: measure it in meters."
+              "option": "Nobody can tell",
+              "text": "The units tell it. 1 meter is 100 centimeters, so 4 meters is far more than 18 centimeters."
             }
           ],
-          "right": "A toothbrush and a paper clip. Both are measured in centimeters."
+          "right": "The rope: 4 meters is more. 1 meter is 100 centimeters, so 4 meters is far more than 18 centimeters."
         }
       ]
     }
@@ -149,12 +149,12 @@
   "us": {
     "intro": [
       {
-        "heading": "Inches or feet?",
-        "text": "Inches are for short things, like a phone or a fork. Feet are for longer things, like a fence or a tree: 12 inches make 1 foot. Choose the unit that fits: short things in inches, long or tall things in feet. Give the reason too: a unit fits because the thing is short or long. When two things are measured, check each one."
+        "heading": "Do the number and the unit fit?",
+        "text": "A length is a number and a unit, and both must fit the thing. Short things have a few inches, long things have feet. 12 inches make 1 foot, 3 feet make 1 yard, and miles are for trips from town to town. Picture the thing: could it be that long? If not, the unit or the number is wrong. To compare two lengths, look at the units first: a small number of a long unit can be more than a big number of a short unit."
       },
       {
         "heading": "Example",
-        "text": "A garden hose is long: **use feet, because it is long**. A ring is short: use inches."
+        "text": "A cat 20 feet long? That is as long as a truck. **A cat is about 20 inches long**."
       }
     ],
     "sets": [
@@ -163,128 +163,128 @@
           {
             "level": "easy",
             "points": 1,
-            "question": "Which would you measure in inches?",
-            "answer": "A pencil",
+            "question": "A pencil is 6 ___ long. Which unit fits?",
+            "answer": "inches",
             "wrong": [
               {
-                "option": "A sofa",
-                "text": "A sofa is long: measure it in feet."
+                "option": "feet",
+                "text": "That would be far too long. A pencil is short: measure it in inches."
               },
               {
-                "option": "A door",
-                "text": "A door is tall: measure it in feet."
+                "option": "yards",
+                "text": "That would be far too long. A pencil is short: measure it in inches."
               },
               {
-                "option": "A school bus",
-                "text": "A school bus is long: measure it in feet."
+                "option": "miles",
+                "text": "That would be far too long. A pencil is short: measure it in inches."
               }
             ],
-            "right": "A pencil. A pencil is short: measure it in inches."
+            "right": "inches. A pencil is about 6 inches long."
           },
           {
             "level": "easy",
             "points": 1,
-            "question": "Which would you measure in feet?",
-            "answer": "A giraffe",
+            "question": "A car is 15 ___ long. Which unit fits?",
+            "answer": "feet",
             "wrong": [
               {
-                "option": "An eraser",
-                "text": "An eraser is short: measure it in inches."
+                "option": "inches",
+                "text": "That would be far too short. A car is long: measure it in feet."
               },
               {
-                "option": "A book",
-                "text": "A book is short: measure it in inches."
+                "option": "yards",
+                "text": "That would be far too long. A car is long: measure it in feet."
+              },
+              {
+                "option": "miles",
+                "text": "That would be far too long. A car is long: measure it in feet."
+              }
+            ],
+            "right": "feet. A car is about 15 feet long."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Which sentence can be true?",
+            "answer": "A soccer field is 100 yards long.",
+            "wrong": [
+              {
+                "option": "A marker is 5 feet long.",
+                "text": "That is far too long. A marker is short: measure it in inches."
+              },
+              {
+                "option": "A toothbrush is 7 feet long.",
+                "text": "That is far too long. A toothbrush is short: measure it in inches."
+              },
+              {
+                "option": "A door is 7 inches tall.",
+                "text": "That is far too short. A door is tall: measure it in feet."
+              }
+            ],
+            "right": "A soccer field is 100 yards long. A soccer field is very long: measure it in yards."
+          },
+          {
+            "level": "medium",
+            "points": 3,
+            "question": "Which could be 13 feet long?",
+            "answer": "A car",
+            "wrong": [
+              {
+                "option": "A school bus",
+                "text": "A school bus is about 35 feet long."
               },
               {
                 "option": "A pencil",
-                "text": "A pencil is short: measure it in inches."
+                "text": "A pencil is about 6 inches long."
+              },
+              {
+                "option": "A football field",
+                "text": "A football field is about 100 yards long."
               }
             ],
-            "right": "A giraffe. A giraffe is tall: measure it in feet."
-          },
-          {
-            "level": "medium",
-            "points": 3,
-            "question": "Inches or feet: which fits how long an eraser is?",
-            "answer": "Inches: it is short",
-            "wrong": [
-              {
-                "option": "Feet: it is long",
-                "text": "An eraser is short: measure it in inches. Feet are for longer things."
-              },
-              {
-                "option": "Inches: it is long",
-                "text": "The unit is right, but the reason is not. An eraser is short: measure it in inches."
-              },
-              {
-                "option": "Feet: it is short",
-                "text": "An eraser is short: measure it in inches. Feet are for longer things."
-              }
-            ],
-            "right": "Inches: it is short. An eraser is short: measure it in inches."
-          },
-          {
-            "level": "medium",
-            "points": 3,
-            "question": "Inches or feet: which fits how long a pencil is?",
-            "answer": "Inches: it is short",
-            "wrong": [
-              {
-                "option": "Feet: it is long",
-                "text": "A pencil is short: measure it in inches. Feet are for longer things."
-              },
-              {
-                "option": "Inches: it is long",
-                "text": "The unit is right, but the reason is not. A pencil is short: measure it in inches."
-              },
-              {
-                "option": "Feet: it is short",
-                "text": "A pencil is short: measure it in inches. Feet are for longer things."
-              }
-            ],
-            "right": "Inches: it is short. A pencil is short: measure it in inches."
+            "right": "A car. A car is long: measure it in feet."
           },
           {
             "level": "hard",
             "points": 6,
-            "question": "Lea measured how long a key is in inches, and how tall a door is in feet. Which is true?",
-            "answer": "Both units fit",
+            "question": "Ana writes that a bike is 6 inches long. What should Ana change?",
+            "answer": "The unit: it is feet",
             "wrong": [
               {
-                "option": "Neither unit fits",
-                "text": "Check each one. A key is short: measure it in inches. A door is tall: measure it in feet."
+                "option": "The number: it is 1",
+                "text": "1 inch does not fit either. A bike is about 6 feet long."
               },
               {
-                "option": "Only the key's unit fits",
-                "text": "Check each one. A key is short: measure it in inches. A door is tall: measure it in feet."
+                "option": "The unit: it is miles",
+                "text": "Those are for trips from town to town. A bike is about 6 feet long."
               },
               {
-                "option": "Only the door's unit fits",
-                "text": "Check each one. A key is short: measure it in inches. A door is tall: measure it in feet."
+                "option": "Nothing: it is right",
+                "text": "6 inches is far too short. A bike is about 6 feet long."
               }
             ],
-            "right": "Both units fit. A key is short: measure it in inches. A door is tall: measure it in feet."
+            "right": "The unit: it is feet. A bike is about 6 feet long."
           },
           {
             "level": "hard",
             "points": 6,
-            "question": "Which two would you both measure in feet?",
-            "answer": "A bed and a bike",
+            "question": "The ribbon is 6 inches long. The rope is 4 feet long. Which is longer, and why?",
+            "answer": "The rope: 4 feet is more",
             "wrong": [
               {
-                "option": "A bed and a soccer field",
-                "text": "A soccer field is very long: measure it in yards."
+                "option": "The ribbon: 6 is more than 4",
+                "text": "Look at the units too, not only at the numbers. 1 foot is 12 inches, so 4 feet is far more than 6 inches."
               },
               {
-                "option": "A spoon and a bike",
-                "text": "A spoon is short: measure it in inches."
+                "option": "They are the same length",
+                "text": "4 feet and 6 inches are not the same. 1 foot is 12 inches, so 4 feet is far more than 6 inches."
               },
               {
-                "option": "A soccer field and a spoon",
-                "text": "A soccer field is very long: measure it in yards. A spoon is short: measure it in inches."
+                "option": "Nobody can tell",
+                "text": "The units tell it. 1 foot is 12 inches, so 4 feet is far more than 6 inches."
               }
             ],
-            "right": "A bed and a bike. Both are measured in feet."
+            "right": "The rope: 4 feet is more. 1 foot is 12 inches, so 4 feet is far more than 6 inches."
           }
         ]
       }

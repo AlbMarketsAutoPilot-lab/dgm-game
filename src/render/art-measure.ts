@@ -7,7 +7,9 @@ import { C, INK, S, S2 } from "./art-kit";
 import { object } from "./art-shapes";
 
 /** Things that lie flat and have a length; things that stand and have a height; containers; things to weigh. */
-export type LenThing = "pencil" | "crayon" | "ribbon" | "chopstick" | "paintbrush";
+export type LenThing = "pencil" | "crayon" | "ribbon" | "chopstick" | "paintbrush"
+  // the second chapters of a skill (Grade 2 Topic 12) and things a few meters long (Grade 3 Topic 12)
+  | "comb" | "spoon" | "key" | "toothbrush" | "feather" | "rope" | "plank" | "ladder" | "scarf" | "garland";
 export type HThing = "candle" | "bottle" | "tree" | "lamp" | "vase";
 export type Container = "bowl" | "vase" | "jug" | "pot" | "bucket";
 export type WeighThing = "feather" | "partyhat" | "ball" | "orange" | "can" | "book" | "watermelon";
@@ -31,6 +33,23 @@ export function lenThing(t: LenThing, x: number, y: number, len: number): string
     case "chopstick": return `<path d="M${x} ${y - 4}L${e} ${y - 1.4}V${y + 1.4}L${x} ${y + 4}Z" fill="#c46a4b" ${S2} stroke-width="1.4"/><path d="M${x + 4} ${y - 4}V${y + 4}M${x + 10} ${y - 3.8}V${y + 3.8}" stroke="${C.gold}" stroke-width="2"/>`;
     case "paintbrush": return `<path d="M${x} ${y - 4}H${f2(e - 26)}V${y + 4}H${x}Z" fill="#9b6bd3" ${S2} stroke-width="1.4"/><rect x="${f2(e - 26)}" y="${y - 5}" width="9" height="10" fill="#c9d3dc" ${S2} stroke-width="1.4"/>`
       + `<path d="M${f2(e - 17)} ${y - 6}Q${f2(e - 4)} ${y - 6} ${e} ${y}Q${f2(e - 4)} ${y + 6} ${f2(e - 17)} ${y + 6}Z" fill="#6b4f34" ${S2} stroke-width="1.4"/><path d="M${f2(e - 7)} ${y - 1}Q${f2(e - 2)} ${y} ${e} ${y}" stroke="#e8607f" stroke-width="2.4" fill="none"/>`;
+    case "comb": { const n = Math.floor((len - 10) / 5), st = (len - 10) / n;
+      return Array.from({ length: n + 1 }, (_, i) => `<path d="M${f2(x + 5 + i * st)} ${y}V${y + 8}" stroke="${INK}" stroke-width="2.6"/><path d="M${f2(x + 5 + i * st)} ${y}V${y + 7.4}" stroke="#4fb3a5" stroke-width="1.2"/>`).join("")
+        + `<path d="M${x} ${y + 1}V${y - 4}Q${x} ${y - 8} ${x + 5} ${y - 8}H${f2(e - 5)}Q${e} ${y - 8} ${e} ${y - 4}V${y + 1}Z" fill="#4fb3a5" ${S2} stroke-width="1.4"/><path d="M${x + 6} ${y - 5}H${f2(e - 6)}" stroke="#a9ded6" stroke-width="1.6" stroke-linecap="round"/>`; }
+    case "spoon": return `<path d="M${x} ${y}Q${x} ${y - 4} ${x + 6} ${y - 3.4}L${f2(e - 22)} ${y - 1.6}V${y + 1.6}L${x + 6} ${y + 3.4}Q${x} ${y + 4} ${x} ${y}Z" fill="#c9d3dc" ${S2} stroke-width="1.4"/><ellipse cx="${f2(e - 12)}" cy="${y}" rx="12" ry="8" fill="#dfe7ee" ${S2} stroke-width="1.4"/><ellipse cx="${f2(e - 11)}" cy="${y + 1}" rx="8" ry="4.6" fill="#b3c0cc"/><path d="M${f2(e - 17)} ${y - 4}q5 -2.4 10 0" stroke="#fff" stroke-width="1.4" fill="none"/>`;
+    case "key": return `<circle cx="${x + 9}" cy="${y}" r="9" fill="${C.gold}" ${S2} stroke-width="1.4"/><circle cx="${x + 8}" cy="${y}" r="3.6" fill="#fffaf0" ${S2} stroke-width="1.2"/><path d="M${f2(e - 13)} ${y + 2}v6h4v-3h3v3h4v-6z" fill="${C.gold}" ${S2} stroke-width="1.4"/><rect x="${x + 18}" y="${y - 2.6}" width="${f2(len - 18)}" height="5.2" rx="1.4" fill="${C.gold}" ${S2} stroke-width="1.4"/><path d="M${x + 21} ${y - 1}H${f2(e - 3)}" stroke="#fff3c4" stroke-width="1.2"/>`;
+    case "toothbrush": return `<rect x="${f2(e - 20)}" y="${y - 9}" width="19" height="8" rx="1" fill="#fffdf6" ${S2} stroke-width="1.4"/><path d="M${f2(e - 15)} ${y - 9}v7M${f2(e - 10)} ${y - 9}v7M${f2(e - 5)} ${y - 9}v7" stroke="#7fc8f8" stroke-width="1.6"/><path d="M${x + 4} ${y - 3}H${f2(e - 3)}Q${e} ${y - 2} ${e} ${y + 1}Q${e} ${y + 4} ${f2(e - 3)} ${y + 4}H${x + 4}Q${x} ${y + 4} ${x} ${y + 0.5}Q${x} ${y - 3} ${x + 4} ${y - 3}Z" fill="#6fb352" ${S2} stroke-width="1.4"/><path d="M${x + 7} ${y + 0.4}H${f2(x + len * 0.4)}" stroke="#c4e3b4" stroke-width="2" stroke-linecap="round"/>`;
+    case "feather": { const m = (e - x) / 6;
+      return `<path d="M${x} ${y}H${x + 12}Q${f2(x + len * 0.3)} ${y - 10} ${f2(x + len * 0.7)} ${y - 8}Q${f2(e - 6)} ${y - 7} ${e} ${y}Q${f2(e - 6)} ${y + 7} ${f2(x + len * 0.7)} ${y + 8}Q${f2(x + len * 0.3)} ${y + 10} ${x + 12} ${y}" fill="#a9c6f0" ${S2} stroke-width="1.4"/><path d="M${x} ${y}H${f2(e - 5)}${[2, 3, 4, 5].map((k) => `M${f2(x + k * m)} ${y}l7 -5M${f2(x + k * m)} ${y}l7 5`).join("")}" stroke="#345f9e" stroke-width="1.3" fill="none"/>`; }
+    case "rope": { const n = Math.max(4, Math.round((len - 8) / 9)), st = (len - 8) / n;
+      return `<rect x="${x + 2}" y="${y - 5}" width="${f2(len - 4)}" height="10" rx="5" fill="#d9a860" ${S2} stroke-width="1.4"/>` + Array.from({ length: n }, (_, i) => `<path d="M${f2(x + 5 + i * st)} ${y + 4}q3 -8 ${f2(st * 0.8)} -8" stroke="#8a5a2b" stroke-width="1.4" fill="none"/>`).join("") + `<rect x="${x}" y="${y - 6}" width="6" height="12" rx="2" fill="#c0392b" ${S2} stroke-width="1.2"/><rect x="${f2(e - 6)}" y="${y - 6}" width="6" height="12" rx="2" fill="#c0392b" ${S2} stroke-width="1.2"/>`; }
+    case "plank": return `<rect x="${x}" y="${y - 8}" width="${f2(len)}" height="16" rx="1.5" fill="#c98a4b" ${S2} stroke-width="1.4"/><path d="M${x + 4} ${y - 3}H${f2(e - 14)}M${x + 14} ${y + 3}H${f2(e - 4)}" stroke="#93592a" stroke-width="1.2"/><ellipse cx="${f2(x + len * 0.55)}" cy="${y}" rx="6" ry="3" fill="#a86a33" stroke="#7a451c" stroke-width="1"/><circle cx="${x + 5}" cy="${y}" r="1.7" fill="${INK}"/><circle cx="${f2(e - 5)}" cy="${y}" r="1.7" fill="${INK}"/>`;
+    case "ladder": { const n = Math.max(3, Math.round(len / 18)), st = len / n;
+      return Array.from({ length: n }, (_, i) => `<rect x="${f2(x + (i + 0.5) * st - 2)}" y="${y - 6}" width="4" height="12" fill="#f2c230" ${S2} stroke-width="1.2"/>`).join("") + [y - 9, y + 5].map((v) => `<rect x="${x}" y="${v}" width="${f2(len)}" height="4" rx="1.4" fill="#e8862f" ${S2} stroke-width="1.3"/>`).join(""); }
+    case "scarf": { const n = Math.max(2, Math.round((len - 16) / 22)), st = (len - 16) / n;
+      return [-5, -1.7, 1.7, 5].map((d) => `<path d="M${x} ${y + d}H${x + 8}M${f2(e - 8)} ${y + d}H${e}" stroke="#9b2f3f" stroke-width="2"/>`).join("") + `<rect x="${x + 8}" y="${y - 8}" width="${f2(len - 16)}" height="16" rx="2" fill="#e8607f" ${S2} stroke-width="1.4"/>` + Array.from({ length: n }, (_, i) => `<rect x="${f2(x + 8 + (i + 0.35) * st)}" y="${y - 7.3}" width="7" height="14.6" fill="#fffaf0"/>`).join(""); }
+    case "garland": { const n = Math.max(3, Math.round(len / 17)), st = len / n;
+      return Array.from({ length: n }, (_, i) => `<path d="M${f2(x + i * st + 1.5)} ${y - 6}H${f2(x + (i + 1) * st - 1.5)}L${f2(x + (i + 0.5) * st)} ${y + 8}Z" fill="${["#c0392b", "#f2c230", "#5b8fd9", "#6fb352"][i % 4]}" ${S2} stroke-width="1.3"/>`).join("") + `<path d="M${x} ${y - 6}H${e}" stroke="${INK}" stroke-width="2.4"/>`; }
   }
 }
 /** A thing standing on the ground (y the ground), its whole height h, centered at x. */
@@ -57,7 +76,6 @@ export function hThing(t: HThing, x: number, y: number, h: number): string {
 /** The letters naming the things of a picture (Grade 1 Topic 12: answers such as "B, A, C"). */
 export const LETTERS = ["A", "B", "C", "D", "E"];
 const letter = (x: number, y: number, i: number) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="15" font-weight="800" fill="${INK}">${LETTERS[i]}</text>`;
-const NAMES_L: Record<LenThing, string> = { pencil: "pencil", crayon: "crayon", ribbon: "ribbon", chopstick: "chopstick", paintbrush: "paintbrush" };
 /** Things lying in rows, each from its start (`off` units from the start line), `len` units long. */
 export function lengths(items: { t: LenThing; len: number; off: number }[], labels = false): string {
   const x0 = labels ? 30 : 22, W = x0 + 11 * LU + 14, rh = 30, H = items.length * rh + 24;
@@ -66,7 +84,7 @@ export function lengths(items: { t: LenThing; len: number; off: number }[], labe
     if (labels) s += letter(14, 12 + i * rh + rh / 2 + 5, i);
     s += lenThing(it.t, x0 + it.off * LU, 12 + i * rh + rh / 2, it.len * LU);
   });
-  return svg(W, H, `${items.map((it, i) => `${labels ? `${LETTERS[i]}: ` : ""}a ${NAMES_L[it.t]}`).join(", ")}.`, s);
+  return svg(W, H, `${items.map((it, i) => `${labels ? `${LETTERS[i]}: ` : ""}a ${it.t}`).join(", ")}.`, s);
 }
 /** Things standing side by side on the ground (`lift`: standing on a box that many units high). */
 export function heights(items: { t: HThing; h: number; lift: number }[], labels = false): string {
@@ -167,8 +185,8 @@ export function measure2(items: { t: LenThing; n: number }[], unit: "clip" | "cu
 /** Grade 2 Topic 12: things lying over a ruler in inches or centimeters. Each thing starts at the mark `from` and is
  * `len` units long (not always a whole number: the nearest mark is then the length to the nearest unit); thin dashed
  * lines drop from its ends to the ruler. The ruler shows whole units (numbered) and half units (short marks); with `q`
- * (Grade 3) also fourths of an inch (the shortest marks), on a wider ruler. */
-export function ruler(unit: "in" | "cm", to: number, items: { t: LenThing; from: number; len: number }[], q = false): string {
+ * (Grade 3) also fourths of an inch, or of a meter on a tape in meters (the shortest marks), on a wider ruler. */
+export function ruler(unit: "in" | "cm" | "m", to: number, items: { t: LenThing; from: number; len: number }[], q = false): string {
   const u = q ? 48 : unit === "in" || to <= 12 ? 30 : 22, x0 = 20, W = x0 + to * u + 26, rh = 30, top = 10, ry = top + items.length * rh + 10, RH = 48, H = ry + RH + 10;
   let s = card(W, H);
   items.forEach((it, i) => {
@@ -183,9 +201,9 @@ export function ruler(unit: "in" | "cm", to: number, items: { t: LenThing; from:
     s += `<path d="M${f2(x)} ${ry}v${whole ? 15 : half || !q ? 9 : 5}" stroke="${INK}" stroke-width="${whole ? 1.8 : 1.2}"/>`;
     if (whole) s += `<text x="${f2(x)}" y="${ry + 33}" text-anchor="middle" font-size="${unit === "in" ? 16 : 14}" font-weight="700" fill="${INK}">${k / per}</text>`;
   }
-  s += `<text x="${f2(x0 + (to * u) / 2)}" y="${ry + RH - 3}" text-anchor="middle" font-size="11" font-weight="700" fill="${INK}" opacity=".65">${unit === "in" ? "INCHES" : "CENTIMETERS"}</text>`;
+  s += `<text x="${f2(x0 + (to * u) / 2)}" y="${ry + RH - 3}" text-anchor="middle" font-size="11" font-weight="700" fill="${INK}" opacity=".65">${unit === "in" ? "INCHES" : unit === "m" ? "METERS" : "CENTIMETERS"}</text>`;
   const said = (n: number) => (Number.isInteger(n) ? String(n) : q ? `about ${Math.round(n * 4) / 4}` : `about ${Math.round(n)}`);
-  return svg(W, H, `A ruler in ${unit === "in" ? "inches" : "centimeters"}, 0 to ${to}: ${items.map((it) => `a ${NAMES_L[it.t]} from ${it.from} to ${said(it.from + it.len)}`).join(", ")}.`, s);
+  return svg(W, H, `${unit === "m" ? "A tape in meters" : `A ruler in ${unit === "in" ? "inches" : "centimeters"}`}, 0 to ${to}: ${items.map((it) => `a ${it.t} from ${it.from} to ${said(it.from + it.len)}`).join(", ")}.`, s);
 }
 
 /** Grade 2 Topic 14: a measuring tape in inches or centimeters from `from` to `to` (two-digit marks, a tens mark
@@ -206,5 +224,5 @@ export function tape(unit: "in" | "cm", from: number, to: number, items: { t: Le
     s += `<path d="M${f2(x(n))} ${ry}v${ten ? 20 : five ? 14 : 8}" stroke="${INK}" stroke-width="${ten ? 2 : 1.3}"/>`;
     if (ten) s += `<text x="${f2(x(n))}" y="${ry + 48}" text-anchor="middle" font-size="28" font-weight="800" fill="${INK}">${n}</text>`;
   }
-  return svg(W, H, `A measuring tape in ${unit === "in" ? "inches" : "centimeters"}, ${from} to ${to}: ${items.map((it) => `a ${NAMES_L[it.t]} from ${it.from} to ${it.from + it.len}`).join(", ")}.`, s);
+  return svg(W, H, `A measuring tape in ${unit === "in" ? "inches" : "centimeters"}, ${from} to ${to}: ${items.map((it) => `a ${it.t} from ${it.from} to ${it.from + it.len}`).join(", ")}.`, s);
 }

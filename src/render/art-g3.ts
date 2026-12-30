@@ -14,6 +14,8 @@
 //   that can end halfway between two lines, the bar of `ask` not drawn (a red question mark);
 // - tally3: a tally chart with words (Topic 7): one row per kind, bundles of 5 tally marks.
 // The game's own style: paper card, purple ink outline, soft festival colors.
+import { type Box, boxAt, fit } from "./art-fit";
+import { barHue } from "./art-hues";
 import { C, INK, S, S2 } from "./art-kit";
 
 const card = (W: number, H: number) => `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
@@ -142,6 +144,8 @@ export function rlabPts(w: number, h: number, notch?: [number, number, number]):
   if (nx + nw === w) return [[0, 0], [nx, 0], [nx, nh], [w, nh], [w, h], [0, h]];
   return [[0, 0], [nx, 0], [nx, nh], [nx + nw, nh], [nx + nw, 0], [w, 0], [w, h], [0, h]];
 }
+type XY = [number, number];
+const f1 = (n: number) => n.toFixed(1);
 export type Rlab = { w: number; h: number; labels: (string | null)[]; notch?: [number, number, number]; hole?: [number, number, number, number]; holeLabels?: [string | null, string | null]; cuts?: [number, number, number, number][]; marks?: [number, number, string][] };
 /** A figure drawn to scale, each side's length (`labels`, one per side from the top left, clockwise; null for none) outside it. */
 export function rlab(p: Rlab): string {
@@ -151,12 +155,15 @@ export function rlab(p: Rlab): string {
   s += `<path d="M${P.map(([x, y]) => `${X(x)} ${Y(y)}`).join("L")}Z" fill="${FILL[0]}" ${S}/>`;
   if (p.hole) { const [hx, hy, hw, hh] = p.hole; s += `<rect x="${X(hx)}" y="${Y(hy)}" width="${hw * u}" height="${hh * u}" fill="#ffffff" ${S}/>`; }
   for (const [x1, y1, x2, y2] of p.cuts ?? []) s += `<path d="M${X(x1)} ${Y(y1)}L${X(x2)} ${Y(y2)}" stroke="${INK}" stroke-width="2" stroke-dasharray="6 5"/>`;
+  const taken: Box[] = (p.marks ?? []).map(([x, y]) => boxAt(X(x), Y(y), 20, 24)), walls = [...P.map(([x, y], i): [XY, XY] => [[X(x), Y(y)], [X(P[(i + 1) % P.length][0]), Y(P[(i + 1) % P.length][1])]]), ...(p.cuts ?? []).map(([a, b, c, d]): [XY, XY] => [[X(a), Y(b)], [X(c), Y(d)]])];
   P.forEach(([x1, y1], i) => {
     const t = p.labels[i];
     if (!t) return;
     const [x2, y2] = P[(i + 1) % P.length], nx = Math.sign(y2 - y1), ny = -Math.sign(x2 - x1), mx = X((x1 + x2) / 2), my = Y((y1 + y2) / 2);
-    const color = t === "?" ? C.red : INK, anchor = nx > 0 ? "start" : nx < 0 ? "end" : "middle";
-    s += `<text x="${mx + nx * 9}" y="${my + (ny < 0 ? -11 : ny > 0 ? 31 : 9)}" text-anchor="${anchor}" font-size="${t === "?" ? 32 : 26}" font-weight="700" fill="${color}">${t}</text>`;
+    // beside the middle of its side; if another length is there, further out or inside the figure at the same side
+    const color = t === "?" ? C.red : INK, fs = t === "?" ? 32 : 26, w = t.length * fs * 0.5, h = 25, dx = nx * (9 + w / 2), dy = ny * 21, L = Math.abs(X(x2) - X(x1)) + Math.abs(Y(y2) - Y(y1));
+    const [cx, cy] = fit([[mx + dx, my + dy], ...[0.25, -0.25].map((k): XY => [mx + dx + (ny ? k * L : 0), my + dy + (nx ? k * L : 0)]), [mx - dx, my - dy], ...[0.25, -0.25].map((k): XY => [mx - dx + (ny ? k * L : 0), my - dy + (nx ? k * L : 0)]), ...[16, 32, 48, 64].map((k): XY => [mx + dx + nx * k, my + dy + ny * k])], w, h, taken, walls, [4, 4, W - 4, H - 4]);
+    s += `<text x="${f1(cx)}" y="${f1(cy + 9)}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${color}">${t}</text>`;
   });
   if (p.hole && p.holeLabels) {
     const [hx, hy, hw, hh] = p.hole, [a, b] = p.holeLabels;
@@ -172,7 +179,7 @@ export function rlab(p: Rlab): string {
 /** A scaled bar graph: a scale from 0 to `max` with a line and a number every `by`; bars standing, or across with
  * `across`; the bar of `ask` not drawn (a red question mark at its start). */
 export function sbars(labels: string[], vals: number[], max: number, by: number, across = false, ask_?: number): string {
-  const n = labels.length, steps = max / by, digits = String(max).length, BAR = [["#e8a0a0", "#b0453a"], ["#9cc0ea", "#3d6db3"], ["#a8d49a", "#4e8c38"], ["#f2cf6e", "#c99a1c"]];
+  const n = labels.length, steps = max / by, digits = String(max).length;
   const label = `A bar graph with a scale from 0 to ${max} counting by ${by}: ${labels.map((l, i) => (i === ask_ ? `${l} not drawn yet` : `${l} ${vals[i]}`)).join(", ")}.`;
   const txt = (x: number, y: number, t: string | number, size: number, anchor = "middle") => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="700" fill="${INK}">${t}</text>`;
   if (across) {
@@ -180,7 +187,7 @@ export function sbars(labels: string[], vals: number[], max: number, by: number,
     let s = card(W, H);
     for (let k = 0; k <= steps; k++) s += `<path d="M${x0 + k * sp} ${y0}V${y0 + n * rh}" stroke="#c9b48a" stroke-width="1.6"/>` + txt(x0 + k * sp, y0 + n * rh + 28, k * by, digits > 2 ? 20 : 23);
     labels.forEach((l, i) => {
-      const y = y0 + i * rh + 3, [f, e] = BAR[i % 4];
+      const y = y0 + i * rh + 3, [f, e] = barHue(l, i);
       s += txt(lw + 6, y + rh * 0.62, l, 22, "end");
       if (i === ask_) s += ask(x0 + 18, y + rh / 2 - 3, 12);
       else if (vals[i] > 0) s += `<rect x="${x0}" y="${y}" width="${vals[i] * u}" height="${rh - 6}" rx="3" fill="${f}" stroke="${e}" stroke-width="2"/>`;
@@ -191,7 +198,7 @@ export function sbars(labels: string[], vals: number[], max: number, by: number,
   let s = card(W, H);
   for (let k = 0; k <= steps; k++) { const Y = yb - k * by * u; s += `<path d="M${x0} ${Y}H${W - 12}" stroke="#c9b48a" stroke-width="1.6"/>` + txt(x0 - 8, Y + 8, k * by, digits > 2 ? 20 : 22, "end"); }
   labels.forEach((l, i) => {
-    const x = x0 + gap / 2 + i * (bw + gap), [f, e] = BAR[i % 4];
+    const x = x0 + gap / 2 + i * (bw + gap), [f, e] = barHue(l, i);
     if (i === ask_) s += ask(x + bw / 2, yb - 22);
     else if (vals[i] > 0) s += `<rect x="${x}" y="${yb - vals[i] * u}" width="${bw}" height="${vals[i] * u}" rx="3" fill="${f}" stroke="${e}" stroke-width="2"/>`;
     s += txt(x + bw / 2, yb + 31, l, l.length > 7 ? 19 : 22);

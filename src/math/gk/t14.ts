@@ -129,7 +129,7 @@ const T14 = {
   holds: (rnd: Rnd): Question[] => [fillPick(rnd, "easy", true), lifeQ(rnd, "easy", "holds", true), fillCount(rnd, "medium", int(rnd, 3, 8)), fillPick(rnd, "medium", false), fillDiff(rnd, "hard"), lifeQ(rnd, "hard", "holds", false)],
   weight: (rnd: Rnd): Question[] => [scaleQ(rnd, "easy", false), lifeQ(rnd, "easy", "heavy", true), scaleQ(rnd, "medium", false), lifeQ(rnd, "medium", "heavy", false), scaleQ(rnd, "hard", true), scaleQ(rnd, "hard", true)],
   what: (rnd: Rnd): Question[] => { const g = shuffled(rnd, [0, 1, 2, 3, 0, 1]); return six((i, level) => measureWhat(rnd, level, g[i] * 3 + Math.floor(i / 2))); }, // easy: how long or tall; medium: which is longer; hard: does it fit
-  compare: (rnd: Rnd): Question[] => [lenPick(rnd, "easy", "longest", true), hPick(rnd, "easy", "tallest", true), scaleQ(rnd, "medium", false), fillPick(rnd, "medium", true), lifeQ(rnd, "hard", "heavy", true), measureWhat(rnd, "hard", int(rnd, 0, 11))],
+  compare: (rnd: Rnd): Question[] => [lenPick(rnd, "easy", "longest", true), hPick(rnd, "easy", "tallest", true), scaleQ(rnd, "medium", false), fillPick(rnd, "medium", true), lifeQ(rnd, "hard", "heavy", true), lifeQ(rnd, "hard", "holds", rnd() < 0.5)],
   trainsLong: (rnd: Rnd): Question[] => [unitsQ(rnd, "easy", "cube", true, int(rnd, 3, 5)), unitsQ(rnd, "easy", "cube", true, int(rnd, 4, 6)), unitsQ(rnd, "medium", "cube", true, int(rnd, 6, 8)), unitsDiff(rnd, "medium", "cube", true), unitsQ(rnd, "hard", "cube", true, int(rnd, 8, 10)), rightWay(rnd, "hard", "cube", true)],
   trainsTall: (rnd: Rnd): Question[] => [unitsQ(rnd, "easy", "cube", false, int(rnd, 3, 5)), unitsQ(rnd, "easy", "cube", false, int(rnd, 4, 6)), unitsQ(rnd, "medium", "cube", false, int(rnd, 6, 8)), unitsDiff(rnd, "medium", "cube", false), unitsQ(rnd, "hard", "cube", false, int(rnd, 8, 10)), rightWay(rnd, "hard", "cube", false)],
   objects: (rnd: Rnd): Question[] => [unitsQ(rnd, "easy", "clip", true, int(rnd, 2, 4)), unitsQ(rnd, "easy", "clip", true, int(rnd, 3, 6)), rightWay(rnd, "medium", "clip", true), unitsQ(rnd, "medium", "clip", true, int(rnd, 5, 8)), unitsDiff(rnd, "hard", "clip", true), rightWay(rnd, "hard", "clip", true)],
@@ -148,7 +148,7 @@ const I14 = {
   holds: [HOLD14, { heading: "Things from life", text: "Think of how much water each thing can hold when full: a big thing like a pond holds much more than a small one." }, ex("A watering can holds more water than a glass: it needs **more** glasses to fill it.")],
   weight: [WEIGHT14, { heading: "Things from life", text: "Think of how heavy each thing is to lift: a heavy thing is hard to lift, a light thing is easy." }, ex("A pillow is **lighter** than a chair: it is easier to lift.")],
   what: [WHAT14, ex("To find out how far a frog can jump, you measure **its length**.")],
-  compare: [LONG14, TALL14, WEIGHT14, HOLD14, WHAT14],
+  compare: [LONG14, TALL14, WEIGHT14, HOLD14],
   trains: [UNITS14, { heading: "Comparing", text: "The thing with more units is longer, or taller. To find how much longer, count on from the smaller number to the greater one." }, ex("A spoon is 4 cubes long and a fork is 3 cubes long: the spoon is **1** cube longer.")],
   objects: [UNITS14, { heading: "The right way", text: "Start at one end. No gaps between the units, and no units on top of each other. Stop at the other end." }, ex("A shoe measured with 9 paper clips end to end is **9** paper clips long.")],
 };

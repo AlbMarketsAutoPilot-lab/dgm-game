@@ -115,7 +115,7 @@ export function geoMany(items: GeoShape[], letters = false, grid = false, two = 
  * L (left ring only), B (both), R (right ring only), O (outside both). */
 /** `n` (Grade 4 Topic 8): a number in its place, written in place of a shape. */
 export type VennItem = { shape?: GeoShape; s?: SolidKind; n?: number; c: number; where: "L" | "B" | "R" | "O" };
-const SLOTS: Record<VennItem["where"], Pt[]> = { L: [[62, 92], [66, 146], [40, 120]], B: [[150, 90], [150, 146]], R: [[238, 92], [234, 146], [260, 120]], O: [[26, 34], [274, 34], [26, 206], [274, 206]] };
+const SLOTS: Record<VennItem["where"], Pt[]> = { L: [[64, 78], [60, 120], [64, 162]], B: [[150, 90], [150, 146]], R: [[236, 78], [240, 120], [236, 162]], O: [[26, 206], [274, 206], [26, 34], [274, 34]] };
 /** Numbers (Grade 4): inside each ring clear of its edge, and outside at the bottom corners, clear of the rings' names. */
 const NSLOTS: Record<VennItem["where"], Pt[]> = { L: [[58, 92], [72, 130], [62, 166]], B: [[150, 96], [150, 150]], R: [[242, 92], [228, 130], [238, 166]], O: [[26, 206], [274, 206]] };
 export function venn2(left: string, right: string, items: VennItem[]): string {

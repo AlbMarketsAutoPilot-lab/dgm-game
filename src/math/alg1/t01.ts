@@ -564,7 +564,7 @@ const sms: Gen[] = [
   solI(m1), solI(m2), solI(m3),
   retry((r, l) => {
     const q = pick(r, [m1, m2, mf(() => pick(r, [2, 3, 4, 5]), false)])(r), s = q && iqX(q); if (!q || !s) return undefined; const u1 = up(s.w), x = nv(s.x), fl = u1 ? Math.ceil(x) : Math.floor(x), a = Number.isInteger(x) && isOpen(s.w) ? x + (u1 ? 1 : -1) : fl, d = u1 ? 1 : -1, w = u1 ? "least" : "greatest", v = q.e.v; if (!a) return undefined;
-    return sq(r, l, form(r, `What is the ${w} integer that satisfies ${iqT(q)}?`, `Which ${w} integer is a solution of ${iqT(q)}?`), i1(a), [[i1(a - d), `${Z(a - d)} is not a solution: ${v} must be ${SAY[s.w]} ${rf(s.x)}.`], [i1(a + d), `${Z(a + d)} is a solution, but ${Z(a)} is ${u1 ? "less" : "greater"} and fits, too.`], [i1(-a), "The number is right, but its sign is wrong."]], `${iqW(q)} The ${w} integer that fits is ${Z(a)}.`);
+    return sq(r, l, form(r, `What is the ${w} integer that satisfies ${iqT(q)}?`, `What is the ${w} integer that is a solution of ${iqT(q)}?`), i1(a), [[i1(a - d), `${Z(a - d)} is not a solution: ${v} must be ${SAY[s.w]} ${rf(s.x)}.`], [i1(a + d), `${Z(a + d)} is a solution, but ${Z(a)} is ${u1 ? "less" : "greater"} and fits, too.`], [i1(-a), "The number is right, but its sign is wrong."]], `${iqW(q)} The ${w} integer that fits is ${Z(a)}.`);
   }),
   solI((r) => (half(r) ? mf(() => pick(r, [2, 3, 4, 5]), false) : mF)(r)),
   retry((r, l) => {

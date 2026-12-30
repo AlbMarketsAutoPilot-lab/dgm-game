@@ -37,15 +37,16 @@ export function beaker(cups: Beaker[]): string {
 export function dial(max: number, step: number, lab: number, v: number, unit: "g" | "kg" | "oz" | "lb"): string {
   const W = 320, H = 222, cx = W / 2, cy = 172, R = 140;
   const at = (val: number, r: number): [number, number] => { const a = Math.PI * (1 - val / max); return [cx + r * Math.cos(a), cy - r * Math.sin(a)]; };
-  let s = card(W, H);
+  let s = card(W, H), nums = "";
   s += `<path d="M${cx - R - 6} ${cy + 40}V${cy}A${R + 6} ${R + 6} 0 0 1 ${cx + R + 6} ${cy}V${cy + 40}Z" fill="${C.red}" ${S}/><path d="M${cx - R + 4} ${cy + 32}V${cy}A${R - 4} ${R - 4} 0 0 1 ${cx + R - 4} ${cy}V${cy + 32}Z" fill="${C.white}" ${S2}/>`;
   for (let k = 0; k <= max; k += step) {
     const big = k % lab === 0, [x1, y1] = at(k, R - 6), [x2, y2] = at(k, R - (big ? 24 : 15));
     s += `<path d="M${f2(x1)} ${f2(y1)}L${f2(x2)} ${f2(y2)}" stroke="${INK}" stroke-width="${big ? 2.8 : 1.6}"/>`;
-    if (big) { const [x, y] = at(k, R - 46); s += txt(x, y + 8, k, String(max).length > 3 ? 20 : 22); }
+    // the numbers stand over the needle with a white edge: the needle never hides one
+    if (big) { const [x, y] = at(k, R - 46); nums += txt(x, y + 8, k, String(max).length > 3 ? 20 : 22).replace("<text ", `<text stroke="${C.white}" stroke-width="5" stroke-linejoin="round" paint-order="stroke" `); }
   }
   s += txt(cx, cy + 30, unit, 22);
   const [nx, ny] = at(v, R - 18);
-  s += `<path d="M${cx} ${cy}L${f2(nx)} ${f2(ny)}" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M${cx} ${cy}L${f2(nx)} ${f2(ny)}" stroke="${C.red}" stroke-width="3.5" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="9" fill="${C.gold}" ${S2}/>`;
+  s += `<path d="M${cx} ${cy}L${f2(nx)} ${f2(ny)}" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M${cx} ${cy}L${f2(nx)} ${f2(ny)}" stroke="${C.red}" stroke-width="3.5" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="9" fill="${C.gold}" ${S2}/>` + nums;
   return svg(W, H, `A scale with a dial from 0 to ${max} ${unit}, a mark every ${step} ${unit} and a number every ${lab}; the needle points at ${v} ${unit}.`, s);
 }

@@ -247,7 +247,7 @@ function shQ(level: Level, question: string, right: Sh, cands: [Sh, string][], w
 }
 const divWhy = (n: number, core: Sh[]) => {
   const L = core.length, q = Math.floor(n / L), r = n % L;
-  return r ? `The core has ${L} shapes. ${cm(n)} ${D} ${L} = ${q} R${r}: after ${q} whole cores comes the ${ord(r)} shape of the core.` : `The core has ${L} shapes. ${cm(n)} ${D} ${L} = ${q} with no remainder: the ${ord(n)} shape ends a core, so it is the last shape of the core.`;
+  return r ? `The core has ${L} shapes. ${cm(n)} ${D} ${L} = ${q} R ${r}: after ${q} whole cores comes the ${ord(r)} shape of the core.` : `The core has ${L} shapes. ${cm(n)} ${D} ${L} = ${q} with no remainder: the ${ord(n)} shape ends a core, so it is the last shape of the core.`;
 };
 
 // ---- 14.3.1 extend ----
@@ -264,7 +264,7 @@ const nthSh = (big: boolean): Gen => (rnd, level) => {
 /** "How many green squares are in the first 40 shapes?" */
 const howMany = (rnd: Rnd, level: Level, core: Sh[], n: number, question: (x: Sh) => string, pic?: CountPic) => {
   const L = core.length, kinds = core.filter((x, i) => core.findIndex((y) => same(x, y)) === i), x = pick(rnd, kinds), per = core.filter((y) => same(x, y)).length, q = Math.floor(n / L), r = n % L, left = core.slice(0, r).filter((y) => same(x, y)).length, ans = q * per + left;
-  const how = `${cm(n)} ${D} ${L} = ${q}${r ? ` R${r}` : ""}: ${q} cores with ${per} ${per === 1 ? sn(x.s) : pl(x.s)} each make ${q * per}${r ? `, and the ${r === 1 ? "1 shape" : `${r} shapes`} left over ${r === 1 ? "has" : "have"} ${left === 0 ? "none" : `${left} more`}` : ""}.`;
+  const how = `${cm(n)} ${D} ${L} = ${q}${r ? ` R ${r}` : ""}: ${q} cores with ${per} ${per === 1 ? sn(x.s) : pl(x.s)} each make ${q * per}${r ? `, and the ${r === 1 ? "1 shape" : `${r} shapes`} left over ${r === 1 ? "has" : "have"} ${left === 0 ? "none" : `${left} more`}` : ""}.`;
   return nqC(level, question(x), ans, [
     ...(left ? [[q * per, `Count the ${pl(x.s)} in the shapes left over too. ${how}`]] as Cand[] : []), [(q + 1) * per, `There are only ${q} whole cores. ${how}`],
     [n - ans, `That is how many other shapes there are. ${how}`], [q, `That is how many cores there are. ${how}`],
@@ -276,6 +276,7 @@ const countSh = (big: boolean): Gen => (rnd, level) => {
 };
 
 // ---- 14.3.2 make ----
+const cap14 = (s: string) => s[0].toUpperCase() + s.slice(1);
 const nameS = (l: Sh[]) => l.map((x) => sn(x.s)).join(", ");
 /** "Rosa starts with the core … and repeats it. Which row shows her pattern?" */
 const rowQ: Gen = (rnd, level) => re(() => {
@@ -295,7 +296,7 @@ const rowQ: Gen = (rnd, level) => re(() => {
 /** "What is the core of this pattern?" */
 const coreQ: Gen = (rnd, level) => {
   const core = coreOf(rnd, pick(rnd, CORES[level])), L = core.length, k = Math.min(12, 3 * L), uniq = core.filter((x, i) => core.findIndex((y) => same(x, y)) === i);
-  const why = `${nameS(core)} is the shortest part that repeats again and again from the 1st shape.`;
+  const why = `${cap14(nameS(core))} is the shortest part that repeats again and again from the 1st shape.`;
   const c: [Sh[], string][] = [
     [core.slice(0, L - 1), `After ${nameS(core.slice(0, L - 1))} the pattern does not start again. ${why}`],
     [rep(core, L + 1), `That is longer than the core: the core starts again at the ${ord(L + 1)} shape. ${why}`],
@@ -305,7 +306,7 @@ const coreQ: Gen = (rnd, level) => {
   // each answer is a picture of its shapes (a written list can be too long for a phone held sideways)
   const pics: Record<string, CountPic> = { [nameS(core)]: rowPic(core, false) };
   for (const [l] of c) pics[nameS(l)] ??= rowPic(l, false);
-  const q = textQ(level, "What is the core of this pattern?", nameS(core), c.map(([l, t]): TCand => [nameS(l), t]), why, { pic: rowPic(rep(core, k), false, true) });
+  const q = textQ(level, "What is the core of this pattern?", nameS(core), c.map(([l, t]): TCand => [nameS(l), t]), `${nameS(core)}: the shortest part that repeats again and again from the 1st shape.`, { pic: rowPic(rep(core, k), false, true) });
   return { ...q, optionPics: Object.fromEntries([q.answer, ...q.wrong.map((w) => w.option)].map((o) => [o, pics[o]])) };
 };
 const makeCount = (big: boolean): Gen => (rnd, level) => {
@@ -316,7 +317,7 @@ const makeCount = (big: boolean): Gen => (rnd, level) => {
 const wholeQ: Gen = (rnd, level) => {
   const core = coreOf(rnd, pick(rnd, CORES[level].filter((f) => f.length > 2))), L = core.length, q = int(rnd, 6, level === "hard" ? 25 : 12), n = q * L, name = who(rnd);
   const how = `A pattern that ends with a whole core has a number of shapes that is a multiple of ${L}: ${q} ${X} ${L} = ${n}.`;
-  const c = [n - 1, n + 1, n + 2, n - 2, n + L + 1].filter((x) => x % L).map((x): Cand => [x, `${x} ${D} ${L} = ${Math.floor(x / L)} R${x % L}: the last core is not whole. ${how}`]);
+  const c = [n - 1, n + 1, n + 2, n - 2, n + L + 1].filter((x) => x % L).map((x): Cand => [x, `${x} ${D} ${L} = ${Math.floor(x / L)} R ${x % L}: the last core is not whole. ${how}`]);
   return nqC(level, `${name} makes a pattern with the core ${coreT(core)} and stops at the end of a whole core. How many shapes could the pattern have?`, n, c, how, 1);
 };
 

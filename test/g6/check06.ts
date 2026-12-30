@@ -62,7 +62,7 @@ const RULES: Record<string, Rule[]> = {
     [X("^(?:The blue part is|Blue stands for) #\\. How much (?:is the white part|does white stand for)\\?$"), (m, q) => { const s = strip(q).s; return cnt((n(m[1]) * (1 - s)) / s); }],
     [X("^A \\w+ costs \\$#\\. How much is #% of that\\?$"), (m, q) => { expect(near(strip(q).s, pc(m[2]))).toBe(true); return D(n(m[1]) * pc(m[2])); }],
     [X("^How many dollars are #% of \\$#\\?$"), (m, q) => { expect(near(strip(q).s, pc(m[1]))).toBe(true); return D(n(m[2]) * pc(m[1])); }],
-    [X("^(?:The (\\w+) part has # more than (\\w+)\\. How much is 100%|There is # more (\\w+) than (\\w+)\\. How much is the strip)\\?$"), (m, q) => { const s = strip(q).s, d = n(m[2] ?? m[4]), g = m[1] ?? m[5]; expect(["blue", "white"]).toContain(g); return cnt(d / (g === "blue" ? 2 * s - 1 : 1 - 2 * s)); }],
+    [X("^(?:The (\\w+) part has # more than (\\w+)\\. How much is 100%|There is # more (\\w+) than (\\w+)\\. How much is the whole strip)\\?$"), (m, q) => { const s = strip(q).s, d = n(m[2] ?? m[4]), g = m[1] ?? m[5]; expect(["blue", "white"]).toContain(g); return cnt(d / (g === "blue" ? 2 * s - 1 : 1 - 2 * s)); }],
     [X("^(?:The blue part is|Blue stands for) #\\. How much is #% of the strip\\?$"), (m, q) => cnt((n(m[1]) / strip(q).s) * pc(m[2]))],
   ],
   "6.1.3": [
@@ -136,13 +136,13 @@ const RULES: Record<string, Rule[]> = {
   ],
   "6.5.5": [
     [X("^A \\w+ costs \\$#\\. The sales tax is #%\\. (?:How much is the tax|How many dollars of tax do you pay)\\?$"), (m) => D(n(m[1]) * pc(m[2]))],
-    [X("^(?:\\w+ gets a haircut for \\$# and adds a #% tip\\. How much does \\w+ pay in all|A meal costs \\$#\\. \\w+ leaves a tip of #%\\. How much is that together)\\?$"), (m) => D(n(m[1] ?? m[3]) * (1 + pc(m[2] ?? m[4])))],
+    [X("^(?:\\w+ gets a haircut for \\$# and adds an? #% tip\\. How much does \\w+ pay in all|A meal costs \\$#\\. \\w+ leaves a tip of #%\\. How much is that together)\\?$"), (m) => D(n(m[1] ?? m[3]) * (1 + pc(m[2] ?? m[4])))],
     [X("^(?:A store buys a radio for|A bike shop pays|A furniture store buys a chair for) \\$#(?: for a bike rack)?\\. The mark-up is #%\\. (?:What is the price in the store|How much does a customer pay for it|For how much is it sold)\\?$"), (m) => D(n(m[1]) * (1 + pc(m[2])))],
     [X("^\\w+ sells phones and earns \\$# a week plus #% of the sales\\. This week the sales are \\$#\\. How much does \\w+ earn\\?$"), (m) => D(n(m[1]) + pc(m[2]) * n(m[3]))],
     [X("^\\w+ works in a shoe store for \\$# a week and a commission of #% of all sales\\. How much is that for sales of \\$#\\?$"), (m) => D(n(m[1]) + pc(m[2]) * n(m[3]))],
     [X("^\\w+ (?:earns|has) \\$# (?:on Saturday and saves|and gives) #% of it(?: to an animal shelter)?\\. (?:How much money can \\w+ still spend|How much money is left)\\?$"), (m) => D(n(m[1]) * off(m[2]))],
     [X("\\$#(?: without tax and|\\. With the tip, \\w+ pays| and sells it for) \\$#(?: with tax)?\\. What percent is the (?:tax|tip|mark-up)\\?$"), (m) => P(n(m[2]) / n(m[1]) - 1)],
-    [X("^The food in a restaurant costs \\$#\\. (?:\\w+ pays|There is) #% tax,? and (?:\\w+ adds )?a #% tip, both on the (?:price of the food|food only)\\. How much (?:is the bill|does \\w+ pay) in all\\?$"), (m) => { cents(n(m[1]) * pc(m[2])); return D(n(m[1]) * (1 + pc(m[2]) + pc(m[3]))); }],
+    [X("^The food in a restaurant costs \\$#\\. (?:\\w+ pays|There is) #% tax,? and (?:\\w+ adds )?an? #% tip, both on the (?:price of the food|food only)\\. How much (?:is the bill|does \\w+ pay) in all\\?$"), (m) => { cents(n(m[1]) * pc(m[2])); return D(n(m[1]) * (1 + pc(m[2]) + pc(m[3]))); }],
     [X("^A store buys a tent for \\$# and marks it up by #%\\. (?:Then #% sales tax is added\\. How much does a customer pay|A customer also pays #% sales tax on the new price\\. How much is that in all)\\?$"), (m) => D(cents(n(m[1]) * (1 + pc(m[2]))) * (1 + pc(m[3] ?? m[4])))],
   ],
   "6.5.6": [
@@ -165,7 +165,7 @@ const RULES: Record<string, Rule[]> = {
     [X("^Blue is (?:sold|read|used)\\. # (?:tickets|pages|stickers) are left\\. (?:How many were there|How long is the book)\\?$"), (m, q) => cnt(n(m[1]) / (1 - strip(q).s))],
     [X("^(?:This year is #% of last year\\. How much was last year|# is #% of last year's number\\. What was that)\\?$"), (m, q) => { const p = pic(q, "tdia"), [a, b] = p.rows.map((r) => r[1]); expect(near(b / a, pc(m[1] ?? m[3])) && p.vals![0] === "?").toBe(true); if (m[2]) expect(p.vals![1]).toBe(n(m[2])); return cnt((n(p.vals![1]) * a) / b); }],
     [X("^(?:This year is #% of last year\\. How much is this year|Last year was #\\. This year is #% of that\\. How much)\\?$"), (m, q) => { const p = pic(q, "tdia"), [a, b] = p.rows.map((r) => r[1]); expect(near(b / a, pc(m[1] ?? m[3])) && p.vals![1] === "?").toBe(true); if (m[2]) expect(p.vals![0]).toBe(n(m[2])); return cnt((n(p.vals![0]) * b) / a); }],
-    [X("^Blue is also #% of a new strip\\. (?:How much is it all|What is its 100%)\\?$"), (m, q) => { const s = strip(q); return cnt((n(s.whole) * s.s) / pc(m[1])); }],
+    [X("^Blue is also #% of a new strip\\. (?:How much is the whole new strip|What is its 100%)\\?$"), (m, q) => { const s = strip(q); return cnt((n(s.whole) * s.s) / pc(m[1])); }],
     [X("^(?:\\w+ has \\$# for a trip\\. How much more makes #%|A team has \\$#\\. How many dollars are missing to #%)\\?$"), (m, q) => { const s = strip(q), v = n(m[1] ?? m[3]); expect([s.part, s.whole]).toEqual([v, "?"]); return D(Math.round((v / s.s) * (pc(m[2] ?? m[4]) - s.s) * 100) / 100); }],
   ],
   "6.6.3": [

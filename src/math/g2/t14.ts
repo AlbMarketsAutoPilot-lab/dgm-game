@@ -12,9 +12,10 @@ import { cap, ex, type GkChapter, int, NAMES, pick, type Rnd, shuffled, six } fr
 import { textQ } from "../g1";
 import type { CountPic } from "../../render/art-count";
 import { C, nq9, re9 } from "./shared";
+import { second } from "./twin";
 import { both, isUS, sys } from "../both";
 import { absDig10 } from "./t10";
-import { COL12, L12, pl12, some12, UW12 } from "./t12";
+import { COL12, L12, pl12, some12, UW12 } from "./length12";
 import { ell13 } from "./t13";
 
 type U14 = "in" | "ft" | "yd" | "cm" | "m";
@@ -322,7 +323,7 @@ function fenceMore14(rnd: Rnd, level: Level): Question {
     const l = int(rnd, 12, 25), w = int(rnd, 6, 15), P = 2 * (l + w), up = int(rnd, 11, P - 11), r = P - up;
     if (P > 99 || w >= l || up % 10 === 0) return undefined;
     const why = `First the perimeter: ${plus14([l, w, l, w])} = ${P}. Then take away what is up: ${P} − ${up} = ${r}.`;
-    return nq14(level, `${N} puts a fence around a rectangle garden, ${L12(l, u)} long and ${L12(w, u)} wide. ${L12(up, u)} of fence are up already. How many more ${pl12(u)} of fence are needed?`, r,
+    return nq14(level, `${N} puts a fence around a garden shaped like a rectangle, ${L12(l, u)} long and ${L12(w, u)} wide. ${L12(up, u)} of fence are up already. How many more ${pl12(u)} of fence are needed?`, r,
       [[P, `${P} is the whole fence; some is up already. ${why}`], [l + w - up > 0 ? l + w - up : P - l, `The fence goes around all 4 sides. ${why}`], [r + 10, `Check the tens: 10 too many. ${why}`], [P + up, `The part that is up is taken away. ${why}`]], `${r}. ${why}`);
   });
 }
@@ -582,16 +583,13 @@ const T14I = {
   tools: [TAPE14I, ex("A scarf lies from the 112 mark to the 147 mark: count on 8 to 120, then 27 to 147, so **the scarf is 35 centimeters long**.")],
 };
 
+/** 14.1.2 is in the player's system; 14.1.3 has its own stories (`second` in twin.ts), never those of 14.1.2 again. */
+const first14 = (): GkChapter => ({ ...C("14.1.2", T14I.metric, T14.metric), us: { intro: T14I.customary, quiz: C("14.1.2", T14I.customary, T14.customary).quiz } });
 /** The chapters of Topic 14, in course order. */
-/** 14.1.2 (inches, feet, yards) and 14.1.3 (centimeters, meters): each one's other version is the other chapter. */
-const twin14 = (id: string, own: "customary" | "metric", other: "customary" | "metric", metric: boolean): GkChapter => {
-  const [m, u] = metric ? [own, other] : [other, own];
-  return { ...C(id, T14I[m], T14[m]), us: { intro: T14I[u], quiz: C(id, T14I[u], T14[u]).quiz } };
-};
 export const CHAPTERS: GkChapter[] = [
   both(C("14.1.1", T14I.longerShorter, T14.longerShorter)),
-  twin14("14.1.2", "customary", "metric", false),
-  twin14("14.1.3", "metric", "customary", true),
+  first14(),
+  second("14.1.3"),
   both(C("14.1.4", T14I.periRect, T14.periRect)),
   both(C("14.1.5", T14I.perimeter, T14.perimeter)),
   both(C("14.1.6", T14I.periStories, T14.periStories)),

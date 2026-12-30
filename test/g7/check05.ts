@@ -104,7 +104,7 @@ const WH: [RegExp, (n: string[]) => string][] = [
   [/^A bowling hall costs.*at most \$\d+\. How many players are possible at most\?$/, (n) => `${n[0]} + ${n[1]}x ≤ ${n[2]}`], [/^A party room costs.*at most \$\d+\. How many guests are possible at most\?$/, (n) => `${n[0]} + (${n[1]} + ${n[2]})x ≤ ${n[3]}`],
   [/with a newspaper and .* with a dog\. After how many weeks is it at least .* for the first time\?$/, (n) => `${n[0]} + (${n[1]} + ${n[2]})x ≥ ${n[3]}`],
 ];
-const EQ = "[^?;“”]+? [=<>≤≥] [^?;“”]+?";
+const EQ = '[^?;"]+? [=<>≤≥] [^?;"]+?';
 
 export function checkT5(q: Question, id: string): boolean | null {
   const s = clean(q.question), A = clean(q.answer), W = q.wrong.map((w) => clean(w.option)), all = [A, ...W], right = clean(q.right), wt = q.wrong.map((w) => clean(w.text));
@@ -159,7 +159,7 @@ export function checkT5(q: Question, id: string): boolean | null {
   if ((m = /^The solutions of (.+) are (.+)\. Which number is missing\?$/.exec(s)) || (m = /^(.+) has the solutions (.+)\. Find the missing number\.$/.exec(s))) { const z = solve(m[2]); worked(right); return only((o) => { const t = m![1].replace(/___(?=[a-z])/, `${o} × `).replace("___", `(${o})`); return same(solve(t), z); }); }
   if (/does the sign stay|does the sign not turn|does the sign turn around when|must you turn the sign/.test(s)) { const stay = /stay|not turn/.test(s); return only((o) => { const [l, w] = o.split(/ ([<>≤≥]) /); expect(l).toMatch(/[a-z]/); return (solve(o).q === w) === stay; }); }
   // ---- words ----
-  if ((m = /^“(.+)\.” Which equation says this\?$/.exec(s)) || (m = /^Which equation means: (.+)\?$/.exec(s))) return isS(solve(sentence(m[1])), false);
+  if ((m = /^"(.+)\." Which equation says this\?$/.exec(s)) || (m = /^Which equation means: (.+)\?$/.exec(s))) return isS(solve(sentence(m[1])), false);
   if ((m = /^Which sentence says (.+)\?$/.exec(s)) || (m = /^Read (.+)\. Which sentence means the same\?$/.exec(s))) { worked(right); const z = solve(m[1]); return only((o) => same(solve(sentence(o)), z)); }
   if ((m = /Which story (?:fits|belongs to) (.+)\?$/.exec(s))) { worked(right); const z = solve(m[1]); return only((o) => same(solve(ticket(o)), z)); }
   if ((m = /^A \w+ is (\d+) longer than it is wide\. Its perimeter is (\d+)\. How (long|wide) is it\?$/.exec(s))) { const w = (Number(m[2]) / 2 - Number(m[1])) / 2; return isN(m[3] === "wide" ? w : w + Number(m[1]), { q: "=", n: w }); }

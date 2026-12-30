@@ -37,6 +37,7 @@
 | 9 | Sun 18 | Family playtest → bug list → fixes | fixes | **Low/Medium** | Yes |
 | H ✅ | 21–22 Oct | **Step H** (lanterns, no kick-out, Easy/Normal robots): `docs/prompts/StepH_lanterns.md`; Android 1.1.0 and Windows 1.1.0.0 | `src/*` | High | – ✅ |
 | I | 25 Nov → | **Step I** (new rules v3, Mr. Lin, the Lantern Festival redesigned, Records, How to play, tips; destinations later): plan and every decision in `docs/prompts/StepI_destinations.md`, Part 2. Phases A, B, C, E, F ✅; **audit before G** ✅ (`docs/analysis/audit-2026-11-27.md`, all findings fixed); G (Android 2.0.0, Windows 2.0.0.0) next; D (destinations) after | `src/*`, `data/lantern-festival.json` | High | per phase |
+| Math mode | 29 Nov → | **Math mode M1–M9**: quizzes before Bonus cards and area bonuses, nicknames, Math Quizzes, gifts, and the course from Kindergarten to Algebra 1: `docs/prompts/MathMode.md`, record in `docs/prompts/MathMode_done.md` | `src/math/*`, `data/math/*` | High | per Topic |
 
 ## Notes
 

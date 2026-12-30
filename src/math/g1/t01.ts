@@ -3,7 +3,7 @@
 import { ADD, addQ, awayPic, cap, CROSS, ex, exAdd, exSub, FACTS, four, type GkChapter, int, make, many, MATCH, MINUS, NAMES, NOUN, of, oneTrue, onFrom, type Opt, PARTS, pick, pickOne, type Rnd, sentencePickSub, shuffled, six, STORY, STORY_PICS, STORY7, storyQ, storySentence, storySentenceSub, storySub, SUB, subQ, SUBSENT, sumPic, THINGS4, train2, trainOff, W } from "../gk";
 import type { IntroPart, Level, Question } from "../course";
 import type { CountPic, CubeColor, Thing } from "../../render/art-count";
-import { addendStory, addStory, apartStory, C, CHANGE, changeQ, cmpStory, cmpUnknown, COMPARE, EQ1, eqPick, exChange, falseOne, firstBlank, fromStory, hopsPic, JUMPS1, leftDiff, leftSum, leftWhole, lineJumps, lp1, MODEL_SENT, MOREFEWER, NOTWAY1, noun, SENT1, sk1, START1, startAdd, startSub, STORIES1, TF1, togetherStory, trueOne, trueSides, wayNot, whyGreater } from "./shared";
+import { addendStory, addStory, apartStory, C, CHANGE, changeQ, cmpStory, cmpUnknown, COMPARE, EQ1, eqPick, exChange, falseOne, firstBlank, fromStory, hopsPic, JUMPS1, leftDiff, leftSum, leftWhole, lineJumps, lp1, MODEL_SENT, MOREFEWER, NOTWAY1, noun, SENT1, sk1, START1, startAdd, startSub, STORIES1, TF1, togetherStory, trueOne, trueSides, wayNot, whyGreater, minusWhy } from "./shared";
 
 /** A cube-train story of two children's cubes put together (red and blue, as the picture shows them). */
 function joinTrains(rnd: Rnd, level: Level, a: number, b: number, withPic: boolean): Question {
@@ -32,7 +32,7 @@ function trainChange(rnd: Rnd, level: Level, a: number, b: number, withPic: bool
 function trainTakeChange(rnd: Rnd, level: Level, n: number, k: number, withPic: boolean): Question {
   const r = n - k, N = pick(rnd, NAMES), opts = four(rnd, k, 0, 10);
   return make(level, `${N}'s train has ${n} cubes. ${N} takes some off. Now the train has ${of(r, NOUN.cube)}. How many cubes did ${N} take off?`, String(k), opts.filter((o) => o !== k).map((o) => [String(o),
-    o === r ? `${r} is how many cubes are left. Find how many came off: ${n} ${MINUS} ${r} = ${k}.` : o === n ? `${n} is the whole train before. Find how many came off: ${n} ${MINUS} ${r} = ${k}.` : `${n} ${MINUS} ${o} = ${n - o}, not ${r}.`]),
+    o === r ? `${r} is how many cubes are left. Find how many came off: ${n} ${MINUS} ${r} = ${k}.` : o === n ? `${n} is the whole train before. Find how many came off: ${n} ${MINUS} ${r} = ${k}.` : minusWhy(n, o, r)]),
   `${k}. ${r} and ${k} make ${n}, so ${n} ${MINUS} ${r} = ${k}.`, { shuffle: true, ...(withPic ? { pic: trainOff(rnd, n, k) } : {}) });
 }
 /** "Mei's train has 4 cubes. Mei snaps on 3 more cubes. How many cubes long is the train now?" */
@@ -59,6 +59,24 @@ function equalize(rnd: Rnd, level: Level, tA: Thing, tB: Thing, a: number, b: nu
   return make(level, `How many more ${B[1]} are needed to have as many ${B[1]} as ${A[1]}?`, String(d), opts.filter((o) => o !== d).map((o) => [String(o),
     o === a ? `${a} is how many ${A[1]} there are. Find how many ${B[1]} are missing: ${a} ${MINUS} ${b} = ${d}.` : o === b ? `${b} is how many ${B[1]} there are now. Find how many are missing: ${a} ${MINUS} ${b} = ${d}.` : `${b} + ${o} = ${b + o}, not ${a}.`]),
   `${d}. ${b} + ${d} = ${a}: with ${d} more there are as many ${B[1]} as ${A[1]}.`, { shuffle: true, pic: { kind: "pair", top: many(a, tA), bottom: many(b, tB), match: true } });
+}
+/** Two groups in a picture, one row under the other, the smaller one first. */
+const twoRows = (tA: Thing, tB: Thing, a: number, b: number): Partial<Question> => ({ pic: { kind: "pair", top: many(b, tB), bottom: many(a, tA), match: false } });
+/** "How many fewer hearts are there than stars?" (a stars, b hearts, a > b) */
+function fewerQ(rnd: Rnd, level: Level, tA: Thing, tB: Thing, a: number, b: number): Question {
+  const d = a - b, A = NOUN[tA], B = NOUN[tB], opts = four(rnd, d, 0, 10), why = `${of(a, A)} and ${of(b, B)}: ${a} ${MINUS} ${b} = ${d}.`;
+  return make(level, `How many fewer ${B[1]} are there than ${A[1]}?`, String(d), opts.filter((o) => o !== d).map((o) => [String(o), o === b ? `${b} is how many ${B[1]} there are. ${why}` : o === a ? `${a} is how many ${A[1]} there are. ${why}` : `Count both rows again. ${why}`]), `${d}. ${why}`, { shuffle: true, ...twoRows(tA, tB, a, b) });
+}
+/** "How many stars must go away to leave as many stars as hearts?" */
+function takeToMatch(rnd: Rnd, level: Level, tA: Thing, tB: Thing, a: number, b: number): Question {
+  const d = a - b, A = NOUN[tA], B = NOUN[tB], opts = four(rnd, d, 0, 10), why = `There are ${a} ${A[1]}. To leave ${b}, take away ${d}: ${a} ${MINUS} ${d} = ${b}.`;
+  return make(level, `How many ${A[1]} must go away to leave as many ${A[1]} as ${B[1]}?`, String(d), opts.filter((o) => o !== d).map((o) => [String(o), o === a ? `Then no ${A[1]} are left. ${why}` : o > a ? `There are only ${a} ${A[1]}. ${why}` : `${a} ${MINUS} ${o} = ${a - o}, not ${b}. ${why}`]), `${d}. ${why}`, { shuffle: true, ...twoRows(tA, tB, a, b) });
+}
+/** "Which sentence is true?" (more or fewer, and how many) */
+function trueCompare(rnd: Rnd, level: Level, tA: Thing, tB: Thing, a: number, b: number): Question {
+  const d = a - b, A = NOUN[tA], B = NOUN[tB], more = rnd() < 0.5, say = (n: number, w: string, X: (typeof NOUN)[Thing], Y: (typeof NOUN)[Thing]) => `${n} ${w} ${X[n === 1 ? 0 : 1]} than ${Y[1]}`, why = `${of(a, A)} and ${of(b, B)}: ${a} ${MINUS} ${b} = ${d}.`;
+  const r = more ? say(d, "more", A, B) : say(d, "fewer", B, A);
+  return make(level, "Which one is true?", r, [[more ? say(d, "fewer", A, B) : say(d, "more", B, A), `There are more ${A[1]}, not fewer. ${why}`], [more ? say(d + 1, "more", A, B) : say(d + 1, "fewer", B, A), `The word is right, the number is not. ${why}`], [more ? say(b, "fewer", B, A) === say(d, "fewer", B, A) ? say(d + 2, "fewer", B, A) : say(b, "fewer", B, A) : say(b, "more", A, B) === say(d, "more", A, B) ? say(d + 2, "more", A, B) : say(b, "more", A, B), `${b} is how many ${B[1]} there are, not how many more or fewer. ${why}`]], `${r}. ${why}`, twoRows(tA, tB, a, b));
 }
 /** "Which number sentence says this? Nine is the same as four plus five." / "Four plus what number makes nine?" */
 function wordsEq(rnd: Rnd, level: Level, a: number, b: number, form: 0 | 1): Question {
@@ -202,8 +220,8 @@ const T1 = {
   subTrains: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk1(rnd, i); return i % 2 ? trainTakeChange(rnd, level, n, k, i < 4) : trainSub(rnd, level, n, k, i < 4); }),
   takeFrom: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk1(rnd, i); return storySub(rnd, level, fromStory(rnd, n, k, undefined, i), n, k); }),
   subCubes: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk1(rnd, i);
-    return [() => trainSub(rnd, level, n, k, true), () => eqPick(rnd, level, "Which number sentence matches the cubes?", n, k, trainOff(rnd, n, k), "−"), () => trainTakeChange(rnd, level, n, k, true),
-      () => leftDiff(rnd, level, n, k, trainOff(rnd, n, k)), () => trainTakeChange(rnd, level, n, k, false), () => leftDiff(rnd, level, n, k)][i](); }),
+    // never the train stories of 1.4.3 again
+    return i % 2 ? leftDiff(rnd, level, n, k, i < 5 ? trainOff(rnd, n, k) : undefined) : eqPick(rnd, level, "Which number sentence matches the cubes?", n, k, trainOff(rnd, n, k), "−"); }),
   subModel: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk1(rnd, i);
     return i >= 4 ? modelsMatchSub(rnd, level, n, k, (i % 2 ? 0 : 2) as 0 | 2) : eqPick(rnd, level, "Which number sentence does the model show?", n, k, i % 2 ? trainOff(rnd, n, k) : awayPic(pick(rnd, THINGS4), n, k), "−"); }),
   moreStories: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp1(rnd, i); return i === 5 ? cmpUnknown(rnd, level, a, b, "more") : cmpStory(rnd, level, Math.max(a, b) + (a === b ? 1 : 0), Math.min(a, b), "more"); }),
@@ -215,7 +233,7 @@ const T1 = {
     return i === 4 ? cmpUnknown(rnd, level, Math.min(a, b), Math.max(a, b) - Math.min(a, b) || 1, "more") : i === 5 ? cmpUnknown(rnd, level, a + b, Math.min(a, b), "fewer")
       : cmpStory(rnd, level, Math.max(a, b) + (a === b ? 1 : 0), Math.min(a, b), i % 2 ? "fewer" : "more"); }),
   moreFewerPictures: (rnd: Rnd): Question[] => six((i, level) => { const [lo, hi] = [[4, 7], [6, 9], [8, 10]][Math.floor(i / 2)], a = int(rnd, lo, hi), b = int(rnd, Math.max(1, a - 5), a - 1), [tA, tB] = pick(rnd, PAIRS4);
-    return i % 2 ? equalize(rnd, level, tA, tB, a, b) : compareSentence(rnd, level, tA, tB, a, b); }),
+    return i % 3 === 0 ? fewerQ(rnd, level, tA, tB, a, b) : i % 3 === 1 ? takeToMatch(rnd, level, tA, tB, a, b) : trueCompare(rnd, level, tA, tB, a, b); }),
   change: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp1(rnd, i); return i === 5 ? startAdd(rnd, level, a, b) : changeQ(rnd, level, a, b); }),
   changeSentence: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp1(rnd, i); return [() => leftSum(rnd, level, a, b), () => lineJumps(rnd, level, a, a + b), () => changeSentence(rnd, level, a, b),
     () => leftSum(rnd, level, a, b), () => lineJumps(rnd, level, a, a + b), () => changeSentence(rnd, level, a, b)][i](); }),
@@ -234,7 +252,7 @@ const T1 = {
 };
 const MODELS1: IntroPart = { heading: "Models", text: "A model shows a sentence: a number line (start at the dot, one jump for each number added), a ten frame or cube train (one color for each part), or two groups. Its two parts are the sentence's numbers, in the same order." };
 const MODELSSUB1: IntroPart = { heading: "Models", text: "A model of taking away: a number line (start at the dot and jump back), things crossed out, or cubes taken off a train. It starts with the first number and takes away the second." };
-const CUBES1: IntroPart = { heading: "Cube trains", text: "One color shows what there was, the other what was added. If you know the whole train, count on from the first part to the end: that is how many were added." };
+const CUBES1: IntroPart = { heading: "The colors of a train", text: "One color shows what there was, the other what was added. If you know the whole train, count on from the first part to the end: that is how many were added." };
 const TAKEN1: IntroPart = { heading: "How many came off?", text: "If you know the whole train and how many cubes are left, count on from what is left to the whole: that is how many came off." };
 const ONEPART: IntroPart = { heading: "One part unknown", text: "If a story tells the whole and one part, find the other part: count on from the part to the whole." };
 const SOMEMORE: IntroPart = { heading: "Some more", text: "If a story says \"some more\", that number is missing: write ___ for it, as in 20 + ___ = 23." };
@@ -269,14 +287,15 @@ const I1 = {
   subPictureStories: [STORY7, CROSS, SUBSENT, { heading: "Matching a sentence", text: "The first number is how many there were, the number after − is how many were taken away, and the number after = is how many are left." }, exSub],
   subTrains: [STORY7, TAKEN1, SUB, exSub],
   takeFrom: [STORIES1, STORY7, SUB, exSub],
-  subCubes: [SUB, EQ1, TAKEN1, exSub],
+  subCubes: [SUB, EQ1, ex("A train of 13 cubes loses 3 cubes, and 10 are left: **10 = 13 − 3**. In 10 = 13 − ___, the missing number is 3.")],
   subModel: [SUB, CROSS, EQ1, MODELSSUB1, exSub],
   moreStories: [STORIES1, COMPARE, MOREFEWER, exCmp],
   morePictures: [MATCH, COMPAREPIC, exCmp],
   compare100: [TENSFIRST, TRUE_OF, exTens],
   fewerStories: [STORIES1, COMPARE, MOREFEWER, exCmp],
   moreFewerStories: [STORIES1, COMPARE, MOREFEWER, exCmp],
-  moreFewerPictures: [MATCH, COMPAREPIC, exCmp],
+  moreFewerPictures: [{ heading: "More or fewer?", text: "Look at both rows. The row with things left over has more, and the other row has fewer. The same number tells both: how many more, and how many fewer. Take the smaller number away from the bigger one to find it." },
+    { heading: "Making both the same", text: "Take away the things that are left over, and both rows have the same number." }, ex("Ana has 16 apples and Kai has 12 pears: 16 − 12 = 4. There are **4 more apples** than pears, and 4 fewer pears than apples. Take 4 apples away, and there are 12 of each.")],
   change: [STORIES1, CHANGE, START1, exChange],
   changeSentence: [CHANGE, EQ1, JUMPS1, SOMEMORE, ex("23 = 20 + ___: count on from twenty: **3**.")],
   oneUnknown: [STORIES1, CHANGE, ONEPART, START1, exChange],

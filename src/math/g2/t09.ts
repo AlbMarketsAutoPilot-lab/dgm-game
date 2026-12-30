@@ -712,7 +712,7 @@ const STORY9I: IntroPart = { heading: "Skip-counting stories", text: "When the s
 
 const T9I = {
   units: [PV9I, TRADE9I, ex("1 hundred and 8 tens: 1 hundred is 10 tens, and 8 more make **18 tens**. So 18 tens is 1 hundred and 8 tens, 180, and 30 ones are 3 tens.")],
-  countTH: [COUNT9I, ex("Start at 168. Count forward 4 tens: 178, 188, 198, **208**. That is 4 jumps of 10; 1 hundred more would be the next jump of 100.")],
+  countTH: [COUNT9I, ex("Start at 168. Count forward 4 tens: 178, 188, 198, **208**. That is 4 jumps of 10.")],
   models: [MODEL9I, ex("1 flat, 14 rods and 3 cubes: 14 rods are 1 hundred and 4 tens, so the blocks show **2 hundreds, 4 tens and 3 ones**.")],
   digits: [DIGIT9I, ex("Cards 0, 5, 8 and 3: the greatest number takes the biggest cards first, **8, then 5, then 3**: 853. Its tens digit is 5, and a digit 3 more than 2 is 5.")],
   values: [VALUE9I, ex("In 121 the first 1 is worth 100 and the last 1 is worth 1: the first one is worth **99** more.")],

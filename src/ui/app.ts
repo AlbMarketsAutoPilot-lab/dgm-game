@@ -31,7 +31,7 @@ import { boatNeed, finishFace, needTag, needsSix, plainThrow, reachFace } from "
 import { adult, blockFor, findPerson, mathOn, updatePerson } from "../math/progress";
 import { COURSE, loadChapter, loadGrades } from "../math/course";
 import { afterQuiz, offerFor } from "../math/play";
-import { askQuizForArea, askQuizToReceive, askQuizToUse, inviteMathMode, marketGift } from "./math-mode";
+import { askLoadAgain, askQuizForArea, askQuizToReceive, askQuizToUse, inviteMathMode, marketGift } from "./math-mode";
 import { showQuiz } from "./quiz";
 
 export interface Setup {
@@ -276,7 +276,6 @@ export class GameScreen {
     this.onExit(false);
   }
 
-  /** The game screen goes: nothing more is shown or heard from it (audit, B10). */
   /** M7 (owner, 30 Nov 2026): each person plays with the gift their nickname chose; robots, and people without a nickname
    * or a gift, with their tokens. Read when the game starts and whenever the nicknames are picked during it. */
   private icons(): void {
@@ -304,6 +303,7 @@ export class GameScreen {
     this.render();
   }
 
+  /** The game screen goes: nothing more is shown or heard from it (audit, B10). */
   private quit(): void {
     setSeatIcons(null);
     this.guide.close();
@@ -498,7 +498,11 @@ export class GameScreen {
     this.guide.close();
     const kind = (id: string) => { const e = COURSE.find((c) => c.id === id), ch = e ? loadChapter(e) : null; return ch?.kind ?? "number"; };
     const offered = offerFor(p);
-    await loadGrades(offered);
+    while (!(await loadGrades(offered).then(() => true, () => false))) {
+      const guide = this.guide;
+      if (!(await askLoadAgain({ show: (c) => this.talk(c), get text() { return guide.text; }, get ticked() { return guide.ticked; } }))) return false;
+    }
+    this.guide.close();
     const r = await showQuiz(this.screen, offered, { grades: adult(p.age), block: (id) => blockFor(p, id),
       gifts: (x) => newGifts(p, withGifts(afterQuiz(p, x, kind(x.chapter)))).map((g) => g.id) }); // M7: "You unlocked a gift!"
     if (!r?.done) return false;

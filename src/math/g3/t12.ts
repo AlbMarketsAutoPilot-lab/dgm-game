@@ -126,9 +126,10 @@ const egCount: Gen = (rnd, level) => {
   const n = pick(rnd, [3, 4, 6]), s = fairL(rnd, n), A = s.shape === "rect" ? s.w * s.h : 0, k = A / n, why = `${A} squares in ${n} parts of the same area: ${A} ÷ ${n} = ${k} squares in each part. Count the squares of one part to check.`;
   return nq(level, `This rectangle is cut into ${n} parts with the same area. How many squares are in each part?`, k, [[n, `${n} is the number of parts. ${why}`], [A, `That is the whole rectangle. ${why}`], [A - k, `That is all the other parts. ${why}`]], `${k}. ${why}`, { pic: SP(s) });
 };
+const andL = (l: number[]) => `${l.slice(0, -1).join(", ")} and ${l[l.length - 1]}`;
 const egPick: Gen = (rnd, level) => {
   const n = pick(rnd, [2, 3, 4]), z = pick(rnd, sizesFor(n)), others = DEN.filter((m) => m !== n && FAIR[z][m]), m = pick(rnd, others), s = lay(FAIR[z][n]), A = s.shape === "rect" ? s.w * s.h : 0;
-  const ws: [Share, string][] = [[lay(UNFAIR[z][n]), `Its parts have ${areas(lay(UNFAIR[z][n])).join(", ")} squares: not the same area.`], [lay(FAIR[z][m]), `It has ${m} equal parts, not ${n}.`], [lay(UNFAIR[z][m]), `It has ${m} parts, and they are not equal.`]];
+  const ws: [Share, string][] = [[lay(UNFAIR[z][n]), `Its parts have ${andL(areas(lay(UNFAIR[z][n])))} squares: not the same area.`], [lay(FAIR[z][m]), `It has ${m} equal parts, not ${n}.`], [lay(UNFAIR[z][m]), `It has ${m} parts, and they are not equal.`]];
   return pickS(rnd, level, `Which rectangle is cut into ${n} equal parts?`, s, `Each of its ${n} parts has ${A / n} squares: the same area, even where the shapes are different.`, ws, "rectangle");
 };
 const egUnit: Gen = (rnd, level) => {
@@ -139,7 +140,7 @@ const egNot: Gen = (rnd, level) => {
   const n = pick(rnd, [2, 3, 4, 6]), z = pick(rnd, sizesFor(n)), bad = lay(UNFAIR[z][n]), A = bad.shape === "rect" ? bad.w * bad.h : 0;
   const goods = shuffled(rnd, DEN.filter((m) => FAIR[z][m])).map((m): [Share, string] => [lay(FAIR[z][m]), `Each of its ${m} parts has ${A / m} squares: they are equal.`]);
   while (goods.length < 3) goods.push([gridS(...(z.split("x").map(Number) as [number, number])), `Each of its ${A} parts is 1 square: they are equal.`]);
-  return pickS(rnd, level, `Which rectangle is NOT cut into equal parts?`, bad, `Its parts have ${areas(bad).join(", ")} squares: not all the same area.`, goods, "rectangle");
+  return pickS(rnd, level, `Which rectangle is NOT cut into equal parts?`, bad, `Its parts have ${andL(areas(bad))} squares: not all the same area.`, goods, "rectangle");
 };
 /** [rows, columns, squares in a part]: rows × columns squares cut into 2, 3, 4, 6 or 8 parts. */
 const rck = (rnd: Rnd, big: boolean) => re(() => { const r = int(rnd, 2, big ? 6 : 4), c = int(rnd, r, 8), A = r * c, n = pick(rnd, DEN), k = A / n; return Number.isInteger(k) && k >= 2 && k !== n && k !== r && k !== c && A <= 48 && (!big || A >= 20) ? [r, c, k, n] : undefined; });
@@ -168,7 +169,7 @@ const mkGrid: Gen = (rnd, level) => {
 };
 const mkPick: Gen = (rnd, level) => {
   const z = pick(rnd, ["4x3", "4x4", "6x2"]), ns = DEN.filter((m) => FAIR[z][m]), n = pick(rnd, ns), [w, h] = z.split("x").map(Number), A = w * h, nm = who(rnd), m = pick(rnd, ns.filter((x) => x !== n));
-  const ws: [Share, string][] = [[lay(UNFAIR[z][n]), `It has ${n} parts, but they have ${areas(lay(UNFAIR[z][n])).join(", ")} squares.`], [lay(FAIR[z][m]), `It shows ${FN[m][1]}: ${m} equal parts.`], ...ns.filter((x) => x !== n && x !== m).map((x): [Share, string] => [lay(FAIR[z][x]), `It shows ${FN[x][1]}: ${x} equal parts.`]), [lay(UNFAIR[z][m]), `It has ${m} parts, not equal.`]];
+  const ws: [Share, string][] = [[lay(UNFAIR[z][n]), `It has ${n} parts, but they have ${andL(areas(lay(UNFAIR[z][n])))} squares.`], [lay(FAIR[z][m]), `It shows ${FN[m][1]}: ${m} equal parts.`], ...ns.filter((x) => x !== n && x !== m).map((x): [Share, string] => [lay(FAIR[z][x]), `It shows ${FN[x][1]}: ${x} equal parts.`]), [lay(UNFAIR[z][m]), `It has ${m} parts, not equal.`]];
   return pickS(rnd, level, `${nm} wants to cut a tray of ${A} squares into ${FN[n][1]}. Which tray is cut the right way?`, lay(FAIR[z][n]), `It has ${n} parts of ${A / n} squares each: ${FN[n][1]}.`, ws, "tray");
 };
 const mkAgain: Gen = (rnd, level) => {
@@ -557,9 +558,6 @@ const plotOf = (rnd: Rnd, q: number): Plot => re(() => {
   return tot >= 6 && tot <= 14 && xs[0] > 0 && xs[span] > 0 && xs.filter((x) => x > 0).length >= 3 ? { q, from, to: from + span, xs } : undefined;
 });
 const LP = (P: Plot, miss?: number): CountPic => ({ kind: "flplot", q: P.q, from: P.from, to: P.to, xs: P.xs, unit: "in", ...(miss !== undefined ? { miss } : {}) });
-/** Metric and US (owner, 11 Dec 2026): the fourth-inch chapters keep their title; their Metric version measures to the
- * nearest half centimeter (the nearest metric step), so it asks in halves. */
-const by = (mk: (q: number) => Gen): Gen => (rnd, level) => mk(isUS() ? 4 : 2)(rnd, level);
 const listOf = (rnd: Rnd, P: Plot) => shuffled(rnd, P.xs.flatMap((k, i) => Array.from({ length: k }, () => mixedText(P.from + i, P.q)))).join(", ");
 const lpCount = (q: number): Gen => (rnd, level) => {
   const P = plotOf(rnd, q), nm = who(rnd), th = pick(rnd, PL), i = re(() => { const i = int(rnd, 0, P.xs.length - 1); return P.xs[i] > 0 ? i : undefined; }), L = mixedText(P.from + i, q), k = P.xs[i], tot = P.xs.reduce((a, b) => a + b, 0);
@@ -588,6 +586,69 @@ const lpSpread = (q: number): Gen => (rnd, level) => {
 const lpAdd = (q: number): Gen => (rnd, level) => {
   const P = plotOf(rnd, q), nm = who(rnd), th = pick(rnd, PL), i = int(rnd, 1, P.xs.length - 2), L = mixedText(P.from + i, q), a = int(rnd, 2, 5), up = P.xs.slice(i).reduce((x, y) => x + y, 0), why = `${up} are ${L} inches or longer on the plot, and ${a} more: ${up} + ${a} = ${up + a}.`;
   return nq(level, `The line plot shows ${nm}'s ${th}. ${nm} finds ${a} more of ${L} inches. How many are ${L} inches or longer now?`, up + a, [[up, `Add the ${a} new ones. ${why}`], [P.xs[i] + a, `Count the longer ones too. ${why}`], [up + a - P.xs[i], `${L} itself counts too. ${why}`]], `${up + a}. ${why}`, { pic: LP(P) });
+};
+
+// ---- 12-7 in its own way (owner, 25 Dec 2026: no two lessons are equal): 12.7.1 in the Metric version measures things a few
+// meters long to the nearest fourth of a meter; 12.7.2 plots how far things flew, rolled or jumped ----
+const LM: LenThing[] = ["rope", "plank", "ladder", "scarf", "garland"];
+const met = (t: number) => `${mixedText(t, 4)} ${t <= 4 ? "meter" : "meters"}`;
+const TP = (items: { t: LenThing; from: number; len: number }[], to: number): CountPic => ({ kind: "ruler", unit: "m", to, items, q: true });
+/** A length in fourths of a meter, not whole, from lo to hi fourths. */
+const qm = (rnd: Rnd, lo: number, hi: number) => re(() => { const t = int(rnd, lo, hi); return t % 4 ? t : undefined; });
+const mCands = (t: number, why: string): TCand[] => [[met(t + 1), `One mark too far. ${why}`], [met(t - 1), `One mark too short. ${why}`], [met(Math.floor(t / 4) * 4), `Read the part past the whole meters too. ${why}`], [`${t} meters`, `Those are fourths of a meter, not meters. ${why}`]];
+const mWhy = (t: number, th: string) => `Each meter has 4 equal parts, fourths. The ${th} is ${met(t)} long.`;
+const mRead = (near: boolean): Gen => (rnd, level) => {
+  const th = pick(rnd, LM), t = qm(rnd, 5, 17), len = t / 4 + (near ? jit(rnd, 4) : 0), why = near ? `Its end is nearest the ${mixedText(t, 4)} mark. ${mWhy(t, th)}` : mWhy(t, th);
+  return tq(level, near ? `The ${th} ends between two marks. How long is it, to the nearest 1/4 meter?` : `The tape shows meters. How long is the ${th}?`, met(t), mCands(t, why), why, { pic: TP([{ t: th, from: 0, len }], Math.ceil(len + 0.3)) });
+};
+const mFrom: Gen = (rnd, level) => {
+  const th = pick(rnd, LM), f = int(rnd, 1, 2), t = qm(rnd, 5, 11), len = t / 4 + jit(rnd, 4), e = t + 4 * f, why = `It starts at ${f} and ends nearest ${mixedText(e, 4)}. ${mWhy(t, th)}`;
+  return tq(level, `The ${th} starts at the ${f} mark. How long is it, to the nearest 1/4 meter?`, met(t), [[met(e), `That is where it ends, but it starts at ${f}. ${why}`], ...mCands(t, why)], why, { pic: TP([{ t: th, from: f, len }], Math.ceil(f + len + 0.3)) });
+};
+const mWhich: Gen = (rnd, level) => {
+  const ths = shuffled(rnd, LM).slice(0, 4), ts = re(() => { const l = ths.map(() => int(rnd, 5, 18)); return new Set(l).size === 4 && l[0] % 4 ? l : undefined; }), why = `${ths.map((x, i) => `The ${x} is about ${met(ts[i])}`).join(". ")}.`;
+  return tq(level, `Which of these is about ${met(ts[0])} long?`, `the ${ths[0]}`, ths.slice(1).map((x): TCand => [`the ${x}`, why]), why, { pic: TP(shuffled(rnd, ths.map((x, i) => ({ t: x, from: 0, len: ts[i] / 4 + jit(rnd, 4) }))), 5) });
+};
+const mMissing: Gen = (rnd, level) => {
+  const nm = who(rnd), th = pick(rnd, ["rope", "garland"] as LenThing[]), t = qm(rnd, 6, 14), W = re(() => { const W = int(rnd, Math.ceil(t / 4), 5); return W * 4 - t >= 2 && W * 4 - t !== t ? W : undefined; }), d = 4 * W - t, why = `The ${th} is ${met(t)} long. From there to ${W} there are ${d} marks of 1/4 meter: ${met(d)}.`;
+  return tq(level, `${nm} needs a ${th} that is ${W} meters long. How much is missing from this one?`, met(d), [[met(t), `That is how long it is now. ${why}`], [met(d + 1), `Count the marks after its end. ${why}`], [met(d - 1), why], [`${d} meters`, `Those are fourths of a meter. ${why}`], [met(d + 4), `One meter too many. ${why}`]], why, { pic: TP([{ t: th, from: 0, len: t / 4 }], 5) });
+};
+const mCut: Gen = (rnd, level) => {
+  const nm = who(rnd), t = qm(rnd, 9, 18), c = re(() => { const c = pick(rnd, [2, 3, 5, 6, 7]); return (t - c) % 4 && c !== t - c ? c : undefined; }), r = t - c, why = `The plank is ${met(t)} long. Go back ${c} marks of 1/4 meter: ${met(r)}.`;
+  return tq(level, `${nm} saws ${met(c)} off this plank. How long is the plank then?`, met(r), [[met(t), `That is the plank before. ${why}`], [met(t + c), `Sawing off makes it shorter. ${why}`], [met(r + 1), `Count the marks back again. ${why}`], [met(r - 1), why]], why, { pic: TP([{ t: "plank", from: 0, len: t / 4 }], 5) });
+};
+/** What the X's stand for: one thing, many, what it did. */
+const MOVES = (): [string, string, string][] => (isUS() ? [["grasshopper", "grasshoppers", "jumped"], ["paper frog", "paper frogs", "jumped"], ["wind-up toy", "wind-up toys", "rolled"]] : [["paper plane", "paper planes", "flew"], ["toy car", "toy cars", "rolled"], ["ball", "balls", "rolled"]]);
+const uM = () => (isUS() ? "inches" : "meters");
+const MP = (P: Plot, of: string): CountPic => ({ kind: "flplot", q: 4, from: P.from, to: P.to, xs: P.xs, of: `how far ${of} went`, ...(isUS() ? { unit: "in" } : { w: "meters" }) });
+const mv = (rnd: Rnd) => ({ P: plotOf(rnd, 4), m: pick(rnd, MOVES()), u: uM() });
+const mpOver = (P: Plot, i: number) => mixedText(P.from + i, 4);
+const mpMost: Gen = (rnd, level) => {
+  const { P, m, u } = re(() => { const x = mv(rnd), M = Math.max(...x.P.xs); return x.P.xs.filter((v) => v === M).length === 1 ? x : undefined; }), M = Math.max(...P.xs), i = P.xs.indexOf(M), why = `The highest column, ${M} X's, stands over ${mpOver(P, i)}.`;
+  return tq(level, `Each X shows how far one ${m[0]} ${m[2]}. Which distance has the most X's?`, `${mpOver(P, i)} ${u}`, shuffled(rnd, P.xs.map((_, j) => j).filter((j) => j !== i)).map((j): TCand => [`${mpOver(P, j)} ${u}`, `${P.xs[j]} ${P.xs[j] === 1 ? "X stands" : "X's stand"} over it. ${why}`]), why, { pic: MP(P, m[1]) });
+};
+const mpAll: Gen = (rnd, level) => {
+  const { P, m } = mv(rnd), n = P.xs.reduce((a, b) => a + b, 0), on = P.xs.filter((x) => x > 0), why = `Each X is one ${m[0]}. Count all the X's: ${on.join(" + ")} = ${n}.`;
+  return nq(level, `Each X shows how far one ${m[0]} ${m[2]}. How many ${m[1]} are there in all?`, n, [[on.length, `Those are the distances with an X. ${why}`], [Math.max(...P.xs), `That is the highest column only. ${why}`], [P.xs.length, `Those are the marks. ${why}`]], `${n}. ${why}`, { pic: MP(P, m[1]) });
+};
+const mpMark: Gen = (rnd, level) => {
+  const [m, u] = [pick(rnd, MOVES()), uM()], t = re(() => { const t = int(rnd, 5, 15); return t % 4 ? t : undefined; }), w = Math.floor(t / 4), one = u === "meters" ? "meter" : "inch", why = `4 fourths make 1 ${one}. ${t} fourths are ${w} whole and ${t - 4 * w} fourths more: ${mixedText(t, 4)}.`;
+  return tq(level, `A ${m[0]} ${m[2]} ${t} fourths of ${one === "inch" ? "an" : "a"} ${one}. Over which mark of the line plot does its X go?`, mixedText(t, 4), [[mixedText(t + 1, 4), `One fourth too many. ${why}`], [String(t), `Those are fourths, not ${u}. ${why}`], [mixedText(t - 4, 4), `One whole is missing. ${why}`], [mixedText(t - 1, 4), `One fourth too few. ${why}`]], why);
+};
+const mpLess: Gen = (rnd, level) => {
+  const { P, m, u } = mv(rnd), i = int(rnd, 2, P.xs.length - 1), low = P.xs.slice(0, i).reduce((a, b) => a + b, 0), at = P.xs[i], L = mpOver(P, i), why = `Add the X's to the left of ${L}, not those over it: ${low}.`;
+  return nq(level, `Each X shows how far one ${m[0]} ${m[2]}. How many ${m[1]} ${m[2]} less than ${L} ${u}?`, low, [[low + at, `${L} is not less than ${L}. ${why}`], [P.xs.slice(i + 1).reduce((a, b) => a + b, 0), `Those went farther. ${why}`], [i, `Count the X's, not the marks. ${why}`]], `${low}. ${why}`, { pic: MP(P, m[1]) });
+};
+const mpMore: Gen = (rnd, level) => {
+  const { P, m, u } = mv(rnd), [i, j] = re(() => { const i = int(rnd, 0, P.xs.length - 1), j = int(rnd, 0, P.xs.length - 1); return P.xs[j] > 0 && P.xs[i] > P.xs[j] ? [i, j] : rnd() < 0.05 ? [-1, -1] : undefined; });
+  if (i < 0) return mpMore(rnd, level);
+  const [a, b] = [P.xs[i], P.xs[j]], why = `${a} X's over ${mpOver(P, i)} and ${b} over ${mpOver(P, j)}: ${a} − ${b} = ${a - b}.`;
+  return nq(level, `Each X is one ${m[0]}. How many more ${m[1]} ${m[2]} ${mpOver(P, i)} ${u} than ${mpOver(P, j)} ${u}?`, a - b, [[a + b, `How many more: subtract. ${why}`], [a, `That is one column only. ${why}`], [b, `That is the other column. ${why}`]], `${a - b}. ${why}`, { pic: MP(P, m[1]) });
+};
+const mpLeft: Gen = (rnd, level) => {
+  const nm = who(rnd), { P, m, u } = re(() => { const x = mv(rnd), n = x.P.xs.reduce((a, b) => a + b, 0); return n <= 9 && x.P.xs.filter((v) => v > 1).length > 0 ? x : undefined; }), i = re(() => { const i = int(rnd, 0, P.xs.length - 1); return P.xs[i] > 1 ? i : undefined; }), Q: Plot = { ...P, xs: P.xs.map((x, j) => (j === i ? x - 1 : x)) };
+  const why = `The list has ${mpOver(P, i)} ${P.xs[i] === 2 ? "twice" : `${P.xs[i]} times`}, but the plot has ${Q.xs[i]} ${Q.xs[i] === 1 ? "X" : "X's"} there.`;
+  return tq(level, `${nm}'s ${m[1]} ${m[2]} these ${u}: ${listOf(rnd, P)}. One X is still missing. Over which mark does it go?`, mpOver(P, i), shuffled(rnd, P.xs.map((_, j) => j).filter((j) => j !== i)).map((j): TCand => [mpOver(P, j), `${mpOver(P, j)} has all its X's. ${why}`]), why, { pic: MP(Q, m[1]) });
 };
 
 // ---- 12-8: word problems ----
@@ -654,13 +715,18 @@ const T12 = {
   gg: Q6(ggDot(2), ggPoint, ggCount, ggWhole, ggDot(3), ggPast),
   rh: Q6(ruleQ(2, true, false), ruleQ(2, true, true), ruleQ(2, false, true), ruleWhich(2), ruleDiff(2), ruleSum(2)),
   lh: Q6(lpCount(2), lpRead(2), lpMiss(2), lpLonger(2), lpSpread(2), lpAdd(2)),
-  rq: Q6(by((q) => ruleQ(q, true, false)), by((q) => ruleQ(q, true, true)), by((q) => ruleQ(q, false, true)), by(ruleWhich), by(ruleDiff), by(ruleSum)),
-  lq: Q6(by(lpCount), by(lpRead), by(lpMiss), by(lpLonger), by(lpSpread), by(lpAdd)),
+  rq: Q6(ruleQ(4, true, false), ruleQ(4, true, true), ruleQ(4, false, true), ruleWhich(4), ruleDiff(4), ruleSum(4)),
+  rm: Q6(mRead(false), mRead(true), mFrom, mWhich, mMissing, mCut),
+  lq: Q6(mpAll, mpMost, mpLess, mpMark, mpMore, mpLeft),
   wp: Q6(wpAte(false), wpAte(true), wpTwo, wpRest, wpMore, wpCmp),
   wu: Q6(wuEach, wuPieces, wuWho, wuWhole, wuTwoLeft, wuSelf),
 };
 
 const I = (heading: string, text: string, e: string): IntroPart[] => [{ heading, text }, ex(e)];
+/** 12.7.1 and 12.7.2: the Metric version in fourths of a meter, the US version in fourths of an inch (its own things). */
+const quarter = (id: string, mi: IntroPart[], mq: GkChapter["quiz"], ui: IntroPart[], uq: GkChapter["quiz"]): GkChapter => { const c = both(C(id, ui, uq), "us"); return { ...C(id, mi, mq), us: c.us }; };
+/** The introduction of 12.7.2, in inches or in meters. */
+const MPI = (one: string, many: string): IntroPart[] => I("Line plots with fourths", `A line plot can be marked in fourths: 1, 1 1/4, 1 1/2, 1 3/4, 2… Every X is one thing, and its mark tells how far that thing went. Count all the X's to know how many things there are. The highest column shows the distance that came most often. Marks to the left are less, marks to the right are more. 4 fourths make 1 ${one}, so change fourths to wholes and fourths to find the mark. To check a plot, compare each column with the list.`, `Distances of 7 1/4, 7 1/4 and 7 3/4 ${many}: two X's over 7 1/4. A distance of 31 fourths is 7 wholes and 3 fourths: **its X goes over 7 3/4**.`);
 const T12I = {
   eq: I("Equal parts", "Equal parts have the same area: the same number of squares. They do not need the same shape: an L of 5 squares and a strip of 5 squares are equal parts. Count the squares of each part to check. When a rectangle is cut into equal parts, each part has the whole area divided by the number of parts, and each part is 1 of that many equal parts of the area.", "A rectangle of 5 rows of 10 squares has 50 squares. In 5 equal parts each part has **10 squares**, whatever its shape, and each part is 1/5 of the area."),
   mk: I("Making equal parts", "Halves are 2 equal parts, thirds 3, fourths 4, sixths 6, eighths 8. A strip needs one cut less than the parts it gets. Cutting every part in half doubles the number of parts: fifths cut in half are tenths. To cut a tray of squares into equal parts, share its squares equally.", "A strip cut into fifths needs **4 cuts**. Fifths each cut in half make 10 equal parts: tenths. A tray of 30 squares in fifths has 6 squares in each fifth."),
@@ -683,7 +749,8 @@ const T12I = {
   rhM: I("Measuring to the nearest half centimeter", "A centimeter ruler has a mark halfway between the whole numbers: the half centimeter. Put the end of the thing at 0, or take its start from its end. Find the mark nearest its other end: a whole number or a half past it. Read the whole number before it, then the half.", "A ribbon from 0 that ends just before the half mark past 12 is **12 1/2 centimeters** long. A ribbon from 1 to 12 1/2 is 11 1/2 centimeters."),
   lhM: I("Line plots with halves", "A line plot shows lengths on a number line marked in halves: 1, 1 1/2, 2, 2 1/2… Put one X over the length of each thing measured. Count the X's over a mark to read how many have that length. The difference between the longest and the shortest is counted in half-centimeter marks.", "Lengths 11, 11 1/2, 11 1/2 and 13 centimeters: two X's over 11 1/2. From 11 to 13 is **4 half marks**: 2 centimeters."),
   rq: I("Measuring to the nearest fourth inch", "An inch ruler can also have marks for fourths: 1/4, 1/2 (the same as 2/4) and 3/4 past each whole number. Find the mark nearest the end of the thing. Read the whole number before it, then how many fourths past it. If the thing does not start at 0, take its start from its end.", "A ribbon from 0 that ends near the third small mark past 7 is **7 3/4 inches** long. From 1 to 8 1/4 is 7 1/4 inches."),
-  lq: I("Line plots with fourths", "A line plot can be marked in fourths: 1, 1 1/4, 1 1/2, 1 3/4, 2… Put one X over each length in the list. Read a column by counting its X's. To compare, count the marks of 1/4 inch between two lengths.", "Lengths 7 1/4, 7 1/4 and 7 3/4: two X's over 7 1/4. From 7 1/4 to 9 is 7 marks of 1/4: **1 3/4 inches**."),
+  lq: MPI("inch", "inches"), lm: MPI("meter", "meters"),
+  rm: I("Measuring to the nearest fourth meter", "A tape in meters can have marks for fourths of a meter: 1/4, 1/2 (the same as 2/4) and 3/4 past each whole number. Find the mark nearest the end of the thing. Read the whole number before it, then the fourths past it. If the thing does not start at 0, count the marks from its start to its end. To find what is missing, count the marks from the end on. To take a piece off, count the marks back.", "A hose ends near the third small mark past 7: it is **7 3/4 meters** long. To make it 9 meters, 5 marks of 1/4 meter are missing: 1 1/4 meters."),
   wp: I("Fraction word problems", "The whole is cut into equal pieces: the bottom number counts them. The pieces eaten, used or colored are the top number. What is left is the rest. Pieces of two people together: add the top numbers, the bottom number stays.", "A cake cut into 10 equal pieces: 3 eaten by one child and 4 by another is **7/10**, so 3/10 is left."),
   wu: I("Unit fraction word problems", "When a whole is shared equally, each share is a unit fraction: 1 over the number of people sharing. Count yourself too. The more people share, the smaller each share. If 1/5 of a whole is known, the whole is 5 times as much.", "A cake shared by Lin and 9 friends: 10 people, so each gets **1/10**. If 1/5 of a field is 7 rows, the field is 35 rows."),
 };
@@ -695,6 +762,6 @@ export const CHAPTERS: GkChapter[] = [
   C("12.4.1", T12I.nl, T12.nl), C("12.4.2", T12I.gl, T12.gl), C("12.4.3", T12I.gu, T12.gu), both(C("12.4.4", T12I.fl, T12.fl), "us"),
   C("12.5.1", T12I.gg, T12.gg),
   both(C("12.6.1", T12I.rh, T12.rh), "us", T12I.rhM), both(C("12.6.2", T12I.lh, T12.lh), "us", T12I.lhM),
-  both(C("12.7.1", T12I.rq, T12.rq), "us", T12I.rhM), both(C("12.7.2", T12I.lq, T12.lq), "us", T12I.lhM),
+  quarter("12.7.1", T12I.rm, T12.rm, T12I.rq, T12.rq), quarter("12.7.2", T12I.lm, T12.lq, T12I.lq, T12.lq),
   C("12.8.1", T12I.wp, T12.wp), C("12.8.2", T12I.wu, T12.wu),
 ];

@@ -450,7 +450,7 @@ const lr = (x: number) => (x < 0 ? "left" : "right"), ud = (y: number) => (y < 0
 const HX = "The first number goes left or right.", HY = "The second number goes up or down.", SWAP = "The two numbers are switched.";
 
 // ======================= 2.4.1 objects on a coordinate plane =======================
-const PLACES = ["Park", "Zoo", "Bank", "Pool", "Lake", "Cafe", "Farm", "Shop"];
+const PLACES = ["Park", "Zoo", "Bank", "Pool", "Lake", "Café", "Farm", "Shop"];
 const lc = (s: string) => `the ${s.toLowerCase()}`;
 const apart = (l: Pt[]) => l.every(([x, y], i) => l.every(([a, b], j) => i === j || Math.abs(y - b) >= 2 || Math.abs(x - a) >= 4));
 const spot = (r: Rnd): Pt => [int(r, 1, 5) * sg(r), int(r, 1, 3) * sg(r)];

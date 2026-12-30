@@ -103,7 +103,7 @@ export function checkT2(q0: Question): boolean | null {
   if (pic?.kind === "quad4") {
     const sc = pic.sc ?? 1, P: Record<string, Pt> = {}; for (const [x, y, l] of pic.pts) { expect(abs(x) <= 5 && abs(y) <= 3, s).toBe(true); P[l] = [x * sc, y * sc]; }
     const A = (n: string) => { const k = Object.keys(P).find((x) => x.toLowerCase() === n.toLowerCase()); expect(k, `${s}: ${n}`).toBeDefined(); return P[k!]; };
-    const L = [...s.matchAll(/\bthe (park|zoo|bank|pool|lake|cafe|farm|shop)\b/g)].map((m) => A(m[1])), grid = (a: Pt, b: Pt) => abs(a[0] - b[0]) + abs(a[1] - b[1]), line = (a: Pt, b: Pt) => a[0] === b[0] || a[1] === b[1];
+    const L = [...s.matchAll(/\bthe (park|zoo|bank|pool|lake|café|farm|shop)(?![\wé])/g)].map((m) => A(m[1])), grid = (a: Pt, b: Pt) => abs(a[0] - b[0]) + abs(a[1] - b[1]), line = (a: Pt, b: Pt) => a[0] === b[0] || a[1] === b[1];
     if (pic.loop) {
       const c = pic.loop.map(([x, y]): Pt => [x * sc, y * sc]), w = grid(c[0], c[1]), h = grid(c[1], c[2]); for (const [x, y] of pic.loop) expect(abs(x) <= 5 && abs(y) <= 3, s).toBe(true);
       if (/name/.test(s)) return is(shape(c));
@@ -117,9 +117,9 @@ export function checkT2(q0: Question): boolean | null {
     const each = /^1 space = (\d+) (?:kilometers|miles|meters|yards)$/.exec(clean(pic.note ?? "")), k = each ? Number(each[1]) : 0;
     if (G(/^Which place is at (.+)\?$|^What do you find at (.+) on this map/)) return pred((o) => eqP(A(o), pts(g![0])[0]));
     if (/^What are the coordinates of the|^Look at the numbers on the axes\. Where/.test(s)) return pair(L[0]);
-    if (/^Start at the .* Where are you\?$|^From the \w+ you go \d+ units? (?:up|down) .*Which place/.test(s)) return pred((o) => eqP(A(o), plus(L[0], ...moves(s))));
+    if (/^Start at the .* Where are you\?$|^From the [\wé]+ you go \d+ units? (?:up|down) .*Which place/.test(s)) return pred((o) => eqP(A(o), plus(L[0], ...moves(s))));
     if (/same [xy]-coordinate|(?:first|second) coordinate the same/.test(s)) { const i = /y-coord|second/.test(s) ? 1 : 0; return pred((o) => { const [a, b] = o.split(" and ").map(A); return near(a[i], b[i]); }); }
-    if (/^How do you get from the|^You are at the \w+\. Which way/.test(s)) return pred((o) => eqP(plus(L[0], ...moves(o)), L[1]));
+    if (/^How do you get from the|^You are at the [\wé]+\. Which way/.test(s)) return pred((o) => eqP(plus(L[0], ...moves(o)), L[1]));
     if (/^A new map has|^Move the origin to/.test(s)) return pair([L[1][0] - L[0][0], L[1][1] - L[0][1]]);
     if (/^North is up\. (?:You are at the|Which way leads)/.test(s)) return pred((o) => eqP(plus(L[0], ...moves(o)), L[1]));
     if (k) {
@@ -236,7 +236,7 @@ export function checkT2(q0: Question): boolean | null {
   if (/^What is one of the four parts/.test(s)) return is("A quadrant");
   if (p.length === 1 && G(/from the ([xy])-axis(?:\?$|, in units\?$)/)) return val(abs(p[0][g![0] === "x" ? 1 : 0]));
   if (G(/(vertical|horizontal) line (?:as|through)/)) return pred((o) => { const [x] = pts(o); const i = g![0] === "vertical" ? 0 : 1; return near(x[i], p[0][i]); });
-  if (G(new RegExp(`in (Quadrant \\w+)(?: is|,) (${U}) units from the ([xy])-axis and (${U}) units from the ([xy])-axis`))) return pred((o) => { const [x, y] = pts(o)[0], d: Record<string, number> = { x: abs(y), y: abs(x) }; return quad([x, y]) === g![0] && near(d[g![2]], num(g![1])) && near(d[g![4]], num(g![3])); });
+  if (G(new RegExp(`in (Quadrant \\w+)(?: is|,) (${U}) units? from the ([xy])-axis and (${U}) units? from the ([xy])-axis`))) return pred((o) => { const [x, y] = pts(o)[0], d: Record<string, number> = { x: abs(y), y: abs(x) }; return quad([x, y]) === g![0] && near(d[g![2]], num(g![1])) && near(d[g![4]], num(g![3])); });
   if (G(new RegExp(`([xy])-coordinate (?:is )?(${SN})(?: is graphed|\\. What do you see)`))) { const v = num(g![1]); return is(g![0] === "y" ? `A horizontal line ${v < 0 ? "below" : "above"} the x-axis` : `A vertical line to the ${v < 0 ? "left" : "right"} of the y-axis`); }
 
   // ---- distances ----

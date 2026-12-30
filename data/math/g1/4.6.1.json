@@ -1,21 +1,17 @@
 {
   "id": "g1-4.6.1",
   "number": "4.6.1",
-  "name": "Use addition to subtract - up to 20",
+  "name": "Use addition to find a missing part - up to 20",
   "description": "Grade 1 (docs/prompts/MathMode.md, Step M9; written without a round of approval per chapter, at the owner's request). A number chapter: its pictures are drawn from its numbers; word problems use fixed story sentences where only names, things and numbers change (owner, 1 Dec 2026); no voice. Set 1 is its generator (src/math/g1.ts) with seed 1, and every quiz is new. Written by tools/math/make-gk.mjs: change src/math/g1.ts, then run it again.",
   "kind": "number",
   "intro": [
     {
-      "heading": "Think addition",
-      "text": "To subtract, think of the addition: 24 − 20 is the number that goes with 20 to make 24. Count on from 20 to 24."
-    },
-    {
-      "heading": "Fact families",
-      "text": "A fact family is the facts made with the same three numbers: two parts and the whole. Two numbers added in either order make the whole; the whole minus one part leaves the other part."
+      "heading": "Adding tells about subtracting",
+      "text": "If you know that two parts make a whole, you know two subtractions: the whole minus one part leaves the other part. So a missing part is the whole minus the part you know. You can also start with the part you know and find what goes with it to make the whole."
     },
     {
       "heading": "Example",
-      "text": "23 − 11: think 11 + ___ = 23. 11 + 12 = 23, so 23 − 11 = **12**."
+      "text": "A tray has 25 cups, and 13 are full. 13 and 12 make 25, so 25 − 13 = 12: **12 cups** are empty."
     }
   ],
   "sets": [
@@ -24,131 +20,131 @@
         {
           "level": "easy",
           "points": 1,
-          "question": "To find 12 − 9, think 9 + ___ = 12. What is 12 − 9?",
-          "answer": "3",
+          "question": "9 plus a number makes 12. Which subtraction finds the number?",
+          "answer": "12 − 9",
           "wrong": [
             {
-              "option": "2",
-              "text": "9 + 2 = 11, not 12."
+              "option": "12 − 3",
+              "text": "12 − 3 = 9: that is the part you know. The whole is 12 and the part you know is 9: 12 − 9 = 3, and 9 + 3 = 12."
             },
             {
-              "option": "4",
-              "text": "9 + 4 = 13, not 12."
+              "option": "11 − 9",
+              "text": "The whole is 12, not 11. The whole is 12 and the part you know is 9: 12 − 9 = 3, and 9 + 3 = 12."
             },
             {
-              "option": "5",
-              "text": "9 + 5 = 14, not 12."
+              "option": "13 − 9",
+              "text": "The whole is 12, not 13. The whole is 12 and the part you know is 9: 12 − 9 = 3, and 9 + 3 = 12."
             }
           ],
-          "right": "3. 9 + 3 = 12, so 12 − 9 = 3.",
-          "shuffle": true
+          "right": "12 − 9. The whole is 12 and the part you know is 9: 12 − 9 = 3, and 9 + 3 = 12."
         },
         {
           "level": "easy",
           "points": 1,
-          "question": "Which addition fact helps you find 13 − 4?",
-          "answer": "4 + 9 = 13",
-          "wrong": [
-            {
-              "option": "4 + 7 = 11",
-              "text": "4 + 7 = 11 uses 4, but it does not make 13."
-            },
-            {
-              "option": "8 + 5 = 13",
-              "text": "8 + 5 = 13 makes 13, but it does not use 4."
-            },
-            {
-              "option": "5 + 8 = 13",
-              "text": "5 + 8 = 13 makes 13, but it does not use 4."
-            }
-          ],
-          "right": "4 + 9 = 13. 4 and 9 make 13, so 13 − 4 = 9."
-        },
-        {
-          "level": "medium",
-          "points": 3,
-          "question": "6 + 6 = 12, so 12 − 6 = ___",
-          "answer": "6",
+          "question": "Sam has 13 shells in two bags. 8 are in the first bag. How many are in the second bag?",
+          "answer": "5",
           "wrong": [
             {
               "option": "3",
-              "text": "3 is not one of the parts: 3 + 6 = 9, not 12."
+              "text": "8 and 3 make 11, not 13. 8 and 5 make 13, so 13 − 8 = 5."
             },
             {
               "option": "4",
-              "text": "4 is not one of the parts: 4 + 6 = 10, not 12."
+              "text": "8 and 4 make 12, not 13. 8 and 5 make 13, so 13 − 8 = 5."
             },
             {
-              "option": "5",
-              "text": "5 is not one of the parts: 5 + 6 = 11, not 12."
+              "option": "6",
+              "text": "8 and 6 make 14, not 13. 8 and 5 make 13, so 13 − 8 = 5."
             }
           ],
-          "right": "6. 6 and 6 make 12, so 12 − 6 = 6: the same three numbers.",
+          "right": "5. 8 and 5 make 13, so 13 − 8 = 5.",
           "shuffle": true
         },
         {
           "level": "medium",
           "points": 3,
-          "question": "To find 13 − 5, think 5 + ___ = 13. What is 13 − 5?",
+          "question": "8 + 8 = 16, so 16 − 8 = ___",
           "answer": "8",
           "wrong": [
             {
               "option": "6",
-              "text": "5 + 6 = 11, not 13."
+              "text": "6 is not one of the parts: 6 + 8 = 14, not 16."
             },
             {
               "option": "7",
-              "text": "5 + 7 = 12, not 13."
+              "text": "7 is not one of the parts: 7 + 8 = 15, not 16."
             },
             {
               "option": "9",
-              "text": "5 + 9 = 14, not 13."
+              "text": "9 is not one of the parts: 9 + 8 = 17, not 16."
             }
           ],
-          "right": "8. 5 + 8 = 13, so 13 − 5 = 8.",
+          "right": "8. 8 and 8 make 16, so 16 − 8 = 8: the same three numbers.",
+          "shuffle": true
+        },
+        {
+          "level": "medium",
+          "points": 3,
+          "question": "7 plus a number makes 12. Which subtraction finds the number?",
+          "answer": "12 − 7",
+          "wrong": [
+            {
+              "option": "13 − 7",
+              "text": "The whole is 12, not 13. The whole is 12 and the part you know is 7: 12 − 7 = 5, and 7 + 5 = 12."
+            },
+            {
+              "option": "11 − 7",
+              "text": "The whole is 12, not 11. The whole is 12 and the part you know is 7: 12 − 7 = 5, and 7 + 5 = 12."
+            },
+            {
+              "option": "12 − 5",
+              "text": "12 − 5 = 7: that is the part you know. The whole is 12 and the part you know is 7: 12 − 7 = 5, and 7 + 5 = 12."
+            }
+          ],
+          "right": "12 − 7. The whole is 12 and the part you know is 7: 12 − 7 = 5, and 7 + 5 = 12."
+        },
+        {
+          "level": "hard",
+          "points": 6,
+          "question": "Ana has 16 beads in two bags. 9 are in the first bag. How many are in the second bag?",
+          "answer": "7",
+          "wrong": [
+            {
+              "option": "5",
+              "text": "9 and 5 make 14, not 16. 9 and 7 make 16, so 16 − 9 = 7."
+            },
+            {
+              "option": "6",
+              "text": "9 and 6 make 15, not 16. 9 and 7 make 16, so 16 − 9 = 7."
+            },
+            {
+              "option": "8",
+              "text": "9 and 8 make 17, not 16. 9 and 7 make 16, so 16 − 9 = 7."
+            }
+          ],
+          "right": "7. 9 and 7 make 16, so 16 − 9 = 7.",
           "shuffle": true
         },
         {
           "level": "hard",
           "points": 6,
-          "question": "Which addition fact helps you find 14 − 9?",
-          "answer": "9 + 5 = 14",
+          "question": "5 + 9 = 14, so 14 − 9 = ___",
+          "answer": "5",
           "wrong": [
             {
-              "option": "8 + 6 = 14",
-              "text": "8 + 6 = 14 makes 14, but it does not use 9."
+              "option": "3",
+              "text": "3 is not one of the parts: 3 + 9 = 12, not 14."
             },
             {
-              "option": "10 + 4 = 14",
-              "text": "10 + 4 = 14 makes 14, but it does not use 9."
+              "option": "4",
+              "text": "4 is not one of the parts: 4 + 9 = 13, not 14."
             },
-            {
-              "option": "9 + 8 = 17",
-              "text": "9 + 8 = 17 uses 9, but it does not make 14."
-            }
-          ],
-          "right": "9 + 5 = 14. 9 and 5 make 14, so 14 − 9 = 5."
-        },
-        {
-          "level": "hard",
-          "points": 6,
-          "question": "9 + 8 = 17, so 17 − 8 = ___",
-          "answer": "9",
-          "wrong": [
             {
               "option": "6",
-              "text": "6 is not one of the parts: 6 + 8 = 14, not 17."
-            },
-            {
-              "option": "7",
-              "text": "7 is not one of the parts: 7 + 8 = 15, not 17."
-            },
-            {
-              "option": "8",
-              "text": "8 is the other part. The two parts are 9 and 8, and together they make 17."
+              "text": "6 is not one of the parts: 6 + 9 = 15, not 14."
             }
           ],
-          "right": "9. 9 and 8 make 17, so 17 − 8 = 9: the same three numbers.",
+          "right": "5. 5 and 9 make 14, so 14 − 9 = 5: the same three numbers.",
           "shuffle": true
         }
       ]

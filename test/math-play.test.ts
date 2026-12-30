@@ -1,10 +1,11 @@
 // Math mode M5: the quiz joined to the game (docs/prompts/MathMode.md §4 and the owner's decisions of 29 Nov 2026).
 import { describe, expect, it } from "vitest";
 import { COURSE, questionsFor, type Chapter, type ChapterEntry } from "../src/math/course";
-import { SAMPLE, afterQuiz, offerFor } from "../src/math/play";
+import { afterQuiz, offerFor } from "../src/math/play";
 import type { MathPerson } from "../src/math/progress";
 
 const person = (age: number, done: Record<string, string> = {}): MathPerson => ({ nick: "Tiger", age, done, block: {}, gifts: [], gift: null });
+const SAMPLE = "g5-1.1.3";
 const ids = (l: ChapterEntry[]) => l.map((e) => e.id);
 const sample = COURSE.find((e) => e.id === SAMPLE)!;
 /** A course of one lesson after another (only the sample chapter has its questions). */
@@ -20,7 +21,11 @@ describe("the chapters a quiz offers", () => {
   it("a 10-year-old starts at Grade 5; the sample chapter is among the first 4", () => {
     expect(ids(offerFor(person(10)))).toEqual(["g5-1.1.1", "g5-1.1.2", "g5-1.1.3", "g5-1.1.4"]);
   });
-  it("until M9: when none of the next 4 has its questions, the sample chapter's lesson again (test only)", () => {
+  it("whoever has done every chapter is offered the 4 with the fewest points, in course order", () => {
+    const c = course(8), all = Object.fromEntries(c.map((e, i) => [e.id, i % 2 ? "111111" : "100000"]));
+    expect(ids(offerFor(person(10, all), c))).toEqual([0, 2, 4, 6].map((i) => c[i].id));
+  });
+  it("each age starts at its own grade", () => {
     // Grade 5 Topic 1 has its questions (M9): after the sample chapter, the next 4 not yet done
     expect(ids(offerFor(person(10, { [SAMPLE]: "111111" })))).toEqual(["g5-1.1.1", "g5-1.1.2", "g5-1.1.4", "g5-1.2.1"]);
     expect(ids(offerFor(person(12)))).toEqual(["g7-1.1.1", "g7-1.1.2", "g7-1.1.3", "g7-1.1.4"]); // Grade 7 has its questions

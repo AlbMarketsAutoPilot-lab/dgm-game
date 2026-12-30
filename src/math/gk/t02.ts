@@ -121,6 +121,9 @@ function enough(rnd: Rnd, level: Level, tA: Thing, tB: Thing, a: number, b: numb
 /** Two numbers from lo to hi: different, or (sometimes, when `same` allows) equal. */
 export const twoNums = (rnd: Rnd, lo: number, hi: number, same = false): [number, number] => (same && rnd() < 0.35 ? ((n) => [n, n] as [number, number])(int(rnd, lo, hi)) : two(rnd, lo, hi));
 
+/** The greater number first ("more" shows the bigger group first, "fewer" the smaller one: never the same question). */
+const down = ([x, y]: [number, number]): [number, number] => (x > y ? [x, y] : [y, x]);
+const up = ([x, y]: [number, number]): [number, number] => (x > y ? [y, x] : [x, y]);
 const T2 = {
   same: (rnd: Rnd): Question[] => {
     const [p1, p2, p3] = shuffled(rnd, PAIRS), [a, b] = twoNums(rnd, 1, 3, true), [c, d] = twoNums(rnd, 3, 5, true), [e, f] = twoNums(rnd, 2, 5, true);
@@ -129,19 +132,22 @@ const T2 = {
       comparePick(rnd, "hard", "same", p2[0], int(rnd, 2, 5), p2[1], true), sentences(rnd, "hard", ...p3, e, f, "count", "more")];
   },
   more: (rnd: Rnd): Question[] => {
-    const [p1, p2, p3] = shuffled(rnd, PAIRS), [a, b] = two(rnd, 1, 4), [c, d] = two(rnd, 2, 5), [e, f] = two(rnd, 1, 5), m = int(rnd, 2, 5), k = int(rnd, Math.max(1, m - 3), m - 1);
+    const [p1, p2, p3] = shuffled(rnd, PAIRS), [a, b] = down(two(rnd, 1, 4)), [c, d] = down(two(rnd, 2, 5)), [e, f] = down(two(rnd, 1, 5)), m = int(rnd, 2, 5), k = int(rnd, Math.max(1, m - 3), m - 1);
     return [comparePick(rnd, "easy", "more", p1[0], int(rnd, 2, 3), p1[1], false), sentences(rnd, "easy", ...p2, a, b, "match", "more"),
       comparePick(rnd, "medium", "more", p3[0], int(rnd, 3, 4), p3[1], true), sentences(rnd, "medium", ...p1, c, d, "match", "more"),
       howManyMore(rnd, "hard", ...p2, m, k, "more", "match"), sentences(rnd, "hard", ...p3, e, f, "count", "more")];
   },
+  // 2.2.2 and 2.3.2 ask the same skill from its two sides, never the same question: "greater" shows the greater number
+  // first (or two equal numbers), "less" the smaller number first.
   greater: (kind: "greater" | "less") => (rnd: Rnd): Question[] => {
-    const [p1, p2, p3] = shuffled(rnd, PAIRS), [a, b] = twoNums(rnd, 1, 3, true), [c, d] = two(rnd, 2, 4), [e, f] = twoNums(rnd, 3, 5, true), [g, h] = twoNums(rnd, 1, 5, true);
+    const G = kind === "greater", ord = ([x, y]: [number, number]): [number, number] => ((x > y) === G ? [x, y] : [y, x]);
+    const [p1, p2, p3] = shuffled(rnd, PAIRS), [a, b] = ord(twoNums(rnd, 1, 3, G)), [c, d] = ord(two(rnd, 2, 4)), [e, f] = ord(twoNums(rnd, 3, 5, G)), [g, h] = ord(twoNums(rnd, 1, 5));
     return [sentences(rnd, "easy", ...p1, a, b, "match", "greater"), sentences(rnd, "easy", ...p2, c, d, "match", "greater"),
-      numPick(rnd, "medium", kind, kind === "greater" ? int(rnd, 2, 3) : int(rnd, 1, 2)), sentences(rnd, "medium", ...p3, e, f, "match", "greater"),
-      numSentences(rnd, "hard", g, h), numPick(rnd, "hard", kind, kind === "greater" ? int(rnd, 3, 4) : int(rnd, 2, 3))];
+      numPick(rnd, "medium", kind, G ? int(rnd, 2, 3) : int(rnd, 1, 2)), sentences(rnd, "medium", ...p3, e, f, "match", "greater"),
+      numSentences(rnd, "hard", g, h), numPick(rnd, "hard", kind, G ? int(rnd, 3, 4) : int(rnd, 2, 3))];
   },
   fewer: (rnd: Rnd): Question[] => {
-    const [p1, p2, p3] = shuffled(rnd, PAIRS), [a, b] = two(rnd, 1, 4), [c, d] = two(rnd, 2, 5), [e, f] = two(rnd, 1, 5), m = int(rnd, 2, 5), k = int(rnd, Math.max(1, m - 3), m - 1);
+    const [p1, p2, p3] = shuffled(rnd, PAIRS), [f, e] = down(two(rnd, 1, 5)), [b, a] = down(two(rnd, 1, 4)), [d, c] = down(two(rnd, 2, 5)), m = int(rnd, 2, 5), k = int(rnd, Math.max(1, m - 3), m - 1);
     return [comparePick(rnd, "easy", "fewer", p1[0], int(rnd, 2, 3), p1[1], false), sentences(rnd, "easy", ...p2, a, b, "match", "more"),
       comparePick(rnd, "medium", "fewer", p3[0], int(rnd, 2, 3), p3[1], true), sentences(rnd, "medium", ...p1, c, d, "match", "more"),
       howManyMore(rnd, "hard", ...p2, m, k, "fewer", "match"), sentences(rnd, "hard", ...p3, e, f, "count", "more")];
@@ -171,8 +177,8 @@ const T2 = {
       sentences(rnd, "easy", ...p2, a, b, "mixed", "more"), sentences(rnd, "medium", ...p3, c, d, "mixed", "more"), sentences(rnd, "medium", ...p1, ...two(rnd, 1, 4), "mixed", "more"),
       howManyMore(rnd, "hard", ...p2, m, k, "more", "mixed"), sentences(rnd, "hard", ...p3, e, f, "mixed", "greater")];
   },
-  numbersGLE: (rnd: Rnd): Question[] => [numSentences(rnd, "easy", ...two(rnd, 1, 3)), numPick(rnd, "easy", "greater", int(rnd, 2, 3)), numPick(rnd, "medium", "less", int(rnd, 1, 3)),
-    numSentences(rnd, "medium", ...twoNums(rnd, 1, 5, true)), numSentences(rnd, "hard", ...two(rnd, 3, 5)), numSentences(rnd, "hard", ...twoNums(rnd, 0, 5, true))],
+  numbersGLE: (rnd: Rnd): Question[] => [numSentences(rnd, "easy", ...up(two(rnd, 1, 3))), numPick(rnd, "easy", "greater", int(rnd, 2, 3)), numPick(rnd, "medium", "less", int(rnd, 1, 3)),
+    numSentences(rnd, "medium", ...up(twoNums(rnd, 1, 5, true))), numSentences(rnd, "hard", ...up(two(rnd, 3, 5))), numSentences(rnd, "hard", ...up(twoNums(rnd, 0, 5, true)))],
   enough: (rnd: Rnd): Question[] => {
     const pairs: [Thing, Thing][] = [["mooncake", "plate"], ["star", "heart"], ["coin", "mooncake"]];
     // each question its own pair of things (in turn) and its own numbers: no two questions of a quiz are the same
@@ -195,14 +201,14 @@ const T2 = {
       comparePick(rnd, "medium", "fewer", p3[0], int(rnd, 2, 3), p3[1], true), sentences(rnd, "medium", ...p1, c, d, "match", "more"),
       sentences(rnd, "hard", ...p2, e, f, "count", "more"), sentences(rnd, "hard", ...p3, g, h, "mixed", "more")];
   },
-  twoNumbers: (rnd: Rnd): Question[] => [numSentences(rnd, "easy", ...two(rnd, 1, 3)), numSentences(rnd, "easy", ...two(rnd, 1, 4)), numSentences(rnd, "medium", ...two(rnd, 2, 5)),
-    numSentences(rnd, "medium", ...twoNums(rnd, 1, 5, true)), numSentences(rnd, "hard", ...two(rnd, 3, 5)), numPick(rnd, "hard", pick(rnd, ["greater", "less"] as ("greater" | "less")[]), int(rnd, 2, 3))],
+  twoNumbers: (rnd: Rnd): Question[] => [numSentences(rnd, "easy", ...down(two(rnd, 1, 3))), numSentences(rnd, "easy", ...down(two(rnd, 1, 4))), numSentences(rnd, "medium", ...down(two(rnd, 2, 5))),
+    numSentences(rnd, "medium", ...down(twoNums(rnd, 1, 5, true))), numSentences(rnd, "hard", ...down(two(rnd, 3, 5))), numPick(rnd, "hard", pick(rnd, ["greater", "less"] as ("greater" | "less")[]), int(rnd, 2, 3))],
   greaterLess: (rnd: Rnd): Question[] => [numPick(rnd, "easy", "greater", int(rnd, 2, 3)), numPick(rnd, "easy", "less", int(rnd, 1, 2)), numSentences(rnd, "medium", ...two(rnd, 1, 5)),
     numPick(rnd, "medium", "greater", int(rnd, 3, 4)), numPick(rnd, "hard", "less", int(rnd, 2, 3)), numSentences(rnd, "hard", ...twoNums(rnd, 0, 5, true))],
 };
 
 export const MATCH: IntroPart = { heading: "Matching", text: "To compare two groups, match them in pairs, one with one. Things left over show which group has more; the other group has fewer. If nothing is left over, there are as many of one as of the other." };
-export const COUNT2: IntroPart = { heading: "Counting to compare", text: "You can also count each group: the group with the greater number has more. The same count means the same number." };
+export const COUNT2: IntroPart = { heading: "Counting to compare", text: "Count each group: the group with the greater number has more. The same count means the same number." };
 export const GLE: IntroPart = { heading: "Greater, less, equal", text: "When we count, a number that comes later is greater, and a number that comes earlier is less. Two numbers that are the same are equal." };
 export const TRUE1: IntroPart = { heading: "Which sentence is true?", text: "Check each sentence with the picture or the numbers: only one is true." };
 export const HOWMANY: IntroPart = { heading: "How many more?", text: "After matching, count the things that are left over: that is how many more there are in one group, and how many fewer in the other." };
@@ -213,6 +219,8 @@ const I2 = {
   same: [MATCH, PICK2, TRUE1, COUNT2, ex("Two apples and two birds: each bird gets an apple and none is left over. There are **as many** apples as birds.")],
   more: [MATCH, PICK2, TRUE1, HOWMANY, COUNT2, exA],
   greater: [MATCH, GLE, TRUE1, exN],
+  less: [MATCH, { heading: "Less", text: "The group with nothing left over has the smaller number: that number is less. When we count, a number that comes earlier is less, and a number that comes later is greater." }, TRUE1,
+    ex("Seven birds and nine apples: match them, and two apples are left over. When we count, seven comes before nine, so **7** is less than 9, and 9 is greater than 7.")],
   fewer: [MATCH, PICK2, TRUE1, HOWMANY, COUNT2, exA],
   fewerMore: [MATCH, PICK2, TRUE1, HOWMANY, exA],
   byCountingGLE: [COUNT2, GLE, TRUE1, exN],
@@ -231,7 +239,7 @@ export const CHAPTERS: GkChapter[] = [
   { id: "gk-2.2.1", intro: I2.more, quiz: T2.more },
   { id: "gk-2.2.2", intro: I2.greater, quiz: T2.greater("greater") },
   { id: "gk-2.3.1", intro: I2.fewer, quiz: T2.fewer },
-  { id: "gk-2.3.2", intro: I2.greater, quiz: T2.greater("less") },
+  { id: "gk-2.3.2", intro: I2.less, quiz: T2.greater("less") },
   { id: "gk-2.3.3", intro: I2.fewerMore, quiz: T2.fewerMore },
   { id: "gk-2.4.1", intro: I2.byCountingGLE, quiz: T2.byCountingGLE },
   { id: "gk-2.4.2", intro: I2.byCountingFM, quiz: T2.byCountingFM },

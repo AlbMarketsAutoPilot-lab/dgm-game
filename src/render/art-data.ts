@@ -8,6 +8,7 @@
 // - table: a table of kinds across, each with its number under it (or tally marks with `marks`), the number of `ask` a
 //   red question mark.
 // The game's own style: paper card, purple ink outline, soft festival colors.
+import { barHue } from "./art-hues";
 import { C, INK, S, S2 } from "./art-kit";
 
 const card = (W: number, H: number) => `<rect class="bgc" x="2" y="5" width="${W}" height="${H}" rx="10" fill="#2b124826"/><rect class="bgc" x="0" y="0" width="${W}" height="${H}" rx="10" fill="#fffaf0" ${S}/>`;
@@ -15,7 +16,6 @@ const svg = (W: number, H: number, label: string, s: string) => `<svg class="art
 const txt = (x: number, y: number, t: string | number, size = 16, fill = INK, anchor = "middle", weight = 700) => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="${weight}" fill="${fill}">${t}</text>`;
 const ask = (x: number, y: number, r = 15): string => `<rect x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" rx="5" fill="#ffffff" stroke="${C.red}" stroke-width="2.4"/>${txt(x, y + r * 0.55, "?", r * 1.5, C.red)}`;
 /** Soft bar colors (each bar its own, with a darker edge), in the festival's paper tones. */
-const BAR = [["#e8a0a0", "#b0453a"], ["#9cc0ea", "#3d6db3"], ["#a8d49a", "#4e8c38"], ["#f2cf6e", "#c99a1c"]];
 
 /** A line plot from `from` to `to` (whole lengths), `xs[i]` X's over the length from + i; `unit` "in" or "cm" names the
  * scale under the line; `miss`: that length's X's are rubbed out and a red question mark stands over it. */
@@ -52,7 +52,7 @@ export function bars(labels: string[], vals: number[], max: number, by: number, 
       if (big) s += txt(X, y0 + n * rh + 29, v, 24);
     }
     labels.forEach((l, i) => {
-      const y = y0 + i * rh + 3, [f, e] = BAR[i % 4];
+      const y = y0 + i * rh + 3, [f, e] = barHue(l, i);
       s += txt(lw + 4, y + rh * 0.62, name(l), rh <= 26 ? 23 : 25, INK, "end");
       if (i === ask_) s += ask(x0 + 18, y + rh / 2 - 3, 12);
       else if (vals[i] > 0) s += `<rect x="${x0}" y="${y}" width="${vals[i] * u}" height="${rh - 6}" rx="3" fill="${f}" stroke="${e}" stroke-width="2"/>`;
@@ -60,7 +60,7 @@ export function bars(labels: string[], vals: number[], max: number, by: number, 
     s += `<path d="M${x0} ${y0 - 2}V${y0 + n * rh}H${x0 + pw + 8}" fill="none" ${S2}/>`;
     return svg(W, H, label, s);
   }
-  const ph = 140, u = ph / max, bw = 84, gap = 34, x0 = 50, y0 = 14, W = x0 + n * (bw + gap) + 12, H = y0 + ph + 44, yb = y0 + ph;
+  const ph = Math.max(140, (max / by) * 25), u = ph / max, bw = 84, gap = 34, x0 = 50, y0 = 14, W = x0 + n * (bw + gap) + 12, H = y0 + ph + 44, yb = y0 + ph;
   let s = card(W, H);
   for (let v = 0; v <= max; v++) {
     const Y = yb - v * u, big = v % by === 0;
@@ -68,7 +68,7 @@ export function bars(labels: string[], vals: number[], max: number, by: number, 
     if (big) s += txt(x0 - 8, Y + 8, v, 22, INK, "end");
   }
   labels.forEach((l, i) => {
-    const x = x0 + gap / 2 + i * (bw + gap), [f, e] = BAR[i % 4];
+    const x = x0 + gap / 2 + i * (bw + gap), [f, e] = barHue(l, i);
     if (i === ask_) s += ask(x + bw / 2, yb - 22);
     else if (vals[i] > 0) s += `<rect x="${x}" y="${yb - vals[i] * u}" width="${bw}" height="${vals[i] * u}" rx="3" fill="${f}" stroke="${e}" stroke-width="2"/>`;
     s += txt(x + bw / 2, yb + 31, name(l), 24);

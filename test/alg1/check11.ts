@@ -56,7 +56,7 @@ export function checkT11(q0: Question, id: string): boolean | null {
   if (S === "11.1.1") {
     if (/interquartile range|far apart are the quartiles/.test(s)) return quart(dots(), iqr, ([a, b]) => b - a);
     if (/quartile\?$/.test(s)) { const p = bars(), g = groups(p.vals)[/first/.test(s) ? 1 : 3]; expect(Number.isNaN(g), s).toBe(false); return pred((o) => o === `${p.from + g * p.w}–${p.from + (g + 1) * p.w - 1}`); }
-    if (q0.optionPics) { const m = get(/groups (.+) hold (.+) values/), from = nums(m[1].replace(/–/g, " "))[0], g = groups(nums(m[2])); expect(g.every((x) => !Number.isNaN(x))).toBe(true); return pics((p) => p.kind === "bplot" && p.boxes[0].every((x, i) => Math.floor((x - from) / 10) === g[i])); }
+    if (q0.optionPics) { const m = get(/groups (.+) hold (.+) values?/), from = nums(m[1].replace(/–/g, " "))[0], g = groups(nums(m[2])); expect(g.every((x) => !Number.isNaN(x))).toBe(true); return pics((p) => p.kind === "bplot" && p.boxes[0].every((x, i) => Math.floor((x - from) / 10) === g[i])); }
     if (/mean .*(greater|less)/.test(s)) { const l = dots(), d = mean(l) - med(l); expect(d > 0).toBe(/greater/.test(s)); return num(abs(d)); }
     if (/middles/.test(s)) { const p = bars(), m = nums(get(/middles ([\d, and]+)/)[1]); expect(m).toEqual(p.vals.map((_, i) => p.from + i * p.w + p.w / 2)); return num(sum(m.map((x, i) => x * p.vals[i])) / sum(p.vals)); }
     const [a, b] = box(), n = [Number(get(/A(?: has|:) (\d+)/)[1]), Number(get(/B(?: has|:) (\d+)/)[1])], m = get(/(over|under) (\d+)\?/), x = Number(m[2]); return num(sum([a, b].map((q, i) => { const k = q.indexOf(x); expect([1, 2, 3]).toContain(k); return (n[i] * (m[1] === "under" ? k : 4 - k)) / 4; })));
@@ -66,7 +66,7 @@ export function checkT11(q0: Question, id: string): boolean | null {
     const go = /The data go from (\d+) to (\d+)/.exec(s);
     if (go) { const hi = Number(go[2]), lo = Number(go[1]), count = (st: number, w: number) => { expect(lo >= st && lo < st + w || /exactly/.test(s), s).toBe(true); let k = 1; while (st + k * w <= hi) k++; return k; }; const w = /are (\d+) wide, and the first one is (\d+)–(\d+)/.exec(s); if (w) { expect(Number(w[3]) - Number(w[2]) + 1).toBe(Number(w[1])); return num(count(Number(w[2]), Number(w[1]))); } const st = Number(get(/starts at (\d+)/)[1]), k = Number(get(/exactly (\d+) groups/)[1]); return pred((o) => count(st, val(o)) === k); }
     if (/under/.test(s)) { const p = [...s.matchAll(/(\d+) under (\d+)/g)].map((m) => [Number(m[1]), Number(m[2])]); expect(p.length).toBe(4); return pics((h) => { const b = bars(h); return b.from === 0 && b.vals.length === 4 && p.every(([c, x], i) => x === (i + 1) * b.w && sum(b.vals.slice(0, i + 1)) === c); }); }
-    if (/10 wide/.test(s)) { const v = nums(get(/hold (.+) values/)[1]); expect(v.length).toBe(8); return pics((h) => { const b = bars(h); return b.w === 10 && b.vals.length === 4 && b.vals.every((x, i) => x === v[2 * i] + v[2 * i + 1]); }); }
+    if (/10 wide/.test(s)) { const v = nums(get(/hold (.+) values?/)[1]); expect(v.length).toBe(8); return pics((h) => { const b = bars(h); return b.w === 10 && b.vals.length === 4 && b.vals.every((x, i) => x === v[2 * i] + v[2 * i + 1]); }); }
     if (/hidden bar/.test(s)) { const p = bars(), o = sum(p.vals.filter((_, i) => i !== p.ask)), c = Number(get(/(\d+)%/)[1]); expect(p.ask).toBeDefined(); num(p.vals[p.ask!]); return pred((x) => eq((100 * val(x)) / (o + val(x)), c)); }
   }
   if (S === "11.1.3") {

@@ -1,6 +1,6 @@
 // Math mode M9, Grade 1 Topic 2 (split from src/math/g1.ts, audit T2: one file per Topic).
 // ==== Topic 2: Fluently Add and Subtract Within 10 ====
-import { ADD, ex, exAdd, exSub, FACTS, five, four, type GkChapter, int, make, many, MINUS, NOUN, of, type Opt, pick, pickOne, type Rnd, shuffled, six, STORY, STORY7, storyQ, storySub, SUB, subQ, sumPic, ten, TEN, TENF, THINGS4, train2 } from "../gk";
+import { ADD, ex, exAdd, exSub, FACTS, five, four, type GkChapter, int, make, many, MINUS, NOUN, of, type Opt, pick, pickOne, type Rnd, shuffled, six, STORY, STORY7, storyQ, storySub, SUB, subQ, sumPic, ten, TEN, TENF, THINGS4, train2, storySentenceSub, SUBSENT } from "../gk";
 import type { IntroPart, Level, Question } from "../course";
 import type { CountPic, Thing } from "../../render/art-count";
 import { addendStory, addStory, apartStory, BIGFIRST, C, CHANGE, changeQ, COUNTON, countOnBig, countOnFirst, countOnSay, doubleMakes, doublesFact, EQ1, eqPick, exChange, falseOne, firstBlank, fromStory, helpAdd, JUMPS1, leftDiff, leftSum, leftWhole, LINE_SENT, lineJumps, lineLand, lineSentence, lp1, nearDouble, nearFact, NOTWAY1, relSubPick, SENT1, signs, sk1, START1, startAdd, startSub, STORIES1, takeChange, TAKECHANGE, TF1, THINK, togetherStory, trueOne, trueSides, wayNot, wayNotSub } from "./shared";
@@ -47,7 +47,7 @@ function fivePick(rnd: Rnd, level: Level, k: number): Question {
 }
 const TURN1: IntroPart = { heading: "Any order", text: "The same two numbers added in either order make the same sum: 20 + 3 = 3 + 20. One fact gives its related fact for free." };
 const SIGNS1: IntroPart = { heading: "Which sign?", text: "Try each sign in its place and check the whole sentence: + puts together, − takes away, = says both sides are the same." };
-const TENFRAME1: IntroPart = { heading: "Ten frames", text: "A ten frame has 10 boxes; the empty boxes show how many more make 10. A full top row is 5: 5 and the bottom row make the number." };
+const TENFRAME1: IntroPart = { heading: "Empty boxes", text: "A ten frame has 10 boxes; the empty boxes show how many more make 10. A full top row is 5: 5 and the bottom row make the number." };
 /** A sum s with a small second part b (1 to `bMax`), for counting on. */
 const countOnParts = (rnd: Rnd, i: number): [number, number] => { const [bLo, bHi] = [[1, 2], [2, 3], [2, 4]][Math.floor(i / 2)]; const s = int(rnd, ...([[3, 6], [5, 8], [7, 10]][Math.floor(i / 2)] as [number, number])), b = int(rnd, bLo, Math.min(bHi, s - 1)); return [s - b, b]; };
 /** "Start at 8. Count back 2. Where do you stop?" */
@@ -99,7 +99,8 @@ const T2 = {
   makeSub: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk1(rnd, i); return [() => wayNotSub(rnd, level, Math.min(7, n - k)), () => leftDiff(rnd, level, n, k), () => leftWhole(rnd, level, n, k),
     () => wayNotSub(rnd, level, Math.min(7, n - k)), () => leftWhole(rnd, level, n, k), () => trueSides(rnd, level, i, "−", lp1)][i](); }),
   addStories: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp1(rnd, i); return i === 5 ? startAdd(rnd, level, a, b) : storyQ(rnd, level, i % 2 ? togetherStory(rnd, a, b, i) : addStory(rnd, a, b, undefined, i), a, b); }),
-  subStories: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk1(rnd, i); return i === 5 ? startSub(rnd, level, n, k) : storySub(rnd, level, i === 3 ? apartStory(rnd, n, k) : fromStory(rnd, n, k, undefined, i), n, k); }),
+  subStories: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk1(rnd, i); // (the plain "take from" stories are those of 1.4.4)
+    return i === 5 ? startSub(rnd, level, n, k) : i % 2 ? storySub(rnd, level, apartStory(rnd, n, k), n, k) : storySentenceSub(rnd, level, fromStory(rnd, n, k, undefined, i), n, k); }),
   changeStories: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp1(rnd, i); return i % 2 ? takeChange(rnd, level, a + b, b) : i === 4 ? addendStory(rnd, level, a, b) : changeQ(rnd, level, a, b); }),
   takeChange: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk1(rnd, i); return i === 5 ? startSub(rnd, level, n, k) : takeChange(rnd, level, n, k); }),
   make10: (rnd: Rnd): Question[] => six((i, level) => { const a = int(rnd, ...([[5, 9], [3, 8], [1, 9]][Math.floor(i / 2)] as [number, number])), t = pick(rnd, ["coin", "mooncake", "lantern"] as Thing[]);
@@ -134,7 +135,7 @@ const I2 = {
   thinkAdd: [FACTS, THINK, ex("24 − 20: think 20 + ___ = 24. 20 + 4 = 24, so 24 − 20 = **4**.")],
   makeSub: [SUB, { heading: "Ways to make a number", text: "Different subtractions can leave the same number. Count back to check each one." }, NOTWAY1, EQ1, ex("22 − 2 = 20, 23 − 3 = 20 and 25 − 5 = 20: all make **20**.")],
   addStories: [STORIES1, STORY, START1, exAdd],
-  subStories: [STORIES1, STORY7, START1, exSub],
+  subStories: [STORIES1, STORY7, SUBSENT, START1, exSub],
   changeStories: [STORIES1, CHANGE, TAKECHANGE, exChange],
   takeChange: [STORIES1, TAKECHANGE, START1, ex("Kai has 15 apples, gives some away and has 11 left. 11 + 4 = 15, so Kai gave away **4**.")],
   make10: [TEN, TENFRAME1, NOTWAY1, ex("A box for 12 eggs holds 9: count on from nine to twelve, so **3** more fill it.")],

@@ -68,7 +68,7 @@ const TWO: [RegExp, (n: number[], x: number) => number][] = [
 ];
 const XYL: [RegExp, string, string][] = [[/order of p dollars. Let c/, "p", "c"], [/Let n be \w+'s age and s/, "n", "s"], [/Let p be the old price and n/, "p", "n"], [/Let c be the computer's points and s/, "c", "s"], [/Let b be the bill and p/, "b", "p"], [/Let n be the number of balls and b/, "n", "b"], [/Let c be the number of children and a/, "c", "a"], [/Let ([a-z]) be the number of [\w ]+ and ([a-z]) the /, "", ""]];
 const two = (s: string) => { const t = TWO.find(([r]) => r.test(s))!, l = XYL.find(([r]) => r.test(s))!; expect(t && l, s).toBeTruthy(); const n = t[0].exec(s)!.slice(1).map(Number), m = l[0].exec(s)!; return { x: l[1] || m[1], y: l[2] || m[2], f: (x: number) => t[1](n, x) }; };
-const GSS: [RegExp, (n: number[]) => [number, number]][] = [[/bus ticket costs \$(\d+)/, (n) => [n[0], 0]], [/reads (\d+) pages every minute/, (n) => [n[0], 0]], [/makes (\d+) toys every hour/, (n) => [n[0], 0]], [/costs \$(\d+) to join and \$(\d+) for every round/, (n) => [n[1], n[0]]], [/has (\d+) shells and finds (\d+) more/, (n) => [n[1], n[0]]], [/are (\d+) cans in a store room, and (\d+) more/, (n) => [n[1], n[0]]]];
+const GSS: [RegExp, (n: number[]) => [number, number]][] = [[/bus ticket costs \$(\d+)/, (n) => [n[0], 0]], [/reads (\d+) pages every minute/, (n) => [n[0], 0]], [/makes (\d+) toys every hour/, (n) => [n[0], 0]], [/costs \$(\d+) to join and \$(\d+) for every round/, (n) => [n[1], n[0]]], [/has (\d+) shells? and finds (\d+) more/, (n) => [n[1], n[0]]], [/are (\d+) cans in a store room, and (\d+) more/, (n) => [n[1], n[0]]]];
 const gss = (s: string): [number, number] => { const g = GSS.find(([r]) => r.test(s))!; expect(g, s).toBeTruthy(); return g[1](g[0].exec(s)!.slice(1).map(Number)); };
 
 export function checkT4(q0: Question, id: string): boolean | null {
@@ -128,14 +128,14 @@ export function checkT4(q0: Question, id: string): boolean | null {
   }
   if (ch === "4.1.3") {
     if (/Which one is an equation\?$/.test(s)) return pred((o) => o.includes("="));
-    if (/Which one is an expression/.test(s) && !/“/.test(s)) return pred((o) => !o.includes("="));
+    if (/Which one is an expression/.test(s) && !/"/.test(s)) return pred((o) => !o.includes("="));
     if (G(/^(?:Look at this list|Read the list): (.+)\. How many are (equations|expressions)\?$/)) { const n = g[0].split("; ").filter((x) => x.includes("=") === (g[1] === "equations")).length; expect(g[0].split("; ").length).toBe(6); return val(n); }
-    if (G(/“(.+?)[.”]*”?(?::| with)/) && /numbers and signs|how do you write/.test(s)) {
+    if (G(/"(.+?)[."]*"?(?::| with)/) && /numbers and signs|how do you write/.test(s)) {
       const w = g[0].toLowerCase(), m = /^(?:a number ([a-z]) increased by (\d+)|(\d+) less than a number ([a-z])|(\d+) times a number ([a-z])|a number ([a-z]) divided by (\d+))(?: is (\d+))?$/.exec(w)!; expect(m, w).not.toBeNull();
       const f = (z: number) => (m[1] ? z + Number(m[2]) : m[3] ? z - Number(m[3]) : m[5] ? z * Number(m[5]) : z / Number(m[8]));
       return pred((o) => { const [k, e] = o.split(": "), [a, b] = e.split(" = "), l = m[1] ?? m[4] ?? m[6] ?? m[7]; expect((k === "Equation") === e.includes("="), o).toBe(true); return (k === "Equation") === !!m[9] && near(ev(a, { [l]: 500 }), f(500)) && (!m[9] || b === m[9]); });
     }
-    if (/says/.test(s)) { const m = /^\w+ says: (.+?) is (an? .+?)\. Is that|^“(.+?) is (an? .+?)”, says/.exec(s)!, e = (m[1] ?? m[3]).includes("="), c = (m[2] ?? m[4]).startsWith("an equation"); return is(e ? (c ? "Yes: it has an equal sign" : "No: it has an equal sign, so it is an equation") : "No: it has no equal sign, so it is an expression"); }
+    if (/says/.test(s)) { const m = /^\w+ says: (.+?) is (an? .+?)\. Is that|^"(.+?) is (an? .+?)", says/.exec(s)!, e = (m[1] ?? m[3]).includes("="), c = (m[2] ?? m[4]).startsWith("an equation"); return is(e ? (c ? "Yes: it has an equal sign" : "No: it has an equal sign, so it is an equation") : "No: it has no equal sign, so it is an expression"); }
     return null;
   }
   if (ch === "4.2.1") {
@@ -158,7 +158,7 @@ export function checkT4(q0: Question, id: string): boolean | null {
   if (ch === "4.4.5") {
     /** the four short stories: which operation, and its two numbers in order */
     const TH: [RegExp, string][] = [[/gets (\S+) more, and has (\S+) then|, (\S+) more join them, and then there are (\S+)\.|earns \$(\S+), and then has \$(\S+)\./, "+"], [/gives (\S+) away, and has (\S+) left|, (\S+) of them go home, and (\S+) are left|spends \$(\S+), and has \$(\S+) left/, "−"], [/has (\S+) packs with \S+ stickers each, (\S+) in all|(\S+) teams with \S+ players each have (\S+) players|buys (\S+) tickets for \S+ dollars each and pays \$(\S+)\./, "×"], [/among (\S+) friends\. Each gets (\S+)\.|players make (\S+) equal teams of (\S+) players|among (\S+) people\. Each gets \$(\S+)\./, "÷"]];
-    const th = (t: string): [string, string, string] | undefined => { for (const [r, o] of TH) { const m = r.exec(t); if (m) { const [a, b] = m.slice(1).filter((x) => x !== undefined).map((x) => x.replace(/[.,”]+$/, "")); return [o, a, b]; } } return undefined; };
+    const th = (t: string): [string, string, string] | undefined => { for (const [r, o] of TH) { const m = r.exec(t); if (m) { const [a, b] = m.slice(1).filter((x) => x !== undefined).map((x) => x.replace(/[.,"]+$/, "")); return [o, a, b]; } } return undefined; };
     const inv = (o: string, a: number, b: number) => (o === "+" ? b - a : o === "−" ? a + b : o === "×" ? b / a : a * b);
     const valOf = (t: string) => story(t) ?? (() => { const x = th(t)!; expect(x, t).toBeTruthy(); return inv(x[0], ev(x[1]), ev(x[2])); })();
     if (/blanks|missing, in this order/.test(s)) { const [o] = th(s)!, x = solve(eqs[0]), [side, res] = eqs[0].split(" = ").sort((p) => (/[a-z]/.test(p) ? -1 : 1)).map((p) => all(p.replace(/([a-z])/, " $1 "))[0]); return pred((t) => { const [a, b] = t.split(" and ").map(Number); return near(inv(o, a, b), x) && a === side && b === res; }); }
@@ -168,7 +168,7 @@ export function checkT4(q0: Question, id: string): boolean | null {
   }
   if (ch === "4.6.1") {
     if (G(/^Look at these numbers: (.+)\. How many of them (?:are|make)/)) { const i = iqs(s.split("How many")[1])[0]; return val(g[0].split("; ").filter((x) => fits(i, num(x))).length); }
-    if (/says:|How do you write this/.test(s)) { const i = rule(s.replace(/^Which inequality says: /, "").replace(/\?$/, "").split(".”")[0]); return pred((o) => sameI(iqs(o)[0], i)); }
+    if (/says:|How do you write this/.test(s)) { const i = rule(s.replace(/^Which inequality says: /, "").replace(/\?$/, "").split('."')[0]); return pred((o) => sameI(iqs(o)[0], i)); }
     if (/NOT|Which one is not/.test(s)) { const i = iqs(s)[0]; return pred((o) => !fits(i, num(o))); }
     if (/both| too\?/.test(s)) { const l = iqs(s); expect(l.length).toBe(2); return pred((o) => l.every((i) => fits(i, num(o)))); }
     const m = /(?:solution of|makes|Which one makes) ((?:\d+)?[a-z](?: \+ \d+)?|\d+ \+ [a-z]) ([<>≤≥]) (−?[\d.]+?)(?: true)?\?$/.exec(s); expect(m, s).not.toBeNull(); const l = letters(m![1])[0], b = num(m![3]); return pred((o) => { const x = num(o), v = x < 0 ? x : ev(m![1], { [l]: x }); return m![2] === ">" ? v > b : m![2] === "<" ? v < b : m![2] === "≥" ? v >= b : v <= b; });
@@ -218,7 +218,7 @@ export function checkT4(q0: Question, id: string): boolean | null {
       expect(s.includes(`${d}, ${p.yl}, depends on ${i}, ${p.xl}`), s).toBe(true); const n = all(s).pop()!; return new RegExp(`(?:What is|Read) ${p.yl} `).test(s) ? val(f.y(n)) : val(n / f.k);
     }
     if (pic?.kind !== "rtab") return null; const [xs, ys] = pic.rows as number[][], k = ys[0] / xs[0]; xs.forEach((x, j) => expect(near(ys[j], k * x)).toBe(true)); expect(pic.xy).toBe(true); const m = PRS.find(([r]) => r.test(s))?.[0].exec(s); if (m) expect(Number(m[1])).toBe(k);
-    if (/Which row|Where do you find/.test(s)) return is(`The row “${pic.heads[/the independent variable\?$/.test(s) ? 0 : 1]}”`);
+    if (/Which row|Where do you find/.test(s)) return is(`The row "${pic.heads[/the independent variable\?$/.test(s) ? 0 : 1]}"`);
     if (/axes/.test(s)) { expect(bad.every((o) => o !== `${cap(low(i))} across, ${low(d)} up`) && !!c).toBe(true); return is(`${cap(low(i))} across, ${low(d)} up`); }
     const n = all(s.replace(/^.*?money raised\.|/, "")).pop()!;
     if (/grow|change/.test(s)) return val(k * n);
@@ -245,7 +245,7 @@ export function checkT4(q0: Question, id: string): boolean | null {
     return val(f(n));
   }
   if (ch === "4.9.4") {
-    const m = /(?:The number|equation:) ([a-z]) is (.+?)(?:\.”|\.$)/.exec(s);
+    const m = /(?:The number|equation:) ([a-z]) is (.+?)(?:\."|\.$)/.exec(s);
     if (m) {
       const x = letters(m[2].replace(/[a-z]{2,}/g, " "))[0], n = all(m[2]), f = (v: number) => (/more than/.test(m[2]) ? n[1] * v + n[0] : /less than/.test(m[2]) ? n[1] * v - n[0] : /product/.test(m[2]) ? n[0] + n[1] * v : n[0] * (v + n[1]));
       return pred((o) => holds(o, { [x]: 40, [m[1]]: f(40) }) && holds(o, { [x]: 100, [m[1]]: f(100) }));

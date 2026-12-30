@@ -562,7 +562,7 @@ const K4 = (e: boolean, up: boolean) => `${e ? "Exponential" : "Linear"} ${up ? 
 const k4Q = (r: Rnd, l: Level, q: string, e: boolean, up: boolean, w: string, x: Ex = {}) => pickQ(r, l, q, K4(e, up), [[K4(!e, up), e ? "The change is not the same number each time. It is the same factor." : "The change is the same number each time, not the same factor."], [K4(e, !up), `The values get ${up ? "larger" : "smaller"}.`], [K4(!e, !up), `The values get ${up ? "larger" : "smaller"}, and the ${e ? "factor" : "difference"} stays the same.`]], w, x);
 const DS = (r: Rnd) => form(r, "Which words describe this?", "What kind of change is it?");
 /** what happens to a thing in each step, by a number or by a percent: [grows, falls] */
-const THS: [string, string, string][] = [["The rent of a flat", "goes up", "goes down"], ["The number of fans of a band", "goes up", "goes down"], ["The price of a phone", "rises", "falls"], ["The number of bees in a hive", "grows", "shrinks"], ["The debt of a company", "grows", "shrinks"], ["The number of trees in a park", "grows", "shrinks"]];
+const THS: [string, string, string][] = [["The rent of an apartment", "goes up", "goes down"], ["The number of fans of a band", "goes up", "goes down"], ["The price of a phone", "rises", "falls"], ["The number of bees in a hive", "grows", "shrinks"], ["The debt of a company", "grows", "shrinks"], ["The number of trees in a park", "grows", "shrinks"]];
 const dle: Gen[] = [
   retry((r, l) => {
     const e = half(r), up = half(r), [s, g, f] = pick(r, THS), n = int(r, 2, 30), v = up ? g : f, un = pick(r, ["month", "year", "week"]), D0 = /rent|price|debt/.test(s), c = e ? pick(r, [`${n}%`, `1/${int(r, 3, 9)} of what it was before`]) : D0 ? `$${n * 5}` : String(n * 5);

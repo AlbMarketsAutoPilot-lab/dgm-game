@@ -90,7 +90,7 @@ const asX = (t: string) => { const v = letterOf(t); return v && v !== "x" ? t.re
 /** the equations and inequalities of a text (they hold together with no-break spaces); "a or b" and "a and b" stay one */
 const rels = (raw: string): string[] => {
   const w = raw.split(/[ \n]/), out: { t: string; i: number; j: number }[] = [];
-  for (let i = 0; i < w.length; i++) { let t = w[i]; const i0 = i; while (/[=<>≤≥]$/.test(t) && i + 1 < w.length) t += NB + w[++i]; if (/[=<>≤≥]/.test(t)) out.push({ t: t.replace(/[.?,:;”]+$/, ""), i: i0, j: i }); }
+  for (let i = 0; i < w.length; i++) { let t = w[i]; const i0 = i; while (/[=<>≤≥]$/.test(t) && i + 1 < w.length) t += NB + w[++i]; if (/[=<>≤≥]/.test(t)) out.push({ t: t.replace(/[.?,:;"]+$/, ""), i: i0, j: i }); }
   const j: string[] = []; let p = -9; for (const o of out) { if ((w[o.i - 1] === "or" || w[o.i - 1] === "and") && p === o.i - 2) j[j.length - 1] += ` ${w[o.i - 1]} ${o.t}`; else j.push(o.t); p = o.j; } return j.map(clean);
 };
 const solve = (e: string): number | "no" | "all" => { const v = letterOf(e)!, [l, r] = e.split(" = "), g = (x: number) => ev(l, { [v]: x }) - ev(r, { [v]: x }), b = g(0), a = g(1) - b; expect(abs(g(3) - 3 * a - b) < 1e-7, `linear: ${e}`).toBe(true); return abs(a) < 1e-9 ? (abs(b) < 1e-7 ? "all" : "no") : -b / a; };
@@ -143,7 +143,7 @@ export function checkT1(q0: Question, id: string): boolean | null {
       for (const a of A) for (const b of B) { const x = ev(e, { a, b }); if (Number.isFinite(x)) out.push(rat(x)); } return text(K1(out));
     }
     if (G(/^Which number plus (.+) makes a rational|^Add one of these numbers to (.+), and/)) return pred((o) => rat(ev(o) + ev(g[0]))); if (G(/^Which number times (.+) is a rational|^(.+) is multiplied by one of/)) return pred((o) => rat(ev(o) * ev(g[0])));
-    if (G(/“(.*)”/)) {
+    if (G(/"(.*)"/)) {
       const c = g[0], k = /sum/.test(c) ? "+" : /product/.test(c) ? "×" : /quotient/.test(c) ? "÷" : ""; calc();
       return pred((o) => { const [l, r] = o.split(" = "); if (r === undefined) return false; expect(eq(ev(l), ev(r)), o).toBe(true); const [a, b, x] = TERMS(l).map((t) => ev(t.replace(/^\((.*)\)$/, "$1"))), v = ev(r); expect(x).toBeUndefined(); return k ? !rat(a) && !rat(b) && rat(v) && l.includes(` ${k} `) : /whole number/.test(c) ? cls(a) < 2 && cls(b) < 2 && cls(v) > 1 : cls(a) < 3 && cls(b) < 3 && cls(v) > 2; });
     }

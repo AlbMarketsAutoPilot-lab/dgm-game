@@ -115,7 +115,7 @@ export function checkT17(q0: Question): boolean | null {
     if (/^Four friends ride bikes, /.test(s)) { const l = [...s.matchAll(/(\w+): (\d+) in (\d+) hours/g)]; expect(l.length).toBe(4); return best((o) => { const x = l.find((y) => y[1] === o)!; return Number(x[2]) / Number(x[3]); }, true); }
     if (/^A car drives \d+ \w+ in \d+ hours\. At the same speed, |^A pump moves \d+ .* does it move in \d+ minutes\?$|^\d+ \w+ of water run into a pool /.test(s)) return val((n[0] / n[1]) * n[2]);
     if (/^In \d+ hours a train goes /.test(s)) return val((n[1] / n[0]) * n[2]);
-    if (/^A truck drives \d+ \w+ in \d+ hours\. How many hours |^A machine fills \d+ .* How many minutes does it need for |^A tap fills a \d+-\w+ tank in /.test(s)) return val((n[2] * n[1]) / n[0]);
+    if (/^A truck drives \d+ \w+ in \d+ hours\. How many hours |^A machine fills \d+ .* How many minutes does it need for |^A tap fills an? \d+-\w+ tank in /.test(s)) return val((n[2] * n[1]) / n[0]);
     if (/^A train needs \d+ hours for /.test(s)) return val((n[2] * n[0]) / n[1]);
     if (/^\d+ \w+ of \w+ cost \$[\d.]+\. What do \d+ \w+ cost\?$/.test(s)) return pay((n[1] / n[0]) * n[2]);
     if (/^You pay \$[\d.]+ for \d+ /.test(s)) return pay((n[0] / n[1]) * n[2]);

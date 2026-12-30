@@ -8,6 +8,7 @@
 // - `win` (Algebra 1 Topic 6): a coordinate plane from `x[0]` to `x[1]` and `y[0]` to `y[1]`, with a scale of its own for y (`sy`:
 //   what one space stands for; points and curves are given as values), for curves that grow fast. `crv`: curves (the second one red
 //   and dashed) with their letters `n`; `pts` dots on the first curve, `pt2` on the second one.
+import { type Box, fit } from "./art-fit";
 import { C, INK, S } from "./art-kit";
 import { card, f1 } from "./art-area";
 
@@ -60,17 +61,17 @@ export function win(p: Win): string {
   let g = ""; for (let i = x0; i <= x1; i++) if (i) g += `M${f1(X(i))} ${top}V${f1(B)}`; for (let i = y0; i <= y1; i++) if (i) g += `M${L} ${f1(Y(i * sy))}H${f1(R)}`;
   let s = `<rect x="${L}" y="${top}" width="${f1(R - L)}" height="${f1(B - top)}" fill="#ffffff"/><path d="${g}" stroke="#b7c6dc" stroke-width="1.3" fill="none"/>`;
   s += `<path d="M${L - 8} ${f1(oy)}H${f1(R + 11)}m-6 -5l6 5l-6 5M${f1(ox)} ${f1(B + (y0 < 0 ? 6 : 0))}V${top - 11}m-5 6l5 -6l5 6" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const ink = (i: number) => (i ? C.red : C.deep), FS = p.sm ? 21 : 19;
+  const ink = (i: number) => (i ? C.red : C.deep), FS = p.sm ? 21 : 19, nums: Box[] = [];
   p.crv.forEach((c, i) => { s += `<path d="M${c.map(([x, y]) => `${f1(X(x))} ${f1(Y(y))}`).join("L")}" fill="none" stroke="${ink(i)}" stroke-width="${p.sm ? 4.6 : 3.4}" stroke-linecap="round" stroke-linejoin="round"${i ? ` stroke-dasharray="8 6"` : ""}/>`; });
   // numbers: every second one where the spaces are narrow; a number that a curve crosses keeps its light edge
   const st = ch < 13 ? 4 : 2, xs = x1 - x0 > 7 ? 2 : p.sm ? 2 : 1;
   for (let i = x0; i <= x1; i++) if (i && i % xs === 0) s += txt(X(i), oy + (y0 < 0 || y1 > 0 ? 18 : -7), sgn(i), "middle", FS);
-  for (let i = y0; i <= y1; i++) if (i && i % st === 0) s += txt(ox - 5, Y(i * sy) + 6, sgn(i * sy), "end", FS);
+  for (let i = y0; i <= y1; i++) if (i && i % st === 0) { s += txt(ox - 5, Y(i * sy) + 6, sgn(i * sy), "end", FS); nums.push([ox - 5 - sgn(i * sy).length * 10, Y(i * sy) - 9, ox - 5, Y(i * sy) + 8]); }
   s += txt(R + 14, oy - 9, "x", "middle", 18) + txt(ox + 13, top - 3, "y", "middle", 18);
   [p.pts ?? [], p.pt2 ?? []].forEach((l, i) => { for (const [x, y] of l) s += `<circle cx="${f1(X(x))}" cy="${f1(Y(y))}" r="${p.sm ? 7.4 : 5.6}" fill="${ink(i)}" stroke="#ffffff" stroke-width="1.6"/>`; });
   for (const [x, y] of p.opn ?? []) s += `<circle cx="${f1(X(x))}" cy="${f1(Y(y))}" r="${p.sm ? 7.4 : 6.2}" fill="#ffffff" stroke="${ink(0)}" stroke-width="3"/>`;
   (p.n ?? []).forEach((n, i) => { const c = p.crv[i], a = c[0], b = c[c.length - 1], e = Math.abs(Y(b[1]) - oy) > Math.abs(Y(a[1]) - oy) ? b : a, up = Y(e[1]) < oy; const x = X(e[0]), out = e === b ? 13 : -13, ok = [out, out > 0 ? -18 : 18].filter((d) => x + d > L + 6 && x + d < R - 6);
-    const d = ok.find((v) => x + v < ox - 30 || x + v > ox + 24) ?? ok[0]; s += txt(x + d, Y(e[1]) + (up ? 15 : -3), n, "middle", 22, ink(i)); });
+    const d = ok.find((v) => x + v < ox - 30 || x + v > ox + 24) ?? ok[0]; const [nx, ny] = [x + d, Y(e[1]) + (up ? 15 : -3)], [fx, fy] = fit([[nx, ny - 7], [nx - 14, ny - 7], [nx, ny + 9], [nx - 14, ny + 9], [nx + 26, ny - 26], [nx, ny - 28]], 12, 16, nums); s += txt(fx, fy + 7, n, "middle", 22, ink(i)); });
   const say = p.crv.map((_, i) => `${i ? "; a second curve" : "a curve"} ${p.n?.[i] ?? ""} through ${((i ? p.pt2 : p.pts) ?? []).map(([x, y]) => `(${sgn(x)}, ${sgn(y)})`).join(", ")}`).join("") + (p.opn?.length ? `, open circle at ${p.opn.map(([x, y]) => `(${sgn(x)}, ${sgn(y)})`).join(", ")}` : "") + (p.crv.length ? "" : `dots at ${(p.pts ?? []).map(([x, y]) => `(${sgn(x)}, ${sgn(y)})`).join(", ")}`);
   return card([14, 8, R + 14, B + (y0 < 0 ? 4 : 16)], `A coordinate plane with ${say}.`, s);
 }

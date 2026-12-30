@@ -32,7 +32,7 @@ function compareQ(rnd: Rnd, level: Level, rel: "same" | "more" | "fewer", what: 
     if (!rights.length || wrongs.length < 3) continue;
     const right = pick(rnd, rights), q = rel === "same" ? `Which shape has the same number of ${what} as this one?` : `Which shape has ${rel === "more" ? "more" : "fewer"} ${what} than this one?`;
     const word = rel === "same" ? "the same number of" : rel === "more" ? "more" : "fewer";
-    const qq = flatPick(rnd, level, q, right, wrongs.slice(0, 3), (k) => `This shape has ${val(k)} ${what}, and the shape in the question has ${val(me)}: not ${word}.`, `It has ${val(right)} ${what}, and the shape in the question has ${val(me)}: ${word}.`);
+    const qq = flatPick(rnd, level, q, right, wrongs.slice(0, 3), (k) => `This shape has ${val(k)} ${what}, and the shape in the question has ${val(me)}: not ${rel === "same" ? "the same number" : word}.`, `It has ${val(right)} ${what}, and the shape in the question has ${val(me)}: ${rel === "same" ? "the same number" : word}.`);
     return { ...qq, pic: flatPic(me, 5, 0) };
   }
 }

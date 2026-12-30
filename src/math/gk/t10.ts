@@ -37,6 +37,12 @@ function tenBlank(_rnd: Rnd, level: Level, k: number, form: Form): Question {
   return make(level, form === "make" ? `___ + ${k} = ${n}` : `${n} = ___ + ${k}`, "10", [1, 9, 11].map((o) => [String(o), o === 1 ? `1 + ${k} = ${1 + k}, not ${n}. The 1 in ${n} stands for a ten: 10.` : `${o} + ${k} = ${o + k}, not ${n}.`]),
     `10. ${n} is a ten and ${k} more: ${sent(form, 10, k, n)}.`, { shuffle: true });
 }
+/** The ten comes second: "4 + 10 = ___", "4 + ___ = 14", "14 = 4 + ___" (gk-10.6.4: the same facts turned around). */
+function tenLast(rnd: Rnd, level: Level, k: number, form: "sum" | "make" | "apart"): Question {
+  const n = 10 + k, s = `${k} + 10 = ${n}`;
+  if (form === "sum") return make(level, `${k} + 10 = ___`, String(n), four(rnd, n, 8, 20).filter((o) => o !== n).map((o) => [String(o), o === 10 ? `10 is only the ten. Add the ${k} too.` : `10 and ${k} make ${n}, not ${o}.`]), `${n}. The order does not matter: ${k} + 10 is the same as 10 + ${k}.`);
+  return make(level, form === "make" ? `${k} + ___ = ${n}` : `${n} = ${k} + ___`, "10", [1, 9, 11].map((o) => [String(o), o === 1 ? `${k} + 1 = ${1 + k}, not ${n}. The 1 in ${n} stands for a ten: 10.` : `${k} + ${o} = ${o + k}, not ${n}.`]), `10. ${s}: ${n} is a ten and ${k} more.`, { shuffle: true });
+}
 /** "Which addition sentence makes 16?" / "Which addition sentence shows how to take apart 16?": one true sentence, three false. */
 function teenSentence(rnd: Rnd, level: Level, k: number, form: Form): Question {
   const n = 10 + k, right = sent(form, 10, k, n);
@@ -108,7 +114,7 @@ const T10 = {
   },
   both: (rnd: Rnd): Question[] => {
     const r = { lo: 11, hi: 19 }, [e1, e2] = ks(rnd, r, "easy"), [m1, m2] = ks(rnd, r, "medium"), [h1, h2] = ks(rnd, r, "hard");
-    return [teenSum(rnd, "easy", e1), apartBlank(rnd, "easy", e2), addendBlank(rnd, "medium", 10, 10 + m1), tenBlank(rnd, "medium", m2, "apart"), teenSentence(rnd, "hard", h1, "make"), teenSentence(rnd, "hard", h2, "apart")];
+    return [tenLast(rnd, "easy", e1, "sum"), apartBlank(rnd, "easy", e2), tenLast(rnd, "medium", m1, "make"), tenLast(rnd, "medium", m2, "apart"), teenSentence(rnd, "hard", h1, "make"), teenSentence(rnd, "hard", h2, "apart")];
   },
   tenMore: (rnd: Rnd): Question[] => [chartTenMore(rnd, "easy", int(rnd, 1, 5)), chartTenMore(rnd, "easy", int(rnd, 6, 10)), tenMoreNum(rnd, "medium", int(rnd, 1, 9), false),
     chartTenMore(rnd, "medium", int(rnd, 1, 10)), tenMoreNum(rnd, "hard", int(rnd, 1, 9), true), tenMoreNum(rnd, "hard", int(rnd, 2, 10), false)],
@@ -137,6 +143,6 @@ export const CHAPTERS: GkChapter[] = [
   { id: "gk-10.6.1", intro: I10.apart, quiz: T10.apart({ lo: 11, hi: 19 }) },
   { id: "gk-10.6.2", intro: I10.apartSentences, quiz: T10.apartSentences },
   { id: "gk-10.6.3", intro: I10.both, quiz: T10.bothModels },
-  { id: "gk-10.6.4", intro: I10.both, quiz: T10.both },
+  { id: "gk-10.6.4", intro: [...I10.both.slice(0, -1), { heading: "The ten can come second", text: "The order does not matter when you add: the ten can come first or last. The number is the same." }, I10.both[I10.both.length - 1]], quiz: T10.both },
   { id: "gk-10.7.1", intro: I10.tenMore, quiz: T10.tenMore },
 ];

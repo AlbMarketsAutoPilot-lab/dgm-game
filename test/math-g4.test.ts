@@ -92,8 +92,8 @@ function checkT1(q: Question): boolean | null {
     [/^([\d,]+) is ([\d,]+) times as much as what number\?$/, ([a, m]) => { expect(N(a) % N(m)).toBe(0); return is(N(a) / N(m)); }],
     [/^([\d,]+) is how many times as much as ([\d,]+)\?$/, ([a, b]) => exactlyOne((o) => o === `${(N(a) / N(b)).toLocaleString("en-US")} times`)],
     [/^([\d,]+) ([a-z ]+) make 1 ___\. What goes in the blank\?$/, ([n, u]) => exactlyOne((o) => SG[o] === N(n) * UNIT[u])],
-    [/^Which number has a (\d) with a value of ([\d,]+)\?$/, ([d, v]) => exactlyOne((o) => Number(d) * 10 ** onlyDigit(N(o), Number(d)) === N(v))],
-    [/^Which number has a (\d) in the ([a-z ]+) place\?$/, ([d, pl]) => exactlyOne((o) => onlyDigit(N(o), Number(d)) === PL.indexOf(pl))],
+    [/^Which number has an? (\d) with a value of ([\d,]+)\?$/, ([d, v]) => exactlyOne((o) => Number(d) * 10 ** onlyDigit(N(o), Number(d)) === N(v))],
+    [/^Which number has an? (\d) in the ([a-z ]+) place\?$/, ([d, pl]) => exactlyOne((o) => onlyDigit(N(o), Number(d)) === PL.indexOf(pl))],
     [/^A town had ([\d,]+) people\. Now it has ([\d,]+) people\. How many more people does it have now\?$/, ([a, b]) => { expect(dig(N(a)).filter((x, i) => x !== dig(N(b))[i]).length).toBe(1); return is(N(b) - N(a)); }],
     [/^What is the sum of the values of the two (\d)s in ([\d,]+)\?$/, ([d, n]) => { const ps = dig(N(n)).flatMap((x, i) => (x === Number(d) ? [i] : [])); expect(ps.length).toBe(2); return is(ps.reduce((t, i) => t + Number(d) * 10 ** i, 0)); }],
     [/^How many ([a-z ]+) are in ([\d,]+)\?$/, ([u, n]) => { expect(N(n) % UNIT[u]).toBe(0); return is(N(n) / UNIT[u]); }],
@@ -605,7 +605,7 @@ function checkT5(q: Question): boolean | null {
     }],
     [/^Which way of splitting (\d+) ÷ (\d+) matches this array\?$/, ([t, d]) => { const a = da(true); expect([a.rows * a.cols, a.rows]).toEqual([N(t), N(d)]); return exactlyOne((o) => o === `(${a.rows * tn4(a.cols)} ÷ ${a.rows}) + (${a.rows * on4(a.cols)} ÷ ${a.rows})` && ev5(o) === a.cols); }],
     // ---- sharing, tables, larger numbers ----
-    [/^(\d+) is (\d+) tens and (\d) ones\. To find \1 ÷ (\d+), first share the \2 tens equally among \4 groups\. How many tens does each group get\?$/, ([a, t, o, d]) => { expect(N(t) * 10 + N(o)).toBe(N(a)); return is(Math.floor(N(t) / N(d))); }],
+    [/^(\d+) is (\d+) tens and (\d) ones?\. To find \1 ÷ (\d+), first share the \2 tens equally among \4 groups\. How many tens does each group get\?$/, ([a, t, o, d]) => { expect(N(t) * 10 + N(o)).toBe(N(a)); return is(Math.floor(N(t) / N(d))); }],
     [/^\w+ found ([\d,]+) ÷ (\d+) = ([\d,]+)\. Check with multiplication\. What is the right quotient\?$/, ([a, d, c]) => { expect(N(c) * N(d)).not.toBe(N(a)); return ex(a, d); }],
     [/^A school shares ([\d,]+) crayons equally among (\d+) tables\. How many crayons does each table get\?$/, ([a, d]) => ex(a, d)],
     [/^A park has ([\d,]+) trees in (\d+) equal rows\. How many trees are in each row\?$/, ([a, d]) => ex(a, d)],
@@ -911,9 +911,9 @@ function checkT8(q: Question): boolean | null {
     // ---- 8.3.2 ----
     [rx(String.raw`The fractions (F(?:, F)*) are equal\. What fraction comes next in the pattern\?`), ([l]) => { const xs = l.split(", ").map(F8), x = xs[0]; xs.forEach((y, i) => expect(y, Q).toEqual([(i + 1) * x[0], (i + 1) * x[1]])); return exactlyOne((o) => o === `${(xs.length + 1) * x[0]}/${(xs.length + 1) * x[1]}`); }],
     [rx(String.raw`What fraction goes in the blank\? F, F, ___, F, F`), ([t1, t2, t4, t5]) => { const x = F8(t1); [t2, t4, t5].map(F8).forEach((y, i) => expect(y, Q).toEqual([[2, 4, 5][i] * x[0], [2, 4, 5][i] * x[1]])); return exactlyOne((o) => o === `${3 * x[0]}/${3 * x[1]}`); }],
-    [rx(String.raw`The pattern F, F, F, \.\.\. goes on\. What is the (\d+)(?:st|nd|rd|th) fraction\?`), ([t1, , , k]) => { const x = F8(t1); return exactlyOne((o) => o === `${+k * x[0]}/${+k * x[1]}`); }],
-    [rx(String.raw`In the pattern F, F, F, \.\.\., which fraction has (\d+) as its (top|bottom) number\?`), ([t1, , , n, w]) => { const x = F8(t1); return exactlyOne((o) => F8(o)[w === "top" ? 0 : 1] === +n && eq8(F8(o), x) && F8(o)[0] % x[0] === 0); }],
-    [rx(String.raw`Which fraction is NOT in the pattern F, F, F, \.\.\.\?`), ([t1]) => { const x = F8(t1); return exactlyOne((o) => { const y = F8(o); return !(y[0] % x[0] === 0 && (y[0] / x[0]) * x[1] === y[1]); }); }],
+    [rx(String.raw`The pattern F, F, F, … goes on\. What is the (\d+)(?:st|nd|rd|th) fraction\?`), ([t1, , , k]) => { const x = F8(t1); return exactlyOne((o) => o === `${+k * x[0]}/${+k * x[1]}`); }],
+    [rx(String.raw`In the pattern F, F, F, …, which fraction has (\d+) as its (top|bottom) number\?`), ([t1, , , n, w]) => { const x = F8(t1); return exactlyOne((o) => F8(o)[w === "top" ? 0 : 1] === +n && eq8(F8(o), x) && F8(o)[0] % x[0] === 0); }],
+    [rx(String.raw`Which fraction is NOT in the pattern F, F, F, …\?`), ([t1]) => { const x = F8(t1); return exactlyOne((o) => { const y = F8(o); return !(y[0] % x[0] === 0 && (y[0] / x[0]) * x[1] === y[1]); }); }],
     // ---- 8.4.1 ----
     [/^Divide the top and the bottom of (\d+)\/(\d+) by (\d+)\. Which fraction do you get\?$/, ([a, b, g]) => exactlyOne((o) => o === `${+a / +g}/${+b / +g}`)],
     [/^Which fraction is equal to (\d+)\/(\d+)\?$/, ([a, b]) => exactlyOne((o) => eq8(F8(o), [+a, +b]))],
@@ -1649,7 +1649,7 @@ function checkT14(q: Question): boolean | null {
   if (Q === "What is the core of this pattern?") {
     const l = shapes() as Sh14[]; let k = 1;
     while (!l.every((x, i) => same14(x, l[i % k]))) k++;
-    expect(l.length, Q).toBeGreaterThanOrEqual(2 * k); return exactlyOne((o) => o === l.slice(0, k).map((x) => sn14(x.s)).join(", "));
+    expect(l.length, Q).toBeGreaterThanOrEqual(2 * k); return exactlyOne((o) => o.toLowerCase() === l.slice(0, k).map((x) => sn14(x.s)).join(", "));
   }
   if ((m = /^(\w+) makes a pattern with the core (.+), then the core again and again\. \1 makes (\d+) shapes in all\. How many (\w+) (\w+) does \1 use\?$/.exec(Q))) return isN(countIn14(core14(m[2]), Number(m[3]), m[4], m[5]));
   if ((m = /^\w+ makes a pattern with the core (.+) and stops at the end of a whole core\. How many shapes could the pattern have\?$/.exec(Q))) { const L = core14(m[1]).length; return exactlyOne((o) => N(o) % L === 0); }
@@ -1748,7 +1748,7 @@ function checkT15(q: Question, us: boolean): boolean | null {
   if (Q === "Which sentence about angles is true?") { for (const o of opts) expect([...TRUE15, ...FALSE15], o).toContain(o); return exactlyOne((o) => TRUE15.includes(o)); }
   // ---- 15.2.1 ----
   if (Q === "What fraction of the circle does the shaded angle turn through?") { const t = turnOf(); expect(gcd15(t.k, t.n), Q).toBe(1); return isFr(t.k, t.n); }
-  if ((m = /^A one-degree angle turns through 1\/360 of a circle\. What fraction of a circle does a (\d+)° angle turn through\?$/.exec(Q))) return isFr(N(m[1]), 360);
+  if ((m = /^A one-degree angle turns through 1\/360 of a circle\. What fraction of a circle does an? (\d+)° angle turn through\?$/.exec(Q))) return isFr(N(m[1]), 360);
   if ((m = /^What fraction of a full turn is an angle of (\d+)°, in simplest form\?$/.exec(Q))) return isFr(N(m[1]), 360, true);
   if ((m = /^The minute hand of a clock moves (\d+) minutes\. What fraction of a full turn is that, in simplest form\?$/.exec(Q))) return isFr(N(m[1]), 60, true);
   if (Q === "What fraction of the circle is the shaded angle, in simplest form?") { const t = turnOf(); return isFr(t.k, t.n, true); }

@@ -11,7 +11,7 @@ import { afterQuiz } from "../math/play";
 import { COURSE, hasTexts, loadChapter, loadGrades, type ChapterEntry } from "../math/course";
 import { lanternRow } from "./lantern-row";
 import { lantern, mark, showQuiz } from "./quiz";
-import { confirmDelete, newNickname } from "./math-mode";
+import { askLoadAgain, confirmDelete, newNickname } from "./math-mode";
 import { clearGame, loadGame } from "./save";
 import { GT, showGifts } from "./gifts-page";
 
@@ -133,7 +133,8 @@ function listOf(people: MathPerson[]): string {
  * chapter keeps its best result; a word or idea chapter moves on to its next block. A quiz stopped early keeps nothing. */
 async function takeQuiz(nick: string, chapter: string): Promise<void> {
   const p = findPerson(nick), e = COURSE.find((c) => c.id === chapter);
-  if (e) await loadGrades([e]); // audit T1: the grade's chapters load when one is opened
+  // audit T1: the grade's chapters load when one is opened
+  while (e && !(await loadGrades([e]).then(() => true, () => false))) if (!(await askLoadAgain())) return;
   const ch = e ? loadChapter(e) : null;
   if (!p || !e || !ch) return;
   const r = await showQuiz(document.body, [e], {

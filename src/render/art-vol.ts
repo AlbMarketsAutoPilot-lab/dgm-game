@@ -4,6 +4,8 @@
 // middle one, inside it); `parts` draws dashed cuts and labels each part's length, without it the whole length stands
 // below and the length of the taller part above it. `ask`: that label is a red question mark ("l", "w", "h", or "hr", the
 // height of the last part). `t` (Grade 6): the numbers of length, width and height as texts, for fractions. Edges keep their order of size, not their exact scale, so that labels always have room.
+import { around, type Box, boxAt, fit } from "./art-fit";
+import { NAMED } from "./art-hues";
 import { C, INK, S, S2 } from "./art-kit";
 
 export type Prism = { kind: "prism"; cols: [number, number][]; w: number; u: string; parts?: true; ask?: "l" | "w" | "h" | "hr"; t?: [string, string, string] };
@@ -102,7 +104,7 @@ export function plane(p: Plane): string {
     let lab = "";
     for (const [x, y, t] of p.pts ?? []) {
       s += dot(x, y, C.deep);
-      if (t) lab += t.length > 1 ? (X(x) + 9 + wide(t) > ax + 4 ? txt(X(x) - 9, Y(y) + 6, t, "end") : txt(X(x) + 9, Y(y) + 6, t, "start")) : y === p.y * sy ? txt(X(x) + 9, Y(y) + 3, t, "start", 20) : txt(X(x) + 5, Y(y) - 7, t, "start", 20); // the top row: beside the point, not on the axis name
+      if (t) lab += t.length > 1 ? (X(x) + 9 + wide(t) > ax + 4 ? txt(X(x) - 9, Y(y) + 6, t, "end") : txt(X(x) + 9, Y(y) + 6, t, "start")) : y === p.y * sy && p.yl && X(x) < ox + 8 + wide(p.yl) ? txt(X(x) + 7, Y(y) + 18, t, "start", 20) : y === p.y * sy ? txt(X(x) + 9, Y(y) + 3, t, "start", 20) : txt(X(x) + 5, Y(y) - 7, t, "start", 20); // the top row: beside the point, not on the axis name
     }
     s += lab;
   }
@@ -195,10 +197,12 @@ export function quad4(p: Quad4): string {
     s += ln;
   }
   let tips = ""; const near: XY[] = [], free = (x: number, y: number) => near.every(([a, b]) => Math.abs(a - x) > 16 || Math.abs(b - y) > 15);
+  // the corner dots, the names of the axes: no letter over them
+  const taken: Box[] = [...(p.figs ?? []).flatMap((q) => q.p.filter((_, i) => q.n?.[i]).map(([x, y]) => boxAt(X(x), Y(y), 7, 7))), boxAt(X(p.x) + 13, oy - 14, 11, 13), boxAt(ox + 13, Y(p.y) - 6, 11, 14)];
   for (const q of p.figs ?? []) {
     const cx = q.p.reduce((a, c) => a + c[0], 0) / q.p.length, cy = q.p.reduce((a, c) => a + c[1], 0) / q.p.length, k = q.c ? C.red : C.deep;
     s += `<path d="M${q.p.map(([x, y]) => `${f1(X(x))} ${f1(Y(y))}`).join("L")}z" fill="${q.c ? "#f2b06a88" : "#a4cbec99"}" stroke="${k}" stroke-width="2.8" stroke-linejoin="round"${q.c ? ` stroke-dasharray="7 3"` : ""}/>`;
-    q.p.forEach(([x, y], i) => { if (!q.n?.[i]) return; const u = (X(x) - X(cx)) || 1e-6, v = Y(y) - Y(cy), d = Math.hypot(u, v), tx = X(x) + (u / d) * 15, ty = Y(y) + (v / d) * 14; near.push([tx, ty]); tips += `<circle cx="${f1(X(x))}" cy="${f1(Y(y))}" r="4.2" fill="${k}"/>` + t17(Math.min(W - 11, Math.max(11, tx)), Math.min(H - 4, Math.max(17, ty + 7)), q.n[i], "middle", 21, k); });
+    q.p.forEach(([x, y], i) => { if (!q.n?.[i]) return; const u = (X(x) - X(cx)) || 1e-6, v = Y(y) - Y(cy), d = Math.hypot(u, v), a = Math.atan2(v, u), [tx, ty] = fit([[X(x) + (u / d) * 15, Y(y) + (v / d) * 14], ...around(X(x), Y(y), a, 17), ...around(X(x), Y(y), a, 24)], q.n[i].length * 9 + 3, 15, taken, [], [4, 3, W - 4, H - 3]); near.push([tx, ty]); tips += `<circle cx="${f1(X(x))}" cy="${f1(Y(y))}" r="4.2" fill="${k}"/>` + t17(tx, ty + 7, q.n[i], "middle", 21, k); });
   }
   // beside a figure, the letter of a dot takes the place around it that is the farthest from all corners, dots and other letters
   const spot = !p.figs?.length ? [] : p.pts.map(([x, y]): XY => {
@@ -212,7 +216,7 @@ export function quad4(p: Quad4): string {
     const [x0, y0] = l.p[0], [x1, y1] = l.p[l.p.length - 1], dx = x1 - x0, dy = y1 - y0, c = i ? C.red : C.deep, EX = p.x + 0.35, EY = p.y + 0.35, ts = [dx ? (-EX - x0) / dx : NaN, dx ? (EX - x0) / dx : NaN, dy ? (-EY - y0) / dy : NaN, dy ? (EY - y0) / dy : NaN].filter((t) => Math.abs(x0 + t * dx) <= EX + 1e-6 && Math.abs(y0 + t * dy) <= EY + 1e-6), lo = Math.min(...ts), hi = Math.max(...ts), at = (t: number): XY => [x0 + t * dx, y0 + t * dy], a = at(lo), b = at(hi);
     s += `<path d="M${f1(X(a[0]))} ${f1(Y(a[1]))}L${f1(X(b[0]))} ${f1(Y(b[1]))}" fill="none" stroke="${c}" stroke-width="2.8" stroke-linecap="round"${i ? ` stroke-dasharray="7 4"` : ""}/>`;
     for (const [x, y] of l.p) dots += `<circle cx="${f1(X(x))}" cy="${f1(Y(y))}" r="5.4" fill="${c}" stroke="#ffffff" stroke-width="1.6"/>`;
-    if (l.n) { const e = b[0] >= a[0] ? b : a, up = dy * dx >= 0; dots += t17(X(e[0]) + (Math.abs(e[1]) > p.y ? 13 : -10), Y(e[1]) + (Math.abs(e[1]) > p.y ? (up ? 18 : -6) : up ? -10 : 24), l.n, "middle", 21, c); }
+    if (l.n) { const e = b[0] >= a[0] ? b : a, up = dy * dx >= 0; dots += t17(X(e[0]) + (Math.abs(e[1]) > p.y ? (X(e[0]) + 13 > W - 11 ? -14 : 13) : -10), Y(e[1]) + (Math.abs(e[1]) > p.y ? (up ? 18 : -6) : up ? -10 : 24), l.n, "middle", 21, c); }
   });
   for (const c of p.crv ?? []) s += `<path d="M${c.map(([x, y]) => `${f1(X(x))} ${f1(Y(y))}`).join("L")}" fill="none" stroke="${C.deep}" stroke-width="${p.sm ? 4.6 : 3}" stroke-linecap="round" stroke-linejoin="round"/>`;
   for (let i = -p.x; i <= p.x; i++) if (i && i % 2 === 0 && free(X(i), oy + 12)) s += t17(X(i), oy + 19, z17(i * sc), "middle", 19);
@@ -279,7 +283,7 @@ export function tdia(p: TDia): string {
   p.rows.forEach(([t, n], i) => {
     const y = 12 + i * (bh + gap), v = p.vals?.[i];
     s += t17(nw - 10, y + 24, t, "end", FS);
-    for (let k = 0; k < n; k++) s += `<rect x="${f1(nw + k * u)}" y="${y}" width="${u}" height="${bh}" fill="${TAPE[i % 3]}" ${S2}/>`;
+    for (let k = 0; k < n; k++) s += `<rect x="${f1(nw + k * u)}" y="${y}" width="${u}" height="${bh}" fill="${NAMED[t.toLowerCase()]?.[0] ?? TAPE[i % 3]}" ${S2}/>`;
     if (v === "?") s += q17(nw + n * u + 10, y + 24, "start"); else if (v) s += t17(nw + n * u + 10, y + 24, String(v), "start", FS);
   });
   if (p.all) s += t17(W / 2, H - 12, `All: ${p.all}`, "middle", FS);

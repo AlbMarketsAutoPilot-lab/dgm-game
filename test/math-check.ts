@@ -318,6 +318,7 @@ export function check(q: Question): void {
       for (const o of opts) expect(o === q.answer || !same(teenParts((q.optionPics ?? {})[o] as CountPic), [10, Number(m[1])]), o).toBe(true); // no other model holds a full ten and the same more
       return exactlyOne((o) => same(teenParts((q.optionPics ?? {})[o] as CountPic), [10, Number(m![1])]) && teenParts((q.optionPics ?? {})[o] as CountPic)[0] === 10);
     }
+    if (!q.pic && (m = /^(\d+) = ([1-9]) \+ ___$/.exec(q.question))) return exactlyOne((o) => Number(m![2]) + Number(o) === Number(m![1]));
     if ((m = /^(\d+) = 10 \+ ___$/.exec(q.question))) { if (q.pic) expect(teenParts(q.pic)).toEqual([10, Number(m[1]) - 10]); return exactlyOne((o) => 10 + Number(o) === Number(m![1])); }
     if ((m = /^___ \+ (\d+) = (\d+)$|^(\d+) = ___ \+ (\d+)$/.exec(q.question))) {
       const [k, n] = m[1] ? [Number(m[1]), Number(m[2])] : [Number(m[4]), Number(m[3])];

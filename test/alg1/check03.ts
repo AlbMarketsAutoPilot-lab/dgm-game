@@ -145,7 +145,7 @@ export function checkT3(q0: Question, id: string): boolean | null {
     const [, F0, v] = /^([A-Z])\(([a-z])\)/.exec(s)!, u = { C: ["tickets?", "costs? \\$"], P: ["hours?(?: of work)?", "brings? \\$"], S: ["", ""], V: ["", ""] }[F0]!, day = F0 === "S" ? "day" : "week";
     const one = (a: number, b: number) => new RegExp(u[0] ? `^${a} ${u[0]} ${u[1]}${b}$` : F0 === "S" ? `^After ${a} days?, there are ${b} songs$` : `^After ${a} weeks?, the video has ${b} views$`);
     if (/expression|How do you write (?!this)/.test(last)) { const k = n[n.length - 1], w = /more than (?:the|after)/.test(last) ? `${F0}(${v}) + ${k}` : /times as many/.test(last) ? `${F0}(${k}${v})` : /times the/.test(last) ? `${k}${F0}(${v})` : /# later|later\?|more (?:tickets|hours)/.test(last) ? `${F0}(${v} + ${k})` : ""; return say(w); }
-    const quo = /“(.*)\.”/.exec(s); if (quo) return pred((o) => { const m = /^([A-Z])\((\d+)\) = (\d+)$/.exec(o); return !!m && m[1] === F0 && one(+m[2], +m[3]).test(quo[1]); });
+    const quo = /"(.*)\."/.exec(s); if (quo) return pred((o) => { const m = /^([A-Z])\((\d+)\) = (\d+)$/.exec(o); return !!m && m[1] === F0 && one(+m[2], +m[3]).test(quo[1]); });
     const df = /[A-Z]\((\d+)\) − [A-Z]\((\d+)\) = (\d+)/.exec(s); if (df) { const [a, b, d] = df.slice(1).map(Number); expect(a > b).toBe(true); return pred((o) => { const l = nums(o); return u[0] ? new RegExp(` ${u[1]}${d} more than ${b}$`).test(o) && l[0] === a : new RegExp(`^From ${day} ${b} to ${day} ${a}, `).test(o) && l[2] === d; }); }
     const st = new RegExp(`${F0}\\(${v} \\+ 1\\) = ${F0}\\(${v}\\) \\+ (\\d+)`).exec(s); if (st) return pred((o) => new RegExp(`^(?:Each (?:day|week), |One more (?:ticket|hour) ).*\\b${st[1]}\\b`).test(o));
     const m = /[A-Z]\((\d+)\) = (\d+)/.exec(s)!; return pred((o) => one(+m[1], +m[2]).test(o));
@@ -220,7 +220,7 @@ export function checkT3(q0: Question, id: string): boolean | null {
     return val(f(+/x = (\d+)/.exec(s)![1]) + ev(/the residual (−?\d+)/.exec(s)![1]));
   }
   if (L === "3.6.2") {
-    const r = /r = (−?\d(?:\.\d+)?)/.exec(s); if (/A report says/.test(s)) { const v = ev(r![1]), t = /“r = \S+ (.*)”/.exec(s)![1]; return say(abs(v) > 1 ? "r cannot have this value" : /^Strong/.test(t) ? (expect(abs(v) < 0.3).toBe(true), "r is close to 0, so the correlation is weak") : CLAIM.test(t) && !GO.test(t) ? "The data show a correlation, but no cause" : (expect(/mostly/.test(t) && (/fewer|earn less|drink less/.test(t.split("mostly")[1]) ? v > 0 : v < 0), s).toBe(true), "The sign of r says the opposite")); }
+    const r = /r = (−?\d(?:\.\d+)?)/.exec(s); if (/A report says/.test(s)) { const v = ev(r![1]), t = /"r = \S+ (.*)"/.exec(s)![1]; return say(abs(v) > 1 ? "r cannot have this value" : /^Strong/.test(t) ? (expect(abs(v) < 0.3).toBe(true), "r is close to 0, so the correlation is weak") : CLAIM.test(t) && !GO.test(t) ? "The data show a correlation, but no cause" : (expect(/mostly/.test(t) && (/fewer|earn less|drink less/.test(t.split("mostly")[1]) ? v > 0 : v < 0), s).toBe(true), "The sign of r says the opposite")); }
     if (r) { const v = ev(r[1]); expect(abs(v) > 0.7 && abs(v) < 1).toBe(true); return pred((o) => GO.test(o) && /fewer|less/.test(o.split("mostly")[1]) === v < 0); }
     if (/Which test can|Which study with/.test(s)) return pred((o) => /^Draw lots to decide who will .*, then compare the groups$/.test(o));
     if (/cause of both|third thing explains/.test(s)) return say(THIRD.find((t) => t[0].test(s))![1]);

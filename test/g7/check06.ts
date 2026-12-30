@@ -64,7 +64,7 @@ export function checkT6(q0: Question, id: string): boolean | null {
   if (/Which sentence (is surely|must be) true\?$/.test(s)) { const k = n[2]; expect(n[0] < n[1] && k < n[0] && n[1] - n[0] > k).toBe(true); return only((o) => { const [x] = nums(o); return /^At least/.test(o) && x <= k; }); }
   // ---- 6.1.2 ----
   if (/Which plan gives a random sample\?$|Which sample is random\?$/.test(s)) return only(fair);
-  if ((m = /The plan: “(.+)\.” (.+)$/.exec(s))) {
+  if ((m = /The plan: "(.+)\." (.+)$/.exec(s))) {
     const w = WHY.filter(([x]) => x.test(m![1])); expect(w.length, m[1]).toBe(1);
     if (/biased|wrong with/.test(m[2])) return only((o) => { const k = WHY.filter(([, y]) => y.test(o)); expect(k.length, o).toBe(1); return k[0] === w[0]; });
     expect(nums(A)[0]).toBe(nums(m[1])[0]); return only(fair);

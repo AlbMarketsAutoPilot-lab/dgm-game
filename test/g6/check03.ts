@@ -25,7 +25,7 @@ const TRY = [[7.25, 3.5, 11.125], [2, 5, 9], [13.75, 1.5, 0.625], [0.8, 17.3, 4.
 const eqv = (a: string, b: string) => { const l = [...new Set([...letters(a), ...letters(b)])].sort(); return TRY.every((t) => { const v = Object.fromEntries(l.map((c, i) => [c, t[i]])); return near(ev(a, v), ev(b, v)); }); };
 /** the expressions in a text: longest runs of numbers, single letters, signs and parentheses; "=" and blanks may be in them */
 export function runs(t: string): string[] {
-  const w = t.replace(/[?:;"“”]/g, " | ").split(/\s+/), out: string[] = []; let cur: string[] = [];
+  const w = t.replace(/[?:;"]/g, " | ").split(/\s+/), out: string[] = []; let cur: string[] = [];
   const flush = () => { while (cur.length && /^[+−×÷=]$/.test(cur[cur.length - 1])) cur.pop(); while (cur.length && /^[+−×÷=]$/.test(cur[0])) cur.shift(); if (cur.length) out.push(cur.join(" ")); cur = []; };
   for (let i = 0; i < w.length; i++) {
     const x = w[i], b = x.replace(/[.,]+$/, "");
