@@ -30,6 +30,10 @@ permissions (plan and decisions: `docs/prompts/Step8_android_app.md`). Run `npm 
 `windows/` is the Visual Studio project (`windows/DGM.sln`): the same game in a window of its own, for the Microsoft
 Store. `.github/workflows/windows.yml` builds it.
 
+## Updating the apps in the stores
+
+The obligatory steps are in `docs/UPDATE_APPS.md`.
+
 ## Copyright and privacy
 
 © 2026 Connect AL. All rights reserved (see `LICENSE`). The game shows the notice on its start screen, with links to
