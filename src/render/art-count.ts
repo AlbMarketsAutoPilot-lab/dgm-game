@@ -834,7 +834,9 @@ function strings(rows: LanternColor[][]): string {
 }
 
 /** The picture of a counting question, as SVG. */
-export function countPic(p: CountPic): string {
+/** A picture; the fraction of a mixed number written in it (3 1/3) is smaller than its whole number, as in the texts. */
+export const countPic = (p: CountPic): string => drawn(p).replace(/>[^<]+</g, (t) => t.replace(/(?<![\d.\/])(\d[\d,]*[ \u00a0])(\d+\/\d+)(?!\d)/g, '$1<tspan font-size=".75em">$2</tspan>'));
+function drawn(p: CountPic): string {
   switch (p.kind) {
     case "frame": return frame(p.cells);
     case "strings": return strings(p.rows);
