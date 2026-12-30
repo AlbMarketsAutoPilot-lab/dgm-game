@@ -9,7 +9,7 @@ import { ROOT, newPage, quizStep } from "./common.mjs";
 const src = fs.readFileSync(`${ROOT}src/ui/tips.ts`, "utf8");
 const TIPS = Object.fromEntries([...src.slice(src.indexOf("export const TIPS"), src.indexOf("} as const")).matchAll(/^\s+(\w+): "(.+)",$/gm)].map((m) => [m[1], m[2]]));
 const tipOf = (words) => Object.keys(TIPS).find((k) => TIPS[k] === words.trim()) ?? null;
-const WELCOME = JSON.parse(fs.readFileSync(`${ROOT}data/lantern-festival.json`, "utf8")).areas[0].announce;
+const WELCOME = JSON.parse(fs.readFileSync(`${ROOT}data/lantern-festival.json`, "utf8")).guide.welcome;
 const WHERE = /^(You stand |You are still at Home|The fallen tree still bars your way|You wait on the Dragon Boat)/;
 
 /** Plays by the game's own buttons (Mr. Lin's panel first, else the action area) and watches every step. */
@@ -26,18 +26,17 @@ async function play(page, steps, until = () => false) {
       win: !!document.querySelector(".pop.win"),
     }));
     if (st.win) break;
-    if (await page.locator(".quiz").count()) { await quizStep(page); continue; } // M5: the quiz before a card or a bonus
+    if (await page.locator(".quiz").count()) { await quizStep(page); continue; } // the quiz before an area bonus
     if (st.panel.some((b) => /^Roll/.test(b))) out.bad.add("a roll button in Mr. Lin's panel");
     if (st.panel.length && st.act.some((b) => /^Roll/.test(b))) out.bad.add("a popup open at a roll");
     if (st.panel.length) {
       // his welcome opens every game before the first turn, whoever starts (a robot too): not a robot's turn
       const welcome = st.panel.join() === "Let's go" && st.words.trim() === WELCOME;
-      const given = st.words.includes("gives you a Bonus card"); // M5, popup C: a person asked in a robot's turn
-      if (st.robot && !welcome && !given && !st.panel.some((b) => /^Pass the die/.test(b))) out.bad.add(`Mr. Lin's panel in a robot's turn: ${st.panel.join("/")}`);
+      if (st.robot && !welcome && !st.panel.some((b) => /^Pass the die/.test(b))) out.bad.add(`Mr. Lin's panel in a robot's turn: ${st.panel.join("/")}`);
       const tip = tipOf(st.words);
       if (tip) out.tips.push({ tip, turn: `${st.who}/${st.round}`, button: st.panel.join(" / ") });
       if (st.panel.some((b) => /^Pass the die/.test(b))) out.pass.push(st.words.trim());
-      // Math mode is off: Mr. Lin's invitation to activate it (M4) is answered "Not now", so the card is not used
+      // Math mode is off: Mr. Lin's invitation to activate it is answered "Not now"
       await page.locator(".guide-panel .gp-buttons button:not(:text-is('Yes, activate Math mode'))").first().click();
     } else if (st.act.some((b) => /^Roll/.test(b))) {
       await page.locator(".act button").first().click();

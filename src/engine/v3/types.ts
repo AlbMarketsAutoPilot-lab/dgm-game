@@ -35,15 +35,14 @@ export interface Tile3 {
   note?: string;
 }
 
-/** Area bonuses (owner, 29 Nov 2026, Math mode step M5; docs/prompts/MathMode.md §3): for people only, robots get none.
- * Countryside: roll once more · Forest: nobody can bump you while you stay in the Forest · Mountains: the next roll counts
- * double · Seaside: swap with the player just in front if within `range` · Big City: one more whole turn. */
-export type AreaEffect =
-  | { type: "rollAgain" }
-  | { type: "safe" }
-  | { type: "double" }
-  | { type: "swapAhead"; range: number }
-  | { type: "extraTurn" };
+/** Area bonuses (Math mode M5; new ones by the owner, 30 Dec 2026): for people only, robots get none. Home Town: nobody
+ * can bump you while you stay there, you share the square · Countryside: roll once more · Forest: the fallen tree does not
+ * block you once, on this visit · Mountains: the next roll counts double · Seaside: swap with the player just in front if
+ * they are in the Seaside too · Big City: a Bonus card if you have none. */
+export type AreaEffect = { type: "share" | "rollAgain" | "treePass" | "double" | "swapAhead" | "cardIfNone" };
+
+/** Why an area's bonus cannot work now: nobody is ahead at all, nobody is ahead in this area, a Bonus card in hand. */
+export type NoBonus = "leader" | "nobody" | "card";
 
 export interface Area {
   name: string;
@@ -53,6 +52,8 @@ export interface Area {
   /** Phase B texts: the area sign's picture and the guide's announcement (owner, 26 Nov 2026: one text with a saying that also tells the effect). `effectText` is kept for a separate effect text, unused so far. */
   icon?: string;
   announce?: string;
+  /** Mr. Lin's words when the bonus cannot work (owner, 30 Dec 2026): said to people with Math mode on. */
+  none?: Partial<Record<NoBonus, string>>;
   effectText?: string;
   /** Step I phase F: where a traveler stands, as Mr. Lin says it ("in the Mountains", "at the Seaside"). */
   at?: string;
@@ -104,7 +105,7 @@ export interface Board3 {
   tiles: Record<string, Tile3>;
   /** Phase B: the destination's name and picture, and the guide. */
   destination?: { name: string; icon?: string };
-  guide?: { name: string };
+  guide?: { name: string; welcome?: string };
   /** Notification patterns, one per kind of square; {p} = the player, {q} = the other player, {n} = a distance in squares. */
   notes?: Record<string, string>;
   landmarks?: Record<string, Landmark>;

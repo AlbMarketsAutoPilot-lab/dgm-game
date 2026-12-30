@@ -21,12 +21,14 @@ describe("Lantern Festival (v3)", () => {
     expect(LF.tiles[99].then).toBe("skip2");
   });
 
-  it("has the agreed areas (R15) and bonuses (R16; Math mode M5, owner 29 Nov 2026)", () => {
+  it("has the agreed areas (R15) and bonuses (R16; owner, 30 Dec 2026)", () => {
     expect(LF.areas.map((a) => [a.name, a.from, a.to, a.effect?.type ?? null])).toEqual([
-      ["Home Town", 0, 9, null], ["Countryside", 10, 22, "rollAgain"], ["Forest", 23, 38, "safe"],
-      ["Mountains", 39, 56, "double"], ["Seaside", 57, 76, "swapAhead"], ["Big City", 77, 100, "extraTurn"],
+      ["Home Town", 0, 9, "share"], ["Countryside", 10, 22, "rollAgain"], ["Forest", 23, 38, "treePass"],
+      ["Mountains", 39, 56, "double"], ["Seaside", 57, 76, "swapAhead"], ["Big City", 77, 100, "cardIfNone"],
     ]);
-    expect(LF.areas[4].effect).toEqual({ type: "swapAhead", range: 10 });
+    expect(LF.areas.map((a) => Object.keys(a.none ?? {}))).toEqual([[], [], [], [], ["leader", "nobody"], ["card"]]);
+    const silent = LF.areas.map((a, i) => (i === 5 ? { ...a, none: undefined } : a));
+    expect(() => parseBoard3({ ...LF, areas: silent })).toThrow(/when the bonus cannot work/);
     expect(areaOf(LF, 0).name).toBe("Home Town");
     expect(areaOf(LF, 27).name).toBe("Forest");
     expect(areaOf(LF, 100).name).toBe("Big City");
@@ -72,7 +74,7 @@ describe("Lantern Festival (v3): texts and pictures", () => {
   it("refuses a landmark on an event square, an unknown moment and an effect text where there is no effect", () => {
     expect(() => parseBoard3(withAny({ landmarks: { 69: { name: "Pier" } } }))).toThrow(/landmark 69 is on an event square/);
     expect(() => parseBoard3(withAny({ moments: { lunch: { guide: "x" } } }))).toThrow(/unknown moment/);
-    const areas = LF.areas.map((a, i) => (i === 0 ? { ...a, effectText: "x" } : a));
+    const areas = LF.areas.map((a, i) => (i === 0 ? { ...a, effect: null, effectText: "x" } : a));
     expect(() => parseBoard3(withAny({ areas }))).toThrow(/effect text without an effect/);
   });
 
@@ -86,9 +88,9 @@ describe("Lantern Festival (v3): texts and pictures", () => {
 
   it("the whole destination has its texts: every square, area, landmark, notification pattern and story moment", () => {
     expect(DONE_AREAS).toEqual(LF.areas.map((a) => a.name));
-    expect(LF.destination?.name && LF.destination.icon && LF.guide?.name).toBeTruthy();
+    expect(LF.destination?.name && LF.destination.icon && LF.guide?.name && LF.guide.welcome).toBeTruthy();
     for (const [sq, l] of Object.entries(LF.landmarks ?? {})) expect(l.icon, `landmark ${sq}`).toBeTruthy();
-    expect(Object.keys(LF.notes ?? {}).length).toBe(30); // phase B and C patterns; M5 (owner, 29 Nov 2026): the old area effects out, the bonuses and the "no" notes in
+    expect(Object.keys(LF.notes ?? {}).length).toBe(27); // phase B and C patterns; the area bonuses (owner, 30 Dec 2026)
     // "swapMarket" is kept for the partner choice, written with the buttons in phase C.
     for (const k of MOMENT_KEYS.filter((m) => m !== "swapMarket")) expect(LF.moments?.[k]?.guide, `moment ${k}`).toBeTruthy();
     // Step I phase F: Mr. Lin's words when the die is passed, and where a traveler stands in each area

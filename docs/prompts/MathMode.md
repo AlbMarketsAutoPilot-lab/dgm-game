@@ -755,3 +755,19 @@ rules for M9:
 
 Every Topic record (Kindergarten, Grade 1, Grade 2 and on) is in `docs/prompts/MathMode_done.md`; new records go
 there. A new session starts from `docs/prompts/MathMode_M9_G4.md` (the session card).
+
+## New area bonuses, Bonus cards without Math mode (owner, 30 Dec 2026)
+
+**These rules replace the parts of sections 2 and 3 and of Steps M4, M5 and M7 about Bonus cards and area bonuses.** The
+rules are in `docs/GCD.md` §8.2a (R4, R6, R14, R16), measured in `docs/analysis/area_bonuses_measure.md`.
+
+- **Bonus cards never need Math mode.** People use and receive them from the start, with no quiz and no question. The
+  popups that asked for Math mode or a quiz for a card are gone.
+- **Area bonuses** stay for people with Math mode on, one quiz each, once per game. Home Town: nobody can bump you there.
+  Forest: the fallen tree does not block you once. Seaside: swap with the next traveler ahead at the Seaside. Big City: a
+  Bonus card if you have none. Countryside and Mountains are as before.
+- **Home Town's timing** (owner): asked on the first move out of Home. Taken at once, it works before any other player
+  moves; not taken then, it is lost. Only the bonus of the player who stands on the square counts.
+- **A bonus that cannot work** (owner: "we promised bonus with math so not mentioning it is not fair"): no quiz; Mr. Lin
+  says why. With Math mode off he says nothing, as nothing was promised.
+- **Math mode off in Home Town:** the invitation comes there too, and tells of the bonuses in the areas ahead.

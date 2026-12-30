@@ -41,15 +41,15 @@ export const GUIDE: Page[] = [
   },
   {
     pic: cardShot, alt: "The players at the top of the screen; the small card next to each player shows how many Bonus cards they hold, and is shown large below", title: "Bonus card",
-    text: "Use it to <b>leave Home</b> or <b>pass the fallen tree</b> without a 6, or to <b>cancel your own bad luck</b>. It cannot stop a bump or a swap. One use per card; win more on the way. <b>With Math mode</b>, a short quiz comes before each card you use or receive.",
+    text: "Use it to <b>leave Home</b> or <b>pass the fallen tree</b> without a 6, or to <b>cancel your own bad luck</b>. It cannot stop a bump or a swap. One use per card; win more on the way.",
   },
   {
     pic: areasShot, alt: 'A token entering a new area: the sign "Now entering · Mountains"', title: "Areas",
-    text: "The board has <b>6 areas</b>. The first time you enter a new area with your own roll, a short math quiz wins you its bonus: one more roll, safety from bumps, a double roll, a swap with the traveler ahead, or one more turn. You are told which as you arrive. Computer players get no area bonus.",
+    text: "The board has <b>6 areas</b>. <b>With Math mode</b>, the first time you enter an area with your own roll, a short math quiz wins you its bonus: safety from bumps, one more roll, a way past the fallen tree, a double roll, a swap with the traveler ahead, or a Bonus card. Computer players get no area bonus.",
   },
   {
     pic: bumpShot, alt: "A bump: Blue lands on Red's square, Red goes back Home and needs no 6 to leave", title: "Bump!",
-    text: "Only one player per square. Land on another player and <b>they go back Home</b>. After a bump, they need <b>no 6</b> to leave again.",
+    text: "Only one player per square. Land on another player and <b>they go back Home</b>. After a bump, they need <b>no 6</b> to leave again. Only a player with Home Town's bonus is safe there, and shares the square.",
   },
   {
     pic: finishShot, alt: "Blue needs exactly 3 to finish, but the die shows 5: Blue stays where it is", title: "The exact number",

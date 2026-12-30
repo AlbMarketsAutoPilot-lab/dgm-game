@@ -1,12 +1,14 @@
 // A v3 destination file: checked against the rules the engine implements (GCD §8.2a R1–R20), refused otherwise.
 import lanternJson from "../../../data/lantern-festival.json";
 import { MOMENT_KEYS, STANDING_KEYS } from "./types";
-import type { Area, Board3, Tile3, TileType3 } from "./types";
+import type { Area, Board3, NoBonus, Tile3, TileType3 } from "./types";
 
 const TYPES: readonly TileType3[] = [
   "slowNext", "jump", "tree", "card", "nearest", "swapLeader", "rollSum", "dragonBoat", "doubleOthers", "swapMarket",
 ];
-const EFFECTS = ["rollAgain", "safe", "double", "swapAhead", "extraTurn"];
+const EFFECTS = ["share", "rollAgain", "treePass", "double", "swapAhead", "cardIfNone"];
+/** The words an area needs for when its bonus cannot work. */
+const NONE: Record<string, NoBonus[]> = { swapAhead: ["leader", "nobody"], cardIfNone: ["card"] };
 
 function fail(id: string, msg: string): never {
   throw new Error(`Destination "${id}": ${msg}`);
@@ -43,7 +45,7 @@ export function parseBoard3(json: unknown): Board3 {
   if (r.capture !== true || r.endRule !== "exact") fail(id, "capture must be true and endRule exact (R4, R7)");
   for (const k of ["startCards", "maxEventJump", "robotForceAfter"] as const) if (!int(r[k]) || r[k] < 1) fail(id, `rules.${k} must be a whole number ≥ 1`);
 
-  // R15: areas follow each other with no gap from Home (0) to the last square; the first (Home Town) has no effect.
+  // R15: areas follow each other with no gap from Home (0) to the last square; only the first (Home Town) can be shared.
   const areas: Area[] = b.areas;
   if (!Array.isArray(areas) || areas.length < 2) fail(id, "at least two areas");
   let next = 0;
@@ -52,10 +54,10 @@ export function parseBoard3(json: unknown): Board3 {
     next = a.to + 1;
     if (a.effect === null) continue;
     if (!EFFECTS.includes(a.effect.type)) fail(id, `area ${a.name}: unknown effect ${String(a.effect.type)}`);
-    if (a.effect.type === "swapAhead" && (!int(a.effect.range) || a.effect.range < 1)) fail(id, `area ${a.name}: a swap needs a range`);
+    if (a.effect.type === "share" && a.from !== 0) fail(id, `area ${a.name}: only the first area can be shared`);
+    if (Object.keys(a.none ?? {}).sort().join() !== [...(NONE[a.effect.type] ?? [])].sort().join()) fail(id, `area ${a.name}: needs its words for when the bonus cannot work`);
   }
   if (next !== b.endTile) fail(id, `areas must end at square ${b.lastTile}`);
-  if (areas[0].effect !== null) fail(id, "the first area (Home Town) has no effect");
 
   const tiles = Object.entries(b.tiles).map(([k, t]) => [Number(k), t] as [number, Tile3]);
   const isEvent = new Set(tiles.map(([sq]) => sq));
@@ -101,6 +103,7 @@ export function parseBoard3(json: unknown): Board3 {
   // Phase B texts (owner, 25 Nov 2026).
   for (const a of areas) {
     if (a.announce !== undefined) checkText(id, `area ${a.name} announce`, a.announce, "guide");
+    for (const [k, s] of Object.entries(a.none ?? {})) checkText(id, `area ${a.name} none.${k}`, s, "guide");
     if (a.at !== undefined) checkText(id, `area ${a.name} at`, a.at, "name");
     if (a.effectText !== undefined) {
       if (a.effect === null) fail(id, `area ${a.name}: effect text without an effect`);
@@ -109,6 +112,7 @@ export function parseBoard3(json: unknown): Board3 {
   }
   if (b.destination !== undefined) checkText(id, "destination name", b.destination.name, "name");
   if (b.guide !== undefined) checkText(id, "guide name", b.guide.name, "name");
+  if (b.guide?.welcome !== undefined) checkText(id, "guide welcome", b.guide.welcome, "guide");
   for (const [k, s] of Object.entries(b.notes ?? {})) checkText(id, `notes.${k}`, s, "note");
   for (const [k, l] of Object.entries(b.landmarks ?? {})) {
     const sq = Number(k);

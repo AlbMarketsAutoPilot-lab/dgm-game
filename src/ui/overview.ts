@@ -284,7 +284,8 @@ export class Overview {
       let dx = 0, dy = 0, scale = "";
       // At Home each seat has its own place, smaller and in the lower half: the "Home" label above stays readable (U4)
       if (pad) { dx = (i - 1.5) * U; dy = 20; scale = " scale(.6)"; }
-      else if (n > 1) { dx = (k - (n - 1) / 2) * 30; dy = n > 2 ? (k % 2 ? 14 : -14) : 0; scale = " scale(.8)"; }
+      // Home Town's bonus (owner, 30 Dec 2026): players sharing a square stand inside it, two side by side, three or four in two rows
+      else if (n > 1) { dx = (k % 2 ? 1 : -1) * U * 0.21; dy = n > 2 ? (k < 2 ? -1 : 1) * U * 0.21 : 0; scale = " scale(.52)"; }
       t.style.opacity = "1";
       const x = ox + (c.x + dx) * zoom - size / 2, y = oy + (c.y + dy) * zoom - size / 2;
       t.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)${scale}`;

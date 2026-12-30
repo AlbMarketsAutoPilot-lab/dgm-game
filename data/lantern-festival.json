@@ -2,7 +2,10 @@
   "id": "lantern-festival",
   "description": "Step I (owner, 25 Nov 2026): the Lantern Festival on 100 squares with the v3 rules (GCD §8.2a R1-R20, docs/prompts/StepI_destinations.md Part 2). Phase B fills in the owner-approved texts and pictures area by area: per square title, guide (Mr. Lin's story, people only), icon, note (own notification); per area icon, announce (owner, 26 Nov 2026: one text with a saying that also tells the area effect; effectText only if a separate effect text is ever needed); notes (notification patterns, {p} = player, {q} = other player, {n} = distance); landmarks; moments. 'name' is a working label, never shown to players. The app plays it since phase C.",
   "destination": { "name": "The Lantern Festival", "icon": "lanterns" },
-  "guide": { "name": "Mr. Lin" },
+  "guide": {
+    "name": "Mr. Lin",
+    "welcome": "Welcome, traveler. I am Mr. Lin, and I will guide you on the long road to the Lantern Festival."
+  },
   "lastTile": 100,
   "endTile": 101,
   "rules": {
@@ -15,28 +18,35 @@
   },
   "areas": [
     {
-      "name": "Home Town", "at": "in Home Town", "from": 0, "to": 9, "effect": null, "icon": "house",
-      "announce": "Welcome, traveler. I am Mr. Lin, and I will guide you on the long road to the Lantern Festival."
+      "name": "Home Town", "at": "in Home Town", "from": 0, "to": 9, "effect": { "type": "share" }, "icon": "house",
+      "announce": "In Home Town they say, \"A close neighbor is better than a distant relative.\" While you stay here, nobody can bump you: neighbors share the same square."
     },
     {
       "name": "Countryside", "at": "in the Countryside", "from": 10, "to": 22, "effect": { "type": "rollAgain" }, "icon": "sheep",
       "announce": "In the Countryside they say, \"Even a sheet of paper is lighter when lifted together.\" The farmers lend you a hand: whatever you rolled, roll once more and walk on."
     },
     {
-      "name": "Forest", "at": "in the Forest", "from": 23, "to": 38, "effect": { "type": "safe" }, "icon": "forest",
-      "announce": "Welcome to the Forest! As they say, \"Deep roots do not fear the wind,\" and the forest keeps you safe: while you stay in the Forest, no traveler can bump you back Home."
+      "name": "Forest", "at": "in the Forest", "from": 23, "to": 38, "effect": { "type": "treePass" }, "icon": "forest",
+      "announce": "Welcome to the Forest! As they say, \"When the cart reaches the mountain, a way will open,\" so if you meet the fallen tree on this visit, it will not block you."
     },
     {
       "name": "Mountains", "at": "in the Mountains", "from": 39, "to": 56, "effect": { "type": "double" }, "icon": "cabin",
       "announce": "Welcome to the Mountains! As the proverb says, \"No matter how tall the mountain is, it cannot block the sun,\" so your next roll counts double."
     },
     {
-      "name": "Seaside", "at": "at the Seaside", "from": 57, "to": 76, "effect": { "type": "swapAhead", "range": 10 }, "icon": "sailboat",
-      "announce": "At the Seaside they say, \"The waves behind push the waves ahead.\" If the next traveler ahead is within ten squares, you change places."
+      "name": "Seaside", "at": "at the Seaside", "from": 57, "to": 76, "effect": { "type": "swapAhead" }, "icon": "sailboat",
+      "announce": "At the Seaside they say, \"The waves behind push the waves ahead.\" You change places with the next traveler ahead of you at the Seaside.",
+      "none": {
+        "leader": "The Seaside bonus changes places with the next traveler ahead. You are already the leader, so you do not need it!",
+        "nobody": "The Seaside bonus changes places with the next traveler ahead at the Seaside. Nobody is ahead of you here, so there is no one to change with."
+      }
     },
     {
-      "name": "Big City", "at": "in the Big City", "from": 77, "to": 100, "effect": { "type": "extraTurn" }, "icon": "traffic-light",
-      "announce": "In the Big City they say, \"Strike while the iron is hot.\" As soon as your turn ends, you play one more whole turn: the city never stops, and neither do you."
+      "name": "Big City", "at": "in the Big City", "from": 77, "to": 100, "effect": { "type": "cardIfNone" }, "icon": "traffic-light",
+      "announce": "In the Big City they say, \"Be prepared, and you have no worries.\" You have no Bonus card, so the city gives you one.",
+      "none": {
+        "card": "The Big City gives a Bonus card to travelers who have none. You already have one, so you are well prepared!"
+      }
     }
   ],
   "tiles": {
@@ -162,12 +172,9 @@
     "double": "{p}: next roll counts double.",
     "areaSwap": "{p} swaps places with {q}.",
     "areaDouble": "{p}'s next roll counts double.",
-    "refusedCard": "{p} goes on without the Bonus card.",
     "areaRollAgain": "{p} rolls once more.",
-    "areaBounced": "{q} is safe, and {p} goes back Home.",
-    "areaNone": "nobody within ten squares ahead of {p}.",
-    "areaExtra": "{p} plays one more turn after this one.",
-    "extraTurn": "{p} plays one more turn.",
+    "shared": "{p} and {q} share the square.",
+    "treePass": "{p} passes the fallen tree.",
     "refusedArea": "{p} goes on without the bonus."
   },
   "landmarks": {
