@@ -3,7 +3,7 @@
 import { awayPic, CROSS, diffBlank, ex, four, type GkChapter, int, make, MINUS, onFrom, partBlank, pick, related, type Rnd, shuffled, six, STORY_PICS, STORY7, storyQ, storySentenceSub, storySub, SUB, subQ, SUBSENT, thinkAdd, wholeBlank, NAMES } from "../gk";
 import type { CountPic, Thing } from "../../render/art-count";
 import type { IntroPart, Level, Question } from "../course";
-import { addStory, apartStory, C, countOnParts20, FAMILY, frames20, fromStory, helpAdd, hopsPic, leftDiff, leftWhole, LINE_SENT, lineLand, lineSentence, lp20, NOTWAY, relSubPick, SENT1, STORIES1, THINK, togetherStory, trueSides, wayNotSub } from "./shared";
+import { addStory, apartStory, C, countOnParts20, FAMILY, frames20, fromStory, helpAdd, hopsPic, leftDiff, leftWhole, LINE_SENT, lineLand, lineSentence, lp20, ISWAY, relSubPick, SENT1, STORIES1, THINK, togetherStory, trueSides, wayToSub } from "./shared";
 
 /** A start (11 to 19 by level) and a number taken away (2 to 10), what is left at least 1. */
 const sk20 = (rnd: Rnd, i: number): [number, number] => { const [a, b] = lp20(rnd, i); return [a + b, b]; };
@@ -105,8 +105,8 @@ const T4 = {
   useAdd20: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk20(rnd, i); return i % 3 === 0 ? findPart(rnd, level, n, k) : i % 3 === 1 ? twoBags(rnd, level, n, k) : related(rnd, level, n - k, k, 0, false, 20); }),
   relate20: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lpDiff20(rnd, i); return i % 3 === 2 ? familyIn(rnd, level, a, b) : related(rnd, level, a, b, (i % 3) as 0 | 1, false, 20); }),
   subFacts20: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk20(rnd, i); return i === 3 ? partBlank(rnd, level, n, k) : i === 5 ? wholeBlank(rnd, level, n, k, 20) : diffBlank(rnd, level, n, k, undefined, 20); }),
-  makeSub20: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk20(rnd, i), r = n - k; return [() => wayNotSub(rnd, level, Math.min(r, 10), 20), () => leftDiff(rnd, level, n, k), () => leftWhole(rnd, level, n, k, 20),
-    () => wayNotSub(rnd, level, Math.min(r, 10), 20), () => trueSides(rnd, level, i, "−"), () => leftWhole(rnd, level, n, k, 20)][i](); }),
+  makeSub20: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk20(rnd, i), r = n - k; return [() => wayToSub(rnd, level, Math.min(r, 10), 20), () => leftDiff(rnd, level, n, k), () => leftWhole(rnd, level, n, k, 20),
+    () => wayToSub(rnd, level, Math.min(r, 10), 20), () => trueSides(rnd, level, i, "−"), () => leftWhole(rnd, level, n, k, 20)][i](); }),
   addSubStories20: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp20(rnd, i);
     return i % 2 === 0 ? storyQ(rnd, level, i % 4 ? togetherStory(rnd, a, b) : addStory(rnd, a, b), a, b, {}, 20) : storySub(rnd, level, i === 3 ? apartStory(rnd, a + b, b) : fromStory(rnd, a + b, b), a + b, b, {}, 20); }),
   matchStories: (rnd: Rnd): Question[] => six((i, level) => storyMatch(rnd, level, i)),
@@ -139,7 +139,7 @@ const I4 = {
   useAdd20: [{ heading: "Adding tells about subtracting", text: "If you know that two parts make a whole, you know two subtractions: the whole minus one part leaves the other part. So a missing part is the whole minus the part you know. You can also start with the part you know and find what goes with it to make the whole." }, ex("A tray has 25 cups, and 13 are full. 13 and 12 make 25, so 25 − 13 = 12: **12 cups** are empty.")],
   relate20: [FAMILY, SENT1, SUBSENT, exFamily],
   subFacts20: [SUB, SUB10, { heading: "A missing number", text: "When the number taken away is missing, count back from the start to what is left. When the start is missing, add what is left and what was taken away." }, exSub20],
-  makeSub20: [{ heading: "Ways to make a number", text: "Different subtractions can leave the same number. Count back or think addition to check each one." }, NOTWAY, ex("21 − 1, 22 − 2 and 25 − 5 all leave **20**.")],
+  makeSub20: [{ heading: "Ways to make a number", text: "Different subtractions can leave the same number. Count back or think addition to check each one." }, ISWAY, ex("21 − 1, 22 − 2 and 25 − 5 all leave **20**.")],
   addSubStories20: [STORIES1, { heading: "Add or subtract?", text: "If things are added or put together, add. If things are taken away, given away, lost, or are the other kind, subtract." }, exSub20],
   matchStories: [STORIES1, { heading: "Matching a sentence", text: "A story that puts things together matches an addition sentence; a story that takes things away matches a subtraction sentence. The numbers must be the story's numbers, and the sentence must be true." }, exSub20],
   subSentences20: [STORIES1, STORY7, SUBSENT, exSub20],

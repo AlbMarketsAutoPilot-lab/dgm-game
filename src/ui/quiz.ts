@@ -104,10 +104,11 @@ const roots = (t: string): string => t.replace(/(∛|[⁴-⁹]?√)(?:\(((?:[^()
 const raised = (t: string) => t.replace(/\^\(([^()]*)\)/g, "\u2060<sup>$1</sup>");
 /** The length of an answer as it is seen: bars over digits and the parentheses under a root take no room. */
 const seen = (o: string) => o.replace(/[\u0305\u2060]/g, "").replace(/\^\(([^()]*)\)/g, "$1").replace(/[⁴-⁹](?=√)/g, "").replace(/([√∛])\(([^()]*)\)/g, "$1$2").length;
-/** Mixed numbers (2 3/8) stay on one line; digits that repeat (0.2\u0305) get one bar. A root or a
+/** Mixed numbers (2 3/8) stay on one line, their fraction smaller than the whole number, so that 4 3/4 never looks like 43/4
+ * (owner, 30 Dec 2026); digits that repeat (0.2\u0305) get one bar. A root or a
  * decimal with a bar stays on one line with the sign before it and the period after it. */
 const WHOLE = /[^\s*√∛]*(?:[√∛](?:\((?:[^()]|\([^()]*\))*\)|[\d.,]*\d|[a-z])[^\s*√∛]*)+|[^\s*]*\d\u0305[^\s*]*/g;
-const m = (t: string) => raised(roots(joined(esc(t)).replace(WHOLE, '<span class="qz-nb">$&</span>')).replace(/(?:\d\u0305)+/g, (d) => `<span class="qz-rep">${d.replace(/\u0305/g, "")}</span>`).replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ]+/g, (d) => `\u2060<sup>${[...d].map((c) => (c === "⁻" ? "−" : c === "ⁿ" ? "n" : SUP.indexOf(c))).join("")}</sup>`).replace(/[₀₁₂₃₄₅₆₇₈₉ₙ₋₊]+/g, (d) => `\u2060<sub>${[...d].map((c) => (c === "₋" ? "−" : c === "₊" ? "+" : c === "ₙ" ? "n" : "₀₁₂₃₄₅₆₇₈₉".indexOf(c))).join("")}</sub>`).replace(/\b(\d+ \d+\/\d+)\b/g, '<span class="qz-nb">$1</span>'));
+const m = (t: string) => raised(roots(joined(esc(t)).replace(WHOLE, '<span class="qz-nb">$&</span>')).replace(/(?:\d\u0305)+/g, (d) => `<span class="qz-rep">${d.replace(/\u0305/g, "")}</span>`).replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ]+/g, (d) => `\u2060<sup>${[...d].map((c) => (c === "⁻" ? "−" : c === "ⁿ" ? "n" : SUP.indexOf(c))).join("")}</sup>`).replace(/[₀₁₂₃₄₅₆₇₈₉ₙ₋₊]+/g, (d) => `\u2060<sub>${[...d].map((c) => (c === "₋" ? "−" : c === "₊" ? "+" : c === "ₙ" ? "n" : "₀₁₂₃₄₅₆₇₈₉".indexOf(c))).join("")}</sub>`).replace(/(?<![\d.\/])(\d[\d,]*[ \u00a0])(\d+\/\d+)(?!\d)/g, '<span class="qz-nb">$1<span class="qz-frac">$2</span></span>'));
 /** Plain text → HTML: a new line is a line break, **…** is bold. */
 const rich = (t: string) => m(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
 /** a question; the lines after its first one (a solution line by line, equations A to D) each stand on their own */

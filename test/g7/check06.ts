@@ -26,7 +26,7 @@ const LONG: Record<string, string> = { cm: "centimeters", "in.": "inches", kg: "
 const unitOk = (s: string, t?: string) => { const u = /\((.+)\)$/.exec(t ?? ""); const w = /(centimeters|inches|kilograms|pounds|meters|yards)/.exec(s); if (w) expect(LONG[u?.[1] ?? ""], `${s} | ${t}`).toBe(w[1]); };
 const QN = ["least number", "first quartile", "median", "third quartile", "greatest number"];
 /** is a plan fair? Chance from all is fair, everything else here asks one part only */
-const fair = (o: string) => /^(Draw \d+ .*box with .*\ball\b|Let a computer pick \d+ of all .* by chance)/.test(o);
+const fair = (o: string) => /^(Draw \d+ .*box with .*\ball\b|Pick \d+ of all .* by chance)/.test(o);
 /** what a biased plan leaves out: words of the plan, words of its reason */
 const WHY: [RegExp, RegExp][] = [
   [/soccer practice/, /play soccer/], [/ski club/, /like to ski/], [/school bus/, /come by bus/], [/youngest grade/, /older students are left out/], [/bookstore/, /like books/], [/one street/, /live close together/], [/playground/, /small children/], [/emails that people send/, /care a lot write/],

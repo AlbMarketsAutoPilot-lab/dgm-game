@@ -172,7 +172,7 @@ export function checkT13(q0: Question): boolean | null {
   if (is(`Which words do NOT match ${E}\\?`)) return pred((o) => !near(word(o), ev(g(1))));
   if (is(`What is the value of "(.+)"\\?`) || is("Find the number: (.+)\\.") || is("What number do these words give: (.+)\\?") || is(`Write an expression for "(.+)"\\. What is its value\\?`)) return one(word(g(1)));
   if (is(`The words are "(.+)"\\. ${W} writes ${E}\\. What should ${WHO} change\\?`)) return change(g(3), word(g(1)));
-  if (is(`Which does NOT match "(.+)"\\?`) || is("Three of these mean (.+)\\. Which does NOT\\?")) return pred((o) => !near(ev(o), word(g(1))));
+  if (is(`Which matches "(.+)"\\?`) || is("Which expression means (.+)\\?")) return pred((o) => near(ev(o), word(g(1))));
 
   // ---- 13.3 ----
   if (is(`Do not calculate\\. How does ${E} compare with ${E}\\?`) || is(`Look at ${E}\\. How does its value compare with ${E}\\?`)) {
@@ -199,7 +199,6 @@ export function checkT13(q0: Question): boolean | null {
     const ns = [...h.slice(1), ...asked.slice(1)], n = ns.map(n0), v = f(...n); expect(Number.isInteger(v) && v > 0, `${s}: ${v}`).toBe(true);
     const A = a.replace("(", "(?:").replace("(?:?:", "(?:");
     if (has(`Which expression (?:gives|can you use to find) ${A}\\?`)) return isE(v);
-    if (has(`Which expression does NOT give ${A}\\?`)) return pred((o) => !near(ev(o), v));
     if (has(`To find ${A}, ${W} writes ${E}\\. What should ${WHO} change\\?`)) return change(g(2), v);
     if (has(`Write one expression for the story\\. What is ${A}\\?`) || has(`Use one expression to find ${A}\\. What is it\\?`)) return one(v);
     if (has(`${E} gives ${A}\\. (?:What is its value\\?|Work it out\\. What do you get\\?)`)) { expect(near(ev(g(1)), v), s).toBe(true); return one(v); }

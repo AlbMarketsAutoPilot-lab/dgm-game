@@ -59,11 +59,11 @@ export const open = (start: number, steps: number[], o: { end?: boolean; askStep
 // ---- adding in any order, three and four numbers ----
 /** All the orders of three different numbers but the one given. */
 export const orders = (t: number[]) => [[t[0], t[2], t[1]], [t[1], t[0], t[2]], [t[1], t[2], t[0]], [t[2], t[0], t[1]], [t[2], t[1], t[0]]];
-/** "Which is NOT equal to 8 + 7 + 2?" */
-export function notSame1(rnd: Rnd, level: Level, t: number[]): Question {
-  const s = total(t), o = shuffled(rnd, orders(t)), j = int(rnd, 0, 2), d = pick(rnd, [1, -1, 2]), y = o[3].map((v, k) => (k === j ? v + d : v)), right = E(...y);
-  return textQ(level, `Which is NOT equal to ${E(...t)}?`, right, o.slice(0, 3).map((x) => [E(...x), `${E(...x)} has the same numbers in another order: it makes ${s} too.`]),
-    `${right}. It makes ${total(y)}, not ${s}: ${y[j]} is not one of the numbers.`);
+/** "Which has the same sum as 8 + 6 + 2?" (two of the numbers already added) */
+export function madeSame1(rnd: Rnd, level: Level, t: number[]): Question {
+  const s = total(t), i = int(rnd, 0, t.length - 1), rest = s - t[i], right = rnd() < 0.5 ? `${rest} + ${t[i]}` : `${t[i]} + ${rest}`, two = t.filter((_, k) => k !== i);
+  const wrong = [...t.filter((x) => x !== t[i]), t[i] + 1, t[i] - 1, t[i] + 2].filter((x) => x > 0).map((x) => [`${rest} + ${x}`, `${rest} + ${x} = ${rest + x}, not ${s}.`]);
+  return textQ(level, `Which has the same sum as ${E(...t)}?`, right, shuffled(rnd, wrong), `${right}. Add ${E(...two)} first: ${rest}. Then ${right} = ${s}.`);
 }
 
 // ---- Grade 2 story sentences (pedagogical rule 6: none of Kindergarten's or Grade 1's) ----

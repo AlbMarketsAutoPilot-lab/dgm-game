@@ -111,7 +111,7 @@ export function checkT1(q: Question): boolean | null {
   if ((m = /^(?:How do you say (10[⁰¹²³⁴⁵⁶⁷⁸⁹]+) in words\?|Which words name (10[⁰¹²³⁴⁵⁶⁷⁸⁹]+)\?)$/.exec(Q))) { txt(q, sayW(ev(m[1] ?? m[2]))); for (const o of opts(q)) expect(readW(o), o).not.toBe(ev(m[1] ?? m[2])); return true; }
   if ((m = /^(?:What is|What number is) (10[⁰¹²³⁴⁵⁶⁷⁸⁹]+ \+ 10[⁰¹²³⁴⁵⁶⁷⁸⁹]+)\?$/.exec(Q))) return one(q, ev(m[1]));
   if ((m = /^Which is equal to (10[⁰¹²³⁴⁵⁶⁷⁸⁹]+)\?$/.exec(Q))) return pred(q, (o) => ev(o) === ev(m![1]));
-  if ((m = /^Which is NOT equal to (10[⁰¹²³⁴⁵⁶⁷⁸⁹]+)\?$/.exec(Q))) return pred(q, (o) => ev(o) !== ev(m![1]));
+  if ((m = /^Which is equal to (10[⁰¹²³⁴⁵⁶⁷⁸⁹]+)\?$/.exec(Q))) return pred(q, (o) => ev(o) === ev(m![1]));
   if (/How many more .*\?$/.test(Q) && (m = /(10[⁰¹²³⁴⁵⁶⁷⁸⁹]+) [a-z]+.* (10[⁰¹²³⁴⁵⁶⁷⁸⁹]+) [a-z]+/.exec(Q))) { const [a, b] = [ev(m[1]), ev(m[2])]; return one(q, Math.abs(a - b)); }
   if ((m = /^(?:What is (.+?),? as a power of ten|Write (.+?) as a power of ten)[.?]$/.exec(Q)) && /[×÷]/.test(m[1] ?? m[2]) && /10[⁰¹²³⁴⁵⁶⁷⁸⁹]/.test(m[1] ?? m[2])) { expOf(A); return one(q, ev(m[1] ?? m[2])); }
   if (/(as a power of ten|with an exponent|Which power of ten is)/.test(Q) && !/blank|missing/.test(Q)) {

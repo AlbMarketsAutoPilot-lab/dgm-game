@@ -6,6 +6,7 @@
 // coefficients; a negative factor, and factoring one out; which expressions are factors; sums and differences of linear
 // expressions, also with a missing one; two ways to write the same amount in a story (p + 0.08p = 1.08p). No measurement units.
 // Expressions are texts, compared by src/math/g6/expr.ts. Pictures: `amod` and `xbar` (algebra tiles: "−x" and "−1" are red). ====
+import { differing } from "../distinct";
 import { type GkChapter, int, pick, type Rnd, shuffled } from "../gk";
 import type { IntroPart, Level } from "../course";
 import { abs, alt, cm, D, df, form, fr, gcd, type Gen, I, type K, M, makers, minus, nb, neg, nrm, nv, over, P, plus, pn, type R, type RC, Rn, sg, sq, type TCand, times, tq, two, X, Z, zi } from "./shared";
@@ -158,8 +159,8 @@ const idB: Gen = retry((r, l) => {
 });
 const idC: Gen = retry((r, l) => {
   const v = pick(r, VS), [k, n] = pick(r, [[0.5, 2], [0.25, 4], [0.2, 5], [0.1, 10]]), [p, q] = dst(r, 2, 2, 12), up = half(r), b = up ? q * n : -q * n, t: Tm[] = [[p * n, v], [b, ""]], e = `${k}(${po(t)})`, a: Tm[] = [[p, v], [b / n, ""]], w = po(a);
-  const ok = [w, po([a[1], a[0]]), `(${po(t)}) ${D} ${n}`, `${k}(${po([t[1], t[0]])})`, `${k} ${X} ${p * n}${v} ${up ? "+" : M} ${k} ${X} ${q * n}`], [bad, why] = pick(r, [[po([a[0], t[1]]), `${po([a[0], t[1]])} multiplies only the first term by ${k}.`], [po([a[0], [-b / n, ""]]), `${po([a[0], [-b / n, ""]])} has the wrong sign: ${w} is right.`], [po([t[0], a[1]]), `${po([t[0], a[1]])} multiplies only the second term by ${k}.`]] as [string, string][]);
-  return tq(l, form(r, `Which expression is not equivalent to ${nb(e)}?`, `Three of these are the same as ${nb(e)} for every ${v}. Which one is not?`), bad, some(r, ok, 3).map((o): TCand => [o, `This one is equivalent: it can be written as ${w}.`]), why);
+  const ok = [w, po([a[1], a[0]]), `(${po(t)}) ${D} ${n}`, `${k}(${po([t[1], t[0]])})`, `${k} ${X} ${p * n}${v} ${up ? "+" : M} ${k} ${X} ${q * n}`], bad: TCand[] = [[po([a[0], t[1]]), `${po([a[0], t[1]])} multiplies only the first term by ${k}.`], [po([a[0], [-b / n, ""]]), `${po([a[0], [-b / n, ""]])} has the wrong sign: ${w} is right.`], [po([t[0], a[1]]), `${po([t[0], a[1]])} multiplies only the second term by ${k}.`]], g = pick(r, ok);
+  return tq(l, form(r, `Which expression is equivalent to ${nb(e)}?`, `Only one of these is the same as ${nb(e)} for every ${v}. Which one?`), g, shuffled(r, bad), `${e} = ${w}: multiply both terms by ${k}.`);
 });
 const idD: Gen = retry((r, l) => {
   const v = pick(r, VS), n = pick(r, [2, 3, 4, 5, 6, 8]), a = int(r, 2, 11), b = zn(r, 2, 9), t: Tm[] = [[a, v], [b * n, ""]]; if (gcd(a, n) > 1) return undefined; const c: R = [a, n];
@@ -350,7 +351,7 @@ const afB: Gen = (r, l) => {
 /** the greatest common factor taken out: products of the same value with a smaller factor are wrong, too */
 const gq = (r: Rnd, l: Level, q: string, g: number, t: Tm[], ex: Ex = {}) => {
   const a = prod(g, t), s = divs(g).filter((d) => d > 1 && d < g), d = s.length ? pick(r, s) : 0;
-  const o: TCand[] = [...(d ? [[prod(d, mulT(g / d, t)), `The value is right, but ${d} is not the greatest common factor.`] as TCand] : []), ...shuffled(r, fS(g, t)), [prod(g, t.map(([c], i): Tm => [c, i ? t[i][1] : ""])), "The letter of the first term is lost."]];
+  const o: TCand[] = [...(d ? [[prod(d, t), `Then the first term would be ${tx(mulT(d, t)[0])}, and ${d} is not the greatest common factor.`] as TCand] : []), ...shuffled(r, fS(g, t)), [prod(g, t.map(([c], i): Tm => [c, i ? t[i][1] : ""])), "The letter of the first term is lost."]];
   return tq(l, q, a, o.filter(([z], i) => z !== a && o.findIndex((y) => y[0] === z) === i).slice(0, 3), fwk(g, t), ex);
 };
 const afC: Gen = (r, l) => { const v = pick(r, VS), g = pick(r, [4, 6, 8, 9, 10, 12, 14, 15, 16, 18]), [a, b] = cop(r, 2, 9), t: Tm[] = [[a, v], [-b, ""]]; return gq(r, l, form(r, "Factor: the side is the greatest common factor.", "Take out the greatest common factor. Which product fits?"), g, t, am("?", ["?", "?"], txs(mulT(g, t)))); };
@@ -374,7 +375,7 @@ const g3 = (r: Rnd): [number, number, number] => { for (;;) { const a = int(r, 2
 const flE: Gen = (r, l) => { const [x, y] = pick(r, LET), g = pick(r, [4, 6, 8, 9, 10, 12, 14, 15]), [a, b, c] = g3(r), t: Tm[] = [[a, x], [b, y], [c, ""]], e = po(mulT(g, t)); return gq(r, l, form(r, `Factor ${e}. Take out the greatest common factor.`, `Which product has the greatest common factor of ${e} in front?`), g, t); };
 const flF: Gen = (r, l) => {
   const [x, y] = pick(r, LET), g = pick(r, [12, 16, 18, 20, 24, 28, 30, 36]), [a, b0] = cop(r, 2, 9), b = half(r) ? b0 : -b0, t: Tm[] = [[a, x], [b, y]], e = nb(po(mulT(g, t)));
-  return tq(l, form(r, `Which way to write ${e} is factored completely?`, `All four products are equal to ${e}. Which one cannot be factored any more?`), prod(g, t), some(r, divs(g).filter((d) => d > 1 && d < g), 3).map((d): TCand => [prod(d, mulT(g / d, t)), `The terms in the parentheses still have the common factor ${g / d}.`]), `${a} and ${b0} have no common factor but 1.`);
+  return tq(l, form(r, `Which product is ${e}, factored completely?`, `Which product is ${e} and cannot be factored any more?`), prod(g, t), some(r, divs(g).filter((d) => d > 1 && d < g), 3).map((d): TCand => [prod(d, t), `${d} times the terms in the parentheses does not give ${e}: the greatest common factor is ${g}.`]), `${a} and ${b0} have no common factor but 1.`);
 };
 
 // ======================= 4.5.3 greatest common factor =======================
@@ -495,8 +496,8 @@ const ewB: Gen = retry((r, l) => {
 });
 const ewC: Gen = retry((r, l) => {
   const k = int(r, 2, 6), b = zn(r, 2, 12), v = pick(r, ["w", "x", "s"]), h = po([[k, v], [b, ""]]), o = b < 0 ? M : "+", B = Math.abs(b), P0 = po([[2 * k + 2, v], [2 * b, ""]]);
-  const ok = [P0, `2(${k + 1}${v} ${o} ${B})`, `2${v} + 2(${h})`, `${v} + ${v} + ${2 * k}${v} ${o} ${2 * B}`], bad = pick(r, [[`${k + 1}${v} ${o} ${B}`, `${k + 1}${v} ${o} ${B} has only one width and one height.`], [`2${v} + ${h}`, `2${v} + ${h} has only one height.`], [po([[2 * k + 2, v], [b, ""]]), `In ${po([[2 * k + 2, v], [b, ""]])}, ${B} should count twice, once for each height.`], [`${2 * k}${v} ${o} ${2 * B}`, `In ${2 * k}${v} ${o} ${2 * B}, the two widths are missing.`]] as [string, string][]);
-  return tq(l, form(r, `A frame is ${v} wide and ${nb(h)} high. Which expression is not its perimeter?`, `A poster has the width ${v} and the height ${nb(h)}. Three of these are the distance around it. Which one is not?`), bad[0], some(r, ok, 3).map((z): TCand => [z, `This is the perimeter: it can be written as ${P0}.`]), bad[1]);
+  const ok = [P0, `2(${k + 1}${v} ${o} ${B})`, `2${v} + 2(${h})`, `${v} + ${v} + ${2 * k}${v} ${o} ${2 * B}`], bad: TCand[] = [[`${k + 1}${v} ${o} ${B}`, `${k + 1}${v} ${o} ${B} has only one width and one height.`], [`2${v} + ${h}`, `2${v} + ${h} has only one height.`], [po([[2 * k + 2, v], [b, ""]]), `In ${po([[2 * k + 2, v], [b, ""]])}, ${B} should count twice, once for each height.`], [`${2 * k}${v} ${o} ${2 * B}`, `In ${2 * k}${v} ${o} ${2 * B}, the two widths are missing.`]], g = pick(r, ok);
+  return tq(l, form(r, `A frame is ${v} wide and ${nb(h)} high. Which expression is its perimeter?`, `A poster has the width ${v} and the height ${nb(h)}. Only one of these is the distance around it. Which one?`), g, differing(g, shuffled(r, bad), ([o]) => o).slice(0, 3), `Two widths and two heights: 2${v} + 2(${h}) = ${P0}.`);
 });
 const ewD: Gen = retry((r, l) => {
   const up = half(r), p = int(r, 6, 45), q = up ? 100 + p : 100 - p, [t, v] = pick(r, [["lamp", "p"], ["tent", "c"], ["desk", "d"], ["drum", "r"]]); if (p % 10 === 0) return undefined; const S = (x: number, u: boolean) => `${x}% ${u ? "more" : "less"} than before`;

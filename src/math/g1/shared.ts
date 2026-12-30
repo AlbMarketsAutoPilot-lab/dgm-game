@@ -1,5 +1,6 @@
 // Math mode M9, Grade 1: what several Topics share (split from src/math/g1.ts, audit T2).
 import { addQ, cap, ex, four, type GkChapter, int, isAre, make, many, MINUS, NAMES, type Noun, NOUN, numberWord, of, onFrom, pick, type Rnd, sentencePick, sentencePickSub, shuffled, type Story, STORY_THINGS, subQ, W } from "../gk";
+import { differing, offWays } from "../distinct";
 import type { CountPic, Thing } from "../../render/art-count";
 import type { IntroPart, Level, Question } from "../course";
 import type { Coin } from "../../render/art-time";
@@ -170,7 +171,7 @@ export const SENT1: IntroPart = { heading: "Addition sentences", text: "An addit
 export const EQ1: IntroPart = { heading: "The equal sign", text: "The = means both sides are the same. The total can come first: 23 = 20 + 3. A missing number can be in any place: find the number that makes both sides the same." };
 export const START1: IntroPart = { heading: "How many at first?", text: "If a story tells what came and how many there are at the end, take away what came. If things went away, add them back to what is left." };
 export const TF1: IntroPart = { heading: "True or false?", text: "A sentence is true when both sides of = are the same. Work out each side; if they differ, it is false." };
-export const NOTWAY1: IntroPart = { heading: "Which is not a way?", text: "Work out each one. Every one that makes the number is a way to make it; the one that makes a different number is not." };
+export const ISWAY1: IntroPart = { heading: "Which is a way?", text: "Work out each one. The one that makes the number is a way to make it; the others make different numbers." };
 export const JUMPS1: IntroPart = { heading: "How many jumps?", text: "To find how many jumps from one number to another, jump one at a time and count the jumps." };
 export const STORIES1: IntroPart = { heading: "Word problems", text: "Read the story and find its numbers. Ask: are things added, put together, taken away or compared? Then write a number sentence and solve it." };
 export const MODEL_SENT: IntroPart = { heading: "Matching a sentence", text: "The two numbers before = must be the two groups, and the number after = must be what they make together. A sentence can be true and still not match." };
@@ -242,27 +243,23 @@ export function takeChange(rnd: Rnd, level: Level, n: number, k: number, hi = 10
     o === r ? `${r} is how many are left. Find how many were taken: ${how}.` : o === n ? `${n} is how many there were at first. ${cap(how)}.` : `${r} and ${o} make ${r + o}, not ${n}.`]),
   `${k}. ${cap(how)}: count back from ${n} to ${r}.`, { shuffle: true });
 }
-/** "Which is not a way to make 8?" (three ways that make it, one that does not) */
-export function wayNot(rnd: Rnd, level: Level, s: number, hi = 10): Question {
-  const good = shuffled(rnd, Array.from({ length: s - 1 }, (_, i) => [i + 1, s - i - 1]).filter(([x, y]) => hi === 10 || (x <= 10 && y <= 10)).map(([x, y]) => `${x} + ${y}`)).slice(0, 3);
-  let right = "";
-  while (!right) { const x = int(rnd, 1, hi === 10 ? 8 : 10), y = int(rnd, 1, hi === 10 ? 9 : 10); if (x + y !== s && x + y <= hi && Math.abs(x + y - s) <= 2) right = `${x} + ${y}`; }
-  const [x, y] = right.split(" + ").map(Number);
-  return make(level, `Which is not a way to make ${s}?`, right, good.map((p) => [p, `${p} makes ${s}: it is a way to make ${s}.`]), `${right}. ${right} makes ${x + y}, not ${s}. The others all make ${s}.`);
+/** "5 + 3 makes 8. Which other sum makes 8?" (one that makes it, three that make other numbers) */
+export function wayTo(rnd: Rnd, level: Level, s: number, hi = 10): Question {
+  const good = shuffled(rnd, Array.from({ length: s - 1 }, (_, i) => [i + 1, s - i - 1]).filter(([x, y]) => hi === 10 || (x <= 10 && y <= 10)).map(([x, y]) => `${x} + ${y}`));
+  const [shown] = good, other = good.find((w) => w !== shown && w !== shown.split(" + ").reverse().join(" + "))!;
+  return textQ(level, `${shown} makes ${s}. Which other sum makes ${s}?`, other, offWays(rnd, good, (p, v) => `${p} makes ${v}, not ${s}.`, hi), `${other}. ${other} makes ${s}.`);
 }
-/** "Which subtraction does not make 4?" */
-export function wayNotSub(rnd: Rnd, level: Level, r: number, hi = 10): Question {
-  const good = shuffled(rnd, Array.from({ length: hi - r }, (_, i) => `${r + i + 1} ${MINUS} ${i + 1}`).filter((_, i) => hi === 10 || i + 1 <= 10)).slice(0, 3);
-  let right = "";
-  while (!right) { const x = int(rnd, 2, hi), y = int(rnd, 1, x - 1); if (x - y !== r && Math.abs(x - y - r) <= 2 && (hi === 10 || y <= 10)) right = `${x} ${MINUS} ${y}`; }
-  const [x, y] = right.split(` ${MINUS} `).map(Number);
-  return make(level, `Which subtraction does not make ${r}?`, right, good.map((p) => [p, `${p} leaves ${r}: it makes ${r}.`]), `${right}. ${right} leaves ${x - y}, not ${r}. The others all leave ${r}.`);
+/** "7 − 3 leaves 4. Which other subtraction leaves 4?" */
+export function wayToSub(rnd: Rnd, level: Level, r: number, hi = 10): Question {
+  const good = shuffled(rnd, Array.from({ length: hi - r }, (_, i) => `${r + i + 1} ${MINUS} ${i + 1}`).filter((_, i) => hi === 10 || i + 1 <= 10));
+  const off = offWays(rnd, good, (p, v) => `${p} leaves ${v}, not ${r}.`, hi, hi);
+  return textQ(level, `${good[1]} leaves ${r}. Which other subtraction leaves ${r}?`, good[0], off, `${good[0]}. ${good[0]} leaves ${r}.`);
 }
 export const LINE_SENT: IntroPart = { heading: "Matching a sentence", text: "The dot is where you start, and the jumps tell how many you add or take away. The sentence must use those two numbers in that order." };
 export const COUNTON: IntroPart = { heading: "Counting on", text: "To add, start at the first number and say the next numbers, one for each number you add. Do not say the start number again. The last number you say is the sum." };
 export const BIGFIRST: IntroPart = { heading: "Start with the greater number", text: "Adding in any order gives the same sum. So start at the greater number and count on the smaller one: there is less to count." };
 export const TAKECHANGE: IntroPart = { heading: "How many were taken?", text: "When a story tells how many there were at first and how many are left, find how many were taken: count back from the first number to what is left, or think addition." };
-export const NOTWAY: IntroPart = { heading: "Which is not a way?", text: "Work out each one. Every one that makes the number is a way to make it; the one that makes a different number is not." };
+export const ISWAY: IntroPart = { heading: "Which is a way?", text: "Work out each one. The one that makes the number is a way to make it; the others make different numbers." };
 export const THINK: IntroPart = { heading: "Think addition", text: "To subtract, think of the addition: 24 − 20 is the number that goes with 20 to make 24. Count on from 20 to 24." };
 
 /** Two parts (2 to 9 each) whose sum grows with the level: easy 11 to 13, medium 12 to 16, hard 14 to 18 (always past 10, and
@@ -405,7 +402,7 @@ export function numQ(level: Level, question: string, n: number, cands: (number |
 /** A text question: the right text and the first 3 different mistakes. */
 export function textQ(level: Level, question: string, answer: string, cands: string[][], right: string, extra: Partial<Question> = {}): Question {
   const seen = new Set([answer]), wrong: [string, string][] = [];
-  for (const [o, t] of cands as [string, string][]) { if (wrong.length === 3) break; if (seen.has(o)) continue; seen.add(o); wrong.push([o, t]); }
+  for (const [o, t] of differing(answer, cands as [string, string][], ([x]) => x)) { if (wrong.length === 3) break; if (seen.has(o)) continue; seen.add(o); wrong.push([o, t]); }
   if (wrong.length < 3) throw new Error(`textQ: ${question}`);
   return make(level, question, answer, wrong, right, extra);
 }

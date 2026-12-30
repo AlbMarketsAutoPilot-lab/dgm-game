@@ -159,7 +159,7 @@ const ptChain: Gen = (rnd, level) => {
 const ptWhich: Gen = (rnd, level) => {
   const t = rnd() < 0.5, A = t ? dd(rnd, 10.1, 99.9, 1) : dd(rnd, 101, 999, 0), k = t ? 1 : 2, f = (d: Dn, p: number) => `${F(d)} ${X} ${cm(10 ** p)}`;
   return tq(level, form(rnd, `Which product is ${F(A)}?`, `Which multiplication has a product of ${F(A)}?`), f(sh(A, -k), k),
-    shuffled(rnd, [[f(sh(A, -k + 1), k), `That is ${F(sh(A, 1))}.`], [f(sh(A, -k - 1), k), `That is ${F(sh(A, -1))}.`], [f(sh(A, -k), k + 1), `That is ${F(sh(A, 1))}.`]] as TCand[]),
+    shuffled(rnd, [[f(sh(A, -k + 1), k), `That is ${F(sh(A, 1))}.`], [f(sh(A, -k - 1), k), `That is ${F(sh(A, -1))}.`], [f(sh(A, -k), k + 2), `That is ${F(sh(A, 2))}.`]] as TCand[]),
     `${F(sh(A, -k))} ${X} ${cm(10 ** k)}: the point moves ${k} place${s(k)} to the right, ${F(A)}.`);
 };
 const ptPattern: Gen = (rnd, level) => {

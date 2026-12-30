@@ -17,7 +17,7 @@ export const nq = (l: Level, q: string, n: number, c: Cand[], why: string, st = 
 
 /** every number past 999 in a quiz gets its commas: "16 × 72 = 1152" → "1,152" */
 const commas = (t: string) => t.replace(/(?<![\d.,])\d{4,}/g, (n) => cm(Number(n)));
-export const Q6 = (...f: Gen[]) => { const g = q6(...f); return (rnd: Rnd): Question[] => g(rnd).map((q) => ({ ...q, question: commas(q.question), answer: commas(q.answer), right: commas(q.right), wrong: q.wrong.map((w) => ({ ...w, option: commas(w.option), text: commas(w.text) })) })); };
+export const Q6 = (...f: Gen[]) => { const g = q6(...f); return (rnd: Rnd): Question[] => g(rnd).map((q) => ({ ...q, question: commas(q.question), answer: commas(q.answer), right: commas(q.right), wrong: q.wrong.map((w) => ({ ...w, option: commas(w.option), text: commas(w.text) })), ...(q.optionPics ? { optionPics: Object.fromEntries(Object.entries(q.optionPics).map(([k, p]) => [commas(k), p])) } : {}) })); };
 
 export const M = "−";
 const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹", isSup = (t: string) => SUP.includes(t[0]);

@@ -50,7 +50,7 @@ const deMove: Gen = (rnd, level) => {
 const deWhich: Gen = (rnd, level) => {
   const k = int(rnd, 2, 3), A = dd(rnd, 0.011, 9.89, pick(rnd, [2, 3])), a = sh(A, k), o = (x: Dn, j: number) => `${F(x)} ${D} ${E(j)}`;
   return tq(level, form(rnd, `Which division has a quotient of ${F(A)}?`, `Which quotient is ${F(A)}?`), o(a, k),
-    shuffled(rnd, [[o(a, k + 1), `That is ${F(sh(A, -1))}.`], [o(a, k - 1), `That is ${F(sh(A, 1))}.`], [o(sh(a, 1), k), `That is ${F(sh(A, 1))}.`], [o(sh(a, -1), k), `That is ${F(sh(A, -1))}.`]] as TCand[]),
+    shuffled(rnd, [[o(a, k + 1), `That is ${F(sh(A, -1))}.`], [o(a, k - 1), `That is ${F(sh(A, 1))}.`], [o(a, k + 2), `That is ${F(sh(A, -2))}.`]] as TCand[]),
     `In ${o(a, k)}, ${left(k)}: ${F(A)}.`);
 };
 const deSame: Gen = (rnd, level) => {
@@ -168,7 +168,7 @@ const pdErr: Gen = (rnd, level) => {
 const pdTimes: Gen = (rnd, level) => {
   const k = int(rnd, 1, 3), a = dd(rnd, 11, 989, int(rnd, 0, 1)), t = cm(10 ** k), u = F([1, k]), x = F(a);
   return tq(level, form(rnd, `Which gives the same answer as ${x} ${D} ${t}?`, `Which is equal to ${x} ${D} ${t}?`), `${x} ${X} ${u}`,
-    shuffled(rnd, [[`${x} ${X} ${t}`, `That makes ${x} greater, not smaller.`], [`${x} ${D} ${u}`, `Dividing by ${u} asks how many times ${u} fits, so the answer is greater than ${x}.`], k > 1 ? [`${x} ${X} ${F([1, k - 1])}`, `That is the same as dividing by ${10 ** (k - 1)}.`] : [`${x} ${X} 0.01`, "That is the same as dividing by 100."]] as TCand[]),
+    shuffled(rnd, [[`${x} ${X} ${t}`, `That makes ${x} greater, not smaller.`], [`${x} ${D} ${cm(10 ** (k + 1))}`, `That divides by ${cm(10 ** (k + 1))}, not by ${t}.`], k > 1 ? [`${x} ${X} ${F([1, k - 1])}`, `That is the same as dividing by ${10 ** (k - 1)}.`] : [`${x} ${X} 100`, `That makes ${x} greater, not smaller.`]] as TCand[]),
     `One ${10 ** k === 10 ? "tenth" : k === 2 ? "hundredth" : "thousandth"} of ${x} is ${x} ${D} ${t}, and that is ${x} ${X} ${u}: ${F(sh(a, -k))}.`);
 };
 const pdChain: Gen = (rnd, level) => {
@@ -408,7 +408,7 @@ const pvN = (rnd: Rnd) => re(() => { const b = int(rnd, 2, 9), q = int(rnd, 12, 
 const pvWrite: Gen = (rnd, level) => {
   const { d, q, N, b, n } = pvN(rnd), t = n / 10;
   return tq(level, form(rnd, `Write both numbers of ${dx(N, d)} in hundredths. Which division is it?`, `${dx(N, d)} is worked out in hundredths. Which division of whole numbers is it?`), `${n} ${D} ${b}`,
-    shuffled(rnd, [[`${t} ${D} ${b}`, `${F(N)} is ${t} tenths, but ${n} hundredths.`], [`${cm(n * 10)} ${D} ${b}`, `${F(N)} is ${n} hundredths, not ${cm(n * 10)}.`], [`${n} ${D} ${b * 10}`, `${F(d)} is ${b} hundredths, not ${b * 10}.`]] as TCand[]), `${F(N)} is ${n} hundredths and ${F(d)} is ${b} hundredths, so ${dx(N, d)} = ${n} ${D} ${b} = ${F(q)}.`);
+    shuffled(rnd, [[`${t} ${D} ${b}`, `${F(N)} is ${t} tenths, but ${n} hundredths.`], [`${cm(n * 10)} ${D} ${b}`, `${F(N)} is ${n} hundredths, not ${cm(n * 10)}.`], [`${n} ${D} ${b * 100}`, `${F(d)} is ${b} hundredths, not ${b * 100}.`]] as TCand[]), `${F(N)} is ${n} hundredths and ${F(d)} is ${b} hundredths, so ${dx(N, d)} = ${n} ${D} ${b} = ${F(q)}.`);
 };
 const sT = (N: Dn, d: Dn, q: Dn): DC[] => [...sP(q), [sh(q, -2), "The decimal point is two places too far to the left."], [mul(N, d), "That multiplies the numbers instead of dividing."]];
 const pvHow: Gen = (rnd, level) => {
@@ -439,7 +439,7 @@ const dwOne: Gen = (rnd, level) => {
 const dwSame: Gen = (rnd, level) => {
   const { d, q, N } = dz(rnd, 1, 1, 1.2, 4.9, 1.2, 9.8), a = sh(N, 1), b = sh(d, 1);
   return tq(level, form(rnd, `Which division has the same quotient as ${dx(N, d)}?`, `Which division is equal to ${dx(N, d)}?`), dx(a, b),
-    shuffled(rnd, [[dx(N, b), "Only the divisor was multiplied by 10."], [dx(a, d), "Only the dividend was multiplied by 10."], [dx(sh(N, 2), b), "The dividend was multiplied by 100 and the divisor only by 10."]] as TCand[]), `Multiply both numbers by 10: ${dx(a, b)}. Both quotients are ${F(q)}.`);
+    shuffled(rnd, [[dx(N, b), "Only the divisor was multiplied by 10."], [dx(a, d), "Only the dividend was multiplied by 10."], [dx(sh(N, 3), b), "The dividend was multiplied by 1,000 and the divisor only by 10."]] as TCand[]), `Multiply both numbers by 10: ${dx(a, b)}. Both quotients are ${F(q)}.`);
 };
 const dwMiss: Gen = (rnd, level) => {
   const { d, q, N } = dz(rnd, 1, 1, 0.3, 4.9, 1.2, 9.8), p = `${F(d)} ${X} ${F(q)} = ${F(N)}`;

@@ -8,6 +8,7 @@
 //   N      the value of any such text as a number, letters too (each has its own value): for wrong options that would be right
 //   vp     a question answered by a text; options with the value of the answer or of each other are left out
 //   SN     a number d × 10^e, exact; `sci` writes it in scientific notation, `std` in standard form, `scq` asks for it
+import { clash, differing } from "../distinct";
 import { type GkChapter, pick, type Rnd, shuffled } from "../gk";
 import type { IntroPart, Level, Question } from "../course";
 import { C as C6, makers as makers6 } from "../g6/shared";
@@ -87,7 +88,7 @@ export const eqN = (a: number, b: number) => a === b || Math.abs(a - b) <= 1e-9 
  * fewer than 3 are left (`retry` then takes other numbers). `keep`: the first mistakes, always shown if they are wrong. */
 export const vp = (r: Rnd, l: Level, q: string, a: string, c: TCand[], why: string, x: Partial<Question> = {}, keep = 0): Question | undefined => {
   const vals = [N(a)], texts = [a], out: TCand[] = [];
-  for (const [o, t] of [...c.slice(0, keep), ...shuffled(r, c.slice(keep))]) { const v = N(o); if (texts.includes(o) || (!Number.isNaN(v) && vals.some((w) => eqN(v, w)))) continue; vals.push(v); texts.push(o); out.push([o, t]); }
+  for (const [o, t] of [...c.slice(0, keep), ...shuffled(r, c.slice(keep))]) { const v = N(o); if (texts.some((x) => clash(x, o)) || (!Number.isNaN(v) && vals.some((w) => eqN(v, w)))) continue; vals.push(v); texts.push(o); out.push([o, t]); }
   return out.length < 3 ? undefined : tq(l, q, a, out.slice(0, 3), why, x);
 };
 
@@ -127,7 +128,7 @@ export const scq = (r: Rnd, l: Level, q: string, a: SN, c: [SN | undefined, stri
   const vals = [sNum(a)], out: TCand[] = [];
   for (const [n, t] of c) if (n && n[0] > 0 && !vals.some((v) => eqN(v, sNum(n)))) { vals.push(sNum(n)); out.push([sci(n), t]); }
   const all = [...out, ...x.filter(([o], i) => o !== sci(a) && !out.some(([p]) => p === o) && x.findIndex(([p]) => p === o) === i)]; if (all.length < 3) return undefined;
-  return tq(l, q, sci(a), pickMix(r, all), why, px);
+  return tq(l, q, sci(a), pickMix(r, differing(sci(a), shuffled(r, all), ([o]) => o)), why, px);
 };
 /** three of the mistakes; exponents both too small and too great come up equally often */
 const pickMix = (r: Rnd, c: TCand[]) => { const s = shuffled(r, c); return s.length < 4 || r() < 0.5 ? s.slice(0, 3) : [pick(r, s.slice(0, 2)), ...s.slice(2, 4)].slice(0, 3); };

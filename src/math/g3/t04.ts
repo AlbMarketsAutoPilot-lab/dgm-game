@@ -468,9 +468,9 @@ function zoBig(rnd: Rnd, level: Level): Question {
 }
 /** "Which is equal to 1?" / "Which is equal to 0?" */
 const zoEq = (one: boolean): Gen => (rnd, level) => {
-  const n = int(rnd, 12, 99), l: [string, number][] = [[V(n, n), 1], [E(n, 0), 0], [V(0, n), 0], [V(n, 1), n], [E(1, n), n]];
+  const n = int(rnd, 12, 99), l: [string, number][] = [[V(n, n), 1], [E(n, 0), 0], [V(0, n), 0], [V(n, 1), n], [E(1, n), n], [E(n, 2), 2 * n]];
   const R = one ? l[0][0] : pick(rnd, [l[1][0], l[2][0]]), want = one ? 1 : 0, w = shuffled(rnd, l.filter(([, v]) => v !== want));
-  const why = `${V(n, n)} = 1, ${E(n, 0)} = 0, ${V(0, n)} = 0, ${V(n, 1)} = ${n}, ${E(1, n)} = ${n}.`;
+  const why = `${V(n, n)} = 1, ${E(n, 0)} = 0, ${V(0, n)} = 0, ${V(n, 1)} = ${n}, ${E(1, n)} = ${n}, ${E(n, 2)} = ${2 * n}.`;
   return textQ(level, `Which is equal to ${want}?`, R, w.map(([e, v]): [string, string] => [e, `${e} = ${v}. ${why}`]), `${R}. ${why}`);
 };
 /** "Find the missing number: ___ × 1 = 63 ÷ 1" */

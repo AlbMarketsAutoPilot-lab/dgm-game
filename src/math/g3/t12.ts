@@ -529,6 +529,7 @@ const lenQ = (rnd: Rnd, q: number, lo: number, hi: number) => re(() => { const k
 const rWhy = (t: number, q: number, from: number) => `${from ? `The ${"thing"} starts at ${from}, not at 0. ` : ""}Each inch has ${q} equal parts; the end is nearest the mark ${mixedText(t + from * q, q)}${from ? `, so it is ${mixedText(t, q)}` : ""}.`;
 const rCands = (t: number, q: number, from: number, why: string): TCand[] => [
   ...(from ? [[inch(t + from * q, q), `That is where the end is; it starts at ${from}. ${why}`] as TCand] : []),
+  ...(q === 2 ? [[inch(t + q, q), `One whole inch too far. ${why}`] as TCand] : []),
   [inch(t + 1, q), `One mark too far. ${why}`], [inch(t - 1, q), `One mark too short. ${why}`], [inch(Math.floor(t / q) * q, q), `Read the part past the whole number too. ${why}`], [`${t} inches`, `Those are ${q === 2 ? "halves" : "fourths"}, not inches. ${why}`]];
 const ruleQ = (q: number, from0: boolean, near: boolean): Gen => (rnd, level) => {
   const th = pick(rnd, LT), from = from0 ? 0 : int(rnd, 1, 2), t = lenQ(rnd, q, 1, (q === 2 ? 5 : 4) - from), len = t / q + (near ? jit(rnd, q) : 0), to = Math.ceil(from + len + 0.3), why = rWhy(t, q, from).replace("thing", th);

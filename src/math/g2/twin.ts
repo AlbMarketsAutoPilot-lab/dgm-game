@@ -93,7 +93,7 @@ const unitCmp: Mk = (rnd, level, s) => {
 };
 
 // ---- 12.3.1 in the Metric version: centimeters, meters or kilometers (its US version asks inches, feet or yards) ----
-const FAR = ["the road to the next town", "a long river", "a train trip to another city", "a bike tour of a whole day", "the way between two islands"];
+const FAR = ["a highway", "a river", "a train trip", "a bike tour", "a boat trip"];
 const farWhy = (x: string) => `${cap(x)} is very long: measure it in kilometers. 1 kilometer is 1,000 meters.`;
 const kmUnit = (l: (s: Sys12) => Ob12[]): Mk => (rnd, level, s) => {
   const o = pick(rnd, l(s)), r = cap(pl12(unit12(o, s)!));
@@ -181,7 +181,7 @@ const toolBoth: Mk = (rnd, level, s) => {
 /** "Ben wants to know how long it is around a melon. Ben has a string and a ruler. What should Ben do?" */
 const toolAround: Mk = (rnd, level) => {
   const N = pick(rnd, NAMES), x = pick(rnd, ["melon", "pumpkin", "ball", "vase", "lamp"]), r = "Put the string around it, then measure the string", why = `A ruler does not bend, but a string does. Laid out straight, the string shows the length around the ${x}.`;
-  return textQ(level, `${N} wants to know how long it is around a ${x}. ${N} has a string and a ruler. What should ${N} do?`, r, [["Hold the ruler against one side of it", `That shows how wide it is, not how long it is around. ${why}`], ["Measure the whole string only", `The whole string can be longer than the way around. ${why}`], ["Ask how heavy it is", `How heavy a thing is does not tell its length. ${why}`]], `${r}. ${why}`);
+  return textQ(level, `${N} wants to know how long it is around a ${x}. ${N} has a string and a ruler. What should ${N} do?`, r, [["Hold the ruler against one side, then read it", `That shows how wide it is, not how long it is around. ${why}`], ["Measure the whole string, then put it away", `The whole string can be longer than the way around. ${why}`], ["Weigh it first, then measure the whole string", `How heavy a thing is does not tell its length. ${why}`]], `${r}. ${why}`);
 };
 
 // ---- 12.7.2: one length, two units ----

@@ -86,7 +86,7 @@ function greatest16(_rnd: Rnd, level: Level, t: number, want: "even" | "odd"): Q
 function sumPar16(rnd: Rnd, level: Level, want: "even" | "odd"): Question {
   for (;;) {
     const l = Array.from({ length: 4 }, () => [int(rnd, 11, 59), int(rnd, 11, 39)]), ok = l.filter(([a, b]) => par16(a + b) === want);
-    if (ok.length !== 1 || new Set(l.map(([a, b]) => `${a} + ${b}`)).size !== 4) continue;
+    if (ok.length !== 1 || new Set(l.map(([a, b]) => a + b)).size !== 4) continue;
     const [a, b] = ok[0], lab = ([x, y]: number[]) => `${x} + ${y}`;
     return make(level, `Which sum is ${want}?`, lab(ok[0]), l.filter((p) => p !== ok[0]).map((p) => [lab(p), `${lab(p)} = ${p[0] + p[1]}, which is ${par16(p[0] + p[1])}.`]),
       `${lab(ok[0])}. ${a} + ${b} = ${a + b}, which ends in ${od(a + b)}: it is ${want}.`, { shuffle: true });
@@ -194,7 +194,7 @@ const chartSum16 = (rnd: Rnd, level: Level, a: number, b: number) => sumQ10(rnd,
 function whichNew16(rnd: Rnd, level: Level): Question {
   for (;;) {
     const [a, b] = twoDigit10(rnd, 40, 99, true), ws = Array.from({ length: 3 }, () => twoDigit10(rnd, 40, 99, false)), lab = ([x, y]: number[]) => `${x} + ${y}`;
-    if (new Set([lab([a, b]), ...ws.map(lab)]).size !== 4) continue;
+    if (new Set([[a, b], ...ws].map(([x, y]) => x + y)).size !== 4) continue;
     return make(level, "Which addition makes a new ten from the ones?", lab([a, b]), ws.map(([x, y]) => [lab([x, y]), `The ones ${od(x)} + ${od(y)} = ${od(x) + od(y)}: less than 10, no new ten.`]),
       `${lab([a, b])}. The ones ${od(a)} + ${od(b)} = ${od(a) + od(b)}: 10 or more, so they make a new ten.`, { shuffle: true });
   }
@@ -287,7 +287,7 @@ function chartSubNine16(rnd: Rnd, level: Level, a: number, b: number): Question 
 function whichBreak16(rnd: Rnd, level: Level, one: boolean): Question {
   for (;;) {
     const [a, b] = subPair16(rnd, 31, 99, one, true), ws = Array.from({ length: 3 }, () => subPair16(rnd, 31, 99, one, false)), lab = ([x, y]: number[]) => `${x} − ${y}`;
-    if (new Set([lab([a, b]), ...ws.map(lab)]).size !== 4) continue;
+    if (new Set([[a, b], ...ws].map(([x, y]) => x - y)).size !== 4) continue;
     return make(level, "Which subtraction needs a ten broken apart?", lab([a, b]), ws.map(([x, y]) => [lab([x, y]), `${x} has ${ones7(od(x))}: enough to take away ${ones7(od(y))}.`]),
       `${lab([a, b])}. ${a} has ${ones7(od(a))}: too few to take away ${ones7(od(b))}, so break a ten.`, { shuffle: true });
   }
@@ -340,8 +340,8 @@ function brkSFirst16(rnd: Rnd, level: Level, a: number, b: number): Question {
 }
 /** "Which shows 43 − 7 broken apart to get to a ten?" */
 function brkSWhich16(rnd: Rnd, level: Level, a: number, b: number): Question {
-  const f = od(a), lab = (p: number) => `${a} − ${p} − ${b - p}`, cands: string[][] = [];
-  for (const p of shuffled(rnd, Array.from({ length: b - 1 }, (_, i) => i + 1))) if (p !== f) cands.push([lab(p), `${a} − ${p} = ${a - p}, not a ten: take away ${f} first to reach ${a - f}.`]);
+  const f = od(a), lab = (p: number, q = b - p) => `${a} − ${p} − ${q}`, cands: string[][] = shuffled(rnd, [[f, b], [f + 1, b - f], [f, b - f - 1], [f + 1, b - f + 1], [f, b - f + 1]].filter(([, q]) => q > 0))
+    .map(([p, q]) => [lab(p, q), p === f ? `${a} − ${f} = ${a - f} is a ten, but ${f} and ${q} make ${f + q}, not ${b}.` : `${a} − ${p} = ${a - p}, not a ten: take away ${f} first to reach ${a - f}.`]);
   return textQ(level, `Which shows ${a} − ${b} broken apart to get to a ten?`, lab(f), cands, `${lab(f)}. ${a} − ${f} = ${a - f}, a ten; then ${a - f} − ${b - f} = ${a - b}.`);
 }
 /** "Which number goes in both blanks? 43 − 3 = ___ and ___ − 4 = 36" */

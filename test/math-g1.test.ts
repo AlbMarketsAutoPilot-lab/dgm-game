@@ -648,7 +648,7 @@ function checkG1(q: Question): boolean {
     if ((m = /^(\d+) − (\d+) = ___$/.exec(q.question))) return is(N0(m[1]) - N0(m[2]));
     if ((m = /^(\d+) − ___ = (\d+)$/.exec(q.question))) return exactlyOne((o) => N0(m![1]) - N0(o) === N0(m![2]));
     if ((m = /^___ − (\d+) = (\d+)$/.exec(q.question))) return exactlyOne((o) => N0(o) - N0(m![1]) === N0(m![2]));
-    if ((m = /^Which difference is NOT (\d+)\?$/.exec(q.question))) return exactlyOne((o) => dif(o) !== N0(m![1]));
+    if ((m = /^Which difference is (\d+)\?$/.exec(q.question))) return exactlyOne((o) => dif(o) === N0(m![1]));
     // 11-2: counting back by 10
     if ((m = /^Count back by 10: (\d+), (\d+), (\d+), ___$/.exec(q.question))) { expect(backBy10([N0(m[1]), N0(m[2]), N0(m[3])])).toBe(true); return is(N0(m[3]) - 10); }
     if ((m = /^Count back by 10: (\d+), (\d+), ___, (\d+), (\d+)$/.exec(q.question))) { expect(backBy10([N0(m[1]), N0(m[2]), N0(m[2]) - 10, N0(m[3]), N0(m[4])])).toBe(true); return is(N0(m[2]) - 10); }
@@ -732,7 +732,7 @@ function checkG1(q: Question): boolean {
     if ((m = /^Count the rods\. What is (\d+) \+ (\d+)\?$/.exec(q.question))) { expect(two()).toEqual([N0(m[1]), N0(m[2])]); return sumIs(N0(m[1]) + N0(m[2])); }
     if ((m = /^(\d+) tens? \+ (\d+) tens? = ___ tens$/.exec(q.question))) return sumIs(N0(m[1]) + N0(m[2]));
     if ((m = /^Which is the same as (\d+) \+ (\d+)\?$/.exec(q.question))) return exactlyOne((o) => val10(o) === N0(m![1]) + N0(m![2]));
-    if ((m = /^Which sum is NOT (\d+)\?$/.exec(q.question))) { for (const o of opts) expect(o).toMatch(/^\d+ \+ \d+$/); return exactlyOne((o) => sum(o) !== N0(m![1])); }
+    if ((m = /^Which sum is (\d+)\?$/.exec(q.question))) { for (const o of opts) expect(o).toMatch(/^\d+ \+ \d+$/); return exactlyOne((o) => sum(o) === N0(m![1])); }
     if (q.question === "The blocks show a number. Which number is 10 more?") { if (p10?.kind !== "blocks") throw new Error("no blocks"); return sumIs(10 * p10.tens + p10.ones + 10); }
     if ((m = /^In your head: what is 10 more than (\d+)\?$/.exec(q.question))) return sumIs(N0(m[1]) + 10);
     if ((m = /^What is 10 more than (\d+) tens? and (\d+) ones?\?$/.exec(q.question))) return sumIs(10 * N0(m[1]) + N0(m[2]) + 10);
@@ -799,8 +799,8 @@ function checkG1(q: Question): boolean {
     if ((m = /^(\d+) \+ (\d+) = \1 \+ (\d+) \+ ___$/.exec(q.question))) { expect((N0(m[1]) + N0(m[3])) % 10).toBe(0); return exactlyOne((o) => N0(m![3]) + N0(o) === N0(m![2])); }
     if ((m = /^Add (\d+) \+ (\d+) by making a ten\. What do you add to \1 first\?$/.exec(q.question))) return exactlyOne((o) => N0(o) < N0(m![2]) && (N0(m![1]) + N0(o)) % 10 === 0);
     if ((m = /^Which shows (\d+) \+ (\d+) broken apart to make a ten\?$/.exec(q.question))) {
-      const [a, b] = [N0(m[1]), N0(m[2])]; for (const o of opts) { const [x, p, r] = ns(o); expect([x, p + r]).toEqual([a, b]); }
-      return exactlyOne((o) => (a + ns(o)[1]) % 10 === 0);
+      const [a, b] = [N0(m[1]), N0(m[2])]; for (const o of opts) expect(ns(o)[0]).toBe(a);
+      return exactlyOne((o) => { const [, p, r] = ns(o); return p + r === b && (a + p) % 10 === 0; });
     }
     if ((m = /^Break apart (\d+) to make a ten\. What is (\d+) \+ \1\?$/.exec(q.question))) return sumIs(N0(m[1]) + N0(m[2]));
     if ((m = /^(\d+) \+ (\d+): first add (\d+) to make (\d+)\. How many more do you add then\?$/.exec(q.question))) {
@@ -968,8 +968,8 @@ function checkG1(q: Question): boolean {
   const TAKEN = [/^(\w+) has (\d+) \w+\. \1 gives some to \w+\. Now \1 has (\d+)\. How many \w+ did \1 give away\?$/, /^There are (\d+) birds on a branch\. Some fly away\. Now there (?:is|are) (\d+) birds?\. How many birds flew away\?$/,
     /^(\w+) has (\d+) \w+\. \1 loses some\. Now \1 has (\d+)\. How many \w+ did \1 lose\?$/];
   if (TAKEN.some((r) => r.test(q.question))) { const [n, r] = nums(q.question); expect([q.shuffle, r < n]).toEqual([true, true]); return exactlyOne((o) => r + N(o) === n); }
-  if ((m = /^Which is not a way to make (\d+)\?$/.exec(q.question))) return exactlyOne((o) => { const [x, y] = nums(o); return x + y !== N(m![1]); });
-  if ((m = /^Which subtraction does not make (\d+)\?$/.exec(q.question))) return exactlyOne((o) => { const [x, y] = nums(o); return x - y !== N(m![1]); });
+  if ((m = /^(\d+) \+ (\d+) makes (\d+)\. Which other sum makes \3\?$/.exec(q.question))) { const [a, b, s] = m.slice(1).map(N); expect(a + b).toBe(s); return exactlyOne((o) => { const [x, y] = nums(o); return x + y === s && x !== a && x !== b; }); }
+  if ((m = /^(\d+) − (\d+) leaves (\d+)\. Which other subtraction leaves \3\?$/.exec(q.question))) { const [a, b, r] = m.slice(1).map(N); expect(a - b).toBe(r); return exactlyOne((o) => { const [x, y] = nums(o); return x - y === r && x !== a; }); }
   // ---- Topic 3: make 10 to add, which sentence is true ----
   if ((m = /^(?:Move (\d+) \w+ to fill the top ten frame\. )?(\d+) \+ (\d+) = 10 \+ ___$/.exec(q.question))) {
     const [a, b] = [N(m[2]), N(m[3])];
@@ -1338,6 +1338,7 @@ function checkG1(q: Question): boolean {
  * every time"). MATH_ALL=1 checks every chapter (before a merge); G1_TOPIC=<n> one other Topic. */
 const NEWEST = String(Math.max(...G1.map((c) => Number(c.id.slice(3).split(".")[0]))));
 const TOPIC = process.env.MATH_ALL ? "" : (process.env.G1_TOPIC ?? NEWEST);
+const RUNS = Number(process.env.G1_RUNS ?? 2000);
 const CHECKED = G1.filter((c) => c.id.startsWith(`g1-${TOPIC}${TOPIC ? "." : ""}`));
 
 describe("Grade 1 chapters", () => {
@@ -1360,7 +1361,7 @@ describe("Grade 1 chapters", () => {
       const rnd = seeded(2026);
       // the introduction never answers a question: no sum or difference written in it is in a question or an answer
       const exprs = [...c.intro.map((p) => p.text).join(" ").matchAll(/(\d+) ([+−]) (\d+)/g)].map((x) => x[0]);
-      for (let k = 0; k < 2000; k++) {
+      for (let k = 0; k < RUNS; k++) {
         const qs = c.quiz(rnd);
         expect(qs.map((q) => `${q.level}:${q.points}`), c.id).toEqual(LEVELS);
         expect(new Set(qs.map((q) => JSON.stringify([q.question, q.answer]))).size, c.id).toBe(6);

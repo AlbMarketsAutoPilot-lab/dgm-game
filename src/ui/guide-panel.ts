@@ -106,11 +106,22 @@ export class GuidePanel {
       }
       return false;
     };
-    if (this.wide) {
-      back.classList.remove("gp-wide");
-      if (back.parentElement !== this.host) this.host.append(back);
+    // A text box being written in: the panel stays where it is. Moving it would take the cursor out of the box, and a
+    // phone would close its keyboard at once (owner, 30 Dec 2026: the nickname could not be written on Android).
+    const field = el.querySelector(".gp-field input");
+    if (field && field === document.activeElement) {
+      place();
+      this.fade();
+      return;
     }
-    if (!place() && this.wide) {
+    // with a text box on a touch screen: the whole game screen from the start, so there is room above the keyboard
+    const whole = !!field && matchMedia("(any-pointer: coarse)").matches;
+    if (this.wide) {
+      const home = whole ? this.wide : this.host;
+      back.classList.toggle("gp-wide", whole);
+      if (back.parentElement !== home) home.append(back);
+    }
+    if (!place() && this.wide && !whole) {
       back.classList.add("gp-wide"); // the whole game screen; the quote is tried again there (audit, D2)
       this.wide.append(back);
       place();

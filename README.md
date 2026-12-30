@@ -30,6 +30,10 @@ permissions (plan and decisions: `docs/prompts/Step8_android_app.md`). Run `npm 
 `windows/` is the Visual Studio project (`windows/DGM.sln`): the same game in a window of its own, for the Microsoft
 Store. `.github/workflows/windows.yml` builds it.
 
+## Updating the apps in the stores
+
+The obligatory steps are in `docs/UPDATE_APPS.md`.
+
 ## Copyright and privacy
 
 © 2026 Connect AL. All rights reserved (see `LICENSE`). The game shows the notice on its start screen, with links to
@@ -37,8 +41,8 @@ two pages that ship with it (they also open offline) and are published with the 
 
 | Page | File | Address once `main` is published (for the Google Play listing) |
 |---|---|---|
-| Copyright | `public/copyright.html` | https://albmarketsautopilot-lab.github.io/dgm-game/copyright.html |
-| Privacy Policy | `public/privacy.html` | https://albmarketsautopilot-lab.github.io/dgm-game/privacy.html |
+| Copyright | `public/copyright.html` | https://dgm.kritere.com/copyright.html |
+| Privacy Policy | `public/privacy.html` | https://dgm.kritere.com/privacy.html |
 
 Third-party material (the font, the CC0 sounds, the voice, a small piece of build-tool code) and its licenses:
 `public/licenses/third-party.txt`. `test/legal.test.ts` keeps them in step with the game: every sound credited, and

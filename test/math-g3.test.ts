@@ -67,7 +67,7 @@ function checkT1(q: Question): boolean | null {
     [/^(.+) = (\d+)\. Use it to find (\d+) × (\d+)\.$/, ([, s, a, b], [e]) => { expect(val(e)).toBe(s); return is(a * b); }],
     [/^\w+ adds (\d+) again and again: \1 \+ \1 \+ … = (\d+)\. Which multiplication sentence shows it\?$/, ([n, s]) => exactlyOne((o) => holds(o) && /^\d+ × (\d+) = (\d+)$/.test(o) && factors(o)![1] === n && val(o.split(" = ")[1]) === s)],
     [/^Which equation is true\?$/, () => exactlyOne(holds)],
-    [/^Which is NOT the same as (\d+) × (\d+)\?$/, ([k, n]) => exactlyOne((o) => val(o) !== k * n)],
+    [/^Which is the same as (\d+) × (\d+)\?$/, ([k, n]) => exactlyOne((o) => val(o) === k * n)],
     // ---- stories with equal groups ----
     [/^A shop has (\d+) \w+\. Each \w+ holds (\d+) \w+\. How many \w+ does the shop have\?$/, ([k, n]) => is(k * n)],
     [/^\w+ fills (\d+) \w+ with (\d+) \w+ in each\. Which multiplication finds how many \w+ there are\?$/, ([k, n]) => exactlyOne((o) => o === `${k} × ${n}`)],
@@ -129,7 +129,7 @@ function checkT1(q: Question): boolean | null {
     [/^Which expression tells how many (\w+) are in the array\?$/, (_, [t]) => { const a = arrOf(p); thingIs(p, t); return exactlyOne((o) => o === `${a.r} × ${a.c}`); }],
     [/^The array shows (\d+) × (\d+)\. Which other expression tells how many (\w+) there are\?$/, ([r, c]) => { const a = arrOf(p); expect([a.r, a.c]).toEqual([r, c]); return exactlyOne((o) => o === `${c} × ${r}`); }],
     [/^A card hides some rows of the array\. It has (\d+) rows in all\. Which expression tells how many (\w+) are in the whole array\?$/, ([r]) => { const a = arrOf(p); expect([a.r, a.cover > 0]).toEqual([r, true]); return exactlyOne((o) => o === `${r} × ${a.c}`); }],
-    [/^Which expression does NOT tell how many (\w+) are in the array\?$/, () => { const a = arrOf(p); return exactlyOne((o) => val(o) !== a.r * a.c); }],
+    [/^Which addition gives the number of (\w+) in the array\?$/, () => { const a = arrOf(p); return exactlyOne((o) => val(o) === a.r * a.c); }],
     [/^An array has (\d+) rows of (\d+)\. Which expression splits it into two smaller arrays\?$/, ([r, c]) => exactlyOne((o) => val(o) === r * c && new RegExp(`^\\d+ × ${c} \\+ \\d+ × ${c}$`).test(o))],
     [/^Which expression shows an array with 1 more row than (\d+) × (\d+)\?$/, ([r, c]) => exactlyOne((o) => o === `${r + 1} × ${c}`)],
     [/^Which array shows (\d+) × (\d+)\?$/, ([r, c]) => { for (const o of opts) { const a = arrOf(q.optionPics![o]); expect(o).toBe(`${a.r} rows of ${a.c}`); } return exactlyOne((o) => o === `${r} rows of ${c}`); }],
@@ -374,7 +374,7 @@ function checkT3(q: Question): boolean | null {
     [/^Tickets cost (\d+) dollars each\. (\w+) has (\d+) dollars and keeps (\d+) of them\. \2 spends the rest on tickets\. How many tickets does \2 buy\?$/, ([f, , t, k]) => { expect((t - k) % f).toBe(0); return is((t - k) / f); }],
     // ---- three factors ----
     [/^Which is equal to (.+)\?$/, (_, [e]) => exactlyOne((o) => val(o) === val(e))],
-    [/^Which is NOT equal to (.+)\?$/, (_, [e]) => exactlyOne((o) => val(o) !== val(e))],
+    [/^Which is equal to (\d+ × \d+ × \d+)\?$/, (_, [e]) => exactlyOne((o) => val(o) === val(e))],
     [/^What is (\d+) × (\d+) × (\d+)\?( Multiply (\d+) × (\d+) first\.)?$/, ([a, b, c, , x, y]) => { if (!Number.isNaN(x)) expect(bag([x, y])).toBe(bag([a, c])); return is(a * b * c); }],
     [/^What is (\d+) × \((\d+) × (\d+)\)\?$/, ([a, b, c]) => is(a * b * c)],
     [/^Which product is the greatest\?$/, () => { const m = Math.max(...opts.map(val)); return exactlyOne((o) => val(o) === m); }],
@@ -1098,7 +1098,7 @@ function checkT10(q: Question): boolean | null {
   if ((m = /^Which shows (\d) × (\d+) as a basic fact times 10\?$/.exec(Q))) { const P = N(m[1]) * tens(N(m[2])); return exactlyOne((o) => /^\(\d × \d\) × 10$/.test(o) && val(o) === P); }
   if ((m = /^(\d) × (\d+) = \(\1 × (\d)\) × 10 = ___ × 10\. What number goes in the blank\?$/.exec(Q))) { expect(tens(N(m[2]))).toBe(10 * N(m[3])); return blank(`${m[1]} × ${m[2]}`, "___ × 10"); }
   if ((m = /^([\d ×]+) = ([\d ×+]+___)\. What number goes in the blank\?$/.exec(Q))) return blank(m[1], m[2]);
-  if ((m = /^Which is NOT equal to (\d) × (\d+)\?$/.exec(Q))) { const P = N(m[1]) * tens(N(m[2])); return exactlyOne((o) => val(o) !== P); }
+  if ((m = /^Which is equal to (\d) × (\d+)\?$/.exec(Q))) { const P = N(m[1]) * tens(N(m[2])); return exactlyOne((o) => val(o) === P); }
   // ---- picture graphs ----
   const G = "(?:the lanterns a shop sold each day|the people who rode the boat each day|the cans each class collected|the paper cranes each team folded)";
   const V = "(lanterns|people|cans|paper cranes) (were sold|rode the boat|were collected|were folded) (?:on|by the|by)";
@@ -1425,7 +1425,7 @@ function checkT13(q: Question): boolean | null {
   }
   if ((m = /^(?:Use the number lines\. )?Which fraction is equivalent to (\S+)\?$/.exec(Q))) return exactlyOne((o) => o !== m![1] && eq13(o, m![1]));
   if (/^Which pair of fractions is equivalent\?$/.test(Q)) return exactlyOne((o) => { const [a, b] = pair(o); return eq13(a, b); });
-  if ((m = /^Which fraction is NOT equivalent to (\S+)\?$/.exec(Q))) return exactlyOne((o) => !eq13(o, m![1]));
+  if ((m = /^Which fraction is equivalent to (1\/2|\d\/\d)\?$/.exec(Q))) return exactlyOne((o) => eq13(o, m![1]));
   if (/^Which list shows three fractions that are all equivalent\?$/.test(Q)) return exactlyOne((o) => { const l = list(o); return l.length === 3 && l.every((x) => eq13(x, l[0])); });
   if ((m = /^(\w+) says (\S+) and (\S+) are equivalent\. Is \1 right\?$/.exec(Q))) { const [a, b] = [m[2], m[3]]; return exactlyOne((o) => (eq13(a, b) ? o === "Yes: they are the same size" : (() => { const r = /^No: (\S+) is (less|more) than (\S+)$/.exec(o); return !!r && r[1] === b && r[3] === a && (r[2] === "less" ? v13(b) < v13(a) : v13(b) > v13(a)); })())); }
   // 13-2: equivalent fractions on number lines
@@ -1996,7 +1996,7 @@ function checkT17(q: Question): boolean | null {
     [/^A pizza has (\d+) equal slices\. (.+) each eat 1 slice\. What fraction of the pizza do they eat together\?$/, ([n], [, who]) => { const ns = who.split(/, | and /); expect(new Set(ns).size).toBe(ns.length); return isF(ns.length, n); }],
     [/^(\d+)\/(\d+) = (\d+)\/\2 \+ ___\. What fraction goes in the blank\?$/, ([k, n, a]) => isF(k - a, n)],
     [/^Which is another way to write (\d+)\/(\d+)\?$/, ([k, n]) => exactlyOne((o) => o.split(" + ").length >= 2 && near17(fsum17(o), k / n) && o.split(" + ").every((t) => t.endsWith(`/${n}`)))],
-    [/^Which way of writing (\d+)\/(\d+) is NOT correct\?$/, ([k, n]) => exactlyOne((o) => !near17(fsum17(o), k / n))],
+    [/^Which way of writing (\d+)\/(\d+) is correct\?$/, ([k, n]) => exactlyOne((o) => near17(fsum17(o), k / n))],
     [/^(\d+)\/(\d+) = ___\/\2 \+ (\d+)\/\2 \+ (\d+)\/\2\. What number goes in the blank\?$/, ([k, , b, c]) => is(k - b - c)],
     [/^1 (\d+)\/(\d+) = \2\/\2 \+ ___\. What fraction goes in the blank\?$/, ([a, n]) => isF(a, n)],
     [/^Which fraction is equal to 1 (\d+)\/(\d+)\?$/, ([a, n]) => { expect(a).toBeLessThan(n); return isF(n + a, n); }],

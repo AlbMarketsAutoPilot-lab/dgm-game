@@ -4,6 +4,7 @@
 // Core 1.NBT.C.5 and 1.NBT.C.6): rods crossed out, counting back by 10 on the hundred chart, open number lines jumping
 // back, counting up by tens to subtract (fact families), adding and subtracting tens, 10 less in the head, tens taken from
 // any two-digit number, and stories (take away, the rest, how many more, the change or the start missing) ====
+import { offWays } from "../distinct";
 import type { CountPic } from "../../render/art-count";
 import { cap, ex, type GkChapter, int, make, MINUS, NAMES, pick, type Rnd, shuffled } from "../gk";
 import type { IntroPart, Level, Question } from "../course";
@@ -44,12 +45,10 @@ function startQ11(rnd: Rnd, level: Level, question: string, b: number, d: number
   const a = b + d, no = (w: number): [number, string] => [w, w <= b ? `${w} is too small to take ${b} away and keep ${d}. Add back: ${d} + ${b} = ${a}.` : minusWhy(w, b, d)];
   return numQ(level, question, a, [d, ...shuffled(rnd, [a + 10, a - 10, d + td(b)]), d - b, a + 1].filter((w) => w > 0).map(no), `${a}. Add back what was taken away: ${d} + ${b} = ${a}; and ${sub11(a, b)} = ${d}.`, extra, 100);
 }
-/** "Which difference is NOT 30?" (three true differences of tens and one a ten off). */
-function notDiff11(rnd: Rnd, level: Level, k: number): Question {
-  const T = 10 * k, tops = shuffled(rnd, Array.from({ length: 9 - k }, (_, i) => 10 * (k + 1 + i))), [x, y, z, w] = tops;
-  const bad = w - T + (w - T === 10 ? 10 : pick(rnd, [10, -10]));
-  return notWay(rnd, level, `Which difference is NOT ${T}?`, sub11(w, bad), `${sub11(w, bad)} = ${w - bad}, not ${T}.`,
-    [x, y, z].map((a) => [sub11(a, a - T), `${tens7(td(a))} take away ${tens7(td(a) - k)} leave ${tens7(k)}, ${T}.`]));
+/** "Which difference is 30?" (one difference of tens that is, three that are not). */
+function isDiff11(rnd: Rnd, level: Level, k: number): Question {
+  const T = 10 * k, ways = shuffled(rnd, Array.from({ length: 9 - k }, (_, i) => sub11(T + 10 * (i + 1), 10 * (i + 1))));
+  return textQ(level, `Which difference is ${T}?`, ways[0], offWays(rnd, ways, (w, v) => `${w} = ${v}, not ${T}.`, 90), `${ways[0]}. ${ways[0]} = ${T}.`);
 }
 
 // ---- 11-1: tens with models ----
@@ -306,7 +305,7 @@ const T11 = {
   subTens: (rnd: Rnd): Question[] => { const tt = (lo: number, hi: number): [number, number] => { const a = 10 * int(rnd, lo, hi); return [a, 10 * int(rnd, 1, td(a) - 1)]; };
     const p = int(rnd, 4, 8), q = int(rnd, 1, p - 1), r = int(rnd, 5, 9), [a3, b3] = tt(5, 9), [a5, b5] = tt(6, 9);
     return [modelDiff11(rnd, "easy", ...tt(4, 7)), tensLess11(rnd, "easy", p, q), sameAs11(rnd, "medium", r, int(rnd, 2, r - 1)), partQ11(rnd, "medium", `${a3} ${MINUS} ___ = ${a3 - b3}`, a3, a3 - b3),
-      startQ11(rnd, "hard", `___ ${MINUS} ${b5} = ${a5 - b5}`, b5, a5 - b5), notDiff11(rnd, "hard", int(rnd, 2, 5))]; },
+      startQ11(rnd, "hard", `___ ${MINUS} ${b5} = ${a5 - b5}`, b5, a5 - b5), isDiff11(rnd, "hard", int(rnd, 2, 5))]; },
   backTen: (rnd: Rnd): Question[] => [backNext11(rnd, "easy", notTen(rnd, 41, 79)), chartBack11(rnd, "easy", int(rnd, 41, 89), int(rnd, 2, 3)), backMid11(rnd, "medium", notTen(rnd, 51, 99)),
     rule11(rnd, "medium", notTen(rnd, 45, 99)), backTimes11(rnd, "hard", notTen(rnd, 61, 99), int(rnd, 3, 4)), whichList11(rnd, "hard", notTen(rnd, 61, 99))],
   lineBack: (rnd: Rnd): Question[] => { const s6 = 10 * int(rnd, 7, 9), e6 = s6 - 10 * int(rnd, 3, 5), k6 = int(rnd, 3, 5), s4 = 10 * int(rnd, 6, 9);

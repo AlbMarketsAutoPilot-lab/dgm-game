@@ -189,7 +189,7 @@ function p1Val(rnd: Rnd, level: Level): Question {
 /** "Which product is 0?" */
 function p0Which(rnd: Rnd, level: Level): Question {
   const n = int(rnd, 11, 99), R = `${n} ${X} 0`, why = `Any number times 0 is 0: ${n} ${X} 0 = 0.`;
-  return textQ(level, "Which product is 0?", R, [[`${n} ${X} 1`, `${n} ${X} 1 = ${n}: times 1 keeps the number. ${why}`], [`1 ${X} ${n}`, `1 group of ${n} is ${n}. ${why}`], [`${n} ${X} 10`, `${n} ${X} 10 = ${10 * n}: times 10 puts a 0 after the number. ${why}`]], `${R}. ${why}`);
+  return textQ(level, "Which product is 0?", R, [[`${n} ${X} 1`, `${n} ${X} 1 = ${n}: times 1 keeps the number. ${why}`], [`${n} ${X} 2`, `${n} ${X} 2 = ${2 * n}: times 2 is the double. ${why}`], [`${n} ${X} 10`, `${n} ${X} 10 = ${10 * n}: times 10 puts a 0 after the number. ${why}`]], `${R}. ${why}`);
 }
 /** "Find the missing factor: ___ × 1 = 58", "1 × ___ = 58" or "58 × ___ = 0" */
 function p01Blank(rnd: Rnd, level: Level): Question {

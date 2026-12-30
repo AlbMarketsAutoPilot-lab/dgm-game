@@ -3,7 +3,7 @@
 import { ADD, addQ, awayPic, cap, CROSS, ex, exAdd, exSub, FACTS, four, type GkChapter, int, make, many, MATCH, MINUS, NAMES, NOUN, of, oneTrue, onFrom, type Opt, PARTS, pick, pickOne, type Rnd, sentencePickSub, shuffled, six, STORY, STORY_PICS, STORY7, storyQ, storySentence, storySentenceSub, storySub, SUB, subQ, SUBSENT, sumPic, THINGS4, train2, trainOff, W } from "../gk";
 import type { IntroPart, Level, Question } from "../course";
 import type { CountPic, CubeColor, Thing } from "../../render/art-count";
-import { addendStory, addStory, apartStory, C, CHANGE, changeQ, cmpStory, cmpUnknown, COMPARE, EQ1, eqPick, exChange, falseOne, firstBlank, fromStory, hopsPic, JUMPS1, leftDiff, leftSum, leftWhole, lineJumps, lp1, MODEL_SENT, MOREFEWER, NOTWAY1, noun, SENT1, sk1, START1, startAdd, startSub, STORIES1, TF1, togetherStory, trueOne, trueSides, wayNot, whyGreater, minusWhy } from "./shared";
+import { addendStory, addStory, apartStory, C, CHANGE, changeQ, cmpStory, cmpUnknown, COMPARE, EQ1, eqPick, exChange, falseOne, firstBlank, fromStory, hopsPic, JUMPS1, leftDiff, leftSum, leftWhole, lineJumps, lp1, MODEL_SENT, MOREFEWER, ISWAY1, noun, SENT1, sk1, START1, startAdd, startSub, STORIES1, TF1, togetherStory, trueOne, trueSides, wayTo, whyGreater, minusWhy } from "./shared";
 
 /** A cube-train story of two children's cubes put together (red and blue, as the picture shows them). */
 function joinTrains(rnd: Rnd, level: Level, a: number, b: number, withPic: boolean): Question {
@@ -209,10 +209,10 @@ const T1 = {
   modelShows: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp1(rnd, i, true), [c, d] = shuffled(rnd, THINGS4);
     return i >= 4 ? modelsMatch(rnd, level, a, b, (i % 2 ? 0 : 1) as 0 | 1) : eqPick(rnd, level, "Which number sentence does the model show?", a, b, i % 2 ? { kind: "frame", cells: [...many(a, c), ...many(b, d), ...many(10 - a - b, null)] } : sumPic(c, a, b), "+"); }),
   decompose: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp1(rnd, i), n = a + b;
-    return [() => leftSum(rnd, level, a, b), () => firstBlank(rnd, level, a, b), () => bothQ(rnd, level, n), () => leftSum(rnd, level, a, b), () => wayNot(rnd, level, Math.max(4, n)), () => trueSides(rnd, level, i, "+", lp1)][i](); }),
+    return [() => leftSum(rnd, level, a, b), () => firstBlank(rnd, level, a, b), () => bothQ(rnd, level, n), () => leftSum(rnd, level, a, b), () => wayTo(rnd, level, Math.max(4, n)), () => trueSides(rnd, level, i, "+", lp1)][i](); }),
   both: (rnd: Rnd): Question[] => six((i, level) => bothQ(rnd, level, int(rnd, ...([[5, 7], [7, 9], [9, 10]][Math.floor(i / 2)] as [number, number])), i % 3)),
-  makeNumber: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp1(rnd, i); return [() => wayNot(rnd, level, Math.max(4, a + b)), () => leftSum(rnd, level, a, b), () => firstBlank(rnd, level, a, b),
-    () => wayNot(rnd, level, Math.max(4, a + b)), () => trueSides(rnd, level, i, "+", lp1), () => leftSum(rnd, level, a, b)][i](); }),
+  makeNumber: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp1(rnd, i); return [() => wayTo(rnd, level, Math.max(4, a + b)), () => leftSum(rnd, level, a, b), () => firstBlank(rnd, level, a, b),
+    () => wayTo(rnd, level, Math.max(4, a + b)), () => trueSides(rnd, level, i, "+", lp1), () => leftSum(rnd, level, a, b)][i](); }),
   subPictures: (rnd: Rnd): Question[] => { const ts = shuffled(rnd, THINGS4); return six((i, level) => { const [n, k] = sk1(rnd, i), t = ts[i % 4];
     return i === 4 ? modelsMatchSub(rnd, level, n, k, 1) : i % 2 ? leftDiff(rnd, level, n, k, awayPic(t, n, k)) : eqPick(rnd, level, "Which number sentence matches the picture?", n, k, awayPic(t, n, k), "−"); }); },
   subPictureStories: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk1(rnd, i), t = pick(rnd, STORY_PICS), st = fromStory(rnd, n, k, t, i);
@@ -280,9 +280,9 @@ const I1 = {
   togetherTrains: [STORY, TRAINS, CUBES1, exCubes],
   togetherWrite: [STORIES1, SENT1, ONEPART, ex("Twenty apples on a plate and 3 in a bowl: **20 + 3 = 23**.")],
   modelShows: [SENT1, EQ1, MODELS1, exAdd],
-  decompose: [PARTS, EQ1, BOTH, NOTWAY1, ex("23 = 20 + ___: count on from twenty to twenty-three: **3**.")],
+  decompose: [PARTS, EQ1, BOTH, ISWAY1, ex("23 = 20 + ___: count on from twenty to twenty-three: **3**.")],
   both: [BOTH, PARTS, exBoth],
-  makeNumber: [{ heading: "Ways to make a number", text: "A number can be made in many ways: different pairs add up to it." }, NOTWAY1, EQ1, TF1, ex("Twenty-four: 20 + 4 = 12 + 12, both make **24**.")],
+  makeNumber: [{ heading: "Ways to make a number", text: "A number can be made in many ways: different pairs add up to it." }, ISWAY1, EQ1, TF1, ex("Twenty-four: 20 + 4 = 12 + 12, both make **24**.")],
   subPictures: [SUB, CROSS, EQ1, MODELSSUB1, exSub],
   subPictureStories: [STORY7, CROSS, SUBSENT, { heading: "Matching a sentence", text: "The first number is how many there were, the number after − is how many were taken away, and the number after = is how many are left." }, exSub],
   subTrains: [STORY7, TAKEN1, SUB, exSub],

@@ -115,4 +115,29 @@ export async function checkMoments(browser, url, report) {
       !line ? `no "You unlocked a gift!" (${quizzes} quizzes)` : !note ? "no note on the board" : !kept.includes("boba-tea") ? "the gift was not kept" : errors.length ? errors[0] : `after ${quizzes} quiz${quizzes === 1 ? "" : "zes"}`);
     await ctx.close();
   }
+  { // The nickname on a touch screen, asked in a game (owner, 30 Dec 2026): the keyboard makes the screen shorter, and
+    // the text box must keep the cursor (a phone closes its keyboard when the box loses it) and stay in view.
+    const bad = [];
+    for (const [w, h, kb] of [[360, 780, 430], [360, 780, 330], [780, 360, 170], [800, 1280, 800]]) {
+      const { ctx, page, errors } = await newPage(browser, { viewport: { width: w, height: h }, hasTouch: true, isMobile: true });
+      await page.goto(`${url}/`);
+      await page.tap(".go");
+      await page.waitForSelector(".stage-panel");
+      await page.evaluate(async () => {
+        const { GuidePanel } = await import("/src/ui/guide-panel.ts"), { askNick } = await import("/src/ui/math-mode.ts");
+        const g = new GuidePanel(document.querySelector(".stage-panel"), "Mr. Lin", document.querySelector(".game"));
+        void askNick(0, 13, { show: (c) => g.show(c), get text() { return g.text; } });
+      });
+      await page.tap(".gp-field input");
+      for (const y of [Math.round((h + kb) / 2), kb]) { await page.setViewportSize({ width: w, height: y }); await page.waitForTimeout(120); }
+      await page.keyboard.type("Leo");
+      const ok = await page.evaluate(() => {
+        const i = document.querySelector(".gp-field input"), r = i.getBoundingClientRect();
+        return i === document.activeElement && i.value === "Leo" && document.elementFromPoint(r.left + 20, (r.top + r.bottom) / 2) === i;
+      });
+      if (!ok || errors.length) bad.push(`${w}x${h}${errors.length ? `: ${errors[0]}` : ""}`);
+      await ctx.close();
+    }
+    report.add(G, "The nickname in a game with the phone's keyboard open", !bad.length, bad.length ? bad.join(" | ") : "4 screens, the box keeps the cursor");
+  }
 }

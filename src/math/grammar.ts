@@ -37,13 +37,21 @@ export function tidy(s: string): string {
     .replace(/[“”]/g, '"');
 }
 
+/** An explanation without a sentence it has said already (owner, 30 Dec 2026). A sentence starts with no small letter, so
+ * "7:15 a.m. is …" stays whole. */
+export function once(s: string): string {
+  const all = s.split(/(?<=[.!?])(?<!\b[ap]\.m\.) (?![a-z])/);
+  return all.filter((x, i) => all.indexOf(x) === i).join(" ");
+}
+
 const texts = (q: Question, f = tidy): Question => {
   const out: Question = { ...q, question: f(q.question), answer: f(q.answer), right: f(q.right), wrong: q.wrong.map((w) => ({ ...w, option: f(w.option), text: f(w.text) })) };
   if (q.speak) out.speak = f(q.speak);
   if (q.optionPics) out.optionPics = Object.fromEntries(Object.entries(q.optionPics).map(([k, v]) => [f(k), v]));
   return out;
 };
-const quiz = (f: (rnd: Rnd) => Question[]) => (rnd: Rnd) => f(rnd).map((q) => texts(q));
+const noTwice = (q: Question): Question => ({ ...q, right: once(q.right), wrong: q.wrong.map((w) => ({ ...w, text: once(w.text) })) });
+const quiz = (f: (rnd: Rnd) => Question[]) => (rnd: Rnd) => f(rnd).map((q) => noTwice(texts(q)));
 const intro = (l: IntroPart[]) => l.map((p) => ({ ...p, heading: tidy(p.heading), text: tidy(p.text) }));
 
 /** Grade 3 Topic 17, where numbers first pass 9,999: every number from 1,000 up with its comma, as in Grade 4. */

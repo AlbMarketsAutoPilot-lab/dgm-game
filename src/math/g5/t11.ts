@@ -8,6 +8,7 @@
 // more steps (packing, filling, cost, water that rises or is poured over); comparing boxes by volume and by edges.
 // Chapters with standard units have two versions: Metric (centimeters, meters) and US (inches, feet), each with its own
 // numbers; the unit-cube chapters (11.1.1, 11.1.2, 11.2.1, 11.2.3) have none. Introductions write operations in words. ====
+import { differing, offWays } from "../distinct";
 import { type GkChapter, int, pick, type Rnd, shuffled } from "../gk";
 import type { IntroPart, Level, Question } from "../course";
 import type { CountPic } from "../../render/art-count";
@@ -126,13 +127,12 @@ const eLay: Gen = (rnd, level) => re(() => {
   const [n, a, c, d] = ([["layers lying one on another", l, w, h], ["slices standing one behind another", l, h, w], ["slices standing side by side", w, h, l]] as [string, number, number, number][])[k];
   return eq(rnd, level, `This prism is made of ${d} equal ${n}. Which expression counts its cubes this way?`, `(${a} ${X} ${c}) ${X} ${d}`, V, [[`(${a} ${X} ${c}) + ${d}`, a * c + d, `That adds ${d} cubes; there are ${d} ${k ? "slices" : "layers"}.`], [`(${a} + ${c}) ${X} ${d}`, (a + c) * d, `One ${k ? "slice" : "layer"} has ${a} ${X} ${c} cubes, not ${a} + ${c}.`], [`(${a} ${X} ${a}) ${X} ${d}`, a * a * d, `One ${k ? "slice" : "layer"} is ${a} by ${c}.`], [`(${a} ${X} ${c}) ${X} ${d - 1}`, a * c * (d - 1), `There are ${d} ${k ? "slices" : "layers"}.`]], `One ${k ? "slice" : "layer"} has ${prod(a, c)} cubes, and there are ${d}: ${prod(a * c, d)}.`, build(full(b)));
 });
-const eNot: Gen = (rnd, level) => re(() => {
-  const b = box(rnd, dif), [l, w, h] = b, V = vol(b);
-  const [bad, v, why] = pick(rnd, [[`(${l} + ${w}) ${X} ${h}`, (l + w) * h, `A layer has ${l} ${X} ${w} cubes, not ${l} + ${w}`], [`(${l} ${X} ${w}) + ${h}`, l * w + h, `There are ${h} layers, so multiply by ${h}`], [`${l} ${X} (${w} + ${h})`, l * (w + h), `A side slice has ${w} ${X} ${h} cubes, not ${w} + ${h}`]] as ECand[]);
-  if (v === V) return undefined;
-  const good = shuffled(rnd, [`(${l} ${X} ${w}) ${X} ${h}`, `${l} ${X} (${w} ${X} ${h})`, `${l * w} ${X} ${h}`, `${w * h} ${X} ${l}`, `${h} ${X} ${l} ${X} ${w}`]).slice(0, 3);
-  return tq(level, "Which expression does NOT give the volume of this prism, in unit cubes?", bad, good.map((g): TCand => [g, `That one does give ${V}, the volume.`]), `${why}. The volume is ${prod(l, w, h)}, but this gives ${v}.`, build(full(b)));
-});
+const eYes: Gen = (rnd, level) => {
+  const b = box(rnd, dif), [l, w, h] = b, V = vol(b), W = `The volume is ${prod(l, w, h)}`;
+  const good = shuffled(rnd, [`(${l} ${X} ${w}) ${X} ${h}`, `${l} ${X} (${w} ${X} ${h})`, `${l * w} ${X} ${h}`, `${w * h} ${X} ${l}`, `${h} ${X} ${l} ${X} ${w}`]);
+  const bad = ([[`(${l} + ${w}) ${X} ${h}`, (l + w) * h, `A layer has ${l} ${X} ${w} cubes, not ${l} + ${w}`], [`(${l} ${X} ${w}) + ${h}`, l * w + h, `There are ${h} layers, so multiply by ${h}`], [`${l} ${X} (${w} + ${h})`, l * (w + h), `A side slice has ${w} ${X} ${h} cubes, not ${w} + ${h}`]] as [string, number, string][]).map(([e, v, y]): TCand => [e, `${y}. ${W}, but this gives ${v}.`]);
+  return tq(level, "Which expression gives the volume of this prism, in unit cubes?", good[0], differing(good[0], [...shuffled(rnd, bad), ...offWays(rnd, good, (_, v) => `This gives ${v}. ${W}.`)], ([e]) => e).slice(0, 3), `${good[0]} = ${V}. ${W}.`, build(full(b)));
+};
 const eMiss: Gen = (rnd, level) => {
   const [a, b, c] = [int(rnd, 4, 9), int(rnd, 4, 12), int(rnd, 3, 8)], V = a * b * c;
   return num(level, `A prism of ${cm(V)} unit cubes has the volume ${a} ${X} ___ ${X} ${c}. What number goes in the blank?`, b, [[V / a, `That is ${b} ${X} ${c}; divide by ${c} too.`], [V / c, `That is ${a} ${X} ${b}; divide by ${a} too.`], [Math.abs(V - a - c), "That subtracts; divide."], [a * c, "That multiplies the two edges you know."], [b + 1, `${prod(a, b + 1, c)}, too many.`], [b - 1, `${prod(a, b - 1, c)}, too few.`]], `${prod(a, c)}, and ${cm(V)} ${D} ${a * c} = ${b}.`);
@@ -367,7 +367,7 @@ const kNeed: Gen = (rnd, level) => {
 const T11 = {
   pc: Q6(uCount, uLayer, uStart, alt(uOff, uAgain), uFill, alt(uHid, uAgain)),
   ir: Q6(iCount([2, 3], [2, 2], [2, 3], 5), iLay, iCount([3, 4], [2, 3], [2, 3], 12), iCopy, iFill, iHole),
-  ex: Q6(eVol, eLay, eNot, eMiss, eMean, eMore),
+  ex: Q6(eVol, eLay, eYes, eMiss, eMean, eMore),
   pr: Q6(pVol, pCube, pBase, pMiss, pRoot, pTimes),
   wc: Q6(wRows, wTow, wHigh, wLeft, wTake, wMany),
   cf: Q6(cPart, cSum, cWhole, cExp, cAsk, alt(cU, cU, cHole)),

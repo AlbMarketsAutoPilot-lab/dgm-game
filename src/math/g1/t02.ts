@@ -3,7 +3,7 @@
 import { ADD, ex, exAdd, exSub, FACTS, five, four, type GkChapter, int, make, many, MINUS, NOUN, of, type Opt, pick, pickOne, type Rnd, shuffled, six, STORY, STORY7, storyQ, storySub, SUB, subQ, sumPic, ten, TEN, TENF, THINGS4, train2, storySentenceSub, SUBSENT } from "../gk";
 import type { IntroPart, Level, Question } from "../course";
 import type { CountPic, Thing } from "../../render/art-count";
-import { addendStory, addStory, apartStory, BIGFIRST, C, CHANGE, changeQ, COUNTON, countOnBig, countOnFirst, countOnSay, doubleMakes, doublesFact, EQ1, eqPick, exChange, falseOne, firstBlank, fromStory, helpAdd, JUMPS1, leftDiff, leftSum, leftWhole, LINE_SENT, lineJumps, lineLand, lineSentence, lp1, nearDouble, nearFact, NOTWAY1, relSubPick, SENT1, signs, sk1, START1, startAdd, startSub, STORIES1, takeChange, TAKECHANGE, TF1, THINK, togetherStory, trueOne, trueSides, wayNot, wayNotSub } from "./shared";
+import { addendStory, addStory, apartStory, BIGFIRST, C, CHANGE, changeQ, COUNTON, countOnBig, countOnFirst, countOnSay, doubleMakes, doublesFact, EQ1, eqPick, exChange, falseOne, firstBlank, fromStory, helpAdd, JUMPS1, leftDiff, leftSum, leftWhole, LINE_SENT, lineJumps, lineLand, lineSentence, lp1, nearDouble, nearFact, ISWAY1, relSubPick, SENT1, signs, sk1, START1, startAdd, startSub, STORIES1, takeChange, TAKECHANGE, TF1, THINK, togetherStory, trueOne, trueSides, wayTo, wayToSub } from "./shared";
 
 /** "Which addition fact is related to 4 + 5 = 9?" (its turned-around fact) */
 function relAddPick(rnd: Rnd, level: Level, a: number, b: number): Question {
@@ -81,7 +81,7 @@ const T2 = {
   doubles: (rnd: Rnd): Question[] => six((i, level) => { const a = dbl(rnd, i); return [() => leftSum(rnd, level, a, a), () => doublesFact(rnd, level, a), () => leftSum(rnd, level, a, a), () => doubleMakes(rnd, level, a), () => doublesFact(rnd, level, a), () => doubleMakes(rnd, level, a)][i](); }),
   nearDoubles: (rnd: Rnd): Question[] => six((i, level) => { const a = int(rnd, ...([[1, 2], [2, 3], [3, 4]][Math.floor(i / 2)] as [number, number])); return i % 3 === 2 ? nearFact(rnd, level, a) : nearDouble(rnd, level, a, (i % 3) as 0 | 1); }),
   fillTen: (rnd: Rnd): Question[] => six((i, level) => { const e = int(rnd, ...([[1, 3], [3, 6], [4, 8]][Math.floor(i / 2)] as [number, number])), n = 10 - e, t = pick(rnd, ["coin", "mooncake", "lantern"] as Thing[]);
-    return [() => frameFull(rnd, level, t, e), () => leftSum(rnd, level, n, e, ten(rnd, t, n)), () => frameFull(rnd, level, t, e), () => leftSum(rnd, level, n, e, ten(rnd, t, n, true)), () => firstBlank(rnd, level, e, n), () => wayNot(rnd, level, 10)][i](); }),
+    return [() => frameFull(rnd, level, t, e), () => leftSum(rnd, level, n, e, ten(rnd, t, n)), () => frameFull(rnd, level, t, e), () => leftSum(rnd, level, n, e, ten(rnd, t, n, true)), () => firstBlank(rnd, level, e, n), () => wayTo(rnd, level, 10)][i](); }),
   showTen: (rnd: Rnd): Question[] => six((i, level) => { const k = int(rnd, ...([[1, 3], [2, 4], [3, 5]][Math.floor(i / 2)] as [number, number]));
     return [() => fivePick(rnd, level, k), () => eqPick(rnd, level, "Which number sentence matches the ten frame?", 5, k, five(k), "+"), () => leftSum(rnd, level, 5, k, five(k)),
       () => fivePick(rnd, level, k), () => eqPick(rnd, level, "Which number sentence matches the ten frame?", 5, k, five(k), "+"), () => leftSum(rnd, level, 5, k)][i](); }),
@@ -96,17 +96,17 @@ const T2 = {
   subFacts: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk1(rnd, i);
     return [() => leftDiff(rnd, level, n, k), () => leftWhole(rnd, level, n, k), () => trueOne(rnd, level, i, "sub", lp1), () => leftDiff(rnd, level, n, k), () => falseOne(rnd, level, i, "sub", lp1), () => signs(rnd, level, n - k, k, true)][i](); }),
   thinkAdd: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk1(rnd, i); return i % 3 === 0 ? helpAdd(rnd, level, n, k) : i % 3 === 1 ? relSubPick(rnd, level, n - k, k) : thinkBoth(rnd, level, n, k); }),
-  makeSub: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk1(rnd, i); return [() => wayNotSub(rnd, level, Math.min(7, n - k)), () => leftDiff(rnd, level, n, k), () => leftWhole(rnd, level, n, k),
-    () => wayNotSub(rnd, level, Math.min(7, n - k)), () => leftWhole(rnd, level, n, k), () => trueSides(rnd, level, i, "−", lp1)][i](); }),
+  makeSub: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk1(rnd, i); return [() => wayToSub(rnd, level, Math.min(7, n - k)), () => leftDiff(rnd, level, n, k), () => leftWhole(rnd, level, n, k),
+    () => wayToSub(rnd, level, Math.min(7, n - k)), () => leftWhole(rnd, level, n, k), () => trueSides(rnd, level, i, "−", lp1)][i](); }),
   addStories: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp1(rnd, i); return i === 5 ? startAdd(rnd, level, a, b) : storyQ(rnd, level, i % 2 ? togetherStory(rnd, a, b, i) : addStory(rnd, a, b, undefined, i), a, b); }),
   subStories: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk1(rnd, i); // (the plain "take from" stories are those of 1.4.4)
     return i === 5 ? startSub(rnd, level, n, k) : i % 2 ? storySub(rnd, level, apartStory(rnd, n, k), n, k) : storySentenceSub(rnd, level, fromStory(rnd, n, k, undefined, i), n, k); }),
   changeStories: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp1(rnd, i); return i % 2 ? takeChange(rnd, level, a + b, b) : i === 4 ? addendStory(rnd, level, a, b) : changeQ(rnd, level, a, b); }),
   takeChange: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk1(rnd, i); return i === 5 ? startSub(rnd, level, n, k) : takeChange(rnd, level, n, k); }),
   make10: (rnd: Rnd): Question[] => six((i, level) => { const a = int(rnd, ...([[5, 9], [3, 8], [1, 9]][Math.floor(i / 2)] as [number, number])), t = pick(rnd, ["coin", "mooncake", "lantern"] as Thing[]);
-    return [() => frameFull(rnd, level, t, 10 - a), () => leftSum(rnd, level, a, 10 - a, ten(rnd, t, a)), () => wayNot(rnd, level, 10), () => firstBlank(rnd, level, 10 - a, a), () => leftSum(rnd, level, a, 10 - a), () => wayNot(rnd, level, 10)][i](); }),
-  waysAdd: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp1(rnd, i), s = Math.max(4, a + b); return i % 3 === 0 ? wayNot(rnd, level, s) : i % 3 === 1 ? leftSum(rnd, level, a, b) : trueSides(rnd, level, i, "+", lp1); }),
-  waysSub: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk1(rnd, i), r = Math.min(7, n - k); return i % 3 === 0 ? wayNotSub(rnd, level, r) : i % 3 === 1 ? leftDiff(rnd, level, n, k) : trueSides(rnd, level, i, "−", lp1); }),
+    return [() => frameFull(rnd, level, t, 10 - a), () => leftSum(rnd, level, a, 10 - a, ten(rnd, t, a)), () => wayTo(rnd, level, 10), () => firstBlank(rnd, level, 10 - a, a), () => leftSum(rnd, level, a, 10 - a), () => wayTo(rnd, level, 10)][i](); }),
+  waysAdd: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp1(rnd, i), s = Math.max(4, a + b); return i % 3 === 0 ? wayTo(rnd, level, s) : i % 3 === 1 ? leftSum(rnd, level, a, b) : trueSides(rnd, level, i, "+", lp1); }),
+  waysSub: (rnd: Rnd): Question[] => six((i, level) => { const [n, k] = sk1(rnd, i), r = Math.min(7, n - k); return i % 3 === 0 ? wayToSub(rnd, level, r) : i % 3 === 1 ? leftDiff(rnd, level, n, k) : trueSides(rnd, level, i, "−", lp1); }),
 };
 
 const LINE_ADD: IntroPart = { heading: "Number lines", text: "On a number line, each jump forward is one more. Put your finger on the first number and make one jump for each number you add: where you land is the sum." };
@@ -124,7 +124,7 @@ const I2 = {
   doublesModels: [DOUBLES, { heading: "Models", text: "A model of a double shows two groups with the same number: equal rows on a ten frame, equal groups, or a train of two colors with as many of each." }, EQ1, exDouble],
   doubles: [DOUBLES, EQ1, exDouble],
   nearDoubles: [DOUBLES, NEAR, ex("6 + 7: think 6 + 6 = 12, and 1 more is **13**.")],
-  fillTen: [TENF, TENFRAME1, NOTWAY1, ex("A box for 12 eggs holds 9: count on from nine to twelve, so **3** more fill it.")],
+  fillTen: [TENF, TENFRAME1, ISWAY1, ex("A box for 12 eggs holds 9: count on from nine to twelve, so **3** more fill it.")],
   showTen: [TENFRAME1, EQ1, ex("Two full ten frames and 3 more: 10 + 10 + 3 = **23**.")],
   anyOrder: [TURN1, TF1, ex("20 + 3 = 3 + 20: both make **23**.")],
   relatedAdd: [TURN1, { heading: "Related addition facts", text: "A train of two colors shows two related facts: one color first, or the other first. Both make the same number." }, ex("20 + 3 = 23, so **3 + 20 = 23**.")],
@@ -133,14 +133,14 @@ const I2 = {
   back12: [COUNTBACK, LINE_SUB, EQ1, ex("12 − 2: start at twelve and count back eleven, ten. 12 − 2 = **10**.")],
   subFacts: [SUB, EQ1, TF1, SIGNS1, exSub],
   thinkAdd: [FACTS, THINK, ex("24 − 20: think 20 + ___ = 24. 20 + 4 = 24, so 24 − 20 = **4**.")],
-  makeSub: [SUB, { heading: "Ways to make a number", text: "Different subtractions can leave the same number. Count back to check each one." }, NOTWAY1, EQ1, ex("22 − 2 = 20, 23 − 3 = 20 and 25 − 5 = 20: all make **20**.")],
+  makeSub: [SUB, { heading: "Ways to make a number", text: "Different subtractions can leave the same number. Count back to check each one." }, ISWAY1, EQ1, ex("22 − 2 = 20, 23 − 3 = 20 and 25 − 5 = 20: all make **20**.")],
   addStories: [STORIES1, STORY, START1, exAdd],
   subStories: [STORIES1, STORY7, SUBSENT, START1, exSub],
   changeStories: [STORIES1, CHANGE, TAKECHANGE, exChange],
   takeChange: [STORIES1, TAKECHANGE, START1, ex("Kai has 15 apples, gives some away and has 11 left. 11 + 4 = 15, so Kai gave away **4**.")],
-  make10: [TEN, TENFRAME1, NOTWAY1, ex("A box for 12 eggs holds 9: count on from nine to twelve, so **3** more fill it.")],
-  waysAdd: [{ heading: "Ways to make a number", text: "A number can be made in many ways: different pairs add up to it." }, NOTWAY1, EQ1, TF1, ex("Twenty-two: 11 + 11 = 20 + 2, both make **22**.")],
-  waysSub: [SUB, { heading: "Ways to make a number", text: "Different subtractions can leave the same number. Count back to check each one." }, NOTWAY1, TF1, ex("22 − 2 = 20, 23 − 3 = 20 and 25 − 5 = 20: all make **20**.")],
+  make10: [TEN, TENFRAME1, ISWAY1, ex("A box for 12 eggs holds 9: count on from nine to twelve, so **3** more fill it.")],
+  waysAdd: [{ heading: "Ways to make a number", text: "A number can be made in many ways: different pairs add up to it." }, ISWAY1, EQ1, TF1, ex("Twenty-two: 11 + 11 = 20 + 2, both make **22**.")],
+  waysSub: [SUB, { heading: "Ways to make a number", text: "Different subtractions can leave the same number. Count back to check each one." }, ISWAY1, TF1, ex("22 − 2 = 20, 23 − 3 = 20 and 25 − 5 = 20: all make **20**.")],
 };
 
 /** The chapters of Topic 2, in course order. */

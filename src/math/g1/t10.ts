@@ -4,10 +4,11 @@
 // Core 1.NBT.C.4 and 1.NBT.C.5; the owner's list goes on to two two-digit numbers): tens and tens, 10 more in the head,
 // moves on the hundred chart, open number lines, blocks with a plus sign (10 cubes make a new rod), breaking a number
 // apart to make a ten, place value, missing numbers and digits, "what did Tao forget?", stories and their sentences ====
+import { offWays } from "../distinct";
 import type { CountPic } from "../../render/art-count";
 import { cap, ex, type GkChapter, int, make, MINUS, NAMES, type Opt, pick, pickOne, type Rnd, shuffled } from "../gk";
 import type { IntroPart, Level, Question } from "../course";
-import { bl8, boxes9, C, how10, hund9, notTen, notWay, noun, numQ, od, ones7, pk, rods8, rows9, said7, seqOf, sumQ10, swap9, td, tens7, tensOnes8, textQ, twoDigit10 } from "./shared";
+import { bl8, boxes9, C, how10, hund9, notTen, noun, numQ, od, ones7, pk, rods8, rows9, said7, seqOf, sumQ10, swap9, td, tens7, tensOnes8, textQ, twoDigit10 } from "./shared";
 
 const plus10 = (a: number, b: number): CountPic => ({ kind: "blocks2", a: [td(a), od(a)], b: [td(b), od(b)], op: "+" });
 /** "43 + ___ = 68": what is added (each mistake checked by adding it). */
@@ -87,10 +88,10 @@ function sameAs10(rnd: Rnd, level: Level, p: number, q: number): Question {
     [tensOnes8(p, q), `That is ${10 * p + q}: ${10 * q} is ${tens7(q)}, not ${ones7(q)}.`], [tens7(k + 1), `${tens7(k + 1)} is ${10 * k + 10}: ${tens7(p)} and ${tens7(q)} make ${tens7(k)}.`],
     [tens7(k - 1), `${tens7(k - 1)} is ${10 * k - 10}: ${tens7(p)} and ${tens7(q)} make ${tens7(k)}.`]]), `${tens7(k)}. ${tens7(p)} and ${tens7(q)} make ${tens7(k)}: ${10 * k}.`);
 }
-/** "Which sum is NOT 70?" */
-function notSum10(rnd: Rnd, level: Level, k: number): Question {
-  const [p1, p2, p3, p4] = shuffled(rnd, Array.from({ length: k - 1 }, (_, i) => i + 1)), T = 10 * k, d = k - p4 === 1 ? 10 : pick(rnd, [10, -10]), bad = `${10 * p4} + ${10 * (k - p4) + d}`;
-  return notWay(rnd, level, `Which sum is NOT ${T}?`, bad, `${bad} = ${T + d}, not ${T}.`, [p1, p2, p3].map((p) => [`${10 * p} + ${10 * (k - p)}`, `${tens7(p)} and ${tens7(k - p)} make ${tens7(k)}, ${T}.`]));
+/** "Which sum is 70?" */
+function isSum10(rnd: Rnd, level: Level, k: number): Question {
+  const T = 10 * k, ways = shuffled(rnd, Array.from({ length: k - 1 }, (_, i) => `${10 * i + 10} + ${T - 10 * i - 10}`));
+  return textQ(level, `Which sum is ${T}?`, ways[0], offWays(rnd, ways, (w, v) => `${w} = ${v}, not ${T}.`, 100), `${ways[0]}. ${ways[0]} = ${T}.`);
 }
 /** "The blocks show a number. Which number is 10 more?" */
 function blocksTen10(rnd: Rnd, level: Level, n: number): Question {
@@ -249,7 +250,7 @@ function modelWhich10(rnd: Rnd, level: Level, a: number, b: number): Question {
   if (b < 10) cands.push([lab(a, 10 * b), `The cubes on the right are ones: they show ${b}, not ${10 * b}.`]);
   else if (!od(b)) cands.push([lab(a, td(b)), `Each rod on the right is 10: they show ${b}, not ${td(b)}.`]);
   else if (swap9(b) !== b) cands.push([lab(a, swap9(b)), `The rods are tens and the cubes are ones: the blocks on the right show ${b}.`]);
-  cands.push(...shuffled(rnd, [[lab(a, b + 1), `Count the blocks on the right again: they show ${b}.`], [lab(a + 1, b), `Count the blocks on the left again: they show ${a}.`],
+  cands.push(...shuffled(rnd, [[lab(a, b + 1), `Count the blocks on the right again: they show ${b}.`], [lab(a + 2, b), `Count the blocks on the left again: they show ${a}.`],
     [lab(a + 10, b), `Count the rods on the left again: they show ${a}.`]]));
   return textQ(level, "Which addition do the blocks show?", lab(a, b), cands, `${lab(a, b)}. The left blocks show ${a} and the right blocks show ${b}.`, { pic: plus10(a, b) });
 }
@@ -312,8 +313,8 @@ function brkFirst(rnd: Rnd, level: Level, a: number, b: number): Question {
 }
 /** "Which shows 56 + 7 broken apart to make a ten?" */
 function brkWhich(rnd: Rnd, level: Level, a: number, b: number): Question {
-  const f = 10 - od(a), lab = (p: number) => `${a} + ${p} + ${b - p}`, cands: string[][] = [];
-  for (const p of shuffled(rnd, Array.from({ length: b - 1 }, (_, i) => i + 1))) if (p !== f) cands.push([lab(p), `${a} + ${p} = ${a + p}, not a ten: add ${f} first to make ${a + f}.`]);
+  const f = 10 - od(a), lab = (p: number, q = b - p) => `${a} + ${p} + ${q}`, cands: string[][] = shuffled(rnd, [[f, b], [f + 1, b - f], [f, b - f - 1], [f + 1, b - f + 1], [f, b - f + 1]].filter(([, q]) => q > 0))
+    .map(([p, q]) => [lab(p, q), p === f ? `${a} + ${f} = ${a + f} is a ten, but ${f} and ${q} make ${f + q}, not ${b}.` : `${a} + ${p} = ${a + p}, not a ten: add ${f} first to make ${a + f}.`]);
   return textQ(level, `Which shows ${a} + ${b} broken apart to make a ten?`, lab(f), cands, `${lab(f)}. ${a} + ${f} = ${a + f}, a ten; then ${a + f} + ${b - f} = ${a + b}.`);
 }
 /** "Break apart 6 to make a ten. What is 47 + 6?" */
@@ -373,7 +374,7 @@ const T10 = {
     const v = int(rnd, 2, 7), w = int(rnd, 1, 10 - v), z = int(rnd, 3, 6);
     return [sumQ10(rnd, "easy", `Count the rods. What is ${10 * p} + ${10 * q}?`, 10 * p, 10 * q, { pic: plus10(10 * p, 10 * q) }, [[p + q, `${p + q} is the number of tens: ${tens7(p + q)} is ${10 * (p + q)}.`]]),
       tensTens10(rnd, "easy", int(rnd, 2, 6), int(rnd, 1, 3)), addendQ10(rnd, "medium", `${10 * r} + ___ = ${10 * (r + u)}`, 10 * r, 10 * (r + u), {}, [u]),
-      sameAs10(rnd, "medium", int(rnd, 2, 6), int(rnd, 1, 3)), startQ10(rnd, "hard", `___ + ${10 * w} = ${10 * (v + w)}`, 10 * w, 10 * (v + w), {}, [v]), notSum10(rnd, "hard", z + 4)]; },
+      sameAs10(rnd, "medium", int(rnd, 2, 6), int(rnd, 1, 3)), startQ10(rnd, "hard", `___ + ${10 * w} = ${10 * (v + w)}`, 10 * w, 10 * (v + w), {}, [v]), isSum10(rnd, "hard", z + 4)]; },
   tenMore: (rnd: Rnd): Question[] => [blocksTen10(rnd, "easy", notTen(rnd, 21, 69)), headTen10(rnd, "easy", notTen(rnd, 21, 79)), placeTen10(rnd, "medium", int(rnd, 3, 8), int(rnd, 1, 9)),
     story10(rnd, "medium", "addTo", notTen(rnd, 31, 79), 10), tenBack10(rnd, "hard", notTen(rnd, 41, 99)), tenTimes10(rnd, "hard", notTen(rnd, 12, 49), int(rnd, 2, 4))],
   chartOnes: (rnd: Rnd): Question[] => { const k = int(rnd, 2, 6), t = int(rnd, 2, 5), b1 = pick(rnd, [int(rnd, 2, 5), 10 * int(rnd, 2, 5)]), b2 = pick(rnd, [int(rnd, 2, 6), 10 * int(rnd, 2, 4)]), b3 = 10 * int(rnd, 2, 5);

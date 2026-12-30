@@ -422,7 +422,7 @@ function checkT9(q: Question): boolean | null {
   if ((m = /^(.*___.*) = (\d+)$/.exec(Q))) return is(blank9(N(m[2]), m[1]));
   if ((m = /^([^_]+) = ___$/.exec(Q))) return is(val9(m[1]));
   // 9-4 expanded form and words
-  if ((m = /^Which is NOT equal to (\d+)\?$/.exec(Q))) return exactlyOne((o) => val9(o) !== N(m![1]));
+  if ((m = /^Which is equal to (\d+)\?$/.exec(Q))) return exactlyOne((o) => val9(o) === N(m![1]));
   if ((m = /^Which is the same as (\d+)\?$/.exec(Q))) return exactlyOne((o) => val9(o) === N(m![1]));
   if ((m = /^A book has ([a-z -]+) pages\. How many pages is that\?$/.exec(Q)) || (m = /^\w+ counts ([a-z -]+) beads\. How many beads is that\?$/.exec(Q))) return is(words9(m[1]));
   if ((m = /^(\w+) writes ([a-z -]+) as (\d+)\. What should \1 write\?$/.exec(Q))) { expect(N(m[3])).not.toBe(words9(m[2])); return is(words9(m[2])); }
@@ -2062,13 +2062,12 @@ function checkG2(q: Question, id = ""): boolean {
 
   // ---- adding in any order, facts to 10 and 20 ----
   if ((m = /^Which is equal to (.+)\?$/.exec(Q))) { const t = terms(m[1]); expect(bag(terms(q.answer))).toBe(bag(t)); return exactlyOne((o) => val(o) === val(m![1])); }
-  if ((m = /^Which is NOT equal to (.+)\?$/.exec(Q))) { for (const o of opts.slice(1)) expect(bag(terms(o))).toBe(bag(terms(m[1]))); return exactlyOne((o) => val(o) !== val(m![1])); }
+  if ((m = /^Which has the same sum as (.+)\?$/.exec(Q))) { for (const o of opts) expect(terms(o).length).toBe(2); return exactlyOne((o) => val(o) === val(m![1])); }
   if ((m = /^Which two numbers make (\d+)\? (.+)$/.exec(Q))) { const l = m[2].split(", ").map(N); return exactlyOne((o) => { const [x, y] = pairOf(o).map(N); expect(l).toContain(x); expect(l).toContain(y); return x + y === N(m![1]); }); }
   if ((m = /^Which two sums both make (\d+)\?$/.exec(Q))) return exactlyOne((o) => pairOf(o).every((e) => val(e) === N(m![1])));
   if ((m = /^Two numbers make (\d+)\. One is (\d+) more than the other\. Which are they\?$/.exec(Q))) return exactlyOne((o) => { const [x, y] = pairOf(o).map(N); return x + y === N(m![1]) && x - y === N(m![2]); });
   if ((m = /^Which three numbers make (\d+)\?$/.exec(Q))) return exactlyOne((o) => { const l = o.split(", ").map(N); expect(l.length).toBe(3); return sum(l) === N(m![1]); });
   if ((m = /^Which is a way to make (\d+)( with three numbers)?\?$/.exec(Q))) return exactlyOne((o) => val(o) === N(m![1]) && (!m![2] || terms(o).length === 3));
-  if ((m = /^Which is NOT a way to make (\d+)\?$/.exec(Q))) return exactlyOne((o) => val(o) !== N(m![1]));
   if ((m = /^(\d+) \+ (\d+) = (\d+)\. Which sum is also \3\?$/.exec(Q))) { expect(N(m[1]) + N(m[2])).toBe(N(m[3])); return exactlyOne((o) => val(o) === N(m![3])); }
   if ((m = /^Which (sum|difference|one) is the (greatest|least)\?$/.exec(Q))) { const v = opts.map(val); expect(new Set(v).size).toBe(4); const best = m[2] === "greatest" ? Math.max(...v) : Math.min(...v); return exactlyOne((o) => val(o) === best); }
   if (/^Which two (?:sums are the same|subtractions have the same answer|make the same number)\?$/.test(Q)) return exactlyOne((o) => { const [x, y] = pairOf(o); return val(x) === val(y); });
@@ -2190,6 +2189,7 @@ function checkG2(q: Question, id = ""): boolean {
 const NEWEST = String(Math.max(...G2.map((c) => Number(c.id.slice(3).split(".")[0]))));
 const TOPIC = process.env.MATH_ALL ? "" : (process.env.G2_TOPIC ?? NEWEST);
 // a chapter with Metric and US units (owner, 11 Dec 2026) is checked in both systems: its US version as "<id>/us"
+const RUNS = Number(process.env.G2_RUNS ?? 2000);
 const CHECKED = G2.filter((c) => c.id.startsWith(`g2-${TOPIC}${TOPIC ? "." : ""}`))
   .flatMap((c) => (c.us ? [c, { ...c, id: `${c.id}/us`, intro: c.us.intro, quiz: c.us.quiz }] : [c]));
 // never both systems in one question or introduction ("a yard" is a garden)
@@ -2228,7 +2228,7 @@ describe("Grade 2 chapters", () => {
       // from Topic 8 on: the introduction's amounts of money and times (a coin's or a bill's own value aside), checked below
       const UNIT = ["1¢", "5¢", "10¢", "25¢", "50¢", "100¢", "$1", "$5", "$10", "$20", "$50", "$100"];
       const tokens = Number(c.id.slice(3).split(".")[0]) < 8 ? [] : [...new Set([...c.intro.map((p) => p.text).join(" ").matchAll(/\d{1,2}:\d\d(?: [ap]\.m\.)?|\$\d+|\d+¢/g)].map((x) => x[0]))].filter((x) => !UNIT.includes(x));
-      for (let k = 0; k < 2000; k++) {
+      for (let k = 0; k < RUNS; k++) {
         const qs = c.quiz(rnd);
         expect(qs.map((q) => `${q.level}:${q.points}`), c.id).toEqual(LEVELS);
         expect(new Set(qs.map((q) => JSON.stringify([q.question, q.answer]))).size, c.id).toBe(6);

@@ -7,6 +7,7 @@
 // the same difference, counting on to subtract, checks and fact families with two-digit numbers, breaking apart read
 // backwards, compensation (a ten taken away, then the extra added back; both numbers moved), ways to make a number with
 // subtraction, subtraction tables, one- and two-step stories, and subtraction sentences for stories and pictures, critiqued ====
+import { offWays } from "../distinct";
 import { cap, ex, type GkChapter, int, NAMES, pick, type Rnd, shuffled, six } from "../gk";
 import type { IntroPart, Level, Question } from "../course";
 import { numQ, textQ } from "../g1";
@@ -363,13 +364,11 @@ function subMakes(rnd: Rnd, level: Level, n: number): Question {
     return textQ(level, `Which subtraction makes ${n}?`, R, shuffled(rnd, w).map((o) => [o, `${o} = ${ev(o)}, not ${n}.`]), `${R}. ${a} ${M} ${b} = ${n}: check with addition, ${n} + ${b} = ${a}.`);
   }
 }
-/** "Which is NOT a way to make 36?" (three subtractions make it; one is 10 or 1 off). */
+/** "Which is a way to make 36?" (one subtraction makes it; three are 10 or a few off). */
 function notWayB(rnd: Rnd, level: Level, n: number): Question {
   const ways: string[] = [];
   while (ways.length < 3) { const b = int(rnd, 12, 99 - n), o = `${n + b} ${M} ${b}`; if (dO(b) && n + b <= 99 && !ways.includes(o)) ways.push(o); }
-  let bad = "";
-  while (!bad) { const b = int(rnd, 12, 99 - n), d = pick(rnd, [10, -10, 1]), a = n + b; if (dO(b) && a <= 99 && b + d >= 11 && b + d < a) bad = `${a} ${M} ${b + d}`; }
-  return textQ(level, `Which is NOT a way to make ${n}?`, bad, ways.map((o) => [o, `${o} = ${n}: it is a way.`]), `${bad}. It makes ${ev(bad)}, not ${n}.`);
+  return textQ(level, `Which is a way to make ${n}?`, ways[0], offWays(rnd, ways, (o, v) => `${o} = ${v}, not ${n}.`, 99, 99), `${ways[0]}. ${ways[0]} = ${n}.`);
 }
 /** "Which two numbers have a difference of 27? 64, 37, 47, 91" */
 function pairDiff(rnd: Rnd, level: Level, n: number): Question {

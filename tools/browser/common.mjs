@@ -49,7 +49,7 @@ async function serve(outDir) {
 export async function newPage(browser, opts = {}) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce", ...opts });
   // a device that has seen the guide (M6: no Math mode question any more); Math mode stays off
-  if (opts.guideSeen !== false) await ctx.addInitScript(() => { try { localStorage.setItem("dgm.guide.v1", "seen"); } catch {} });
+  if (opts.guideSeen !== false) await ctx.addInitScript(() => { try { localStorage.setItem("dgm.guide.v2", "seen"); } catch {} });
   await ctx.addInitScript(() => {
     addEventListener("unhandledrejection", (e) => console.error(`unhandled promise: ${e.reason}`));
     document.addEventListener("securitypolicyviolation", (e) => console.error(`security policy: ${e.violatedDirective} ${e.blockedURI}`));

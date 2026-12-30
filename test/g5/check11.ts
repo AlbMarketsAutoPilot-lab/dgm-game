@@ -48,7 +48,7 @@ export function checkT11(q: Question): boolean | null {
     isFull();
     if (is("Which expression gives (?:the volume of this prism, in unit cubes|the number of all the unit cubes in this prism)\\?")) return pred((o) => ev(o) === N);
     if (is("This prism is made of (\\d+) equal (layers lying one on another|slices standing one behind another|slices standing side by side)\\. Which expression counts its cubes this way\\?")) { const k = m![2][0] === "l" ? 2 : /behind/.test(m![2]) ? 1 : 0; expect(num(1), s).toBe(L[k]); expect(q.answer.endsWith(`) × ${L[k]}`), s).toBe(true); return pred((o) => ev(o) === N); }
-    if (s === "Which expression does NOT give the volume of this prism, in unit cubes?") return pred((o) => ev(o) !== N);
+    if (s === "Which expression gives the volume of this prism, in unit cubes?") return pred((o) => ev(o) === N);
     if (is("The volume of this prism is \\((\\d+) × (\\d+)\\) × (\\d+) unit cubes\\. What does (\\d+) × (\\d+) count\\?")) {
       const [a, b] = [num(4), num(5)]; expect([num(1), num(2)], s).toEqual([a, b]); expect(a * b * num(3), s).toBe(N); expect(new Set(L).size, s).toBe(3);
       const w: Record<string, string> = { "The cubes in the bottom layer": `${L[0]},${L[1]}`, "The cubes in the front slice": `${L[0]},${L[2]}`, "The cubes in the right slice": `${L[1]},${L[2]}`, "All the cubes of the prism": "all" };

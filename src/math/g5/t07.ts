@@ -184,9 +184,9 @@ const eqVia: Gen = (rnd, level) => {
   const [t, n] = base(rnd, 3, 9), [j, k] = re(() => { const j = int(rnd, 4, 9), k = int(rnd, 3, 12); return j !== k && k % j && j % k ? [j, k] : undefined; });
   return nq(level, `${fr(t * j, n * j)} = ___/${n * k}. ${FIT(rnd)}`, t * k, [[t * j + n * k - n * j, "That adds or subtracts the same number at the top and the bottom."], [t * j, "The denominator changed, so the numerator must change too."], [t, `${t} is the numerator of the simplest form, ${fr(t, n)}.`]], `In simplest form ${fr(t * j, n * j)} is ${fr(t, n)}, and ${fr(t, n)} = ${fr(t * k, n * k)}.`, t);
 };
-const eqOdd: Gen = (rnd, level) => {
-  const [t, n] = base(rnd, 5, 12), ks = shuffled(rnd, [2, 3, 4, 5, 6, 7, 8]).slice(0, 5), g = ks[0], k = ks[4], odd: R = pick(rnd, [[t + k, n + k], [t * k, n * k + n], [t * k + 1, n * k]] as R[]);
-  return tq(level, form(rnd, `Three of these fractions are equal to ${fr(t * g, n * g)}. Which one is not?`, `Which fraction does not belong with ${fr(t * g, n * g)}?`), fr(...odd), ks.slice(1, 4).map((x): TCand => [fr(t * x, n * x), `Its simplest form is ${fr(t, n)}, the same as ${fr(t * g, n * g)}.`]), `${fr(t * g, n * g)} and the other three are ${fr(t, n)} in simplest form, but ${fr(...odd)} is not.`);
+const eqOne: Gen = (rnd, level) => {
+  const [t, n] = base(rnd, 5, 12), [g, k, a, b, c] = shuffled(rnd, [2, 3, 4, 5, 6, 7, 8]), G = fr(t * g, n * g), why = `In simplest form both ${G} and ${fr(t * k, n * k)} are ${fr(t, n)}.`;
+  return tq(level, form(rnd, `Which of these fractions is equal to ${G}?`, `Which fraction belongs with ${G}?`), fr(t * k, n * k), shuffled(rnd, [[fr(t + a, n + a), "Adding the same number to the top and the bottom changes the fraction."], [fr(t * b, n * b + n), `The numerator is multiplied by ${b}, but the denominator by ${b + 1}.`], [fr(t * c + 1, n * c), `Its numerator is one too many: ${fr(t * c, n * c)} is equal to ${G}.`], [fr(t * a, n * c), `The numerator is multiplied by ${a}, but the denominator by ${c}.`]] as TCand[]), why);
 };
 const eqTwo: Gen = (rnd, level) => {
   const [t, n] = base(rnd, 4, 12), [j, k] = re(() => { const j = int(rnd, 3, 9), k = int(rnd, 3, 9); return j !== k ? [j, k] : undefined; }), O = (x: number, y: number) => `${x} and ${y}`;
@@ -659,7 +659,7 @@ const sBack: Gen = (rnd, level) => {
 
 const T7 = {
   es: Q6(esAdd, esSub, esWhich, esShow, esWrong, esStory),
-  eq: Q6(eqTop, eqBot, eqSimp, eqVia, eqOdd, eqTwo), lc: Q6(lcBig, lcRen, lcCan, lcThree, lcMiss, lcCheck),
+  eq: Q6(eqTop, eqBot, eqSimp, eqVia, eqOne, eqTwo), lc: Q6(lcBig, lcRen, lcCan, lcThree, lcMiss, lcCheck),
   ma: Q6(maRead, maSum, maMiss, maThree, maFill, maPast), af: Q6(afBig, afLcd, afPast, afErr, afStory, afOver),
   sm: Q6(smRead, smMore, smTake, smGone, smTwo, smWhole), sf: Q6(sfBig, sfLcd, sfMore, sfErr, sfStory, sfWhich),
   as: Q6(asAdd, asStart, asGone, asRest, asTrue, asSigns), t3: Q6(t3Low, t3Lcd, t3Past, t4Whole, t3Miss, t4All),

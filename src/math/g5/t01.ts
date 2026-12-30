@@ -103,12 +103,10 @@ const wpMul: Gen = (rnd, level) => {
     [P(a + b - 1), "That has one zero too few."], [P(Math.max(a, b)), "That is only the larger factor."],
   ], `${cm(10 ** a)} has ${a} zeros and ${cm(10 ** b)} has ${b}; the product ${cm(10 ** (a + b))} has ${a} + ${b} = ${a + b} zeros: ${P(a + b)}.`);
 };
-const wpNot: Gen = (rnd, level) => {
-  const k = int(rnd, 5, 8), [i, i2] = sh(rnd, [2, 3, 4, 5].filter((x) => x <= k - 2)).concat([2, 3]);
-  const pr = (x: number) => `${cm(10 ** x)} ${X} ${cm(10 ** (k - x))}`;
-  const eq: TCand[] = [...new Set([pr(i), pr(i2), `10 ${X} ${P(k - 1)}`, `${P(k - 2)} ${X} 100`])].slice(0, 3).map((e): TCand => [e, `${e} is equal to ${P(k)}: its zeros add up to ${k}.`]);
-  const no = pick(rnd, [`10 ${X} ${k}`, `${cm(10 ** i)} + ${cm(10 ** (k - i))}`, `${cm(10 ** i)} ${X} ${cm(10 ** (k - i + 1))}`]);
-  return tq(level, `Which is NOT equal to ${P(k)}?`, no, eq, `${P(k)} = ${cm(10 ** k)}, and ${no} is not ${cm(10 ** k)}.`);
+const wpYes: Gen = (rnd, level) => {
+  const k = int(rnd, 5, 8), i = int(rnd, 2, k - 2), T10 = (x: number) => cm(10 ** x), why = `${P(k)} = ${T10(k)}.`;
+  const R = pick(rnd, [`${T10(i)} ${X} ${T10(k - i)}`, `10 ${X} ${P(k - 1)}`, `${P(k - 2)} ${X} 100`]);
+  return tq(level, `Which is equal to ${P(k)}?`, R, sh(rnd, [[`10 ${X} ${k}`, `That is only ${10 * k}. ${why}`], [`${T10(i)} + ${T10(k - i)}`, `That adds; multiply the two numbers. ${why}`], [`${T10(i)} ${X} ${T10(k - i + 1)}`, `That is ${T10(k + 1)}: one zero too many. ${why}`], [`${T10(i)} ${X} ${T10(k - i - 1)}`, `That is ${T10(k - 1)}: one zero too few. ${why}`]] as TCand[]), `${R} is ${T10(k)}, and ${why}`);
 };
 const wpStory: Gen = (rnd, level) => {
   const a = int(rnd, 2, 4), b = int(rnd, 2, 4);
@@ -1080,7 +1078,7 @@ const sqStory: Gen = (rnd, level) => {
 
 const T1 = {
   ev: Q6(evNum, evZeros, evWords, evSum, evWhich, evStory),
-  wp: Q6(wpNum, wpProd, wpWords, wpMul, wpNot, wpStory),
+  wp: Q6(wpNum, wpProd, wpWords, wpMul, wpYes, wpStory),
   up: Q6(upTimes, upDiv, upHow, upTrue, upStory, upBlank),
   se: Q6(seToStd, seWhich, seDigits, seBlank, seFromExp, seToExp),
   pv: Q6(pvDigit, pvValue, pvPlace, pvTimes, pvRegroup, pvCases),
