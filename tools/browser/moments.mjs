@@ -82,6 +82,8 @@ export async function checkMoments(browser, url, report) {
     const { ctx, page, errors } = await open(browser, url, { seed: 2, computer: [false, true], tips: ["sixes", "tap", "bump", "card", "exact", "records"] });
     const seen = new Set();
     const st = await playUntil(page, (s) => { s.notes.forEach((n) => seen.add(n)); return s.turns >= 6; });
+    // the notes take turns on the board (the person's Home Town note comes first): watch, without playing on, until his comes
+    for (let i = 0; i < 160 && ![...seen].some((n) => n.includes("Red uses")); i++) { (await page.locator(".note").allTextContents()).forEach((n) => seen.add(n)); await page.waitForTimeout(25); }
     const home = [...seen].some((n) => n.includes("Red uses a Bonus card to leave Home")), tree = [...seen].some((n) => n.includes("Red uses a Bonus card to pass the tree"));
     report.add(G, "A robot's forced card at Home is told as leaving Home", !!st && home && !tree && !errors.length, tree ? "told as the tree" : !home ? "no note seen" : errors.length ? errors[0] : "\"Red uses a Bonus card to leave Home.\"");
     await ctx.close();
