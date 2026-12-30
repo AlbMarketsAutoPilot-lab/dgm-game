@@ -146,13 +146,12 @@ const prDist: Gen = (rnd, level) => {
   const m = 10 * b, x = 10 * c, y = m - x, w = `${m} = ${x} + ${y}, so ${a} ${X} ${m} = ${a} ${X} ${x} + ${a} ${X} ${y} = ${a * x} + ${a * y} = ${a * m}.`;
   return nqU(level, `${a} ${X} ${m} = ${a} ${X} ${x} + ${a} ${X} ___. What number goes in the blank?`, y, [[m, `${m} is the whole factor; ${x} of it is already there. ${w}`], [y / 10, `The part is ${y / 10} tens, which is ${y}. ${w}`], [x, `${x} is the part already there. ${w}`], [a * y, `${a * y} is ${a} ${X} ${y}; the blank is the factor. ${w}`]], `${y}. ${w}`, 10);
 };
-/** "Which is NOT equal to 8 × 30?" */
-const prNot: Gen = (rnd, level) => {
+/** "Which is equal to 8 × 30?" */
+const prSame: Gen = (rnd, level) => {
   const [a, b] = re((): P | undefined => { const [a, b] = pair(rnd, level); return b >= 2 ? [a, b] : undefined; }), m = 10 * b, P = a * m, c = int(rnd, 1, b - 1), x = 10 * c, y = m - x;
   const no: [string, number][] = [[`(${a} ${X} ${b}) + 10`, a * b + 10], [`(${a} + ${b}) ${X} 10`, 10 * (a + b)], [`${a} ${X} ${x} + ${y}`, a * x + y], [`${a} + ${m}`, a + m]];
-  const [R, rv] = pick(rnd, no.filter(([, v]) => v !== P)), wr = `${R} is ${rv}, not ${P}.`;
-  const yes: TCand[] = shuffled(rnd, [`(${a} ${X} ${b}) ${X} 10`, `${m} ${X} ${a}`, `${a} ${X} ${x} + ${a} ${X} ${y}`, `${b} ${X} ${10 * a}`, `10 ${X} ${a * b}`]).map((o): TCand => [o, `${o} is ${P}, the same as ${a} ${X} ${m}. ${wr}`]);
-  return textQ(level, `Which is NOT equal to ${a} ${X} ${m}?`, R, yes, `${R}. ${wr} The others are all ${P}.`);
+  const R = pick(rnd, [`(${a} ${X} ${b}) ${X} 10`, `${a} ${X} ${x} + ${a} ${X} ${y}`, `10 ${X} ${a * b}`]);
+  return textQ(level, `Which is equal to ${a} ${X} ${m}?`, R, shuffled(rnd, no.filter(([, v]) => v !== P)).map(([o, v]): TCand => [o, `${o} is ${v}, not ${P}.`]), `${R}. It is ${P}, the same as ${a} ${X} ${m}.`);
 };
 /** "4 × 80 = 8 × ___" (the factors moved) or "4 × 80 = 10 × ___". */
 const prMove: Gen = (rnd, level) => {
@@ -219,7 +218,7 @@ const pgKey: Gen = (rnd, level) => {
 const T10 = {
   pt: Q6(ptFact, ptCount, ptMiss, ptNext, ptZero, ptFirst),
   pv: Q6(pvTens, pvProd, pvWhich, pvStory, pvMost, pvTwo),
-  pr: Q6(prAssoc, prBlank, prComm, prDist, prNot, prMove),
+  pr: Q6(prAssoc, prBlank, prComm, prDist, prSame, prMove),
   pg: Q6(pgRow, pgWhich, pgMore, pgBoth, pgPics, pgKey),
 };
 

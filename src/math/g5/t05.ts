@@ -102,7 +102,7 @@ const zeMany: Gen = (rnd, level) => {
 const zeSame: Gen = (rnd, level) => {
   const { a, f } = fact(rnd), N = a * f * 10 ** int(rnd, 2, 3), d = a * 10, q = N / d;
   return vq(level, form(rnd, `Which division has the same quotient as ${dv(N, d)}?`, `Which division is equal to ${dv(N, d)}?`), dv(N / 10, a),
-    [[dv(N, a), `Only one number lost its zero: ${dv(N, a)} = ${cm(q * 10)}.`], [dv(N * 10, d), `Only the dividend changed: ${dv(N * 10, d)} = ${cm(q * 10)}.`], q >= 100 ? [dv(N / 10, d), `Only one number lost its zero: ${dv(N / 10, d)} = ${cm(q / 10)}.`] : [dv(N / 100, a), `The dividend lost two zeros and the divisor only one: ${dv(N / 100, a)} = ${cm(q / 10)}.`]],
+    [[dv(N, a), `Only one number lost its zero: ${dv(N, a)} = ${cm(q * 10)}.`], [dv(N * 100, d), `Only the dividend changed: ${dv(N * 100, d)} = ${cm(q * 100)}.`], q >= 100 ? [dv(N / 10, d), `Only one number lost its zero: ${dv(N / 10, d)} = ${cm(q / 10)}.`] : [dv(N / 100, a), `The dividend lost two zeros and the divisor only one: ${dv(N / 100, a)} = ${cm(q / 10)}.`]],
     `Divide both numbers by 10: ${dv(N / 10, a)}. Both quotients are ${cm(q)}.`);
 };
 const ZF: [number, number][] = [[4, 5], [5, 4], [5, 6], [6, 5], [5, 8], [8, 5]];

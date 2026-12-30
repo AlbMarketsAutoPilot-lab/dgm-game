@@ -443,11 +443,11 @@ const prBlank = (p: number): Gen => (rnd, level) => {
   ][p] as [string, number, Cand[]];
   return nqC(level, `${q}. What number goes in the blank?`, r, c, `The blank is ${cm(r)}. ${PW[p]}`, p === 2 ? 10 ** Math.max(0, len(r) - 2) : 1);
 };
-/** "Which is NOT equal to 8 × 2,350?" */
-const prNot: Gen = (rnd, level) => {
-  const k = pick(rnd, [4, 6, 8, 9]), [f, g] = k === 4 ? [2, 2] : k === 6 ? [2, 3] : k === 8 ? [2, 4] : [3, 3], n = num(rnd, 4), lead = parts(n)[0], R = `${PT(k, lead)} + ${cm(n - lead)}`;
-  const w = `${R} multiplies only ${cm(lead)} by ${k}: it is ${cm(k * lead + n - lead)}, but ${T(k, n)} = ${cm(k * n)}.`;
-  return textQ(level, `Which is NOT equal to ${T(k, n)}?`, R, [[`${cm(n)} ${X} ${k}`, `The order may change: that is equal. ${w}`], [`${PT(k, lead)} + ${PT(k, n - lead)}`, `Both parts are multiplied: that is equal. ${w}`], [`${f} ${X} ${g} ${X} ${cm(n)}`, `${f} ${X} ${g} = ${k}: that is equal. ${w}`]], `${R}. ${w}`);
+/** "Which is equal to 8 × 2,350?" */
+const prSame: Gen = (rnd, level) => {
+  const k = pick(rnd, [4, 6, 8, 9]), [f, g] = k === 4 ? [2, 2] : k === 6 ? [2, 3] : k === 8 ? [2, 4] : [3, 3], n = num(rnd, 4), lead = parts(n)[0], rest = n - lead;
+  const [R, w] = pick(rnd, [[`${PT(k, lead)} + ${PT(k, rest)}`, `Both parts of ${cm(n)} are multiplied by ${k}: that is ${T(k, n)} = ${cm(k * n)}.`], [`${f} ${X} ${g} ${X} ${cm(n)}`, `${f} ${X} ${g} = ${k}, so that is ${T(k, n)} = ${cm(k * n)}.`]] as [string, string][]);
+  return textQ(level, `Which is equal to ${T(k, n)}?`, R, shuffled(rnd, [[`${PT(k, lead)} + ${cm(rest)}`, `That multiplies only ${cm(lead)} by ${k}. ${w}`], [`${cm(lead)} + ${PT(k, rest)}`, `That multiplies only ${cm(rest)} by ${k}. ${w}`], [`${f} ${X} ${g + 1} ${X} ${cm(n)}`, `${f} ${X} ${g + 1} = ${f * (g + 1)}, not ${k}. ${w}`]]), `${R}. ${w}`);
 };
 
 // ---- 3-7: choose a strategy ----
@@ -515,7 +515,7 @@ const T3 = {
   w4: Q(sEq(4), sEq(4), sTimes(4), sLeft(4), sTwo(4, 3), sCmp(4)),
   mp: Q(mpTen(false), mpTen(false), mpTen(true), mpDist(4), mpSplit, mpFour),
   cp: Q(cpProd(1, true), cpBlank(2), cpProd(2, false), cpWhich(true), cpProd(3, true, true), cpFix),
-  pr: Q(prBlank(0), prName([0, 3]), prBlank(1), prWhich, prBlank(2), prNot),
+  pr: Q(prBlank(0), prName([0, 3]), prBlank(1), prWhich, prBlank(2), prSame),
   cs: Q(mProd(2, 1), csWay(2), mProd(3, 2), csComp(3), mProd(4, 2), csComp(4)),
   cw: Q(sEq(2), sTimes(3), sEq(4), sLeft(3), sCmp(3), sTwo(4, 2)),
   ms: Q(msLeft, msBoth, msGroups, msMore, msThree, msChange),

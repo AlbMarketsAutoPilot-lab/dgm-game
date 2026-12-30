@@ -191,7 +191,7 @@ export function checkT1(q0: Question): boolean | null {
     if (/an? addition|Which addition/.test(s)) expect(/ \+ /.test(q.answer) && !/ − /.test(q.answer)).toBe(true); if (/multiplication/.test(s)) expect(/ × /.test(q.answer) && !/÷/.test(q.answer)).toBe(true);
     return val(ev(g[0]));
   }
-  if (G(new RegExp(`^Which quotient is NOT equal to (${SN})\\?$|^Three of these quotients are equal to (${SN})\\. Which one is not\\?$`))) return pred((o) => !near(ev(o), num(g[0])));
+  if (G(new RegExp(`^Which quotient is equal to (${SN})\\?$|^Only one of these quotients is equal to (${SN})\\. Which one\\?$`))) return pred((o) => near(ev(o), num(g[0])));
   if (G(new RegExp(`equal to (${SN}): (.+?)(?:\\?$|\\. How many are there\\?$)`))) return val(g[1].split(", ").filter((x) => near(ev(x), num(g[0]))).length);
   if (/^Which equation is false\?$|^Three of these equations are true\. Which one is false\?$/.test(s)) return pred((o) => !holds(o));
   if (G(/^Which multiplication checks that (.+?) ÷ (.+?) = (.+)\?$|^(.+?) ÷ (.+?) = (.+?)\. With which multiplication/)) { const [a, b, c] = g.map(ev); expect(near(a / b, c)).toBe(true); return pred((o) => { const [l, r] = o.split(" = "), p = parts(l); return p.op === "×" && near(p.a, c) && near(p.b, b) && near(ev(r), a) && holds(o); }); }

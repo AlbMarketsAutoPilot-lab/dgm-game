@@ -15,6 +15,7 @@
 // use numbers past the questions' ranges (3-digit divisions, ten thousands, sevenths and ninths, ninths of a turn).
 // No measurement units (angles are in degrees only). New picture kinds lines, turn, amodel (src/render/art-lines.ts),
 // and fbar's second color (k2). ====
+import { offWays } from "../distinct";
 import type { CountPic } from "../../render/art-count";
 import type { LFig, LPt } from "../../render/art-lines";
 import { ex, type GkChapter, int, NAMES, pick, type Rnd, shuffled, six } from "../gk";
@@ -277,7 +278,7 @@ const wpCost: Gen = (rnd, level) => {
 
 // ---- 17-6: adding fractions on strips ----
 const DEN = [3, 4, 5, 6, 8, 10, 12];
-const fSlips = (a: number, b: number, n: number, w: string): TCand[] => [[f(a + b, 2 * n), `Only the top numbers are added: the parts stay ${n}ths of the same whole. ${w}`], [f(Math.abs(a - b), n), `That subtracts; add the parts. ${w}`], [f(a + b + 1, n), `That is one part too many. ${w}`], [f(a * b, n), `That multiplies; add the parts. ${w}`]];
+const fSlips = (a: number, b: number, n: number, w: string): TCand[] => [[f(a + b, 2 * n), `Only the top numbers are added: the parts stay ${n}ths of the same whole. ${w}`], [f(Math.abs(a - b), n), `That subtracts; add the parts. ${w}`], [f(a + b + 1, n), `That is one part too many. ${w}`], [f(a * b, n), `That multiplies; add the parts. ${w}`], [f(a + b + 2, n), `That is two parts too many. ${w}`]];
 const addW = (a: number, b: number, n: number) => `${pt(a)} and ${pt(b, "more ")} of the same size are ${pt(a + b)}: ${f(a + b, n)}.`;
 /** "The bar shows 2/6 and 3/6 more. What is 2/6 + 3/6?" */
 const afBar: Gen = (rnd, level) => {
@@ -287,7 +288,7 @@ const afBar: Gen = (rnd, level) => {
 /** "What is 1/5 + 1/5 + 1/5?" */
 const afUnits: Gen = (rnd, level) => {
   const n = pick(rnd, DEN), k = int(rnd, 2, Math.min(4, n - 1)), w = `${k} parts of ${f(1, n)} are ${f(k, n)}.`;
-  return textQ(level, `What is ${units(k, n)}?`, f(k, n), [[f(k, k * n), `Only the top numbers are added: each part is still ${f(1, n)}. ${w}`], [f(1, n), `That is one part; there are ${k}. ${w}`], [f(k + 1, n), `That is one part too many. ${w}`]], `${f(k, n)}. ${w}`);
+  return textQ(level, `What is ${units(k, n)}?`, f(k, n), [[f(k, k * n), `Only the top numbers are added: each part is still ${f(1, n)}. ${w}`], [f(1, k * n), `Each part is still ${f(1, n)}, and there are ${k}. ${w}`], [f(k + 1, n), `That is one part too many. ${w}`]], `${f(k, n)}. ${w}`);
 };
 /** "3/8 + ___ = 7/8. What fraction goes in the blank?" */
 const afMiss: Gen = (rnd, level) => {
@@ -319,7 +320,7 @@ const afLeft: Gen = (rnd, level) => {
 /** "Which sum of unit fractions is equal to 3/5?" */
 const ufWhich: Gen = (rnd, level) => {
   const n = pick(rnd, DEN), k = int(rnd, 2, Math.min(4, n - 1)), w = `${f(k, n)} is ${k} parts of ${f(1, n)}: ${units(k, n)}.`;
-  return textQ(level, `Which sum of unit fractions is equal to ${f(k, n)}?`, units(k, n), [[units(k - 1, n), `That is only ${k - 1} parts: ${f(k - 1, n)}. ${w}`], [units(k + 1, n), `That is ${k + 1} parts: ${f(k + 1, n)}. ${w}`], [`${f(k, n)} + ${f(1, n)}`, `That is ${f(k + 1, n)}, and ${f(k, n)} is not a unit fraction. ${w}`]], `${units(k, n)}. ${w}`);
+  return textQ(level, `Which sum of unit fractions is equal to ${f(k, n)}?`, units(k, n), [[units(k - 1, n), `That is only ${k - 1} parts: ${f(k - 1, n)}. ${w}`], [units(k + 1, n), `That is ${k + 1} parts: ${f(k + 1, n)}. ${w}`], [`${f(k, n)} + ${f(k, n)}`, `That is ${f(2 * k, n)}, and ${f(k, n)} is not a unit fraction. ${w}`]], `${units(k, n)}. ${w}`);
 };
 /** "How many 1/8 are in 5/8?" */
 const ufHow: Gen = (rnd, level) => {
@@ -361,12 +362,11 @@ const dmOther: Gen = (rnd, level) => {
   const c: TCand[] = [[sumOf(a, k - a + 1)(n), `That is ${k + 1} parts. ${w}`], [sumOf(a, k - a - 1)(n), `That is ${k - 1} parts. ${w}`], [sumOf(a + 1, k - a)(n), `That is ${k + 1} parts. ${w}`], [`${f(a, k)} + ${f(k - a, k)}`, `The bottom number tells the size of the parts: it stays ${n}. ${w}`]];
   return textQ(level, `Which is another way to write ${f(k, n)}?`, R0, c.filter(([o]) => !/(^|\s)0\//.test(o)), `${R0}. ${w}`);
 };
-/** "Which way of writing 7/10 is NOT correct?" */
-const dmNot: Gen = (rnd, level) => {
-  const n = pick(rnd, [6, 8, 10, 12]), k = int(rnd, 5, n - 1), a = int(rnd, 1, k - 2), bad = sumOf(a, k - a + 1)(n);
-  const ok = shuffled(rnd, [sumOf(1, k - 1)(n), sumOf(2, k - 2)(n), sumOf(1, 1, k - 2)(n), sumOf(3, k - 3)(n)].filter((o, i, l) => l.indexOf(o) === i && !/(^|\s)0\//.test(o) && o !== bad)).slice(0, 3);
-  const w = `${bad} is ${k + 1} parts, not ${k}. The others each make ${k} parts.`;
-  return textQ(level, `Which way of writing ${f(k, n)} is NOT correct?`, bad, ok.map((o): TCand => [o, `${o} is ${k} parts: it is ${f(k, n)}. ${w}`]), `${bad}. ${w}`);
+/** "Which way of writing 7/10 is correct?" */
+const dmYes: Gen = (rnd, level) => {
+  const n = pick(rnd, [6, 8, 10, 12]), k = int(rnd, 5, n - 1), ways = shuffled(rnd, [sumOf(1, k - 1)(n), sumOf(2, k - 2)(n), sumOf(1, 1, k - 2)(n), sumOf(3, k - 3)(n)]);
+  const w = `${ways[0]} is ${k} parts: it is ${f(k, n)}.`;
+  return textQ(level, `Which way of writing ${f(k, n)} is correct?`, ways[0], offWays(rnd, ways, (o, v) => `${o} is ${Math.round(v * n)} parts, not ${k}. ${w}`), `${ways[0]}. ${w}`);
 };
 /** "7/8 = ___/8 + 2/8 + 1/8. What number goes in the blank?" */
 const dmThree: Gen = (rnd, level) => {
@@ -576,7 +576,7 @@ const T17 = {
   wp: Q6(wpUp(12, 40), wpDown, wpLeft, wpUp(41, 99), wpMore, wpCost),
   af: Q6(afBar, afUnits, afMiss, afWhole, afStory, afLeft),
   uf: Q6(ufWhich, ufHow, ufBar, ufUnit, ufMore, ufStory),
-  dm: Q6(dmBlank, dmOther, dmNot, dmThree, dmMixed, dmStory),
+  dm: Q6(dmBlank, dmOther, dmYes, dmThree, dmMixed, dmStory),
   gl: Q6(glWhat, glDef, glName, glAngle, glEnds, glRays),
   ak: Q6(akPic, akDeg, akWhich, akClock, akSum, akWhen),
   fa: Q6(faOne, faUnit, faPic, faFrac, faMany(false), faMany(true)),

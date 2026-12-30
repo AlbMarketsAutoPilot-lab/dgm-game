@@ -6,6 +6,7 @@
 // mistakes named, open number lines with any jumps (through a ten, ahead to a ten and back), compensation, both numbers
 // broken apart, ways to make a number, input/output tables, two-step stories, three one-digit numbers past 20, and
 // addition sentences argued and fitted to stories and pictures ====
+import { offWays } from "../distinct";
 import { cap, ex, type GkChapter, int, NAMES, pick, type Rnd, shuffled, six } from "../gk";
 import type { IntroPart, Level, Question } from "../course";
 import { numQ, textQ } from "../g1";
@@ -162,7 +163,7 @@ function revBreak(rnd: Rnd, level: Level, a: number, k: number): Question {
 function fixBreak(rnd: Rnd, level: Level, a: number, k: number): Question {
   const who = pick(rnd, NAMES), u = 10 - dO(a), r = k - u, x = pick(rnd, [u + 1, u - 1, u + 2, u - 2].filter((v) => v >= 1 && v < k && v !== r)), f = (p: number, q: number) => `${a} + ${p} + ${q}`;
   return textQ(level, `${who} adds ${a} + ${k} as ${f(x, k - x)}. That does not make the next ten. Which way does?`, f(u, r), shuffled(rnd, [
-    [f(x, k - x), `That is ${who}'s way: ${a} + ${x} = ${a + x}, not a ten.`], [f(r, u), `${a} + ${r} = ${a + r}: not a ten.`], [f(u, r + 1), `${u} + ${r + 1} = ${k + 1}, not ${k}.`], [f(u, r - 1), `${u} + ${r - 1} = ${k - 1}, not ${k}.`]].filter(([o]) => o !== f(u, r) && !/ \+ 0\b/.test(o))),
+    [f(u, k), `That adds ${u} and then all of ${k}: ${u} more than ${k}.`], [f(u, r + 1), `${u} + ${r + 1} = ${k + 1}, not ${k}.`], [f(u + 1, r + 1), `${a} + ${u + 1} = ${a + u + 1}: past the ten.`], [f(u, r + 3), `${u} + ${r + 3} = ${k + 3}, not ${k}.`], [f(u, r - 1), `${u} + ${r - 1} = ${k - 1}, not ${k}.`]].filter(([o]) => o !== f(u, r) && !/ \+ 0\b/.test(o))),
     `${f(u, r)}. ${a} + ${u} = ${up10(a)}, then + ${r} = ${a + k}.`);
 }
 /** "Mei adds 9 to a number in the 60s by breaking 9 into 3 and 6 to make the next ten. What is the sum?" */
@@ -278,13 +279,11 @@ function bothChange(rnd: Rnd, level: Level, a: number, b: number): Question {
 }
 
 // ---- 3-5: ways to make a number, input and output tables ----
-/** "Which is NOT a way to make 64?" (three two-digit sums make it; one is 10 or 1 off). */
+/** "Which is a way to make 64?" (one two-digit sum makes it; three are 10 or a few off). */
 function notWay(rnd: Rnd, level: Level, n: number): Question {
   const ways: string[] = [];
   while (ways.length < 3) { const a = int(rnd, 12, n - 12); if (dO(a) && dO(n - a) && !ways.includes(`${a} + ${n - a}`)) ways.push(`${a} + ${n - a}`); }
-  let bad = "";
-  while (!bad) { const a = int(rnd, 12, n - 12), d = pick(rnd, [10, -10, 1]); if (dO(a) && dO(n - a + d) && n - a + d >= 11) bad = `${a} + ${n - a + d}`; }
-  return textQ(level, `Which is NOT a way to make ${n}?`, bad, ways.map((o) => [o, `${o} = ${n}: it is a way.`]), `${bad}. It makes ${ev(bad)}, not ${n}.`);
+  return textQ(level, `Which is a way to make ${n}?`, ways[0], offWays(rnd, ways, (o, v) => `${o} = ${v}, not ${n}.`, 100), `${ways[0]}. ${ways[0]} = ${n}.`);
 }
 /** "Which two numbers make 64? 27, 37, 18, 46" */
 function pair2(rnd: Rnd, level: Level, n: number): Question {

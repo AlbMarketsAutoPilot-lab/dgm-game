@@ -206,10 +206,10 @@ const idDown: Gen = (rnd, level) => {
   const [x, y] = pick(rnd, EQ.filter(([a, b]) => b[0] !== a[0] && a[1] >= 3)), why = `${whyEq(x, y)} So ${S(y)} is ${S(x)}.`, b = x[1];
   return tq(level, `Which fraction is equivalent to ${S(y)}?`, S(x), [[f(y[0], b), `Keeping the top number does not keep the size: 1/${b} parts are bigger. ${why}`], [f(x[0] + 1, b), `One part too many. ${why}`], [f(x[0] - 1, b), `One part too few. ${why}`], [f(b - x[0], b), `That is the rest of the whole. ${why}`], [f(x[0], y[1]), `The bottom number must be ${b}: parts of 1/${b}. ${why}`], [f(x[0], y[1] + 1), why]], why);
 };
-const idNot: Gen = (rnd, level) => {
-  const [b, ...rest] = shuffled(rnd, HALF), keep = rest, n = pick(rnd, [3, 4, 6, 8]), k = re(() => { const k = int(rnd, 1, n - 1); return 2 * k !== n ? k : undefined; });
-  const why = `${f(k, n)} is not half of the whole: ${k} is not half of ${n}.`;
-  return tq(level, `Which fraction is NOT equivalent to ${S(b)}?`, f(k, n), keep.map((x): TCand => [S(x), `${S(x)} is half of the whole, like ${S(b)}: ${x[0]} is half of ${x[1]}.`]), why);
+const idHalf: Gen = (rnd, level) => {
+  const [b, x] = shuffled(rnd, HALF), why = `${x[0]} is half of ${x[1]}, so ${S(x)} is half of the whole, like ${S(b)}.`;
+  const no = shuffled(rnd, [3, 4, 6, 8].flatMap((n) => Array.from({ length: n - 1 }, (_, i) => [i + 1, n]).filter(([k]) => 2 * k !== n)));
+  return tq(level, `Which fraction is equivalent to ${S(b)}?`, S(x), no.map(([k, n]): TCand => [f(k, n), `${f(k, n)} is not half of the whole: ${k} is not half of ${n}. ${why}`]), why);
 };
 const idThree: Gen = (rnd, level) => {
   const l = shuffled(rnd, HALF).slice(0, 3).sort((a, b) => a[1] - b[1]), why = `Each fraction is half of the whole: its top number is half of its bottom number.`;
@@ -839,7 +839,7 @@ const T13 = {
   fs: Q6(fsRead, fsHow, fsPick, fsDen, fsPair, fsSays),
   at: Q6(atRead, atHow, atPick, atTrue, atFour, atCut),
   om: Q6(omRead, omSq, omEach, omTrue, omWhite, omMore),
-  id: Q6(idWhich, idPair, idDown, idNot, idThree, idSays),
+  id: Q6(idWhich, idPair, idDown, idHalf, idThree, idSays),
   of: Q6(ofBlank, ofDen, ofCutN, ofCutF, ofBack, ofWhite),
   nl: Q6(nlDot, nlPt, nlWhich, nlSays, nlThree, nlTwo),
   nf: Q6(nfBlank, nfBox, nfDen, nfDown, nfPast, nfTwo),

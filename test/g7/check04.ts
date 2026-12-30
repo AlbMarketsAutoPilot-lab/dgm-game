@@ -69,7 +69,6 @@ export function checkT4(q: Question, id: string): boolean | null {
   const say = (t: string) => (/not true|equations are always true/.test(s) ? t.replace(A, "") : t); // the false equation itself
   worked(say(clean(q.right))); for (const w of q.wrong) worked(say(clean(w.text)));
   const is = (e: string) => { expect(eq(A, e), `${s} = ${A}, not ${e}`).toBe(true); for (const w of W) expect(eq(w, e), `${s}: ${w} is right, too`).toBe(false); return true; };
-  const isNo = (e: string) => { expect(eq(A, e), `${s}: ${A} is equivalent`).toBe(false); for (const w of W) expect(eq(w, e), `${s}: ${w} is not equivalent`).toBe(true); return true; };
   const isN = (v: number) => { expect(near(num(A), v), `${s} = ${A}, not ${v}`).toBe(true); for (const w of W) expect(near(num(w), v), `${s}: ${w}`).toBe(false); return true; };
   const only = (f: (o: string) => boolean) => { expect(f(A), `${s}: ${A}`).toBe(true); for (const w of W) expect(f(w), `${s}: ${w}`).toBe(false); return true; };
   /** a simplest form has each letter once and no parentheses */
@@ -110,7 +109,7 @@ export function checkT4(q: Question, id: string): boolean | null {
   }
   if (ch === "8.1") {
     const n = s.match(/\d+(?:\.\d+)?/g) ?? [];
-    if ((m = /^A frame is ([a-z]) wide and (.+) high/.exec(s)) || (m = /^A poster has the width ([a-z]) and the height (.+?)\. Three/.exec(s))) return isNo(`2${m[1]} + 2(${m[2]})`);
+    if ((m = /^A frame is ([a-z]) wide and (.+) high/.exec(s)) || (m = /^A poster has the width ([a-z]) and the height (.+?)\. Only/.exec(s))) return is(`2${m[1]} + 2(${m[2]})`);
     if ((m = /cost ([a-z]) dollars\. Now it costs ([\d.]+)([a-z]) dollars/.exec(s))) { expect(m[1]).toBe(m[3]); const c = Number(m[2]) * 100 - 100; return only((o) => { const x = /^([\d.]+)% (more|less) than before$/.exec(o)!; return near(Number(x[1]) * (x[2] === "more" ? 1 : -1), c); }); }
     if ((m = /n shirts for \$(\d+) each, pays \$(\d+) .* gets \$(\d+) off the total\. (\w+) writes (.+), (\w+) writes (.+?)\. Who/.exec(s))) { const g = `${m[1]}n + ${m[2]}n − ${m[3]}`, a = eq(m[5], g), b = eq(m[7], g); expect(A).toBe(a && b ? "Both of them" : a ? `Only ${m[4]}` : b ? `Only ${m[6]}` : "Neither of them"); expect([...all].sort()).toEqual([`Only ${m[4]}`, `Only ${m[6]}`, "Both of them", "Neither of them"].sort()); return true; }
     if ((m = /for ([a-z]) dollars and adds (\d+)%\. Later it takes (\d+)% off that price\.(?: The new price is (.+)\. Which)?/.exec(s))) { const e = `(${m[1]} + ${m[2]}${m[1]} ÷ 100) × (100 − ${m[3]}) ÷ 100`; if (m[4]) expect(eq(m[4], e), s).toBe(true); return is(e); }
@@ -120,10 +119,10 @@ export function checkT4(q: Question, id: string): boolean | null {
   }
   // ---- equivalent expressions ----
   if ((m = /^For ([a-z] = −?\d+), both (.+) and (.+) have the value (−?\d+)\. /.exec(s))) { const g = giv(m[1]), y = num(m[4]); expect(near(ev(m[2], g), y) && near(ev(m[3], g), y), s).toBe(true); expect(A).toBe(eq(m[2], m[3]) ? "Yes, the distributive property shows it" : "No, other values give different results"); return true; }
-  if ((m = /^Which number makes (.+) equivalent to (.+)\?$/.exec(s)) || (m = /^(.+) is the same as (.+) for every/.exec(s)) || (m = /^The simplest form of (.+) is (.+)\. Which number/.exec(s)) || (m = /^(.*___.*) = (.+) is true for every .* number/.exec(s)))
+  if ((m = /^Which number makes (.+) equivalent to (.+)\?$/.exec(s)) || (m = /^(?!Only one)(.+) is the same as (.+) for every/.exec(s)) || (m = /^The simplest form of (.+) is (.+)\. Which number/.exec(s)) || (m = /^(.*___.*) = (.+) is true for every .* number/.exec(s)))
     return only((o) => { const [l, r] = m!.slice(1).map((x) => x.replace("___", x.startsWith("___(") ? o : `(${o})`)); return eq(l, r); });
   if ((m = /^Which number multiplied by \((.+)\) gives (.+)\?$/.exec(s))) return only((o) => eq(`(${o}) × (${m![1]})`, m![2]));
-  if ((m = /^Which expression is not equivalent to (.+)\?$/.exec(s)) || (m = /^Three of these are the same as (.+) for every/.exec(s))) return isNo(m[1]);
+  if ((m = /^Only one of these is the same as (.+) for every/.exec(s))) return is(m[1]);
   if ((m = /^Which expression (?:is equivalent to|always has the same value as) (.+)\?$/.exec(s))) return is(m[1]);
   // ---- properties ----
   if (ch === "2.2") {
@@ -145,8 +144,7 @@ export function checkT4(q: Question, id: string): boolean | null {
     if ((m = /^Factor out (.+) from (.+)\.$/.exec(s))) { expect(A.startsWith(`${m[1]}(`), A).toBe(true); return is(m[2]); }
     if ((m = /^Write (.+) as a product with the factor (.+)\.$/.exec(s))) { expect(A.startsWith(`${m[2]}(`), A).toBe(true); return is(m[1]); }
     if ((m = /^Which expression is a factor of (.+)\?$/.exec(s)) || (m = /^(.+) is an integer times one/.exec(s))) return only((o) => inSum(o, m![1]));
-    if ((m = /^Factor (.+)\. (?:Use|Take)/.exec(s)) || (m = /greatest common factor (?:out )?of (.+?)(?:\. What| in front)/.exec(s)) || (m = /^Which way to write (.+) is factored/.exec(s)) || (m = /are equal to (.+)\. Which one cannot/.exec(s))) {
-      if (/All four|Which way/.test(s)) for (const o of all) expect(eq(o, m[1]), o).toBe(true);
+    if ((m = /^Factor (.+)\. (?:Use|Take)/.exec(s)) || (m = /greatest common factor (?:out )?of (.+?)(?:\. What| in front)/.exec(s)) || (m = /^Which product is (.+?)(?:, factored completely| and cannot be factored any more)\?$/.exec(s))) {
       return only((o) => { const x = /^\d+\((.+)\)$/.exec(o)!; return eq(o, m![1]) && cont(x[1]) === 1; });
     }
   }

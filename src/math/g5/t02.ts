@@ -633,7 +633,7 @@ const asFour: Gen = (rnd, level) => {
 const asWhich: Gen = (rnd, level) => {
   const a = dv(rnd, 14, 30, 2), b = dv(rnd, 2, 6, 1), c = dv(rnd, 1, 5, 3), T = a - b + c, [A, B, Cc] = [a, b, c].map(D3);
   return tq(level, form(rnd, `Which expression has a value of ${D3(T)}?`, `Which expression is equal to ${D3(T)}?`), `${A} − ${B} + ${Cc}`, shuffled(rnd, [
-    [`${A} − (${B} + ${Cc})`, `That is ${D3(a - b - c)}: the parentheses take ${Cc} away too.`], [`${A} + ${B} − ${Cc}`, `That is ${D3(a + b - c)}.`], [`${A} − ${B} − ${Cc}`, `That is ${D3(a - b - c)}.`]] as TCand[]),
+    [`${A} − (${B} + ${Cc})`, `That is ${D3(a - b - c)}: the parentheses take ${Cc} away too.`], [`${A} + ${B} − ${Cc}`, `That is ${D3(a + b - c)}.`], [`${A} + ${B} + ${Cc}`, `That is ${D3(a + b + c)}.`]] as TCand[]),
   `${A} − ${B} = ${D3(a - b)}, and ${D3(a - b)} + ${Cc} = ${D3(T)}.`);
 };
 const asStory: Gen = (rnd, level) => {

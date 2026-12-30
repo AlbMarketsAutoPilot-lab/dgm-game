@@ -138,12 +138,12 @@ function blankRep(rnd: Rnd, level: Level): Question {
   return ask ? nq(level, `What number goes in the blank? ${rep(n, k)} = ${k} ${X} ___`, n, [[k, `${k} is how many times ${n} is added. ${why}`], [k * n, `${k * n} is the total. ${why}`], [n + 1, why], [n - 1, why]], `${n}. ${why}`)
     : nq(level, `What number goes in the blank? ${rep(n, k)} = ___ ${X} ${n}`, k, [[n, `${n} is the number added. ${why}`], [k * n, `${k * n} is the total. ${why}`], [k - 1, `Count the ${n}s again. ${why}`], [k + 1, `Count the ${n}s again. ${why}`]], `${k}. ${why}`);
 }
-/** "Which is NOT the same as 4 × 8?" */
+/** "Which is the same as 4 × 8?" */
 function notSame(rnd: Rnd, level: Level): Question {
-  const [k, n] = kn(rnd, [3, 4], [6, 9]), s = k * n, bad = rnd() < 0.5 ? `${k} + ${n}` : `${k - 1} ${X} ${n} + 1`, bv = bad.includes(X) ? (k - 1) * n + 1 : k + n;
-  const same = (o: string, how: string): [string, string] => [o, `It is the same: ${how} = ${s}. ${bad} is ${bv}.`];
-  return textQ(level, `Which is NOT the same as ${k} ${X} ${n}?`, bad, [same(rep(n, k), `${n} added ${k} times`), same(`${k - 1} ${X} ${n} + ${n}`, `${k - 1} groups of ${n} and one more group`), same(`${k + 1} ${X} ${n} ${M} ${n}`, `${k + 1} groups of ${n} and one group taken away`)],
-    `${bad}. It is ${bv}, but ${k} ${X} ${n} = ${s}. ${bad.includes(X) ? `One more group adds ${n}, not 1.` : `${X} is not +.`}`);
+  const [k, n] = kn(rnd, [3, 4], [6, 9]), s = k * n, e = `${k} ${X} ${n}`, no = (o: string, v: number, why: string): [string, string] => [o, `It is ${v}, but ${e} = ${s}. ${why}`];
+  const [R, how] = pick(rnd, [[rep(n, k), `${n} added ${k} times`], [`${k - 1} ${X} ${n} + ${n}`, `${k - 1} groups of ${n} and one more group`], [`${k + 1} ${X} ${n} ${M} ${n}`, `${k + 1} groups of ${n} and one group taken away`]] as [string, string][]);
+  return textQ(level, `Which is the same as ${e}?`, R, shuffled(rnd, [no(`${k} + ${n}`, k + n, `${X} is not +.`), no(`${k - 1} ${X} ${n} + 1`, (k - 1) * n + 1, `One more group adds ${n}, not 1.`), no(`${k + 1} ${X} ${n} ${M} 1`, (k + 1) * n - 1, `One group less takes away ${n}, not 1.`), no(rep(n, k - 1), (k - 1) * n, `Add ${n} ${k} times.`)]),
+    `${R}. It is ${how}: ${s}, the same as ${e}.`);
 }
 
 // ---- 1-1: expressions for equal groups ----
@@ -400,10 +400,11 @@ function arrExprCover(rnd: Rnd, level: Level): Question {
   const t = T(rnd), [r, c] = kn(rnd, [4, 5], [6, 9]), h = int(rnd, 1, 2), why = `${r} rows of ${c}, the hidden rows too: ${r} ${X} ${c} (${r * c}).`;
   return textQ(level, `A card hides some rows of the array. It has ${r} rows in all. Which expression tells how many ${P(t)} are in the whole array?`, `${r} ${X} ${c}`, [[`${r - h} ${X} ${c}`, `That is only the rows you can see. ${why}`], [`${r} + ${c}`, `Equal rows: multiply, do not add. ${why}`], [`${r} ${X} ${r}`, `Each row has ${c}, not ${r}. ${why}`]], `${r} ${X} ${c}. ${why}`, { pic: arr(t, r, c, h) });
 }
-/** "Which expression does NOT tell how many stars are in the array?" */
+/** "Which expression tells how many stars are in the array?" */
 function arrExprNot(rnd: Rnd, level: Level): Question {
   const t = T(rnd), [r, c] = kn(rnd, [3, 4], [6, 9]), s = r * c;
-  return textQ(level, `Which expression does NOT tell how many ${P(t)} are in the array?`, `${r} + ${c}`, [[`${r} ${X} ${c}`, `It tells it: ${r} rows of ${c} is ${s}. ${r} + ${c} is only ${r + c}.`], [`${c} ${X} ${r}`, `It tells it: ${c} columns of ${r} is ${s}. ${r} + ${c} is only ${r + c}.`], [rep(c, r), `It tells it: one ${c} for each row is ${s}. ${r} + ${c} is only ${r + c}.`]], `${r} + ${c}. It is ${r + c}, but the array has ${r} ${X} ${c} = ${s}.`, { pic: arr(t, r, c) });
+  const no = (e: string, v: number): [string, string] => [e, `It is ${v}. The array has ${r} rows of ${c}: ${r} ${X} ${c} = ${s}.`];
+  return textQ(level, `Which addition gives the number of ${P(t)} in the array?`, rep(c, r), shuffled(rnd, [no(`${r} + ${c}`, r + c), no(rep(c, r + 1), (r + 1) * c), no(rep(c + 1, r), r * (c + 1)), no(rep(c, r - 1), (r - 1) * c)].filter(([e]) => e.includes("+"))), `${rep(c, r)}. One ${c} for each of the ${r} rows: ${r} ${X} ${c} = ${s}.`, { pic: arr(t, r, c) });
 }
 /** "An array has 7 rows of 6. Which expression splits it into two smaller arrays?" */
 function arrExprSplit(rnd: Rnd, level: Level): Question {

@@ -264,12 +264,12 @@ function scrambled9(rnd: Rnd, level: Level): Question {
   const n = num9(rnd, 210, 999, (x) => t9(x) > 0 && o9(x) > 0 && o9(x) !== h9(x)), [h, t, o] = digits9(n), why = `${100 * h} is ${H9(h)}, ${10 * t} is ${Tn9(t)} and ${o} is ${On9(o)}: ${n}.`;
   return nq9(level, `${o} + ${10 * t} + ${100 * h} = ___`, n, [[Number(`${o}${t}${h}`), `That writes the digits in the order of the parts. Each part has its own place. ${why}`], [h + t + o, `That adds the digits. ${why}`], [n + 10, `Count the tens again. ${why}`], [n - 100, `Count the hundreds again. ${why}`]], `${n}. ${why}`, {}, 9999);
 }
-/** "Which is NOT equal to 562?" */
-function notEqual9(rnd: Rnd, level: Level): Question {
+/** "Which is equal to 562?" */
+function isEqual9(rnd: Rnd, level: Level): Question {
   const n = num9(rnd, 210, 999, (x) => t9(x) > 1 && o9(x) > 1 && t9(x) !== o9(x)), [h, t, o] = digits9(n), H = 100 * h, T = 10 * t;
-  const trues = [`${o} + ${H} + ${T}`, `${T} + ${o} + ${H}`, `${H} + ${o} + ${T}`, `${T} + ${H} + ${o}`];
-  const f = pick(rnd, [[`${H} + ${t} + ${o}`, H + t + o, `The ${t} is in the tens place: it is worth ${T}.`], [`${10 * h} + ${T} + ${o}`, 10 * h + T + o, `The ${h} is in the hundreds place: it is worth ${H}.`], [`${H} + ${10 * o} + ${t}`, H + 10 * o + t, `That swaps the tens and the ones.`]] as [string, number, string][]);
-  return textQ(level, `Which is NOT equal to ${n}?`, f[0], shuffled(rnd, trues).map((e) => [e, `This one is ${n}: the parts are ${H}, ${T} and ${o}, in another order.`]), `${f[0]}. It makes ${f[1]}, not ${n}. ${f[2]}`);
+  const right = pick(rnd, [`${o} + ${H} + ${T}`, `${T} + ${o} + ${H}`, `${H} + ${o} + ${T}`]);
+  const wrong = [[`${o} + ${H} + ${t}`, H + t + o, `The ${t} is in the tens place: it is worth ${T}.`], [`${T} + ${10 * h} + ${o}`, 10 * h + T + o, `The ${h} is in the hundreds place: it is worth ${H}.`], [`${t} + ${H} + ${10 * o}`, H + 10 * o + t, "That swaps the tens and the ones."]] as [string, number, string][];
+  return textQ(level, `Which is equal to ${n}?`, right, shuffled(rnd, wrong).map(([e, v, w]) => [e, `It makes ${v}, not ${n}. ${w}`]), `${right}. The parts are ${H}, ${T} and ${o}: together ${n}.`);
 }
 /** "300 + 140 + 6 = ___" */
 function nonStd9(rnd: Rnd, level: Level): Question {
@@ -627,7 +627,7 @@ const T9 = {
   values: (rnd: Rnd): Question[] => six((i, level) => [greatestDigit9, valueToDigit9, twoSame9, (r: Rnd, l: Level) => moreWorth9(r, l, false), twoValues9, firstLast9][i](rnd, level)),
   convert: (rnd: Rnd): Question[] => six((i, level) => [twoParts9, (r: Rnd, l: Level) => blankParts9(r, l, false), tensOnes9, (r: Rnd, l: Level) => blankParts9(r, l, true), (r: Rnd, l: Level) => overParts9(r, l, false), (r: Rnd, l: Level) => overParts9(r, l, true)][i](rnd, level)),
   // 9-4
-  expanded: (rnd: Rnd): Question[] => six((i, level) => [missHund9, scrambled9, notEqual9, nonStd9, missNonStd9, sameNonStd9][i](rnd, level)),
+  expanded: (rnd: Rnd): Question[] => six((i, level) => [missHund9, scrambled9, isEqual9, nonStd9, missNonStd9, sameNonStd9][i](rnd, level)),
   wordsToDig: (rnd: Rnd): Question[] => six((i, level) => [(r: Rnd, l: Level) => wordsTo9(r, l, false), (r: Rnd, l: Level) => wordsTo9(r, l, true), fixWords9, zerosQ9, moreWords9, wordDigit9][i](rnd, level)),
   digToWords: (rnd: Rnd): Question[] => six((i, level) => [missHWord9, digitsToWords9, missEnd9, expToWords9, nameMistake9, nextName9][i](rnd, level)),
   // 9-5

@@ -141,9 +141,9 @@ const eqEqual: Gen = (rnd, level) => {
   const w = int(rnd, 0, 9), t = int(rnd, 1, 9), v = w * 1000 + t * 100, p = pick(rnd, [2, 3]);
   return vq(level, `Which decimal is equal to ${D3(v)}?`, Dp(v, p), [[D3(w * 1000 + t * 10), `That puts the ${t} in the hundredths place.`], [D3(w * 1000 + t), `That puts the ${t} in the thousandths place.`], [D3(v * 10), "That moves the point."], [D3(v + 10), "That is one hundredth more."]], `Zeros at the end of a decimal do not change it: ${D3(v)} = ${Dp(v, p)}.`);
 };
-const eqNot: Gen = (rnd, level) => {
-  const w = int(rnd, 1, 9), t = int(rnd, 1, 9), v = w * 1000 + t * 100;
-  return tq(level, `Which decimal is NOT equal to ${D3(v)}?`, Dp(w * 1000 + t * 10, 2), shuffled(rnd, [[Dp(v, 2), `${Dp(v, 2)} is equal to ${D3(v)}: a 0 at the end does not change it.`], [Dp(v, 3), `${Dp(v, 3)} is equal to ${D3(v)}: zeros at the end do not change it.`], [`${w} ${t}/10`, `${w} ${t}/10 is ${D3(v)} written as a mixed number.`]] as TCand[]), `${Dp(w * 1000 + t * 10, 2)} has ${t} hundredths, not ${t} tenths.`);
+const eqMixed: Gen = (rnd, level) => {
+  const w = int(rnd, 1, 9), t = re(() => { const t = int(rnd, 1, 9); return t !== w ? t : undefined; }), v = w * 1000 + t * 100, why = `The ${t} is in the tenths place: ${D3(v)} = ${w} ${t}/10.`;
+  return tq(level, `Which mixed number is equal to ${D3(v)}?`, `${w} ${t}/10`, shuffled(rnd, [[`${w} ${t}/100`, `That is ${Dp(w * 1000 + t * 10, 2)}.`], [`${t} ${w}/10`, `That is ${D3(t * 1000 + w * 100)}: the two digits are switched.`], [`${w * 10} ${t}/10`, `That is ${D3(w * 10000 + t * 100)}.`]] as TCand[]), why);
 };
 const eqThou: Gen = (rnd, level) => {
   const p = int(rnd, 1, 2), v = p === 1 ? 100 * int(rnd, 1, 9) : re(() => { const x = 10 * int(rnd, 11, 99); return x % 100 ? x : undefined; });
@@ -324,7 +324,7 @@ const SHARE = [[4, 6], [6, 8], [6, 9], [4, 10], [8, 12], [9, 12], [6, 10], [10, 
 const ldShare: Gen = (rnd, level) => { const [m, n] = pick(rnd, SHARE); return ldQ(level, topOf(rnd, m), m, topOf(rnd, n), n); };
 const ldRename: Gen = (rnd, level) => {
   const [m, n] = pick(rnd, SHARE.filter(([m, n]) => lcm(m, n) <= 36)), a = topOf(rnd, m), b = topOf(rnd, n), L = lcm(m, n), P = (x: string, y: string) => `${x} and ${y}`;
-  return tq(level, `Rename ${fr(a, m)} and ${fr(b, n)} with their least common denominator.`, P(fr((a * L) / m, L), fr((b * L) / n, L)), shuffled(rnd, [[P(fr(a, L), fr(b, L)), "That changes the bottom numbers but not the top numbers."], [P(fr(a * n, m * n), fr(b * m, m * n)), `${m * n} is a common denominator, but not the least one.`], [P(fr((a * L) / m, L), fr(b, L)), `Multiply the top of ${fr(b, n)} too.`]] as TCand[]), `The least common denominator is ${L}: ${fr(a, m)} = ${fr((a * L) / m, L)} and ${fr(b, n)} = ${fr((b * L) / n, L)}.`);
+  return tq(level, `Rename ${fr(a, m)} and ${fr(b, n)} with their least common denominator.`, P(fr((a * L) / m, L), fr((b * L) / n, L)), shuffled(rnd, [[P(fr(a, L), fr(b, L)), "That changes the bottom numbers but not the top numbers."], [P(fr(a, L), fr((b * L) / n, L)), `Multiply the top of ${fr(a, m)} too.`], [P(fr((a * L) / m, L), fr(b, L)), `Multiply the top of ${fr(b, n)} too.`]] as TCand[]), `The least common denominator is ${L}: ${fr(a, m)} = ${fr((a * L) / m, L)} and ${fr(b, n)} = ${fr((b * L) / n, L)}.`);
 };
 const TRIO = [[2, 3, 4], [2, 3, 6], [2, 4, 6], [3, 4, 6], [2, 5, 10], [2, 3, 8], [3, 4, 8], [2, 4, 5], [2, 6, 9], [3, 6, 8], [4, 6, 8], [2, 3, 9], [3, 4, 12], [4, 5, 10], [2, 6, 8]];
 const ldThree: Gen = (rnd, level) => {
@@ -566,7 +566,7 @@ const voMore: Gen = (rnd, level) => {
 
 const T17 = {
   ex: Q6(exToExp, exToStd, exValue, exFromX, exMixed, exWords),
-  eq: Q6(eqEqual, eqNot, eqThou, eqPair, eqHund, eqClaim),
+  eq: Q6(eqEqual, eqMixed, eqThou, eqPair, eqHund, eqClaim),
   co: Q6(coTrue, coMost, coLeast, coOrder, coBox, coBetween),
   ab: Q6(abOne, abTenths, abPast, abPick, abWhole, abMissing),
   sb: Q6(sbOne, sbTenths, sbRegroup, sbWhole, sbAcross, sbAB),

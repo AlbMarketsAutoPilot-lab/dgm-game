@@ -93,7 +93,7 @@ export function checkT1(q0: Question, id: string): boolean | null {
     if (G(/^To write x = (\S+) as a fraction, you need a difference that is a whole number\. Which one is it\?$|^x = (\S+)\. Which difference is a whole number\?$/)) { const x = ev(g[0]); return pred((o) => isInt(ev(o, { x }))); }
     if (G(/^Which mixed number is equal to (\S+)\?$|^(\S+) is written as a mixed number in simplest form\. What is it\?$/)) { expect(simplest(q.answer) && / /.test(q.answer), q.answer).toBe(true); return val(ev(g[0])); }
     if (G(/^Which decimal is (?:the mixed number|equal to) (.+)\?$|^Write (?:the mixed number )?(.+) as a decimal\.$/)) { for (const o of all) expect(o.includes("/"), o).toBe(false); return val(ev(g[0])); }
-    if (G(/^Three of these numbers are equal to (\S+)\. Which one is not\?$|^Which number is NOT equal to (\S+)\?$/)) { const x = ev(g[0]); return pred((o) => !near(ev(o), x)); }
+    if (G(/^Only one of these numbers is equal to (\S+)\. Which one\?$|^Which fraction or mixed number is equal to (\S+)\?$/)) { const x = ev(g[0]); return pred((o) => near(ev(o), x)); }
     if (G(/^What is the (\d+)(st|nd|rd|th) digit after the decimal point of (\d+)\/(\d+)\?$/) || G(/^Write (\d+)\/(\d+) as a decimal\. Which digit is the (\d+)(st|nd|rd|th) one after the point\?$/)) {
       const [k, end, a, b] = s.startsWith("What") ? g : [g[2], g[3], g[0], g[1]], t = Number(k) % 100; expect(end, s).toBe(t > 10 && t < 14 ? "th" : ["th", "st", "nd", "rd"][t % 10] ?? "th");
       let r = Number(a), d = 0; for (let i = 0; i < Number(k); i++) { r *= 10; d = Math.floor(r / Number(b)); r %= Number(b); } return is(String(d));
@@ -186,7 +186,7 @@ export function checkT1(q0: Question, id: string): boolean | null {
     /** one power of a number: 5⁷, (−4)³, (1/4)⁻² */
     const power = (o: string) => new RegExp(`^−?(?:\\d+|\\([−\\d/]+\\))${UPS}+$`).test(o), one = (o: string) => { expect(power(q.answer), `${s}: ${q.answer}`).toBe(true); expect(/ /.test(o), o).toBe(false); return true; };
     if (G(/^Which power of (\d+) is equal to (.+)\?$/) || G(/^Write (.+) as a power of (\d+)\.$/)) { const [b, e] = s.startsWith("Which") ? g : [g[1], g[0]]; for (const o of all) { one(o); expect(o === b || (o.startsWith(b) && /^[^\d]/.test(o.slice(b.length))), o).toBe(true); } return val(ev(e)); }
-    if (G(/^Which power is NOT equal to (.+)\?$|^Three of these powers are equal to (.+)\. Which one is not\?$/)) { const x = ev(g[0]); return pred((o) => one(o) && !near(ev(o), x)); }
+    if (G(/^Which power is equal to (?:the fraction )?(.+)\?$|^Only one of these powers is equal to (.+)\. Which one\?$/)) { const x = ev(g[0]); return pred((o) => one(o) && near(ev(o), x)); }
     if (G(/^Which power is equal to (?:the fraction )?(.+)\?$|^Write (?:the fraction )?(.+) as one power\.$|^The bases differ, but the exponents are equal\. Which power is (.+)\?$/)) return pred((o) => one(o) && near(ev(o), ev(g[0])));
     if (G(/^Which product is equal to (.+)\?$|^Write (.+) without parentheses\. Which product is it\?$/)) return val(ev(g[0]));
     if (G(/^Find n: (.+)\.$|^(.*ⁿ.* = \S+)\. What is n\?$/)) return pred((o) => put(o, g[0]));
@@ -196,7 +196,7 @@ export function checkT1(q0: Question, id: string): boolean | null {
     if (G(/^((?:\S+ = \d+, ){2}\S+ = 1)\. (?:Each value is the one before divided by \d+\.|Go on with this pattern\.) What is (\S+)\?$/)) { for (const e of g[0].split(", ")) expect(holds(e), e).toBe(true); return val(ev(g[1])); }
     if (G(/^Write (.+) with a (negative|positive) exponent\.$/)) { expect(q.answer.includes("⁻")).toBe(g[1] === "negative"); return val(ev(g[0])); }
     if (G(/^(?:Which of these powers has the|Write each power as a fraction\. Which one is the) (greatest|least)(?: value)?\?$/)) return most(g[0]);
-    if (G(/^Which expression is NOT equivalent to (.+)\?$|^Three of these expressions are equal to (.+)\. Which one is not\?$/)) { for (const b of bad) expect(same(b, g[0]), `${s}: ${b}`).toBe(true); expect(LET.every((x) => !near(ev(q.answer, x), ev(g[0], x)))).toBe(true); return true; }
+    if (G(/^Which expression is equivalent to (.+)\?$|^Only one of these expressions is equal to (.+)\. Which one\?$/)) { for (const b of bad) expect(LET.every((x) => !near(ev(b, x), ev(g[0], x))), `${s}: ${b}`).toBe(true); expect(same(q.answer, g[0])).toBe(true); return true; }
     if (G(/^Which expression (?:is equivalent to|has the same value as) (.+)\?$/)) return pred((o) => same(o, g[0]));
   }
   // ---- 1.8 estimate with powers of 10 ----

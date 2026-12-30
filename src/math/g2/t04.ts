@@ -10,7 +10,7 @@ import type { CountPic } from "../../render/art-count";
 import { cap, ex, type GkChapter, int, NAMES, type Opt, pick, pickOne, type Rnd, shuffled, six } from "../gk";
 import type { IntroPart, Level, Question } from "../course";
 import { numQ, textQ } from "../g1";
-import { blocksOf, C, checked, COLOURED, dO, dT, E, eqQ, ev, fillIn, holds, type Kind, M, notSame1, OBJ, onesW, picSent, solve, story, story3, tensW, termsOf, threeMiss, threeStory, total, two } from "./shared";
+import { blocksOf, C, checked, COLOURED, dO, dT, E, eqQ, ev, fillIn, holds, type Kind, M, madeSame1, OBJ, onesW, picSent, solve, story, story3, tensW, termsOf, threeMiss, threeStory, total, two } from "./shared";
 
 export const RC = (t: number, o: number) => `${t} ${t === 1 ? "rod" : "rods"} and ${o} ${o === 1 ? "cube" : "cubes"}`;
 const colPic = (nums: number[], below: (number | "?")[] = ["?"], carry?: number | "?"): CountPic => ({ kind: "col", nums, below, ...(carry === undefined ? {} : { carry }) });
@@ -368,7 +368,7 @@ const T4 = {
       case 1: return pairTen3(rnd, level, ten3([45, 80]));
       case 2: return colCarry(rnd, level, many2(rnd, 3, 11, 35, [50, 85], pick(rnd, [1, 2])));
       case 3: return partialQ(rnd, level, many2(rnd, 3, 11, 35, [50, 85], 1), int(rnd, 0, 2));
-      case 4: return notSame1(rnd, level, many2(rnd, 3, 12, 40, [60, 95]));
+      case 4: return madeSame1(rnd, level, many2(rnd, 3, 12, 40, [60, 95]));
       default: return carryErr(rnd, level, many2(rnd, 3, 11, 40, [65, 99], 2));
     }
   }),

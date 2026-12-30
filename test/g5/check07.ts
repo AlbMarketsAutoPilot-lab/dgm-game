@@ -120,7 +120,7 @@ export function checkT7(q: Question): boolean | null {
   if ((m = /^(\d+)\/(\d+) = ___\/(\d+)\. /.exec(s))) return one(q, (Number(m[1]) * Number(m[3])) / Number(m[2]));
   if ((m = /^(\d+)\/(\d+) = (\d+)\/___\. /.exec(s))) return one(q, (Number(m[2]) * Number(m[3])) / Number(m[1]));
   if (/^Write \S+ in simplest form\.$|^What is the simplest form of/.test(s)) { simple(q.answer); const v = nums(s)[0]; return pred(q, (o) => close(V(o), v)); }
-  if (/Which one is not\?$|does not belong with/.test(s)) { const v = nums(s)[0]; return pred(q, (o) => !close(V(o), v)); }
+  if (/^Which of these fractions is equal to|^Which fraction belongs with/.test(s)) { const v = nums(s)[0]; return pred(q, (o) => close(V(o), v)); }
   // ---- 7.2.2 and the first step: the least common denominator ----
   if (/wants to write .* least common denominator/.test(s)) {
     const [a, b, x, y] = fracs(s), v = ([t, n]: [number, number]) => t / n, L = lcmOf([a[1], b[1]]), p = close(v(a), v(x)), r = close(v(b), v(y)); expect(x[1]).toBe(y[1]);

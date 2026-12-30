@@ -8,6 +8,7 @@
 // Metric and US, each with its own numbers: 2.1.1 to 2.2.1, 2.3.3, 2.3.4, 2.5.4, 2.5.5 and 2.6.1. Tables: `rtab`; graphs: `plane`. ====
 import { type GkChapter, int, pick, type Rnd, shuffled } from "../gk";
 import type { IntroPart, Level, Question } from "../course";
+import { differing } from "../distinct";
 import type { CountPic } from "../../render/art-count";
 import { cm, D, dec, form, fr, type Gen, gcd, I, M, makers, minus, NB, nrm, nv, over, plus, type R, type RC, re, Rn, S, sq, type TCand, tidy, times, tq, two, u, who, X } from "./shared";
 import { dSlips, dWhy } from "../g6/shared";
@@ -29,7 +30,7 @@ const P = ([x, y]: XY) => `(${F(x)},${NB}${F(y)})`;
 const mult = (r: Rnd, n: number, lo: number, hi: number): number[] => re(() => { const m = Array.from({ length: n }, () => int(r, lo, hi)); return m.every((a, i) => m.every((b, j) => i === j || a % b)) ? m : undefined; });
 export const names = (r: Rnd, n: number) => some(r, ["Ana", "Tao", "Kai", "Lea", "Mei", "Sam"], n);
 /** the options after the right one, one for each text */
-export const opts = (r: Rnd, a: string, c: TCand[]): TCand[] => { const s = new Set([a]); return shuffled(r, c).filter(([o]) => !s.has(o) && !!s.add(o)); };
+export const opts = (r: Rnd, a: string, c: TCand[]): TCand[] => { const s = new Set([a]); return differing(a, shuffled(r, c).filter(([o]) => !s.has(o) && !!s.add(o)), ([o]) => o); };
 export const pickQ = (r: Rnd, l: Level, q: string, a: string, c: TCand[], why: string, ex: Ex = {}) => { const w = opts(r, a, c); return w.length < 3 ? undefined : tq(l, q, a, w.slice(0, 3), why, ex); };
 export const retry = (f: (r: Rnd, l: Level) => Question | undefined): Gen => (r, l) => re(() => f(r, l));
 

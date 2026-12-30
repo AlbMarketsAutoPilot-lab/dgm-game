@@ -155,12 +155,12 @@ const amHund: Gen = (rnd, level) => {
     [a + 90, "10 + 90 = 100, but adding 90 to the top does not keep the fraction equal: multiply both by 10."], [100 - 10 * a, "That counts the white squares."], [a, "That counts the columns, not the small squares."],
   ], how, { pic: SH(AM(10, 10, a)) });
 };
-/** "The model shows 3/5. Which fraction is NOT equal to 3/5?" */
-const amNot: Gen = (rnd, level) => {
-  const b = int(rnd, 3, 8), a = int(rnd, 1, b - 1), k = int(rnd, 1, 4), rs = shuffled(rnd, [2, 3, 4, 5, 6]).slice(0, 3);
-  const w = `Adding ${k} to the top and the bottom does not keep a fraction equal; cutting every part into the same number of pieces multiplies the top and the bottom by that number.`;
-  return tq(level, `The model shows ${a}/${b}. Which fraction is NOT equal to ${a}/${b}?`, `${a + k}/${b + k}`,
-    rs.map((r): TCand => [`${a * r}/${b * r}`, `Cut each part into ${r} pieces: ${a} × ${r} = ${a * r} of ${b} × ${r} = ${b * r}, so it is equal.`]), w, { pic: SH(RS(b, a)) });
+/** "The model shows 3/5. Which fraction is equal to 3/5?" */
+const amYes: Gen = (rnd, level) => {
+  const b = int(rnd, 3, 8), a = int(rnd, 1, b - 1), k = int(rnd, 1, 4), [r, r2, r3] = shuffled(rnd, [2, 3, 4, 5, 6]);
+  const w = `Cut each part into ${r} pieces: ${a} × ${r} = ${a * r} of ${b} × ${r} = ${b * r} pieces are shaded.`;
+  return tq(level, `The model shows ${a}/${b}. Which fraction is equal to ${a}/${b}?`, `${a * r}/${b * r}`, shuffled(rnd, [[`${a + k}/${b + k}`, `Adding ${k} to the top and the bottom does not keep a fraction equal.`],
+    [`${a * r2 + 1}/${b * r2}`, `That is one shaded piece too many.`], [`${a * r3 - 1}/${b * r3}`, `That is one shaded piece too few.`], [`${a}/${b * r}`, `The top must be multiplied by ${r} too.`]] as TCand[]), w, { pic: SH(RS(b, a)) });
 };
 
 // ---- 8-2: equivalent fractions on number lines ----
@@ -234,13 +234,11 @@ const niThree: Gen = (rnd, level) => {
     [`${t1}/${n2} and ${t2}/${n1}`, "Each top number goes with its own line."],
   ], `Under ${a}/${b}: ${t1} of ${n1} parts on the middle line and ${t2} of ${n2} parts on the bottom line, so ${a}/${b} = ${R.replace(" and ", " = ")}.`, { pic: FLS([{ n: b, to: 1, dot: a }, { n: n1, to: 1 }, { n: n2, to: 1 }]) });
 };
-/** "Use the number lines. Which fraction is NOT equal to the other three?" */
-const niNot: Gen = (rnd, level) => {
+/** "Use the number lines. Which fraction is equal to 2/3?" */
+const niYes: Gen = (rnd, level) => {
   const b = int(rnd, 2, 3), [m1, m2] = b === 3 ? [2, 4] : pick(rnd, [[2, 4], [3, 6], [2, 6]]), to = rnd() < 0.5 ? 2 : 1, a = to === 2 ? int(rnd, b + 1, 2 * b - 1) : int(rnd, 1, b - 1);
-  const odd = `${a * m2 + pick(rnd, [1, -1])}/${b * m2}`, w = `${odd} is one part away from the dot's place; the others are all at ${a}/${b}.`;
-  return tq(level, "Use the number lines. Which fraction is NOT equal to the other three?", odd, [
-    [`${a}/${b}`, "It is at the dot."], [`${a * m1}/${b * m1}`, `It is right under ${a}/${b}.`], [`${a * m2}/${b * m2}`, `It is right under ${a}/${b}.`],
-  ], w, { pic: FLS([{ n: b, to, dot: a }, { n: b * m1, to }, { n: b * m2, to }]) });
+  const [m, o] = shuffled(rnd, [m1, m2]), w = `${a * m}/${b * m} is right under the dot at ${a}/${b}.`;
+  return tq(level, `Use the number lines. Which fraction is equal to ${a}/${b}?`, `${a * m}/${b * m}`, shuffled(rnd, [[`${a * m + 1}/${b * m}`, `That is one part to the right of the dot.`], [`${a * m - 1}/${b * m}`, `That is one part to the left of the dot.`], [`${a * o + 1}/${b * o}`, `That is one part to the right of the dot.`], [`${a * o - 1}/${b * o}`, `That is one part to the left of the dot.`]].filter(([x]) => !x.startsWith("0/")) as TCand[]), w, { pic: FLS([{ n: b, to, dot: a }, { n: b * m1, to }, { n: b * m2, to }]) });
 };
 
 // ---- 8-3: equal fractions by multiplying ----
@@ -301,7 +299,7 @@ const ptNth: Gen = (rnd, level) => {
   const x = base(rnd), [p, q] = x, k = int(rnd, 6, 10);
   return tq(level, `The pattern ${firsts(x, 3)}, ... goes on. What is the ${ORD(k)} fraction?`, T(x, k), [
     [`${p + k - 1}/${q + k - 1}`, "The pattern does not add 1 each time; it multiplies."],
-    [T(x, k + 1), `That is the ${ORD(k + 1)}: ${T(x, 1)} is the 1st.`], [T(x, k - 1), `That is the ${ORD(k - 1)}: ${T(x, 1)} is the 1st.`],
+    [`${(k + 1) * p}/${k * q}`, `The top is multiplied by ${k + 1}, but the bottom by ${k}.`], [`${(k - 1) * p}/${k * q}`, `The top is multiplied by ${k - 1}, but the bottom by ${k}.`],
   ], patWhy(x, k));
 };
 /** "In the pattern 2/3, 4/6, 6/9, ..., which fraction has 24 as its bottom number?" */
@@ -312,11 +310,10 @@ const ptBot: Gen = (rnd, level) => {
     [`${p}/${k * q}`, `The bottom was multiplied by ${k}: multiply the top by ${k} too.`], [`${k * p + 1}/${k * q}`, "That top number is one too many."], [`${(k - 1) * p}/${k * q}`, `${k * q} ÷ ${q} = ${k}: multiply the top by ${k}.`],
   ], `${k * q} ÷ ${q} = ${k}. ${patWhy(x, k)}`);
 };
-/** "Which fraction is NOT in the pattern 3/5, 6/10, 9/15, ...?" */
-const ptNot: Gen = (rnd, level) => {
-  const x = base(rnd), [p, q] = x, ks = shuffled(rnd, range(6, 12)).slice(0, 4), m = ks[3], odd = pick(rnd, [`${m * p + 1}/${m * q}`, `${m * p}/${m * q + 1}`, `${m * p + p}/${m * q + q - 1}`]);
-  return tq(level, `Which fraction is NOT in the pattern ${firsts(x, 3)}, ...?`, odd, ks.slice(0, 3).map((k): TCand => [T(x, k), `It is ${S(x)} with the top and the bottom multiplied by ${k}.`]),
-    `${odd}: no number times ${p} and ${q} gives its top and its bottom. Every fraction of the pattern is ${S(x)} with the top and the bottom multiplied by the same number.`);
+/** "Which fraction is in the pattern 3/5, 6/10, 9/15, ...?" */
+const ptIn: Gen = (rnd, level) => {
+  const x = base(rnd), [p, q] = x, [k, m, n, o] = shuffled(rnd, range(6, 12)), w = `${T(x, k)} is ${S(x)} with the top and the bottom multiplied by ${k}.`;
+  return tq(level, `Which fraction is in the pattern ${firsts(x, 3)}, ...?`, T(x, k), shuffled(rnd, [[`${m * p + 1}/${m * q}`, `The top is one too many.`], [`${n * p}/${n * q + q}`, `The top is multiplied by ${n}, but the bottom by ${n + 1}.`], [`${o * p}/${o * q + 1}`, `The bottom is one too many.`], [`${p + k}/${q + k}`, `The pattern multiplies; it does not add.`]] as TCand[]), w);
 };
 /** "In the pattern 3/8, 6/16, 9/24, ..., which fraction has 27 as its top number?" */
 const ptTop: Gen = (rnd, level) => {
@@ -369,17 +366,15 @@ const dvCommon: Gen = (rnd, level) => re(() => {
 const dvLeast: Gen = (rnd, level) => re(() => {
   const x = base(rnd), m = pick(rnd, [4, 6, 8, 9, 10, 12]), P = x[0] * m, Q2 = x[1] * m;
   if (Q2 > 100) return undefined;
-  const mid = range(2, m - 1).filter((d) => m % d === 0).map((d): TCand => [`${P / d}/${Q2 / d}`, `It is equal, but ${P / d} and ${Q2 / d} can both be divided again.`]);
-  return tq(level, `Which fraction equal to ${P}/${Q2} has the smallest top and bottom numbers?`, S(x), [...mid, [`${x[0] + 1}/${x[1] + 1}`, "Adding 1 to the top and the bottom does not keep a fraction equal."], [`${x[0]}/${Q2}`, "Divide the bottom too."]],
+  return tq(level, `Which fraction equal to ${P}/${Q2} has the smallest top and bottom numbers?`, S(x), shuffled(rnd, [[`${x[0] + 1}/${x[1] + 1}`, `It is not equal to ${P}/${Q2}.`], [`${x[0]}/${Q2}`, "Divide the bottom too."], [`${x[0]}/${x[1] + 1}`, `The bottom must be ${Q2} ÷ ${m} = ${x[1]}.`], [`${P - m}/${Q2 - m}`, `Taking ${m} away from the top and the bottom does not keep a fraction equal: divide.`]].filter(([o]) => !o.startsWith("0/")) as TCand[]),
     `${m} is the greatest number that divides both ${P} and ${Q2}: ${P} ÷ ${m} = ${x[0]} and ${Q2} ÷ ${m} = ${x[1]}, and only 1 divides both ${x[0]} and ${x[1]}.`);
 });
-/** "Which fraction is NOT equal to 60/100?" */
-const dvNot: Gen = (rnd, level) => re(() => {
-  const x = base(rnd), m = pick(rnd, [6, 8, 10, 12, 20]), P = x[0] * m, Q2 = x[1] * m, ds = shuffled(rnd, range(2, m).filter((d) => m % d === 0)).slice(0, 4);
-  if (Q2 > 100 || ds.length < 4) return undefined;
-  const d = ds[3], odd = `${P / d + 1}/${Q2 / d}`;
-  return tq(level, `Which fraction is NOT equal to ${P}/${Q2}?`, odd, ds.slice(0, 3).map((e): TCand => [`${P / e}/${Q2 / e}`, `It is ${P}/${Q2} with the top and the bottom divided by ${e}, so it is equal.`]),
-    `Dividing by ${d} gives ${P / d}/${Q2 / d}; ${odd} has a top number one too many.`);
+/** "Which fraction is equal to 60/100?" */
+const dvYes: Gen = (rnd, level) => re(() => {
+  const x = base(rnd), m = pick(rnd, [6, 8, 10, 12, 20]), P = x[0] * m, Q2 = x[1] * m, ds = shuffled(rnd, range(2, m).filter((d) => m % d === 0));
+  if (Q2 > 100 || ds.length < 3) return undefined;
+  const [d, e, g] = ds, w = `Dividing the top and the bottom by ${d} gives ${P / d}/${Q2 / d}.`;
+  return tq(level, `Which fraction is equal to ${P}/${Q2}?`, `${P / d}/${Q2 / d}`, shuffled(rnd, [[`${P / e + 1}/${Q2 / e}`, `Dividing by ${e} gives ${P / e}/${Q2 / e}: this top number is one too many.`], [`${P / g}/${Q2 / g + 1}`, `Dividing by ${g} gives ${P / g}/${Q2 / g}: this bottom number is one too many.`], [`${P / d}/${Q2}`, `Divide the bottom by ${d} too.`]] as TCand[]), w);
 });
 
 // ---- 8-4 also: multiples in a Venn diagram ----
@@ -756,12 +751,12 @@ const rcOrder: Gen = (rnd, level) => {
 };
 
 const T8 = {
-  am: Q(amCut, amName, amBlank, amEmpty, amHund, amNot),
+  am: Q(amCut, amName, amBlank, amEmpty, amHund, amYes),
   ng: Q(ngPoint(false), ngCount(false), ngPoint(true), ngCount(true), ngDot, ngTwo),
-  ni: Q(niBottom([2, 3], false), niTrue, niThree, niBottom([2, 3], true), niNot, niBottom([3, 4], true)),
+  ni: Q(niBottom([2, 3], false), niTrue, niThree, niBottom([2, 3], true), niYes, niBottom([3, 4], true)),
   mm: Q(mmTop([2, 3, 4, 5, 6], 2, 4), mmBot([2, 3, 4, 5, 6], 2, 4), mm100, mmBot([3, 4, 5, 6, 8, 10, 12], 3, 6), mmTwo, mmTop([3, 4, 5, 6, 8, 10, 12], 5, 12)),
-  pt: Q(ptNext, ptMiss, ptNth, ptBot, ptNot, ptTop),
-  dv: Q(dvBy, dvEq, dvMiss, dvCommon, dvLeast, dvNot),
+  pt: Q(ptNext, ptMiss, ptNth, ptBot, ptIn, ptTop),
+  dv: Q(dvBy, dvEq, dvMiss, dvCommon, dvLeast, dvYes),
   vn: Q(vnWhere, vnMiddle, vnWrong, vnCount, vnOnly, vnLeast),
   bm: Q(bmSide(true), bmSide(false), bmNear1, bmNearHalf, bmBench, bmTwo),
   bc: Q(bcHalf, bcWho, bcOne, bcOver, bcOrder, bcBetween),

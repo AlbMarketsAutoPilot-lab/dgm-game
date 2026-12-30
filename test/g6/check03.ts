@@ -163,7 +163,7 @@ export function checkT3(q0: Question, id: string): boolean | null {
     return value();
   }
   if (ch === "3.1.3") {
-    if (/NOT equal|Which one is not\?/.test(s)) return pred((o) => !near(ev(o), N[N.length - 1]));
+    if (/^Which expression is equal to|^Only one of these is equal/.test(s)) return pred((o) => near(ev(o), N[N.length - 1]));
     if (/How many more/.test(s)) { const [a, b] = E.filter((x) => x.includes("×")).map((x) => ev(x)); return val(a - b); }
     if (G(/^Find n so that (.+) is equal to (\S+)\.$/)) return solve(`${g[0]} = ${g[1]}`);
     if (G(/^A number times (\S+) is (\S+)\. /)) return solve(`___ × ${g[0]} = ${g[1]}`);
@@ -214,7 +214,7 @@ export function checkT3(q0: Question, id: string): boolean | null {
   }
   if (ch === "3.2.6") {
     if (s.includes("___")) return solve(eq);
-    if (/NOT equal|Which one is not/.test(s)) return pred((o) => !near(ev(o), sum(N)));
+    if (/^Which expression is equal to|^Only one of these is equal/.test(s)) return pred((o) => near(ev(o), sum(N)));
     const n = nums(E.find((x) => x.includes("+")) ?? ""), t = n.length ? n : N; return pred((o) => near(ev(o), sum(t)) && parseInt(o, 10) === G_(t) && /^\d+\(/.test(o));
   }
   if (ch === "3.3.8") {
@@ -327,7 +327,7 @@ export function checkT3(q0: Question, id: string): boolean | null {
   if (ch === "3.6.3") {
     if (G(/^Which property does (.+) show\?$|^Why is (.+) true for every|writes (.+)\. Which property/)) { const [a, b] = g[0].split(" = "); expect(eqv(a, b), s).toBe(true); return is(prop(g[0])); }
     if (G(/(?:shows|uses) the (.+?)(?:\?|\. Which one\?)$/)) return pred((o) => { const [a, b] = o.split(" = "); expect(eqv(a, b), o).toBe(true); return prop(o).toLowerCase() === g[0]; });
-    if (/NOT equivalent|Which one is not/.test(s)) return G(/to (.+?)(?:\?$|\. Which)/) ? pred((o) => !eqv(o, g[0])) : null;
+    if (/^Which expression is equivalent|^Only one of these is equivalent/.test(s)) return G(/to (.+?)(?:\?$|\. Which)/) ? pred((o) => eqv(o, g[0])) : null;
     return G(/equivalent to (.+)\?$|^Write (.+) with (?:only one plus|one number)|to make (.+) as short as possible/) ? pred((o) => eqv(o, g[0]) && short(o)) : null;
   }
   if (pic?.kind === "amod") {
@@ -351,7 +351,7 @@ export function checkT3(q0: Question, id: string): boolean | null {
     if (/whole strip\?$|Add all the boxes/.test(s)) { expect(R.length).toBe(1); return pred((o) => eqv(o, R[0]) && short(o)); }
     if (/question mark|missing number/.test(s)) return pred((o) => { const [a, b] = R.map((r) => r.replace("?", o)); return eqv(a, b); });
     if (/^(?:Are|Do) strips A and B/.test(s)) { expect(pic.names).toEqual(["A", "B"]); const same = eqv(R[0], R[1]); return pred((o) => { const m = /^(Yes|No), (?:both are (.+)|A is (.+) and B is (.+))$/.exec(o); expect(m, o).not.toBeNull(); const [a, b] = m![2] ? [m![2], m![2]] : [m![3], m![4]]; return (m![1] === "Yes") === same && eqv(a, R[0]) && eqv(b, R[1]); }); }
-    if (G(/[Tt]he (\d+) strips/)) { expect(Number(g[0])).toBe(R.length); expect(new Set(R).size).toBe(1); const w = R.join(" + "); return /NOT|does not/.test(s) ? pred((o) => !eqv(o, w)) : to(w); }
+    if (G(/[Tt]he (\d+) strips/)) { expect(Number(g[0])).toBe(R.length); expect(new Set(R).size).toBe(1); const w = R.join(" + "); return to(w); }
     return null;
   }
   if (ch === "3.7.1") return G(/^(?:Simplify|Combine the like terms in) (.+)\. (?:What|Which)/) ? pred((o) => eqv(o, g[0]) && short(o)) : null;
@@ -365,8 +365,7 @@ export function checkT3(q0: Question, id: string): boolean | null {
     if (/^Which two expressions are equivalent|^Which pair has the same value/.test(s)) return pred((o) => { const [a, b] = o.split(" and "); return eqv(a, b); });
     if (s.includes("___")) return pred((o) => { const [a, b] = (E.find((x) => x.includes("___")) ?? "").replace("___", o).split(" = "); return eqv(a, b); });
     if (G(/^(\w+) writes (.+) for (.+), and (\w+) writes (.+)\. Who/)) { const [p, a, e, r, b] = g, x = eqv(a, e), y = eqv(b, e); return is(x && y ? "Both of them" : x ? `Only ${p}` : y ? `Only ${r}` : "Neither of them"); }
-    const not = /\bNOT\b|Which one is not/.test(s);
-    return G(/equivalent to ([^?]+)\. Which one is not|(?:equivalent to|same value as) (.+?)(?: for every [a-z])?\?$|^(.+) is always equal to a shorter/) ? pred((o) => eqv(o, g[0]) !== not) : null;
+    return G(/equivalent to ([^?]+)\. Which one|(?:equivalent to|same value as) (.+?)(?: for every [a-z])?\?$|^(.+) is always equal to a shorter/) ? pred((o) => eqv(o, g[0])) : null;
   }
   return null;
 }

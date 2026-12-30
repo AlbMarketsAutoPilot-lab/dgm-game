@@ -178,7 +178,7 @@ const nMid = (La: number, Lb: number): Gen => (rnd, level) => {
 const msSame: Gen = (rnd, level) => {
   const h = int(rnd, 2, 6) * 100, k = int(rnd, 1, 4), B = h - k, A = re(() => { const x = int(rnd, h + 30, 995); return x % 10 && x % 10 !== k ? x : undefined; }), d = A - B;
   const w = `Adding ${k} to both numbers keeps the difference: ${S(A + k, h)} = ${d}, the same as ${S(A, B)}.`;
-  return textQ(level, `Which has the same value as ${S(A, B)}?`, S(A + k, h), [[S(A - k, h), `${S(A - k, h)} = ${A - k - h}: add ${k} to both numbers, not ${k} to one and ${k} less to the other. ${w}`], [`${S(A, h)} ${M} ${k}`, `That takes away ${k} more, so it is ${A - h - k}. ${w}`], [S(A, h), `${S(A, h)} = ${A - h}: that takes away ${k} too many. ${w}`]], `${S(A + k, h)}. ${w}`);
+  return textQ(level, `Which has the same value as ${S(A, B)}?`, S(A + k, h), [[S(A - k, h), `${S(A - k, h)} = ${A - k - h}: add ${k} to both numbers, not ${k} to one and ${k} less to the other. ${w}`], [S(A + k, B), `${S(A + k, B)} = ${A + k - B}: ${k} was added to one number only. ${w}`], [S(A, h), `${S(A, h)} = ${A - h}: that takes away ${k} too many. ${w}`]], `${S(A + k, h)}. ${w}`);
 };
 /** "Find 476 + 398 − 396 mentally." (find 398 − 396 first) */
 const msThree: Gen = (rnd, level) => {
@@ -213,7 +213,7 @@ const esR = (L: number, k: number, op: string): Gen => (rnd, level) => {
 const esWhich = (L: number, k: number, op: string): Gen => (rnd, level) => {
   const u = 10 ** k, [a, b] = re(() => { const x = estPair(rnd, L, u, op); return len(x[0] + u) === len(x[0]) && len(x[1] - u) === len(x[1]) && x[0] - u > x[1] + u ? x : undefined; });
   const f = (x: number, y: number) => (op === "+" ? x + y : x - y), T = f(rd(a, u), rd(b, u)), show = (x: number, y: number) => `${cm(x)} ${op} ${cm(y)}`;
-  const opts: [number, number][] = [[a + u, b], [a, b - u], [a - u, b], [a, b + u]];
+  const opts: [number, number][] = ([[a + u, b], [a - u, b], [a, b + 2 * u], [a, b - 2 * u]] as [number, number][]).filter(([, y]) => len(y) === len(b));
   return textQ(level, `Which ${op === "+" ? "sum" : "difference"} is about ${cm(T)} when each number is rounded to the nearest ${SG[k]}?`, show(a, b),
     shuffled(rnd, opts).map(([x, y]): TCand => [show(x, y), `${show(x, y)} is about ${cm(f(rd(x, u), rd(y, u)))}: ${estHow(x, y, op, u)}`]), `${show(a, b)}. ${estHow(a, b, op, u)}`);
 };
@@ -440,7 +440,7 @@ const subCheck = (La: number, Lb: number): Gen => (rnd, level) => {
 };
 /** "Which subtraction has a difference of 268?" */
 const subWhich = (La: number, Lb: number): Gen => (rnd, level) => {
-  const [a, b] = subPair(rnd, La, Lb, 2), d = a - b, p = int(rnd, 1, len(b) - 2), opts: [number, number][] = [[a, b + 10 ** p], [a + 10, b], [a, b - 10], [a - 10 ** p, b]];
+  const [a, b] = subPair(rnd, La, Lb, 2), d = a - b, opts: [number, number][] = [[a, b + 10], [a + 10, b], [a, b + 100], [a + 100, b]];
   return textQ(level, `Which subtraction has a difference of ${cm(d)}?`, S(a, b), opts.filter(([x, y]) => x - y !== d && x > y).map(([x, y]): TCand => [S(x, y), `${S(x, y)} = ${cm(x - y)}, not ${cm(d)}.`]), `${S(a, b)}. ${subHow(a, b)}`, { shuffle: true });
 };
 /** "The difference of two numbers is 268. The greater number is 715. What is the smaller number?" (or the greater) */

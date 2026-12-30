@@ -12,6 +12,7 @@
 // Grade 4 (3, 4, 5, 6, 8, 10, 12); the introductions use sevenths and ninths, so they never answer a question. The wrong
 // answers are the slips: adding the bottom numbers, the other operation, one part too many or too few, the part taken
 // away for the part left, a whole left out or not renamed, the smaller fraction taken from the larger. ====
+import { offWays } from "../distinct";
 import { ex, type GkChapter, int, type Opt, pick, pickOne, type Rnd, shuffled } from "../gk";
 import type { IntroPart, Level, Question } from "../course";
 import { textQ } from "../g1";
@@ -275,10 +276,9 @@ const decBars: Gen = (rnd, level) => {
 
 // ---- 9-2: many ways ----
 const splits = (k: number) => rng(1, Math.floor(k / 2) + 1).map((a) => [a, k - a]);
-const decNot: Gen = (rnd, level) => {
-  const n = pick(rnd, DM), k = int(rnd, 7, n - 1), ways = shuffled(rnd, splits(k)).slice(0, 3), a = int(rnd, 1, k - 2), bad = [a, k - a + pick(rnd, [1, -1])];
-  const why = `Each true sum has ${PT(k)} in all; ${sumT(bad, n)} has ${PT(bad[0] + bad[1])}.`;
-  return tq(level, `Which sum is NOT equal to ${f(k, n)}?`, sumT(bad, n), ways.map((w): TCand => [sumT(w, n), `${sumT(w, n)} is ${PT(k)}: it is equal.`]), why);
+const decYes: Gen = (rnd, level) => {
+  const n = pick(rnd, DM), k = int(rnd, 7, n - 1), ways = shuffled(rnd, splits(k)).map((w) => sumT(w, n)), why = `${ways[0]} has ${PT(k)} in all: ${f(k, n)}.`;
+  return tq(level, `Which sum is equal to ${f(k, n)}?`, ways[0], offWays(rnd, ways, (o, v) => `${o} has ${PT(Math.round(v * n))} in all, not ${k}.`), why);
 };
 const decPair: Gen = (rnd, level) => {
   const n = pick(rnd, DM), k = int(rnd, 6, n - 1), [p, q, r] = shuffled(rnd, splits(k)).slice(0, 3), S = (w: number[]) => sumT(w, n), off = (w: number[], d: number) => [w[0], w[1] + d];
@@ -290,23 +290,16 @@ const decMid: Gen = (rnd, level) => {
   const why = `${f(a, n)} and ${f(c, n)} are ${PT(a + c)}; ${PT(k - a - c)} more make ${PT(k)}: ${f(k, n)} = ${sumT([a, b, c], n)}.`;
   return fq(level, `${f(k, n)} = ${f(a, n)} + ___ + ${f(c, n)}. What is the missing fraction?`, f(b, n), [[f(k - a, n), `That takes away only ${f(a, n)}.`], [f(k - c, n), `That takes away only ${f(c, n)}.`], [f(b + 1, n), "That is one part too many."], [f(b - 1, n), "That is one part too few."], [f(a + c, n), "That adds the two parts you have."], [f(k, n), `${f(k, n)} is the whole sum.`], [f(b + 2, n), "That is two parts too many."]], why);
 };
-const decNot3: Gen = (rnd, level) => {
+const decYes3: Gen = (rnd, level) => {
   const n = pick(rnd, DM), k = int(rnd, 7, n - 1);
-  const t3 = (): number[] => re(() => { const a = int(rnd, 1, k - 2), b = int(rnd, 1, k - 1 - a); return [a, b, k - a - b]; });
-  const ways = re(() => { const w = [t3(), t3(), t3()], s = w.map((x) => x.join()); return new Set(s).size === 3 ? w : undefined; });
-  const bad = re(() => { const w = t3(), d = pick(rnd, [1, -1]); w[2] += d; return w[2] > 0 ? w : undefined; });
-  const why = `Each true sum has ${PT(k)} in all; ${sumT(bad, n)} has ${PT(bad[0] + bad[1] + bad[2])}.`;
-  return tq(level, `Which sum is NOT equal to ${f(k, n)}?`, sumT(bad, n), ways.map((w): TCand => [sumT(w, n), `${sumT(w, n)} is ${PT(k)}: it is equal.`]), why);
+  const t3 = () => sumT(re(() => { const a = int(rnd, 1, k - 2), b = int(rnd, 1, k - 1 - a); return [a, b, k - a - b]; }), n);
+  const ways = [t3(), t3(), t3()], why = `${ways[0]} has ${PT(k)} in all: ${f(k, n)}.`;
+  return tq(level, `Which sum is equal to ${f(k, n)}?`, ways[0], offWays(rnd, ways, (o, v) => `${o} has ${PT(Math.round(v * n))} in all, not ${k}.`), why);
 };
-const decMixedNot: Gen = (rnd, level) => {
+const decMixedYes: Gen = (rnd, level) => {
   const n = pick(rnd, [4, 5, 6, 8, 10]), r = int(rnd, 2, n - 1), a = int(rnd, 1, r - 1), X = mx(2 * n + r, n);
-  const bad = `1 ${f(a, n)} + ${f(r - a, n)}`, why = `${bad} is ${mx(n + r, n)}: it has one whole, and ${X} has two.`;
-  return tq(level, `Which is NOT equal to ${X}?`, bad, [
-    [`${f(n, n)} + ${f(n, n)} + ${f(r, n)}`, `Two wholes and ${f(r, n)} are ${X}: it is equal.`],
-    [`1 ${f(a, n)} + 1 ${f(r - a, n)}`, `Two wholes and ${PT(r)} are ${X}: it is equal.`],
-    [`1 ${f(r, n)} + ${f(n, n)}`, `One whole, ${f(r, n)} and one more whole are ${X}: it is equal.`],
-    [f(2 * n + r, n), `${f(2 * n + r, n)} is ${X}: it is equal.`],
-  ], why);
+  const [R, why] = pick(rnd, [[`${f(n, n)} + ${f(n, n)} + ${f(r, n)}`, `Two wholes and ${f(r, n)} are ${X}.`], [`1 ${f(a, n)} + 1 ${f(r - a, n)}`, `Two wholes and ${PT(r)} are ${X}.`], [`1 ${f(r, n)} + ${f(n, n)}`, `One whole, ${f(r, n)} and one more whole are ${X}.`]] as [string, string][]);
+  return tq(level, `Which is equal to ${X}?`, R, shuffled(rnd, [[`1 ${f(a, n)} + ${f(r - a, n)}`, `That has only one whole.`], [`${f(n, n)} + ${f(n, n)} + ${f(r - 1, n)}`, `That is one part too few.`], [`1 ${f(r, n)} + 1 ${f(1, n)}`, `That is one part too many.`], [`${f(2, n)} + ${f(r, n)}`, `${f(2, n)} is 2 parts, not 2 wholes.`]] as TCand[]), why);
 };
 const decMixedRest: Gen = (rnd, level) => {
   const [n, w, r, a] = re((): number[] | undefined => { const n = pick(rnd, [4, 5, 6, 8]), w = int(rnd, 2, 4), r = int(rnd, 2, n - 1), a = int(rnd, 1, r - 1); return [n, w, r, a]; });
@@ -551,9 +544,9 @@ const baWhich: Gen = (rnd, level) => {
   const [A, B, n] = re(() => { const p = mpair(rnd, true, true, [5, 6, 8, 10]); return p[1] % p[2] > p[2] - (p[0] % p[2]) + 1 ? p : undefined; }), c = n - (A % n), R0 = `${f(c, n)} + ${mx(B - c, n)}`;
   const why = `${f(A % n, n)} + ${f(c, n)} = ${f(n, n)} makes a whole, and ${f(c, n)} + ${mx(B - c, n)} is still ${mx(B, n)}.`;
   return tq(level, `Which way of breaking apart ${mx(B, n)} makes a whole with ${mx(A, n)}?`, R0, [
-    [`${f(A % n, n)} + ${mx(B - (A % n), n)}`, `${f(A % n, n)} + ${f(A % n, n)} is not one whole.`],
-    [`${f(c + 1, n)} + ${mx(B - c - 1, n)}`, `${f(A % n, n)} + ${f(c + 1, n)} is more than one whole.`],
+    [`${f(c, n)} + ${mx(B, n)}`, `That adds ${f(c, n)} to ${mx(B, n)}; take it out of ${mx(B, n)}.`],
     [`${f(c, n)} + ${mx(B - c + 1, n)}`, `That is not equal to ${mx(B, n)}: one part too many.`],
+    [`${f(c, n)} + ${mx(B - c + 2, n)}`, `That is not equal to ${mx(B, n)}: two parts too many.`],
     [`${f(c, n)} + ${mx(B - c - 1, n)}`, `That is not equal to ${mx(B, n)}: one part too few.`],
   ].filter(([o]) => o !== R0) as TCand[], why);
 };
@@ -649,7 +642,7 @@ const T9 = {
   la: Q(sumM("line", true, [5, 6, 8, 10], false), eqOf("line", true, false, [5, 6, 8]), sumM("line", true, DL, true, "f"), sumM("line", true, DL, true, "m"), missM(true, [6, 8, 10, 12]), pointM(true, true)),
   aa: Q(sumM("area", true, DM, false), eqOf("area", true, false, [6, 8, 10]), toWhole, sumM("circle", true, [5, 6, 8], false), twoArea("m"), twoArea("f")),
   dc: Q(dec3Blank, decWhich3, decMixedWhich, decImpBlank, decMixedBlank, decBars),
-  dm: Q(decNot, decPair, decMid, decNot3, decMixedNot, decMixedRest),
+  dm: Q(decYes, decPair, decMid, decYes3, decMixedYes, decMixedRest),
   mn: Q(mnBars, mnWhich, mnToMixed, mnToFrac, mnDot, mnBetween),
   af: Q(addN(DM, false), add3(false), addN(DM, true, "m"), addFirst, add3(true), trueEq("+")),
   ps: Q(pickM("bar", false, false), pickM("area", false, false), pickM("line", false, false), eqOf("circle", false, false, [5, 6, 8]), pickM("bar", false, true), pickM("line", false, true)),

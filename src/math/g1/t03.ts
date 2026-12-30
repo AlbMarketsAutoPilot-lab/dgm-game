@@ -3,7 +3,7 @@
 import { ADD, addendBlank, cap, ex, four, type GkChapter, int, make, MINUS, NOUN, of, type Opt, pick, pickOne, type Rnd, sentencePick, shuffled, six, STORY, STORY_PICS, storyQ, storySentence, sumBlank, TENF, wayPick, NAMES } from "../gk";
 import type { IntroPart, Level, Question } from "../course";
 import type { Thing } from "../../render/art-count";
-import { addendStory, addStory, BIGFIRST, C, CHANGE, changeQ, COUNTON, countOnBig, countOnFirst, countOnParts20, countOnSay, doubleMakes, doublesFact, frames20, hopsPic, LINE_SENT, lineLand, lineSentence, lp20, MODEL_SENT, nearDouble, nearFact, NOTWAY, SENT1, STORIES1, takeChange, TAKECHANGE, togetherStory, wayNot } from "./shared";
+import { addendStory, addStory, BIGFIRST, C, CHANGE, changeQ, COUNTON, countOnBig, countOnFirst, countOnParts20, countOnSay, doubleMakes, doublesFact, frames20, hopsPic, LINE_SENT, lineLand, lineSentence, lp20, MODEL_SENT, nearDouble, nearFact, ISWAY, SENT1, STORIES1, takeChange, TAKECHANGE, togetherStory, wayTo } from "./shared";
 
 /** Make 10 to add: a from 6 to 9 and b with a + b from 11 to 18 (b at most 9). */
 function m10(rnd: Rnd, i: number): [number, number] {
@@ -89,7 +89,7 @@ const T3 = {
   make10: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = m10(rnd, i); return i < 2 ? make10First(rnd, level, a, b, false) : i < 4 ? make10Rest(rnd, level, a, b, false) : i === 4 ? make10Which(rnd, level, a, b) : sumBlank(rnd, level, a, b, undefined, 20); }),
   make10Add: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = m10(rnd, i); return i % 3 === 0 ? make10Which(rnd, level, a, b) : i % 3 === 1 ? make10Rest(rnd, level, a, b, false) : sumBlank(rnd, level, a, b, undefined, 20); }),
   sortFacts: (rnd: Rnd): Question[] => six((i, level) => { const a = int(rnd, ...([[6, 7], [7, 8], [8, 9]][Math.floor(i / 2)] as [number, number])); return i % 3 === 0 ? doublesFact(rnd, level, a, 20) : i % 3 === 1 ? nearFact(rnd, level, a, 20) : wayPick(rnd, level, lp20(rnd, i).reduce((x, y) => x + y), 20); }),
-  makeNumber20: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp20(rnd, i); return i % 3 === 0 ? wayPick(rnd, level, a + b, 20) : i % 3 === 1 ? wayNot(rnd, level, Math.min(17, a + b), 20) : addendBlank(rnd, level, a, a + b, undefined, 20); }),
+  makeNumber20: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp20(rnd, i); return i % 3 === 0 ? wayPick(rnd, level, a + b, 20) : i % 3 === 1 ? wayTo(rnd, level, Math.min(17, a + b), 20) : addendBlank(rnd, level, a, a + b, undefined, 20); }),
   storyModels20: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp20(rnd, i), t = pick(rnd, STORY_PICS), st = addStory(rnd, a, b, t);
     return i === 2 || i === 5 ? storySentence(rnd, level, st, a, b, { pic: frames20(t, a, b) }, 20) : storyQ(rnd, level, st, a, b, { pic: frames20(t, a, b) }, 20); }),
   stories20: (rnd: Rnd): Question[] => six((i, level) => { const [a, b] = lp20(rnd, i); return storyQ(rnd, level, i % 2 ? togetherStory(rnd, a, b) : addStory(rnd, a, b), a, b, {}, 20); }),
@@ -116,8 +116,8 @@ const I3 = {
   make10Models: [MAKE10, { heading: "With ten frames", text: "Move things from the bottom frame to fill the top frame. The full top frame is 10; count what is left on the bottom." }, exMake10],
   make10: [MAKE10, exMake10],
   make10Add: [MAKE10, { heading: "Which way?", text: "Only one way of making 10 has the same sum as the sentence: 10 and what is left after the ten is full." }, exMake10],
-  sortFacts: [STRATEGIES, NOTWAY, ex("13 + 13 is a doubles fact, 13 + 14 is a doubles-plus-one fact, and 20 + 6 is a way to make **26**.")],
-  makeNumber20: [{ heading: "Ways to make a number", text: "A number can be made in many ways: different pairs of numbers add up to it. Add each pair to see what it makes." }, NOTWAY, ex("Twenty-two: 11 + 11, 12 + 10 and 20 + 2 all make **22**.")],
+  sortFacts: [STRATEGIES, ISWAY, ex("13 + 13 is a doubles fact, 13 + 14 is a doubles-plus-one fact, and 20 + 6 is a way to make **26**.")],
+  makeNumber20: [{ heading: "Ways to make a number", text: "A number can be made in many ways: different pairs of numbers add up to it. Add each pair to see what it makes." }, ISWAY, ex("Twenty-two: 11 + 11, 12 + 10 and 20 + 2 all make **22**.")],
   storyModels20: [STORIES1, { heading: "Models", text: "Two ten frames show a story: the first group on the top frame, the second on the bottom one. Count the full frame as 10, then count on." }, ADD(20), ex20],
   stories20: [STORIES1, STORY, ADD(20), ex20],
   change20: [STORIES1, CHANGE, TAKECHANGE, ex("Ana has 14 shells and finds some more. Now Ana has 21. Count on from fourteen to twenty-one: Ana found **7**.")],

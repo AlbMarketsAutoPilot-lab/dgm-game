@@ -9,7 +9,7 @@ import { cap, ex, type GkChapter, int, make, many, NAMES, type Opt, pick, pickOn
 import type { CountPic, CubeColor, Thing } from "../../render/art-count";
 import type { IntroPart, Level, Question } from "../course";
 import { numQ, textQ } from "../g1";
-import { C, checked, E, eqQ, ev, fillIn, holds, type Kind, lv, M, nm, notSame1, OBJ, offW, open, orders, PICT, rowsPic, sides, single, solve, story, total, trueQ } from "./shared";
+import { C, checked, E, eqQ, ev, fillIn, holds, type Kind, lv, M, nm, madeSame1, OBJ, offW, open, orders, PICT, rowsPic, sides, single, solve, story, total, trueQ } from "./shared";
 
 /** Equations that are false by a little: the same left side with a total 1 or 2 away. */
 const offBy = (rnd: Rnd, expr: string) => shuffled(rnd, [1, -1, 2, -2]).map((d) => `${expr} = ${ev(expr) + d}`);
@@ -35,7 +35,7 @@ const tenSteps = (a: number, b: number) => [10 - a, b - (10 - a)];
 /** "Which is equal to 4 + 9 + 6?" (the same numbers in another order; the others have one number changed). */
 function sameAs1(rnd: Rnd, level: Level, t: number[]): Question {
   const s = total(t), [r, ...o] = shuffled(rnd, orders(t)), right = E(...r);
-  const wrong = shuffled(rnd, o.flatMap((x) => [0, 1, 2].flatMap((j) => [1, -1].map((d) => ({ y: x.map((v, k) => (k === j ? v + d : v)), j })))))
+  const wrong = shuffled(rnd, o.flatMap((x) => [0, 1, 2].flatMap((j) => [1, -1, 2, -2, 3].map((d) => ({ y: x.map((v, k) => (k === j ? v + d : v)), j })))))
     .filter(({ y }) => y.every((v) => v >= 1 && v <= 9)).map(({ y, j }) => [E(...y), `${E(...y)} makes ${total(y)}, not ${s}: ${y[j]} is not one of the numbers.`]);
   return textQ(level, `Which is equal to ${E(...t)}?`, right, wrong, `${right}. The same numbers in another order make the same sum, ${s}.`);
 }
@@ -329,16 +329,15 @@ function waysCount(_rnd: Rnd, level: Level, n: number, oneDigit: boolean): Quest
 /** "Here are ways to make 15 with two one-digit numbers: 6 + 9, 7 + 8, 9 + 6. Which way is missing?" */
 function waysMissing(rnd: Rnd, level: Level, n: number): Question {
   const all = Array.from({ length: 19 - n }, (_, k) => n - 9 + k), miss = pick(rnd, all), f = (x: number) => `${x} + ${n - x}`, shown = all.filter((x) => x !== miss).map(f).join(", ");
-  return textQ(level, `Here are ways to make ${n} with two one-digit numbers: ${shown}. Which way is missing?`, f(miss), shuffled(rnd, [[`${miss} + ${n - miss + 1}`, `It makes ${n + 1}, not ${n}.`], [`${miss - 1} + ${n - miss}`, `It makes ${n - 1}, not ${n}.`], ...all.filter((x) => x !== miss).slice(0, 2).map((x) => [f(x), `${f(x)} is already in the list.`])] as [string, string][]).filter(([o]) => !/\b1\d \+|\+ 1\d|\+ 0|^0/.test(o)).slice(0, 3),
+  return textQ(level, `Here are ways to make ${n} with two one-digit numbers: ${shown}. Which way is missing?`, f(miss), shuffled(rnd, [[`${miss} + ${n - miss + 1}`, `It makes ${n + 1}, not ${n}.`], [`${miss - 1} + ${n - miss}`, `It makes ${n - 1}, not ${n}.`], [`${miss} + ${n - miss + 2}`, `It makes ${n + 2}, not ${n}.`], [`${miss - 1} + ${n - miss - 1}`, `It makes ${n - 2}, not ${n}.`], [`${miss - 2} + ${n - miss - 1}`, `It makes ${n - 3}, not ${n}.`]] as [string, string][]).filter(([o]) => !/\b1\d \+|\+ 1\d|\+ 0|^0/.test(o)).slice(0, 3),
   `${f(miss)}. The first number goes from ${n - 9} to 9; ${miss} is the one not in the list.`);
 }
-/** "Which is a way to make 12?" / "Which is NOT a way to make 12?" (mixed + and −, two or three numbers). */
-function wayMix(rnd: Rnd, level: Level, n: number, not: boolean, k3: boolean): Question {
+/** "Which is a way to make 12?" (mixed + and −, two or three numbers). */
+function wayMix(rnd: Rnd, level: Level, n: number, k3: boolean): Question {
   const mk = (v: number) => { for (;;) { const x = k3 && rnd() < 0.6 ? chainExpr(rnd, rnd() < 0.5 ? "mix" : "sub", 3) : mixExpr(rnd, Math.max(1, v), Math.min(20, v)); if (ev(x) === v) return x; } };
-  const off = () => n + pick(rnd, [1, -1, 2, -2].filter((d) => n + d >= 2 && n + d <= 18)), seen = new Set<string>(), uniq = (f: () => string) => { for (;;) { const x = f(); if (!seen.has(x)) { seen.add(x); return x; } } };
-  if (not) { const r = uniq(() => mk(off())); return textQ(level, `Which is NOT a way to make ${n}?`, r, [0, 1, 2].map(() => { const x = uniq(() => mk(n)); return [x, `${x} = ${n}: it is a way.`]; }), `${r}. It makes ${ev(r)}, not ${n}.`); }
+  const seen = new Set<string>(), uniq = (f: () => string) => { for (;;) { const x = f(); if (!seen.has(x)) { seen.add(x); return x; } } };
   const r = uniq(() => { for (;;) { const x = mk(n); if (x.includes(M)) return x; } });
-  return textQ(level, `Which is a way to make ${n}?`, r, [0, 1, 2].map(() => { const x = uniq(() => mk(off())); return [x, `${x} = ${ev(x)}, not ${n}.`]; }), `${r}. ${r} = ${n}.`);
+  return textQ(level, `Which is a way to make ${n}?`, r, shuffled(rnd, [1, -1, 2, -2, 3, -3].filter((d) => n + d >= 2 && n + d <= 18)).map((d) => { const x = uniq(() => mk(n + d)); return [x, `${x} = ${ev(x)}, not ${n}.`]; }), `${r}. ${r} = ${n}.`);
 }
 /** "Which is a way to make 16 with three numbers?" */
 function wayThree(rnd: Rnd, level: Level, n: number): Question {
@@ -502,7 +501,7 @@ const T1 = {
       case 0: return sameAs1(rnd, level, t);
       case 1: return eqQ(rnd, level, `${E(...t)} = ${E(t[0], t[2])} + ___`, [[t[2], `${t[2]} is already on the right side.`], [t[0], `${t[0]} is already on the right side.`]], "The same numbers make the same sum.");
       case 2: { const a = int(rnd, 2, 8), [b, c] = parts(rnd, 2, 2, 7, [5, 9]); return eqQ(rnd, level, `${E(a, b, 10 - a, c)} = 10 + ___`, [[b, `${a} + ${10 - a} make the 10, but ${b} and ${c} are both left.`], [c, `${a} + ${10 - a} make the 10, but ${b} and ${c} are both left.`]], `${a} + ${10 - a} = 10, so ${b} + ${c} = ${b + c} is left to add.`); }
-      case 3: return notSame1(rnd, level, t);
+      case 3: return madeSame1(rnd, level, t);
       case 4: { const q = quad(rnd, i); return eqQ(rnd, level, `${E(...q)} = ___`, [[total(q.slice(0, 3)), `Add all four numbers, the ${q[3]} too.`]], "Look for two that make 10 or a double, then add the rest."); }
       default: { const q = parts(rnd, 4, 2, 7, [16, 20], true); return eqQ(rnd, level, `${E(...q)} = ${E(q[2], q[0])} + ___`, [[q[1], `Both ${q[1]} and ${q[3]} are still to add.`], [q[3], `Both ${q[1]} and ${q[3]} are still to add.`]], `${q[1]} and ${q[3]} are the numbers not yet on the right: ${q[1]} + ${q[3]} = ${q[1] + q[3]}.`); }
     }
@@ -653,7 +652,7 @@ const T1 = {
       case 2: return waysMissing(rnd, level, int(rnd, 13, 15));
       case 3: { const n = int(rnd, 13, 17), d = pick(rnd, n % 2 ? [1, 3, 5] : [2, 4, 6]); return relPair(rnd, level, n, d); }
       case 4: return waysCount(rnd, level, int(rnd, 12, 15), true);
-      default: return wayMix(rnd, level, int(rnd, 14, 18), true, true);
+      default: return wayMix(rnd, level, int(rnd, 14, 18), true);
     }
   }),
   complete20: (rnd: Rnd): Question[] => six((i, level) => {
@@ -833,12 +832,12 @@ const T1 = {
   waysMix: (rnd: Rnd): Question[] => six((i, level) => {
     const n = by(rnd, i, [[8, 12], [10, 15], [12, 17]]);
     switch (i) {
-      case 0: return wayMix(rnd, level, n, false, false);
+      case 0: return wayMix(rnd, level, n, false);
       case 1: return sameTwo(rnd, level, () => mixExpr(rnd, 6, 14));
-      case 2: return wayMix(rnd, level, n, true, false);
+      case 2: return wayMix(rnd, level, n, false);
       case 3: { const x = addExpr(rnd, 11, 16), v = ev(x), y = rnd() < 0.5 ? `20 ${M} ${20 - v}` : `20 ${M} ${20 - v + pick(rnd, [1, -1])}`; return argue(rnd, level, x, y); }
       case 4: { let x = chainExpr(rnd, "mix", 3); while (ev(x) > 17 || ev(x) < 3) x = chainExpr(rnd, "mix", 3); const v = ev(x); for (;;) { const y = mixExpr(rnd, v - 1, v + 1); if (y !== x) return argue(rnd, level, x, y); } }
-      default: return wayMix(rnd, level, n, true, true);
+      default: return wayMix(rnd, level, n, true);
     }
   }),
   pics20: (rnd: Rnd): Question[] => six((i, level) => {

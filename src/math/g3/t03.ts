@@ -401,10 +401,11 @@ function asLast(rnd: Rnd, level: Level): Question {
   const [a, b] = shuffled(rnd, [2, 3, 2, 4]).slice(0, 2), m = int(rnd, 3, 9), p = a * b * m, why = `${E(a, b)} = ${a * b}, and ${E(a * b, m)} = ${p}.`;
   return nq(level, `Find the missing factor: ${E(a, b)} ${X} ___ = ${p}`, m, [[a * b, `${a * b} is ${E(a, b)}. ${why}`], [p / a, `Use both factors, ${a} and ${b}. ${why}`], [m + 1, `${E(a * b, m + 1)} = ${a * b * (m + 1)}. ${why}`], [m - 1, `${E(a * b, m - 1)} = ${a * b * (m - 1)}. ${why}`]], `${m}. ${why}`);
 }
-/** "Which is NOT equal to 2 × 3 × 6?" */
+/** "Which is equal to 2 × 3 × 6?" */
 function asNot(rnd: Rnd, level: Level): Question {
-  const [a, b, c] = re(() => { const l = three(rnd, 6, 24, 100); return new Set(l).size === 3 && l[0] * l[1] !== l[0] + l[1] ? l : undefined; }), p = a * b * c, R = E(a + b, c);
-  return textQ(level, `Which is NOT equal to ${a} ${X} ${b} ${X} ${c}?`, R, [[E(a * b, c), `${a * b} is ${E(a, b)}: ${E(a * b, c)} = ${p}.`], [E(a, b * c), `${b * c} is ${E(b, c)}: ${E(a, b * c)} = ${p}.`], [E(a * c, b), `${a * c} is ${E(a, c)}: ${E(a * c, b)} = ${p}.`]], `${R}. ${a + b} is ${a} + ${b}, not ${E(a, b)}: ${E(a + b, c)} = ${(a + b) * c}, but ${a} ${X} ${b} ${X} ${c} = ${p}.`);
+  const [a, b, c] = re(() => { const l = three(rnd, 6, 24, 100); return new Set(l).size === 3 && l[0] * l[1] !== l[0] + l[1] ? l : undefined; }), p = a * b * c;
+  const no = (e: string, v: number, w: string): [string, string] => [e, `That is ${v}. ${w}`], yes = pick(rnd, [E(a * b, c), E(a, b * c), E(a * c, b)]);
+  return textQ(level, `Which is equal to ${a} ${X} ${b} ${X} ${c}?`, yes, shuffled(rnd, [no(E(a + b, c), (a + b) * c, `${a + b} is ${a} + ${b}, not ${E(a, b)}.`), no(E(a, b + c), a * (b + c), `${b + c} is ${b} + ${c}, not ${E(b, c)}.`), no(E(a + c, b), (a + c) * b, `${a + c} is ${a} + ${c}, not ${E(a, c)}.`), no(E(a * b, c + 1), a * b * (c + 1), `The last factor is ${c}, not ${c + 1}.`)]), `${yes}. Multiply two of the factors first: the product is still ${p}.`);
 }
 /** "What is 2 × 4 × 3?" (sizes by level) */
 const mtThree = (hi: number, lo: number, top: number): Gen => (rnd, level) => {

@@ -3,6 +3,7 @@
 import type { CountPic, CubeColor, Thing } from "../../render/art-count";
 import type { IntroPart, Level, Question } from "../course";
 import { cap, CUBES, ex, four, type GkChapter, int, isAre, make, many, NOUN, of, pick, type Rnd, shuffled, W } from "./shared";
+import { distinct } from "../distinct";
 import { pairMakes, partOf } from "./t03";
 import { type Opt, pickOne } from "./t05";
 
@@ -139,7 +140,13 @@ export function lp(rnd: Rnd, i: number, max: 5 | 10 = 10, five = false): [number
   const [lo, hi] = max === 5 ? [[2, 3], [3, 4], [4, 5]][Math.floor(i / 2)] : [[2, 6], [4, 8], [6, 10]][Math.floor(i / 2)];
   for (;;) { const [x, y] = parts(rnd, lo, hi); if (x + y >= lo && (!five || (x <= 5 && y <= 5))) return [x, y]; }
 }
-export const six = <T>(f: (i: number, level: Level) => T): T[] => LV.map((level, i) => f(i, level));
+/** Six questions. One whose answers clash (../distinct.ts) is made again, with new numbers. */
+export const six = <T>(f: (i: number, level: Level) => T): T[] => LV.map((level, i) => {
+  const ok = (x: unknown) => { const q = x as Partial<Question> | undefined; return !q?.wrong || !!q.optionPics || distinct([q.answer!, ...q.wrong.map((w) => w.option)]); };
+  let q = f(i, level);
+  for (let k = 0; k < 80 && !ok(q); k++) q = f(i, level);
+  return q;
+});
 export const THINGS4: Thing[] = ["coin", "mooncake", "star", "heart"];
 /** The things a story with a picture tells of (each has its picture). */
 export const STORY_PICS: Thing[] = ["coin", "mooncake", "lantern"];

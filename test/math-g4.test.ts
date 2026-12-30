@@ -368,7 +368,7 @@ function checkT3(q: Question): boolean | null {
     [/^\w+ finds (\d+) × ([\d,]+) as (.+)\. What is \1 × \2\?$/, ([k, n, e]) => { expect(ev3(e)).toBe(N(k) * N(n)); return is(N(k) * N(n)); }],
     [/^Which property does (.+) show\?$/, ([eq]) => exactlyOne((o) => o === propName(eq))],
     [/^Which equation shows the (\w+) property\?$/, ([w]) => exactlyOne((o) => propName(o) === `${w[0].toUpperCase()}${w.slice(1)} property`)],
-    [/^Which is NOT equal to (.+)\?$/, ([e]) => exactlyOne((o) => ev3(o) !== ev3(e))],
+    [/^Which is equal to (.+)\?$/, ([e]) => exactlyOne((o) => ev3(o) === ev3(e))],
     [/^Which is equal to (.+)\?$/, ([e]) => exactlyOne((o) => ev3(o) === ev3(e))],
     // ---- generic: true facts, then a product or a blank ----
     [/^What is (.+)\?$/, ([e]) => is(ev3(e))],
@@ -880,7 +880,7 @@ function checkT8(q: Question): boolean | null {
     [/^The square has 10 equal columns, and (\d+) are shaded\. Thin lines cut it into 100 small squares\. \1\/10 = ___\/100\. What number goes in the blank\?$/, ([a]) => {
       const { parts, a: k, sq } = share(pic("share").s); expect([parts, k, sq], Q).toEqual([10, +a, 100]); return is(10 * +a);
     }],
-    [/^The model shows (\d+)\/(\d+)\. Which fraction is NOT equal to \1\/\2\?$/, ([a, b]) => { const { parts, a: k } = share(pic("share").s); expect([parts, k], Q).toEqual([+b, +a]); return exactlyOne((o) => !eq8(F8(o), [+a, +b])); }],
+    [/^The model shows (\d+)\/(\d+)\. Which fraction is equal to \1\/\2\?$/, ([a, b]) => { const { parts, a: k } = share(pic("share").s); expect([parts, k], Q).toEqual([+b, +a]); return exactlyOne((o) => eq8(F8(o), [+a, +b])); }],
     // ---- 8.2.1 ----
     [/^Which point on the number line shows a fraction equal to (\d+)\/(\d+)\?$/, ([a, b]) => { const l = pic("fline"); return exactlyOne((o) => pts(l).some(([x, s]) => s === o && eq8(x, [+a, +b]))); }],
     [/^On a number line with each whole cut into (\d+) equal parts, how many parts from 0 is (\d+)\/(\d+)\?$/, ([n, a, b]) => { expect(pic("fline").n, Q).toBe(+n); return is((+a * +n) / +b); }],
@@ -900,9 +900,9 @@ function checkT8(q: Question): boolean | null {
       const [t, u, w] = pic("flines").ls; expect([t.n, t.dot], Q).toEqual([+b, +a]);
       return exactlyOne((o) => { const [x, y] = pair(o); return x[1] === u.n && y[1] === w.n && eq8(x, [+a, +b]) && eq8(y, [+a, +b]); });
     }],
-    [/^Use the number lines\. Which fraction is NOT equal to the other three\?$/, () => {
+    [/^Use the number lines\. Which fraction is equal to \d+\/\d+\?$/, () => {
       const ls = pic("flines").ls, d: Fr8 = [ls[0].dot!, ls[0].n]; opts.forEach((o) => expect(ls.map((l) => l.n), `${Q}: ${o}`).toContain(F8(o)[1]));
-      return exactlyOne((o) => !eq8(F8(o), d));
+      return exactlyOne((o) => eq8(F8(o), d));
     }],
     // ---- 8.3.1, 8.4.1 ----
     [/^(\d+)\/(\d+) = ___\/(\d+)\. What is the missing numerator\?$/, ([a, b, d]) => is((+a * +d) / +b)],
@@ -913,13 +913,13 @@ function checkT8(q: Question): boolean | null {
     [rx(String.raw`What fraction goes in the blank\? F, F, ___, F, F`), ([t1, t2, t4, t5]) => { const x = F8(t1); [t2, t4, t5].map(F8).forEach((y, i) => expect(y, Q).toEqual([[2, 4, 5][i] * x[0], [2, 4, 5][i] * x[1]])); return exactlyOne((o) => o === `${3 * x[0]}/${3 * x[1]}`); }],
     [rx(String.raw`The pattern F, F, F, … goes on\. What is the (\d+)(?:st|nd|rd|th) fraction\?`), ([t1, , , k]) => { const x = F8(t1); return exactlyOne((o) => o === `${+k * x[0]}/${+k * x[1]}`); }],
     [rx(String.raw`In the pattern F, F, F, …, which fraction has (\d+) as its (top|bottom) number\?`), ([t1, , , n, w]) => { const x = F8(t1); return exactlyOne((o) => F8(o)[w === "top" ? 0 : 1] === +n && eq8(F8(o), x) && F8(o)[0] % x[0] === 0); }],
-    [rx(String.raw`Which fraction is NOT in the pattern F, F, F, …\?`), ([t1]) => { const x = F8(t1); return exactlyOne((o) => { const y = F8(o); return !(y[0] % x[0] === 0 && (y[0] / x[0]) * x[1] === y[1]); }); }],
+    [rx(String.raw`Which fraction is in the pattern F, F, F, …\?`), ([t1]) => { const x = F8(t1); return exactlyOne((o) => { const y = F8(o); return y[0] % x[0] === 0 && (y[0] / x[0]) * x[1] === y[1]; }); }],
     // ---- 8.4.1 ----
     [/^Divide the top and the bottom of (\d+)\/(\d+) by (\d+)\. Which fraction do you get\?$/, ([a, b, g]) => exactlyOne((o) => o === `${+a / +g}/${+b / +g}`)],
     [/^Which fraction is equal to (\d+)\/(\d+)\?$/, ([a, b]) => exactlyOne((o) => eq8(F8(o), [+a, +b]))],
     [/^By which number can you divide both the top and the bottom of (\d+)\/(\d+)\?$/, ([a, b]) => nums((x) => x > 1 && +a % x === 0 && +b % x === 0)],
     [/^Which fraction equal to (\d+)\/(\d+) has the smallest top and bottom numbers\?$/, ([a, b]) => exactlyOne((o) => eq8(F8(o), [+a, +b]) && gcd8(...F8(o)) === 1)],
-    [/^Which fraction is NOT equal to (\d+)\/(\d+)\?$/, ([a, b]) => exactlyOne((o) => !eq8(F8(o), [+a, +b]))],
+    [/^Which fraction is equal to (\d+)\/(\d+)\?$/, ([a, b]) => exactlyOne((o) => eq8(F8(o), [+a, +b]))],
     // ---- 8.4.2 ----
     [/^Where does (\d+) go in the Venn diagram\?$/, ([x]) => { const { a, b, at } = vennOK(); return exactlyOne((o) => o === { L: `Ring of ${a} only`, R: `Ring of ${b} only`, B: "Both rings", O: "Outside" }[at(+x)]); }],
     [/^Which number goes where the two rings cross\?$/, () => { const { at } = vennOK(); return nums((x) => at(x) === "B"); }],
@@ -1049,7 +1049,7 @@ function checkT9(q: Question): boolean | null {
     // ---- decompose ----
     [/^Which sum is equal to the shaded parts\?$/, () => { const b = pic("fbar").bars; return exactlyOne((o) => eq9(E9(o), [b.reduce((a, x) => a + x.k, 0), b[0].n])); }],
     [/^Which sum is equal to (.+)\?$/, ([x]) => exactlyOne((o) => eq9(E9(o), F9(x)))],
-    [/^Which (?:sum )?is NOT equal to (.+)\?$/, ([x]) => exactlyOne((o) => !eq9(E9(o), F9(x)))],
+    [/^Which (?:sum )?is equal to (.+)\?$/, ([x]) => exactlyOne((o) => eq9(E9(o), F9(x)))],
     [/^Which two sums are both equal to (.+)\?$/, ([x]) => exactlyOne((o) => o.split(" and ").length === 2 && o.split(" and ").every((e) => eq9(E9(e), F9(x))))],
     // ---- mixed numbers ----
     [/^What mixed number do the bars show\?$/, () => { const b = pic("fbar").bars; b.slice(0, -1).forEach((x) => expect(x.k, Q).toBe(x.n)); return val([b.reduce((a, x) => a + x.k, 0), b[0].n], "mixed number"); }],
@@ -2197,7 +2197,7 @@ function checkT17(q: Question, us: boolean): boolean | null {
   if ((m = /^What is the value of the (\d) in (\d+\.\d+)\?$/.exec(Q))) { const s = m[2], i = s.indexOf(m[1]); expect(s.split(m[1]).length, Q).toBe(2); const pt = s.indexOf("."), e = i < pt ? pt - i - 1 : pt - i; return isV(Number(m[1]) * 10 ** e); }
   if ((m = /^Which number is (.+ × .+)\?$/.exec(Q))) return isV(terms17(m[1]));
   if ((m = /^Which decimal is equal to (\d+(?:\.\d+)?)\?$/.exec(Q))) { const x = v17(m[1]); return exactlyOne((o) => eq17(v17(o), x)); }
-  if ((m = /^Which decimal is NOT equal to (\S+)\?$/.exec(Q))) { const x = v17(m[1]); return exactlyOne((o) => !eq17(v17(o), x)); }
+  if ((m = /^Which mixed number is equal to (\S+)\?$/.exec(Q))) { const x = v17(m[1]); return exactlyOne((o) => eq17(v17(o), x)); }
   if ((m = /^(\S+) = ___ thousandths\. What number goes in the blank\?$/.exec(Q))) return isN(Math.round(v17(m[1]) * 1000));
   if (Q === "Which pair shows equivalent decimals?") return exactlyOne((o) => { const [a, b] = o.split(" and "); return eq17(v17(a), v17(b)); });
   if ((m = /^Which decimal is equal to (\d+) hundredths\?$/.exec(Q))) { const x = Number(m[1]) / 100; return exactlyOne((o) => eq17(v17(o), x)); }
