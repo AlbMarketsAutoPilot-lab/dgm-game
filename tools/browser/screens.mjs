@@ -161,7 +161,8 @@ export async function checkScreens(browser, url, sizes = SIZES) {
   const problems = [];
   let combos = 0;
   for (const [w, h, name] of sizes) {
-    const { ctx, page, errors } = await newPage(browser, { viewport: { width: w, height: h } });
+    let { ctx, page, errors } = await newPage(browser, { viewport: { width: w, height: h } });
+    let game = false;
     for (const scr of SCREENS) {
       if (scr.startsWith("setup") || scr.startsWith("records") || scr.startsWith("quizzes") || scr.startsWith("nick") || scr.startsWith("gifts") || scr.startsWith("guide")) {
         await page.goto(url + "/");
@@ -191,6 +192,16 @@ export async function checkScreens(browser, url, sizes = SIZES) {
         if (scr === "nick-name") { await page.locator(".math-layer button", { hasText: /^10$/ }).click(); await page.waitForSelector(".math-layer input"); }
         if (scr.startsWith("guide")) { await page.click(".how-open"); await page.waitForSelector(".howto"); for (let i = 1; i < Number(scr.slice(6)); i++) await page.click(".g-next"); }
       } else {
+        // The game's screens get a tab of their own, with the same saved data: when one tab went from the start page to
+        // these, the browser now and then dropped every connection to the development server (30 Dec 2026: 5 times in
+        // about 440 loads; never in about 2,000 loads with a tab of their own)
+        if (!game) {
+          game = true;
+          const storageState = await ctx.storageState();
+          for (const e of errors) problems.push(`${name}: error ${e}`);
+          await ctx.close();
+          ({ ctx, page, errors } = await newPage(browser, { viewport: { width: w, height: h }, storageState }));
+        }
         await page.goto(url + "/gallery.html");
         await page.evaluate(async () => { document.body.innerHTML = ""; await import("/node_modules/@fontsource/patrick-hand/index.css"); await import("/src/ui/app.css"); await document.fonts.load('20px "Patrick Hand"'); });
         await page.evaluate(SETUP_GAME, scr);
